@@ -29,6 +29,9 @@ Thumbs.db
 # Temporary build tools
 .tmpbuild/
 
+# Recordings and download packages
+_artifacts/
+
 # Documentation preview/cache
 docs/data/build-report.json
 
