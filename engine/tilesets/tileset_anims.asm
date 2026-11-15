@@ -239,6 +239,9 @@ TilesetAerodactylWordRoomAnim:
 ; runs the animation from the "League Room Animations" bank.
 INCLUDE "data/tilesets/league_room_anim_tables.asm"
 
+; Cerulean Gym: ladder ripples plus the swaying sparkle tile in $14.
+INCLUDE "data/tilesets/cerulean_gym_anim_table.asm"
+
 TilesetCeruleanCaveAnim:
 ; Red/Blue rotates its original water tile every 21 frames, reversing
 ; after four rotations. Keep that graphic instead of Crystal's water frames.
