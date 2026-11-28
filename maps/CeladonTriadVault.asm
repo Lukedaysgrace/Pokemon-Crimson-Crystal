@@ -175,9 +175,9 @@ CeladonTriadVaultDeclinedText:
 CeladonTriadVaultNoCardCaseText:
 	text "No CARD CASE?"
 
-	para "The GOLDENROD GAME"
-	line "CORNER hands them"
-	cont "out to beginners."
+	para "Talk to the host"
+	line "in GOLDENROD's"
+	cont "TRIAD LOUNGE."
 	done
 
 CeladonTriadVaultTrophyText:

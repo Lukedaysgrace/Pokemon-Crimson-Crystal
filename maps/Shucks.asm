@@ -1314,10 +1314,9 @@ ShucksCardPlayerADeclinedText:
 	done
 
 ShucksCardTableNoCaseText:
-	text "No CARD CASE? The"
-	line "GAME CORNER's card"
-	cont "table hands them"
-	cont "out."
+	text "No CARD CASE? Ask"
+	line "the TRIAD LOUNGE"
+	cont "host in GOLDENROD."
 	done
 
 ShucksCardPlayerAFridayText:

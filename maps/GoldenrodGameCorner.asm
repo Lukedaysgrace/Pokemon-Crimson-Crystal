@@ -365,7 +365,12 @@ GoldenrodGameCornerSlotManiacStepDown:
 
 GoldenrodGameCornerCooltrainerMScript:
 	faceplayer
-	sjump GoldenrodGameCornerBeastTriadTable
+	opentext
+	writetext GoldenrodGameCornerCooltrainerMText
+	waitbutton
+	closetext
+	turnobject GOLDENRODGAMECORNER_COOLTRAINER_M, LEFT
+	end
 
 GoldenrodGameCornerPokefanFScript:
 	faceplayer
@@ -416,37 +421,11 @@ GoldenrodGameCornerCardFlipMachineScript:
 	closetext
 	end
 
-GoldenrodGameCornerBeastTriadTable:
-	checkitem CARD_CASE
-	iftrue .Play
-	opentext
-	writetext .Welcome
-	verbosegiveitem CARD_CASE
-	iffalse .Done
-	special InitializeBeastTriadCase
-	writetext .StarterCards
-	waitbutton
-	closetext
-.Play:
+GoldenrodGameCornerMemoryGameScript:
 	refreshscreen
-	special BeastTriad
-.Done:
+	special MemoryGame
 	closetext
 	end
-
-.Welcome:
-	text "This is BEAST"
-	line "TRIAD!"
-	para "Take a CARD CASE"
-	line "and a starter set."
-	done
-
-.StarterCards:
-	text "Your five cards"
-	line "are ready to play."
-	para "Use the CARD CASE"
-	line "to edit your deck."
-	done
 
 GoldenrodGameCornerPrizeVendorIntroText:
 	text "Welcome!"
@@ -568,6 +547,17 @@ GoldenrodGameCornerPokefanFText:
 	line "much lower."
 	done
 
+GoldenrodGameCornerCooltrainerMText:
+	text "These machines"
+	line "play MEMORY."
+
+	para "Every pair you"
+	line "find earns coins."
+
+	para "Five misses and"
+	line "the round is over."
+	done
+
 GoldenrodGameCornerCooltrainerFText:
 	text "I won't quit until"
 	line "I win!"
@@ -639,12 +629,12 @@ GoldenrodGameCorner_MapEvents:
 	bg_event 12,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
 	bg_event 12, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
 	bg_event 12, 11, BGEVENT_RIGHT, GoldenrodGameCornerSlotsMachineScript
-	bg_event 13,  6, BGEVENT_READ, GoldenrodGameCornerBeastTriadTable
-	bg_event 13,  7, BGEVENT_READ, GoldenrodGameCornerBeastTriadTable
-	bg_event 13,  8, BGEVENT_READ, GoldenrodGameCornerBeastTriadTable
-	bg_event 13,  9, BGEVENT_READ, GoldenrodGameCornerBeastTriadTable
-	bg_event 13, 10, BGEVENT_READ, GoldenrodGameCornerBeastTriadTable
-	bg_event 13, 11, BGEVENT_LEFT, GoldenrodGameCornerBeastTriadTable
+	bg_event 13,  6, BGEVENT_READ, GoldenrodGameCornerMemoryGameScript
+	bg_event 13,  7, BGEVENT_READ, GoldenrodGameCornerMemoryGameScript
+	bg_event 13,  8, BGEVENT_READ, GoldenrodGameCornerMemoryGameScript
+	bg_event 13,  9, BGEVENT_READ, GoldenrodGameCornerMemoryGameScript
+	bg_event 13, 10, BGEVENT_READ, GoldenrodGameCornerMemoryGameScript
+	bg_event 13, 11, BGEVENT_LEFT, GoldenrodGameCornerMemoryGameScript
 	bg_event 18,  6, BGEVENT_READ, GoldenrodGameCornerCardFlipMachineScript
 	bg_event 18,  7, BGEVENT_READ, GoldenrodGameCornerCardFlipMachineScript
 	bg_event 18,  8, BGEVENT_READ, GoldenrodGameCornerCardFlipMachineScript

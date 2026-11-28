@@ -226,6 +226,7 @@
 	const SFX_BEAST_TRIAD_CAPTURED
 	const SFX_BEAST_TRIAD_TAKE
 	const SFX_BEAST_TRIAD_LOSE
+	const SFX_PUDDLE
 
 ; polishedcrystal-compatible alias
 SFX_BUBBLE_BEAM EQU SFX_BUBBLEBEAM

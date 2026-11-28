@@ -641,8 +641,7 @@ def main():
 
     try:
         new_game(h, 0)
-        group, number = location("GOLDENROD_GAME_CORNER")
-        warp("GOLDENROD_GAME_CORNER", 14, 9)
+        warp("GOLDENROD_TRIAD_LOUNGE", 10, 11)
         assert m.read_bytes("wCoins", 2) == bytes(2)
         assert sum(m.read_bytes("wBeastTriadCollection", len(keys))) == 0
         starter_deck = [keys.index(name) for name in build.STARTERS]
@@ -663,7 +662,7 @@ def main():
                 break
             key(h, "a", wait=12)
         else:
-            raise AssertionError("The Game Corner host did not start a match")
+            raise AssertionError("The Triad Lounge host did not start a match")
         assert entry_decks == [starter_deck], "The deck must exist before opening the first match"
 
         def player_ready():
@@ -786,6 +785,12 @@ def main():
             h.pb.hook_register(*h.sym[name], handler, None)
 
         key(h, "a", wait=30)
+        for _ in range(100):
+            if len(entry_decks) == 2:
+                break
+            key(h, "a", wait=12)
+        else:
+            raise AssertionError("The Triad Lounge host did not start a repeat match")
         await_state(h, player_ready, "repeat visit did not start with the edited deck")
         h.tick(12)
         assert entry_decks == [starter_deck, edited_deck]
@@ -940,7 +945,7 @@ def main():
         quit_frames(h)
         assert m.read("wBTMode") == EXIT
 
-        save_continue(h, location("GOLDENROD_GAME_CORNER"))
+        save_continue(h, location("GOLDENROD_TRIAD_LOUNGE"))
         m = h.battle.mem
         assert m.read_bytes("wBeastTriadCollection", len(keys)) == bytes(owned)
         assert read_deck(m) == edited_deck

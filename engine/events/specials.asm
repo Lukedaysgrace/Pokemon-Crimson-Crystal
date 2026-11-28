@@ -117,14 +117,7 @@ NameRival:
 	ld b, NAME_RIVAL
 	ld de, wRivalName
 	farcall _NamingScreen
-	; default to "SILVER"
-	ld hl, wRivalName
-	ld de, .default
-	call InitName
 	ret
-
-.default
-	db "SILVER@"
 
 NameRater:
 	farcall _NameRater
@@ -257,13 +250,12 @@ InitializeBeastTriadCase:
 	farcall BeastTriadGiveStarterCards
 	ret
 
-DummyNonfunctionalGameCornerGame:
+MemoryGame:
 	call CheckCoinsAndCoinCase
 	ret c
-	ld a, BANK(_DummyGame)
-	ld hl, _DummyGame
-	call StartGameCornerGame
-	ret
+	ld a, BANK(_MemoryGame)
+	ld hl, _MemoryGame
+	jp StartGameCornerGame
 
 StartGameCornerGame:
 	call FarQueueScript

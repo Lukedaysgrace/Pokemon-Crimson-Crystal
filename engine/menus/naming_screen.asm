@@ -7,6 +7,9 @@ NAMINGSCREEN_UNDERLINE  EQU "☎" ; $d9
 _NamingScreen:
 	call DisableSpriteUpdates
 	call NamingScreen
+	ld a, [wNamingScreenType]
+	cp NAME_RIVAL
+	call z, NamingScreen_SetBlankRivalName
 	call ReturnToMapWithSpeechTextbox
 	ret
 
@@ -57,7 +60,10 @@ NamingScreen:
 	call WaitTop
 	call SetPalettes
 	call NamingScreen_InitNameEntry
-	ret
+	ld a, [wNamingScreenType]
+	cp NAME_RIVAL
+	ret nz
+	jp NamingScreen_PrefillRivalName
 
 .GetNamingScreenSetup:
 	ld a, [wNamingScreenType]
@@ -778,6 +784,27 @@ NamingScreen_StoreEntry:
 	dec c
 	jr nz, .loop
 	ret
+
+NamingScreen_PrefillRivalName:
+	ld de, DefaultRivalName
+.loop
+	ld a, [de]
+	cp "@"
+	ret z
+	inc de
+	push de
+	call NamingScreen_LoadNextCharacter
+	pop de
+	jr .loop
+
+NamingScreen_SetBlankRivalName:
+	ld hl, wRivalName
+	ld de, DefaultRivalName
+	jp InitName
+
+DefaultRivalName:
+	db "SILVER@"
+	ds NAME_LENGTH - (@ - DefaultRivalName), "@"
 
 NamingScreen_GetLastCharacter:
 	ld hl, wNamingScreenCursorObjectPointer

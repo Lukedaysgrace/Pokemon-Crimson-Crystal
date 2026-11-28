@@ -41,6 +41,8 @@ Facings:
 	dw FacingFishingBoat1
 	dw FacingApricorn
 	dw FacingApricornOneTone
+	dw FacingSplash1
+	dw FacingSplash2
 .End
 	dw 0
 
@@ -340,6 +342,16 @@ FacingGrass2:
 	db 2 ; #
 	db  9, -1, ABSOLUTE_TILE_ID, $fe
 	db  9,  9, ABSOLUTE_TILE_ID | X_FLIP, $fe
+
+FacingSplash1:
+	db 2 ; #
+	db  8,  0, ABSOLUTE_TILE_ID, $ff
+	db  8,  8, ABSOLUTE_TILE_ID | X_FLIP, $ff
+
+FacingSplash2:
+	db 2 ; #
+	db  9, -1, ABSOLUTE_TILE_ID, $ff
+	db  9,  9, ABSOLUTE_TILE_ID | X_FLIP, $ff
 
 ; A single 8x8 tile centred on the top half of a fruit tree, so a row of
 ; trees with apricorns still fits the 10 sprites per scanline limit.

@@ -180,6 +180,7 @@ MAPOBJECT_SCREEN_HEIGHT EQU (SCREEN_HEIGHT / 2) + 2
 	const SPRITEMOVEDATA_POKEMON_UP           ; 2e
 	const SPRITEMOVEDATA_STILL_BG_ALIGNED     ; 2f; still, 4px lower to sit on BG tiles
 	const SPRITEMOVEDATA_ANIMATED_DOWN        ; 30; walking frames in place, including during text
+	const SPRITEMOVEDATA_PUDDLE               ; 31
 NUM_SPRITEMOVEDATA EQU const_value
 
 ; MapObjectMovementPattern.Pointers indexes (see engine/overworld/map_objects.asm)
@@ -219,6 +220,7 @@ NUM_SPRITEMOVEDATA EQU const_value
 	const SPRITEMOVEFN_ANIMATED_STANDING     ; 20
 	const SPRITEMOVEFN_APRICORN              ; 21
 	const SPRITEMOVEFN_APRICORN_ONE_TONE     ; 22
+	const SPRITEMOVEFN_PUDDLE                ; 23
 
 ; StepTypesJumptable indexes (see engine/overworld/map_objects.asm)
 	const_def
@@ -275,6 +277,7 @@ NUM_SPRITEMOVEDATA EQU const_value
 	const OBJECT_ACTION_APRICORN      ; 14
 	const OBJECT_ACTION_APRICORN_ONE_TONE ; 15
 	const OBJECT_ACTION_STAND_BG_ALIGNED  ; 16
+	const OBJECT_ACTION_PUDDLE_SPLASH     ; 17
 
 ; Facings indexes (see data/sprites/facings.asm)
 	const_def
@@ -320,6 +323,8 @@ NUM_SPRITEMOVEDATA EQU const_value
 	const FACING_FISHING_BOAT_1 ; 26
 	const FACING_APRICORN       ; 27
 	const FACING_APRICORN_ONE_TONE ; 28
+	const FACING_SPLASH_1        ; 29
+	const FACING_SPLASH_2        ; 2a
 
 ; DoPlayerMovement.DoStep arguments (see engine/overworld/player_movement.asm)
 	const_def

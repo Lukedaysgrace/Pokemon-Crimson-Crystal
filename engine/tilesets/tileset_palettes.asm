@@ -85,6 +85,7 @@ LoadSpecialMapPalette:
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
 	farcall ApplyOceanPalette ; open-sea maps: sand-coloured foam on the normal water palette
+	call ApplyLakeOfRagePuddlePalette
 	scf
 	ret
 
@@ -134,6 +135,42 @@ LoadSpecialMapPalette:
 
 .do_nothing
 	and a
+	ret
+
+ApplyLakeOfRagePuddlePalette:
+; Lake of Rage's ground is grass, so its puddles can't use the water slot (whose
+; colour 0 is the pale path colour). The red slot is unused on that map, so turn
+; it into grass + water: colour 0 = grass, 1-2 = water, 3 = grass shading.
+; Built from the palettes just loaded, so it follows johto.pal at every time of
+; day. The grass puddle block (see johto_collision.asm) only goes on this map.
+	ld a, [wMapGroup]
+	cp GROUP_LAKE_OF_RAGE
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_LAKE_OF_RAGE
+	ret nz
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rSVBK], a
+	ld de, wBGPals1 palette PAL_BG_RED color 0
+	ld hl, wBGPals1 palette PAL_BG_GREEN color 0
+	call .CopyColor
+	ld hl, wBGPals1 palette PAL_BG_WATER color 1
+	call .CopyColor
+	call .CopyColor
+	ld hl, wBGPals1 palette PAL_BG_GREEN color 1
+	call .CopyColor
+	pop af
+	ldh [rSVBK], a
+	ret
+
+.CopyColor:
+rept PAL_COLOR_SIZE
+	ld a, [hli]
+	ld [de], a
+	inc de
+endr
 	ret
 
 LoadPokeComPalette:
