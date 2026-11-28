@@ -41,7 +41,7 @@ StartMenu::
 	call .SetUpMenuItems
 	ld a, [wBattleMenuCursorBuffer]
 	ld [wMenuCursorBuffer], a
-	call .DrawMenuAccount
+	call .DrawMenuClock
 	call DrawVariableLengthMenuBox
 	call .DrawBugContestStatusBox
 	call .DrawSafariStatusBox
@@ -63,7 +63,6 @@ StartMenu::
 .Select:
 	call .GetInput
 	jr c, .Exit
-	call ._DrawMenuAccount
 	ld a, [wMenuCursorBuffer]
 	ld [wBattleMenuCursorBuffer], a
 	call PlayClickSFX
@@ -113,33 +112,18 @@ StartMenu::
 ; Return carry on exit, and no-carry on selection.
 	xor a
 	ldh [hBGMapMode], a
-	call ._DrawMenuAccount
+	; Draw the clock before SetUpMenu so it is on screen from the first
+	; background transfer instead of flashing empty.
+	call .DrawMenuClock
 	call SetUpMenu
-
-	; Resolve the highlighted item and draw its description once, up front, so
-	; the box shows the right text on the first background transfer instead of
-	; flashing empty. (Same cursor->selection lookup GetScrollingMenuJoypad uses.)
-	call GetMenuIndexSet
-	ld a, [wMenuCursorY]
-	ld l, a
-	ld h, 0
-	add hl, de
-	ld a, [hl]
-	ld [wMenuSelection], a
-	ld [wStartMenuLastDesc], a
-	call .PrintMenuAccount
 .loop
 	call GetScrollingMenuJoypad
-	; Only redraw the description box when the selection actually changed.
-	; Redrawing it every idle frame (with weather animating on top) is what made
-	; the box blink and dragged the framerate / weather down.
-	ld a, [wMenuSelection]
-	ld hl, wStartMenuLastDesc
+	; Only redraw the clock when the minute actually changed, so the box
+	; doesn't blink or drag the framerate / weather down.
+	ldh a, [hMinutes]
+	ld hl, wStartMenuLastClockMin
 	cp [hl]
-	jr z, .no_redraw
-	ld [hl], a
-	call .PrintMenuAccount
-.no_redraw
+	call nz, .DrawMenuClock
 	ld a, [wMenuJoypad]
 	cp B_BUTTON
 	jr z, .b
@@ -189,7 +173,7 @@ StartMenu::
 	call ClearBGPalettes
 	call ExitMenu
 	call ReloadTilesetAndPalettesPredecomp
-	call .DrawMenuAccount
+	call .DrawMenuClock
 	call DrawVariableLengthMenuBox
 	call .DrawBugContestStatus
 	call .DrawSafariStatus
@@ -218,17 +202,18 @@ StartMenu::
 
 .Items:
 ; entries correspond to STARTMENUITEM_* constants
-	dw StartMenu_Pokedex,  .PokedexString,  .PokedexDesc
-	dw StartMenu_Pokemon,  .PartyString,    .PartyDesc
-	dw StartMenu_Pack,     .PackString,     .PackDesc
-	dw StartMenu_Status,   .StatusString,   .StatusDesc
-	dw StartMenu_Save,     .SaveString,     .SaveDesc
-	dw StartMenu_Option,   .OptionString,   .OptionDesc
-	dw StartMenu_Exit,     .ExitString,     .ExitDesc
-	dw StartMenu_Pokegear, .PokegearString, .PokegearDesc
-	dw StartMenu_Quit,     .QuitString,     .QuitDesc
+; (function, name)
+	dw StartMenu_Pokedex,  .PokedexString
+	dw StartMenu_Pokemon,  .PartyString
+	dw StartMenu_Pack,     .PackString
+	dw StartMenu_Status,   .StatusString
+	dw StartMenu_Save,     .SaveString
+	dw StartMenu_Option,   .OptionString
+	dw StartMenu_Exit,     .ExitString
+	dw StartMenu_Pokegear, .PokegearString
+	dw StartMenu_Quit,     .QuitString
 IF DEF(DEBUG_BATTLE)
-	dw StartMenu_DebugBattle, .DebugString, .DebugDesc
+	dw StartMenu_DebugBattle, .DebugString
 ENDC
 
 .PokedexString:  db "#DEX@"
@@ -244,51 +229,9 @@ IF DEF(DEBUG_BATTLE)
 .DebugString:    db "DEBUG@"
 ENDC
 
-.PokedexDesc:
-	db   "#MON"
-	next "database@"
-
-.PartyDesc:
-	db   "Party <PKMN>"
-	next "status@"
-
-.PackDesc:
-	db   "Contains"
-	next "items@"
-
-.PokegearDesc:
-	db   "Trainer's"
-	next "key device@"
-
-.StatusDesc:
-	db   "Your own"
-	next "status@"
-
-.SaveDesc:
-	db   "Save your"
-	next "progress@"
-
-.OptionDesc:
-	db   "Change"
-	next "settings@"
-
-.ExitDesc:
-	db   "Close this"
-	next "menu@"
-
-.QuitDesc:
-	db   "Quit and"
-	next "be judged.@"
-
-IF DEF(DEBUG_BATTLE)
-.DebugDesc:
-	db   "Set up a"
-	next "test battle.@"
-ENDC
-
 .OpenMenu:
 	ld a, [wMenuSelection]
-	call .GetMenuAccountTextPointer
+	call .GetMenuItemPointer
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -297,7 +240,7 @@ ENDC
 .MenuString:
 	push de
 	ld a, [wMenuSelection]
-	call .GetMenuAccountTextPointer
+	call .GetMenuItemPointer
 	inc hl
 	inc hl
 	ld a, [hli]
@@ -307,33 +250,15 @@ ENDC
 	call PlaceString
 	ret
 
-.MenuDesc:
-	push de
-	ld a, [wMenuSelection]
-	cp $ff
-	jr z, .none
-	call .GetMenuAccountTextPointer
-rept 4
-	inc hl
-endr
-	ld a, [hli]
-	ld d, [hl]
-	ld e, a
-	pop hl
-	call PlaceString
-	ret
-.none
-	pop de
-	ret
-
-.GetMenuAccountTextPointer:
+.GetMenuItemPointer:
+; Each .Items entry is 4 bytes: function pointer, name pointer.
 	ld e, a
 	ld d, 0
 	ld hl, wMenuDataPointerTableAddr
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-rept 6
+rept 4
 	add hl, de
 endr
 	ret
@@ -424,30 +349,28 @@ ENDC
 	inc c
 	ret
 
-.DrawMenuAccount:
-	jp ._DrawMenuAccount
-
-.PrintMenuAccount:
-	call .IsMenuAccountOn
+.DrawMenuClock:
+; Small clock in the bottom-left corner (replaces the old MENU ACCOUNT box).
+	call .IsMenuClockOn
 	ret z
-	call ._DrawMenuAccount
-	decoord 0, 14
-	jp .MenuDesc
-
-._DrawMenuAccount:
-	call .IsMenuAccountOn
-	ret z
-	hlcoord 0, 13
-	lb bc, 5, 10
-	call ClearBox
-	hlcoord 0, 13
-	ld b, 3
+	call UpdateTime
+	ldh a, [hMinutes]
+	ld [wStartMenuLastClockMin], a
+	hlcoord 0, 15
+	ld b, 1
 	ld c, 8
-	jp TextboxPalette
+	call Textbox
+	ldh a, [hHours]
+	ld b, a
+	ldh a, [hMinutes]
+	ld c, a
+	decoord 1, 16
+	farcall PrintHoursMins
+	ret
 
-.IsMenuAccountOn:
+.IsMenuClockOn:
 	ld a, [wOptions2]
-	and 1 << MENU_ACCOUNT
+	and 1 << MENU_CLOCK
 	ret
 
 .DrawBugContestStatusBox:
