@@ -23,6 +23,7 @@ ObjectActionPairPointers:
 	dw SetFacingApricorn,              SetFacingApricorn
 	dw SetFacingApricornOneTone,       SetFacingApricornOneTone
 	dw SetFacingStandBGAligned,        SetFacingStandBGAligned
+	dw SetFacingPuddleSplash,          SetFacingStanding
 
 SetFacingStanding:
 	ld hl, OBJECT_FACING_STEP
@@ -418,6 +419,22 @@ SetFacingGrassShake:
 	jr z, .ok
 	inc a ; FACING_GRASS_2
 
+.ok
+	ld [hl], a
+	ret
+
+SetFacingPuddleSplash:
+	ld hl, OBJECT_STEP_FRAME
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	ld hl, OBJECT_FACING_STEP
+	add hl, bc
+	and 8 ; 60fps: was 4
+	ld a, FACING_SPLASH_1
+	jr z, .ok
+	inc a ; FACING_SPLASH_2
+	assert FACING_SPLASH_1 + 1 == FACING_SPLASH_2
 .ok
 	ld [hl], a
 	ret

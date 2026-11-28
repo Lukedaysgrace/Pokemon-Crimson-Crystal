@@ -26,8 +26,8 @@ DoAnimFrame:
 	dw .SlotsChansey
 	dw .SlotsChanseyEgg
 	dw .MailCursor
-	dw .UnusedCursor
-	dw .DummyGameCursor
+	dw .Null ; unused cursor
+	dw .Null ; old Memory cursor sequence
 	dw .PokegearArrow
 	dw .TradePokeBall
 	dw .TradeTubeBulge
@@ -404,16 +404,8 @@ DoAnimFrame:
 	ld [hl], a
 	ret
 
-.UnusedCursor
-	callfar ret_e00ed
-	ret
-
 .PokegearArrow
 	callfar AnimatePokegearModeIndicatorArrow
-	ret
-
-.DummyGameCursor
-	callfar DummyGame_InterpretJoypad_AnimateCursor
 	ret
 
 .TradePokeBall

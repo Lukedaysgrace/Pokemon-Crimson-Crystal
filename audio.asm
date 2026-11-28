@@ -251,6 +251,9 @@ INCLUDE "audio/sfx_shucks.asm"
 SECTION "Beast Triad Sound Effects", ROMX
 INCLUDE "audio/sfx_beast_triad.asm"
 
+SECTION "Puddle Sound Effects", ROMX
+INCLUDE "audio/sfx_puddle.asm"
+
 
 SECTION "Cries", ROMX
 

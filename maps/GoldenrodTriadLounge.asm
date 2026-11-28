@@ -16,7 +16,46 @@ GoldenrodTriadLounge_MapScripts:
 	db 0 ; callbacks
 
 GoldenrodTriadLoungeHostScript:
-	jumptextfaceplayer GoldenrodTriadLoungeHostText
+	faceplayer
+	opentext
+	checkitem CARD_CASE
+	iftrue .Practice
+	writetext .StarterCaseText
+	verbosegiveitem CARD_CASE
+	iffalse .Done
+	special InitializeBeastTriadCase
+	writetext .StarterCardsText
+	buttonsound
+	writetext GoldenrodTriadLoungeHostText
+	buttonsound
+.Practice:
+	writetext .PracticeText
+	yesorno
+	iffalse .Done
+	closetext
+	refreshscreen
+	special BeastTriad
+.Done:
+	closetext
+	end
+
+.StarterCaseText:
+	text "New to BEAST TRIAD?"
+	line "Here, take a"
+	cont "starter deck."
+	done
+
+.StarterCardsText:
+	text "Your five cards"
+	line "are ready to play."
+	para "Use the CARD CASE"
+	line "to edit your deck."
+	done
+
+.PracticeText:
+	text "Ready for a BEAST"
+	line "TRIAD practice?"
+	done
 
 GoldenrodTriadLoungeSuperNerdScript:
 	faceplayer
@@ -213,9 +252,8 @@ GoldenrodTriadLoungeNoCardCaseText:
 	text "You'll need a CARD"
 	line "CASE first."
 
-	para "The card table out"
-	line "in the GAME CORNER"
-	cont "hands them out."
+	para "Talk to the host"
+	line "by the door."
 	done
 
 GoldenrodTriadLoungePosterText:

@@ -197,10 +197,17 @@ LoadUsedSpritesGFX:
 	farcall LoadEmote
 	call GetMapEnvironment
 	call CheckOutdoorMap
-	ld c, EMOTE_GRASS_RUSTLE
 	jr z, .outdoor
 	ld c, EMOTE_BOULDER_DUST
+	jr .load_emote
+
 .outdoor
+; Grass rustle goes in tile $fe and puddle splash in $ff. Boulder dust
+; needs both, so Strength boulders and puddles cannot share a map.
+	ld c, EMOTE_GRASS_RUSTLE
+	farcall LoadEmote
+	ld c, EMOTE_PUDDLE_SPLASH
+.load_emote
 	farcall LoadEmote
 	ret
 

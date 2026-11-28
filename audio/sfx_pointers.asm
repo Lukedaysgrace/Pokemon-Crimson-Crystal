@@ -224,3 +224,4 @@ SFX:
 	dba Sfx_BeastTriadCaptured
 	dba Sfx_BeastTriadTake
 	dba Sfx_BeastTriadLose
+	dba Sfx_Puddle

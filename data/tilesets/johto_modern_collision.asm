@@ -154,3 +154,4 @@
 	tilecoll WALL, WALL, WALL, WALL ; 99
 	tilecoll WALL, WALL, NIGHT_DOOR, WALL ; 9a
 	tilecoll WALL, WALL, WALL, WALL ; 9b
+	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; 9c puddle on path
