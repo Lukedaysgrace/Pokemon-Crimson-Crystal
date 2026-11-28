@@ -1359,6 +1359,9 @@ Script_reloadmapafterbattle:
 	and $ff ^ BATTLERESULT_BITMASK
 	cp LOSE
 	jr nz, .notblackedout
+	; remember whether this was a trainer battle for the whiteout text
+	ld a, d
+	ld [wLostBattleScriptFlags], a
 	ld b, BANK(Script_BattleWhiteout)
 	ld hl, Script_BattleWhiteout
 	jp ScriptJump

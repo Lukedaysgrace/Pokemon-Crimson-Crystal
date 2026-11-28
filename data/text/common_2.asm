@@ -559,6 +559,22 @@ UnknownText_0x1c0a4e::
 	line "out!"
 	done
 
+_WhitedOutToTrainerText::
+	text "<PLAYER> is out of"
+	line "useable #MON!"
+
+	para "<PLAYER> paid"
+	line "¥@"
+	text_decimal hMoneyTemp, 3, 6
+	text " to the"
+	cont "winner."
+
+	para "… … … …"
+
+	para "<PLAYER> whited"
+	line "out!"
+	done
+
 UnknownText_0x1c0a77::
 	text "Yes! ITEMFINDER"
 	line "indicates there's"

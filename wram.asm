@@ -1626,9 +1626,9 @@ wWhichIndexSet:: db ; cf76
 wScrollingMenuCursorPosition:: db ; cf77
 wWindowStackSize:: db ; cf78
 
-; Last start-menu item whose MENU_ACCOUNT description box was drawn, so the box
-; is only redrawn when the highlighted item changes instead of every frame.
-wStartMenuLastDesc:: db ; cf79
+; Minute shown by the start-menu clock, so the clock is only redrawn when
+; the minute changes instead of every frame.
+wStartMenuLastClockMin:: db ; cf79
 
 	ds 7
 
@@ -1780,7 +1780,7 @@ wGBPrinterBrightness:: ; cfd0
 ;   darkest:  $7F
 	db
 wOptions2:: ; cfd1
-; bit 1: menu account off/on
+; bit 0: menu clock off/on
 	db
 	ds 2
 wOptionsEnd::
@@ -2584,7 +2584,9 @@ wScriptTextBank::
 wPriorityScriptAddr::
 wScriptTextAddr::
 	dw ; d44f
-	ds 1
+; wBattleScriptFlags of a battle the player just lost (bit 0 set = trainer),
+; kept for the whiteout script after the flags are cleared.
+wLostBattleScriptFlags:: db
 wWildEncounterCooldown:: db ; d452
 wXYComparePointer:: dw ; d453
 	ds 0 ; trimmed by 4: WRAMX bank 1 ("WRAM 1" + "Enemy Party" + "Party") had
