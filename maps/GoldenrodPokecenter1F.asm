@@ -24,7 +24,7 @@ GoldenrodPokecenter1F_GSBallSceneLeft:
 	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
 	iftrue .cancel
 	playsound SFX_EXIT_BUILDING
-	moveobject GOLDENRODPOKECENTER1F_BILL, 0, 6
+	moveobject GOLDENRODPOKECENTER1F_BILL, 0, 14
 	disappear GOLDENRODPOKECENTER1F_BILL
 	appear GOLDENRODPOKECENTER1F_BILL
 	playmusic MUSIC_SHOW_ME_AROUND
@@ -54,7 +54,7 @@ GoldenrodPokecenter1F_GSBallSceneRight:
 	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
 	iftrue .cancel
 	playsound SFX_EXIT_BUILDING
-	moveobject GOLDENRODPOKECENTER1F_BILL, 0, 6
+	moveobject GOLDENRODPOKECENTER1F_BILL, 0, 14
 	disappear GOLDENRODPOKECENTER1F_BILL
 	appear GOLDENRODPOKECENTER1F_BILL
 	playmusic MUSIC_SHOW_ME_AROUND
@@ -147,17 +147,17 @@ GoldenrodPokecenter1FFeebasSalesmanScript:
 	writetext GoldenrodPokecenter1FFeebasSalesmanSuckerText
 	waitbutton
 	closetext
-; He stands at (5, 3), so he can only have been spoken to from (4, 3),
-; (6, 3) or (5, 4). Leave by whichever route does not walk through the
-; player: down his own column first if they are on his left, otherwise
-; straight into column 4.
-	readvar VAR_XCOORD
-	ifequal 4, .LeaveDownFirst
-	applymovement GOLDENRODPOKECENTER1F_FEEBAS_SALESMAN, GoldenrodPokecenter1FFeebasSalesmanLeavesLeftFirstMovement
+; He stands at (8, 13), so he can only have been spoken to from (7, 13),
+; (9, 13), (8, 12) or (8, 14). Leave for the right door mat at (7, 15) by
+; whichever route does not walk through the player: cut left first if
+; they are below him, otherwise step down first.
+	readvar VAR_YCOORD
+	ifequal 14, .LeaveLeftFirst
+	applymovement GOLDENRODPOKECENTER1F_FEEBAS_SALESMAN, GoldenrodPokecenter1FFeebasSalesmanLeavesDownFirstMovement
 	sjump .LeaveDone
 
-.LeaveDownFirst:
-	applymovement GOLDENRODPOKECENTER1F_FEEBAS_SALESMAN, GoldenrodPokecenter1FFeebasSalesmanLeavesDownFirstMovement
+.LeaveLeftFirst:
+	applymovement GOLDENRODPOKECENTER1F_FEEBAS_SALESMAN, GoldenrodPokecenter1FFeebasSalesmanLeavesLeftFirstMovement
 
 .LeaveDone:
 	playsound SFX_EXIT_BUILDING
@@ -185,18 +185,14 @@ GoldenrodPokecenter1FFeebasSalesmanScript:
 	end
 
 GoldenrodPokecenter1FFeebasSalesmanLeavesLeftFirstMovement:
-; player is at (6, 3) or (5, 4): cut into column 4 and walk down to the door
+; player is at (8, 14): cut into column 7 and walk down to the door
 	step LEFT
-	step DOWN
-	step DOWN
 	step DOWN
 	step DOWN
 	step_end
 
 GoldenrodPokecenter1FFeebasSalesmanLeavesDownFirstMovement:
-; player is at (4, 3): stay in column 5 until past them, then cut across
-	step DOWN
-	step DOWN
+; player is at (7, 13), (9, 13) or (8, 12): step down, then across to the door
 	step DOWN
 	step LEFT
 	step DOWN
@@ -207,10 +203,16 @@ GoldenrodPokeCenter1FBillApproachPlayerAtLeftDoorwayTileMovement:
 	step RIGHT
 	step RIGHT
 	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
 	turn_head DOWN
 	step_end
 
 GoldenrodPokeCenter1FBillWalkToStairsFromLeftDoorwayTileMovement:
+	step LEFT
+	step LEFT
+	step LEFT
 	step LEFT
 	step LEFT
 	step LEFT
@@ -223,10 +225,16 @@ GoldenrodPokeCenter1FBillApproachPlayerAtRightDoorwayTileMovement:
 	step RIGHT
 	step RIGHT
 	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
 	turn_head DOWN
 	step_end
 
 GoldenrodPokeCenter1FBillWalkToStairsFromRightDoorwayTileMovement:
+	step LEFT
+	step LEFT
+	step LEFT
 	step LEFT
 	step LEFT
 	step LEFT
@@ -900,22 +908,23 @@ GoldenrodPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
 	db 4 ; warp events
-	warp_event  3,  7, GOLDENROD_CITY, 15
-	warp_event  4,  7, GOLDENROD_CITY, 15
+	warp_event  6, 15, GOLDENROD_CITY, 15
+	warp_event  7, 15, GOLDENROD_CITY, 15
 	warp_event  0,  6, POKECOM_CENTER_ADMIN_OFFICE_MOBILE, 1
-	warp_event  0,  7, POKECENTER_2F, 1
+	warp_event  0, 15, POKECENTER_2F, 1
 
 	db 2 ; coord events
 	; Keep these inside the doorway so the exit warp cannot take priority.
-	coord_event  3,  6, SCENE_DEFAULT, GoldenrodPokecenter1F_GSBallSceneLeft
-	coord_event  4,  6, SCENE_DEFAULT, GoldenrodPokecenter1F_GSBallSceneRight
+	coord_event  6, 14, SCENE_DEFAULT, GoldenrodPokecenter1F_GSBallSceneLeft
+	coord_event  7, 14, SCENE_DEFAULT, GoldenrodPokecenter1F_GSBallSceneRight
 
 	db 0 ; bg events
 
 	db 6 ; object events
-	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FNurseScript, -1
-	object_event 16,  8, SPRITE_BILL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
-	object_event  6,  1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FGameboyKidScript, -1
-	object_event  1,  4, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FLassScript, -1
-	object_event  7,  5, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FPokefanF, -1
-	object_event  5,  3, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FFeebasSalesmanScript, EVENT_GOLDENROD_POKECENTER_FEEBAS_SALESMAN_LEFT
+	object_event  7,  7, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FNurseScript, -1
+	; Bill waits off the bottom of the map until the GS Ball scene moves him in.
+	object_event  0, 24, SPRITE_BILL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event 11, 12, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FGameboyKidScript, -1
+	object_event  4, 11, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FLassScript, -1
+	object_event 27, 13, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FPokefanF, -1
+	object_event  8, 13, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FFeebasSalesmanScript, EVENT_GOLDENROD_POKECENTER_FEEBAS_SALESMAN_LEFT

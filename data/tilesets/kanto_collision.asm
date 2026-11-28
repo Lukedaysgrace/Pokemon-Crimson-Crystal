@@ -163,3 +163,5 @@
 	tilecoll FLOOR, WALL, FLOOR, FLOOR ; a2 trunk / hidden Big Root
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a3 floor around tree
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a4 Zangoose remains (event only)
+	tilecoll WALL, WALL, DOOR, DOOR ; a5 celadon dept store double doors
+	tilecoll WALL, WALL, WALL, WALL ; a6 celadon dept store sign
