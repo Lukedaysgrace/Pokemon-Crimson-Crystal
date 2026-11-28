@@ -567,7 +567,7 @@ UnknownText_0x1991cf:
 GoldenrodCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 16 ; warp events
+	db 17 ; warp events
 	warp_event 24,  7, GOLDENROD_GYM, 1
 	warp_event 29, 29, GOLDENROD_BIKE_SHOP, 1
 	warp_event 31, 21, GOLDENROD_HAPPINESS_RATER, 1
@@ -584,6 +584,7 @@ GoldenrodCity_MapEvents:
 	warp_event  9, 29, GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES, 5
 	warp_event 15, 27, GOLDENROD_POKECENTER_1F, 1
 	warp_event  8, 21, SHUCKS, 1
+	warp_event 25, 27, GOLDENROD_DEPT_STORE_1F, 2
 
 	db 0 ; coord events
 

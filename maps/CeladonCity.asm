@@ -513,7 +513,7 @@ CeladonCityTrainerTipsText:
 CeladonCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 9 ; warp events
+	db 10 ; warp events
 	warp_event  4,  9, CELADON_DEPT_STORE_1F, 1
 	warp_event 16,  9, CELADON_MANSION_1F, 1
 	warp_event 16,  3, CELADON_MANSION_1F, 3
@@ -523,6 +523,7 @@ CeladonCity_MapEvents:
 	warp_event 23, 19, CELADON_GAME_CORNER_PRIZE_ROOM, 1
 	warp_event 10, 29, CELADON_GYM, 1
 	warp_event 25, 29, CELADON_CAFE, 1
+	warp_event  5,  9, CELADON_DEPT_STORE_1F, 2
 
 	db 4 ; coord events
 	coord_event 10, 29, -1, CeladonCityCrystalCapeCallScript
