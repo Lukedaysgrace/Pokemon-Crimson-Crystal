@@ -65,6 +65,7 @@
 	const map_text_scroll_off     ; 2c
 	const map_stop_script         ; 2d
 	const map_weather             ; 2e
+	const map_update_skier_objects ; 2f
 map_end EQU -1
 
 ; callback types

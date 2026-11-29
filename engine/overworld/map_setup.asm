@@ -97,6 +97,7 @@ MapSetupCommands:
 	dba DontScrollText ; 2c
 	dba ReturnFromMapSetupScript ; 2d
 	dba _SetCurrentWeather ; 2e
+	dba UpdateSkierMapObjects ; 2f
 
 DontScrollText:
 	xor a
@@ -119,6 +120,49 @@ LoadObjectsRunCallback_02:
 	farcall LoadObjectMasks
 	farcall InitializeVisibleSprites
 	ret
+
+UpdateSkierMapObjects:
+	; Continue normally keeps saved NPCs. Refresh the tables for saves made
+	; before the goggles moved so old objects cannot run outdated scripts.
+	ld a, [wMapGroup]
+	cp GROUP_MAHOGANY_TOWN
+	jr nz, .CheckRoute32
+	ld a, [wMapNumber]
+	cp MAP_MAHOGANY_TOWN
+	jr z, .Mahogany
+	cp MAP_ROUTE_42
+	ret nz
+	ld a, [wMap8ObjectSprite]
+	cp SPRITE_SKIER_NEW
+	jr nz, .Reload
+	ld a, [wMap8ObjectColor]
+	cp PAL_NPC_PURPLE << 4 | OBJECTTYPE_SCRIPT
+	ret z
+	jr .Reload
+.Mahogany:
+	ld a, [wMap14ObjectSprite]
+	cp SPRITE_SNOW_BURST
+	jr nz, .Reload
+	ld hl, wMap11ObjectScript
+	ld a, [hli]
+	cp LOW(MahoganyTownGogglesScript)
+	jr nz, .Reload
+	ld a, [hl]
+	cp HIGH(MahoganyTownGogglesScript)
+	ret z
+	jr .Reload
+.CheckRoute32:
+	cp GROUP_ROUTE_32
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_ROUTE_32
+	ret nz
+	ld a, [wMap15ObjectSprite]
+	and a
+	ret z
+.Reload:
+	farcall LoadMapAttributes
+	jr LoadObjectsRunCallback_02
 
 ; unused
 	ret

@@ -17,7 +17,7 @@ Answer No to reach the clerk's previous stock choices.
 | Shop | New stock |
 | --- | --- |
 | Goldenrod Department Store 3F | Covert Cloak, Clear Amulet, Metronome, Heavy-Duty Boots, Red Card, Eject Button, Power Herb |
-| Goldenrod Department Store 4F | White Herb, Black Sludge, Light Clay, Throat Spray, Punching Glove, Quick Powder, Safety Goggles |
+| Goldenrod Department Store 4F | White Herb, Black Sludge, Light Clay, Throat Spray, Punching Glove, Quick Powder |
 | Celadon Department Store 4F | Big Root, Blunder Policy, Gold Berry, Custap Berry, Salac Berry |
 
 Some item names are abbreviated to fit the game's 12-character item-name limit.
@@ -41,7 +41,7 @@ already names the move.
 | Throat Spray | A successfully used sound move consumes it and raises Special Attack by one stage. |
 | Punching Glove | Boosts punching moves by 10% and removes their contact. |
 | Quick Powder | Doubles **original Ditto's** effective Speed, including after Transform. This intentionally follows this game's Gen II-style Metal Powder identity rule, as requested. |
-| Safety Goggles | Blocks powder/spore moves, Effect Spore, and sandstorm/hail damage. |
+| Safe Goggles | Blocks powder/spore moves, Effect Spore, and sandstorm/hail damage. |
 | Big Root | Multiplies HP received from draining moves and Leech Seed by 1.3, rounded down. |
 | Blunder Policy | An accuracy-roll miss consumes it and sharply raises Speed after the miss text, before Jump Kick crash damage. Protect, type immunity, OHKO misses and later Triple Kick/Axel misses do not trigger it. |
 | Gold Berry | At half HP or lower, consumes itself and restores 1/4 max HP. Ripen doubles restoration. Also usable from the Bag. |

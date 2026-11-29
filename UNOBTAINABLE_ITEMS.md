@@ -1,6 +1,6 @@
 # Unplaced items (no player source yet)
 
-These eight implemented items currently have no player acquisition route:
+These implemented items currently have no player acquisition route:
 
 | Constant | Item |
 | --- | --- |
@@ -11,7 +11,6 @@ These eight implemented items currently have no player acquisition route:
 | LIGHT_CLAY | Light Clay |
 | METRONOME_ITEM | Metronome |
 | PUNCHING_GLOVE | Punching Glove |
-| SAFETY_GOGGLES | Safety Goggles |
 
 Custap Berry, Salac Berry, Black Sludge, BrightPowder, Red Card, Heavy-Duty
 Boots, Blunder Policy and Eject Button were removed at the user's request.

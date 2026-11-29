@@ -296,7 +296,7 @@ ItemNames::
 	db "THROAT SPRAY@"
 	db "PUNCH GLOVE@"
 	db "QUICK POWDER@"
-	db "SAFETY GOGGL@"
+	db "SAFE GOGGLES@"
 	db "BIG ROOT@"
 	db "?@" ; retired $012c
 	db "?@" ; retired $012d

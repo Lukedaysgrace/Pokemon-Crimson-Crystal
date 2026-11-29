@@ -170,8 +170,10 @@ OverworldSprites:
 	overworld_sprite ShuckleSignSpriteGFX, 4, STILL_SPRITE, PAL_OW_ROCK
 	overworld_sprite DuelistSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
 
-GamblerSpriteData:
+ExtendedNPCSprites:
 	overworld_sprite GamblerSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BROWN
-
-HostessDanceSpriteData:
 	overworld_sprite HostessDanceSpriteGFX, 12, STANDING_SPRITE, PAL_OW_BLUE
+	overworld_sprite SkierCrashSpriteGFX, 4, STILL_SPRITE, PAL_OW_RED
+	overworld_sprite SkierWalkSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
+	overworld_sprite SnowBurstSpriteGFX, 12, STANDING_SPRITE, PAL_OW_SILVER
+	assert @ - ExtendedNPCSprites == (SPRITE_EXTENDED_NPC_END - SPRITE_GAMBLER) * NUM_SPRITEDATA_FIELDS
