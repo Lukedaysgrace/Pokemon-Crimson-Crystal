@@ -1202,6 +1202,18 @@ PortraitTexts:
 ; MahoganyTown
 	dba MahoganyGymSignText
 	db 0
+	dba MahoganySkierAngryText
+	db 0
+	dba MahoganySkierGoodbyeText
+	db 0
+	dba MahoganySkierHeyText
+	db 0
+	dba MahoganySkierOwwText
+	db 0
+	dba MahoganySkierThanksText
+	db 0
+	dba MahoganySkierTookGogglesText
+	db 0
 	dba MahoganyTownDragonText
 	db 0
 	dba MahoganyTownFisherText

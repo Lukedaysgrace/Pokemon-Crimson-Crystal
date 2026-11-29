@@ -212,5 +212,7 @@
 	tilecoll WATER, WATER, WATER, WATER ; d3
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; d4
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; d5
-	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; d6 puddle on path
-	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; d7 puddle on grass: Lake of Rage only (needs its red-slot palette)
+	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; d6
+	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; d7
+	tilecoll WALL, FLOOR, WALL, FLOOR ; d8
+	tilecoll FLOOR, WALL, FLOOR, WALL ; d9

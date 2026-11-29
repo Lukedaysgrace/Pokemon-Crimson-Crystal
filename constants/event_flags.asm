@@ -323,7 +323,7 @@
 	; Held-item pickups and Kimono challenge reuse spare bits, preserving saves.
 	const EVENT_BURNED_TOWER_1F_CLEAR_AMULET ; formerly EVENT_130
 	const EVENT_MOUNT_MORTAR_1F_INSIDE_PUNCHING_GLOVE
-	const EVENT_ROUTE_32_SAFETY_GOGGLES
+	const EVENT_ROUTE_32_SAFETY_GOGGLES ; retired pickup, retained for existing saves
 	const EVENT_VIRIDIAN_FOREST_HIDDEN_BIG_ROOT
 	const EVENT_KIMONO_CHALLENGE_STARTED
 	const EVENT_KIMONO_CHALLENGE_FAILED
@@ -341,11 +341,11 @@
 	const EVENT_GOT_DUBIOUS_DISC ; formerly EVENT_140; preserve save layout
 	const EVENT_CELADON_GAME_CORNER_SECRET_DOOR_OPEN ; reused unused EVENT_141; preserve save layout
 	const EVENT_SHUCKS_GAMBLER_ESCORTED ; reused unused EVENT_142; preserve save layout
-	const EVENT_143
-	const EVENT_144
-	const EVENT_145
-	const EVENT_146
-	const EVENT_147
+	const EVENT_MAHOGANY_SKIER_CRASHED
+	const EVENT_MAHOGANY_SKIER_LEFT
+	const EVENT_MAHOGANY_GOGGLES_PICKED_UP
+	const EVENT_MAHOGANY_SKIER_TOOK_GOGGLES
+	const EVENT_ROUTE_42_SKIER_SOLD_GOGGLES
 	const EVENT_148
 	const EVENT_149
 	const EVENT_14A

@@ -115,7 +115,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 | [Quick Claw](#quick_claw) | Gift / reward, Trainer item, Wild Pokémon |
 | [Quick Powder](#quick_powder) | Wild Pokémon |
 | [Rocky Helmet](#rocky_helmet) | Battle Tower prize, Gift / reward, Trainer item |
-| [Safety Goggl](#safety_goggles) | Unavailable |
+| [Safe Goggles](#safety_goggles) | Ground pickup, One-time purchase |
 | [Scope Lens](#scope_lens) | Gift / reward, Mystery Gift, Trainer item |
 | [Sharp Beak](#sharp_beak) | Gift / reward, Trainer item, Wild Pokémon |
 | [Silverpowder](#silverpowder) | Wild Pokémon |
@@ -1418,9 +1418,12 @@ Unavailable.
 | Violet Gym | **Trainer item** — Leader Falkner: Skarmory Lv. 75. One-time gym rematch after defeating Red. |
 
 <a id="safety_goggles"></a>
-## Safety Goggl
+## Safe Goggles
 
-Unavailable.
+| Location | How to obtain |
+| --- | --- |
+| Mahogany Town | **Ground pickup** — Trigger the skier crash at (4, 6) or (4, 7). Check on the skier before picking up the goggles at (7, 7). |
+| Route 42 | **One-time purchase** — If you picked the goggles up first, the skier takes them back. She sells them for ¥5,000 at (50, 6). |
 
 <a id="scope_lens"></a>
 ## Scope Lens

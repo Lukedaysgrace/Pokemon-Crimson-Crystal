@@ -614,17 +614,18 @@ LakeOfRageGroupSprites:
 	db SPRITE_POKE_BALL
 
 MahoganyGroupSprites:
-	db SPRITE_SUICUNE
-	db SPRITE_APRICORN ; Route 42 apricorns (was unused SILVER_TROPHY filler)
-	db SPRITE_FAMICOM
-	db SPRITE_POKEDEX
-	db SPRITE_SKIER_NEW ; was SPRITE_WILL (unused filler) - for Route 44 Skier
+	; Keep the moving skier poses early for the town cutscene.
+	db SPRITE_SKIER_NEW
+	db SPRITE_SKIER_WALK
+	db SPRITE_SKIER_CRASH
+	db SPRITE_SNOW_BURST
+	db SPRITE_APRICORN
 	db SPRITE_HIKER
-	db SPRITE_FAT_GUY ; non-trainer NPCs (was indoor-only NURSE)
-	db SPRITE_SNOWBOARDER_NEW ; was SPRITE_OLD_LINK_RECEPTIONIST (unused filler) - for Route 44 Boarder
+	db SPRITE_FAT_GUY
+	db SPRITE_SNOWBOARDER_NEW
 	db SPRITE_ENTEI
 	db SPRITE_LANCE
-	db SPRITE_SUDOWOODO
+	db SPRITE_NONE
 	db SPRITE_DRAGON
 	db SPRITE_GRAMPS
 	db SPRITE_PSYCHIC

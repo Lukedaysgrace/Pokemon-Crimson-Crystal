@@ -245,6 +245,10 @@ SPRITE_POKEMON EQU const_value
 	const SPRITE_SHUCKLE        ; e9; resumes the SpriteMons table after Day-Care
 	const SPRITE_GAMBLER        ; ea; extended NPC ID
 	const SPRITE_HOSTESS_DANCE  ; eb; extended NPC ID
+	const SPRITE_SKIER_CRASH
+	const SPRITE_SKIER_WALK
+	const SPRITE_SNOW_BURST
+SPRITE_EXTENDED_NPC_END EQU const_value
 	assert const_value <= $f0, "Overworld sprites overlap variable sprite IDs"
 
 ; wVariableSprites indexes (see wram.asm)

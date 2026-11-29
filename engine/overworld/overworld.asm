@@ -246,14 +246,13 @@ GetSprite:
 	ret
 
 GetNPCSpriteData:
-	ld hl, GamblerSpriteData
-	cp SPRITE_GAMBLER
-	ret z
-	ld hl, HostessDanceSpriteData
-	cp SPRITE_HOSTESS_DANCE
-	ret z
+	sub SPRITE_GAMBLER
+	ld hl, ExtendedNPCSprites
+	cp SPRITE_EXTENDED_NPC_END - SPRITE_GAMBLER
+	jr c, .index
+	add SPRITE_GAMBLER - 1
 	ld hl, OverworldSprites
-	dec a
+.index
 	ld c, a
 	ld b, 0
 	ld a, NUM_SPRITEDATA_FIELDS
@@ -354,9 +353,10 @@ GetMonSprite:
 ; Return carry if a monster sprite was loaded.
 
 	cp SPRITE_GAMBLER
-	jr z, .Normal
-	cp SPRITE_HOSTESS_DANCE
-	jr z, .Normal
+	jr c, .CheckPokemon
+	cp SPRITE_EXTENDED_NPC_END
+	jr c, .Normal
+.CheckPokemon:
 	cp SPRITE_POKEMON
 	jr c, .Normal
 	cp SPRITE_DAY_CARE_MON_1
@@ -445,9 +445,10 @@ _DoesSpriteHaveFacings::
 ; Carry skips the second sprite table for still/big sprites.
 	call ResolveVariableSprite
 	cp SPRITE_GAMBLER
-	jr z, .npc
-	cp SPRITE_HOSTESS_DANCE
-	jr z, .npc
+	jr c, .check_pokemon
+	cp SPRITE_EXTENDED_NPC_END
+	jr c, .npc
+.check_pokemon
 	cp SPRITE_POKEMON
 	jr nc, .only_down
 
@@ -479,9 +480,10 @@ GetOverworldSpriteType::
 ; caller's object/graphics pointers. SpriteMons use two-frame icon animation.
 	call ResolveVariableSprite
 	cp SPRITE_GAMBLER
-	jr z, .npc
-	cp SPRITE_HOSTESS_DANCE
-	jr z, .npc
+	jr c, .check_pokemon
+	cp SPRITE_EXTENDED_NPC_END
+	jr c, .npc
+.check_pokemon
 	cp SPRITE_POKEMON
 	jr c, .npc
 	ld a, MON_ICON_SPRITE

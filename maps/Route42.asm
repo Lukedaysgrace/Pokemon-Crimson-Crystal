@@ -1,3 +1,6 @@
+ROUTE42_SAFETY_GOGGLES_PRICE EQU 5000
+EVENT_ROUTE42_SKIER_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
+
 	object_const_def ; object_event constants
 	const ROUTE42_FISHER
 	const ROUTE42_POKEFAN_M
@@ -6,6 +9,7 @@
 	const ROUTE42_APRICORN1
 	const ROUTE42_APRICORN2
 	const ROUTE42_APRICORN3
+	const ROUTE42_SKIER
 
 Route42_MapScripts:
 	db 2 ; scene scripts
@@ -13,7 +17,7 @@ Route42_MapScripts:
 	scene_script .DummyScene1 ; SCENE_ROUTE42_SUICUNE
 
 	db 1 ; callbacks
-	callback MAPCALLBACK_OBJECTS, .Apricorns
+	callback MAPCALLBACK_OBJECTS, .Objects
 
 .DummyScene0:
 	end
@@ -21,6 +25,10 @@ Route42_MapScripts:
 .DummyScene1:
 	end
 
+.Objects:
+	checkevent EVENT_MAHOGANY_SKIER_TOOK_GOGGLES
+	iftrue .Apricorns
+	disappear ROUTE42_SKIER
 .Apricorns:
 ; Picked apricorns stay gone until the trees regrow the next day.
 	setval FRUITTREE_ROUTE_42_1
@@ -39,6 +47,40 @@ Route42_MapScripts:
 	disappear ROUTE42_APRICORN3
 .ApricornsDone:
 	return
+
+Route42SkierScript:
+	faceplayer
+	opentext
+	checkevent EVENT_ROUTE_42_SKIER_SOLD_GOGGLES
+	iftrue .Sold
+	writetext Route42SkierOfferText
+	special PlaceMoneyTopRight
+	yesorno
+	iffalse .Refused
+	checkmoney YOUR_MONEY, ROUTE42_SAFETY_GOGGLES_PRICE
+	ifequal HAVE_LESS, .NotEnoughMoney
+	giveitem SAFETY_GOGGLES
+	iffalse .BagFull
+	takemoney YOUR_MONEY, ROUTE42_SAFETY_GOGGLES_PRICE
+	setevent EVENT_ROUTE_42_SKIER_SOLD_GOGGLES
+	special PlaceMoneyTopRight
+	playsound SFX_TRANSACTION
+.Sold:
+	writetext Route42SkierSoldText
+	sjump .Done
+.Refused:
+	writetext Route42SkierRefusedText
+	sjump .Done
+.NotEnoughMoney:
+	writetext Route42SkierNotEnoughMoneyText
+.Done:
+	waitbutton
+	closetext
+	end
+.BagFull:
+	pocketisfull
+	closetext
+	end
 
 Route42SuicuneScript:
 	showemote EMOTE_SHOCK, PLAYER, 15
@@ -370,6 +412,36 @@ Route42Sign2Text:
 	line "MAHOGANY TOWN"
 	done
 
+Route42SkierOfferText:
+	text "What do you want?"
+	line "Still after my"
+	cont "goggles?"
+
+	para "If you want them"
+	line "so bad it'll cost"
+	cont "you ¥5000."
+	done
+
+Route42SkierSoldText:
+	text "Thanks, I guess…"
+
+	para "I didn't really"
+	line "like them anyways,"
+	cont "but a deal's a"
+	cont "deal."
+	done
+
+Route42SkierRefusedText:
+	text "Why did you even"
+	line "come to talk to"
+	cont "me?"
+	done
+
+Route42SkierNotEnoughMoneyText:
+	text "You don't have"
+	line "enough money."
+	done
+
 Route42_MapEvents:
 	db 0, 0 ; filler
 
@@ -396,7 +468,7 @@ Route42_MapEvents:
 	bg_event 28, 16, BGEVENT_READ, Route42FruitTree2
 	bg_event 29, 16, BGEVENT_READ, Route42FruitTree3
 
-	db 7 ; object events
+	db 8 ; object events
 	object_event 40, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherTully, -1
 	object_event 51,  9, SPRITE_HIKER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerBenjamin, -1
 	object_event 47,  8, SPRITE_POKEMANIAC_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacShane, -1
@@ -404,3 +476,4 @@ Route42_MapEvents:
 	object_event 27, 16, SPRITE_APRICORN, SPRITEMOVEDATA_APRICORN, 0, 0, -1, -1, PAL_NPC_APRICORN, OBJECTTYPE_SCRIPT, 0, Route42FruitTree1, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	object_event 28, 16, SPRITE_APRICORN, SPRITEMOVEDATA_APRICORN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route42FruitTree2, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
 	object_event 29, 16, SPRITE_APRICORN, SPRITEMOVEDATA_APRICORN_ONE_TONE, 0, 0, -1, -1, PAL_NPC_APRICORN, OBJECTTYPE_SCRIPT, 0, Route42FruitTree3, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_4
+	object_event 50,  6, SPRITE_SKIER_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, Route42SkierScript, EVENT_ROUTE42_SKIER_HIDDEN

@@ -295,6 +295,14 @@ HostessDanceSpriteGFX::      INCBIN "gfx/sprites/hostess_dance.2bpp"
 HostessDanceSpriteGFXEnd::
 assert HostessDanceSpriteGFXEnd - HostessDanceSpriteGFX == 12 * 16
 
+SECTION "Mahogany Skier Sprites", ROMX
+SkierCrashSpriteGFX:: INCBIN "gfx/sprites/skier_crash.2bpp"
+SkierWalkSpriteGFX::  INCBIN "gfx/sprites/skier_walk.2bpp"
+SnowBurstSpriteGFX::  INCBIN "gfx/sprites/snow_burst.2bpp"
+	assert SkierWalkSpriteGFX - SkierCrashSpriteGFX == 4 * 16
+	assert SnowBurstSpriteGFX - SkierWalkSpriteGFX == 24 * 16
+	assert @ - SnowBurstSpriteGFX == 12 * 16
+
 SECTION "Sleeping Rocket Sprite", ROMX
 RocketAsleepSpriteGFX::       INCBIN "gfx/sprites/rocket_asleep.2bpp"
 RocketAsleepSpriteGFXEnd::
