@@ -50,7 +50,7 @@ Tileset0Anim:
 TilesetJohtoModernAnim:
 	dw vTiles2 tile $14, AnimateWaterTile
 	dw NULL,  AnimateShucksNeonSign
-	dw NULL,  WaitTileAnimation
+	dw NULL,  AnimateGameCornerMarquee
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
@@ -67,7 +67,7 @@ TilesetKantoAnim:
 	; Ocean rows still on screen after walking from Route 19 into Fuchsia
 	; turn calm too (engine/tilesets/ocean_water.asm).
 	dw OCEAN_ANIM_CALM, OceanWaterAnimTrampoline
-	dw NULL,  WaitTileAnimation
+	dw NULL,  AnimateGameCornerMarquee
 	dw ViridianForestTreeLeft2, AnimateViridianForestTree
 	dw NULL,  AnimateFlowerTile
 	dw ViridianForestTreeRight2, AnimateViridianForestTree
@@ -801,6 +801,35 @@ endr
 
 ShucksNeonSignOff:
 INCLUDE "gfx/overworld/shuckle_sign_blink.pal"
+
+AnimateGameCornerMarquee:
+; Chase lights on the Goldenrod and Celadon Game Corner signs. The marquee
+; tile ($6e) is shared by johto_modern and kanto and unused by anything else
+; in either tileset, so this just swaps its two frames like the flowers do.
+
+; Save sp in bc (see WriteTile).
+	ld hl, sp+0
+	ld b, h
+	ld c, l
+
+	ld a, [wTileAnimationTimer]
+	and %10 ; frame 0 or 1, alternating every other step
+	add a
+	add a
+	add a ; 0 or 1 tiles
+	ld e, a
+	ld d, 0
+	ld hl, GameCornerMarqueeFrames
+	add hl, de
+	ld sp, hl
+
+	ld hl, vTiles2 tile $6e
+
+	jp WriteTile
+
+GameCornerMarqueeFrames:
+	INCBIN "gfx/tilesets/game_corner_marquee/1.2bpp"
+	INCBIN "gfx/tilesets/game_corner_marquee/2.2bpp"
 
 AnimateFlowerTile:
 ; No parameters.

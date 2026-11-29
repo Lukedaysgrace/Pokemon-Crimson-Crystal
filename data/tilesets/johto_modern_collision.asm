@@ -157,3 +157,6 @@
 	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; 9c puddle on path
 	tilecoll WALL, WALL, WALL, WALL ; 9d goldenrod dept store sign
 	tilecoll WALL, WALL, DOOR, DOOR ; 9e goldenrod dept store double doors
+	tilecoll WALL, WALL, WALL, WALL ; 9f game corner neon facade
+	tilecoll WALL, WALL, DOOR, WALL ; a0 game corner neon facade
+	tilecoll WALL, WALL, WALL, WALL ; a1 game corner neon facade
