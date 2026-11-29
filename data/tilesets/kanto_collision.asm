@@ -165,3 +165,8 @@
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a4 Zangoose remains (event only)
 	tilecoll WALL, WALL, DOOR, DOOR ; a5 celadon dept store double doors
 	tilecoll WALL, WALL, WALL, WALL ; a6 celadon dept store sign
+	tilecoll WALL, WALL, WALL, WALL ; a7 game corner neon facade
+	tilecoll WALL, WALL, DOOR, WALL ; a8 game corner neon facade
+	tilecoll WALL, WALL, WALL, WALL ; a9 game corner neon facade
+	tilecoll WALL, WALL, WALL, DOOR ; aa celadon prize room neon facade
+	tilecoll WALL, WALL, WALL, WALL ; ab celadon prize room neon facade
