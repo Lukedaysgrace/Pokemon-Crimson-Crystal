@@ -9,6 +9,7 @@
 	const ECRUTEAKCITY_EUSINE
 	const ECRUTEAKCITY_WELL_GRANNY
 	const ECRUTEAKCITY_JIRACHI
+	const ECRUTEAKCITY_SWEEPY
 
 EcruteakCity_MapScripts:
 	db 0 ; scene scripts
@@ -95,6 +96,9 @@ EcruteakCityGramps2Script:
 
 EcruteakCityGramps3Script:
 	jumptextfaceplayer EcruteakCityGramps3Text
+
+EcruteakCitySweepyScript:
+	jumptext EcruteakCitySweepyText
 
 EcruteakCityLass1Script:
 	jumptextfaceplayer EcruteakCityLass1Text
@@ -762,6 +766,17 @@ EcruteakCityWellGrannyAfterText:
 	cont "to you."
 	done
 
+EcruteakCitySweepyText:
+	text "Don't mind me"
+	line "deary, just"
+	cont "keeping the"
+	cont "entrance clean for"
+	cont "the girls so they"
+	cont "don't get their"
+	cont "dresses too dirty"
+	cont "when they leave."
+	done
+
 EcruteakCity_MapEvents:
 	db 0, 0 ; filler
 
@@ -796,7 +811,7 @@ EcruteakCity_MapEvents:
 	bg_event 23, 14, BGEVENT_ITEM, EcruteakCityHiddenHyperPotion
 	bg_event 25,  8, BGEVENT_READ, EcruteakCityWishingWell
 
-	db 10 ; object events
+	db 11 ; object events
 	object_event 18, 15, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps1Script, -1
 	object_event 20, 21, SPRITE_GRAMPS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps2Script, -1
 	object_event 21, 29, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, EcruteakCityLass1Script, -1
@@ -807,3 +822,4 @@ EcruteakCity_MapEvents:
 	object_event 31,  5, SPRITE_MYSTICALMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, EcruteakCityEusineScript, EVENT_ECRUTEAK_CITY_EUSINE
 	object_event 24,  8, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityWellGrannyScript, EVENT_GOT_WISHING_STAR
 	object_event 25,  8, SPRITE_JIRACHI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ECRUTEAK_WELL_JIRACHI
+	object_event 22, 22, SPRITE_SWEEPY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCitySweepyScript, -1

@@ -459,7 +459,7 @@ EcruteakGroupSprites:
 	db SPRITE_WILL
 	db SPRITE_KAREN
 	db SPRITE_MYSTICALMAN ; Ecruteak City Eusine event (was unused outdoor NURSE)
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_SWEEPY ; Dance Theatre entrance
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO

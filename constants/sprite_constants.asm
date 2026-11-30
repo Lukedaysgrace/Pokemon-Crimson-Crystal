@@ -142,7 +142,7 @@ SPRITE_FOSSIL EQU SPRITE_PAPER ; reuse the otherwise-unused paper sprite slot
 	const SPRITE_SUICUNE_NPC ; 8b
 	const SPRITE_MEW ; 8c
 	const SPRITE_FINIZEN ; 8d
-	const SPRITE_THUG ; 8e
+	const SPRITE_SWEEPY ; 8e (formerly the unused Thug sprite)
 	const SPRITE_SCHOOL_GIRL ; 8f
 	const SPRITE_FAT_GUY ; 90
 	const SPRITE_BURGLAR ; 91
@@ -248,6 +248,7 @@ SPRITE_POKEMON EQU const_value
 	const SPRITE_SKIER_CRASH
 	const SPRITE_SKIER_WALK
 	const SPRITE_SNOW_BURST
+	const SPRITE_NURSE_CHANSEY
 SPRITE_EXTENDED_NPC_END EQU const_value
 	assert const_value <= $f0, "Overworld sprites overlap variable sprite IDs"
 
