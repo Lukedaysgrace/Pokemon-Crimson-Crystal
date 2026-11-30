@@ -17,8 +17,8 @@ GoldenrodPokecenter1F_MapScripts:
 GoldenrodPokecenter1FNurseScript:
 	jumpstd pokecenternurse
 
-GoldenrodPokecenter1FBlisseyScript:
-	jumpstd pokecenterblissey
+GoldenrodPokecenter1FChanseyScript:
+	jumpstd pokecenterchansey
 
 GoldenrodPokecenter1F_GSBallSceneLeft:
 	; Unlock immediately after the battle, before the Dragon's Den ceremony.
@@ -931,4 +931,4 @@ GoldenrodPokecenter1F_MapEvents:
 	object_event  4, 11, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FLassScript, -1
 	object_event 27, 13, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FPokefanF, -1
 	object_event  8, 13, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FFeebasSalesmanScript, EVENT_GOLDENROD_POKECENTER_FEEBAS_SALESMAN_LEFT
-	object_event  8,  7, SPRITE_BLISSEY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FBlisseyScript, -1
+	object_event  8,  7, SPRITE_NURSE_CHANSEY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FChanseyScript, -1

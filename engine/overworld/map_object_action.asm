@@ -321,6 +321,12 @@ SetFacingSnorlaxStill:
 	ret
 
 SetFacingBounce:
+	ld hl, OBJECT_SPRITE
+	add hl, bc
+	ld a, [hl]
+	cp SPRITE_SWEEPY
+	jr z, .sweeping
+
 	ld hl, OBJECT_STEP_FRAME
 	add hl, bc
 	ld a, [hl]
@@ -328,11 +334,14 @@ SetFacingBounce:
 	and %00011111 ; 60fps: was %00001111
 	ld [hl], a
 	and %00010000 ; 60fps: was %00001000
-	jr z, SetFacingFreezeBounce
-	ld hl, OBJECT_FACING_STEP
+	jr SetFacingBounceFrame
+
+.sweeping
+	ld hl, OBJECT_STEP_FRAME
 	add hl, bc
-	ld [hl], FACING_STEP_UP_0
-	ret
+	inc [hl]
+	bit 5, [hl] ; hold each sweeping pose for 32 updates
+	jr SetFacingBounceFrame
 
 SetFacingSlowBounce:
 	ld hl, OBJECT_STEP_FRAME
@@ -341,6 +350,7 @@ SetFacingSlowBounce:
 	inc a
 	ld [hl], a
 	and %10000000 ; 60fps: was %01000000
+SetFacingBounceFrame:
 	jr z, SetFacingFreezeBounce
 	ld hl, OBJECT_FACING_STEP
 	add hl, bc

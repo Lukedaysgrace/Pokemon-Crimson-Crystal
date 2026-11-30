@@ -10,8 +10,8 @@ SilverCavePokecenter1F_MapScripts:
 SilverCavePokecenter1FNurseScript:
 	jumpstd pokecenternurse
 
-SilverCavePokecenter1FBlisseyScript:
-	jumpstd pokecenterblissey
+SilverCavePokecenter1FChanseyScript:
+	jumpstd pokecenterchansey
 
 SilverCavePokecenter1FGrannyScript:
 	jumptextfaceplayer SilverCavePokecenter1FGrannyText
@@ -45,4 +45,4 @@ SilverCavePokecenter1F_MapEvents:
 	db 3 ; object events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FNurseScript, -1
 	object_event  1,  5, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 2, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FGrannyScript, -1
-	object_event  4,  1, SPRITE_BLISSEY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FBlisseyScript, -1
+	object_event  4,  1, SPRITE_NURSE_CHANSEY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FChanseyScript, -1

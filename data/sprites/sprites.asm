@@ -148,7 +148,7 @@ OverworldSprites:
 	overworld_sprite SuicuneSpriteGFX, 4, STILL_SPRITE, PAL_OW_BLUE ; SPRITE_SUICUNE_NPC
 	overworld_sprite MewSpriteGFX, 12, WALKING_SPRITE, PAL_OW_PINK ; SPRITE_MEW
 	overworld_sprite FinizenNPCSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE ; SPRITE_FINIZEN
-	overworld_sprite ThugSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE ; SPRITE_THUG
+	overworld_sprite SweepySpriteGFX, 8, MON_ICON_SPRITE, PAL_OW_BROWN
 	overworld_sprite SchoolGirlSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE ; SPRITE_SCHOOL_GIRL
 	overworld_sprite FatGuySpriteGFX, 12, WALKING_SPRITE, PAL_OW_PURPLE ; SPRITE_FAT_GUY
 	overworld_sprite BurglarSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE ; SPRITE_BURGLAR
@@ -176,4 +176,5 @@ ExtendedNPCSprites:
 	overworld_sprite SkierCrashSpriteGFX, 4, STILL_SPRITE, PAL_OW_RED
 	overworld_sprite SkierWalkSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite SnowBurstSpriteGFX, 12, STANDING_SPRITE, PAL_OW_SILVER
+	overworld_sprite NurseChanseySpriteGFX, 12, STANDING_SPRITE, PAL_OW_RED
 	assert @ - ExtendedNPCSprites == (SPRITE_EXTENDED_NPC_END - SPRITE_GAMBLER) * NUM_SPRITEDATA_FIELDS

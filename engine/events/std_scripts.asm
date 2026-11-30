@@ -52,7 +52,7 @@ StdScripts::
 	dba PCScript
 	dba GameCornerCoinVendorScript
 	dba HappinessCheckScript
-	dba PokecenterBlisseyScript
+	dba PokecenterChanseyScript
 
 PokecenterNurseScript:
 ; EVENT_WELCOMED_TO_POKECOM_CENTER is never set
@@ -1960,15 +1960,14 @@ Movement_ContestResults_WalkAfterWarp:
 	turn_head UP
 	step_end
 
-PokecenterBlisseyScript:
-; The Blissey beside every Pokemon Center nurse (talked to across the counter).
+PokecenterChanseyScript:
 	opentext
 	writetext .Text
-	cry BLISSEY
+	cry CHANSEY
 	waitbutton
 	closetext
 	end
 
 .Text:
-	text "BLISSEY: Bliisii!"
+	text "CHANSEY: Chansey!"
 	done

@@ -191,7 +191,8 @@ BattleGirlSpriteGFX::          INCBIN "gfx/sprites/battle_girl.2bpp"
 TamerSpriteGFX::               INCBIN "gfx/sprites/tamer.2bpp"
 MewSpriteGFX::                 INCBIN "gfx/sprites/mew.2bpp"
 FinizenNPCSpriteGFX::          INCBIN "gfx/sprites/finizen.2bpp"
-ThugSpriteGFX::                INCBIN "gfx/sprites/thug.2bpp"
+SweepySpriteGFX::              INCBIN "gfx/sprites/sweepy.2bpp"
+assert @ - SweepySpriteGFX == 8 * 16
 SchoolGirlSpriteGFX::          INCBIN "gfx/sprites/school_girl.2bpp"
 FatGuySpriteGFX::              INCBIN "gfx/sprites/fat_guy.2bpp"
 BurglarSpriteGFX::             INCBIN "gfx/sprites/burglar.2bpp"
@@ -328,3 +329,8 @@ SECTION "Duelist Walking Sprite", ROMX
 DuelistSpriteGFX:: INCBIN "gfx/sprites/duelistow.2bpp"
 DuelistSpriteGFXEnd::
 assert DuelistSpriteGFXEnd - DuelistSpriteGFX == 24 * 16
+
+SECTION "Nurse Chansey Sprite", ROMX
+NurseChanseySpriteGFX:: INCBIN "gfx/sprites/nurse_chansey.2bpp"
+NurseChanseySpriteGFXEnd::
+assert NurseChanseySpriteGFXEnd - NurseChanseySpriteGFX == 12 * 16

@@ -41,7 +41,6 @@ StartMenu::
 	call .SetUpMenuItems
 	ld a, [wBattleMenuCursorBuffer]
 	ld [wMenuCursorBuffer], a
-	call .DrawMenuClock
 	call DrawVariableLengthMenuBox
 	call .DrawBugContestStatusBox
 	call .DrawSafariStatusBox
@@ -112,8 +111,8 @@ StartMenu::
 ; Return carry on exit, and no-carry on selection.
 	xor a
 	ldh [hBGMapMode], a
-	; Draw the clock before SetUpMenu so it is on screen from the first
-	; background transfer instead of flashing empty.
+	; The menu font is ready now. Draw the clock with the menu text so its
+	; digits never show the blue backgrounds from the overworld font.
 	call .DrawMenuClock
 	call SetUpMenu
 .loop

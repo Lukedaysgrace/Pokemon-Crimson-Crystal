@@ -604,6 +604,8 @@ PortraitTexts:
 	db 0
 	dba EcruteakCitySignText
 	db 0
+	dba EcruteakCitySweepyText
+	db 0
 	dba EcruteakCityWellGrannyAfterText
 	db 0
 	dba EcruteakCityWellGrannyStarPieceText

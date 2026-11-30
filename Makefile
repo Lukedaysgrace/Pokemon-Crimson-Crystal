@@ -277,6 +277,10 @@ data/maps/portrait_texts.asm: tools/trainer_portrait_texts.py $(wildcard maps/*.
 gfx/sprites/karate_king.2bpp: gfx/sprites/karate_king.png tools/grayscale_sprite.py tools/pokemontools/png.py
 	python3 tools/grayscale_sprite.py $< $@
 
+# Sweepy's two frames use the same near-gray shades.
+gfx/sprites/sweepy.2bpp: gfx/sprites/sweepy.png tools/grayscale_sprite.py tools/pokemontools/png.py
+	python3 tools/grayscale_sprite.py $< $@
+
 # This sheet also contains a few near-gray export pixels (84 and 173).
 gfx/tilesets/johto.2bpp: gfx/tilesets/johto.png tools/grayscale_sprite.py tools/pokemontools/png.py
 	python3 tools/grayscale_sprite.py $< $@
