@@ -6484,17 +6484,6 @@
         {
           "location": "Celadon Gym",
           "method": "Trainer item",
-          "details": "Leader Erika: Shiftry Lv. 59.",
-          "source": "data/trainers/parties.asm",
-          "line": 1186,
-          "trainer_class": "ERIKA",
-          "trainer_id": "ERIKA1",
-          "species": "SHIFTRY",
-          "map_source": "maps/CeladonGym.asm"
-        },
-        {
-          "location": "Celadon Gym",
-          "method": "Trainer item",
           "details": "Leader Erika: Vileplume Lv. 60.",
           "source": "data/trainers/parties.asm",
           "line": 1196,
@@ -9234,6 +9223,13 @@
           "details": "Collect the item ball. Tile (5, 7).",
           "source": "maps/IcePathB3F.asm",
           "line": 11
+        },
+        {
+          "location": "Ice Path B3F",
+          "method": "Wild Pok\u00e9mon",
+          "details": "Warwolf, Lv. 43, can hold Nevermeltice.",
+          "source": "data/wild/johto_grass.asm",
+          "line": 824
         },
         {
           "location": "Goldenrod Underground Switch Room Entrances",

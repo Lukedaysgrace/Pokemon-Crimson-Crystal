@@ -47085,7 +47085,7 @@
   },
   {
     "const": "NIDORAN_F",
-    "name": "Nidoran\u2640",
+    "name": "Nidoran♀",
     "number": 107,
     "stats": {
       "HP": 55,
@@ -47723,7 +47723,7 @@
     ],
     "evolves_from": {
       "const": "NIDORAN_F",
-      "name": "Nidoran\u2640",
+      "name": "Nidoran♀",
       "slug": "nidoran-f",
       "text": "Level 16"
     },
@@ -48521,7 +48521,7 @@
   },
   {
     "const": "NIDORAN_M",
-    "name": "Nidoran\u2642",
+    "name": "Nidoran♂",
     "number": 110,
     "stats": {
       "HP": 46,
@@ -49159,7 +49159,7 @@
     ],
     "evolves_from": {
       "const": "NIDORAN_M",
-      "name": "Nidoran\u2642",
+      "name": "Nidoran♂",
       "slug": "nidoran-m",
       "text": "Level 16"
     },
@@ -193122,49 +193122,44 @@
     ]
   },
   {
-    "const": "SEEDOT",
-    "name": "Seedot",
+    "const": "WOLFAN",
+    "name": "Wolfan",
     "number": 418,
     "stats": {
-      "HP": 40,
-      "Attack": 40,
+      "HP": 55,
+      "Attack": 70,
       "Defense": 50,
-      "Speed": 30,
-      "Sp. Atk": 30,
-      "Sp. Def": 30
+      "Speed": 65,
+      "Sp. Atk": 35,
+      "Sp. Def": 50
     },
     "types": [
-      "Grass"
+      "Ice"
     ],
     "abilities": [
-      "Prankster",
-      "Wind Rider",
-      "Technician"
+      "Snow Cloak",
+      "Inner Focus",
+      "Slush Rush"
     ],
     "ability_slots": [
       {
-        "name": "Prankster",
+        "name": "Snow Cloak",
         "slot": 1
       },
       {
-        "name": "Wind Rider",
+        "name": "Inner Focus",
         "slot": 2
       },
       {
-        "name": "Technician",
+        "name": "Slush Rush",
         "slot": 3
       }
     ],
     "learnset": [
       {
         "level": 1,
-        "const": "GROWTH",
-        "move": "Growth"
-      },
-      {
-        "level": 1,
-        "const": "HARDEN",
-        "move": "Harden"
+        "const": "LEER",
+        "move": "Leer"
       },
       {
         "level": 1,
@@ -193172,210 +193167,154 @@
         "move": "Tackle"
       },
       {
-        "level": 3,
-        "const": "ABSORB",
-        "move": "Absorb"
+        "level": 5,
+        "const": "POWDER_SNOW",
+        "move": "Powder Snow"
       },
       {
-        "level": 6,
-        "const": "ASTONISH",
-        "move": "Astonish"
+        "level": 9,
+        "const": "BITE",
+        "move": "Bite"
       },
       {
-        "level": 12,
-        "const": "ROLLOUT",
-        "move": "Rollout"
+        "level": 13,
+        "const": "QUICK_ATTACK",
+        "move": "Quick Attack"
       },
       {
-        "level": 15,
-        "const": "MEGA_DRAIN",
-        "move": "Mega Drain"
+        "level": 17,
+        "const": "ICE_SHARD",
+        "move": "Ice Shard"
       },
       {
-        "level": 15,
-        "const": "SYNTHESIS",
-        "move": "Synthesis"
-      },
-      {
-        "level": 20,
-        "const": "SEED_BOMB",
-        "move": "Seed Bomb"
+        "level": 21,
+        "const": "FOCUS_ENERGY",
+        "move": "Focus Energy"
       },
       {
         "level": 25,
-        "const": "SUNNY_DAY",
-        "move": "Sunny Day"
+        "const": "ICE_FANG",
+        "move": "Ice Fang"
       },
       {
-        "level": 30,
-        "const": "EXPLOSION",
-        "move": "Explosion"
+        "level": 29,
+        "const": "SCARY_FACE",
+        "move": "Scary Face"
       },
       {
-        "level": 30,
-        "const": "SUCKER_PUNCH",
-        "move": "Sucker Punch"
+        "level": 35,
+        "const": "CRUNCH",
+        "move": "Crunch"
+      },
+      {
+        "level": 41,
+        "const": "ICICLE_CRASH",
+        "move": "Icicle Crash"
+      },
+      {
+        "level": 47,
+        "const": "AGILITY",
+        "move": "Agility"
+      },
+      {
+        "level": 53,
+        "const": "BLIZZARD",
+        "move": "Blizzard"
       }
     ],
     "evolutions": [
       {
         "method": "EVOLVE_LEVEL",
         "args": [
-          "14"
+          "32"
         ],
-        "target": "NUZLEAF",
-        "text": "Level 14",
-        "target_name": "Nuzleaf",
-        "target_slug": "nuzleaf"
+        "target": "WARWOLF",
+        "text": "Level 32",
+        "target_name": "Warwolf",
+        "target_slug": "warwolf"
       }
     ],
     "egg_moves": [
-      "AMNESIA",
-      "BEAT_UP",
-      "BULLET_SEED",
-      "DEFOG",
-      "FALSE_SWIPE",
-      "FOUL_PLAY",
-      "LEECH_SEED",
-      "NASTY_PLOT",
-      "NIGHT_SLASH",
-      "QUICK_ATTACK",
-      "RAZOR_WIND",
-      "TAKE_DOWN"
+      "CHARM",
+      "DOUBLE_EDGE",
+      "ENDURE",
+      "PLAY_ROUGH",
+      "REVERSAL",
+      "YAWN"
     ],
     "tmhm": [
       "HEADBUTT",
       "CURSE",
-      "TOXIC",
-      "ROCK_SMASH",
       "HIDDEN_POWER",
-      "SUNNY_DAY",
+      "BLIZZARD",
+      "WORK_UP",
+      "ICICLE_CRASH",
       "PROTECT",
-      "RAIN_DANCE",
-      "ENERGY_BALL",
       "FACADE",
-      "SOLARBEAM",
       "RETURN",
       "DIG",
-      "SHADOW_BALL",
       "SWAGGER",
-      "NASTY_PLOT",
       "REST",
       "ATTRACT",
-      "NIGHT_SLASH",
-      "FLASH"
+      "HONE_CLAWS",
+      "WEATHER_BALL",
+      "ICE_BEAM"
     ],
     "info": {
-      "catch_rate": 255,
-      "base_exp": 44,
+      "catch_rate": 150,
+      "base_exp": 65,
       "items": [
         "NO_ITEM",
         "NO_ITEM"
       ],
       "gender": "50% male, 50% female",
-      "egg_cycles": 15,
+      "egg_cycles": 20,
       "growth": "Medium Slow",
       "egg_groups": [
         "Field",
-        "Grass"
+        "Field"
       ]
     },
-    "sprite": "assets/pokemon/seedot.png",
+    "sprite": "assets/pokemon/wolfan.png",
     "tutor_moves": [
       "SUBSTITUTE",
       "SLEEP_TALK"
     ],
     "blackthorn_tutor_moves": [
-      "BIDE",
       "BODY_SLAM",
-      "DEFENSE_CURL",
-      "DOUBLE_EDGE",
       "DOUBLE_TEAM",
-      "ENDURE",
-      "FRUSTRATION",
-      "GIGA_DRAIN",
-      "GRASS_KNOT",
-      "LEAF_STORM",
-      "MAGICAL_LEAF",
+      "ICY_WIND",
       "MIMIC",
-      "SELFDESTRUCT",
       "SNORE",
-      "SPITE",
-      "SWORDS_DANCE"
+      "TAKE_DOWN"
     ],
     "evolves_from": null,
     "original_types": [
-      "Grass"
+      "Ice"
     ],
     "updated_types": [
-      "Grass"
+      "Ice"
     ],
     "updated_stats": {
-      "HP": 40,
-      "Attack": 40,
+      "HP": 55,
+      "Attack": 70,
       "Defense": 50,
-      "Speed": 30,
-      "Sp. Atk": 30,
-      "Sp. Def": 30
+      "Speed": 65,
+      "Sp. Atk": 35,
+      "Sp. Def": 50
     },
     "original_stats": {
-      "HP": 40,
-      "Attack": 40,
+      "HP": 55,
+      "Attack": 70,
       "Defense": 50,
-      "Speed": 30,
-      "Sp. Atk": 30,
-      "Sp. Def": 30
+      "Speed": 65,
+      "Sp. Atk": 35,
+      "Sp. Def": 50
     },
-    "original_stats_source": "modern main games",
+    "original_stats_source": "custom species",
     "sprite_size": 40,
-    "back": "assets/pokemon/seedot.back.png",
+    "back": "assets/pokemon/wolfan.back.png",
     "back_size": 48,
-    "anim": {
-      "sheet": "assets/pokemon/seedot.sheet.png",
-      "size": 40,
-      "frames": 3,
-      "main": [
-        [
-          1,
-          8
-        ],
-        [
-          2,
-          8
-        ],
-        [
-          1,
-          8
-        ],
-        [
-          2,
-          8
-        ],
-        [
-          1,
-          8
-        ],
-        [
-          2,
-          8
-        ]
-      ],
-      "idle": [
-        [
-          1,
-          10
-        ],
-        [
-          0,
-          10
-        ],
-        [
-          1,
-          10
-        ]
-      ],
-      "gap": 18
-    },
     "tmhm_labeled": [
       {
         "tm": "TM02",
@@ -193388,24 +193327,24 @@
         "move": "Curse"
       },
       {
-        "tm": "TM06",
-        "const": "TOXIC",
-        "move": "Toxic"
-      },
-      {
-        "tm": "TM08",
-        "const": "ROCK_SMASH",
-        "move": "Rock Smash"
-      },
-      {
         "tm": "TM10",
         "const": "HIDDEN_POWER",
         "move": "Hidden Power"
       },
       {
-        "tm": "TM11",
-        "const": "SUNNY_DAY",
-        "move": "Sunny Day"
+        "tm": "TM14",
+        "const": "BLIZZARD",
+        "move": "Blizzard"
+      },
+      {
+        "tm": "TM13",
+        "const": "WORK_UP",
+        "move": "Work Up"
+      },
+      {
+        "tm": "TM16",
+        "const": "ICICLE_CRASH",
+        "move": "Icicle Crash"
       },
       {
         "tm": "TM17",
@@ -193413,24 +193352,9 @@
         "move": "Protect"
       },
       {
-        "tm": "TM18",
-        "const": "RAIN_DANCE",
-        "move": "Rain Dance"
-      },
-      {
-        "tm": "TM19",
-        "const": "ENERGY_BALL",
-        "move": "Energy Ball"
-      },
-      {
         "tm": "TM21",
         "const": "FACADE",
         "move": "Facade"
-      },
-      {
-        "tm": "TM22",
-        "const": "SOLARBEAM",
-        "move": "Solar Beam"
       },
       {
         "tm": "TM27",
@@ -193443,19 +193367,9 @@
         "move": "Dig"
       },
       {
-        "tm": "TM30",
-        "const": "SHADOW_BALL",
-        "move": "Shadow Ball"
-      },
-      {
         "tm": "TM32",
         "const": "SWAGGER",
         "move": "Swagger"
-      },
-      {
-        "tm": "TM42",
-        "const": "NASTY_PLOT",
-        "move": "Nasty Plot"
       },
       {
         "tm": "TM44",
@@ -193468,97 +193382,67 @@
         "move": "Attract"
       },
       {
-        "tm": "TM51",
-        "const": "NIGHT_SLASH",
-        "move": "Night Slash"
+        "tm": "TM50",
+        "const": "HONE_CLAWS",
+        "move": "Hone Claws"
       },
       {
-        "tm": "HM05",
-        "const": "FLASH",
-        "move": "Flash"
+        "tm": "TM54",
+        "const": "WEATHER_BALL",
+        "move": "Weather Ball"
+      },
+      {
+        "tm": "Tutor",
+        "const": "ICE_BEAM",
+        "move": "Ice Beam"
       }
     ]
   },
   {
-    "const": "NUZLEAF",
-    "name": "Nuzleaf",
-    "number": 419,
+    "const": "WARWOLF",
+    "name": "Warwolf",
+    "number": 420,
     "stats": {
-      "HP": 70,
-      "Attack": 70,
-      "Defense": 40,
-      "Speed": 60,
-      "Sp. Atk": 60,
-      "Sp. Def": 40
+      "HP": 80,
+      "Attack": 115,
+      "Defense": 75,
+      "Speed": 95,
+      "Sp. Atk": 50,
+      "Sp. Def": 75
     },
     "types": [
-      "Grass",
-      "Dark"
+      "Ice",
+      "Fighting"
     ],
     "abilities": [
-      "Prankster",
-      "Wind Rider",
-      "Technician"
+      "Tough Claws",
+      "Inner Focus",
+      "Slush Rush"
     ],
     "ability_slots": [
       {
-        "name": "Prankster",
+        "name": "Tough Claws",
         "slot": 1
       },
       {
-        "name": "Wind Rider",
+        "name": "Inner Focus",
         "slot": 2
       },
       {
-        "name": "Technician",
+        "name": "Slush Rush",
         "slot": 3
       }
     ],
     "learnset": [
       {
         "level": 1,
-        "const": "ABSORB",
-        "move": "Absorb"
+        "const": "BRICK_BREAK",
+        "move": "Brick Break"
       },
       {
         "level": 1,
-        "const": "AIR_CUTTER",
-        "move": "Air Cutter"
-      },
-      {
-        "level": 1,
-        "const": "ASTONISH",
-        "move": "Astonish"
-      },
-      {
-        "level": 1,
-        "const": "FAKE_OUT",
-        "move": "Fake Out"
-      },
-      {
-        "level": 1,
-        "const": "GROWTH",
-        "move": "Growth"
-      },
-      {
-        "level": 1,
-        "const": "HARDEN",
-        "move": "Harden"
-      },
-      {
-        "level": 1,
-        "const": "POUND",
-        "move": "Pound"
-      },
-      {
-        "level": 1,
-        "const": "RAZOR_LEAF",
-        "move": "Razor Leaf"
-      },
-      {
-        "level": 1,
-        "const": "SYNTHESIS",
-        "move": "Synthesis"
+        "const": "LEER",
+        "move": "Leer"
       },
       {
         "level": 1,
@@ -193566,265 +193450,244 @@
         "move": "Tackle"
       },
       {
-        "level": 12,
-        "const": "ROLLOUT",
-        "move": "Rollout"
+        "level": 5,
+        "const": "POWDER_SNOW",
+        "move": "Powder Snow"
       },
       {
-        "level": 18,
-        "const": "MEGA_DRAIN",
-        "move": "Mega Drain"
+        "level": 9,
+        "const": "BITE",
+        "move": "Bite"
       },
       {
-        "level": 20,
-        "const": "RAZOR_WIND",
-        "move": "Razor Wind"
+        "level": 13,
+        "const": "QUICK_ATTACK",
+        "move": "Quick Attack"
       },
       {
-        "level": 20,
-        "const": "TORMENT",
-        "move": "Torment"
+        "level": 17,
+        "const": "ICE_SHARD",
+        "move": "Ice Shard"
       },
       {
-        "level": 24,
-        "const": "FAINT_ATTACK",
-        "move": "Feint Attack"
+        "level": 21,
+        "const": "FOCUS_ENERGY",
+        "move": "Focus Energy"
       },
       {
-        "level": 26,
-        "const": "LEAF_BLADE",
-        "move": "Leaf Blade"
+        "level": 25,
+        "const": "ICE_FANG",
+        "move": "Ice Fang"
       },
       {
-        "level": 32,
-        "const": "SWAGGER",
-        "move": "Swagger"
-      },
-      {
-        "level": 35,
-        "const": "EXTRASENSORY",
-        "move": "Extrasensory"
+        "level": 29,
+        "const": "SCARY_FACE",
+        "move": "Scary Face"
       },
       {
         "level": 36,
-        "const": "SUNNY_DAY",
-        "move": "Sunny Day"
+        "const": "BULK_UP",
+        "move": "Bulk Up"
+      },
+      {
+        "level": 40,
+        "const": "CRUNCH",
+        "move": "Crunch"
+      },
+      {
+        "level": 45,
+        "const": "ICICLE_CRASH",
+        "move": "Icicle Crash"
       },
       {
         "level": 50,
-        "const": "SUCKER_PUNCH",
-        "move": "Sucker Punch"
-      }
-    ],
-    "evolutions": [
+        "const": "AGILITY",
+        "move": "Agility"
+      },
       {
-        "method": "EVOLVE_ITEM",
-        "args": [
-          "LEAF_STONE"
-        ],
-        "target": "SHIFTRY",
-        "text": "Use a Leaf Stone",
-        "target_name": "Shiftry",
-        "target_slug": "shiftry"
+        "level": 55,
+        "const": "CLOSE_COMBAT",
+        "move": "Close Combat"
+      },
+      {
+        "level": 60,
+        "const": "BLIZZARD",
+        "move": "Blizzard"
       }
     ],
+    "evolutions": [],
     "egg_moves": [
-      "AMNESIA",
-      "BEAT_UP",
-      "BULLET_SEED",
-      "DEFOG",
-      "FALSE_SWIPE",
-      "FOUL_PLAY",
-      "LEECH_SEED",
-      "NASTY_PLOT",
-      "NIGHT_SLASH",
-      "QUICK_ATTACK",
-      "RAZOR_WIND",
-      "TAKE_DOWN"
+      "CHARM",
+      "DOUBLE_EDGE",
+      "ENDURE",
+      "PLAY_ROUGH",
+      "REVERSAL",
+      "YAWN"
     ],
     "tmhm": [
+      "DRAIN_PUNCH",
       "HEADBUTT",
       "CURSE",
       "ROCK_TOMB",
-      "TOXIC",
       "ROCK_SMASH",
       "HIDDEN_POWER",
-      "SUNNY_DAY",
+      "BLIZZARD",
+      "WORK_UP",
       "HYPER_BEAM",
+      "ICICLE_CRASH",
       "PROTECT",
-      "RAIN_DANCE",
-      "ENERGY_BALL",
       "FACADE",
-      "SOLARBEAM",
       "RETURN",
       "DIG",
-      "SHADOW_BALL",
-      "MUD_SLAP",
       "SWAGGER",
       "KNOCK_OFF",
-      "SWIFT",
-      "NASTY_PLOT",
+      "BULK_UP",
       "REST",
       "ATTRACT",
-      "THIEF",
-      "FURY_CUTTER",
-      "NIGHT_SLASH",
+      "HONE_CLAWS",
       "WEATHER_BALL",
-      "CUT",
       "STRENGTH",
-      "FLASH"
+      "ICE_BEAM"
     ],
     "info": {
-      "catch_rate": 120,
-      "base_exp": 119,
+      "catch_rate": 45,
+      "base_exp": 175,
       "items": [
         "NO_ITEM",
-        "NO_ITEM"
+        "NEVERMELTICE"
       ],
       "gender": "50% male, 50% female",
-      "egg_cycles": 15,
+      "egg_cycles": 20,
       "growth": "Medium Slow",
       "egg_groups": [
         "Field",
-        "Grass"
+        "Field"
       ]
     },
-    "sprite": "assets/pokemon/nuzleaf.png",
+    "sprite": "assets/pokemon/warwolf.png",
     "tutor_moves": [
       "SUBSTITUTE",
       "SLEEP_TALK"
     ],
     "blackthorn_tutor_moves": [
-      "BIDE",
+      "AVALANCHE",
       "BODY_SLAM",
-      "BRICK_BREAK",
-      "DARK_PULSE",
-      "DEFENSE_CURL",
-      "DOUBLE_EDGE",
       "DOUBLE_TEAM",
-      "ENDURE",
-      "EXPLOSION",
-      "FRUSTRATION",
-      "GIGA_DRAIN",
-      "GRASS_KNOT",
-      "LEAF_STORM",
+      "FOCUS_BLAST",
+      "GIGA_IMPACT",
+      "ICE_PUNCH",
+      "ICY_WIND",
       "LOW_KICK",
       "LOW_SWEEP",
-      "MAGICAL_LEAF",
-      "MEGA_KICK",
       "MIMIC",
-      "PSYCH_UP",
       "ROCK_SLIDE",
-      "SCARY_FACE",
-      "SEED_BOMB",
-      "SELFDESTRUCT",
-      "SNARL",
+      "SHADOW_CLAW",
       "SNORE",
-      "SOLAR_BLADE",
-      "SPITE",
-      "SWORDS_DANCE"
+      "SWORDS_DANCE",
+      "TAKE_DOWN",
+      "TAUNT"
     ],
     "evolves_from": {
-      "const": "SEEDOT",
-      "name": "Seedot",
-      "slug": "seedot",
-      "text": "Level 14"
+      "const": "WOLFAN",
+      "name": "Wolfan",
+      "slug": "wolfan",
+      "text": "Level 32"
     },
     "original_types": [
-      "Grass",
-      "Dark"
+      "Ice",
+      "Fighting"
     ],
     "updated_types": [
-      "Grass",
-      "Dark"
+      "Ice",
+      "Fighting"
     ],
     "updated_stats": {
-      "HP": 70,
-      "Attack": 70,
-      "Defense": 40,
-      "Speed": 60,
-      "Sp. Atk": 60,
-      "Sp. Def": 40
+      "HP": 80,
+      "Attack": 115,
+      "Defense": 75,
+      "Speed": 95,
+      "Sp. Atk": 50,
+      "Sp. Def": 75
     },
     "original_stats": {
-      "HP": 70,
-      "Attack": 70,
-      "Defense": 40,
-      "Speed": 60,
-      "Sp. Atk": 60,
-      "Sp. Def": 40
+      "HP": 80,
+      "Attack": 115,
+      "Defense": 75,
+      "Speed": 95,
+      "Sp. Atk": 50,
+      "Sp. Def": 75
     },
-    "original_stats_source": "modern main games",
-    "sprite_size": 48,
-    "back": "assets/pokemon/nuzleaf.back.png",
+    "original_stats_source": "custom species",
+    "sprite_size": 56,
+    "back": "assets/pokemon/warwolf.back.png",
     "back_size": 48,
     "anim": {
-      "sheet": "assets/pokemon/nuzleaf.sheet.png",
-      "size": 48,
-      "frames": 5,
+      "sheet": "assets/pokemon/warwolf.sheet.png",
+      "size": 56,
+      "frames": 8,
       "main": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          8
+        ],
         [
           0,
           4
         ],
         [
-          1,
-          10
-        ],
-        [
-          2,
-          6
-        ],
-        [
-          1,
-          6
-        ],
-        [
-          2,
-          6
-        ],
-        [
-          1,
-          6
-        ],
-        [
-          2,
-          6
-        ],
-        [
-          1,
-          6
-        ]
-      ],
-      "idle": [
-        [
-          3,
-          8
-        ],
-        [
           4,
-          8
-        ],
-        [
-          3,
-          8
-        ],
-        [
-          4,
-          8
+          4
         ],
         [
           0,
-          6
+          3
         ],
         [
-          4,
-          6
+          5,
+          2
+        ],
+        [
+          0,
+          4
         ]
       ],
+      "idle": [],
       "gap": 18
     },
     "tmhm_labeled": [
+      {
+        "tm": "TM01",
+        "const": "DRAIN_PUNCH",
+        "move": "Drain Punch"
+      },
       {
         "tm": "TM02",
         "const": "HEADBUTT",
@@ -193841,11 +193704,6 @@
         "move": "Rock Tomb"
       },
       {
-        "tm": "TM06",
-        "const": "TOXIC",
-        "move": "Toxic"
-      },
-      {
         "tm": "TM08",
         "const": "ROCK_SMASH",
         "move": "Rock Smash"
@@ -193856,9 +193714,14 @@
         "move": "Hidden Power"
       },
       {
-        "tm": "TM11",
-        "const": "SUNNY_DAY",
-        "move": "Sunny Day"
+        "tm": "TM14",
+        "const": "BLIZZARD",
+        "move": "Blizzard"
+      },
+      {
+        "tm": "TM13",
+        "const": "WORK_UP",
+        "move": "Work Up"
       },
       {
         "tm": "TM15",
@@ -193866,29 +193729,19 @@
         "move": "Hyper Beam"
       },
       {
+        "tm": "TM16",
+        "const": "ICICLE_CRASH",
+        "move": "Icicle Crash"
+      },
+      {
         "tm": "TM17",
         "const": "PROTECT",
         "move": "Protect"
       },
       {
-        "tm": "TM18",
-        "const": "RAIN_DANCE",
-        "move": "Rain Dance"
-      },
-      {
-        "tm": "TM19",
-        "const": "ENERGY_BALL",
-        "move": "Energy Ball"
-      },
-      {
         "tm": "TM21",
         "const": "FACADE",
         "move": "Facade"
-      },
-      {
-        "tm": "TM22",
-        "const": "SOLARBEAM",
-        "move": "Solar Beam"
       },
       {
         "tm": "TM27",
@@ -193901,16 +193754,6 @@
         "move": "Dig"
       },
       {
-        "tm": "TM30",
-        "const": "SHADOW_BALL",
-        "move": "Shadow Ball"
-      },
-      {
-        "tm": "TM31",
-        "const": "MUD_SLAP",
-        "move": "Mud-Slap"
-      },
-      {
         "tm": "TM32",
         "const": "SWAGGER",
         "move": "Swagger"
@@ -193921,14 +193764,9 @@
         "move": "Knock Off"
       },
       {
-        "tm": "TM39",
-        "const": "SWIFT",
-        "move": "Swift"
-      },
-      {
-        "tm": "TM42",
-        "const": "NASTY_PLOT",
-        "move": "Nasty Plot"
+        "tm": "TM40",
+        "const": "BULK_UP",
+        "move": "Bulk Up"
       },
       {
         "tm": "TM44",
@@ -193941,19 +193779,9 @@
         "move": "Attract"
       },
       {
-        "tm": "TM46",
-        "const": "THIEF",
-        "move": "Thief"
-      },
-      {
-        "tm": "TM49",
-        "const": "FURY_CUTTER",
-        "move": "Fury Cutter"
-      },
-      {
-        "tm": "TM51",
-        "const": "NIGHT_SLASH",
-        "move": "Night Slash"
+        "tm": "TM50",
+        "const": "HONE_CLAWS",
+        "move": "Hone Claws"
       },
       {
         "tm": "TM54",
@@ -193961,533 +193789,14 @@
         "move": "Weather Ball"
       },
       {
-        "tm": "HM01",
-        "const": "CUT",
-        "move": "Cut"
-      },
-      {
         "tm": "HM04",
         "const": "STRENGTH",
         "move": "Strength"
       },
       {
-        "tm": "HM05",
-        "const": "FLASH",
-        "move": "Flash"
-      }
-    ]
-  },
-  {
-    "const": "SHIFTRY",
-    "name": "Shiftry",
-    "number": 420,
-    "stats": {
-      "HP": 90,
-      "Attack": 100,
-      "Defense": 60,
-      "Speed": 80,
-      "Sp. Atk": 90,
-      "Sp. Def": 60
-    },
-    "types": [
-      "Grass",
-      "Dark"
-    ],
-    "abilities": [
-      "Prankster",
-      "Wind Rider",
-      "Technician"
-    ],
-    "ability_slots": [
-      {
-        "name": "Prankster",
-        "slot": 1
-      },
-      {
-        "name": "Wind Rider",
-        "slot": 2
-      },
-      {
-        "name": "Technician",
-        "slot": 3
-      }
-    ],
-    "learnset": [
-      {
-        "level": 1,
-        "const": "ABSORB",
-        "move": "Absorb"
-      },
-      {
-        "level": 1,
-        "const": "AIR_CUTTER",
-        "move": "Air Cutter"
-      },
-      {
-        "level": 1,
-        "const": "ASTONISH",
-        "move": "Astonish"
-      },
-      {
-        "level": 1,
-        "const": "GROWTH",
-        "move": "Growth"
-      },
-      {
-        "level": 1,
-        "const": "HARDEN",
-        "move": "Harden"
-      },
-      {
-        "level": 1,
-        "const": "POUND",
-        "move": "Pound"
-      },
-      {
-        "level": 1,
-        "const": "RAZOR_LEAF",
-        "move": "Razor Leaf"
-      },
-      {
-        "level": 1,
-        "const": "TACKLE",
-        "move": "Tackle"
-      },
-      {
-        "level": 1,
-        "const": "WEATHER_BALL",
-        "move": "Weather Ball"
-      },
-      {
-        "level": 15,
-        "const": "ROLLOUT",
-        "move": "Rollout"
-      },
-      {
-        "level": 20,
-        "const": "FAKE_OUT",
-        "move": "Fake Out"
-      },
-      {
-        "level": 25,
-        "const": "MEGA_DRAIN",
-        "move": "Mega Drain"
-      },
-      {
-        "level": 25,
-        "const": "TORMENT",
-        "move": "Torment"
-      },
-      {
-        "level": 30,
-        "const": "RAZOR_WIND",
-        "move": "Razor Wind"
-      },
-      {
-        "level": 35,
-        "const": "FAINT_ATTACK",
-        "move": "Feint Attack"
-      },
-      {
-        "level": 40,
-        "const": "LEAF_BLADE",
-        "move": "Leaf Blade"
-      },
-      {
-        "level": 45,
-        "const": "SWAGGER",
-        "move": "Swagger"
-      },
-      {
-        "level": 50,
-        "const": "EXTRASENSORY",
-        "move": "Extrasensory"
-      },
-      {
-        "level": 55,
-        "const": "SUNNY_DAY",
-        "move": "Sunny Day"
-      },
-      {
-        "level": 60,
-        "const": "HURRICANE",
-        "move": "Hurricane"
-      },
-      {
-        "level": 65,
-        "const": "LEAF_STORM",
-        "move": "Leaf Storm"
-      },
-      {
-        "level": 70,
-        "const": "SUCKER_PUNCH",
-        "move": "Sucker Punch"
-      }
-    ],
-    "evolutions": [],
-    "egg_moves": [
-      "AMNESIA",
-      "BEAT_UP",
-      "BULLET_SEED",
-      "DEFOG",
-      "FALSE_SWIPE",
-      "FOUL_PLAY",
-      "LEECH_SEED",
-      "NASTY_PLOT",
-      "NIGHT_SLASH",
-      "QUICK_ATTACK",
-      "RAZOR_WIND",
-      "TAKE_DOWN"
-    ],
-    "tmhm": [
-      "HEADBUTT",
-      "CURSE",
-      "ROCK_TOMB",
-      "TOXIC",
-      "ROCK_SMASH",
-      "HIDDEN_POWER",
-      "SUNNY_DAY",
-      "HYPER_BEAM",
-      "PROTECT",
-      "RAIN_DANCE",
-      "ENERGY_BALL",
-      "WILL_O_WISP",
-      "FACADE",
-      "SOLARBEAM",
-      "RETURN",
-      "DIG",
-      "SHADOW_BALL",
-      "MUD_SLAP",
-      "SWAGGER",
-      "KNOCK_OFF",
-      "SWIFT",
-      "NASTY_PLOT",
-      "REST",
-      "ATTRACT",
-      "THIEF",
-      "FURY_CUTTER",
-      "NIGHT_SLASH",
-      "WEATHER_BALL",
-      "CUT",
-      "STRENGTH",
-      "FLASH"
-    ],
-    "info": {
-      "catch_rate": 45,
-      "base_exp": 216,
-      "items": [
-        "NO_ITEM",
-        "NO_ITEM"
-      ],
-      "gender": "50% male, 50% female",
-      "egg_cycles": 15,
-      "growth": "Medium Slow",
-      "egg_groups": [
-        "Field",
-        "Grass"
-      ]
-    },
-    "sprite": "assets/pokemon/shiftry.png",
-    "tutor_moves": [
-      "SUBSTITUTE",
-      "SLEEP_TALK"
-    ],
-    "blackthorn_tutor_moves": [
-      "AERIAL_ACE",
-      "AIR_SLASH",
-      "BIDE",
-      "BODY_SLAM",
-      "BOUNCE",
-      "BRICK_BREAK",
-      "CONFUSE_RAY",
-      "DARK_PULSE",
-      "DEFENSE_CURL",
-      "DOUBLE_EDGE",
-      "DOUBLE_TEAM",
-      "ENDURE",
-      "EXPLOSION",
-      "FOCUS_BLAST",
-      "FRUSTRATION",
-      "GIGA_DRAIN",
-      "GIGA_IMPACT",
-      "GRASS_KNOT",
-      "HEAT_WAVE",
-      "HEX",
-      "ICY_WIND",
-      "LOW_KICK",
-      "LOW_SWEEP",
-      "MAGICAL_LEAF",
-      "MEGA_KICK",
-      "MIMIC",
-      "OMINOUS_WIND",
-      "PETAL_BLIZZARD",
-      "PSYCH_UP",
-      "REVERSAL",
-      "ROCK_SLIDE",
-      "SCARY_FACE",
-      "SCREECH",
-      "SEED_BOMB",
-      "SELFDESTRUCT",
-      "SNARL",
-      "SNORE",
-      "SOLAR_BLADE",
-      "SPITE",
-      "SWORDS_DANCE",
-      "SYNTHESIS",
-      "TAUNT",
-      "TOXIC_SPIKES",
-      "TWISTER",
-      "VACUUM_WAVE",
-      "WHIRLWIND",
-      "X_SCISSOR"
-    ],
-    "evolves_from": {
-      "const": "NUZLEAF",
-      "name": "Nuzleaf",
-      "slug": "nuzleaf",
-      "text": "Use a Leaf Stone"
-    },
-    "original_types": [
-      "Grass",
-      "Dark"
-    ],
-    "updated_types": [
-      "Grass",
-      "Dark"
-    ],
-    "updated_stats": {
-      "HP": 90,
-      "Attack": 100,
-      "Defense": 60,
-      "Speed": 80,
-      "Sp. Atk": 90,
-      "Sp. Def": 60
-    },
-    "original_stats": {
-      "HP": 90,
-      "Attack": 100,
-      "Defense": 60,
-      "Speed": 80,
-      "Sp. Atk": 90,
-      "Sp. Def": 60
-    },
-    "original_stats_source": "modern main games",
-    "sprite_size": 56,
-    "back": "assets/pokemon/shiftry.back.png",
-    "back_size": 48,
-    "anim": {
-      "sheet": "assets/pokemon/shiftry.sheet.png",
-      "size": 56,
-      "frames": 6,
-      "main": [
-        [
-          1,
-          6
-        ],
-        [
-          2,
-          8
-        ],
-        [
-          3,
-          14
-        ],
-        [
-          4,
-          10
-        ],
-        [
-          3,
-          10
-        ],
-        [
-          4,
-          10
-        ]
-      ],
-      "idle": [
-        [
-          5,
-          6
-        ],
-        [
-          0,
-          6
-        ],
-        [
-          5,
-          6
-        ],
-        [
-          0,
-          6
-        ],
-        [
-          5,
-          6
-        ],
-        [
-          0,
-          6
-        ]
-      ],
-      "gap": 18
-    },
-    "tmhm_labeled": [
-      {
-        "tm": "TM02",
-        "const": "HEADBUTT",
-        "move": "Headbutt"
-      },
-      {
-        "tm": "TM03",
-        "const": "CURSE",
-        "move": "Curse"
-      },
-      {
-        "tm": "TM04",
-        "const": "ROCK_TOMB",
-        "move": "Rock Tomb"
-      },
-      {
-        "tm": "TM06",
-        "const": "TOXIC",
-        "move": "Toxic"
-      },
-      {
-        "tm": "TM08",
-        "const": "ROCK_SMASH",
-        "move": "Rock Smash"
-      },
-      {
-        "tm": "TM10",
-        "const": "HIDDEN_POWER",
-        "move": "Hidden Power"
-      },
-      {
-        "tm": "TM11",
-        "const": "SUNNY_DAY",
-        "move": "Sunny Day"
-      },
-      {
-        "tm": "TM15",
-        "const": "HYPER_BEAM",
-        "move": "Hyper Beam"
-      },
-      {
-        "tm": "TM17",
-        "const": "PROTECT",
-        "move": "Protect"
-      },
-      {
-        "tm": "TM18",
-        "const": "RAIN_DANCE",
-        "move": "Rain Dance"
-      },
-      {
-        "tm": "TM19",
-        "const": "ENERGY_BALL",
-        "move": "Energy Ball"
-      },
-      {
-        "tm": "TM20",
-        "const": "WILL_O_WISP",
-        "move": "Will-O-Wisp"
-      },
-      {
-        "tm": "TM21",
-        "const": "FACADE",
-        "move": "Facade"
-      },
-      {
-        "tm": "TM22",
-        "const": "SOLARBEAM",
-        "move": "Solar Beam"
-      },
-      {
-        "tm": "TM27",
-        "const": "RETURN",
-        "move": "Return"
-      },
-      {
-        "tm": "TM28",
-        "const": "DIG",
-        "move": "Dig"
-      },
-      {
-        "tm": "TM30",
-        "const": "SHADOW_BALL",
-        "move": "Shadow Ball"
-      },
-      {
-        "tm": "TM31",
-        "const": "MUD_SLAP",
-        "move": "Mud-Slap"
-      },
-      {
-        "tm": "TM32",
-        "const": "SWAGGER",
-        "move": "Swagger"
-      },
-      {
-        "tm": "TM35",
-        "const": "KNOCK_OFF",
-        "move": "Knock Off"
-      },
-      {
-        "tm": "TM39",
-        "const": "SWIFT",
-        "move": "Swift"
-      },
-      {
-        "tm": "TM42",
-        "const": "NASTY_PLOT",
-        "move": "Nasty Plot"
-      },
-      {
-        "tm": "TM44",
-        "const": "REST",
-        "move": "Rest"
-      },
-      {
-        "tm": "TM45",
-        "const": "ATTRACT",
-        "move": "Attract"
-      },
-      {
-        "tm": "TM46",
-        "const": "THIEF",
-        "move": "Thief"
-      },
-      {
-        "tm": "TM49",
-        "const": "FURY_CUTTER",
-        "move": "Fury Cutter"
-      },
-      {
-        "tm": "TM51",
-        "const": "NIGHT_SLASH",
-        "move": "Night Slash"
-      },
-      {
-        "tm": "TM54",
-        "const": "WEATHER_BALL",
-        "move": "Weather Ball"
-      },
-      {
-        "tm": "HM01",
-        "const": "CUT",
-        "move": "Cut"
-      },
-      {
-        "tm": "HM04",
-        "const": "STRENGTH",
-        "move": "Strength"
-      },
-      {
-        "tm": "HM05",
-        "const": "FLASH",
-        "move": "Flash"
+        "tm": "Tutor",
+        "const": "ICE_BEAM",
+        "move": "Ice Beam"
       }
     ]
   },

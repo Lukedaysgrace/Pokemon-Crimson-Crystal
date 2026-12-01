@@ -383,7 +383,7 @@ MonMenuIconPals:
 	icon_pals RED,    GRAY   ; PAWNIARD
 	icon_pals RED,    GRAY   ; BISHARP
 	icon_pals GRAY  , RED    ; KINGAMBIT
-	icon_pals GRAY, BROWN ; WOLFKIN
+	icon_pals GRAY, BROWN ; WOLFAN
 	icon_pals GRAY, BROWN ; RETIRED_NUZLEAF
 	icon_pals GRAY, BROWN ; WARWOLF
 	icon_pals PURPLE, GRAY   ; OVERQWIL

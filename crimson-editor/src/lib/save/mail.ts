@@ -3,7 +3,12 @@ import type { Mon } from './model';
 import { encode } from './text';
 import { setBE16 } from './bytes';
 /** Blank, valid mail using offsets from the linked mailmsg symbols. */
-export function blankMail(g: GameData, mon: Mon, runtimeSpecies: number): Uint8Array {
+export function blankMail(
+  g: GameData,
+  mon: Mon,
+  runtimeSpecies: number,
+  runtimeItem: number,
+): Uint8Array {
   const s = g.layout.sram,
     start = s.sPartyMon1Mail;
   const length = s.sPartyMon1MailEnd - start,
@@ -21,6 +26,6 @@ export function blankMail(g: GameData, mon: Mon, runtimeSpecies: number): Uint8A
   );
   setBE16(result, offset('AuthorID'), mon.id);
   result[offset('Species')] = runtimeSpecies;
-  result[offset('Type')] = mon.item;
+  result[offset('Type')] = runtimeItem;
   return result;
 }

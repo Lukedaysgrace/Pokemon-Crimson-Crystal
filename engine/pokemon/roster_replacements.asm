@@ -1,6 +1,6 @@
 ; Reuse retired roster indexes without shifting any unrelated save indexes.
 ; Espathra's old slot now holds battle-only Blade data. Nuzleaf's old slot
-; is reserved, and older saves carry that species forward as Wolfkin.
+; is reserved, and older saves carry that species forward as Wolfan.
 
 PUSHS
 SECTION "Saved Species Conversion", ROM0
@@ -36,7 +36,7 @@ NormalizeRetiredRosterIndexDE::
 	ld a, e
 	cp LOW(RETIRED_NUZLEAF)
 	ret nz
-	ld de, WOLFKIN
+	ld de, WOLFAN
 	ret
 
 NormalizeLoadedRoster::
@@ -72,11 +72,11 @@ NormalizeLoadedRoster::
 	call TransferRetiredDexFlag
 	ld hl, wPokedexSeen
 	ld de, RETIRED_NUZLEAF - 1
-	ld bc, WOLFKIN - 1
+	ld bc, WOLFAN - 1
 	call TransferRetiredDexFlag
 	ld hl, wPokedexCaught
 	ld de, RETIRED_NUZLEAF - 1
-	ld bc, WOLFKIN - 1
+	ld bc, WOLFAN - 1
 	call TransferRetiredDexFlag
 	call NormalizeLoadedReplacementNames
 	call RecalculateReplacementPartyStats
@@ -142,23 +142,27 @@ NormalizeReplacementNickname::
 ; a = species ID, de = nickname buffer. Update exact old default names.
 	call GetPokemonIndexFromID
 	ld a, h
-	cp HIGH(WOLFKIN)
+	cp HIGH(WOLFAN)
 	jr nz, .check_kamitora
 	ld a, l
-	cp LOW(WOLFKIN)
-	jr z, .wolfkin
+	cp LOW(WOLFAN)
+	jr z, .wolfan
 	cp LOW(WARWOLF)
 	jr nz, .check_kamitora
 	ld hl, .ShiftryName
 	ld bc, .WarwolfName
 	jr .rename
-.wolfkin
+.wolfan
 	ld hl, .SeedotName
-	ld bc, .WolfkinName
+	ld bc, .WolfanName
 	call .rename
 	ret z
 	ld hl, .NuzleafName
-	ld bc, .WolfkinName
+	ld bc, .WolfanName
+	call .rename
+	ret z
+	ld hl, .PreviousWolfanName
+	ld bc, .WolfanName
 	jr .rename
 .check_kamitora
 	ld a, h
@@ -192,12 +196,13 @@ NormalizeReplacementNickname::
 	pop bc
 	ret
 
-	assert HIGH(WOLFKIN) == HIGH(WARWOLF)
+	assert HIGH(WOLFAN) == HIGH(WARWOLF)
 .SeedotName: db "SEEDOT@"
 .NuzleafName: db "NUZLEAF@"
 .ShiftryName: db "SHIFTRY@"
 .GorotoraName: db "GOROTORA@"
-.WolfkinName: db "WOLFKIN@@@@"
+.PreviousWolfanName: db "WOLFKIN@"
+.WolfanName: db "WOLFAN@@@@@"
 .WarwolfName: db "WARWOLF@@@@"
 .KamitoraName: db "KAMITORA@@@"
 
@@ -292,5 +297,5 @@ RecalculateReplacementPartyStats:
 	ld [wCurSpecies], a
 	ret
 .ReplacementIndexes
-	dw ZORUA, ZOROARK, WOLFKIN, WARWOLF
+	dw ZORUA, ZOROARK, WOLFAN, WARWOLF
 	dw HONEDGE, DOUBLADE, AEGISLASH, SABLEYE, 0

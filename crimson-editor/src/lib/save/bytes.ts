@@ -18,14 +18,14 @@ export function checksum16(b: Uint8Array, start = 0, end = b.length): number {
   for (let i = start; i < end; i++) n += b[i];
   return n & 65535;
 }
-export function savemonChecksum(b: Uint8Array, end = b.length - 2): number {
+export function savemonChecksum(b: Uint8Array, end = b.length - 2, itemHigh = 0): number {
   let run = 0,
     acc = 0;
   for (let i = 0; i < end; i++) {
     run = (run + b[i]) & 65535;
     acc = (acc + run) & 65535;
   }
-  return (127 + acc) & 65535;
+  return (127 + acc + itemHigh * 0x101) & 65535;
 }
 export const equal = (a: Uint8Array, b: Uint8Array) =>
   a.length === b.length && a.every((n, i) => n === b[i]);

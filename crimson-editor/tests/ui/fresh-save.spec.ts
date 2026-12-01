@@ -31,6 +31,7 @@ test('real new game → editor additions → downloadable emulator fixture', asy
   await page.getByRole('button', { name: 'Player', exact: true }).click();
   await page.getByLabel('Name', { exact: true }).fill('LUCAS');
   await page.getByRole('button', { name: 'Party', exact: true }).click();
+  const heldItem = game.items.find((item) => item.const === 'COVERT_CLOAK')!.index;
 
   async function editMon(constant: string, nickname: string, level: number) {
     const species = game.species.find((s) => s.const === constant);
@@ -56,6 +57,7 @@ test('real new game → editor additions → downloadable emulator fixture', asy
       await page.getByLabel('Happiness / hatch cycles').fill('5');
     }
     if (nickname === 'CRIMSON') {
+      await page.getByLabel('Held item', { exact: true }).selectOption(String(heldItem));
       const moves = [421, 300, 1, 256];
       for (let i = 0; i < moves.length; i++)
         await page.getByLabel(`Move ${i + 1}`, { exact: true }).selectOption(String(moves[i]));
@@ -73,6 +75,8 @@ test('real new game → editor additions → downloadable emulator fixture', asy
     await page.getByLabel('Box', { exact: true }).selectOption(String(box));
     await page.getByRole('button', { name: 'Add Pokémon', exact: true }).click();
     await editMon(constant, nickname, 35);
+    if (box === 0)
+      await page.getByLabel('Held item', { exact: true }).selectOption(String(heldItem));
     if (box === 24) await page.getByLabel('Shiny', { exact: true }).check();
   }
   // Exercise inventory and player writes on the same game-created save.
@@ -100,8 +104,10 @@ test('real new game → editor additions → downloadable emulator fixture', asy
   ]);
   expect(after.party[2].shiny).toBe(true);
   expect(after.party[5].egg).toBe(true);
+  expect(after.party[4].item).toBe(heldItem);
   expect(after.player.money).toBe(20000);
   expect(after.boxes[0].slots[0]?.nickname).toBe('BOXONE');
+  expect(after.boxes[0].slots[0]?.item).toBe(heldItem);
   expect(after.boxes[12].slots[0]?.nickname).toBe('BOXMID');
   expect(after.boxes[24].slots[0]?.nickname).toBe('BOXFINAL');
   expect(after.boxes[24].slots[0]?.shiny).toBe(true);
@@ -114,6 +120,7 @@ test('real new game → editor additions → downloadable emulator fixture', asy
         nameLength,
         party: after.party.map((m, i) => ({
           species: m.species,
+          item: m.item,
           level: m.level,
           moves: m.moves,
           shiny: m.shiny,
@@ -134,6 +141,7 @@ test('real new game → editor additions → downloadable emulator fixture', asy
                     box: i + 1,
                     slot: j + 1,
                     species: m.species,
+                    item: m.item,
                     level: m.level,
                     moves: m.moves,
                     shiny: m.shiny,

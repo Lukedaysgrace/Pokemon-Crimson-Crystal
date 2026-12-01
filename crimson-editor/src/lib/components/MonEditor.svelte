@@ -54,6 +54,7 @@
         i.index === 0 ||
         (![data.layout.constants.KEY_ITEM, data.layout.constants.TM_HM].includes(i.pocket) &&
           (!i.mail || (!boxed && mon.raw.length >= data.layout.party.size)) &&
+          i.name !== '?' &&
           i.index !== 255),
     ),
   );
@@ -106,9 +107,9 @@
   <label>Find species<input bind:value={search} placeholder="Name or constant" /></label>
   <label
     >Species<select aria-label="Species" bind:value={mon.species} onchange={setSpecies}
-      >{#each data.species.filter((s) => s.index === mon.species || `${s.name} ${s.const}`
+      >{#each data.species.filter((s) => s.index === mon.species || (!s.const.startsWith('RETIRED_') && `${s.name} ${s.const}`
             .toLowerCase()
-            .includes(search.toLowerCase())) as s}<option value={s.index}
+            .includes(search.toLowerCase()))) as s}<option value={s.index}
           >{s.name} · {s.const}</option
         >{/each}</select
     ></label
@@ -128,7 +129,7 @@
   >
   <label>Experience<input type="number" min="0" max="16777215" bind:value={mon.exp} /></label>
   <label
-    >Held item<select bind:value={mon.item}
+    >Held item<select aria-label="Held item" bind:value={mon.item}
       >{#each held as i}<option value={i.index}>{i.name} · {i.const}</option>{/each}</select
     ></label
   >

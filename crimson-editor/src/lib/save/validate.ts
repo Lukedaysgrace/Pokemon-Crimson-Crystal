@@ -4,6 +4,7 @@ import { le16 } from './bytes';
 import { encode } from './text';
 import { maxPP, stats, expAtLevel } from './mechanics';
 import { recordOffset } from './boxes';
+import { itemTableOffsets } from './items';
 export function validate(m: SaveModel): Diagnostic[] {
   const out: Diagnostic[] = [],
     l = m.data.layout,
@@ -25,9 +26,10 @@ export function validate(m: SaveModel): Diagnostic[] {
   }
   for (const kind of ['main', 'backup'] as const) {
     const v = copies[kind];
+    const itemStatus = l.tables.item ? `, item table ${v.itemsValid ? 'valid' : 'invalid'}` : '';
     add(
       v.valid ? 'INFO' : 'WARN',
-      `${kind}: game checksum ${v.storedGame.toString(16)}/${v.game.toString(16)}, move checksum ${v.storedMove.toString(16)}/${v.move.toString(16)}; ${v.valid ? 'valid' : 'will be repaired on export'}`,
+      `${kind}: game checksum ${v.storedGame.toString(16)}/${v.game.toString(16)}, move checksum ${v.storedMove.toString(16)}/${v.move.toString(16)}${itemStatus}; ${v.valid ? 'valid' : 'will be repaired on export'}`,
       kind === 'main' ? 'sChecksum' : 'sBackupChecksum',
       l[kind].checksum,
     );
@@ -65,10 +67,13 @@ export function validate(m: SaveModel): Diagnostic[] {
       'sNewBox1',
       copies.snapshot,
     );
-  for (const kind of ['mon', 'move'] as const) {
-    const p = l.tables[kind],
-      start = kind === 'mon' ? r.monTable : r.moveTable,
-      entries = Array.from({ length: p.entries }, (_, i) => le16(b, start + 2 + i * 2)),
+  for (const [kind, p, start, max] of [
+    ['mon', l.tables.mon, r.monTable, c.NUM_POKEMON],
+    ['move', l.tables.move, r.moveTable, c.NUM_ATTACKS],
+    ['item', l.tables.item, itemTableOffsets(l, r).table, c.NUM_ITEM_INDEXES],
+  ] as const) {
+    if (!p) continue;
+    const entries = Array.from({ length: p.entries }, (_, i) => le16(b, start + 2 + i * 2)),
       live = entries.filter(Boolean);
     if (b[start] !== live.length)
       add(
@@ -79,7 +84,7 @@ export function validate(m: SaveModel): Diagnostic[] {
       );
     if (new Set(live).size !== live.length)
       add('ERROR', 'Duplicate conversion table indexes.', kind + ' table', start);
-    if (live.some((n) => n > (kind === 'mon' ? c.NUM_POKEMON : c.NUM_ATTACKS)))
+    if (live.some((n) => n > max))
       add('ERROR', 'Unknown conversion table index.', kind + ' table', start);
     add(
       'INFO',
@@ -128,7 +133,7 @@ export function validate(m: SaveModel): Diagnostic[] {
       return;
     }
     range(mon.level, 1, 100, field + ' level', offset);
-    range(mon.item, 0, 254, field + ' item', offset);
+    range(mon.item, 0, c.NUM_ITEM_INDEXES ?? 254, field + ' item', offset);
     range(mon.id, 0, 65535, field + ' OT ID', offset);
     range(mon.exp, 0, 0xffffff, field + ' experience', offset);
     range(mon.happiness, 0, 255, field + ' happiness', offset);
@@ -147,7 +152,7 @@ export function validate(m: SaveModel): Diagnostic[] {
     mon.statExp.forEach((n) => range(n, 0, 65535, field + ' Stat Exp', offset));
     mon.caught.forEach((n) => range(n, 0, 255, field + ' caught data', offset));
     const held = m.data.items.find((i) => i.index === mon.item);
-    if (mon.item && (!held || [c.KEY_ITEM, c.TM_HM].includes(held.pocket)))
+    if (mon.item && (!held || mon.item === 255 || [c.KEY_ITEM, c.TM_HM].includes(held.pocket)))
       add('ERROR', 'Invalid held item pocket.', field, offset);
     // Existing party mail and its untouched SRAM payload are allowed; new mail is blocked by the writer.
     if (box && held?.mail) add('ERROR', 'Boxed Pokémon cannot hold mail.', field, offset);

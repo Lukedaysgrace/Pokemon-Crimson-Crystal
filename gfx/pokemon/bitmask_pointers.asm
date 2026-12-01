@@ -374,8 +374,8 @@ BitmasksPointers:
 	dw PawniardBitmasks
 	dw BisharpBitmasks
 	dw KingambitBitmasks
-	dw WolfkinBitmasks
-	dw WolfkinBitmasks
+	dw WolfanBitmasks
+	dw WolfanBitmasks
 	dw WarwolfBitmasks
 	dw OverqwilBitmasks
 	dw ScraggyBitmasks

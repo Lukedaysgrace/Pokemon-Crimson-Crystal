@@ -8,6 +8,8 @@ import { recordOffset } from './boxes';
 import { encode } from './text';
 import { setBE16, setBE24 } from './bytes';
 import { blankMail } from './mail';
+import { boxedItemHighOffset, itemTableOffsets, pocketStride } from './items';
+import { indexToId } from './tables';
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 /** Transactional: writes into a fresh buffer and verifies it before returning. */
@@ -20,10 +22,16 @@ export function write(m: SaveModel): Uint8Array {
     c = l.constants;
   const r = m.copies.source === 'backup' ? l.backup : l.main,
     o = (s: string) => wramOffset(l, r, s);
+  const itemStart = itemTableOffsets(l, r).table;
+  const itemBackup = itemTableOffsets(l, l.backup).table;
+  const itemMain = itemTableOffsets(l, l.main).table;
+  const itemTable = l.tables.item ? b.slice(itemStart, itemStart + l.tables.item.size) : undefined;
   const cleanCopies =
     m.copies.main.valid &&
     m.copies.backup.valid &&
     b[l.sram.sWritingBackup] === 0 &&
+    (!itemTable || same(b.slice(itemMain, itemMain + itemTable.length),
+      b.slice(itemBackup, itemBackup + itemTable.length))) &&
     same(
       Array.from(b.slice(l.main.options, l.main.check1)),
       Array.from(b.slice(l.backup.options, l.backup.check1)),
@@ -77,6 +85,7 @@ export function write(m: SaveModel): Uint8Array {
         moveTable,
         effectiveRules,
         effectiveRules !== old.rules ? undefined : before,
+        itemTable,
       );
       b.set(raw, o('wPartyMon1') + i * l.party.size);
       if (!before || mon.nickname !== before.nickname)
@@ -100,7 +109,9 @@ export function write(m: SaveModel): Uint8Array {
               l.sram.sPartyMailBackup + previous * mailSize,
               l.sram.sPartyMailBackup + (previous + 1) * mailSize,
             )
-          : blankMail(g, mon, b[o('wPartyMon1') + i * l.party.size + l.party.Species]);
+          : blankMail(g, mon,
+            b[o('wPartyMon1') + i * l.party.size + l.party.Species],
+            b[o('wPartyMon1') + i * l.party.size + l.party.Item]);
       for (const start of [l.sram.sPartyMail, l.sram.sPartyMailBackup])
         b.set(payload, start + i * mailSize);
     }
@@ -111,7 +122,7 @@ export function write(m: SaveModel): Uint8Array {
     if (g.items.find((i) => i.index === d.mon.item)?.mail && old.daycare[i].mon.item !== d.mon.item)
       throw new Error('Daycare Pokémon cannot be assigned new mail.');
     b.set(
-      encodeMon(d.mon, g, false, monTable, moveTable, m.rules, old.daycare[i].mon),
+      encodeMon(d.mon, g, false, monTable, moveTable, m.rules, old.daycare[i].mon, itemTable),
       o(d.symbol),
     );
     if (d.nicknameSymbol)
@@ -132,13 +143,16 @@ export function write(m: SaveModel): Uint8Array {
     ['pc', 'wNumPCItems', 'wPCItems'],
   ]) {
     if (same(m.bag[key], old.bag[key])) continue;
-    const stride = key === 'key' ? 1 : 2;
+    const stride = pocketStride(l, key);
+    const start = o(sym);
     b[o(count)] = m.bag[key].length;
     m.bag[key].forEach((s, i) => {
-      b[o(sym) + i * stride] = s.item;
-      if (stride === 2) b[o(sym) + i * stride + 1] = s.quantity;
+      const entry = start + i * stride;
+      if (stride === 3) setBE16(b, entry, s.item);
+      else b[entry] = itemTable && l.tables.item ? indexToId(itemTable, s.item, l.tables.item) : s.item;
+      if (stride > 1) b[entry + stride - 1] = s.quantity;
     });
-    b[o(sym) + m.bag[key].length * stride] = 255;
+    b[start + m.bag[key].length * stride] = 255;
   }
   if (!same(m.tms, old.tms)) b.set(m.tms, o('wTMsHMs'));
   for (const kind of ['caught', 'seen'] as const)
@@ -195,8 +209,10 @@ export function write(m: SaveModel): Uint8Array {
           .flatMap((x) => x.slots)
           .find((x) => x?.pointer?.entry === pointer.entry && x?.pointer?.pool === pointer.pool) ||
         undefined;
-      if (!same(mon, originalMon))
+      if (!same(mon, originalMon)) {
         b.set(encodeMon(mon, g, true, monTable, moveTable, m.rules, originalMon), p);
+        if (itemTable) b[boxedItemHighOffset(l, pointer.pool, pointer.entry)] = mon.item >>> 8;
+      }
       raw[j] = pointer.entry;
       raw[byte] = (raw[byte] & ~bit) | (pointer.pool === 2 ? bit : 0);
     });
@@ -212,6 +228,7 @@ export function write(m: SaveModel): Uint8Array {
     b.set(options, dest.options);
     b.set(monTable, dest.monTable);
     b.set(moveTable, dest.moveTable);
+    if (itemTable) b.set(itemTable, itemTableOffsets(l, dest).table);
     b[dest.check1] = c.SAVE_CHECK_VALUE_1;
     b[dest.check2] = c.SAVE_CHECK_VALUE_2;
   }

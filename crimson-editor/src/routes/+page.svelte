@@ -560,7 +560,7 @@
         {:else}{#each model.bag[pocket] as stack, i}<div class="move-row">
               <label
                 >Item<select bind:value={stack.item}
-                  >{#each model.data.items.filter((x) => x.index > 0 && x.index < 255 && (pocket === 'pc' || x.pocket === model!.data.layout.constants[pocket === 'items' ? 'ITEM' : pocket === 'balls' ? 'BALL' : 'KEY_ITEM'])) as item}<option
+                  >{#each model.data.items.filter((x) => x.index > 0 && x.index !== 255 && x.name !== '?' && (pocket === 'pc' || x.pocket === model!.data.layout.constants[pocket === 'items' ? 'ITEM' : pocket === 'balls' ? 'BALL' : 'KEY_ITEM'])) as item}<option
                       value={item.index}>{item.name} · {item.const}</option
                     >{/each}</select
                 ></label
@@ -582,7 +582,8 @@
               const item = model.data.items.find(
                 (x) =>
                   x.index > 0 &&
-                  x.index < 255 &&
+                  x.index !== 255 &&
+                  x.name !== '?' &&
                   (pocket === 'pc' || x.pocket === p) &&
                   !model!.bag[pocket].some((s) => s.item === x.index),
               );
@@ -612,7 +613,7 @@
           >
         </div>
         <div class="dex-grid">
-          {#each model.data.species.filter((s) => `${s.name} ${s.const}`
+          {#each model.data.species.filter((s) => !s.const.startsWith('RETIRED_') && `${s.name} ${s.const}`
               .toLowerCase()
               .includes(dexSearch.toLowerCase())) as s}<div>
               <b>{s.name}</b><small>{s.const}</small><label

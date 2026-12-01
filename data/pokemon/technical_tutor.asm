@@ -377,7 +377,7 @@ TechnicalTutorPointers::
 	dba TechnicalTutor_PAWNIARD ; PAWNIARD
 	dba TechnicalTutor_BISHARP ; BISHARP
 	dba TechnicalTutor_KINGAMBIT ; KINGAMBIT
-	dba TechnicalTutor_WOLFKIN ; WOLFKIN
+	dba TechnicalTutor_WOLFAN ; WOLFAN
 	dba TechnicalTutor_None ; RETIRED_NUZLEAF
 	dba TechnicalTutor_WARWOLF ; WARWOLF
 	dba TechnicalTutor_OVERQWIL ; OVERQWIL
@@ -9731,7 +9731,7 @@ TechnicalTutor_KINGAMBIT:
 	dw X_SCISSOR
 	dw 0
 
-TechnicalTutor_WOLFKIN:
+TechnicalTutor_WOLFAN:
 	dw BODY_SLAM
 	dw DOUBLE_TEAM
 	dw ICY_WIND

@@ -5,6 +5,8 @@ import { encode } from '../src/lib/save/text';
 import { parse } from '../src/lib/save/parse';
 import { template } from '../src/lib/save/mon';
 import { write } from '../src/lib/save/write';
+import { setLE16 } from '../src/lib/save/bytes';
+import { itemTableOffsets } from '../src/lib/save/items';
 const manifest = JSON.parse(
   readFileSync(new URL('../static/gamedata/manifest.json', import.meta.url), 'utf8'),
 );
@@ -32,6 +34,12 @@ export function emptySave(g = game): Uint8Array {
   for (const r of [l.main, l.backup]) {
     b[r.check1] = c.SAVE_CHECK_VALUE_1;
     b[r.check2] = c.SAVE_CHECK_VALUE_2;
+    if (l.tables.item) {
+      const { table } = itemTableOffsets(l, r);
+      b[table] = c.ITEM_FIXED_RUNTIME_IDS;
+      for (let id = 1; id <= c.ITEM_FIXED_RUNTIME_IDS; id++)
+        setLE16(b, table + 2 * id, id <= c.ITEM_FIXED_IDS ? id : c.SURF_MAIL + id - c.ITEM_FIXED_IDS - 1);
+    }
   }
   // Deliberately non-zero trailer and untouched bank 7 to check preservation.
   for (let i = 65536; i < b.length; i++) b[i] = (i * 37) & 255;

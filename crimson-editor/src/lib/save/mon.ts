@@ -35,6 +35,8 @@ export function parseMon(
   nickname = '',
   ot = '',
   egg = false,
+  itemTable?: Uint8Array,
+  boxedItemHigh = 0,
 ): Mon {
   const l = g.layout,
     f = fields(l, box),
@@ -49,7 +51,9 @@ export function parseMon(
   return {
     raw: Array.from(raw),
     species: box ? le16(raw, f.Species) : (idToIndex(monTable, raw[f.Species], l.tables.mon) ?? -1),
-    item: raw[f.Item],
+    item: box ? (boxedItemHigh << 8) | raw[f.Item]
+      : itemTable && l.tables.item ? (idToIndex(itemTable, raw[f.Item], l.tables.item) ?? -1)
+        : raw[f.Item],
     moves,
     pp: box
       ? moves.map((n, i) => maxPP(g.moves.find((m) => m.index === n)?.pp || 0, pp[i] >>> 6))
@@ -76,7 +80,7 @@ export function parseMon(
       box || raw.length <= l.party.MaxHP
         ? []
         : Array.from({ length: 6 }, (_, i) => be16(raw, l.party.MaxHP + 2 * i)),
-    bad: box && le16(raw, b.CHECKSUM) !== savemonChecksum(raw, b.CHECKSUM),
+    bad: box && le16(raw, b.CHECKSUM) !== savemonChecksum(raw, b.CHECKSUM, boxedItemHigh),
   };
 }
 export function encodeMon(
@@ -87,6 +91,7 @@ export function encodeMon(
   moveTable: Uint8Array,
   rules: number,
   original?: Mon,
+  itemTable?: Uint8Array,
 ): Uint8Array {
   const l = g.layout,
     b = l.boxed,
@@ -96,7 +101,9 @@ export function encodeMon(
   if (!species) throw new Error(`Unknown species ${m.species}`);
   if (box) setLE16(raw, f.Species, m.species);
   else raw[f.Species] = indexToId(monTable, m.species, l.tables.mon);
-  raw[f.Item] = m.item;
+  raw[f.Item] = !box && itemTable && l.tables.item
+    ? indexToId(itemTable, m.item, l.tables.item)
+    : m.item & 255;
   m.moves.forEach((n, i) => {
     raw[f.Moves + i] = box ? n & 255 : indexToId(moveTable, n, l.tables.move);
     raw[f.PP + i] = (m.ups[i] << 6) | (box ? (n >>> 8) & 63 : m.pp[i]);
@@ -119,7 +126,7 @@ export function encodeMon(
       raw.set(encode(m.nickname, b.NAME_LENGTH, b.NAME_LENGTH, g.charmap), b.NICKNAME);
     if (!original || m.ot !== original.ot)
       raw.set(encode(m.ot, b.NAME_LENGTH, b.NAME_LENGTH, g.charmap), b.OT);
-    setLE16(raw, b.CHECKSUM, savemonChecksum(raw, b.CHECKSUM));
+    setLE16(raw, b.CHECKSUM, savemonChecksum(raw, b.CHECKSUM, l.tables.item ? m.item >>> 8 : 0));
   } else {
     raw[l.party.HiddenPowerType] = m.hpType;
     if (raw.length > l.party.Unused)

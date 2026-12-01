@@ -1042,8 +1042,8 @@ KingambitFrontpic: INCBIN "gfx/pokemon/kingambit/front.animated.2bpp.lz"
 KingambitBackpic:  INCBIN "gfx/pokemon/kingambit/back.2bpp.lz"
 LopunnyFrontpic: INCBIN "gfx/pokemon/lopunny/front.animated.2bpp.lz"
 LopunnyBackpic:  INCBIN "gfx/pokemon/lopunny/back.2bpp.lz"
-WolfkinFrontpic: INCBIN "gfx/pokemon/wolfkin/front.animated.2bpp.lz"
-WolfkinBackpic:  INCBIN "gfx/pokemon/wolfkin/back.2bpp.lz"
+WolfanFrontpic: INCBIN "gfx/pokemon/wolfan/front.animated.2bpp.lz"
+WolfanBackpic:  INCBIN "gfx/pokemon/wolfan/back.2bpp.lz"
 
 SECTION "Pics 31", ROMX
 

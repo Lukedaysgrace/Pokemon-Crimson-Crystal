@@ -380,9 +380,10 @@ PokemonCries::
 	mon_cry CRY_KIRLIA,      $0c0,  $09a ; PAWNIARD
 	mon_cry CRY_VILEPLUME,   $000,  $160 ; BISHARP
 	mon_cry CRY_BLASTOISE,  -$1c0,  $200 ; KINGAMBIT
-	mon_cry CRY_GROWLITHE,   $078,  $0d0 ; WOLFKIN
-	mon_cry CRY_GROWLITHE,   $078,  $0d0 ; RETIRED_NUZLEAF
-	mon_cry CRY_GROWLITHE,  -$0b0,  $160 ; WARWOLF
+	; Wolfrunt and Warwolf settings from just-late/pokelavender.
+	mon_cry CRY_GIRAFARIG,   $09b,  $06a ; WOLFAN
+	mon_cry CRY_GIRAFARIG,   $09b,  $06a ; RETIRED_NUZLEAF
+	mon_cry CRY_TEDDIURSA,  -$115,  $10f ; WARWOLF
 	mon_cry CRY_SLOWKING,    $000,  $100 ; OVERQWIL
 	mon_cry CRY_SCRAGGY,     $0df,  $0c0 ; SCRAGGY
 	mon_cry CRY_SCRAFTY,     $061,  $12c ; SCRAFTY

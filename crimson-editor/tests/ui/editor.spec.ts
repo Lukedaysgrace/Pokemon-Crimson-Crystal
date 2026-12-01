@@ -92,6 +92,7 @@ test('invalid container shows diagnostics without enabling download', async ({ p
 test('selects the correct layout when two save profiles share a source commit', async ({ page }) => {
   const old = JSON.parse(readFileSync(new URL('../../static/gamedata/c1a7287b-v2.json', import.meta.url), 'utf8'));
   await page.goto('/');
+  await expect(page.getByLabel('Open save file')).toBeEnabled();
   await page.getByLabel('Open save file').setInputFiles({
     name: 'previous-jirachi.sav',
     mimeType: 'application/octet-stream',

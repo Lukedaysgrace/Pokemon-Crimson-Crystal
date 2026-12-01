@@ -19,7 +19,7 @@ from attacking_learnsets import check_level, review as attacking_review
 CACHE = ROOT / 'tools/lumi_learnsets/cache/smogon-sv'
 RECEIPT = ROOT / 'tools/testdata/canonical_learnsets.json'
 CUSTOM = {'WATU', 'MESMERIA', 'KOTORA', 'RAITORA', 'KAMITORA', 'GOROCHU',
-          'WOLFKIN', 'WARWOLF', 'RETIRED_NUZLEAF'}
+          'WOLFAN', 'WARWOLF', 'RETIRED_NUZLEAF'}
 ALIASES = {
     'AEGISLASH_BLADE': 'aegislash',
     # This game's sole Zorua family uses the Hisuian forms at these stable slots.

@@ -6477,14 +6477,6 @@
       "breeding_fallbacks": {}
     },
     {
-      "species": "NUZLEAF",
-      "name": "Nuzleaf",
-      "newly_available": [],
-      "removed_moves": [],
-      "new_tutor_routes": [],
-      "breeding_fallbacks": {}
-    },
-    {
       "species": "OCTILLERY",
       "name": "Octillery",
       "newly_available": [
@@ -7657,14 +7649,6 @@
       "breeding_fallbacks": {}
     },
     {
-      "species": "SEEDOT",
-      "name": "Seedot",
-      "newly_available": [],
-      "removed_moves": [],
-      "new_tutor_routes": [],
-      "breeding_fallbacks": {}
-    },
-    {
       "species": "SEEL",
       "name": "Seel",
       "newly_available": [
@@ -7744,14 +7728,6 @@
         "BODY_PRESS",
         "SELFDESTRUCT"
       ],
-      "breeding_fallbacks": {}
-    },
-    {
-      "species": "SHIFTRY",
-      "name": "Shiftry",
-      "newly_available": [],
-      "removed_moves": [],
-      "new_tutor_routes": [],
       "breeding_fallbacks": {}
     },
     {
