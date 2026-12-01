@@ -30,6 +30,7 @@ MaleTrainers:
 	db CUEBALL
 	db KARATE_KING
 	db SLOT_MANIAC
+	db ENGINEER
 .End
 
 FemaleTrainers:

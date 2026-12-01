@@ -439,6 +439,7 @@ LYRA EQU __enum__
 	trainerclass GUITARIST ; 2b
 	const CLYDE
 	const VINCENT
+	const GUITARIST_RIFF
 
 	trainerclass HIKER ; 2c
 	const ANTHONY1
@@ -910,5 +911,9 @@ HOSTESS_TIERS EQU 7
 	const DUELIST_IRIS
 	const DUELIST_IRELIA
 	const DUELIST_SONIA
+
+	trainerclass ENGINEER
+	const ENGINEER_GREGORY
+	const ENGINEER_HORTON
 
 NUM_TRAINER_CLASSES EQU __enum__

@@ -1,9 +1,10 @@
 	object_const_def ; object_event constants
 	const VERMILIONGYM_SURGE
-	const VERMILIONGYM_GENTLEMAN
+	const VERMILIONGYM_ENGINEER_GREGORY
 	const VERMILIONGYM_ROCKER
-	const VERMILIONGYM_SUPER_NERD
+	const VERMILIONGYM_ENGINEER_HORTON
 	const VERMILIONGYM_GYM_GUY
+	const VERMILIONGYM_ROCKER_RIFF
 
 VermilionGym_MapScripts:
 	db 0 ; scene scripts
@@ -23,9 +24,10 @@ VermilionGymSurgeScript:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_LTSURGE
-	setevent EVENT_BEAT_GENTLEMAN_GREGORY
+	setevent EVENT_BEAT_ENGINEER_GREGORY
 	setevent EVENT_BEAT_GUITARIST_VINCENT
-	setevent EVENT_BEAT_JUGGLER_HORTON
+	setevent EVENT_BEAT_ENGINEER_HORTON
+	setevent EVENT_BEAT_GUITARIST_RIFF
 	opentext
 	writetext ReceivedThunderBadgeText
 	playsound SFX_GET_BADGE
@@ -46,13 +48,13 @@ VermilionGymSurgeScript:
 	closetext
 	end
 
-TrainerGentlemanGregory:
-	trainer GENTLEMAN, GREGORY, EVENT_BEAT_GENTLEMAN_GREGORY, GentlemanGregorySeenText, GentlemanGregoryBeatenText, 0, .Script
+TrainerEngineerGregory:
+	trainer ENGINEER, ENGINEER_GREGORY, EVENT_BEAT_ENGINEER_GREGORY, EngineerGregorySeenText, EngineerGregoryBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext GentlemanGregoryAfterBattleText
+	writetext EngineerGregoryAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -68,13 +70,24 @@ TrainerGuitaristVincent:
 	closetext
 	end
 
-TrainerJugglerHorton:
-	trainer JUGGLER, HORTON, EVENT_BEAT_JUGGLER_HORTON, JugglerHortonSeenText, JugglerHortonBeatenText, 0, .Script
+TrainerEngineerHorton:
+	trainer ENGINEER, ENGINEER_HORTON, EVENT_BEAT_ENGINEER_HORTON, EngineerHortonSeenText, EngineerHortonBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext JugglerHortonAfterBattleText
+	writetext EngineerHortonAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerGuitaristRiff:
+	trainer GUITARIST, GUITARIST_RIFF, EVENT_BEAT_GUITARIST_RIFF, GuitaristRiffSeenText, GuitaristRiffBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext GuitaristRiffAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -160,26 +173,25 @@ LtSurgeFightDoneText:
 	line "are still at it!"
 	done
 
-GentlemanGregorySeenText:
-	text "You're here to"
-	line "defeat LT.SURGE?"
+EngineerGregorySeenText:
+	text "I wired the GYM's"
+	line "power supply."
 
-	para "Not if I can help"
-	line "it!"
+	para "Let's see what"
+	line "you can handle!"
 	done
 
-GentlemanGregoryBeatenText:
-	text "Sorry I failed"
-	line "you, LT.SURGE,"
-	cont "sir!"
+EngineerGregoryBeatenText:
+	text "There goes the"
+	line "breaker!"
 	done
 
-GentlemanGregoryAfterBattleText:
-	text "When I was still"
-	line "in the army, LT."
+EngineerGregoryAfterBattleText:
+	text "GOLEM helps lay"
+	line "the heavy cables."
 
-	para "SURGE saved my"
-	line "life."
+	para "MAGNEZONE keeps"
+	line "a steady current."
 	done
 
 GuitaristVincentSeenText:
@@ -205,23 +217,46 @@ GuitaristVincentAfterBattleText:
 	line "toast…"
 	done
 
-JugglerHortonSeenText:
-	text "I'm going to take"
-	line "you down! Prepare"
-	cont "to be shocked!"
+EngineerHortonSeenText:
+	text "I test the GYM's"
+	line "sensors."
+
+	para "Let's see how fast"
+	line "you can react!"
 	done
 
-JugglerHortonBeatenText:
-	text "Gwaaah!"
-	line "I was overpowered…"
+EngineerHortonBeatenText:
+	text "That went off"
+	line "the scale!"
 	done
 
-JugglerHortonAfterBattleText:
-	text "Don't get too com-"
-	line "fortable about"
+EngineerHortonAfterBattleText:
+	text "LANTURN lights up"
+	line "the crawl spaces."
 
-	para "beating me…"
-	line "LT.SURGE is tough."
+	para "I can check the"
+	line "wiring down there."
+	done
+
+GuitaristRiffSeenText:
+	text "My amp's plugged"
+	line "in and ready!"
+
+	para "Let's make some"
+	line "noise!"
+	done
+
+GuitaristRiffBeatenText:
+	text "Hey! Who pulled"
+	line "the plug?"
+	done
+
+GuitaristRiffAfterBattleText:
+	text "AMPHAROS sings"
+	line "over my amp."
+
+	para "I let it do the"
+	line "encores."
 	done
 
 VermilionGymGuyText:
@@ -287,9 +322,10 @@ VermilionGym_MapEvents:
 	bg_event  3, 15, BGEVENT_READ, VermilionGymStatue
 	bg_event  6, 15, BGEVENT_READ, VermilionGymStatue
 
-	db 5 ; object events
+	db 6 ; object events
 	object_event  5,  2, SPRITE_SURGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, VermilionGymSurgeScript, -1
-	object_event  8,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerGentlemanGregory, -1
+	object_event  8,  8, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerEngineerGregory, -1
 	object_event  4,  7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 3, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerGuitaristVincent, -1
-	object_event  0, 10, SPRITE_JUGGLER_NEW, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerJugglerHorton, -1
+	object_event  0, 10, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerEngineerHorton, -1
 	object_event  7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, VermilionGymGuyScript, -1
+	object_event  8, 13, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerGuitaristRiff, -1

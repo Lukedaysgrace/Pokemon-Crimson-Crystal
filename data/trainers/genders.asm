@@ -109,3 +109,4 @@ BTTrainerClassGenders:
 	db MALE ; SLOT_MANIAC
 	db FEMALE ; HOSTESS
 	db FEMALE ; DUELIST
+	db MALE ; ENGINEER

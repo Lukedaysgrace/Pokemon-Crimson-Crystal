@@ -109,3 +109,4 @@ TrainerGroups:
 	dba SlotManiacGroup ; SLOT_MANIAC
 	dba HostessGroup ; HOSTESS
 	dba DuelistGroup ; DUELIST
+	dba EngineerGroup ; ENGINEER

@@ -1223,14 +1223,14 @@
 ; Juggler
 	const EVENT_BEAT_JUGGLER_IRWIN
 	const EVENT_BEAT_JUGGLER_FRITZ
-	const EVENT_BEAT_JUGGLER_HORTON
+	const EVENT_BEAT_ENGINEER_HORTON ; preserve the former Juggler's defeat flag
 	const EVENT_BEAT_JUGGLER_IRWIN2
 	const EVENT_BEAT_JUGGLER_IRWIN3
 ; Gentleman
 	const EVENT_BEAT_GENTLEMAN_PRESTON
 	const EVENT_BEAT_GENTLEMAN_EDWARD
-	const EVENT_BEAT_GENTLEMAN_GREGORY
-	const EVENT_BEAT_GENTLEMAN_VIRGIL
+	const EVENT_BEAT_ENGINEER_GREGORY ; preserve the former Gentleman's defeat flag
+	const EVENT_BEAT_GUITARIST_RIFF ; reuses the unused Gentleman Virgil slot
 	const EVENT_BEAT_GENTLEMAN_ALFRED
 ; Scientist
 	const EVENT_BEAT_SCIENTIST_ROSS
