@@ -2917,6 +2917,29 @@ _UpdateSprites::
 	push af
 	ld a, 1
 	ldh [hOAMUpdate], a
+	ld a, [wMapGroup]
+	cp GROUP_GOLDENROD_CITY
+	jr nz, .ordinary
+	ld a, [wMapNumber]
+	cp MAP_GOLDENROD_CITY
+	jr nz, .ordinary
+	farcall BeginGoldenrodStreetlightPalettes
+	call .draw
+	farcall EndGoldenrodStreetlightPalettes
+	ld e, a
+	pop af
+	ldh [hOAMUpdate], a
+	ld a, e
+	ldh [hCGBPalUpdate], a
+	ret
+
+.ordinary
+	call .draw
+	pop af
+	ldh [hOAMUpdate], a
+	ret
+
+.draw
 	; Cherry blossom petals claim the lowest OAM indices so they fall in front
 	; of the player and NPCs; every other weather layers behind the map objects
 	; and is drawn after them. Whichever call owns the current weather is also
@@ -2926,8 +2949,6 @@ _UpdateSprites::
 	farcall DoOverworldWeather
 	call .fill
 	farcall TrainerPortrait_ClipOAM
-	pop af
-	ldh [hOAMUpdate], a
 	ret
 
 .fill
@@ -3141,6 +3162,26 @@ InitSprites:
 	ldh [hFFC0], a
 	cp SCREEN_HEIGHT_PX + 2 * TILE_WIDTH
 	jp nc, .done
+	ld a, [wMapGroup]
+	cp GROUP_GOLDENROD_CITY
+	jr nz, .normal_palette
+	ld a, [wMapNumber]
+	cp MAP_GOLDENROD_CITY
+	jr nz, .normal_palette
+	push bc
+	push de
+	ld a, d
+	and PALETTE_MASK
+	farcall_a GoldenrodStreetlightObjectPalette
+	pop de
+	pop bc
+	jr nc, .normal_palette
+	ld h, a
+	ld a, d
+	and $ff ^ PALETTE_MASK
+	or h
+	ld d, a
+.normal_palette
 	ld hl, OBJECT_FACING_STEP
 	add hl, bc
 	ld a, [hl]

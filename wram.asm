@@ -3754,3 +3754,10 @@ wBTBadgeSpriteBit:: db
 wBTBadgeSpriteRows:: db
 	align 4
 wBTArtBuffer:: ds 12 * 16
+
+SECTION "Goldenrod Streetlight Scratch", WRAMX, BANK[5]
+wGoldenrodStreetlightPaletteForSource:: ds 8
+wGoldenrodStreetlightPalettesReserved:: db
+wGoldenrodStreetlightPalettesUsed:: db
+wGoldenrodStreetlightPreviousPalettes:: db
+wGoldenrodStreetlightPaletteUpload:: db

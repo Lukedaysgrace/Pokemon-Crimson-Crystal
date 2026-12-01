@@ -315,6 +315,7 @@ LoadMapTimeOfDay:
 LoadGraphics:
 	call LoadTileset
 	call LoadTilesetGFX
+	farcall LoadOceanTiles
 	xor a
 	ldh [hMapAnims], a
 	xor a

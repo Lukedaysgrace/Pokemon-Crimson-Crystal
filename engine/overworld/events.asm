@@ -225,6 +225,10 @@ HandleMapBackground:
 	farcall _UpdateSprites
 	farcall ScrollScreen
 	farcall PlaceMapNameSign
+	ld a, [wMapGroup]
+	cp GROUP_GOLDENROD_CITY
+	ret nz
+	farcall UpdateGoldenrodStreetlightCorners
 	ret
 
 CheckPlayerState:

@@ -124,21 +124,21 @@
 	tilecoll WALL, WALL, WALL, WALL ; 7b
 	tilecoll WALL, WALL, WALL, WALL ; 7c
 	tilecoll WALL, WALL, WALL, WALL ; 7d
-	tilecoll WALL, WALL, WALL, WALL ; 7e
+	tilecoll WALL, FLOOR, WALL, FLOOR ; 7e
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 7f
 	tilecoll WALL, WALL, WALL, WALL ; 80
 	tilecoll WALL, WALL, WALL, WALL ; 81
 	tilecoll WALL, WALL, WALL, WALL ; 82
 	tilecoll WALL, WALL, WALL, WALL ; 83
 	tilecoll WALL, WALL, WALL, WALL ; 84
-	tilecoll WALL, WALL, WALL, DOOR ; 85 (pink Poke Center/Mart door)
-	tilecoll WALL, WALL, WALL, WALL ; 86 (pink PC sign)
-	tilecoll WALL, WALL, WALL, WALL ; 87 (pink MART sign)
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 88 left streetlight top
-	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 89 left streetlight base and pool
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 8a right streetlight top
-	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 8b right streetlight base and pool
-	tilecoll WALL, WALL, WALL, WALL ; 8c (free)
+	tilecoll WALL, WALL, WALL, DOOR ; 85
+	tilecoll WALL, WALL, WALL, WALL ; 86
+	tilecoll WALL, WALL, WALL, WALL ; 87
+	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 88
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 89
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 8a
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 8b
+	tilecoll WALL, WALL, WALL, WALL ; 8c
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 8d
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 8e
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 8f
@@ -154,9 +154,11 @@
 	tilecoll WALL, WALL, WALL, WALL ; 99
 	tilecoll WALL, WALL, NIGHT_DOOR, WALL ; 9a
 	tilecoll WALL, WALL, WALL, WALL ; 9b
-	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; 9c puddle on path
-	tilecoll WALL, WALL, WALL, WALL ; 9d goldenrod dept store sign
-	tilecoll WALL, WALL, DOOR, DOOR ; 9e goldenrod dept store double doors
-	tilecoll WALL, WALL, WALL, WALL ; 9f game corner neon facade
-	tilecoll WALL, WALL, DOOR, WALL ; a0 game corner neon facade
-	tilecoll WALL, WALL, WALL, WALL ; a1 game corner neon facade
+	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; 9c
+	tilecoll WALL, WALL, WALL, WALL ; 9d
+	tilecoll WALL, WALL, DOOR, DOOR ; 9e
+	tilecoll WALL, WALL, WALL, WALL ; 9f
+	tilecoll WALL, WALL, DOOR, WALL ; a0
+	tilecoll WALL, WALL, WALL, WALL ; a1
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a2
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a3
