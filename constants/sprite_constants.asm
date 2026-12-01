@@ -75,7 +75,7 @@
 	const SPRITE_SAILOR ; 49
 	const SPRITE_BIKER ; 4a
 	const SPRITE_PHARMACIST ; 4b
-	const SPRITE_MONSTER ; 4c
+	const SPRITE_ENGINEER ; 4c (unused Monster overworld slot)
 	const SPRITE_FAIRY ; 4d
 	const SPRITE_BIRD ; 4e
 	const SPRITE_DRAGON ; 4f

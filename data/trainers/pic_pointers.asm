@@ -109,3 +109,4 @@ TrainerPicPointers::
 	dba SlotManiacPic ; SLOT_MANIAC
 	dba HostessPic ; HOSTESS
 	dba DuelistPic ; DUELIST
+	dba EngineerPic ; ENGINEER

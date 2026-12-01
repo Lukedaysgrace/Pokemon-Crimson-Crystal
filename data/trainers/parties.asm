@@ -3254,7 +3254,7 @@ GentlemanGroup:
 	dw SLASH, THUNDERBOLT, PLAY_ROUGH, IRON_TAIL
 	db -1 ; end
 
-	next_list_item ; GENTLEMAN (3) GREGORY - Vermilion Gym
+	next_list_item ; GENTLEMAN (3) GREGORY - unused legacy entry; now ENGINEER_GREGORY
 	db "GREGORY@", TRAINERTYPE_MOVES
 	db 57
 	dw RAICHU
@@ -4407,6 +4407,19 @@ GuitaristGroup:
 	dw THUNDERBOLT, BUG_BUZZ, SIGNAL_BEAM, AGILITY
 	db -1 ; end
 
+	next_list_item ; GUITARIST (3) GUITARIST_RIFF - Vermilion Gym
+	db "RIFF@", TRAINERTYPE_MOVES
+	db 55
+	dw JOLTEON
+	dw THUNDERBOLT, VOLT_SWITCH, SHADOW_BALL, SIGNAL_BEAM
+	db 56
+	dw RAICHU_ALOLAN
+	dw THUNDERBOLT, PSYCHIC_M, SURF, NASTY_PLOT
+	db 57
+	dw AMPHAROS
+	dw DISCHARGE, HYPER_VOICE, DRAGON_PULSE, POWER_GEM
+	db -1 ; end
+
 	end_list_items
 
 HikerGroup:
@@ -4908,7 +4921,7 @@ JugglerGroup:
 	dw PSYCHIC_M, POWER_GEM, SHADOW_BALL, MORNING_SUN
 	db -1 ; end
 
-	next_list_item ; JUGGLER (3) HORTON - Vermilion Gym
+	next_list_item ; JUGGLER (3) HORTON - unused legacy entry; now ENGINEER_HORTON
 	db "HORTON@", TRAINERTYPE_MOVES
 	db 57
 	dw ELECTIVIRE
@@ -9453,6 +9466,37 @@ DuelistGroup:
 	dw PERRSERKER
 	db ABILITY_2 ; Tough Claws
 	dw IRON_HEAD, CLOSE_COMBAT, SEED_BOMB, SWORDS_DANCE
+	db -1 ; end
+
+	end_list_items
+
+SECTION "Engineer Trainer Parties", ROMX
+
+EngineerGroup:
+	next_list_item ; ENGINEER (1) ENGINEER_GREGORY - Vermilion Gym
+	db "GREGORY@", TRAINERTYPE_MOVES
+	db 55
+	dw ELECTRODE
+	dw VOLT_SWITCH, FOUL_PLAY, TAUNT, LIGHT_SCREEN
+	db 57
+	dw MAGNEZONE
+	dw THUNDERBOLT, FLASH_CANNON, LOCK_ON, ZAP_CANNON
+	db 57
+	dw GOLEM_ALOLAN
+	dw WILD_CHARGE, STONE_EDGE, EARTHQUAKE, STEALTH_ROCK
+	db -1 ; end
+
+	next_list_item ; ENGINEER (2) ENGINEER_HORTON - Vermilion Gym
+	db "HORTON@", TRAINERTYPE_MOVES
+	db 55
+	dw VIKAVOLT
+	dw THUNDERBOLT, BUG_BUZZ, ENERGY_BALL, STICKY_WEB
+	db 56
+	dw LANTURN
+	dw THUNDERBOLT, SURF, ICE_BEAM, TAIL_GLOW
+	db 57
+	dw ELECTRODE_HISUIAN
+	dw THUNDERBOLT, LEAF_STORM, VOLT_SWITCH, REFLECT
 	db -1 ; end
 
 	end_list_items

@@ -330,6 +330,11 @@ DuelistSpriteGFX:: INCBIN "gfx/sprites/duelistow.2bpp"
 DuelistSpriteGFXEnd::
 assert DuelistSpriteGFXEnd - DuelistSpriteGFX == 24 * 16
 
+SECTION "Engineer Walking Sprite", ROMX
+EngineerSpriteGFX:: INCBIN "gfx/sprites/engineer.2bpp"
+EngineerSpriteGFXEnd::
+assert EngineerSpriteGFXEnd - EngineerSpriteGFX == 24 * 16
+
 SECTION "Nurse Chansey Sprite", ROMX
 NurseChanseySpriteGFX:: INCBIN "gfx/sprites/nurse_chansey.2bpp"
 NurseChanseySpriteGFXEnd::

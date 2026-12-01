@@ -107,3 +107,4 @@ TrainerClassNames::
 	db "SLOT MANIAC@"
 	db "HOSTESS@"
 	db "DUELIST@"
+	db "ENGINEER@"

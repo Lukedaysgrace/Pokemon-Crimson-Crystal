@@ -1892,17 +1892,21 @@ PortraitTexts:
 	dba TinTowerEusineSuicuneText
 	db PORTRAIT_EUSINE
 ; VermilionGym
-	dba GentlemanGregoryAfterBattleText
+	dba EngineerGregoryAfterBattleText
 	db 0
-	dba GentlemanGregorySeenText
+	dba EngineerGregorySeenText
+	db 0
+	dba EngineerHortonAfterBattleText
+	db 0
+	dba EngineerHortonSeenText
+	db 0
+	dba GuitaristRiffAfterBattleText
+	db 0
+	dba GuitaristRiffSeenText
 	db 0
 	dba GuitaristVincentAfterBattleText
 	db 0
 	dba GuitaristVincentSeenText
-	db 0
-	dba JugglerHortonAfterBattleText
-	db 0
-	dba JugglerHortonSeenText
 	db 0
 	dba LtSurgeFightDoneText
 	db PORTRAIT_SURGE
