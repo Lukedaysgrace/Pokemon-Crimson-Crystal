@@ -134,10 +134,10 @@
 	tilecoll WALL, WALL, WALL, DOOR ; 85 (pink Poke Center/Mart door)
 	tilecoll WALL, WALL, WALL, WALL ; 86 (pink PC sign)
 	tilecoll WALL, WALL, WALL, WALL ; 87 (pink MART sign)
-	tilecoll WALL, WALL, WALL, WALL ; 88 (free)
-	tilecoll WALL, WALL, WALL, WALL ; 89 (free)
-	tilecoll WALL, WALL, WALL, WALL ; 8a (free)
-	tilecoll WALL, WALL, WALL, WALL ; 8b (free)
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 88 left streetlight top
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 89 left streetlight base and pool
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 8a right streetlight top
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 8b right streetlight base and pool
 	tilecoll WALL, WALL, WALL, WALL ; 8c (free)
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 8d
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 8e

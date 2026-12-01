@@ -86,6 +86,7 @@ LoadSpecialMapPalette:
 	call FarCopyWRAM
 	farcall ApplyOceanPalette ; open-sea maps: sand-coloured foam on the normal water palette
 	call ApplyLakeOfRagePuddlePalette
+	farcall LoadGoldenrodStreetlightPalette
 	scf
 	ret
 

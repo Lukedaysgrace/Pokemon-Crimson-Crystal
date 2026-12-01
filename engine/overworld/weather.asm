@@ -1242,7 +1242,7 @@ ApplyWeatherTint::
 ; brightness. Harsh sunlight instead lifts each palette's highlight toward
 ; white and warms its midtones and shadows; see the SUN_* constants for why
 ; it is shaped that way rather than as a straight brightness increase.
-; Palette 7 is text/UI and is intentionally untouched.
+; Palette 7's font colors are intentionally untouched.
 	push af
 	push bc
 	push de
@@ -1472,6 +1472,7 @@ endr
 	pop af
 	ldh [rSVBK], a
 .done
+	farcall ApplyGoldenrodStreetlightHeadPalette
 	pop hl
 	pop de
 	pop bc
@@ -1875,6 +1876,7 @@ _CopyTilesetGFX::
 	farcall LoadMapGroupRoof
 
 .skip_roof
+	call RefreshGoldenrodStreetlightTiles
 	xor a
 	ldh [hTileAnimFrame], a
 	ret
