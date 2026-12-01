@@ -247,6 +247,7 @@ LoadMapTimeOfDay:
 	ld [wSpriteUpdatesEnabled], a
 	farcall ReplaceTimeOfDayPals
 	farcall UpdateTimeOfDayPal
+	farcall RefreshGoldenrodStreetlightTiles
 	call OverworldTextModeSwitch
 	call .ClearBGMap
 	call .PushAttrMap

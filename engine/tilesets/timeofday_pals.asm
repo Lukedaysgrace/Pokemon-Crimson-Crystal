@@ -108,7 +108,9 @@ _TimeOfDayPals::
 	ldh [rSVBK], a
 
 ; update palettes
+	farcall LoadGoldenrodStreetlightHeadPalette
 	call _UpdateTimePals
+	farcall RefreshGoldenrodStreetlightTiles
 	call DelayFrame
 
 ; successful change

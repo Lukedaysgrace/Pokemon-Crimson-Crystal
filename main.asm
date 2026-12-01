@@ -955,6 +955,7 @@ INCLUDE "data/abilities/descriptions.asm"
 SECTION "Overworld Weather", ROMX
 
 INCLUDE "engine/overworld/weather.asm"
+INCLUDE "engine/overworld/goldenrod_streetlights.asm"
 
 
 SECTION "Caught Ball Palettes", ROMX

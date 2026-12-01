@@ -116,6 +116,7 @@ LoadOW_BGPal7::
 	ld bc, 1 palettes
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
+	farcall LoadGoldenrodStreetlightHeadPalette
 	ret
 
 Palette_TextBG7:
