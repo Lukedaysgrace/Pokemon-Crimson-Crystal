@@ -22,10 +22,10 @@ layout, and an override is available in the UI. Layout changes require bumping
 `--write`. Do not update the lock to hide a same-version layout change.
 
 The update workflow handles source pushes, daily fallback, dispatch and manual
-runs and creates `maintenance/sync-crimson-editor-data`. Enable GitHub Actions permission
-to create PRs in repository settings. No PAT is needed for this monorepo. All
-generated data remains reviewable before merge. CI result artifacts include the
-static site and ROM/symbol/map files.
+runs. After validation, it uploads the generated game data, sprites and changelog
+as the `crimson-editor-refreshed-data` artifact for review. To publish changes,
+commit the reviewed files alongside a new website build. The editor checks
+workflow also uploads the static site and ROM, symbol and map files.
 
 `pnpm build` writes a standalone preview to `build/`.
 
