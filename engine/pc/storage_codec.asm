@@ -341,7 +341,7 @@ endr
 	call CloseSRAM
 	ld a, [wTempMonSpecies]
 	ld de, wTempMonNickname
-	farcall_a NormalizeKamitoraNickname
+	farcall_a NormalizeReplacementNickname
 
 	; current PP
 	call RestoreTempMonPP

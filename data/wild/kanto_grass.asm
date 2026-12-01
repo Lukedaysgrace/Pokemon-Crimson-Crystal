@@ -200,7 +200,7 @@ KantoGrassWildMons:
 	dbw 60, PIDGEY
 	dbw 60, SENTRET
 	dbw 61, RATTATA
-	dbw 61, SEEDOT
+	dbw 61, BELLSPROUT
 	dbw 63, FURRET
 	dbw 63, PIDGEOTTO
 	dbw 64, MILTANK

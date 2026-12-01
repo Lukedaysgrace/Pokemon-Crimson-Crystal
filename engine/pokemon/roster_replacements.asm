@@ -1,17 +1,42 @@
-; The ten retired slots are deliberately reused. All unrelated saved indexes
-; stay stable. The extra retired Espathra slot now contains battle-only Blade
-; data, so old saved Espathra are read as Sableye instead. Save layout stays v5.
+; Reuse retired roster indexes without shifting any unrelated save indexes.
+; Espathra's old slot now holds battle-only Blade data. Nuzleaf's old slot
+; is reserved, and older saves carry that species forward as Wolfkin.
+
+PUSHS
+SECTION "Saved Species Conversion", ROM0
+
+GetSavedPokemonIDFromIndex::
+; The Hall of Fame stores canonical indexes separately from the party.
+	push de
+	ld d, h
+	ld e, l
+	farcall NormalizeRetiredRosterIndexDE
+	ld h, d
+	ld l, e
+	pop de
+	jp GetPokemonIDFromIndex
+
+POPS
 
 NormalizeRetiredRosterIndexDE::
 ; Save-ingress only. Never apply this to graphics/base-data lookups.
 ; Preserves bc; de is the canonical saved species index.
 	ld a, d
 	cp HIGH(AEGISLASH_BLADE)
-	ret nz
+	jr nz, .check_nuzleaf
 	ld a, e
 	cp LOW(AEGISLASH_BLADE)
-	ret nz
+	jr nz, .check_nuzleaf
 	ld de, SABLEYE
+	ret
+.check_nuzleaf
+	ld a, d
+	cp HIGH(RETIRED_NUZLEAF)
+	ret nz
+	ld a, e
+	cp LOW(RETIRED_NUZLEAF)
+	ret nz
+	ld de, WOLFKIN
 	ret
 
 NormalizeLoadedRoster::
@@ -37,33 +62,51 @@ NormalizeLoadedRoster::
 	jr nz, .indexes
 	ld a, BANK(wPokedexSeen)
 	ldh [rSVBK], a
-	ld de, AEGISLASH_BLADE
-	call CheckSeenMonIndex
-	jr z, .caught
-	ld de, SABLEYE
-	call SetSeenMonIndex
-.caught
-	ld de, AEGISLASH_BLADE
-	call CheckCaughtMonIndex
-	jr z, .clear_hidden
-	ld de, SABLEYE
-	call SetCaughtMonIndex
-.clear_hidden
 	ld hl, wPokedexSeen
 	ld de, AEGISLASH_BLADE - 1
-	ld b, RESET_FLAG
-	call FlagAction
+	ld bc, SABLEYE - 1
+	call TransferRetiredDexFlag
 	ld hl, wPokedexCaught
 	ld de, AEGISLASH_BLADE - 1
-	ld b, RESET_FLAG
-	call FlagAction
-	call NormalizeLoadedKamitoraNames
+	ld bc, SABLEYE - 1
+	call TransferRetiredDexFlag
+	ld hl, wPokedexSeen
+	ld de, RETIRED_NUZLEAF - 1
+	ld bc, WOLFKIN - 1
+	call TransferRetiredDexFlag
+	ld hl, wPokedexCaught
+	ld de, RETIRED_NUZLEAF - 1
+	ld bc, WOLFKIN - 1
+	call TransferRetiredDexFlag
+	call NormalizeLoadedReplacementNames
 	call RecalculateReplacementPartyStats
 	pop af
 	ldh [rSVBK], a
 	ret
 
-NormalizeLoadedKamitoraNames:
+TransferRetiredDexFlag:
+; hl = flag array, de = old bit, bc = replacement bit (zero-based).
+	push hl
+	push de
+	push bc
+	ld b, CHECK_FLAG
+	call FlagAction
+	pop bc
+	pop de
+	pop hl
+	ret z
+	push hl
+	push de
+	ld d, b
+	ld e, c
+	ld b, SET_FLAG
+	call FlagAction
+	pop de
+	pop hl
+	ld b, RESET_FLAG
+	jp FlagAction
+
+NormalizeLoadedReplacementNames:
 	ld a, [wPartyCount]
 	and a
 	jr z, .daycare
@@ -75,7 +118,7 @@ NormalizeLoadedKamitoraNames:
 	push hl
 	push de
 	ld a, [hl]
-	call NormalizeKamitoraNickname
+	call NormalizeReplacementNickname
 	pop hl
 	ld bc, MON_NAME_LENGTH
 	add hl, bc
@@ -90,44 +133,73 @@ NormalizeLoadedKamitoraNames:
 .daycare
 	ld a, [wBreedMon1Species]
 	ld de, wBreedMon1Nick
-	call NormalizeKamitoraNickname
+	call NormalizeReplacementNickname
 	ld a, [wBreedMon2Species]
 	ld de, wBreedMon2Nick
 	; fallthrough
 
-NormalizeKamitoraNickname::
-; a = species ID, de = nickname buffer. Update the exact old default name.
+NormalizeReplacementNickname::
+; a = species ID, de = nickname buffer. Update exact old default names.
 	call GetPokemonIndexFromID
+	ld a, h
+	cp HIGH(WOLFKIN)
+	jr nz, .check_kamitora
+	ld a, l
+	cp LOW(WOLFKIN)
+	jr z, .wolfkin
+	cp LOW(WARWOLF)
+	jr nz, .check_kamitora
+	ld hl, .ShiftryName
+	ld bc, .WarwolfName
+	jr .rename
+.wolfkin
+	ld hl, .SeedotName
+	ld bc, .WolfkinName
+	call .rename
+	ret z
+	ld hl, .NuzleafName
+	ld bc, .WolfkinName
+	jr .rename
+.check_kamitora
 	ld a, h
 	cp HIGH(KAMITORA)
 	ret nz
 	ld a, l
 	cp LOW(KAMITORA)
 	ret nz
+	ld hl, .GorotoraName
+	ld bc, .KamitoraName
+.rename
+	push bc
 	push de
-	ld hl, .OldDefaultName
-	ld b, .OldDefaultNameEnd - .OldDefaultName
 .compare
+	ld a, [hli]
+	ld b, a
 	ld a, [de]
-	cp [hl]
-	inc hl
 	inc de
+	cp b
 	jr nz, .done
-	dec b
+	cp "@"
 	jr nz, .compare
 	pop de
-	; Both names share the suffix and terminator.
-	ld hl, .NewPrefix
-	ld bc, .NewPrefixEnd - .NewPrefix
-	jp CopyBytes
+	pop hl
+	ld bc, MON_NAME_LENGTH
+	call CopyBytes
+	xor a
+	ret
 .done
 	pop de
+	pop bc
 	ret
 
-.OldDefaultName: db "GORO", "TORA@"
-.OldDefaultNameEnd:
-.NewPrefix: db "KAMI"
-.NewPrefixEnd:
+	assert HIGH(WOLFKIN) == HIGH(WARWOLF)
+.SeedotName: db "SEEDOT@"
+.NuzleafName: db "NUZLEAF@"
+.ShiftryName: db "SHIFTRY@"
+.GorotoraName: db "GOROTORA@"
+.WolfkinName: db "WOLFKIN@@@@"
+.WarwolfName: db "WARWOLF@@@@"
+.KamitoraName: db "KAMITORA@@@"
 
 RecalculateReplacementPartyStats:
 ; Existing saves must not retain retired species' stats after remapping.
@@ -220,5 +292,5 @@ RecalculateReplacementPartyStats:
 	ld [wCurSpecies], a
 	ret
 .ReplacementIndexes
-	dw ZORUA, ZOROARK, SEEDOT, NUZLEAF, SHIFTRY
+	dw ZORUA, ZOROARK, WOLFKIN, WARWOLF
 	dw HONEDGE, DOUBLADE, AEGISLASH, SABLEYE, 0

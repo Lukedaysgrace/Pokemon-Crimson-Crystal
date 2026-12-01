@@ -377,9 +377,9 @@ TechnicalTutorPointers::
 	dba TechnicalTutor_PAWNIARD ; PAWNIARD
 	dba TechnicalTutor_BISHARP ; BISHARP
 	dba TechnicalTutor_KINGAMBIT ; KINGAMBIT
-	dba TechnicalTutor_SEEDOT ; SEEDOT
-	dba TechnicalTutor_NUZLEAF ; NUZLEAF
-	dba TechnicalTutor_SHIFTRY ; SHIFTRY
+	dba TechnicalTutor_WOLFKIN ; WOLFKIN
+	dba TechnicalTutor_None ; RETIRED_NUZLEAF
+	dba TechnicalTutor_WARWOLF ; WARWOLF
 	dba TechnicalTutor_OVERQWIL ; OVERQWIL
 	dba TechnicalTutor_SCRAGGY ; SCRAGGY
 	dba TechnicalTutor_SCRAFTY ; SCRAFTY
@@ -9731,104 +9731,33 @@ TechnicalTutor_KINGAMBIT:
 	dw X_SCISSOR
 	dw 0
 
-TechnicalTutor_SEEDOT:
-	dw BIDE
+TechnicalTutor_WOLFKIN:
 	dw BODY_SLAM
-	dw DEFENSE_CURL
-	dw DOUBLE_EDGE
 	dw DOUBLE_TEAM
-	dw ENDURE
-	dw FRUSTRATION
-	dw GIGA_DRAIN
-	dw GRASS_KNOT
-	dw LEAF_STORM
-	dw MAGICAL_LEAF
+	dw ICY_WIND
 	dw MIMIC
-	dw SELFDESTRUCT
 	dw SNORE
-	dw SPITE
-	dw SWORDS_DANCE
+	dw TAKE_DOWN
 	dw 0
 
-TechnicalTutor_NUZLEAF:
-	dw BIDE
-	dw BODY_SLAM
-	dw BRICK_BREAK
-	dw DARK_PULSE
-	dw DEFENSE_CURL
-	dw DOUBLE_EDGE
-	dw DOUBLE_TEAM
-	dw ENDURE
-	dw EXPLOSION
-	dw FRUSTRATION
-	dw GIGA_DRAIN
-	dw GRASS_KNOT
-	dw LEAF_STORM
-	dw LOW_KICK
-	dw LOW_SWEEP
-	dw MAGICAL_LEAF
-	dw MEGA_KICK
-	dw MIMIC
-	dw PSYCH_UP
-	dw ROCK_SLIDE
-	dw SCARY_FACE
-	dw SEED_BOMB
-	dw SELFDESTRUCT
-	dw SNARL
-	dw SNORE
-	dw SOLAR_BLADE
-	dw SPITE
-	dw SWORDS_DANCE
-	dw 0
 
-TechnicalTutor_SHIFTRY:
-	dw AERIAL_ACE
-	dw AIR_SLASH
-	dw BIDE
+TechnicalTutor_WARWOLF:
+	dw AVALANCHE
 	dw BODY_SLAM
-	dw BOUNCE
-	dw BRICK_BREAK
-	dw CONFUSE_RAY
-	dw DARK_PULSE
-	dw DEFENSE_CURL
-	dw DOUBLE_EDGE
 	dw DOUBLE_TEAM
-	dw ENDURE
-	dw EXPLOSION
 	dw FOCUS_BLAST
-	dw FRUSTRATION
-	dw GIGA_DRAIN
 	dw GIGA_IMPACT
-	dw GRASS_KNOT
-	dw HEAT_WAVE
-	dw HEX
+	dw ICE_PUNCH
 	dw ICY_WIND
 	dw LOW_KICK
 	dw LOW_SWEEP
-	dw MAGICAL_LEAF
-	dw MEGA_KICK
 	dw MIMIC
-	dw OMINOUS_WIND
-	dw PETAL_BLIZZARD
-	dw PSYCH_UP
-	dw REVERSAL
 	dw ROCK_SLIDE
-	dw SCARY_FACE
-	dw SCREECH
-	dw SEED_BOMB
-	dw SELFDESTRUCT
-	dw SNARL
+	dw SHADOW_CLAW
 	dw SNORE
-	dw SOLAR_BLADE
-	dw SPITE
 	dw SWORDS_DANCE
-	dw SYNTHESIS
+	dw TAKE_DOWN
 	dw TAUNT
-	dw TOXIC_SPIKES
-	dw TWISTER
-	dw VACUUM_WAVE
-	dw WHIRLWIND
-	dw X_SCISSOR
 	dw 0
 
 TechnicalTutor_OVERQWIL:

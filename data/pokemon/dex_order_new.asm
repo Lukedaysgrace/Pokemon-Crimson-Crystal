@@ -421,9 +421,8 @@ NewPokedexOrder:
 	dw PAWNIARD
 	dw BISHARP
 	dw KINGAMBIT
-	dw SEEDOT
-	dw NUZLEAF
-	dw SHIFTRY
+	dw WOLFKIN
+	dw WARWOLF
 	dw SCRAGGY
 	dw SCRAFTY
 	dw HONEDGE

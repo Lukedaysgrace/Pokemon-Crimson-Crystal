@@ -99,12 +99,16 @@ def main():
     indexes = cry_indexes(args.rom.read_bytes(), symbols)
     docs = ROOT / 'docs'
     pokemon = json.loads((docs / 'data/pokemon.json').read_text(encoding='utf-8'))
-    sprites = {
-        Path(form['sprite']).stem: indexes[form['const']]
-        for entry in pokemon
-        for form in entry.get('forms', {'normal': entry}).values()
-    }
     output = docs / 'assets/cries'
+    archived = ROOT / 'no longer implemented/gfx/pokemon'
+    sprites = {}
+    for entry in pokemon:
+        for form in entry.get('forms', {'normal': entry}).values():
+            sprite = Path(form['sprite']).stem
+            species = form['const']
+            if species not in indexes and (archived / sprite).is_dir() and (output / f'{sprite}.wav').is_file():
+                continue  # Keep the recorded clip used by the older site entry.
+            sprites[sprite] = indexes[species]
     output.mkdir(exist_ok=True)
 
     emulator = PyBoy(

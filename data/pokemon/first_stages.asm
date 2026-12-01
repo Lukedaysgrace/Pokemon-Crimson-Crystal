@@ -375,9 +375,9 @@ FirstEvoStages::
 	dw PAWNIARD
 	dw PAWNIARD
 	dw PAWNIARD
-	dw SEEDOT
-	dw SEEDOT
-	dw SEEDOT
+	dw WOLFKIN
+	dw WOLFKIN
+	dw WOLFKIN
 	dw QWILFISH
 	dw SCRAGGY
 	dw SCRAGGY

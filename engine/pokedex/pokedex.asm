@@ -1839,9 +1839,16 @@ Pokedex_OrderMonsByMode:
 .visible_species
 	ld a, b
 	cp HIGH(ZANGOOSE_SCARRED)
-	jr nz, .add_visible_species
+	jr nz, .check_retired
 	ld a, c
 	cp LOW(ZANGOOSE_SCARRED)
+	jr z, .old_mode_next
+.check_retired
+	ld a, b
+	cp HIGH(RETIRED_NUZLEAF)
+	jr nz, .add_visible_species
+	ld a, c
+	cp LOW(RETIRED_NUZLEAF)
 	jr z, .old_mode_next
 .add_visible_species
 	ld a, c
