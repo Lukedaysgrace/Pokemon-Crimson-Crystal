@@ -374,8 +374,8 @@ AnimationIdlePointers:
 	dba PawniardAnimationIdle
 	dba BisharpAnimationIdle
 	dba KingambitAnimationIdle
-	dba WolfkinAnimationIdle
-	dba WolfkinAnimationIdle
+	dba WolfanAnimationIdle
+	dba WolfanAnimationIdle
 	dba WarwolfAnimationIdle
 	dba OverqwilAnimationIdle
 	dba ScraggyAnimationIdle

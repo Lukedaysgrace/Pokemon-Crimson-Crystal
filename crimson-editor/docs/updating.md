@@ -1,8 +1,9 @@
 # Updating game data and hosting
 
-Build with the source toolchain rather than the damaged committed binaries:
+Install Pillow and build with the source toolchain:
 
 ```sh
+python -m pip install Pillow
 bash crimson-editor/tools/build-crimson.sh
 cd crimson-editor
 pnpm extract

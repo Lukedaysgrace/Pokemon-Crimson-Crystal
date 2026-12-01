@@ -28,7 +28,7 @@ export interface Layout {
   party: Record<string, number>;
   boxed: Record<string, number>;
   newbox: Record<string, number>;
-  tables: { mon: TableParams; move: TableParams };
+  tables: { mon: TableParams; move: TableParams; item?: TableParams };
 }
 export interface Entry {
   const: string;

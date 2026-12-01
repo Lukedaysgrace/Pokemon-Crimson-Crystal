@@ -394,7 +394,7 @@ JOHTO_POKEMON EQU const_value
 	const PAWNIARD   ;
 	const BISHARP    ;
 	const KINGAMBIT  ;
-	const WOLFKIN   ; formerly Seedot
+	const WOLFAN   ; formerly Seedot
 	const RETIRED_NUZLEAF ; reserved for loading older saves
 	const WARWOLF   ; formerly Shiftry
 	const OVERQWIL   ;

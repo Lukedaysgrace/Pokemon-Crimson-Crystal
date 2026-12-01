@@ -180,6 +180,8 @@ def verify_roster(h, expected, prefix):
         for i, mon in enumerate(expected['party'], 1):
             call(h, 'GetPokemonIndexFromID', A=m.read(f'wPartyMon{i}Species'))
             check(h.pb.register_file.HL == mon['species'], f'{prefix}: party {i} species')
+            call(h, 'GetItemIndexFromID', A=m.read(f'wPartyMon{i}Item'))
+            check(h.pb.register_file.HL == mon['item'], f'{prefix}: party {i} held item')
             check(m.read(f'wPartyMon{i}Level') == mon['level'], f'{prefix}: party {i} level')
             name_length = expected['nameLength']
             nickname = m.read_bytes('wPartyMonNicknames', name_length * i)[name_length * (i - 1):]
@@ -195,6 +197,8 @@ def verify_roster(h, expected, prefix):
             flags = h.pb.register_file.F
             check(not flags & 0x90, f"{prefix}: box {mon['box']} slot {mon['slot']} decodes without Bad Egg")
             check(m.read('wTempMonSpeciesIndex') | m.read('wTempMonSpeciesIndex', 1) << 8 == mon['species'], f"{prefix}: box {mon['box']} species")
+            call(h, 'GetItemIndexFromID', A=m.read('wTempMonItem'))
+            check(h.pb.register_file.HL == mon['item'], f"{prefix}: box {mon['box']} held item")
             for j, move in enumerate(mon['moves']):
                 call(h, 'GetMoveIndexFromID', A=m.read('wTempMonMoves', j))
                 check(h.pb.register_file.HL == move, f"{prefix}: box {mon['box']} move {j + 1}")

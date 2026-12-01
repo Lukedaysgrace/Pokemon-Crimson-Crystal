@@ -297,11 +297,17 @@ const moves = rows('data/moves/moves.asm', 'move').map((r, i) => {
 });
 const itemNames = names('data/items/names.asm'),
   attributes = rows('data/items/attributes.asm', 'item_attribute');
+const expandedItems = Boolean(symbols.sItemIndexTable);
+const itemCount = expandedItems ? c.get('NUM_ITEM_INDEXES') : 256;
+const tmFirst = c.get('TM01');
 const mail = new Set(
   rows('data/items/mail_items.asm', 'db')
     .flat()
     .filter((n) => n !== '-1')
-    .map(c.get),
+    .map((row) => {
+      const id = value(row);
+      return expandedItems && id >= tmFirst ? c.get('SURF_MAIL') + id - tmFirst : id;
+    }),
 );
 const tmMoves = rows('data/moves/tmhm_moves.asm', 'dw').flat().map(value);
 const itemConstants = new Map(
@@ -311,7 +317,7 @@ const itemConstants = new Map(
 );
 const items = attributes.map((r, i) => {
   if (r.length !== 7) throw new Error(`bad item attribute ${i}`);
-  const index = (i + 1) & 255,
+  const index = expandedItems ? i + 1 : (i + 1) & 255,
     pocket = value(r[4]),
     price = value(r[0]);
   oracle(`item ${index} pocket`, [pocket], [rom[at('ItemAttributes') + i * 7 + 5]]);
@@ -323,9 +329,13 @@ const items = attributes.map((r, i) => {
     pocket,
     price,
     mail: mail.has(index),
-    ...(index >= c.get('TM01') && index < 255 ? { move: tmMoves[index - c.get('TM01')] } : {}),
+    ...(index >= tmFirst && index < tmFirst + c.get('NUM_TMS') + c.get('NUM_HMS')
+      ? { move: tmMoves[index - tmFirst] }
+      : {}),
   };
 });
+if (expandedItems)
+  items.push({ const: 'NO_ITEM', index: 0, name: 'None', pocket: c.get('ITEM'), price: 0, mail: false });
 oracle(
   'TMHMMoves',
   tmMoves.flatMap((n) => [n & 255, n >>> 8]),
@@ -563,8 +573,8 @@ const bundle: GameData = {
   flags,
   caps,
 };
-if (moves.length !== c.get('NUM_ATTACKS') || items.length !== 256)
-  throw new Error('roster counts mismatch');
+if (moves.length !== c.get('NUM_ATTACKS') || attributes.length !== itemCount || itemNames.length !== itemCount)
+  throw new Error(`roster counts mismatch: ${moves.length} moves, ${attributes.length} item attributes, ${itemNames.length} item names`);
 for (const s of species)
   for (const m of [...s.tmhm, ...s.tutor, ...s.eggMoves, ...s.levelMoves.map((x) => x.move)])
     if (!moves.some((x) => x.index === m)) throw new Error(`unknown move ${m} in ${s.const}`);

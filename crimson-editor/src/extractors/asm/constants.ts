@@ -28,9 +28,12 @@ export function evaluate(source: string, lookup: (name: string) => number): numb
     if (t === '-') return -atom();
     if (t === '+') return atom();
     if (t === '~') return ~atom();
-    if (t === '(') {
+    const byteFunction = /^(?:LOW|HIGH)$/i.test(t) && tokens[i] === '(';
+    if (t === '(' || byteFunction) {
+      if (byteFunction) i++;
       const n = expr(0);
       if (tokens[i++] !== ')') throw new Error('missing )');
+      if (byteFunction) return (n >>> (t.toUpperCase() === 'HIGH' ? 8 : 0)) & 0xff;
       return n;
     }
     if (t.startsWith('$')) return parseInt(t.slice(1), 16);

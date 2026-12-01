@@ -93,10 +93,11 @@ test('the top tab works from nested pages and on a phone', async ({ page }, test
   await expect(page.getByLabel('Open save file')).toBeEnabled();
 });
 
-test('website editor exports both new species, Horn Leech and Harvest in format 4', async ({ page }) => {
+test('website editor exports Phantump, Trevenant, Horn Leech and Harvest in the current format', async ({ page }) => {
   const failures: string[] = [];
   page.on('pageerror', (error) => failures.push(error.message));
   await page.goto('editor/');
+  await expect(page.getByLabel('Open save file')).toBeEnabled();
   await page.getByLabel('Open save file').setInputFiles({
     name: 'phantump-trevenant.sav', mimeType: 'application/octet-stream', buffer: Buffer.from(fixture()),
   });
@@ -124,7 +125,7 @@ test('website editor exports both new species, Horn Leech and Harvest in format 
   expect(saved.party[0].species).toBe(498);
   expect(saved.party[0].moves[0]).toBe(440);
   expect((saved.party[0].personality >>> 5) & 3).toBe(3);
-  expect(bytes[game.layout.sram.sSaveVersion]).toBe(4);
+  expect(bytes[game.layout.sram.sSaveVersion]).toBe(game.layout.constants.SAVE_FORMAT_VERSION);
   expect(saved.diagnostics.filter((diagnostic) => diagnostic.severity === 'ERROR')).toEqual([]);
   expect(failures).toEqual([]);
 });

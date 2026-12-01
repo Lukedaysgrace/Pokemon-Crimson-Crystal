@@ -378,8 +378,8 @@ PokemonNames::
 	db "PAWNIARD@@"
 	db "BISHARP@@@"
 	db "KINGAMBIT@"
-	db "WOLFKIN@@@"
-	db "WOLFKIN@@@" ; retired save index
+	db "WOLFAN@@@@"
+	db "WOLFAN@@@@" ; retired save index
 	db "WARWOLF@@@"
 	db "OVERQWIL@@"
 	db "SCRAGGY@@@"

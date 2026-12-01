@@ -4,6 +4,7 @@ on:
     paths:
       [
         "crimson-editor/**",
+        "docs/**",
         "constants/**",
         "data/**",
         "engine/**",
@@ -12,8 +13,7 @@ on:
         "macros/**",
         "*.asm",
         "Makefile",
-        "tools/audit_save.py",
-        "tools/save_layout_lock.py",
+        "tools/**",
         "save_layout.lock",
         ".github/workflows/crimson-editor.yml",
       ]
@@ -34,6 +34,7 @@ jobs:
         with: { version: 11.25.0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: python -m pip install Pillow
       - run: sudo apt-get update && sudo apt-get install -y bison flex libpng-dev pkg-config
       - uses: actions/cache@v4
         with:
@@ -60,7 +61,7 @@ jobs:
       - name: GitHub Pages website integration
         working-directory: crimson-editor
         run: pnpm build:website && pnpm test:website
-      - run: python -m pip install pyboy==2.7.0 PyYAML Pillow
+      - run: python -m pip install pyboy==2.9.0 PyYAML
       - name: Emulator round trip
         working-directory: crimson-editor
         run: |

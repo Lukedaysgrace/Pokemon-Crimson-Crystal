@@ -487,7 +487,7 @@ AlphabeticalPokedexOrder:
 	dw WIGGLYTUFF
 	dw WIMPOD
 	dw WOBBUFFET
-	dw WOLFKIN
+	dw WOLFAN
 	dw WOOPER
 	dw WOOPER_PALDEAN
 	dw WYNAUT

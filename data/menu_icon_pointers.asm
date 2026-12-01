@@ -377,8 +377,8 @@ MenuIconPointers:
 	dba PawniardMenuIcon
 	dba BisharpMenuIcon
 	dba KingambitMenuIcon
-	dba WolfkinMenuIcon
-	dba WolfkinMenuIcon
+	dba WolfanMenuIcon
+	dba WolfanMenuIcon
 	dba WarwolfMenuIcon
 	dba OverqwilMenuIcon
 	dba ScraggyMenuIcon

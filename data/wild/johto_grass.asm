@@ -683,7 +683,7 @@ JohtoGrassWildMons:
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	; morn
 	dbw 27, SNEASEL
-	dbw 27, WOLFKIN
+	dbw 27, WOLFAN
 	dbw 28, SNOVER
 	dbw 28, SMOOCHUM
 	dbw 29, SNORUNT
@@ -698,7 +698,7 @@ JohtoGrassWildMons:
 	dbw 29, FRIGIBAX
 	dbw 31, JYNX
 	; nite
-	dbw 27, WOLFKIN
+	dbw 27, WOLFAN
 	dbw 28, SNOVER
 	dbw 28, SNEASEL
 	dbw 29, DELIBIRD
@@ -713,7 +713,7 @@ JohtoGrassWildMons:
 	dbw 39, ABOMASNOW
 	dbw 39, WEAVILE
 	dbw 40, FROSLASS
-	dbw 41, WOLFKIN
+	dbw 41, WOLFAN
 	dbw 41, SMOOCHUM
 	dbw 41, SWINUB
 	; day
@@ -722,7 +722,7 @@ JohtoGrassWildMons:
 	dbw 40, WEAVILE
 	dbw 41, FROSLASS
 	dbw 41, JYNX
-	dbw 41, WOLFKIN
+	dbw 41, WOLFAN
 	dbw 41, FRIGIBAX
 	; nite
 	dbw 38, DELIBIRD

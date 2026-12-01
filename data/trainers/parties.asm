@@ -1909,7 +1909,7 @@ LassGroup:
 	next_list_item ; LASS (4) CONNIE1 - Olivine Lighthouse 4F
 	db "CONNIE@", TRAINERTYPE_NORMAL
 	db 31
-	dw WOLFKIN
+	dw WOLFAN
 	db 32
 	dw OCTILLERY
 	db -1 ; end

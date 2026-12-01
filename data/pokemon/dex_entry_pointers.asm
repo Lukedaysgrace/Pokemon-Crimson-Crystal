@@ -375,8 +375,8 @@ PokedexDataPointerTable:
 	dba PawniardPokedexEntry
 	dba BisharpPokedexEntry
 	dba KingambitPokedexEntry
-	dba WolfkinPokedexEntry
-	dba WolfkinPokedexEntry
+	dba WolfanPokedexEntry
+	dba WolfanPokedexEntry
 	dba WarwolfPokedexEntry
 	dba OverqwilPokedexEntry
 	dba ScraggyPokedexEntry

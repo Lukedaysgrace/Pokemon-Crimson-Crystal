@@ -44,3 +44,16 @@ test('clone and static front sprites play their own clips', async ({ page }) => 
   await expect.poll(() => cries).toHaveLength(2);
   expect(cries[1]).toBe('/Pokemon-Crimson-Crystal/assets/cries/jirachi.wav');
 });
+
+test('Wolfan and Warwolf are linked and play their game cries', async ({ page }) => {
+  const cries = await trackCries(page);
+  await page.goto('pokedex.html');
+  await page.getByRole('link', { name: /Wolfan.*Ice/ }).click();
+  await expect(page.getByRole('heading', { name: 'Wolfan', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: "Play Wolfan's cry" }).click();
+  await expect.poll(() => cries).toEqual(['/Pokemon-Crimson-Crystal/assets/cries/wolfan.wav']);
+  await page.getByRole('link', { name: 'Warwolf', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Warwolf', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: "Play Warwolf's animation and cry" }).click();
+  await expect.poll(() => cries[1]).toBe('/Pokemon-Crimson-Crystal/assets/cries/warwolf.wav');
+});

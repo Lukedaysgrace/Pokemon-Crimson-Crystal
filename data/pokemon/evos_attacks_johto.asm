@@ -4129,7 +4129,7 @@ EvosAttacksPointers2E::
 	dw PawniardEvosAttacks
 	dw BisharpEvosAttacks
 	dw KingambitEvosAttacks
-	dw WolfkinEvosAttacks
+	dw WolfanEvosAttacks
 	dw RetiredNuzleafEvosAttacks
 	dw WarwolfEvosAttacks
 	dw OverqwilEvosAttacks
@@ -6626,7 +6626,7 @@ LopunnyEvosAttacks:
 	dbw 56, GIGA_IMPACT
 	db 0 ; no more level-up moves
 
-WolfkinEvosAttacks:
+WolfanEvosAttacks:
 	dbbw EVOLVE_LEVEL, 32, WARWOLF
 	db 0 ; no more evolutions
 	dbw 1, TACKLE

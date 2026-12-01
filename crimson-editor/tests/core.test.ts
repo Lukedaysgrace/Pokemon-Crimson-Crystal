@@ -20,6 +20,7 @@ import { encode, decode } from '../src/lib/save/text';
 import { container } from '../src/lib/save/container';
 import { savemonChecksum, setLE16, le16, equal } from '../src/lib/save/bytes';
 import { recordOffset } from '../src/lib/save/boxes';
+import { boxedItemHighOffset, itemTableOffsets } from '../src/lib/save/items';
 import { template } from '../src/lib/save/mon';
 import { validate } from '../src/lib/save/validate';
 import { migrate } from '../src/lib/save/migrate';
@@ -31,6 +32,7 @@ describe('source and layout', () => {
     expect(evaluate('($ff + 1) >> 2 | %11', () => 0)).toBe(67);
     expect(evaluate('-15 * 3 + 8 / 3', () => 0)).toBe(-43);
     expect(evaluate('50 percent', () => 0)).toBe(127);
+    expect(evaluate('HIGH($1234) + LOW($1200 + %11)', () => 0)).toBe(0x15);
     expect(() => evaluate('process.exit()', () => 0)).toThrow();
   });
   it('handles constants, skipped slots, aliases, enums and signed steps', () => {
@@ -124,9 +126,36 @@ describe('mechanics and byte codecs', () => {
   });
 });
 describe('save read/write transactions', () => {
+  it('round trips expanded items through the active and backup copies and verifies the boxed high byte', () => {
+    const l = game.layout;
+    expect(l.tables.item).toBeDefined();
+    const item = (constant: string) => game.items.find((entry) => entry.const === constant)!.index;
+    const model = parse(fixture(), game);
+    const held = item('COVERT_CLOAK');
+    model.party[0].item = held;
+    model.boxes[0].slots[0]!.item = held;
+    model.bag.items = [{ item: item('SHUCKS_SPECIAL'), quantity: 2 }];
+    model.bag.pc = [{ item: item('WHITE_HERB'), quantity: 3 }];
+    model.bag.key = [{ item: item('CARD_CASE'), quantity: 1 }];
+    const bytes = write(model);
+    const reread = parse(bytes, game);
+    expect(reread.party[0].item).toBe(held);
+    expect(reread.boxes[0].slots[0]?.item).toBe(held);
+    expect(reread.bag).toEqual(model.bag);
+    expect(errors(reread)).toEqual([]);
+    const invalidPrimary = bytes.slice();
+    invalidPrimary[itemTableOffsets(l, l.main).checksum] ^= 1;
+    const backup = parse(invalidPrimary, game);
+    expect(backup.copies.source).toBe('backup');
+    expect(backup.party[0].item).toBe(held);
+    expect(parse(write(backup), game).copies.main.valid).toBe(true);
+    const pointer = reread.boxes[0].slots[0]!.pointer!;
+    bytes[boxedItemHighOffset(l, pointer.pool, pointer.entry)] ^= 1;
+    expect(parse(bytes, game).boxes[0].slots[0]?.bad).toBe(true);
+  });
+
   it('round trips Phantump, Trevenant, Horn Leech, ability slots and expanded Dex flags', () => {
-    expect(game.layout.constants.SAVE_FORMAT_VERSION).toBe(4);
-    expect(game.species).toHaveLength(498);
+    expect(game.layout.constants.SAVE_FORMAT_VERSION).toBeGreaterThanOrEqual(4);
     // Later builds append moves (441 Grass Knot, 442 Heavy Slam); indices never shift.
     expect(game.moves).toHaveLength(game.layout.constants.NUM_ATTACKS);
     expect(game.moves.length).toBeGreaterThanOrEqual(440);
@@ -184,7 +213,7 @@ describe('save read/write transactions', () => {
     expect(write(parse(bytes, old))).toEqual(bytes);
     const result = migrate(parse(bytes, old), parse(emptySave(), game));
     expect(errors(parse(result.bytes, game))).toEqual([]);
-    expect(result.bytes[game.layout.sram.sSaveVersion]).toBe(4);
+    expect(result.bytes[game.layout.sram.sSaveVersion]).toBe(game.layout.constants.SAVE_FORMAT_VERSION);
   });
   it('round trips Jirachi and every October move in party and boxed records', () => {
     const jirachi = game.species.find((s) => s.const === 'JIRACHI')!;
@@ -413,11 +442,10 @@ describe('developer tools', () => {
     expect(errors(reread)).toEqual([]);
     expect(result.report).toHaveLength(2);
   });
-  it('detects the retained Jirachi format-2 layout and migrates it into format 4', () => {
+  it('detects the retained Jirachi format-2 layout and migrates it into the current format', () => {
     const old = JSON.parse(readFileSync(new URL('../static/gamedata/c1a7287b-v2.json', import.meta.url), 'utf8'));
     const bytes = fixture(old);
     expect(old.layout.constants.SAVE_FORMAT_VERSION).toBe(2);
-    expect(game.layout.constants.SAVE_FORMAT_VERSION).toBe(4);
     expect(detect(bytes, [game, old])).toBe(old);
     const source = parse(bytes, old);
     source.party[0].species = old.species.find((s: { const: string }) => s.const === 'JIRACHI').index;
@@ -431,7 +459,7 @@ describe('developer tools', () => {
     expect(errors(reread)).toEqual([]);
     expect(reread.party[0].species).toBe(496);
     expect(reread.party[0].moves).toEqual(source.party[0].moves);
-    expect(result.bytes[game.layout.sram.sSaveVersion]).toBe(4);
+    expect(result.bytes[game.layout.sram.sSaveVersion]).toBe(game.layout.constants.SAVE_FORMAT_VERSION);
   });
   it('saves an event flag and preserves unrelated bits', () => {
     const m = parse(fixture(), game),

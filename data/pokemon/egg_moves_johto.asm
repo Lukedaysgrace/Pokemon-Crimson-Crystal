@@ -225,7 +225,7 @@ EggMovePointers2::
 	dw CanonicalPAWNIARDEggMoves ; PAWNIARD
 	dw NoEggMoves2 ; BISHARP
 	dw NoEggMoves2 ; KINGAMBIT
-	dw WolfkinEggMoves ; WOLFKIN
+	dw WolfanEggMoves ; WOLFAN
 	dw NoEggMoves2 ; RETIRED_NUZLEAF
 	dw NoEggMoves2 ; WARWOLF
 	dw NoEggMoves2 ; OVERQWIL
@@ -3261,7 +3261,7 @@ ZoruaEggMoves:
 	dw EXTRASENSORY
 	dw -1 ; end
 
-WolfkinEggMoves:
+WolfanEggMoves:
 	dw CHARM
 	dw DOUBLE_EDGE
 	dw ENDURE

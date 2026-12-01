@@ -421,7 +421,7 @@ NewPokedexOrder:
 	dw PAWNIARD
 	dw BISHARP
 	dw KINGAMBIT
-	dw WOLFKIN
+	dw WOLFAN
 	dw WARWOLF
 	dw SCRAGGY
 	dw SCRAFTY

@@ -8,6 +8,8 @@ import { decode } from './text';
 import { parseMon } from './mon';
 import { recordOffset } from './boxes';
 import { validate } from './validate';
+import { boxedItemHighOffset, itemTableOffsets, pocketStride } from './items';
+import { idToIndex } from './tables';
 export function detect(input: Uint8Array, bundles: GameData[]): GameData | null {
   container(input);
   const candidates = bundles
@@ -40,6 +42,8 @@ export function parse(input: Uint8Array, data: GameData): SaveModel {
     b = original;
   const monTable = b.slice(r.monTable, r.monTable + l.tables.mon.size),
     moveTable = b.slice(r.moveTable, r.moveTable + l.tables.move.size);
+  const itemStart = itemTableOffsets(l, r).table;
+  const itemTable = l.tables.item ? b.slice(itemStart, itemStart + l.tables.item.size) : undefined;
   const readText = (name: string, size: number) =>
     decode(b.slice(o(name), o(name) + size), data.charmap);
   const party = Array.from({ length: Math.min(b[o('wPartyCount')], c.PARTY_LENGTH) }, (_, i) => {
@@ -62,6 +66,7 @@ export function parse(input: Uint8Array, data: GameData): SaveModel {
         data.charmap,
       ),
       b[o('wPartySpecies') + i] === l.tables.mon.reservedMin,
+      itemTable,
     );
   });
   const boxes = Array.from({ length: c.NUM_BOXES }, (_, i) => {
@@ -82,6 +87,11 @@ export function parse(input: Uint8Array, data: GameData): SaveModel {
           true,
           monTable,
           moveTable,
+          '',
+          '',
+          false,
+          undefined,
+          l.tables.item ? b[boxedItemHighOffset(l, pool, entry)] : 0,
         );
         mon.pointer = { pool, entry };
         return mon;
@@ -95,10 +105,15 @@ export function parse(input: Uint8Array, data: GameData): SaveModel {
     ['key', 'wNumKeyItems', 'wKeyItems', 'MAX_KEY_ITEMS'],
     ['pc', 'wNumPCItems', 'wPCItems', 'MAX_PC_ITEMS'],
   ]) {
-    bag[key] = Array.from({ length: Math.min(b[o(count)], c[limit]) }, (_, i) => ({
-      item: b[o(sym) + i * (key === 'key' ? 1 : 2)],
-      quantity: key === 'key' ? 1 : b[o(sym) + i * 2 + 1],
-    }));
+    const stride = pocketStride(l, key);
+    const start = o(sym);
+    bag[key] = Array.from({ length: Math.min(b[o(count)], c[limit]) }, (_, i) => {
+      const entry = start + i * stride;
+      const item = stride === 3 ? be16(b, entry)
+        : itemTable && l.tables.item ? (idToIndex(itemTable, b[entry], l.tables.item) ?? -1)
+          : b[entry];
+      return { item, quantity: stride === 1 ? 1 : b[entry + stride - 1] };
+    });
   }
   const bitArray = (name: string) =>
     Array.from({ length: c.NUM_POKEMON }, (_, i) => !!(b[o(name) + (i >>> 3)] & (1 << (i & 7))));
@@ -123,6 +138,7 @@ export function parse(input: Uint8Array, data: GameData): SaveModel {
       nick ? readText(nick, c.MON_NAME_LENGTH) : '',
       ot ? readText(ot, c.NAME_LENGTH) : '',
       !active,
+      itemTable,
     ),
   }));
   const model: SaveModel = {

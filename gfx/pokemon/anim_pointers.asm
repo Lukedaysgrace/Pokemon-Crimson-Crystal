@@ -374,8 +374,8 @@ AnimationPointers:
 	dba PawniardAnimation
 	dba BisharpAnimation
 	dba KingambitAnimation
-	dba WolfkinAnimation
-	dba WolfkinAnimation
+	dba WolfanAnimation
+	dba WolfanAnimation
 	dba WarwolfAnimation
 	dba OverqwilAnimation
 	dba ScraggyAnimation

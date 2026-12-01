@@ -100,6 +100,7 @@ export function createLayout(
   const tables = {
     mon: table('MON', 'wPokemonIndexTable'),
     move: table('MOVE', 'wMoveIndexTable'),
+    ...(sram.sItemIndexTable !== undefined ? { item: table('ITEM', 'wItemIndexTable') } : {}),
   };
   assert(tables.mon.size === 256 && tables.move.size === 512, 'unexpected conversion table sizes');
   const wanted = [
@@ -137,6 +138,8 @@ export function createLayout(
     'GIFT_LOCATION',
     'EVENT_LOCATION',
   ];
+  if (tables.item)
+    wanted.push('NUM_ITEM_INDEXES', 'ITEM_FIXED_IDS', 'ITEM_FIXED_RUNTIME_IDS', 'SURF_MAIL');
   const constants = Object.fromEntries(wanted.map((n) => [n, c.get(n)]));
   const canonical = { sram, wram, constants, main, backup, party, boxed, newbox, tables };
   // Hash only saved symbols, not unrelated WRAM/ROM linker movement.

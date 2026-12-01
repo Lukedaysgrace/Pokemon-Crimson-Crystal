@@ -7,7 +7,12 @@ import { expAtLevel, maxPP } from '../../src/lib/save/mechanics';
 mkdirSync('tests/output', { recursive: true });
 const m = parse(fixture(), game),
   s = game.species.find((s) => s.const === 'JIRACHI')!;
+const item = (name: string) => game.items.find((candidate) => candidate.const === name)!.index;
 const mon = m.party[0];
+mon.item = item('COVERT_CLOAK');
+m.bag.items = [{ item: item('SHUCKS_SPECIAL'), quantity: 2 }];
+m.bag.pc = [{ item: item('WHITE_HERB'), quantity: 3 }];
+m.bag.key = [{ item: item('CARD_CASE'), quantity: 1 }];
 mon.species = s.index;
 mon.nickname = 'CRIMSON';
 mon.level = 73;
@@ -40,6 +45,7 @@ for (const constant of ['PHANTUMP', 'TREVENANT']) {
 for (let i = 0; i < m.boxes.length; i++) {
   const boxed = template(game, m.player, true, 0);
   boxed.species = game.species.find((species) => species.const === ['JIRACHI', 'PHANTUMP', 'TREVENANT'][i % 3])!.index;
+  boxed.item = item('POWER_HERB');
   boxed.moves = i % 3 === 0 ? [...mon.moves] : [...ghostMoves];
   boxed.ups = [...mon.ups];
   boxed.shiny = true;
@@ -57,6 +63,7 @@ writeFileSync(
     {
       party: expected.party.map((m) => ({
         species: m.species,
+        item: m.item,
         moves: m.moves,
         level: m.level,
         egg: m.egg,
@@ -70,6 +77,7 @@ writeFileSync(
                   box: box + 1,
                   slot: slot + 1,
                   species: m.species,
+                  item: m.item,
                   moves: m.moves,
                   shiny: m.shiny,
                   egg: m.egg,
@@ -78,6 +86,7 @@ writeFileSync(
             : [],
         ),
       ),
+      bag: expected.bag,
     },
     null,
     2,
