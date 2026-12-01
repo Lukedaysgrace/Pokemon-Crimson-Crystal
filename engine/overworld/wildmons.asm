@@ -969,11 +969,20 @@ ValidateTempWildMonSpecies:
 .visible
 	ld a, h
 	cp HIGH(ZANGOOSE_SCARRED)
-	jr nz, .ordinary_species
+	jr nz, .check_retired
 	ld a, l
 	cp LOW(ZANGOOSE_SCARRED)
-	jr nz, .ordinary_species
+	jr nz, .check_retired
 	scf ; this individual is available only through the scripted forest event
+	ret
+.check_retired
+	ld a, h
+	cp HIGH(RETIRED_NUZLEAF)
+	jr nz, .ordinary_species
+	ld a, l
+	cp LOW(RETIRED_NUZLEAF)
+	jr nz, .ordinary_species
+	scf
 	ret
 .ordinary_species
 	ld a, h

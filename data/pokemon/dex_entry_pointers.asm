@@ -375,9 +375,9 @@ PokedexDataPointerTable:
 	dba PawniardPokedexEntry
 	dba BisharpPokedexEntry
 	dba KingambitPokedexEntry
-	dba SeedotPokedexEntry
-	dba NuzleafPokedexEntry
-	dba ShiftryPokedexEntry
+	dba WolfkinPokedexEntry
+	dba WolfkinPokedexEntry
+	dba WarwolfPokedexEntry
 	dba OverqwilPokedexEntry
 	dba ScraggyPokedexEntry
 	dba ScraftyPokedexEntry

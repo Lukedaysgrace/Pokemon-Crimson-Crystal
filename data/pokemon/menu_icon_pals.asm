@@ -383,9 +383,9 @@ MonMenuIconPals:
 	icon_pals RED,    GRAY   ; PAWNIARD
 	icon_pals RED,    GRAY   ; BISHARP
 	icon_pals GRAY  , RED    ; KINGAMBIT
-	icon_pals BROWN , RED    ; SEEDOT
-	icon_pals BROWN , RED    ; NUZLEAF
-	icon_pals BROWN , RED    ; SHIFTRY
+	icon_pals GRAY, BROWN ; WOLFKIN
+	icon_pals GRAY, BROWN ; RETIRED_NUZLEAF
+	icon_pals GRAY, BROWN ; WARWOLF
 	icon_pals PURPLE, GRAY   ; OVERQWIL
 	icon_pals BROWN, RED    ; SCRAGGY
 	icon_pals BROWN, RED    ; SCRAFTY

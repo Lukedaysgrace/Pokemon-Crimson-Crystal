@@ -1909,7 +1909,7 @@ LassGroup:
 	next_list_item ; LASS (4) CONNIE1 - Olivine Lighthouse 4F
 	db "CONNIE@", TRAINERTYPE_NORMAL
 	db 31
-	dw NUZLEAF
+	dw WOLFKIN
 	db 32
 	dw OCTILLERY
 	db -1 ; end
@@ -1943,8 +1943,8 @@ LassGroup:
 	dw VILEPLUME
 	dw LEAF_STORM, SLUDGE_BOMB, EARTH_POWER, GROWTH
 	db 61
-	dw SHIFTRY
-	dw LEAF_BLADE, KNOCK_OFF, SUCKER_PUNCH, SWORDS_DANCE
+	dw LEAFEON
+	dw LEAF_BLADE, KNOCK_OFF, QUICK_ATTACK, SWORDS_DANCE
 	db 61
 	dw JUMPLUFF
 	dw LEAF_STORM, AIR_SLASH, SYNTHESIS, U_TURN
@@ -1973,7 +1973,7 @@ LassGroup:
 	next_list_item ; LASS (10) CONNIE2 - Olivine Lighthouse 4F (rematch)
 	db "CONNIE@", TRAINERTYPE_NORMAL
 	db 42
-	dw SHIFTRY
+	dw WARWOLF
 	db 43
 	dw OCTILLERY
 	db 43
@@ -1983,7 +1983,7 @@ LassGroup:
 	next_list_item ; LASS (11) CONNIE3 - Olivine Lighthouse 4F (rematch)
 	db "CONNIE@", TRAINERTYPE_NORMAL
 	db 55
-	dw SHIFTRY
+	dw WARWOLF
 	db 55
 	dw OCTILLERY
 	db 56
@@ -2522,8 +2522,8 @@ CooltrainerFGroup:
 	next_list_item ; COOLTRAINERF (2) LOIS - Lake Of Rage
 	db "LOIS@", TRAINERTYPE_MOVES
 	db 36
-	dw NUZLEAF
-	dw RAZOR_LEAF, FAINT_ATTACK, GROWTH, EXTRASENSORY
+	dw WARWOLF
+	dw ICE_FANG, BRICK_BREAK, ICE_SHARD, BULK_UP
 	db 37
 	dw SLOWPOKE
 	dw AQUA_TAIL, ZEN_HEADBUTT, HEADBUTT, CURSE

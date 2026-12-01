@@ -106,7 +106,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 | [Miracle Seed](#miracle_seed) | Gift / reward, Trainer item |
 | [Muscle Band](#muscle_band) | Battle Tower prize, Gift / reward, Trainer item |
 | [Mystic Water](#mystic_water) | Fishing Contest prize, Gift / reward, Ground pickup, Trainer item |
-| [Nevermeltice](#nevermeltice) | Ground pickup, Trainer item |
+| [Nevermeltice](#nevermeltice) | Ground pickup, Wild Pokémon, Trainer item |
 | [Pink Bow](#pink_bow) | Gift / reward, Trainer item |
 | [Poison Barb](#poison_barb) | Gift / reward, Wild Pokémon |
 | [Polkadot Bow](#polkadot_bow) | Gift / reward, Shop |
@@ -984,7 +984,6 @@ Unavailable.
 | Brunos Room | **Trainer item** — Elite Four Bruno: Conkeldurr Lv. 69. |
 | Celadon City | **Trainer item** — Officer Hayes: Granbull Lv. 66. |
 | Celadon Gym | **Trainer item** — Leader Erika: Jumpluff Lv. 60. |
-| Celadon Gym | **Trainer item** — Leader Erika: Shiftry Lv. 59. |
 | Celadon Gym | **Trainer item** — Leader Erika: Vileplume Lv. 60. |
 | Cerulean Gym | **Trainer item** — Leader Misty: Dewgong Lv. 52. |
 | Cerulean Gym | **Trainer item** — Leader Misty: Lanturn Lv. 53. |
@@ -1311,6 +1310,7 @@ Unavailable.
 | Location | How to obtain |
 | --- | --- |
 | Ice Path B3F | **Ground pickup** — Collect the item ball. Tile (5, 7). |
+| Ice Path B3F | **Wild Pokémon** — Warwolf, Lv. 43, can hold Nevermeltice. |
 | Goldenrod Underground Switch Room Entrances | **Trainer item** — Rival ?: Weavile Lv. 41. |
 | Indigo Plateau Pokecenter 1F | **Trainer item** — Rival ?: Weavile Lv. 83. |
 | Mt. Moon | **Trainer item** — Rival ?: Weavile Lv. 51. |

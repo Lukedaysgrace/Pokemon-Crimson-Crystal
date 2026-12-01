@@ -756,10 +756,10 @@ LearnEvolutionMove:
 .phantump
 	ld a, h
 	cp HIGH(ZORUA)
-	jr nz, .seedot
+	jr nz, .wolfkin
 	ld a, l
 	cp LOW(ZORUA)
-	jr nz, .seedot
+	jr nz, .wolfkin
 	ld a, [wTempSpecies]
 	call GetPokemonIndexFromID
 	ld a, h
@@ -771,22 +771,22 @@ LearnEvolutionMove:
 	ld hl, SHADOW_CLAW ; Hisuian Zoroark's evolution move
 	jr .teach
 
-.seedot
+.wolfkin
 	ld a, h
-	cp HIGH(SEEDOT)
+	cp HIGH(WOLFKIN)
 	jr nz, .trevenant
 	ld a, l
-	cp LOW(SEEDOT)
+	cp LOW(WOLFKIN)
 	jr nz, .trevenant
 	ld a, [wTempSpecies]
 	call GetPokemonIndexFromID
 	ld a, h
-	cp HIGH(NUZLEAF)
+	cp HIGH(WARWOLF)
 	ret nz
 	ld a, l
-	cp LOW(NUZLEAF)
+	cp LOW(WARWOLF)
 	ret nz
-	ld hl, RAZOR_LEAF
+	ld hl, BRICK_BREAK
 	jr .teach
 
 .trevenant

@@ -225,9 +225,9 @@ EggMovePointers2::
 	dw CanonicalPAWNIARDEggMoves ; PAWNIARD
 	dw NoEggMoves2 ; BISHARP
 	dw NoEggMoves2 ; KINGAMBIT
-	dw SeedotEggMoves ; SEEDOT
-	dw NoEggMoves2 ; NUZLEAF
-	dw NoEggMoves2 ; SHIFTRY
+	dw WolfkinEggMoves ; WOLFKIN
+	dw NoEggMoves2 ; RETIRED_NUZLEAF
+	dw NoEggMoves2 ; WARWOLF
 	dw NoEggMoves2 ; OVERQWIL
 	dw CanonicalSCRAGGYEggMoves ; SCRAGGY
 	dw NoEggMoves2 ; SCRAFTY
@@ -3261,19 +3261,13 @@ ZoruaEggMoves:
 	dw EXTRASENSORY
 	dw -1 ; end
 
-SeedotEggMoves:
-	dw AMNESIA
-	dw BEAT_UP
-	dw BULLET_SEED
-	dw DEFOG
-	dw FALSE_SWIPE
-	dw FOUL_PLAY
-	dw LEECH_SEED
-	dw NASTY_PLOT
-	dw NIGHT_SLASH
-	dw QUICK_ATTACK
-	dw RAZOR_WIND
-	dw TAKE_DOWN
+WolfkinEggMoves:
+	dw CHARM
+	dw DOUBLE_EDGE
+	dw ENDURE
+	dw PLAY_ROUGH
+	dw REVERSAL
+	dw YAWN
 	dw -1 ; end
 
 HonedgeEggMoves:

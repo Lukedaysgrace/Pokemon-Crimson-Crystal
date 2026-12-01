@@ -763,12 +763,12 @@ PokemonPicPointers::
 	dba BisharpBackpic
 	dba KingambitFrontpic
 	dba KingambitBackpic
-	dba SeedotFrontpic
-	dba SeedotBackpic
-	dba NuzleafFrontpic
-	dba NuzleafBackpic
-	dba ShiftryFrontpic
-	dba ShiftryBackpic
+	dba WolfkinFrontpic
+	dba WolfkinBackpic
+	dba WolfkinFrontpic
+	dba WolfkinBackpic
+	dba WarwolfFrontpic
+	dba WarwolfBackpic
 	dba OverqwilFrontpic
 	dba OverqwilBackpic
 	dba ScraggyFrontpic

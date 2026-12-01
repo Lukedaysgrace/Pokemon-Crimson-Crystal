@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'gfx/pokemon'
+ARCHIVED_SOURCE = ROOT / 'no longer implemented/gfx/pokemon'
 WEBSITE = ROOT / 'docs/assets/pokemon'
 
 
@@ -38,7 +39,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rgbgfx', default='rgbgfx', help='Path to RGBDS 0.5.2 rgbgfx')
     args = parser.parse_args()
-    folders = {sprite_key(folder.name): folder for folder in SOURCE.iterdir() if folder.is_dir()}
+    folders = {
+        sprite_key(folder.name): folder
+        for directory in (ARCHIVED_SOURCE, SOURCE) if directory.is_dir()
+        for folder in directory.iterdir() if folder.is_dir()
+    }
     folders['butterfreefemale'] = SOURCE / 'butterfreef'
     palettes = {}
     with TemporaryDirectory() as scratch:

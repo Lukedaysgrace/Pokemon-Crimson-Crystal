@@ -376,9 +376,9 @@ IconPointers:
 	dba PawniardIcon
 	dba BisharpIcon
 	dba KingambitIcon
-	dba SeedotIcon
-	dba NuzleafIcon
-	dba ShiftryIcon
+	dba WolfkinIcon
+	dba WolfkinIcon
+	dba WarwolfIcon
 	dba OverqwilIcon
 	dba ScraggyIcon
 	dba ScraftyIcon

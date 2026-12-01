@@ -302,7 +302,6 @@ AlphabeticalPokedexOrder:
 	dw NOIBAT
 	dw NOIVERN
 	dw NUMEL
-	dw NUZLEAF
 	dw OCTILLERY
 	dw ODDISH
 	dw OMANYTE
@@ -375,14 +374,12 @@ AlphabeticalPokedexOrder:
 	dw SCYTHER
 	dw SEADRA
 	dw SEAKING
-	dw SEEDOT
 	dw SEEL
 	dw SENTRET
 	dw SEVIPER
 	dw SHELGON
 	dw SHELLDER
 	dw SHIELDON
-	dw SHIFTRY
 	dw SHROOMISH
 	dw SHUCKLE
 	dw SHUPPET
@@ -479,6 +476,7 @@ AlphabeticalPokedexOrder:
 	dw VULPIX_ALOLAN
 	dw WARTORTLE
 	dw WARTORTLE_CLONE
+	dw WARWOLF
 	dw WATU
 	dw WEAVILE
 	dw WEEDLE
@@ -489,6 +487,7 @@ AlphabeticalPokedexOrder:
 	dw WIGGLYTUFF
 	dw WIMPOD
 	dw WOBBUFFET
+	dw WOLFKIN
 	dw WOOPER
 	dw WOOPER_PALDEAN
 	dw WYNAUT

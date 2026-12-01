@@ -4129,9 +4129,9 @@ EvosAttacksPointers2E::
 	dw PawniardEvosAttacks
 	dw BisharpEvosAttacks
 	dw KingambitEvosAttacks
-	dw SeedotEvosAttacks
-	dw NuzleafEvosAttacks
-	dw ShiftryEvosAttacks
+	dw WolfkinEvosAttacks
+	dw RetiredNuzleafEvosAttacks
+	dw WarwolfEvosAttacks
 	dw OverqwilEvosAttacks
 	dw ScraggyEvosAttacks
 	dw ScraftyEvosAttacks
@@ -6592,29 +6592,8 @@ KingambitEvosAttacks:
 	dbw 66, GUILLOTINE
 	db 0 ; no more level-up moves
 
-NuzleafEvosAttacks:
-	dbbw EVOLVE_ITEM, LEAF_STONE, SHIFTRY
+RetiredNuzleafEvosAttacks:
 	db 0 ; no more evolutions
-	dbw 1, ABSORB
-	dbw 1, AIR_CUTTER
-	dbw 1, ASTONISH
-	dbw 1, FAKE_OUT
-	dbw 1, GROWTH
-	dbw 1, HARDEN
-	dbw 1, POUND
-	dbw 1, RAZOR_LEAF
-	dbw 1, SYNTHESIS
-	dbw 1, TACKLE
-	dbw 12, ROLLOUT
-	dbw 18, MEGA_DRAIN
-	dbw 20, RAZOR_WIND
-	dbw 20, TORMENT
-	dbw 24, FAINT_ATTACK
-	dbw 26, LEAF_BLADE
-	dbw 32, SWAGGER
-	dbw 35, EXTRASENSORY
-	dbw 36, SUNNY_DAY
-	dbw 50, SUCKER_PUNCH
 	db 0 ; no more level-up moves
 
 LopunnyEvosAttacks:
@@ -6647,47 +6626,42 @@ LopunnyEvosAttacks:
 	dbw 56, GIGA_IMPACT
 	db 0 ; no more level-up moves
 
-SeedotEvosAttacks:
-	dbbw EVOLVE_LEVEL, 14, NUZLEAF
+WolfkinEvosAttacks:
+	dbbw EVOLVE_LEVEL, 32, WARWOLF
 	db 0 ; no more evolutions
-	dbw 1, GROWTH
-	dbw 1, HARDEN
 	dbw 1, TACKLE
-	dbw 3, ABSORB
-	dbw 6, ASTONISH
-	dbw 12, ROLLOUT
-	dbw 15, MEGA_DRAIN
-	dbw 15, SYNTHESIS
-	dbw 20, SEED_BOMB
-	dbw 25, SUNNY_DAY
-	dbw 30, SUCKER_PUNCH
-	dbw 42, EXPLOSION
+	dbw 1, LEER
+	dbw 5, POWDER_SNOW
+	dbw 9, BITE
+	dbw 13, QUICK_ATTACK
+	dbw 17, ICE_SHARD
+	dbw 21, FOCUS_ENERGY
+	dbw 25, ICE_FANG
+	dbw 29, SCARY_FACE
+	dbw 35, CRUNCH
+	dbw 41, ICICLE_CRASH
+	dbw 47, AGILITY
+	dbw 53, BLIZZARD
 	db 0 ; no more level-up moves
 
-ShiftryEvosAttacks:
+WarwolfEvosAttacks:
 	db 0 ; no more evolutions
-	dbw 1, ABSORB
-	dbw 1, AIR_CUTTER
-	dbw 1, ASTONISH
-	dbw 1, GROWTH
-	dbw 1, HARDEN
-	dbw 1, POUND
-	dbw 1, RAZOR_LEAF
+	dbw 1, BRICK_BREAK
 	dbw 1, TACKLE
-	dbw 1, WEATHER_BALL
-	dbw 15, ROLLOUT
-	dbw 20, FAKE_OUT
-	dbw 25, MEGA_DRAIN
-	dbw 25, TORMENT
-	dbw 30, RAZOR_WIND
-	dbw 35, FAINT_ATTACK
-	dbw 40, LEAF_BLADE
-	dbw 45, SWAGGER
-	dbw 50, EXTRASENSORY
-	dbw 55, SUNNY_DAY
-	dbw 60, HURRICANE
-	dbw 65, LEAF_STORM
-	dbw 70, SUCKER_PUNCH
+	dbw 1, LEER
+	dbw 5, POWDER_SNOW
+	dbw 9, BITE
+	dbw 13, QUICK_ATTACK
+	dbw 17, ICE_SHARD
+	dbw 21, FOCUS_ENERGY
+	dbw 25, ICE_FANG
+	dbw 29, SCARY_FACE
+	dbw 36, BULK_UP
+	dbw 40, CRUNCH
+	dbw 45, ICICLE_CRASH
+	dbw 50, AGILITY
+	dbw 55, CLOSE_COMBAT
+	dbw 60, BLIZZARD
 	db 0 ; no more level-up moves
 
 RaitoraEvosAttacks:

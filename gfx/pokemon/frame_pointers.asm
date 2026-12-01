@@ -374,9 +374,9 @@ FramesPointers:
 	dba PawniardFrames
 	dba BisharpFrames
 	dba KingambitFrames
-	dba SeedotFrames
-	dba NuzleafFrames
-	dba ShiftryFrames
+	dba WolfkinFrames
+	dba WolfkinFrames
+	dba WarwolfFrames
 	dba OverqwilFrames
 	dba ScraggyFrames
 	dba ScraftyFrames

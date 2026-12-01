@@ -299,7 +299,7 @@ def generate_battle_depth_tests():
 
     for move in ('SKILL_SWAP', 'TRANSFORM', 'MIMIC', 'SKETCH'):
         t = base(move)
-        t['player'].update(species='SEEDOT' if move == 'SKILL_SWAP' else 'MEW')
+        t['player'].update(species='IMPIDIMP' if move == 'SKILL_SWAP' else 'MEW')
         t['player'].pop('ability')  # use the mon's own legal ability on re-entry
         t['player2'] = dict(species='SNORLAX', level=50, moves=['SPLASH'])
         t['enemy'].update(species='MAGIKARP', moves=['SPLASH'])
@@ -346,19 +346,19 @@ def generate_battle_depth_tests():
     for item in ('CHOICE_BAND', 'METRONOME_ITEM', 'LIFE_ORB'):
         t = base('BATON_PASS')
         t['player'].update(item=item, stages={'atk': 2, 'def': -1})
-        t['player2'] = dict(species='SEEDOT', level=50, moves=['SPLASH'])
+        t['player2'] = dict(species='IMPIDIMP', level=50, moves=['SPLASH'])
         t['setup_wram'].update(wPlayerAbility={'ability': 'HUGE_POWER'}, wPlayerMetronomeCount=5,
                                 wPlayerChoiceLockedMove={'move': 'BATON_PASS'})
-        t['assert_'] += ["player.species == 'SEEDOT'", "player.ability == 'PRANKSTER'",
+        t['assert_'] += ["player.species == 'IMPIDIMP'", "player.ability == 'PRANKSTER'",
                          'player.stat_levels[0] == 9', 'player.stat_levels[1] == 6',
                          "wram('wPlayerChoiceLockedMove') == 0", "wram('wPlayerMetronomeCount') == 0",
                          '(player.substatus[4] & 24) == 0']
         add(t, 'baton-cleanup', f'{item} ability, stages and locks')
     t = base('TRANSFORM')
     t['enemy'].update(moves=['BATON_PASS'], ability='NATURAL_CURE', stages={'atk': 2, 'def': -1})
-    t['player2'] = dict(species='SEEDOT', level=50, moves=['SPLASH'])
+    t['player2'] = dict(species='IMPIDIMP', level=50, moves=['SPLASH'])
     t['move_script'], t['turns'] = [1, 1], 2
-    t['assert_'] += ["player.species == 'SEEDOT'", "player.ability == 'PRANKSTER'",
+    t['assert_'] += ["player.species == 'IMPIDIMP'", "player.ability == 'PRANKSTER'",
                      'player.stat_levels[0] == 9', 'player.stat_levels[1] == 6',
                      '(player.substatus[4] & 8) == 0', "player.moves[0] == 'SPLASH'",
                      "wram('wPlayerChoiceLockedMove') == 0"]

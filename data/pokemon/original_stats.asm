@@ -476,16 +476,10 @@ OriginalPokemonStats:
 	db  66,  41,  77,  23,  61,  87
 	dw LITWICK
 	db  50,  30,  55,  20,  65,  55
-	dw NUZLEAF
-	db 70, 70, 40, 60, 60, 40
 	dw LOPUNNY
 	db  65,  76,  84, 105,  54,  96
-	dw SEEDOT
-	db 40, 40, 50, 30, 30, 30
 	dw LUCARIO
 	db  70, 110,  70,  90, 115,  70
-	dw SHIFTRY
-	db 90, 100, 60, 80, 90, 60
 	dw LUGIA
 	db 106,  90, 130, 110,  90, 154
 	dw MACHAMP

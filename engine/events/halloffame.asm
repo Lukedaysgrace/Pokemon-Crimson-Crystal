@@ -246,7 +246,7 @@ HOF_GetSpeciesAndFlags:
 	ld [wTempMonUnused], a
 	xor h
 	ld h, a
-	call GetPokemonIDFromIndex
+	call GetSavedPokemonIDFromIndex
 	pop hl
 	inc hl
 	ret
@@ -484,7 +484,7 @@ DisplayHOFMon:
 	ld [wStringBuffer2 + 10], a
 	ld a, [wTempMonSpecies]
 	ld de, wStringBuffer2
-	farcall_a NormalizeKamitoraNickname
+	farcall_a NormalizeReplacementNickname
 	hlcoord 0, 0
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	ld a, " "

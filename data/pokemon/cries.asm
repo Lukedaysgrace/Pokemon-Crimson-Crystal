@@ -380,9 +380,9 @@ PokemonCries::
 	mon_cry CRY_KIRLIA,      $0c0,  $09a ; PAWNIARD
 	mon_cry CRY_VILEPLUME,   $000,  $160 ; BISHARP
 	mon_cry CRY_BLASTOISE,  -$1c0,  $200 ; KINGAMBIT
-	mon_cry CRY_SUNFLORA,   -$010,  $0e0 ; SEEDOT
-	mon_cry CRY_SUNFLORA,   -$020,  $120 ; NUZLEAF
-	mon_cry CRY_SUNFLORA,   -$0c0,  $1e0 ; SHIFTRY
+	mon_cry CRY_GROWLITHE,   $078,  $0d0 ; WOLFKIN
+	mon_cry CRY_GROWLITHE,   $078,  $0d0 ; RETIRED_NUZLEAF
+	mon_cry CRY_GROWLITHE,  -$0b0,  $160 ; WARWOLF
 	mon_cry CRY_SLOWKING,    $000,  $100 ; OVERQWIL
 	mon_cry CRY_SCRAGGY,     $0df,  $0c0 ; SCRAGGY
 	mon_cry CRY_SCRAFTY,     $061,  $12c ; SCRAFTY

@@ -374,9 +374,9 @@ AnimationIdlePointers:
 	dba PawniardAnimationIdle
 	dba BisharpAnimationIdle
 	dba KingambitAnimationIdle
-	dba SeedotAnimationIdle
-	dba NuzleafAnimationIdle
-	dba ShiftryAnimationIdle
+	dba WolfkinAnimationIdle
+	dba WolfkinAnimationIdle
+	dba WarwolfAnimationIdle
 	dba OverqwilAnimationIdle
 	dba ScraggyAnimationIdle
 	dba ScraftyAnimationIdle

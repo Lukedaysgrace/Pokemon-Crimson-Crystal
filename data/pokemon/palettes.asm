@@ -780,12 +780,12 @@ INCBIN "gfx/pokemon/bisharp/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/bisharp/shiny.pal"
 INCBIN "gfx/pokemon/kingambit/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/kingambit/shiny.pal"
-INCBIN "gfx/pokemon/seedot/front.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/seedot/shiny.pal"
-INCBIN "gfx/pokemon/nuzleaf/front.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/nuzleaf/shiny.pal"
-INCBIN "gfx/pokemon/shiftry/front.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/shiftry/shiny.pal"
+INCBIN "gfx/pokemon/wolfkin/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/wolfkin/shiny.pal"
+INCBIN "gfx/pokemon/wolfkin/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/wolfkin/shiny.pal"
+INCBIN "gfx/pokemon/warwolf/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/warwolf/shiny.pal"
 INCBIN "gfx/pokemon/overqwil/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/overqwil/shiny.pal"
 INCBIN "gfx/pokemon/scraggy/front.gbcpal", middle_colors
