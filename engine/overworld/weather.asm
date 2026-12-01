@@ -1242,7 +1242,7 @@ ApplyWeatherTint::
 ; brightness. Harsh sunlight instead lifts each palette's highlight toward
 ; white and warms its midtones and shadows; see the SUN_* constants for why
 ; it is shaped that way rather than as a straight brightness increase.
-; Palette 7's font colors are intentionally untouched.
+; Palette 7 is text/UI and is intentionally untouched.
 	push af
 	push bc
 	push de

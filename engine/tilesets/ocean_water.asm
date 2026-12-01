@@ -197,6 +197,13 @@ OceanTileSlots:
 	db 0
 	db -1
 
+LoadOceanTiles::
+; Seed the ocean VRAM slots while the LCD is off, before the map fades in.
+	call IsOceanMap
+	ret nc
+	ld e, OCEAN_ANIM_SEA
+	; fallthrough
+
 _AnimateOceanWater:
 ; e = OCEAN_ANIM_SEA:  copy this frame's ocean tiles into VRAM, and its sea
 ;                      tile to calm water tile $14 too (rows still on screen
