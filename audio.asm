@@ -13,7 +13,6 @@ INCLUDE "audio/sfx_pointers.asm"
 
 SECTION "Songs 1", ROMX
 
-INCLUDE "audio/music/route36.asm"
 INCLUDE "audio/music/rivalbattle.asm"
 INCLUDE "audio/music/rocketbattle.asm"
 INCLUDE "audio/music/elmslab.asm"
@@ -21,8 +20,6 @@ INCLUDE "audio/music/darkcave.asm"
 INCLUDE "audio/music/johtogymbattle.asm"
 INCLUDE "audio/music/championbattle.asm"
 INCLUDE "audio/music/ssaqua.asm"
-INCLUDE "audio/music/newbarktown.asm"
-INCLUDE "audio/music/vermilioncity.asm"
 INCLUDE "audio/music/titlescreen.asm"
 INCLUDE "audio/music/ruinsofalphinterior.asm"
 INCLUDE "audio/music/lookpokemaniac.asm"
@@ -31,9 +28,6 @@ INCLUDE "audio/music/trainervictory.asm"
 
 SECTION "Songs 2", ROMX
 
-INCLUDE "audio/music/route1.asm"
-INCLUDE "audio/music/route3.asm"
-INCLUDE "audio/music/route12.asm"
 INCLUDE "audio/music/kantogymbattle.asm"
 INCLUDE "audio/music/kantotrainerbattle.asm"
 INCLUDE "audio/music/kantowildbattle.asm"
@@ -48,27 +42,19 @@ INCLUDE "audio/music/bicycle.asm"
 INCLUDE "audio/music/looksage.asm"
 INCLUDE "audio/music/pokemonchannel.asm"
 INCLUDE "audio/music/lighthouse.asm"
-INCLUDE "audio/music/lakeofrage.asm"
 INCLUDE "audio/music/indigoplateau.asm"
-INCLUDE "audio/music/route37.asm"
 INCLUDE "audio/music/rockethideout.asm"
 INCLUDE "audio/music/dragonsden.asm"
 INCLUDE "audio/music/ruinsofalphradio.asm"
 INCLUDE "audio/music/lookbeauty.asm"
-INCLUDE "audio/music/route26.asm"
-INCLUDE "audio/music/ecruteakcity.asm"
 INCLUDE "audio/music/lakeofragerocketradio.asm"
 INCLUDE "audio/music/magnettrain.asm"
-INCLUDE "audio/music/lavendertown.asm"
 INCLUDE "audio/music/dancinghall.asm"
 INCLUDE "audio/music/contestresults.asm"
-INCLUDE "audio/music/route30.asm"
 
 
 SECTION "Songs 3", ROMX
 
-INCLUDE "audio/music/violetcity.asm"
-INCLUDE "audio/music/route29.asm"
 INCLUDE "audio/music/halloffame.asm"
 INCLUDE "audio/music/healpokemon.asm"
 INCLUDE "audio/music/evolution.asm"
@@ -77,22 +63,17 @@ INCLUDE "audio/music/printer.asm"
 
 SECTION "Songs 4", ROMX
 
-INCLUDE "audio/music/viridiancity.asm"
-INCLUDE "audio/music/celadoncity.asm"
 INCLUDE "audio/music/wildpokemonvictory.asm"
 INCLUDE "audio/music/successfulcapture.asm"
 INCLUDE "audio/music/gymleadervictory.asm"
 INCLUDE "audio/music/mtmoonsquare.asm"
 INCLUDE "audio/music/gym.asm"
-INCLUDE "audio/music/pallettown.asm"
 INCLUDE "audio/music/profoakspokemontalk.asm"
 INCLUDE "audio/music/profoak.asm"
 INCLUDE "audio/music/lookrival.asm"
 INCLUDE "audio/music/aftertherivalfight.asm"
 INCLUDE "audio/music/surf.asm"
 INCLUDE "audio/music/nationalpark.asm"
-INCLUDE "audio/music/azaleatown.asm"
-INCLUDE "audio/music/cherrygrovecity.asm"
 INCLUDE "audio/music/unioncave.asm"
 INCLUDE "audio/music/johtowildbattle.asm"
 INCLUDE "audio/music/johtowildbattlenight.asm"
@@ -295,3 +276,67 @@ INCLUDE "audio/cries_sableye.asm"
 SECTION "Tinkatuff and Tinkaton Cries", ROMX
 
 INCLUDE "audio/cries_tinkatuff_tinkaton.asm"
+
+
+SECTION "CryEd Cries", ROMX
+
+INCLUDE "audio/cries_cryed.asm"
+
+; Songs with night versions. Each file holds the day song plus its night
+; version (which reuses the day song's code), so they share a section.
+SECTION "Night Music newbarktown", ROMX
+INCLUDE "audio/music/newbarktown.asm"
+
+SECTION "Night Music route29", ROMX
+INCLUDE "audio/music/route29.asm"
+
+SECTION "Night Music cherrygrovecity", ROMX
+INCLUDE "audio/music/cherrygrovecity.asm"
+
+SECTION "Night Music route30", ROMX
+INCLUDE "audio/music/route30.asm"
+
+SECTION "Night Music violetcity", ROMX
+INCLUDE "audio/music/violetcity.asm"
+
+SECTION "Night Music azaleatown", ROMX
+INCLUDE "audio/music/azaleatown.asm"
+
+SECTION "Night Music route36", ROMX
+INCLUDE "audio/music/route36.asm"
+
+SECTION "Night Music ecruteakcity", ROMX
+INCLUDE "audio/music/ecruteakcity.asm"
+
+SECTION "Night Music route37", ROMX
+INCLUDE "audio/music/route37.asm"
+
+SECTION "Night Music lakeofrage", ROMX
+INCLUDE "audio/music/lakeofrage.asm"
+
+SECTION "Night Music route26", ROMX
+INCLUDE "audio/music/route26.asm"
+
+SECTION "Night Music pallettown", ROMX
+INCLUDE "audio/music/pallettown.asm"
+
+SECTION "Night Music route1", ROMX
+INCLUDE "audio/music/route1.asm"
+
+SECTION "Night Music viridiancity", ROMX
+INCLUDE "audio/music/viridiancity.asm"
+
+SECTION "Night Music route3", ROMX
+INCLUDE "audio/music/route3.asm"
+
+SECTION "Night Music route12", ROMX
+INCLUDE "audio/music/route12.asm"
+
+SECTION "Night Music vermilioncity", ROMX
+INCLUDE "audio/music/vermilioncity.asm"
+
+SECTION "Night Music celadoncity", ROMX
+INCLUDE "audio/music/celadoncity.asm"
+
+SECTION "Night Music lavendertown", ROMX
+INCLUDE "audio/music/lavendertown.asm"

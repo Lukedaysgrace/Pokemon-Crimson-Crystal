@@ -1994,9 +1994,10 @@ GetMapMusic::
 	bit RADIO_TOWER_MUSIC_F, c
 	jr nz, .radiotower
 	farcall Function8b342
+.done
+	farcall ChangeMusicForTimeOfDay
 	ld e, c
 	ld d, 0
-.done
 	pop bc
 	pop hl
 	ret
@@ -2005,26 +2006,25 @@ GetMapMusic::
 	ld a, [wStatusFlags2]
 	bit STATUSFLAGS2_ROCKETS_IN_RADIO_TOWER_F, a
 	jr z, .clearedradiotower
-	ld de, MUSIC_ROCKET_OVERTURE
+	ld c, MUSIC_ROCKET_OVERTURE
 	jr .done
 
 .clearedradiotower
 	; the rest of the byte
 	ld a, c
 	and RADIO_TOWER_MUSIC - 1
-	ld e, a
-	ld d, 0
+	ld c, a
 	jr .done
 
 .mahoganymart
 	ld a, [wStatusFlags2]
 	bit STATUSFLAGS2_ROCKETS_IN_MAHOGANY_F, a
 	jr z, .clearedmahogany
-	ld de, MUSIC_ROCKET_HIDEOUT
+	ld c, MUSIC_ROCKET_HIDEOUT
 	jr .done
 
 .clearedmahogany
-	ld de, MUSIC_CHERRYGROVE_CITY
+	ld c, MUSIC_CHERRYGROVE_CITY
 	jr .done
 
 GetMapTimeOfDay::

@@ -1054,3 +1054,7 @@ INCLUDE "gfx/battle_vs/data.asm"
 SECTION "Open Progression Selection", ROMX
 INCLUDE "engine/battle/open_progression.asm"
 INCLUDE "data/trainers/open_progression.asm"
+
+SECTION "Night Music Switch", ROMX
+
+INCLUDE "engine/overworld/night_music.asm"

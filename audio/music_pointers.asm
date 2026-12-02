@@ -128,3 +128,23 @@ Music:
 	dba Music_BeastTriadVictory       ; MUSIC_BEAST_TRIAD_VICTORY
 	dba Music_BeastTriadLoss          ; MUSIC_BEAST_TRIAD_LOSS
 	dba Music_BeastTriadDraw          ; MUSIC_BEAST_TRIAD_DRAW
+; night versions
+	dba Music_NewBarkTownNight        ; MUSIC_NEW_BARK_TOWN_NIGHT
+	dba Music_Route29Night            ; MUSIC_ROUTE_29_NIGHT
+	dba Music_CherrygroveCityNight    ; MUSIC_CHERRYGROVE_CITY_NIGHT
+	dba Music_Route30Night            ; MUSIC_ROUTE_30_NIGHT
+	dba Music_VioletCityNight         ; MUSIC_VIOLET_CITY_NIGHT
+	dba Music_AzaleaTownNight         ; MUSIC_AZALEA_TOWN_NIGHT
+	dba Music_Route36Night            ; MUSIC_ROUTE_36_NIGHT
+	dba Music_EcruteakCityNight       ; MUSIC_ECRUTEAK_CITY_NIGHT
+	dba Music_Route37Night            ; MUSIC_ROUTE_37_NIGHT
+	dba Music_LakeOfRageNight         ; MUSIC_LAKE_OF_RAGE_NIGHT
+	dba Music_Route26Night            ; MUSIC_ROUTE_26_NIGHT
+	dba Music_PalletTownNight         ; MUSIC_PALLET_TOWN_NIGHT
+	dba Music_Route1Night             ; MUSIC_ROUTE_1_NIGHT
+	dba Music_ViridianCity_Night      ; MUSIC_VIRIDIAN_CITY_NIGHT
+	dba Music_Route3_Night            ; MUSIC_ROUTE_3_NIGHT
+	dba Music_Route12_Night           ; MUSIC_ROUTE_12_NIGHT
+	dba Music_VermilionCityNight      ; MUSIC_VERMILION_CITY_NIGHT
+	dba Music_CeladonCity_Night       ; MUSIC_CELADON_CITY_NIGHT
+	dba Music_LavenderTownNight       ; MUSIC_LAVENDER_TOWN_NIGHT

@@ -379,6 +379,10 @@ RestartMapMusic::
 	call PlayMusic
 	call DelayFrame
 	ld a, [wMapMusic]
+	ld c, a
+	farcall ChangeMusicForTimeOfDay ; time of day may have changed
+	ld a, c
+	ld [wMapMusic], a
 	ld e, a
 	ld d, 0
 	call PlayMusic

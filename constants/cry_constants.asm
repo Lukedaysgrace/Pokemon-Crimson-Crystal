@@ -147,3 +147,6 @@
 	const CRY_SABLEYE
 	const CRY_TINKATUFF
 	const CRY_TINKATON
+
+; imported from CryEd
+	const CRY_AMAURA

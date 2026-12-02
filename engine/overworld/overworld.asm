@@ -629,73 +629,61 @@ LoadSpriteGFX:
 	ret
 
 SortUsedSprites:
-; Bubble-sort sprites by type.
-
-; Run backwards through wUsedSprites to find the last one.
-
-	ld c, SPRITE_GFX_LIST_CAPACITY
-	ld de, wUsedSprites + (SPRITE_GFX_LIST_CAPACITY - 1) * 2
-.FindLastSprite:
-	ld a, [de]
-	and a
-	jr nz, .FoundLastSprite
-	dec de
-	dec de
-	dec c
-	jr nz, .FindLastSprite
-.FoundLastSprite:
-	dec c
-	jr z, .quit
-
-; If the length of the current sprite is
-; higher than a later one, swap them.
-
-	inc de
-	ld hl, wUsedSprites + 1
-
-.CheckSprite:
-	push bc
-	push de
-	push hl
-
-.CheckFollowing:
-	ld a, [de]
-	cp [hl]
-	jr nc, .loop
-
-; Swap the two sprites.
-
-	ld b, a
-	ld a, [hl]
-	ld [hl], b
-	ld [de], a
-	dec de
-	dec hl
-	ld a, [de]
-	ld b, a
-	ld a, [hl]
-	ld [hl], b
-	ld [de], a
-	inc de
-	inc hl
-
-; Keep doing this until everything's in order.
-
+; Bubble-sort sprites by type, swapping only adjacent entries so sprites of the
+; same type keep the order they were added in. ArrangeUsedSprites packs walkers
+; into VRAM bank 1 first-come, and the outdoor sprite lists are ordered (and
+; commented) on that basis. The original sort swapped entries across the whole
+; list, which pulled walkers from the end of a list to the front; Violet's Lass
+; landed on the textbox-frame tiles in bank 0 that way.
+; The player (entry 0) is always a walker, the lowest type, so it never moves.
+.pass
+	ld hl, wUsedSprites
+	ld c, SPRITE_GFX_LIST_CAPACITY - 1
+	ld b, 0 ; nothing swapped this pass yet
 .loop
-	dec de
-	dec de
-	dec c
-	jr nz, .CheckFollowing
+	; hl -> id of entry i
+	ld a, [hl]
+	and a
+	jr z, .end_pass
+	inc hl
+	inc hl ; id of entry i + 1
+	ld a, [hl]
+	and a
+	jr z, .end_pass
+	inc hl ; type of entry i + 1
+	ld a, [hld] ; a = type i + 1; hl -> id of entry i + 1
+	dec hl ; type of entry i
+	cp [hl]
+	jr nc, .no_swap ; type i + 1 >= type i: already in order
 
-	pop hl
+; Swap the types.
+	ld d, [hl]
+	ld [hli], a ; hl -> id of entry i + 1
+	inc hl
+	ld [hl], d
+; Swap the ids.
+	dec hl
+	ld d, [hl] ; id of entry i + 1
+	dec hl
+	dec hl
+	ld a, [hl] ; id of entry i
+	ld [hl], d
 	inc hl
 	inc hl
-	pop de
-	pop bc
-	dec c
-	jr nz, .CheckSprite
+	ld [hl], a ; hl -> id of entry i + 1
+	ld b, 1
+	jr .next
 
-.quit
+.no_swap
+	inc hl ; id of entry i + 1
+.next
+	dec c
+	jr nz, .loop
+
+.end_pass
+	ld a, b
+	and a
+	jr nz, .pass
 	ret
 
 ArrangeUsedSprites:

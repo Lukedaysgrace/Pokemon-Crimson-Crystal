@@ -295,23 +295,22 @@ Route31WimpodScript:
 
 Route31WimpodFlee:
 	showemote EMOTE_SHOCK, ROUTE31_WIMPOD, 15
-	; A player to the west blocks the straight escape. Go around below
-	; them and use the left den tile (18,5); otherwise use (19,5).
+	; Run to (18, 6), detouring below a player in the way.
 	readvar VAR_YCOORD
-	ifnotequal 6, .RightDen
+	ifnotequal 6, .Straight
 	readvar VAR_XCOORD
-	ifequal 20, .LeftDen
-	ifequal 21, .LeftDen
-.RightDen:
-	applymovement ROUTE31_WIMPOD, Route31WimpodRunRightDen
+	ifequal 20, .Detour
+	ifequal 21, .Detour
+.Straight:
+	applymovement ROUTE31_WIMPOD, Route31WimpodRunToDen
 	sjump .EnterDen
-.LeftDen:
-	applymovement ROUTE31_WIMPOD, Route31WimpodRunLeftDen
+.Detour:
+	applymovement ROUTE31_WIMPOD, Route31WimpodDetourToDen
 .EnterDen:
-	; Start the final step without waiting for its destination. Remove the
-	; sprite halfway into the cave, while it is still moving from row 6.
+	; A walking step moves one pixel per frame. Hide at the tile boundary
+	; halfway through the step from (18, 6) into the den at (18, 5).
 	callasm Route31WimpodStartEnteringDen
-	deactivatefacing 10
+	deactivatefacing 8
 	disappear ROUTE31_WIMPOD
 	callasm Route31WimpodFinishEnteringDen
 	opentext
@@ -421,13 +420,14 @@ Route31WimpodFinishEnteringDen:
 	res 7, [hl]
 	ret
 
-Route31WimpodRunRightDen:
+Route31WimpodRunToDen:
+	big_step LEFT
 	big_step LEFT
 	big_step LEFT
 	big_step LEFT
 	step_end
 
-Route31WimpodRunLeftDen:
+Route31WimpodDetourToDen:
 	big_step DOWN
 	big_step LEFT
 	big_step LEFT
