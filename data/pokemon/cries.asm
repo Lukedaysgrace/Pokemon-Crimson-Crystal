@@ -268,15 +268,15 @@ PokemonCries::
 	mon_cry CRY_TEDDIURSA,   $2c0,  $0ac ; HONCHKROW
 	mon_cry CRY_RALTS,       $0a0,  $0a0 ; AMBIPOM
 	mon_cry CRY_TREVENANT,  -$0c0,  $100 ; ANNIHILAPE
-	mon_cry CRY_SEEL,        $0b0,  $0a0 ; BAGON
-	mon_cry CRY_SEEL,        $0d0,  $180 ; SHELGON
-	mon_cry CRY_SEEL,       -$140,  $200 ; SALAMENCE
+	mon_cry CRY_NIDORAN_F,    $f26,  $0c0 ; BAGON (CryEd)
+	mon_cry CRY_NIDORAN_F,    $e15,  $200 ; SHELGON (CryEd)
+	mon_cry CRY_RAICHU,       $f1f,  $130 ; SALAMENCE (CryEd)
 	mon_cry CRY_PHANTUMP,   -$160,  $140 ; DUDUNSPARCE
 	mon_cry CRY_ARCHEOPS,    $0a0,  $0f9 ; ELECTIVIRE
 	mon_cry CRY_GROWLITHE,   $090,  $1e0 ; FARIGIRAF
-	mon_cry CRY_RALTS,       $060,  $040 ; RALTS
-	mon_cry CRY_KIRLIA,      $060,  $080 ; KIRLIA
-	mon_cry CRY_KIRLIA,     -$010,  $140 ; GARDEVOIR
+	mon_cry CRY_GLIGAR,       $ffc,  $110 ; RALTS (CryEd)
+	mon_cry CRY_VILEPLUME,    $008,  $100 ; KIRLIA (CryEd)
+	mon_cry CRY_VILEPLUME,    $f22,  $163 ; GARDEVOIR (CryEd)
 	mon_cry CRY_GALLADE,     $020,  $130 ; GALLADE
 	mon_cry CRY_GLACEON,     $038,  $24c ; GLACEON
 	mon_cry CRY_LEAFEON,     $038,  $20c ; LEAFEON
@@ -299,15 +299,15 @@ PokemonCries::
 	mon_cry CRY_SPEAROW,     $140,  $0a2 ; WEAVILE
 	mon_cry CRY_ESPEON,     -$100,  $180 ; WYRDEER
 	mon_cry CRY_TOTODILE,   -$040,  $240 ; YANMEGA
-	mon_cry CRY_VENIPEDE,   -$030,  $160 ; LILEEP
-	mon_cry CRY_PHANTUMP,   -$160,  $100 ; CRADILY
+	mon_cry CRY_RATTATA,      $1fd,  $170 ; LILEEP (CryEd)
+	mon_cry CRY_VILEPLUME,    $eea,  $200 ; CRADILY (CryEd)
 	mon_cry CRY_ARON,        $060,  $0a0 ; ANORITH
 	mon_cry CRY_TEDDIURSA,  -$010,  $0a0 ; ARMALDO
 	mon_cry CRY_VILEPLUME,   $0b0,  $100 ; GOLETT
 	mon_cry CRY_VILEPLUME,   $0b0,  $200 ; GOLURK
-	mon_cry CRY_WEEDLE,      $010,  $100 ; DUSKULL
-	mon_cry CRY_WEEDLE,     -$200,  $120 ; DUSCLOPS
-	mon_cry CRY_WEEDLE,      $000,  $280 ; DUSKNOIR
+	mon_cry CRY_CYNDAQUIL,    $10e,  $050 ; DUSKULL (CryEd)
+	mon_cry CRY_NATU,         $a5e,  $160 ; DUSCLOPS (CryEd)
+	mon_cry CRY_MAGCARGO,    -$01a,  $2e2 ; DUSKNOIR (CryEd)
 	mon_cry CRY_MARILL,      $020,  $11a ; TIMBURR
 	mon_cry CRY_HOOTHOOT,   -$200,  $1e0 ; GURDURR
 	mon_cry CRY_LAMPENT,     $2e0,  $14a ; CONKELDURR
@@ -356,8 +356,8 @@ PokemonCries::
 	mon_cry CRY_VENONAT,    -$200,  $100 ; GRUBBIN
 	mon_cry CRY_VENONAT,     $010,  $1a0 ; CHARJABUG
 	mon_cry CRY_VENONAT,    -$200,  $1e0 ; VIKAVOLT
-	mon_cry CRY_LAIRON,     -$020,  $080 ; CROAGUNK
-	mon_cry CRY_SCOLIPEDE,  -$010,  $180 ; TOXICROAK
+	mon_cry CRY_DIGLETT,     -$133,  $125 ; CROAGUNK (CryEd)
+	mon_cry CRY_SLOWKING,     $002,  $2c6 ; TOXICROAK (CryEd)
 	mon_cry CRY_DRIFLOON,    $000,  $100 ; DRIFLOON
 	mon_cry CRY_DRIFBLIM,    $0ff,  $0ec ; DRIFBLIM
 	mon_cry CRY_DRILBUR,     $0ff,  $0c8 ; DRILBUR
@@ -368,9 +368,9 @@ PokemonCries::
 	mon_cry CRY_FLETCHLING,  $000,  $100 ; FLETCHLING
 	mon_cry CRY_FLETCHINDER, $000,  $100 ; FLETCHINDER
 	mon_cry CRY_TALONFLAME,  $000,  $100 ; TALONFLAME
-	mon_cry CRY_NIDORAN_M,  -$0c0,  $120 ; TRAPINCH
-	mon_cry CRY_KANGASKHAN, -$010,  $080 ; VIBRAVA
-	mon_cry CRY_AGGRON,      $0f0,  $100 ; FLYGON
+	mon_cry CRY_CYNDAQUIL,    $2f4,  $129 ; TRAPINCH (CryEd)
+	mon_cry CRY_SLUGMA,       $2c2,  $0f3 ; VIBRAVA (CryEd)
+	mon_cry CRY_KRABBY,       $cda,  $132 ; FLYGON (CryEd)
 	mon_cry CRY_SNORUNT,     $064,  $0d0 ; SNORUNT
 	mon_cry CRY_FROSLASS,    $08f,  $180 ; FROSLASS
 	mon_cry CRY_PICHU,       $030,  $22b ; WIMPOD
@@ -402,8 +402,8 @@ PokemonCries::
 	mon_cry CRY_VILEPLUME,   $040,  $1e0 ; BASTIODON
 	mon_cry CRY_CLEFAIRY,   -$0a0,  $120 ; CETODDLE
 	mon_cry CRY_VULPIX,     -$1a0,  $280 ; CETITAN
-	mon_cry CRY_SCRAGGY,    -$140,  $0a0 ; FEEBAS
-	mon_cry CRY_SCOLIPEDE,  -$100,  $200 ; MILOTIC
+	mon_cry CRY_GRIMER,       $04d,  $0f0 ; FEEBAS (CryEd)
+	mon_cry CRY_SQUIRTLE,     $084,  $23c ; MILOTIC (CryEd)
 	mon_cry CRY_SCRAGGY,     $090,  $140 ; MIMIKYU
 	mon_cry CRY_MAGCARGO,    $0a1,  $0e8 ; CORSOLA_GALARIAN
 	mon_cry CRY_MAGCARGO,   -$044,  $1c0 ; CURSOLA
@@ -413,8 +413,8 @@ PokemonCries::
 	mon_cry CRY_BULBASAUR,  -$090,  $0ce ; LUCARIO
 	mon_cry CRY_RATTATA,     $040,  $200 ; TYRUNT
 	mon_cry CRY_DRIFBLIM,   -$120,  $0e0 ; TYRANTRUM
-	mon_cry CRY_WOOPER,      $020,  $2f6 ; AMAURA
-	mon_cry CRY_PARAS,       $0a0,  $205 ; AURORUS
+	mon_cry CRY_AMAURA,      -$002,  $13d ; AMAURA (CryEd)
+	mon_cry CRY_BLASTOISE,    $103,  $0ea ; AURORUS (CryEd)
 	mon_cry CRY_GRIMER,     -$120,  $120 ; MUNCHLAX
 	mon_cry CRY_MARILL,     -$1c0,  $0c0 ; TORKOAL
 	mon_cry CRY_RATTATA,     $000,  $100 ; RATTATA_ALOLAN
@@ -484,22 +484,22 @@ PokemonCries::
 	mon_cry CRY_NOIVERN,     $04a,  $084 ; NOIVERN
 	mon_cry CRY_GLACEON,     $080,  $1e0 ; SALANDIT
 	mon_cry CRY_DREEPY,     -$0a0,  $200 ; SALAZZLE
-	mon_cry CRY_SABLEYE,     $000,  $100 ; SABLEYE
+	mon_cry CRY_CATERPIE,     $ee3,  $100 ; SABLEYE (CryEd)
 	mon_cry CRY_KRABBY,     -$120,  $140 ; AEGISLASH_BLADE
 	mon_cry CRY_LARVESTA,   -$080,  $240 ; FINIZEN
 	mon_cry CRY_EXCADRILL,  -$060,  $100 ; PALAFIN
-	mon_cry CRY_NATU,        $010,  $100 ; AZURILL
+	mon_cry CRY_MARILL,       $124,  $0d0 ; AZURILL (CryEd)
 	mon_cry CRY_GIRAFARIG,  -$1e0,  $1f0 ; WYNAUT
-	mon_cry CRY_CLEFFA,      $020,  $180 ; BONSLY
+	mon_cry CRY_SLOWPOKE,     $03c,  $15a ; BONSLY (CryEd)
 	mon_cry CRY_NIDORAN_M,   $010,  $1e0 ; MIME_JR_
 	mon_cry CRY_PIDGEOTTO,  -$010,  $100 ; HAPPINY
 	mon_cry CRY_ALTARIA,    -$100,  $0a0 ; MANTYKE
 	mon_cry CRY_SYLVEON,    -$040,  $240 ; STARLY
 	mon_cry CRY_MIENSHAO,    $0d0,  $140 ; STARAVIA
 	mon_cry CRY_MANTINE,    -$020,  $240 ; STARAPTOR
-	mon_cry CRY_MIENSHAO,    $0b0,  $080 ; SANDILE
-	mon_cry CRY_SQUIRTLE,   -$200,  $100 ; KROKOROK
-	mon_cry CRY_EKANS,      -$030,  $1a0 ; KROOKODILE
+	mon_cry CRY_PIDGEOTTO,   -$099,  $0f3 ; SANDILE (CryEd)
+	mon_cry CRY_LAPRAS,      -$1d8,  $15d ; KROKOROK (CryEd)
+	mon_cry CRY_LAPRAS,      -$209,  $1ca ; KROOKODILE (CryEd)
 	mon_cry CRY_RAICHU,      $0e0,  $17f ; GOROCHU (Rage Blue length $ff + $80)
 	mon_cry CRY_ARON,        $040,  $0c0 ; JIRACHI
 	mon_cry CRY_PHANTUMP, 119, 220 ; PHANTUMP (Polished Coral)

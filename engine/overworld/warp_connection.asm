@@ -313,6 +313,10 @@ LoadMapTimeOfDay:
 	ret
 
 LoadGraphics:
+	; The screen is off here, so no map-name sign can be showing. Clear its
+	; timer so the bank-0 sprite facing copies below are not deferred.
+	xor a
+	ld [wLandmarkSignTimer], a
 	call LoadTileset
 	call LoadTilesetGFX
 	farcall LoadOceanTiles
@@ -323,6 +327,11 @@ LoadGraphics:
 	farcall RefreshSprites
 	call LoadFontsExtra
 	farcall LoadOverworldFont
+	; The textbox frame ($ba-$c4) and map-name font ($dc-$ff) just overwrote
+	; the step frames of any walker in VRAM bank 0. CloseText puts them back
+	; after a textbox, but nothing did after a warp, battle or Continue, so
+	; those NPCs walked around with textbox borders for legs.
+	farcall ReloadBank0SpriteFacings
 	ret
 
 LoadMapPalettes:

@@ -132,12 +132,12 @@ CinnabarGroupSprites:
 	db SPRITE_FAT_GUY ; Route 19 non-trainer NPCs (was unused GRAMPS)
 	db SPRITE_BUG_CATCHER
 	db SPRITE_COOLTRAINER_F
-	db SPRITE_WILL
-	db SPRITE_KAREN
+	db SPRITE_NONE ; free slot (was SPRITE_WILL; unused outdoors here)
+	db SPRITE_NONE ; free slot (was SPRITE_KAREN; unused outdoors here)
 	db SPRITE_POKEDEX
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
-	db SPRITE_SUDOWOODO
+	db SPRITE_NONE ; free slot (was SPRITE_SUDOWOODO) - keeps the bird icons off the map-sign tiles
 	db SPRITE_BIG_SNORLAX
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
@@ -477,7 +477,7 @@ EcruteakGroupSprites:
 	db SPRITE_FRUIT_TREE
 
 AzaleaGroupSprites:
-	db SPRITE_SUICUNE
+	db SPRITE_SLOWPOKE ; Azalea Town; first Pokemon icon gets bank 1 (it animates nonstop)
 	db SPRITE_APRICORN ; Azalea Town apricorn (was unused SILVER_TROPHY filler)
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
@@ -499,7 +499,7 @@ AzaleaGroupSprites:
 	db SPRITE_LASS
 	db SPRITE_SILVER
 	db SPRITE_FRUIT_TREE
-	db SPRITE_SLOWPOKE
+	db SPRITE_SUICUNE
 
 GoldenrodGroupSprites:
 	db SPRITE_SUICUNE
@@ -589,13 +589,13 @@ OlivineGroupSprites:
 	db SPRITE_ROCK
 
 LakeOfRageGroupSprites:
-	db SPRITE_RAIKOU ; was SPRITE_SUICUNE (roaming cameo, no longer used here)
+	db SPRITE_GYARADOS ; Red Gyarados; first Pokemon icon gets bank 1 (it animates nonstop)
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
-	db SPRITE_KAREN
-	db SPRITE_NURSE
+	db SPRITE_NONE ; free slot (was SPRITE_WILL; unused outdoors here)
+	db SPRITE_NONE ; free slot (was SPRITE_KAREN; unused outdoors here)
+	db SPRITE_NONE ; free slot (was SPRITE_NURSE; Pokecenters load their own sprites)
 	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
 	db SPRITE_SUPER_NERD
 	db SPRITE_COOLTRAINER_F
@@ -609,7 +609,7 @@ LakeOfRageGroupSprites:
 	db SPRITE_COOLTRAINER_M_NEW
 	db SPRITE_PICNICKER_NEW
 	db SPRITE_CAMPER_NEW
-	db SPRITE_GYARADOS
+	db SPRITE_RAIKOU ; was SPRITE_SUICUNE (roaming cameo)
 	db SPRITE_FRUIT_TREE
 	db SPRITE_POKE_BALL
 

@@ -140,3 +140,6 @@ Cries:
 	dba Cry_Sableye
 	dba Cry_Tinkatuff
 	dba Cry_Tinkaton
+
+; imported from CryEd
+	dba Cry_Amaura
