@@ -318,8 +318,7 @@ LoadGraphics:
 	xor a
 	ld [wLandmarkSignTimer], a
 	call LoadTileset
-	call LoadTilesetGFX
-	farcall LoadOceanTiles
+	call LoadTilesetGFX ; (also seeds the open sea's tiles)
 	xor a
 	ldh [hMapAnims], a
 	xor a

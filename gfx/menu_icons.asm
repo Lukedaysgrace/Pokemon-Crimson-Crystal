@@ -1,4 +1,4 @@
-; Per-species MENU icons (party menu, PC, naming screen, trade, fly, etc).
+; Per-species MENU icons (party menu, PC, naming screen, trade, etc).
 ; Each icon is 8 tiles (two complete 16x16 frames).
 ; The overworld walking sprites use gfx/icons.asm instead.
 ; Species without their own art fall back to the old class icons;

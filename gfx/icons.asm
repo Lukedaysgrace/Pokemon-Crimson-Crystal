@@ -1,4 +1,4 @@
-; Per-species OVERWORLD icons (walking/follower sprites, daycare, etc).
+; Per-species OVERWORLD icons (walking/follower sprites, daycare, Fly, etc).
 ; Each icon is 8 tiles (two 16x16 frames side by side in a 32x16 png).
 ; The in-menu party/PC icons use gfx/menu_icons.asm instead.
 ; Species without their own art yet fall back to the old class icons;
@@ -314,13 +314,13 @@ TimburrIcon:     INCBIN "gfx/icons/fighter.2bpp" ; TODO: gfx/icons/timburr.png
 GurdurrIcon:     INCBIN "gfx/icons/fighter.2bpp" ; TODO: gfx/icons/gurdurr.png
 ConkeldurrIcon:  INCBIN "gfx/icons/fighter.2bpp" ; TODO: gfx/icons/conkeldurr.png
 LarvestaIcon:    INCBIN "gfx/icons/caterpillar.2bpp" ; TODO: gfx/icons/larvesta.png
-VolcaronaIcon:   INCBIN "gfx/icons/moth.2bpp" ; TODO: gfx/icons/volcarona.png
+VolcaronaIcon:   INCBIN "gfx/icons/volcarona.2bpp"
 DeinoIcon: INCBIN "gfx/icons/deino.2bpp"
 ZweilousIcon: INCBIN "gfx/icons/zweilous.2bpp"
 HydreigonIcon: INCBIN "gfx/icons/hydreigon.2bpp"
 DreepyIcon:      INCBIN "gfx/icons/ghost.2bpp" ; TODO: gfx/icons/dreepy.png
-DrakloakIcon:    INCBIN "gfx/icons/ghost.2bpp" ; TODO: gfx/icons/drakloak.png
-DragapultIcon:   INCBIN "gfx/icons/ghost.2bpp" ; TODO: gfx/icons/dragapult.png
+DrakloakIcon:    INCBIN "gfx/icons/drakloak.2bpp"
+DragapultIcon:   INCBIN "gfx/icons/dragapult.2bpp"
 ImpidimpIcon:    INCBIN "gfx/icons/monster.2bpp" ; TODO: gfx/icons/impidimp.png
 MorgremIcon:     INCBIN "gfx/icons/monster.2bpp" ; TODO: gfx/icons/morgrem.png
 GrimmsnarlIcon:  INCBIN "gfx/icons/monster.2bpp" ; TODO: gfx/icons/grimmsnarl.png
@@ -334,25 +334,25 @@ CharcadetIcon:   INCBIN "gfx/icons/charmander.2bpp" ; TODO: gfx/icons/charcadet.
 ArmarougeIcon:   INCBIN "gfx/icons/charmander.2bpp" ; TODO: gfx/icons/armarouge.png
 CeruledgeIcon:   INCBIN "gfx/icons/charmander.2bpp" ; TODO: gfx/icons/ceruledge.png
 SylveonIcon: INCBIN "gfx/icons/sylveon.2bpp"
-RookideeIcon:    INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/rookidee.png
-CorvisquireIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/corvisquire.png
-CorviknightIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/corviknight.png
+RookideeIcon:    INCBIN "gfx/icons/rookidee.2bpp"
+CorvisquireIcon: INCBIN "gfx/icons/corvisquire.2bpp"
+CorviknightIcon: INCBIN "gfx/icons/corviknight.2bpp"
 AbomasnowIcon: INCBIN "gfx/icons/monster.2bpp" ; TODO: gfx/icons/abomasnow.png
-AltariaIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/altaria.png
+AltariaIcon: INCBIN "gfx/icons/altaria.2bpp"
 AnorithIcon: INCBIN "gfx/icons/anorith.2bpp" ; TODO: gfx/icons/anorith.png
 ArchaludonIcon: INCBIN "gfx/icons/monster.2bpp" ; TODO: gfx/icons/archaludon.png
 BunearyIcon: INCBIN "gfx/icons/buneary.2bpp" ; TODO: gfx/icons/buneary.png
-CentiskorchIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/centiskorch.png
+CentiskorchIcon: INCBIN "gfx/icons/centiskorch.2bpp"
 CharjabugIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/charjabug.png
 CroagunkIcon: INCBIN "gfx/icons/croagunk.2bpp" ; TODO: gfx/icons/croagunk.png
-DrifblimIcon: INCBIN "gfx/icons/ghost.2bpp" ; TODO: gfx/icons/drifblim.png
-DrifloonIcon: INCBIN "gfx/icons/ghost.2bpp" ; TODO: gfx/icons/drifloon.png
+DrifblimIcon: INCBIN "gfx/icons/drifblim.2bpp"
+DrifloonIcon: INCBIN "gfx/icons/drifloon.2bpp"
 DrilburIcon: INCBIN "gfx/icons/drilbur.2bpp"
 DuraludonIcon: INCBIN "gfx/icons/monster.2bpp" ; TODO: gfx/icons/duraludon.png
 ExcadrillIcon: INCBIN "gfx/icons/excadrill.2bpp"
-FletchinderIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/fletchinder.png
+FletchinderIcon: INCBIN "gfx/icons/fletchinder.2bpp"
 FletchlingIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/fletchling.png
-FlygonIcon: INCBIN "gfx/icons/dragonite.2bpp" ; TODO: gfx/icons/flygon.png
+FlygonIcon: INCBIN "gfx/icons/flygon.2bpp"
 FroslassIcon: INCBIN "gfx/icons/froslass.2bpp"
 GolisopodIcon: INCBIN "gfx/icons/golisopod.2bpp" ; TODO: gfx/icons/golisopod.png
 GrubbinIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/grubbin.png
@@ -362,11 +362,11 @@ OverqwilIcon: INCBIN "gfx/icons/overqwil.2bpp"
 ScraftyIcon: INCBIN "gfx/icons/scrafty.2bpp"
 ScraggyIcon: INCBIN "gfx/icons/scraggy.2bpp"
 DoubladeIcon: INCBIN "gfx/menu_icons/doublade.2bpp"
-SizzlipedeIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/sizzlipede.png
+SizzlipedeIcon: INCBIN "gfx/icons/sizzlipede.2bpp"
 SnoruntIcon: INCBIN "gfx/icons/snorunt.2bpp"
 HonedgeIcon: INCBIN "gfx/menu_icons/honedge.2bpp"
 SwabluIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/swablu.png
-TalonflameIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/talonflame.png
+TalonflameIcon: INCBIN "gfx/icons/talonflame.2bpp"
 ToxicroakIcon: INCBIN "gfx/icons/toxicroak.2bpp" ; TODO: gfx/icons/toxicroak.png
 TrapinchIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/trapinch.png
 UrsalunabmIcon: INCBIN "gfx/icons/ursaring.2bpp" ; TODO: gfx/icons/ursalunabm.png
@@ -458,10 +458,10 @@ WatuIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/watu.png
 BounsweetIcon: INCBIN "gfx/icons/oddish.2bpp" ; TODO: gfx/icons/bounsweet.png
 SteeneeIcon: INCBIN "gfx/icons/oddish.2bpp" ; TODO: gfx/icons/steenee.png
 TsareenaIcon: INCBIN "gfx/icons/humanshape.2bpp" ; TODO: gfx/icons/tsareena.png
-AronIcon: INCBIN "gfx/icons/monster.2bpp" ; TODO: gfx/icons/aron.png
-LaironIcon: INCBIN "gfx/icons/monster.2bpp" ; TODO: gfx/icons/lairon.png
-AggronIcon: INCBIN "gfx/icons/monster.2bpp" ; TODO: gfx/icons/aggron.png
-KleavorIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/kleavor.png
+AronIcon: INCBIN "gfx/icons/aron.2bpp"
+LaironIcon: INCBIN "gfx/icons/lairon.2bpp"
+AggronIcon: INCBIN "gfx/icons/aggron.2bpp"
+KleavorIcon: INCBIN "gfx/icons/kleavor.2bpp"
 GlimmetIcon: INCBIN "gfx/icons/geodude.2bpp" ; TODO: gfx/icons/glimmet.png
 MareanieIcon: INCBIN "gfx/icons/jellyfish.2bpp" ; TODO: gfx/icons/mareanie.png
 ToxapexIcon: INCBIN "gfx/icons/jellyfish.2bpp" ; TODO: gfx/icons/toxapex.png
@@ -474,7 +474,7 @@ SECTION "Mon Icons 8", ROMX
 ShuppetIcon: INCBIN "gfx/icons/ghost.2bpp" ; TODO: gfx/icons/shuppet.png
 BanetteIcon: INCBIN "gfx/icons/ghost.2bpp" ; TODO: gfx/icons/banette.png
 ArchenIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/archen.png
-ArcheopsIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/archeops.png
+ArcheopsIcon: INCBIN "gfx/icons/archeops.2bpp"
 TirtougaIcon: INCBIN "gfx/icons/shell.2bpp" ; TODO: gfx/icons/tirtouga.png
 CarracostaIcon: INCBIN "gfx/icons/shell.2bpp" ; TODO: gfx/icons/carracosta.png
 LitwickIcon: INCBIN "gfx/icons/ghost.2bpp" ; TODO: gfx/icons/litwick.png
@@ -484,7 +484,7 @@ JoltikIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/joltik.png
 GalvantulaIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/galvantula.png
 MawileIcon: INCBIN "gfx/icons/monster.2bpp" ; TODO: gfx/icons/mawile.png
 NoibatIcon: INCBIN "gfx/icons/bat.2bpp" ; TODO: gfx/icons/noibat.png
-NoivernIcon: INCBIN "gfx/icons/bat.2bpp" ; TODO: gfx/icons/noivern.png
+NoivernIcon: INCBIN "gfx/icons/noivern.2bpp"
 SalanditIcon: INCBIN "gfx/icons/serpent.2bpp" ; TODO: gfx/icons/salandit.png
 SalazzleIcon: INCBIN "gfx/icons/serpent.2bpp" ; TODO: gfx/icons/salazzle.png
 SableyeIcon: INCBIN "gfx/menu_icons/sableye.2bpp"

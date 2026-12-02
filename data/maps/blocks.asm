@@ -3,7 +3,7 @@ SECTION "Map Blocks 1", ROMX
 Route32_Blocks:
 	INCBIN "maps/Route32.ablk"
 
-Route40_Blocks:
+Route40_Blocks:: ; also read by engine/tilesets/ocean_water.asm
 	INCBIN "maps/Route40.ablk"
 
 Route36_Blocks:
@@ -43,7 +43,7 @@ Route15_Blocks:
 BetaSproutTower9_Blocks:
 	INCBIN "maps/unused/BetaSproutTower9.ablk"
 
-Route19_Blocks:
+Route19_Blocks:: ; also read by engine/tilesets/ocean_water.asm
 	INCBIN "maps/Route19.ablk"
 
 BetaBlackthornCity_Blocks:
@@ -65,7 +65,7 @@ ViridianPokecenter2FBeta_Blocks:
 SaffronPokecenter2FBeta_Blocks:
 	INCBIN "maps/Pokecenter2F.ablk"
 
-Route41_Blocks:
+Route41_Blocks:: ; also read by engine/tilesets/ocean_water.asm
 	INCBIN "maps/Route41.ablk"
 
 Route33_Blocks:
@@ -89,7 +89,7 @@ GravekeepersHouse_Blocks:
 LavenderTown_Blocks:
 	INCBIN "maps/LavenderTown.ablk"
 
-PalletTown_Blocks:
+PalletTown_Blocks:: ; also read by engine/tilesets/ocean_water.asm
 	INCBIN "maps/PalletTown.ablk"
 
 Route25_Blocks:
@@ -119,7 +119,7 @@ Route12_Blocks:
 BetaGoldenrodCity_Blocks:
 	INCBIN "maps/unused/BetaGoldenrodCity.ablk"
 
-Route20_Blocks:
+Route20_Blocks:: ; also read by engine/tilesets/ocean_water.asm
 	INCBIN "maps/Route20.ablk"
 
 BetaSproutTower6_Blocks:
@@ -226,7 +226,7 @@ BetaEcruteakCity_Blocks:
 BetaCherrygroveCity_Blocks:
 	INCBIN "maps/unused/BetaCherrygroveCity.ablk"
 
-CinnabarIsland_Blocks:
+CinnabarIsland_Blocks:: ; also read by engine/tilesets/ocean_water.asm
 	INCBIN "maps/CinnabarIsland.ablk"
 
 Route4_Blocks:
@@ -244,7 +244,7 @@ ViridianCity_Blocks:
 Route13_Blocks:
 	INCBIN "maps/Route13.ablk"
 
-Route21_Blocks:
+Route21_Blocks:: ; also read by engine/tilesets/ocean_water.asm
 	INCBIN "maps/Route21.ablk"
 
 BetaSproutTower7_Blocks:
@@ -545,13 +545,13 @@ VioletCity_Blocks:
 AzaleaTown_Blocks:
 	INCBIN "maps/AzaleaTown.ablk"
 
-CianwoodCity_Blocks:
+CianwoodCity_Blocks:: ; also read by engine/tilesets/ocean_water.asm
 	INCBIN "maps/CianwoodCity.ablk"
 
 GoldenrodCity_Blocks:
 	INCBIN "maps/GoldenrodCity.ablk"
 
-OlivineCity_Blocks:
+OlivineCity_Blocks:: ; also read by engine/tilesets/ocean_water.asm
 	INCBIN "maps/OlivineCity.ablk"
 
 EcruteakCity_Blocks:

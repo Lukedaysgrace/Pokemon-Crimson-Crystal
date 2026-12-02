@@ -28,6 +28,7 @@ MapSetupScript_Warp:
 	db map_player_coord
 	db map_anchor_screen
 	db map_load_blocks
+	db map_ocean_blocks
 	db map_buffer_screen
 	db map_load_graphics
 	db map_time_of_day
@@ -52,6 +53,7 @@ MapSetupScript_BadWarp:
 	db map_player_coord
 	db map_anchor_screen
 	db map_load_blocks
+	db map_ocean_blocks
 	db map_buffer_screen
 	db map_lcd_off
 	db map_load_graphics
@@ -78,6 +80,7 @@ MapSetupScript_Connection:
 	db map_load_blocks
 	db map_load_tileset
 	db map_save_screen
+	db map_ocean_blocks
 	db map_load_objects
 	db map_fade_music
 	db map_palettes
@@ -100,6 +103,7 @@ MapSetupScript_Train:
 	db map_change_callback
 	db map_player_coord
 	db map_load_blocks
+	db map_ocean_blocks
 	db map_buffer_screen
 	db map_lcd_off
 	db map_load_graphics
@@ -124,6 +128,7 @@ MapSetupScript_ReloadMap:
 	db map_sound_off
 	db map_load_blocks
 	db map_connection_blocks
+	db map_ocean_blocks
 	db map_load_graphics
 	db map_time_of_day
 	db map_weather
@@ -142,6 +147,7 @@ MapSetupScript_LinkReturn:
 	db map_sound_off
 	db map_change_callback
 	db map_load_blocks
+	db map_ocean_blocks
 	db map_buffer_screen
 	db map_load_graphics
 	db map_time_of_day
@@ -164,6 +170,7 @@ MapSetupScript_Continue:
 	db map_start_callback
 	db map_load_blocks
 	db map_connection_blocks
+	db map_ocean_blocks
 	db map_buffer_screen
 	db map_load_graphics
 	db map_time_of_day
@@ -181,4 +188,5 @@ MapSetupScript_Continue:
 MapSetupScript_Submenu:
 	db map_load_blocks
 	db map_connection_blocks
+	db map_ocean_blocks
 	db map_end

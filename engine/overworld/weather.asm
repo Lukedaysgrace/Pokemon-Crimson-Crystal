@@ -1877,6 +1877,10 @@ _CopyTilesetGFX::
 
 .skip_roof
 	call RefreshGoldenrodStreetlightTiles
+	; The copy above put the tileset's own tiles back in the open sea's VRAM
+	; slots (menus and the Fly map overwrite them, then return through here).
+	; Seed this step's sea right away rather than show those for a moment.
+	farcall LoadOceanTiles
 	xor a
 	ldh [hTileAnimFrame], a
 	ret

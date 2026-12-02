@@ -144,6 +144,9 @@ data/ocean/%.ablk: data/ocean/frames.2bpp
 data/ocean/%.bin: data/ocean/frames.2bpp
 	@test -f $@ || $(BATTLE_TEST_PYTHON) tools/ocean_water/build.py
 
+data/ocean/%.fix: data/ocean/frames.2bpp
+	@test -f $@ || $(BATTLE_TEST_PYTHON) tools/ocean_water/build.py
+
 
 ### Pokemon pic animation rules
 
