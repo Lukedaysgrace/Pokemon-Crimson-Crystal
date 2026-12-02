@@ -703,7 +703,25 @@ FlyWarpScript:
 	call DelayFrame
 	call ReplacePlayerSprite
 	farcall LoadOverworldFont
+	; The Fly animation drew the flying mon and its leaves over bank 0 tiles
+	; $80-$8b, where NPCs keep their walking frames. ReloadBank0SpriteFacings
+	; leaves those alone while the map-name sign is pending (its letters use
+	; the same tiles), so NPCs walked around with the Fly graphics for legs
+	; until the sign went away. Put them back now, and start the sign over so
+	; it loads its frame and letters on top again.
+	ld hl, wLandmarkSignTimer
+	ld a, [hl]
+	push af
+	ld [hl], 0
 	farcall ReloadBank0SpriteFacings
+	pop af
+	and a
+	ret z
+	ld a, MAP_NAME_SIGN_GFX_TIMER + MAP_NAME_SIGN_LOAD_DELAY
+	ld [wLandmarkSignTimer], a
+	ld a, SCREEN_HEIGHT_PX
+	ldh [rWY], a
+	ldh [hWY], a
 	ret
 
 WaterfallFunction:

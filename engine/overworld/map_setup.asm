@@ -98,6 +98,7 @@ MapSetupCommands:
 	dba ReturnFromMapSetupScript ; 2d
 	dba _SetCurrentWeather ; 2e
 	dba UpdateSkierMapObjects ; 2f
+	dba OceanMapBlocks ; 30
 
 DontScrollText:
 	xor a

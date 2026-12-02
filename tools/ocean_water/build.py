@@ -24,14 +24,19 @@ Sources:
   the normal tileset metatiles/attributes/collision and map .ablk files
 
 The shoreline only appears where the sea runs into land: beach directly
-above water (the Olivine coast, the south shores of islands), and, on the
-maps in EAST_SHORE_MAPS, beach directly left of water (the Cianwood coast).
+above water (the Olivine coast, the south shores of islands), or, on the
+maps in EAST_SHORE_MAPS, only beach directly left of water (the Cianwood
+coast, crashing in to the left; its steps get no surf from above).
 Anywhere else, water beside or above land just flows past it.
 
 Writes to data/ocean/ (generated, not committed):
   frames.2bpp                      OCEAN_ANIM_STEPS steps x 8 tiles
   <tileset>_metatiles.bin / _attributes.bin / _collision.bin
   <Map>.ablk                       the map with surf blocks along its coasts
+  <Map>.fix                        where <Map>.ablk differs from the map:
+                                   dw offset in wOverworldMapBlocks,
+                                   db original block, db open-sea block;
+                                   dw $ffff (see OceanMapBlocks)
 
 Nothing in the normal tilesets or maps is changed: edit those as usual and
 the sea follows on the next build.
@@ -53,9 +58,10 @@ STEPS = 8             # OCEAN_ANIM_STEPS: a multiple of both, and of 4 (whirlpoo
 W_L, W_R, S_L, S_R, R_TL, R_TR, R_BL, R_BR, S_E = range(9)
 FRAME_TILES = 9       # OCEAN_FRAME_TILES
 
-# Maps whose beaches facing east (sea to the right of the sand) also get the
-# shoreline, crashing in to the left. Only maps whose whole coast faces that
-# way: an island here would get surf on its east side but not its west.
+# Maps whose beaches face east (sea to the right of the sand): their shoreline
+# crashes in to the left, and only there (not on the steps of the coast, with
+# the sea below the sand). Only maps whose whole coast faces that way: an
+# island here would get surf on its east side and nowhere else.
 EAST_SHORE_MAPS = {'CianwoodCity'}
 
 CALM_WATER = (0x14, 0)   # (tile, VRAM bank)
@@ -303,17 +309,17 @@ def build_map(ts, name, w, h, east_shore=False):
             return None
         return ts.tile(blocks[(y // 4) * w + x // 4], (y % 4) * 4 + x % 4)
 
-    # the shoreline goes on beach tiles with the sea right below them
-    shore = {(x, y - 1): 'S' for y in range(1, H) for x in range(W)
-             if tile_at(x, y) == CALM_WATER and tile_at(x, y - 1) in ts.land}
+    shore = {}
     if east_shore:
-        # and on beach tiles with the sea right of them, crashing in to the
-        # left (a corner with the sea below too keeps the normal shoreline)
+        # beach tiles with the sea right of them, crashing in to the left
         for y in range(H):
             for x in range(W - 1):
-                if (x, y) not in shore and tile_at(x, y) in ts.land \
-                        and tile_at(x + 1, y) == CALM_WATER:
+                if tile_at(x, y) in ts.land and tile_at(x + 1, y) == CALM_WATER:
                     shore[x, y] = 'E'
+    else:
+        # beach tiles with the sea right below them
+        shore = {(x, y - 1): 'S' for y in range(1, H) for x in range(W)
+                 if tile_at(x, y) == CALM_WATER and tile_at(x, y - 1) in ts.land}
     out = bytearray()
     for by in range(h):
         for bx in range(w):
@@ -324,6 +330,18 @@ def build_map(ts, name, w, h, east_shore=False):
                     surf[i] = shore[pos]
             out.append(ts.block_id(blocks[by * w + bx], surf))
     return bytes(out), len(shore)
+
+
+def fix_list(name, data, w):
+    """Blocks that differ from the original map, as offsets into
+    wOverworldMapBlocks (3 border blocks on every side)."""
+    orig = read(f'maps/{name}.ablk', 'rb')
+    out = bytearray()
+    for i, (a, b) in enumerate(zip(orig, data)):
+        if a != b:
+            y, x = divmod(i, w)
+            out += ((y + 3) * (w + 6) + x + 3).to_bytes(2, 'little') + bytes((a, b))
+    return bytes(out + b'\xff\xff')
 
 
 def write(path, data):
@@ -351,6 +369,7 @@ def main():
     maps_found = ocean_maps()
     for name in EAST_SHORE_MAPS - {m[1] for m in maps_found}:
         fail(f'EAST_SHORE_MAPS: {name} is not in the ocean_map list')
+    dims = {m[1]: m[3] for m in maps_found}
     for const, name, ts_const, (w, h) in maps_found:
         ts = tilesets.setdefault(ts_const, Tileset(ts_const, coll))
         data, count = build_map(ts, name, w, h, name in EAST_SHORE_MAPS)
@@ -358,6 +377,7 @@ def main():
         report.append(f'{name}: {count} shore tiles')
     for name, data in maps:
         write(f'{name}.ablk', data)
+        write(f'{name}.fix', fix_list(name, data, dims[name][0]))
     # every supported tileset gets tables, even if no map uses it yet
     for ts_const in TILESETS:
         ts = tilesets.get(ts_const) or Tileset(ts_const, coll)

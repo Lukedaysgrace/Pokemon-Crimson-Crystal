@@ -371,25 +371,30 @@ FlyFunction_GetMonIcon:
 	ld de, 2
 	call IsInHalfwordArray
 	jr c, .flying_pikachu
+	; Fly uses the species' overworld icon (gfx/icons), not its menu icon
+	; (gfx/menu_icons): the menu art fills its body with color 0, which is
+	; transparent on a sprite, while the overworld art is drawn for sprites.
 	ld a, [wTempIconSpecies]
-	call ReadMonMenuIcon
-	ld [wCurIcon], a
-	pop de
-	ld a, e
-	call GetIcon_a
-	jr .palette
+	call GetIconPointer ; b = bank, hl = gfx
+	ld d, h
+	ld e, l
+	jr .load_gfx
 
 .flying_pikachu
-	pop de
-	ld l, e
+	ld de, FlyingPikachuSpriteGFX
+	ld b, BANK(FlyingPikachuSpriteGFX)
+
+.load_gfx
+	pop hl ; l = first VRAM tile
+	push bc
 	ld h, 0
 rept 4
 	add hl, hl
 endr
-	ld de, vTiles0
-	add hl, de
-	ld de, FlyingPikachuSpriteGFX
-	lb bc, BANK(FlyingPikachuSpriteGFX), 8
+	ld bc, vTiles0
+	add hl, bc
+	pop bc
+	ld c, 8
 	call GetGFXUnlessMobile
 
 .palette
