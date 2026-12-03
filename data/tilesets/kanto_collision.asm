@@ -126,14 +126,14 @@
 	tilecoll WALL, WALL, WALL, WALL ; 7d
 	tilecoll WALL, WALL, WALL, WALL ; 7e
 	tilecoll WALL, WALL, WALL, WALL ; 7f
-	tilecoll WALL, WALL, WALL, WALL ; 80 (free)
-	tilecoll WALL, WALL, WALL, WALL ; 81 (free)
-	tilecoll WALL, WALL, WALL, WALL ; 82 (free)
-	tilecoll WALL, WALL, WALL, WALL ; 83 (free)
-	tilecoll WALL, WALL, WALL, WALL ; 84 (free)
-	tilecoll WALL, WALL, WALL, WALL ; 85 (free)
-	tilecoll WALL, WALL, WALL, WALL ; 86 (free)
-	tilecoll WALL, WALL, WALL, WALL ; 87 (free)
+	tilecoll WALL, WALL, WALL, WALL ; 80
+	tilecoll WALL, WALL, WALL, WALL ; 81
+	tilecoll WALL, WALL, WALL, WALL ; 82
+	tilecoll WALL, WALL, WALL, WALL ; 83
+	tilecoll WALL, WALL, WALL, WALL ; 84
+	tilecoll WALL, WALL, WALL, WALL ; 85
+	tilecoll WALL, WALL, WALL, WALL ; 86
+	tilecoll WALL, WALL, WALL, WALL ; 87
 	tilecoll WALL, TALL_GRASS, WALL, TALL_GRASS ; 88
 	tilecoll TALL_GRASS, WALL, TALL_GRASS, WALL ; 89
 	tilecoll WALL, WALL, FLOOR, WALL ; 8a
@@ -158,15 +158,24 @@
 	tilecoll WALL, WALL, WALL, WALL ; 9d
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 9e
 	tilecoll WALL, WALL, WALL, WALL ; 9f
-	tilecoll WALL, WALL, WALL, WALL ; a0 Great Tree canopy
-	tilecoll WALL, FLOOR, WALL, FLOOR ; a1 canopy edge
-	tilecoll FLOOR, WALL, FLOOR, FLOOR ; a2 trunk / hidden Big Root
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a3 floor around tree
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a4 Zangoose remains (event only)
-	tilecoll WALL, WALL, DOOR, DOOR ; a5 celadon dept store double doors
-	tilecoll WALL, WALL, WALL, WALL ; a6 celadon dept store sign
-	tilecoll WALL, WALL, WALL, WALL ; a7 game corner neon facade
-	tilecoll WALL, WALL, DOOR, WALL ; a8 game corner neon facade
-	tilecoll WALL, WALL, WALL, WALL ; a9 game corner neon facade
-	tilecoll WALL, WALL, WALL, DOOR ; aa celadon prize room neon facade
-	tilecoll WALL, WALL, WALL, WALL ; ab celadon prize room neon facade
+	tilecoll WALL, WALL, WALL, WALL ; a0
+	tilecoll WALL, FLOOR, WALL, FLOOR ; a1
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; a2
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a3
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a4
+	tilecoll WALL, WALL, DOOR, DOOR ; a5
+	tilecoll WALL, WALL, WALL, WALL ; a6
+	tilecoll WALL, WALL, WALL, WALL ; a7
+	tilecoll WALL, WALL, DOOR, WALL ; a8
+	tilecoll WALL, WALL, WALL, WALL ; a9
+	tilecoll WALL, WALL, WALL, DOOR ; aa
+	tilecoll WALL, WALL, WALL, WALL ; ab
+	tilecoll WALL, WALL, WALL, WALL ; ac
+	tilecoll WALL, WALL, WALL, WALL ; ad
+	tilecoll WALL, WALL, WALL, WALL ; ae
+	tilecoll WALL, WALL, WALL, DOOR ; af
+	tilecoll WALL, WALL, WALL, WALL ; b0
+	tilecoll WALL, WALL, WALL, WALL ; b1
+	tilecoll FLOOR, FLOOR, WALL, WALL ; b2
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b3
+	tilecoll WALL, WALL, WALL, WALL ; b4
