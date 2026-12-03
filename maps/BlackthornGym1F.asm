@@ -14,15 +14,15 @@ BlackthornGym1F_MapScripts:
 .Boulders:
 	checkevent EVENT_BOULDER_IN_BLACKTHORN_GYM_1
 	iffalse .skip1
-	changeblock 8, 2, $3b ; fallen boulder 2
+	changeblock 8, 2, BLACKTHORN_GYM_FALLEN_BOULDER_1
 .skip1
 	checkevent EVENT_BOULDER_IN_BLACKTHORN_GYM_2
 	iffalse .skip2
-	changeblock 2, 4, $3a ; fallen boulder 1
+	changeblock 2, 4, BLACKTHORN_GYM_FALLEN_BOULDER_2
 .skip2
 	checkevent EVENT_BOULDER_IN_BLACKTHORN_GYM_3
 	iffalse .skip3
-	changeblock 8, 6, $3b ; fallen boulder 2
+	changeblock 8, 6, BLACKTHORN_GYM_FALLEN_BOULDER_3
 .skip3
 	return
 

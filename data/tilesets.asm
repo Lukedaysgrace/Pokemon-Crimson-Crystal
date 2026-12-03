@@ -59,3 +59,17 @@ Tilesets::
 	tileset TilesetTriadVault
 	tileset TilesetSeafoam
 	tileset TilesetVolcanoGym
+	tileset TilesetVioletGym
+	tileset TilesetAzaleaGym
+	tileset TilesetGoldenrodGym
+	tileset TilesetEcruteakGym
+	tileset TilesetMahoganyGym
+	tileset TilesetOlivineGym
+	tileset TilesetCianwoodGym
+	tileset TilesetBlackthornGym
+	tileset TilesetPewterGym
+	tileset TilesetViridianGym
+	tileset TilesetVermilionGym
+	tileset TilesetSaffronGym
+	tileset TilesetCeladonGym
+	tileset TilesetFuchsiaGym

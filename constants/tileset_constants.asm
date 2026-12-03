@@ -48,6 +48,24 @@
 	const TILESET_TRIAD_VAULT
 	const TILESET_SEAFOAM              ; Seafoam Islands: cave graphics (tools/seafoam/build.py)
 	const TILESET_VOLCANO_GYM          ; Blaine's lava bowl (tools/volcano_gym/build.py)
+	const TILESET_VIOLET_GYM             ; type-themed gyms (tools/gym_themes/build.py)
+	const TILESET_AZALEA_GYM
+	const TILESET_GOLDENROD_GYM
+	const TILESET_ECRUTEAK_GYM
+	const TILESET_MAHOGANY_GYM
+	const TILESET_OLIVINE_GYM
+	const TILESET_CIANWOOD_GYM
+	const TILESET_BLACKTHORN_GYM
+	const TILESET_PEWTER_GYM
+	const TILESET_VIRIDIAN_GYM
+	const TILESET_VERMILION_GYM
+	const TILESET_SAFFRON_GYM
+	const TILESET_CELADON_GYM
+	const TILESET_FUCHSIA_GYM
+FIRST_THEMED_GYM_TILESET EQU TILESET_VIOLET_GYM
+LAST_THEMED_GYM_TILESET EQU TILESET_FUCHSIA_GYM
+INCLUDE "data/tilesets/themed_gym_blocks.inc" ; block ids for map scripts
+INCLUDE "data/tilesets/vermilion_gym_blocks.inc"
 NUM_LEAGUE_ROOM_TILESETS EQU TILESET_LANCES_ROOM - TILESET_KOGAS_ROOM + 1
 ; Tilesets from TILESET_KOGAS_ROOM up to here load a whole BG palette set
 ; from LeagueRoomPalettes (engine/tilesets/league_room_palettes.asm).

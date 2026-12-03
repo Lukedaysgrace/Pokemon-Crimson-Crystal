@@ -1,0 +1,13 @@
+	tilecoll WALL, WALL, WALL, WALL ; 00
+	tilecoll WALL, WALL, WALL, WALL ; 01
+	tilecoll FLOOR, ICE, ICE, ICE ; 02
+	tilecoll ICE, ICE, ICE, ICE ; 03
+	tilecoll WALL, ICE, WALL, ICE ; 04
+	tilecoll ICE, WALL, ICE, WALL ; 05
+	tilecoll ICE, FLOOR, ICE, ICE ; 06
+	tilecoll ICE, ICE, FLOOR, ICE ; 07
+	tilecoll ICE, ICE, ICE, FLOOR ; 08
+	tilecoll FLOOR, WALL, FLOOR, WALL ; 09
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 0a
+	tilecoll WALL, FLOOR, WALL, FLOOR ; 0b
+	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WARP_CARPET_DOWN ; 0c

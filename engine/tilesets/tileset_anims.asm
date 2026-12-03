@@ -250,6 +250,42 @@ TilesetVolcanoGymAnim:
 	dw NULL,  WaitTileAnimation
 	dw NULL,  DoneTileAnimation
 
+TilesetAzaleaGymAnim:
+; Bugsy's flowers sway like the ones outdoors (tile $03).
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  AnimateFlowerTile
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  StandingTileFrame8
+	dw NULL,  DoneTileAnimation
+
+TilesetEcruteakGymAnim:
+; The candles by Morty flicker (flame tiles $5e/$5f, tools/gym_themes/build.py).
+	dw vTiles2 tile $5e, AnimateCandleFlames
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  DoneTileAnimation
+
+TilesetBlackthornGymAnim:
+; Clair's lava: the bubbling tiles, spaced out over calm lava, use eight
+; slots ($41-$48), each on its own phase so they never pulse in step
+; (tools/gym_themes/build.py places them, with random flips).
+	dw vTiles2 tile $41, AnimateDragonLava0
+	dw vTiles2 tile $42, AnimateDragonLava1
+	dw vTiles2 tile $43, AnimateDragonLava2
+	dw vTiles2 tile $44, AnimateDragonLava3
+	dw vTiles2 tile $45, AnimateDragonLava4
+	dw vTiles2 tile $46, AnimateDragonLava5
+	dw vTiles2 tile $47, AnimateDragonLava6
+	dw vTiles2 tile $48, AnimateDragonLava7
+	dw NULL,  DoneTileAnimation
+
 TilesetIcePathAnim:
 	dw vTiles2 tile $35, WriteTileToBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
@@ -317,6 +353,17 @@ TilesetAerodactylWordRoomAnim:
 TilesetShucksAnim:
 TilesetTriadLoungeAnim:
 TilesetTriadVaultAnim:
+TilesetVioletGymAnim:
+TilesetCeladonGymAnim:
+TilesetGoldenrodGymAnim:
+TilesetMahoganyGymAnim:
+TilesetOlivineGymAnim:
+TilesetCianwoodGymAnim:
+TilesetPewterGymAnim:
+TilesetViridianGymAnim:
+TilesetVermilionGymAnim:
+TilesetSaffronGymAnim:
+TilesetFuchsiaGymAnim:
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
@@ -955,6 +1002,105 @@ AnimateCaveLavaTileWithPhase:
 	and %110000
 
 .got_frame
+	ld e, a
+	ld d, 0
+	ld hl, LavaBubbleFrames
+	add hl, de
+	ld sp, hl
+	ld a, [wTileAnimBuffer]
+	ld l, a
+	ld a, [wTileAnimBuffer + 1]
+	ld h, a
+	jp WriteTile
+
+AnimateCandleFlames:
+; Copy one of three flame shapes (two tiles) to de, in a flickering order:
+; a new step every 16 VBlanks, the steady shape held most of the time.
+	ldh a, [hVBlankCounter]
+	swap a ; / 16
+	and %111
+	ld hl, .flicker
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ld a, [hl]
+	swap a
+	add a ; * 2 tiles
+	ld hl, CandleFlameFrames
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ld c, 2 tiles
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .copy
+	ret
+
+.flicker
+	db 0, 0, 1, 0, 0, 2, 0, 1
+
+CandleFlameFrames:
+	INCBIN "gfx/tilesets/ecruteak_gym_flame.2bpp"
+
+AnimateDragonLava0:
+	xor a
+	jr AnimateDragonLava
+AnimateDragonLava1:
+	ld a, 1
+	jr AnimateDragonLava
+AnimateDragonLava2:
+	ld a, 2
+	jr AnimateDragonLava
+AnimateDragonLava3:
+	ld a, 3
+	jr AnimateDragonLava
+AnimateDragonLava4:
+	ld a, 4
+	jr AnimateDragonLava
+AnimateDragonLava5:
+	ld a, 5
+	jr AnimateDragonLava
+AnimateDragonLava6:
+	ld a, 6
+	jr AnimateDragonLava
+AnimateDragonLava7:
+	ld a, 7
+	; fallthrough
+
+AnimateDragonLava:
+; Write lava frame ((VBlank counter / speed) + phase) & 3 to the tile at de.
+; Phases 0-3 change frame every 8 VBlanks, phases 4-7 every 16.
+	ld [wTileAnimBuffer + 2], a
+	ld a, e
+	ld [wTileAnimBuffer], a
+	ld a, d
+	ld [wTileAnimBuffer + 1], a
+	ld hl, sp+0
+	ld b, h
+	ld c, l
+	ldh a, [hVBlankCounter]
+	ld e, a
+	ld a, [wTileAnimBuffer + 2]
+	cp 4
+	ld a, e
+	jr c, .fast
+	rrca
+.fast
+	rrca
+	rrca
+	rrca
+	ld e, a
+	ld a, [wTileAnimBuffer + 2]
+	add e
+	and %11
+	swap a ; * 16 bytes per frame
 	ld e, a
 	ld d, 0
 	ld hl, LavaBubbleFrames

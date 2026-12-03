@@ -1916,9 +1916,15 @@ PortraitTexts:
 	db PORTRAIT_SURGE
 	dba ReceivedThunderBadgeText
 	db 0
+	dba VermilionGymFirstSwitchText
+	db 0
 	dba VermilionGymGuyText
 	db 0
 	dba VermilionGymGuyWinText
+	db 0
+	dba VermilionGymResetSwitchesText
+	db 0
+	dba VermilionGymSecondSwitchText
 	db 0
 	dba VermilionGymTrashCanText
 	db 0

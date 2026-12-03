@@ -6,12 +6,50 @@
 	const VERMILIONGYM_GYM_GUY
 	const VERMILIONGYM_ROCKER_RIFF
 
+VERMILION_GYM_DOORS_X EQU 4
+VERMILION_GYM_DOORS_Y EQU 4
+VERMILION_GYM_LOCKS_CLOSED EQU 0
+VERMILION_GYM_FIRST_LOCK_OPEN EQU 1
+VERMILION_GYM_LOCKS_OPEN EQU 2
+
 VermilionGym_MapScripts:
 	db 0 ; scene scripts
 
-	db 0 ; callbacks
+	db 2 ; callbacks
+	callback MAPCALLBACK_NEWMAP, .ResetSwitches
+	callback MAPCALLBACK_TILES, .Doors
 
-VermilionGymSurgeScript:
+.ResetSwitches:
+	checkflag ENGINE_THUNDERBADGE
+	iftrue .Done
+	readmem VermilionGymLockStateSave
+	ifequal VERMILION_GYM_LOCKS_OPEN, .Done
+	callasm VermilionGymSampleSwitches
+.Done:
+	return
+
+.Doors:
+	checkflag ENGINE_THUNDERBADGE
+	iftrue .OpenDoors
+	readmem VermilionGymLockStateSave
+	ifequal VERMILION_GYM_LOCKS_OPEN, .OpenDoors
+	readmem VermilionGymFirstSwitchSave
+	iftrue .CloseDoors
+	; A save from before the doors were installed may be on Surge's side.
+	readmem wYCoord
+	ifgreater VERMILION_GYM_DOORS_Y, .InitSwitches
+	loadmem VermilionGymLockStateSave, VERMILION_GYM_LOCKS_OPEN
+.OpenDoors:
+	changeblock VERMILION_GYM_DOORS_X, VERMILION_GYM_DOORS_Y, VERMILION_GYM_OPEN_DOORS_BLOCK
+	return
+.InitSwitches:
+	callasm VermilionGymSampleSwitches
+.CloseDoors:
+	; Refresh the saved screen as well, including saves made before the doors.
+	changeblock VERMILION_GYM_DOORS_X, VERMILION_GYM_DOORS_Y, VERMILION_GYM_CLOSED_DOORS_BLOCK
+	return
+
+VermilionGymSurgeScript::
 	faceplayer
 	opentext
 	checkflag ENGINE_THUNDERBADGE
@@ -109,7 +147,134 @@ VermilionGymGuyScript:
 	end
 
 VermilionGymTrashCan:
+	checkflag ENGINE_THUNDERBADGE
+	iftrue .Trash
+	readmem VermilionGymLockStateSave
+	ifequal VERMILION_GYM_LOCKS_OPEN, .Trash
+	callasm VermilionGymCheckSwitch
+	iftrue .FoundSwitch
+	readmem VermilionGymLockStateSave
+	ifequal VERMILION_GYM_FIRST_LOCK_OPEN, .Reset
+.Trash:
 	jumptext VermilionGymTrashCanText
+
+.FoundSwitch:
+	opentext
+	playsound SFX_PUSH_BUTTON
+	readmem VermilionGymLockStateSave
+	ifequal VERMILION_GYM_FIRST_LOCK_OPEN, .SecondSwitch
+	loadmem VermilionGymLockStateSave, VERMILION_GYM_FIRST_LOCK_OPEN
+	writetext VermilionGymFirstSwitchText
+	waitbutton
+	closetext
+	end
+
+.SecondSwitch:
+	loadmem VermilionGymLockStateSave, VERMILION_GYM_LOCKS_OPEN
+	writetext VermilionGymSecondSwitchText
+	waitbutton
+	playsound SFX_ENTER_DOOR
+	changeblock VERMILION_GYM_DOORS_X, VERMILION_GYM_DOORS_Y, VERMILION_GYM_OPEN_DOORS_BLOCK
+	reloadmappart
+	closetext
+	end
+
+.Reset:
+	callasm VermilionGymSampleSwitches
+	opentext
+	playsound SFX_WRONG
+	writetext VermilionGymResetSwitchesText
+	waitbutton
+	closetext
+	end
+
+VermilionGymSampleSwitches:
+	ld a, 15
+	call RandomRange
+	inc a
+	ld [VermilionGymFirstSwitchSave], a
+	dec a
+	add a
+	add a
+	ld c, a
+	call Random
+	and %11
+	add c
+	ld c, a
+	ld b, 0
+	ld hl, .AdjacentCans
+	add hl, bc
+	ld a, [hl]
+	ld [VermilionGymSecondSwitchSave], a
+	xor a ; VERMILION_GYM_LOCKS_CLOSED
+	ld [VermilionGymLockStateSave], a
+	ret
+
+.AdjacentCans:
+	; Can IDs are numbered 1–15, left to right across each of the three rows.
+	db  2,  2,  6,  6 ;  1
+	db  1,  3,  7,  7 ;  2
+	db  2,  4,  8,  8 ;  3
+	db  3,  5,  9,  9 ;  4
+	db  4,  4, 10, 10 ;  5
+	db  7,  7,  1, 11 ;  6
+	db  6,  8,  2, 12 ;  7
+	db  7,  9,  3, 13 ;  8
+	db  8, 10,  4, 14 ;  9
+	db  9,  9,  5, 15 ; 10
+	db 12, 12,  6,  6 ; 11
+	db 11, 13,  7,  7 ; 12
+	db 12, 14,  8,  8 ; 13
+	db 13, 15,  9,  9 ; 14
+	db 14, 14, 10, 10 ; 15
+
+VermilionGymCheckSwitch:
+	call GetFacingTileCoord
+	; The first can is at (1, 7), with a 4-tile border in engine coordinates.
+	ld a, e
+	sub 7 + 4
+	srl a
+	ld b, a
+	add a
+	add a
+	add b
+	ld b, a
+	ld a, d
+	sub 1 + 4
+	srl a
+	add b
+	inc a
+	ld b, a
+
+	ld hl, VermilionGymFirstSwitchSave
+	ld a, [VermilionGymLockStateSave]
+	cp VERMILION_GYM_FIRST_LOCK_OPEN
+	jr z, .CheckSecond
+	ld a, [hli]
+	cp b
+	jr z, .Found
+	ld a, [hl]
+	cp b
+	jr nz, .Miss
+	; If the other switch was found first, the original one is now second.
+	dec hl
+	ld a, [hl]
+	ld [VermilionGymSecondSwitchSave], a
+	jr .Found
+
+.CheckSecond:
+	inc hl ; VermilionGymSecondSwitchSave
+	ld a, [hl]
+	cp b
+	jr nz, .Miss
+.Found:
+	ld a, TRUE
+	ld [wScriptVar], a
+	ret
+.Miss:
+	xor a
+	ld [wScriptVar], a
+	ret
 
 VermilionGymStatue:
 	checkflag ENGINE_THUNDERBADGE
@@ -210,11 +375,11 @@ GuitaristVincentBeatenText:
 	done
 
 GuitaristVincentAfterBattleText:
-	text "If the GYM's traps"
-	line "were working, you"
+	text "I know how to work"
+	line "an amp, but those"
 
-	para "would have been"
-	line "toast…"
+	para "locks always give"
+	line "me trouble."
 	done
 
 EngineerHortonSeenText:
@@ -263,22 +428,16 @@ VermilionGymGuyText:
 	text "Yo! CHAMP in"
 	line "making!"
 
-	para "You lucked out"
-	line "this time."
+	para "LT.SURGE hid two"
+	line "switches in the"
+	cont "trash cans."
 
-	para "LT.SURGE is very"
-	line "cautious. He has"
+	para "Once you find one,"
+	line "check the cans"
+	cont "right beside it."
 
-	para "traps set all over"
-	line "the GYM."
-
-	para "But--he-heh--the"
-	line "traps aren't"
-	cont "active right now."
-
-	para "You'll have no"
-	line "problem getting to"
-	cont "LT.SURGE."
+	para "A wrong can resets"
+	line "both locks!"
 	done
 
 VermilionGymGuyWinText:
@@ -292,6 +451,29 @@ VermilionGymGuyWinText:
 VermilionGymTrashCanText:
 	text "Nope! Nothing here"
 	line "but trash."
+	done
+
+VermilionGymFirstSwitchText:
+	text "There's a switch"
+	line "under the trash!"
+
+	para "The first lock"
+	line "clicked open."
+	done
+
+VermilionGymSecondSwitchText:
+	text "That's the second"
+	line "switch!"
+
+	para "Both doors slid"
+	line "open!"
+	done
+
+VermilionGymResetSwitchesText:
+	text "Just trash here."
+
+	para "A buzzer went off!"
+	line "Both locks reset."
 	done
 
 VermilionGym_MapEvents:
