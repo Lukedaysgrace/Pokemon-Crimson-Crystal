@@ -220,7 +220,6 @@ TilesetGateColl:
 INCLUDE "data/tilesets/gate_collision.asm"
 
 TilesetJohtoModernGFX:
-TilesetBattleTowerOutsideGFX:
 INCBIN "gfx/tilesets/johto_modern.2bpp.lz"
 
 TilesetJohtoModernMeta:
@@ -654,3 +653,10 @@ INCLUDE "data/tilesets/cerulean_gym_collision.asm"
 
 INCLUDE "data/tilesets/shucks.asm"
 INCLUDE "data/tilesets/triad_club.asm"
+
+; Battle Tower Outside used to share johto_modern's graphics. It keeps its own
+; copy now so johto_modern's spare tiles can hold the Magnet Train station.
+SECTION "Tileset Battle Tower Outside GFX", ROMX
+
+TilesetBattleTowerOutsideGFX:
+INCBIN "gfx/tilesets/battle_tower_outside.2bpp.lz"
