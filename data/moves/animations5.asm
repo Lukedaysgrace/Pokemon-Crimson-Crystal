@@ -1330,27 +1330,35 @@ BattleAnim_EerieSpell_CC:
 	anim_ret
 
 BattleAnim_BanefulBunker_CC:
-; The protective dome rises - then poisoned spikes punch out through
-; its surface. Touch it and regret it.
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PURPLE
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_OBJECTS, ANIM_GFX_HORN, ANIM_GFX_POISON
-	anim_sound 0, 0, SFX_PROTECT
-	anim_obj ANIM_OBJ_PROTECT, 80, 80, $0
-	anim_obj ANIM_OBJ_PROTECT, 80, 80, $d
-	anim_obj ANIM_OBJ_PROTECT, 80, 80, $1a
-	anim_obj ANIM_OBJ_PROTECT, 80, 80, $27
-	anim_obj ANIM_OBJ_PROTECT, 80, 80, $34
-	anim_wait 24
-	anim_sound 0, 0, SFX_POISON_STING
-	anim_obj ANIM_OBJ_NEEDLE, 64, 92, $14
-	anim_obj ANIM_OBJ_NEEDLE, 56, 84, $14
+; Ported from Polished Coral's BattleAnim_BanefulBunker.
+	anim_clearopponenthud
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_2gfx ANIM_GFX_SPIKE_SHIELD, ANIM_GFX_POISON
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_SPIKE_SHIELD_NNE, 67, 68, $31
 	anim_wait 8
-	anim_sound 0, 0, SFX_TOXIC
-	anim_obj ANIM_OBJ_POISON_DROPLET, 56, 80, $0
-	anim_obj ANIM_OBJ_POISON_DROPLET, 72, 76, $0
-	anim_obj ANIM_OBJ_SKULL, 48, 60, $0
-	anim_wait 28
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_SPIKE_SHIELD_N, 52, 63, $34
+	anim_wait 8
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_SPIKE_SHIELD_NEE, 85, 94, $38
+	anim_wait 8
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_SPIKE_SHIELD_NE, 80, 78, $3a
+	anim_wait 8
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_SPIKE_SHIELD_E, 84, 98, $3f
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BANEFUL_BUNKER_BUBBLE, 56, 66, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BANEFUL_BUNKER_BUBBLE, 86, 98, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BANEFUL_BUNKER_BUBBLE, 76, 78, $0
+	anim_wait 56
 	anim_ret
 
 BattleAnim_RagingBull_CC:
