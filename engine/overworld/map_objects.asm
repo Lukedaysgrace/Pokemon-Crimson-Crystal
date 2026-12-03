@@ -3157,6 +3157,17 @@ InitSprites:
 	add [hl]
 	add 12
 	ld e, a
+	; Strength boulders sit centred on their tile, like boulder tiles do
+	; (other objects stand 4px up, as usual).
+	ld hl, OBJECT_SPRITE
+	add hl, bc
+	ld a, [hl]
+	cp SPRITE_BOULDER
+	jr nz, .not_boulder
+	ld a, e
+	add 4
+	ld e, a
+.not_boulder
 	ld a, [wPlayerBGMapOffsetY]
 	add e
 	ldh [hFFC0], a

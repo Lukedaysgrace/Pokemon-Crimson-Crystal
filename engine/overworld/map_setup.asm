@@ -97,7 +97,7 @@ MapSetupCommands:
 	dba DontScrollText ; 2c
 	dba ReturnFromMapSetupScript ; 2d
 	dba _SetCurrentWeather ; 2e
-	dba UpdateSkierMapObjects ; 2f
+	dba UpdateSavedMapObjects ; 2f
 	dba OceanMapBlocks ; 30
 
 DontScrollText:
@@ -122,10 +122,11 @@ LoadObjectsRunCallback_02:
 	farcall InitializeVisibleSprites
 	ret
 
-UpdateSkierMapObjects:
-	; Continue normally keeps saved NPCs. Refresh the tables for saves made
-	; before the goggles moved so old objects cannot run outdated scripts.
+UpdateSavedMapObjects:
+	; Continue normally keeps saved NPCs. Refresh maps with outdated object scripts.
 	ld a, [wMapGroup]
+	cp GROUP_VERMILION_GYM
+	jr z, .CheckVermilionGym
 	cp GROUP_MAHOGANY_TOWN
 	jr nz, .CheckRoute32
 	ld a, [wMapNumber]
@@ -160,6 +161,18 @@ UpdateSkierMapObjects:
 	ret nz
 	ld a, [wMap15ObjectSprite]
 	and a
+	ret z
+	jr .Reload
+.CheckVermilionGym:
+	ld a, [wMapNumber]
+	cp MAP_VERMILION_GYM
+	ret nz
+	ld hl, wMap1Object + MAPOBJECT_SCRIPT_POINTER
+	ld a, [hli]
+	cp LOW(VermilionGymSurgeScript)
+	jr nz, .Reload
+	ld a, [hl]
+	cp HIGH(VermilionGymSurgeScript)
 	ret z
 .Reload:
 	farcall LoadMapAttributes

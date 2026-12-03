@@ -656,6 +656,7 @@ INCLUDE "data/tilesets/shucks.asm"
 INCLUDE "data/tilesets/triad_club.asm"
 INCLUDE "data/tilesets/seafoam.asm"
 INCLUDE "data/tilesets/volcano_gym.asm"
+INCLUDE "data/tilesets/themed_gyms.asm"
 
 ; Battle Tower Outside used to share johto_modern's graphics. It keeps its own
 ; copy now so johto_modern's spare tiles can hold the Magnet Train station.

@@ -175,7 +175,7 @@ MapSetupScript_Continue:
 	db map_load_graphics
 	db map_time_of_day
 	db map_weather
-	db map_update_skier_objects
+	db map_update_saved_objects
 	db map_lcd_on
 	db map_palettes
 	db map_sprites

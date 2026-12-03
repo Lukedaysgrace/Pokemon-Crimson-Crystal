@@ -65,7 +65,7 @@
 	const map_text_scroll_off     ; 2c
 	const map_stop_script         ; 2d
 	const map_weather             ; 2e
-	const map_update_skier_objects ; 2f
+	const map_update_saved_objects ; 2f
 	const map_ocean_blocks        ; 30
 map_end EQU -1
 

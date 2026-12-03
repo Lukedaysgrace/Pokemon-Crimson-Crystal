@@ -3073,13 +3073,16 @@ wGameplayRules:: db
 ; new 16-bit counts from legacy one-byte batches without shifting save data.
 wKurtBatchMarker:: db
 wKurtApricornQuantityHi:: db
-	ds 2
+; Puzzle state uses save padding. These labels are internal to the game
+; and omitted from the save editor's named WRAM layout.
+VermilionGymFirstSwitchSave:: db
+VermilionGymSecondSwitchSave:: db
 
 wStepCount:: db ; dc73
 wPoisonStepCount:: db ; dc74
 	ds 2
 wHappinessStepCount:: db
-	ds 1
+VermilionGymLockStateSave:: db
 
 wParkBallsRemaining::
 wSafariBallsRemaining:: db ; dc79
