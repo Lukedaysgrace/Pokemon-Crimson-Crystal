@@ -4689,7 +4689,7 @@ HikerGroup:
 	end_list_items
 
 BlaineGroup:
-	next_list_item ; BLAINE (1) BLAINE1 - Seafoam Gym
+	next_list_item ; BLAINE (1) BLAINE1 - Cinnabar Gym
 	db "BLAINE@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 63
 	dw NINETALES
@@ -4762,7 +4762,7 @@ BurglarGroup:
 	dw OVERHEAT, FOUL_PLAY, SLUDGE_BOMB, SUCKER_PUNCH
 	db -1 ; end
 
-	next_list_item ; BURGLAR (4) MORTON - Seafoam Gym
+	next_list_item ; BURGLAR (4) MORTON - Cinnabar Gym
 	db "MORTON@", TRAINERTYPE_MOVES
 	db 64
 	dw MAGCARGO
@@ -4775,7 +4775,7 @@ BurglarGroup:
 	dw FLARE_BLITZ, IRON_TAIL, AGILITY, STOMP
 	db -1 ; end
 
-	next_list_item ; BURGLAR (5) VANCE - Seafoam Gym
+	next_list_item ; BURGLAR (5) VANCE - Cinnabar Gym
 	db "VAUGHN@", TRAINERTYPE_MOVES
 	db 64
 	dw MAGMAR
@@ -4847,7 +4847,7 @@ FirebreatherGroup:
 	dw OVERHEAT, SLUDGE_BOMB, DRAGON_PULSE, VENOSHOCK
 	db -1 ; end
 
-	next_list_item ; FIREBREATHER (7) SCORCH (shown as IGNIS) - Seafoam Gym
+	next_list_item ; FIREBREATHER (7) SCORCH (shown as IGNIS) - Cinnabar Gym
 	db "IGNIS@", TRAINERTYPE_MOVES
 	db 64
 	dw ARMAROUGE
@@ -4863,7 +4863,7 @@ FirebreatherGroup:
 	dw OVERHEAT, CLOSE_COMBAT, CRUNCH, AGILITY
 	db -1 ; end
 
-	next_list_item ; FIREBREATHER (8) TORCH - Seafoam Gym
+	next_list_item ; FIREBREATHER (8) TORCH - Cinnabar Gym
 	db "BLAZE@", TRAINERTYPE_MOVES
 	db 64
 	dw TORKOAL

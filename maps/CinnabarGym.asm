@@ -1,12 +1,12 @@
 	object_const_def ; object_event constants
-	const SEAFOAMGYM_BLAINE
-	const SEAFOAMGYM_GYM_GUY
-	const SEAFOAMGYM_BURGLAR1
-	const SEAFOAMGYM_BURGLAR2
-	const SEAFOAMGYM_FIREBREATHER1
-	const SEAFOAMGYM_FIREBREATHER2
+	const CINNABARGYM_BLAINE
+	const CINNABARGYM_GYM_GUY
+	const CINNABARGYM_BURGLAR1
+	const CINNABARGYM_BURGLAR2
+	const CINNABARGYM_FIREBREATHER1
+	const CINNABARGYM_FIREBREATHER2
 
-SeafoamGym_MapScripts:
+CinnabarGym_MapScripts:
 	db 1 ; scene scripts
 	scene_script .DummyScene
 
@@ -15,7 +15,7 @@ SeafoamGym_MapScripts:
 .DummyScene:
 	end
 
-SeafoamGymBlaineScript:
+CinnabarGymBlaineScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_VOLCANOBADGE
@@ -27,7 +27,7 @@ SeafoamGymBlaineScript:
 	loadtrainer BLAINE, BLAINE1
 	startbattle
 	iftrue .ReturnAfterBattle
-	appear SEAFOAMGYM_GYM_GUY
+	appear CINNABARGYM_GYM_GUY
 .ReturnAfterBattle:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_BLAINE
@@ -47,19 +47,19 @@ SeafoamGymBlaineScript:
 	closetext
 	end
 
-SeafoamGymGuyScript:
+CinnabarGymGuyScript:
 	faceplayer
 	opentext
-	checkevent EVENT_TALKED_TO_SEAFOAM_GYM_GUY_ONCE
-	iftrue .TalkedToSeafoamGymGuyScript
-	writetext SeafoamGymGuyWinText
+	checkevent EVENT_TALKED_TO_CINNABAR_GYM_GUY_ONCE
+	iftrue .TalkedToCinnabarGymGuyScript
+	writetext CinnabarGymGuyWinText
 	waitbutton
 	closetext
-	setevent EVENT_TALKED_TO_SEAFOAM_GYM_GUY_ONCE
+	setevent EVENT_TALKED_TO_CINNABAR_GYM_GUY_ONCE
 	end
 
-.TalkedToSeafoamGymGuyScript:
-	writetext SeafoamGymGuyWinText2
+.TalkedToCinnabarGymGuyScript:
+	writetext CinnabarGymGuyWinText2
 	waitbutton
 	closetext
 	end
@@ -122,11 +122,12 @@ BlaineIntroText:
 
 	para "Waaah!"
 
-	para "But I'm back in"
-	line "business as a GYM"
+	para "But a fire never"
+	line "goes out for good!"
 
-	para "LEADER here in"
-	line "this cave."
+	para "I dug my new GYM"
+	line "right down into"
+	cont "the volcano!"
 
 	para "If you can beat"
 	line "me, I'll give you"
@@ -156,10 +157,10 @@ BlaineAfterBattleText:
 	para "going to win the"
 	line "next time."
 
-	para "When I rebuild my"
-	line "CINNABAR GYM,"
+	para "Come back when my"
+	line "flames have grown,"
 
-	para "we'll have to have"
+	para "and we'll have"
 	line "a rematch."
 	done
 
@@ -171,7 +172,7 @@ BlaineFightDoneText:
 	line "Just you watch!"
 	done
 
-SeafoamGymGuyWinText:
+CinnabarGymGuyWinText:
 	text "Yo!"
 
 	para "… Huh? It's over"
@@ -179,11 +180,11 @@ SeafoamGymGuyWinText:
 
 	para "Sorry, sorry!"
 
-	para "CINNABAR GYM was"
-	line "gone, so I didn't"
+	para "This volcano is so"
+	line "hot, I couldn't"
 
-	para "know where to find"
-	line "you."
+	para "make it down the"
+	line "rings in time."
 
 	para "But, hey, you're"
 	line "plenty strong even"
@@ -192,7 +193,7 @@ SeafoamGymGuyWinText:
 	line "I knew you'd win!"
 	done
 
-SeafoamGymGuyWinText2:
+CinnabarGymGuyWinText2:
 	text "A #MON GYM can"
 	line "be anywhere as"
 
@@ -288,20 +289,22 @@ FirebreatherBlazeAfterBattleText:
 	cont "riddles."
 	done
 
-SeafoamGym_MapEvents:
+CinnabarGym_MapEvents:
 	db 0, 0 ; filler
 
 	db 1 ; warp events
-	warp_event 14, 14, ROUTE_20, 1
+	warp_event 11, 21, CINNABAR_ISLAND, 2
 
 	db 0 ; coord events
 
 	db 0 ; bg events
 
+; The gym is a bowl of rock rings around a lava lake (tools/volcano_gym/build.py).
+; One trainer waits in a nook beside each ring; Blaine stands on the dais.
 	db 6 ; object events
-	object_event  8,  6, SPRITE_BLAINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SeafoamGymBlaineScript, -1
-	object_event 11, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SeafoamGymGuyScript, EVENT_SEAFOAM_GYM_GYM_GUY
-	object_event 13, 11, SPRITE_BURGLAR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerBurglarMorton, -1
-	object_event  8,  2, SPRITE_BURGLAR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerBurglarVance, -1
-	object_event  0,  5, SPRITE_FIREBREATHER_NEW, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerFirebreatherScorch, -1
-	object_event  4, 15, SPRITE_FIREBREATHER_NEW, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerFirebreatherBlaze, -1
+	object_event 12, 10, SPRITE_BLAINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CinnabarGymBlaineScript, -1
+	object_event 10, 20, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarGymGuyScript, EVENT_CINNABAR_GYM_GYM_GUY
+	object_event 14,  1, SPRITE_BURGLAR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerBurglarMorton, -1
+	object_event  2, 11, SPRITE_BURGLAR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerBurglarVance, -1
+	object_event 19, 11, SPRITE_FIREBREATHER_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerFirebreatherScorch, -1
+	object_event  6, 11, SPRITE_FIREBREATHER_NEW, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerFirebreatherBlaze, -1

@@ -191,9 +191,9 @@ CheckWhirlpoolTile::
 	ret
 
 CheckWaterfallTile::
+; Only real waterfalls: Seafoam's downstream currents (COLL_CURRENT_DOWN) are
+; ordinary water to surf onto, not something to climb.
 	cp COLL_WATERFALL
-	ret z
-	cp COLL_CURRENT_DOWN
 	ret
 
 CheckStandingOnEntrance::

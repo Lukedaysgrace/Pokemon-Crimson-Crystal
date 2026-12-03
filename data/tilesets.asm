@@ -57,3 +57,5 @@ Tilesets::
 	tileset TilesetShucks
 	tileset TilesetTriadLounge
 	tileset TilesetTriadVault
+	tileset TilesetSeafoam
+	tileset TilesetVolcanoGym

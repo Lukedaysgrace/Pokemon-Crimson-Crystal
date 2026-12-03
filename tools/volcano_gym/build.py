@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Paint Blaine's volcano gym (CinnabarGym) and write its tileset and map.
+
+The gym is a bowl of rock rings around a lava lake.  The challenger enters
+on the outer rim and walks a spiral down: each ring sits lower (and hotter)
+than the last, a carved stair leads down to the next one, and one gym
+trainer guards each ring.  At the bottom a rock bridge crosses the lava to
+Blaine's platform.
+
+    python3 tools/volcano_gym/build.py
+
+Writes gfx/tilesets/volcano_gym.{png,pal}, data/tilesets/volcano_gym_*,
+maps/CinnabarGym.ablk and a preview in _artifacts/volcano_gym/.
+The lava tiles sit in slots $41/$42 so TilesetVolcanoGymAnim can bubble them
+with the cave lava frames (engine/tilesets/tileset_anims.asm).
+"""
+
+import random
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'triad_club'))
+from kit import (ROOT, Canvas, TileStore, TILE_SLOTS, encode_room,  # noqa: E402
+                 write_tileset, write_palette, load_png_tiles, WALL, FLOOR, WARP_DOWN)
+
+OUT = ROOT / '_artifacts/volcano_gym'
+CAVE = load_png_tiles(ROOT / 'gfx/tilesets/cave.png')
+LAVA = [load_png_tiles(ROOT / f'gfx/tilesets/lava/{i}.png')[0] for i in range(1, 5)]
+LAVA_SLOTS = (0x41, 0x42)
+
+# Each ring's palette: c0 highlight, c1 ground, c2 rock, c3 outline.
+# The rings darken and redden as they sink toward the lava.
+PALETTES = [
+    [(27, 23, 15), (22, 16, 9), (14, 9, 5), (5, 3, 2)],     # 0 ring 1 (rim)
+    [(25, 19, 11), (19, 12, 6), (12, 7, 3), (4, 2, 1)],     # 1 ring 2
+    [(25, 16, 8), (17, 9, 4), (11, 5, 2), (4, 1, 1)],       # 2 ring 3
+    [(27, 15, 6), (17, 7, 3), (11, 4, 1), (4, 1, 0)],       # 3 ring 4 (scorched)
+    [(31, 29, 12), (31, 18, 3), (27, 8, 2), (9, 2, 1)],     # 4 lava
+    [(17, 12, 9), (11, 8, 6), (7, 5, 3), (2, 1, 1)],        # 5 cavern wall
+    [(20, 12, 10), (12, 7, 7), (7, 4, 4), (2, 1, 1)],       # 6 Blaine's basalt dais
+    [(31, 31, 16), (31, 31, 16), (14, 9, 0), (0, 0, 0)],    # 7 text
+]
+
+# Step map: 24 x 22 steps = 12 x 11 blocks, generated ring by ring below.
+#  #  cavern wall (boulders)      T  cavern wall face        E  exit
+#  1-4  ring floors               a-c  rim of rings 1-3 (boulders)
+#  A-C  cliff face below rings 1-3 (north side of the bowl)
+#  s/t/u  stairs down out of rings 1/2/3
+#  p/q/r/z  loose boulders blocking rings 1-4
+#  ~  lava    =  rock bridge    P  Blaine's dais
+W, H = 24, 22
+EXIT = (11, 21)
+# (x, y, char): the spiral route.  Enter ring 1 at the bottom, go right and
+# round to the stairs at the top left; ring 2 runs down the left side to the
+# stairs at the bottom right; ring 3 runs up the right side to the stairs at
+# the top left; ring 4 leads down the left side to the bridge.
+SPECIALS = [
+    (9, 20, 'p'), (5, 3, 's'),
+    (7, 4, 'q'), (16, 17, 't'),
+    (14, 16, 'r'), (9, 7, 'u'),
+    (11, 8, 'z'),
+    (12, 12, '='), (12, 13, '='),
+    # trainer nooks, cut into the wall beside each ring's path
+    (14, 1, '1'), (2, 11, '2'), (19, 11, '3'), (6, 11, '4'),
+]
+TRAINERS = [  # (x, y, facing) of the nook each ring's trainer stands in
+    (14, 1, 'DOWN'), (2, 11, 'RIGHT'), (19, 11, 'LEFT'), (6, 11, 'RIGHT'),
+]
+
+
+def design():
+    g = [['#'] * W for _ in range(H)]
+    for x in range(W):
+        g[1][x] = 'T'
+    # concentric rings: (inset, floor, rim, face)
+    rings = [(1, '1', 'a', 'A'), (3, '2', 'b', 'B'), (5, '3', 'c', 'C'), (7, '4', None, None)]
+    for inset, floor, rim, face in rings:
+        top = inset + 1
+        x0, x1, y0, y1 = inset, W - 1 - inset, top, H - 1 - inset
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                g[y][x] = floor
+        if rim:
+            for y in range(y0 + 1, y1):
+                for x in range(x0 + 1, x1):
+                    g[y][x] = rim
+            for x in range(x0 + 1, x1):
+                g[y0 + 1][x] = face
+    # lava lake and Blaine's dais
+    for y in range(9, 14):
+        for x in range(8, 16):
+            g[y][x] = '~'
+    for y in (10, 11):
+        for x in range(10, 14):
+            g[y][x] = 'P'
+    for x, y, c in SPECIALS:
+        g[y][x] = c
+    g[EXIT[1]][EXIT[0]] = 'E'
+    return [''.join(r) for r in g]
+
+
+ROWS = design()
+
+
+LEVEL = {'1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'A': 0, 'B': 1, 'C': 2,
+         's': 0, 't': 1, 'u': 2, 'p': 0, 'q': 1, 'r': 2, 'z': 3, '=': 3}
+
+
+def paint_tile(cv, px, py, idx, pal, xflip=False, yflip=False):
+    rows = list(idx)
+    if yflip:
+        rows = rows[::-1]
+    for y, row in enumerate(rows):
+        row = list(row)
+        if xflip:
+            row = row[::-1]
+        for x, v in enumerate(row):
+            cv.set(px + x, py + y, pal[v])
+
+
+class Gym:
+    def __init__(self, rows):
+        self.rows = rows
+        self.hs = len(rows)
+        self.ws = len(rows[0])
+        for r in rows:
+            assert len(r) == self.ws, (len(r), r)
+        self.cv = Canvas(self.ws, self.hs)
+        self.rng = random.Random(7)
+
+    def at(self, x, y):
+        if 0 <= x < self.ws and 0 <= y < self.hs:
+            return self.rows[y][x]
+        return '#'
+
+    # -- pieces ----------------------------------------------------------------
+    def floor(self, sx, sy, pal):
+        for ty in range(2):
+            for tx in range(2):
+                r = self.rng.random()
+                self.paint_cave(sx, sy, tx, ty, 0x01, pal, xflip=r < .5, yflip=(r * 10) % 1 < .5)
+
+    def paint_cave(self, sx, sy, tx, ty, tile, pal, xflip=False, yflip=False):
+        paint_tile(self.cv, sx * 16 + tx * 8, sy * 16 + ty * 8, CAVE[tile], pal, xflip, yflip)
+
+    def boulder(self, sx, sy, pal):
+        for i, t in enumerate((0x0c, 0x0d, 0x1c, 0x1d)):
+            self.paint_cave(sx, sy, i % 2, i // 2, t, pal)
+
+    def face(self, sx, sy, pal, lip=True):
+        flip = (sx % 2) == 1
+        for tx in range(2):
+            self.paint_cave(sx, sy, tx, 0, 0x26, pal, xflip=flip)
+            self.paint_cave(sx, sy, tx, 1, 0x27, pal, xflip=flip)
+        if lip:
+            self.cv.hline(sx * 16, sy * 16, 16, pal[0])
+            self.cv.hline(sx * 16, sy * 16 + 1, 16, pal[1])
+        # dark foot where the face meets the ground below
+        self.cv.hline(sx * 16, sy * 16 + 15, 16, pal[3])
+
+    def stairs(self, sx, sy, pal):
+        for ty in range(2):
+            self.paint_cave(sx, sy, 0, ty, 0x36, pal)
+            self.paint_cave(sx, sy, 1, ty, 0x37, pal)
+
+    def hole(self, sx, sy, pal):
+        for i, t in enumerate((0x0e, 0x0f, 0x1e, 0x1f)):
+            self.paint_cave(sx, sy, i % 2, i // 2, t, pal)
+
+    def lava_tile(self, tx, ty):
+        """One 8x8 lava tile; bubbling frames in the open, crusted at the shore."""
+        land = {}
+        for name, (dx, dy) in {'n': (0, -1), 's': (0, 1), 'w': (-1, 0), 'e': (1, 0),
+                               'nw': (-1, -1), 'ne': (1, -1), 'sw': (-1, 1), 'se': (1, 1)}.items():
+            land[name] = not self.is_lava_tile(tx + dx, ty + dy)
+        pal = PALETTES[4]
+        if not any(land.values()):
+            frame = LAVA[0] if (tx + ty) % 2 == 0 else LAVA[1]
+            paint_tile(self.cv, tx * 8, ty * 8, frame, pal)
+            return
+        # static molten base
+        base = [[2] * 8 for _ in range(8)]
+        r = random.Random(tx * 31 + ty * 17)
+        for _ in range(3):
+            base[r.randrange(2, 6)][r.randrange(2, 6)] = 1
+        def crust(cells):
+            for (x, y, v) in cells:
+                base[y][x] = v
+        for i in range(8):
+            if land['n']:
+                crust([(i, 0, 3), (i, 1, 3 if (i + tx) % 3 else 2), (i, 2, 1 if i % 2 else 2)])
+            if land['s']:
+                crust([(i, 7, 3), (i, 6, 3 if (i + tx) % 3 else 2), (i, 5, 1 if i % 2 else 2)])
+            if land['w']:
+                crust([(0, i, 3), (1, i, 3 if (i + ty) % 3 else 2), (2, i, 1 if i % 2 else 2)])
+            if land['e']:
+                crust([(7, i, 3), (6, i, 3 if (i + ty) % 3 else 2), (5, i, 1 if i % 2 else 2)])
+        for name, (cx, cy) in {'nw': (0, 0), 'ne': (6, 0), 'sw': (0, 6), 'se': (6, 6)}.items():
+            if land[name]:
+                crust([(cx, cy, 3), (cx + 1, cy, 3), (cx, cy + 1, 3), (cx + 1, cy + 1, 3)])
+        paint_tile(self.cv, tx * 8, ty * 8, base, pal)
+
+    def is_lava_tile(self, tx, ty):
+        return self.at(tx // 2, ty // 2) == '~'
+
+    def dais(self, sx, sy):
+        pal = PALETTES[6]
+        self.floor(sx, sy, pal)
+        x0, y0 = sx * 16, sy * 16
+        if self.at(sx, sy - 1) != 'P':
+            self.cv.hline(x0, y0, 16, pal[0])
+        if self.at(sx, sy + 1) != 'P':
+            self.cv.hline(x0, y0 + 15, 16, pal[3])
+            self.cv.hline(x0, y0 + 14, 16, pal[2])
+        if self.at(sx - 1, sy) != 'P':
+            self.cv.vline(x0, y0, 16, pal[0])
+        if self.at(sx + 1, sy) != 'P':
+            self.cv.vline(x0 + 15, y0, 16, pal[3])
+
+    # -- whole map ---------------------------------------------------------------
+    def build(self):
+        cv = self.cv
+        for sy in range(self.hs):
+            for sx in range(self.ws):
+                c = self.at(sx, sy)
+                coll = WALL
+                if c in '1234':
+                    self.floor(sx, sy, PALETTES[LEVEL[c]])
+                    coll = FLOOR
+                elif c == '=':
+                    self.floor(sx, sy, PALETTES[3])
+                    coll = FLOOR
+                elif c == 'P':
+                    self.dais(sx, sy)
+                    coll = FLOOR
+                elif c in 'abc':
+                    self.boulder(sx, sy, PALETTES[LEVEL[c]])
+                elif c in 'pqrz':
+                    self.boulder(sx, sy, PALETTES[LEVEL[c]])
+                elif c in 'ABC':
+                    self.face(sx, sy, PALETTES[LEVEL[c]])
+                elif c in 'stu':
+                    self.stairs(sx, sy, PALETTES[LEVEL[c]])
+                    coll = FLOOR
+                elif c == '#':
+                    self.boulder(sx, sy, PALETTES[5])
+                elif c == 'T':
+                    self.face(sx, sy, PALETTES[5], lip=False)
+                elif c == 'E':
+                    self.hole(sx, sy, PALETTES[5])
+                    coll = WARP_DOWN
+                elif c == '~':
+                    for ty in range(2):
+                        for tx in range(2):
+                            self.lava_tile(sx * 2 + tx, sy * 2 + ty)
+                else:
+                    raise ValueError(f'unknown step {c!r} at {sx},{sy}')
+                cv.coll[sy][sx] = coll
+        return cv
+
+
+def main():
+    gym = Gym(ROWS)
+    cv = gym.build()
+    seeded = {LAVA_SLOTS[0]: tuple(tuple(r) for r in LAVA[0]),
+              LAVA_SLOTS[1]: tuple(tuple(r) for r in LAVA[1])}
+    store = TileStore(seeded, TILE_SLOTS)
+    # Block 0 is the map border: solid cavern wall.
+    border = Canvas(2, 2)
+    bg = Gym(['##', '##'])
+    bg.cv = border
+    for y in range(2):
+        for x in range(2):
+            bg.boulder(x, y, PALETTES[5])
+            border.coll[y][x] = WALL
+    store, blocks, _ = encode_room(border, PALETTES, {}, store)
+    store, blocks, blk = encode_room(cv, PALETTES, {}, store, blocks)
+    write_tileset('volcano_gym', store, blocks)
+    write_palette('volcano_gym', PALETTES, "Blaine's volcano gym (tools/volcano_gym/build.py)")
+    (ROOT / 'maps/CinnabarGym.ablk').write_bytes(blk)
+    cv.save_preview(OUT / 'CinnabarGym.png', scale=3)
+    cv.save_preview(OUT / 'CinnabarGym_collision.png', scale=3, grid=True)
+    print(f'{len(store.slots)} tiles (max slot ${max(store.slots):02x}), {len(blocks)} blocks, '
+          f'map {gym.ws // 2}x{gym.hs // 2} blocks')
+
+
+if __name__ == '__main__':
+    main()

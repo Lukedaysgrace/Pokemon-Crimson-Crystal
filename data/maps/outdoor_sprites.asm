@@ -113,13 +113,13 @@ CinnabarGroupSprites:
 ; it started rendering NPCs as the player.
 ; - NURSE and OLD_LINK_RECEPTIONIST removed: both are only used by Pokecenter
 ;   1F maps, which are indoor and load their own sprites via AddIndoorSprites.
-;   Their slots now hold Route 19's three legendary bird icons.
+;   Their slots held Route 19's legendary bird icons (now free).
 ; - Walkers reordered. Only Routes 19/20/21 and Cinnabar Island are outdoor in
 ;   this group, and their only NPCs are swimmers/fishers - which were dead last
 ;   in the list, so their step frames landed in bank 0's font-shared table.
 ;   Every swimmer here is SPRITEMOVEDATA_SPINRANDOM_FAST, i.e. animating
 ;   nonstop, so they were the worst possible occupants of that bank.
-	db SPRITE_MOLTRES ; Route 19 Elemental Sphere cutscene
+	db SPRITE_NONE ; free slot (was Route 19's Moltres cutscene icon)
 	db SPRITE_SWIMMER_GIRL ; Routes 19/20/21 trainers (spin constantly)
 	db SPRITE_SWIMMER_GUY ; Routes 19/20/21 trainers (spin constantly)
 	db SPRITE_FISHER ; Route 21 trainer
@@ -141,8 +141,8 @@ CinnabarGroupSprites:
 	db SPRITE_BIG_SNORLAX
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
-	db SPRITE_ARTICUNO ; Route 19 Elemental Sphere cutscene
-	db SPRITE_ZAPDOS ; Route 19 Elemental Sphere cutscene
+	db SPRITE_NONE ; free slot (was Route 19's Articuno cutscene icon)
+	db SPRITE_NONE ; free slot (was Route 19's Zapdos cutscene icon)
 
 CeruleanGroupSprites:
 ; - SPRITE_MEW and SPRITE_CRYSTAL (Route 25 cape) must stay in bank 1. MEW

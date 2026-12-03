@@ -24,6 +24,8 @@ LoadSpecialMapPalette:
 	jp z, .triad_club
 	cp TILESET_TRIAD_VAULT
 	jp z, .triad_club
+	cp TILESET_VOLCANO_GYM
+	jp z, .volcano_gym
 	sub TILESET_KOGAS_ROOM
 	cp NUM_LEAGUE_PALETTE_TILESETS ; Elite Four chambers and Cerulean Gym
 	jp nc, .do_nothing
@@ -131,6 +133,11 @@ LoadSpecialMapPalette:
 
 .triad_club
 	farcall LoadTriadClubPalette
+	scf
+	ret
+
+.volcano_gym
+	farcall LoadVolcanoGymPalette
 	scf
 	ret
 

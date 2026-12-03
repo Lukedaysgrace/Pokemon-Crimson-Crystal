@@ -397,9 +397,6 @@ INCLUDE "maps/Route35.asm"
 INCLUDE "maps/Route43.asm"
 INCLUDE "maps/Route44.asm"
 INCLUDE "maps/Route19.asm"
-INCLUDE "maps/FireIsland.asm"
-INCLUDE "maps/ThunderIsland.asm"
-INCLUDE "maps/IceIsland.asm"
 INCLUDE "maps/Route25.asm"
 
 
@@ -457,7 +454,7 @@ INCLUDE "maps/VermilionCity.asm"
 INCLUDE "maps/CinnabarPokecenter1F.asm"
 INCLUDE "maps/CinnabarPokecenter2FBeta.asm"
 INCLUDE "maps/Route19FuchsiaGate.asm"
-INCLUDE "maps/SeafoamGym.asm"
+INCLUDE "maps/CinnabarGym.asm"
 
 
 SECTION "Map Scripts 24", ROMX
@@ -556,3 +553,12 @@ SECTION "Beast Triad Club Map Scripts", ROMX
 
 INCLUDE "maps/GoldenrodTriadLounge.asm"
 INCLUDE "maps/CeladonTriadVault.asm"
+
+
+SECTION "Map Scripts Seafoam Islands", ROMX
+
+INCLUDE "maps/SeafoamIslands1F.asm"
+INCLUDE "maps/SeafoamIslandsB1F.asm"
+INCLUDE "maps/SeafoamIslandsB2F.asm"
+INCLUDE "maps/SeafoamIslandsB3F.asm"
+INCLUDE "maps/SeafoamIslandsB4F.asm"

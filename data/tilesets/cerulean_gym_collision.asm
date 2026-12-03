@@ -28,3 +28,5 @@
 	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WARP_CARPET_DOWN ; 1a
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 1b
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 1c
+	tilecoll FLOOR, WATER, FLOOR, WATER ; 1d (left pool jet swirl, no ladder)
+	tilecoll WATER, FLOOR, WATER, FLOOR ; 1e (right pool jet swirl, no ladder)

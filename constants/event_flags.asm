@@ -224,7 +224,7 @@
 	const EVENT_GOT_LOST_ITEM_FROM_FAN_CLUB
 	const EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT_BUT_BAG_WAS_FULL
 	const EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT
-	const EVENT_TALKED_TO_SEAFOAM_GYM_GUY_ONCE
+	const EVENT_TALKED_TO_CINNABAR_GYM_GUY_ONCE
 	const EVENT_ENABLE_DIPLOMA_PRINTING
 	const EVENT_CINNABAR_ROCKS_CLEARED
 	const EVENT_CLEARED_NUGGET_BRIDGE
@@ -346,31 +346,31 @@
 	const EVENT_MAHOGANY_GOGGLES_PICKED_UP
 	const EVENT_MAHOGANY_SKIER_TOOK_GOGGLES
 	const EVENT_ROUTE_42_SKIER_SOLD_GOGGLES
-	const EVENT_148
-	const EVENT_149
-	const EVENT_14A
-	const EVENT_14B
-	const EVENT_14C
-	const EVENT_14D
-	const EVENT_14E
-	const EVENT_14F
-	const EVENT_150
-	const EVENT_151
-	const EVENT_152
-	const EVENT_153
-	const EVENT_154
-	const EVENT_155
-	const EVENT_156
-	const EVENT_157
-	const EVENT_158
-	const EVENT_159
-	const EVENT_15A
-	const EVENT_15B
-	const EVENT_15C
-	const EVENT_15D
-	const EVENT_15E
-	const EVENT_15F
-	const EVENT_160
+	const EVENT_SEAFOAM_1F_BOULDER_1_FELL ; reused unused EVENT_148 (Seafoam Islands)
+	const EVENT_SEAFOAM_1F_BOULDER_2_FELL ; reused unused EVENT_149 (Seafoam Islands)
+	const EVENT_SEAFOAM_B1F_BOULDER_1_FELL ; reused unused EVENT_14A (Seafoam Islands)
+	const EVENT_SEAFOAM_B1F_BOULDER_2_FELL ; reused unused EVENT_14B (Seafoam Islands)
+	const EVENT_SEAFOAM_B2F_BOULDER_1_FELL ; reused unused EVENT_14C (Seafoam Islands)
+	const EVENT_SEAFOAM_B2F_BOULDER_2_FELL ; reused unused EVENT_14D (Seafoam Islands)
+	const EVENT_SEAFOAM_B3F_BOULDER_1_FELL ; reused unused EVENT_14E (Seafoam Islands)
+	const EVENT_SEAFOAM_B3F_BOULDER_2_FELL ; reused unused EVENT_14F (Seafoam Islands)
+	const EVENT_SEAFOAM_B3F_BOULDER_3_FELL ; reused unused EVENT_150 (Seafoam Islands)
+	const EVENT_SEAFOAM_B3F_BOULDER_4_FELL ; reused unused EVENT_151 (Seafoam Islands)
+	const EVENT_SEAFOAM_B3F_HOLE_1_FILLED ; reused unused EVENT_152 (Seafoam Islands)
+	const EVENT_SEAFOAM_B3F_HOLE_2_FILLED ; reused unused EVENT_153 (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B1F_LIGHT_CLAY ; reused unused EVENT_154 (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B1F_ICE_HEAL ; reused unused EVENT_155 (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B2F_WATER_STONE ; reused unused EVENT_156 (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B3F_REVIVE ; reused unused EVENT_157 (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B3F_BIG_PEARL ; reused unused EVENT_158 (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B4F_NEVERMELTICE ; reused unused EVENT_159 (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B4F_ULTRA_BALL ; reused unused EVENT_15A (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_1F_HIDDEN_ESCAPE_ROPE ; reused unused EVENT_15B (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B1F_HIDDEN_ICE_HEAL ; reused unused EVENT_15C (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B2F_HIDDEN_PEARL_1 ; reused unused EVENT_15D (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B2F_HIDDEN_PEARL_2 ; reused unused EVENT_15E (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B3F_HIDDEN_MAX_REVIVE ; reused unused EVENT_15F (Seafoam Islands)
+	const EVENT_SEAFOAM_ISLANDS_B3F_HIDDEN_RARE_CANDY ; reused unused EVENT_160 (Seafoam Islands)
 	const EVENT_161
 	const EVENT_162
 	const EVENT_163
@@ -2006,7 +2006,7 @@
 	const EVENT_VERMILION_FAN_CLUB_DOLL
 	const EVENT_BLUE_IN_CINNABAR
 	const EVENT_VIRIDIAN_GYM_BLUE
-	const EVENT_SEAFOAM_GYM_GYM_GUY
+	const EVENT_CINNABAR_GYM_GYM_GUY
 	const EVENT_MT_MOON_SQUARE_ROCK
 	const EVENT_MT_MOON_SQUARE_CLEFAIRY
 	const EVENT_MT_MOON_RIVAL
@@ -2192,7 +2192,8 @@
 	const EVENT_BEAT_COOLTRAINERM_CHANTZ
 	const EVENT_VERMILION_CITY_CHANTZ_LEFT
 
-; Route 19 elemental bird islands
+; Route 19 elemental bird islands (removed; the first three flags are spare,
+; kept to preserve the save layout). Articuno now waits on Seafoam Islands B4F.
 	const EVENT_ROUTE_19_ELEMENTAL_SPHERE_PLACED
 	const EVENT_FOUGHT_MOLTRES
 	const EVENT_FOUGHT_ZAPDOS

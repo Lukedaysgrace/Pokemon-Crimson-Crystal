@@ -80,6 +80,7 @@ TilesetMansionColl:
 INCLUDE "data/tilesets/mansion_collision.asm"
 
 TilesetCaveGFX:
+TilesetSeafoamGFX: ; Seafoam Islands share the cave graphics
 INCBIN "gfx/tilesets/cave.2bpp.lz"
 
 TilesetCaveMeta:
@@ -653,6 +654,8 @@ INCLUDE "data/tilesets/cerulean_gym_collision.asm"
 
 INCLUDE "data/tilesets/shucks.asm"
 INCLUDE "data/tilesets/triad_club.asm"
+INCLUDE "data/tilesets/seafoam.asm"
+INCLUDE "data/tilesets/volcano_gym.asm"
 
 ; Battle Tower Outside used to share johto_modern's graphics. It keeps its own
 ; copy now so johto_modern's spare tiles can hold the Magnet Train station.

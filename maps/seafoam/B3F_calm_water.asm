@@ -1,0 +1,20 @@
+; B3F: still the currents once the boulders have fallen (tools/seafoam/build.py).
+	changeblock 14,  0, $36
+	changeblock 10,  2, $37
+	changeblock 12,  2, $38
+	changeblock 14,  2, $39
+	changeblock 16,  2, $38
+	changeblock 18,  2, $3a
+	changeblock 18,  4, $3b
+	changeblock 18,  6, $3b
+	changeblock 14,  8, $37
+	changeblock 16,  8, $38
+	changeblock 18,  8, $3c
+	changeblock 14, 10, $3d
+	changeblock 16, 10, $39
+	changeblock 18, 10, $39
+	changeblock 20, 10, $38
+	changeblock 22, 10, $3a
+	changeblock 20, 12, $3b
+	changeblock 20, 14, $3b
+	changeblock 20, 16, $3b

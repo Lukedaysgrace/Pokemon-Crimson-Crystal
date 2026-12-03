@@ -236,14 +236,15 @@ CinnabarIslandBlueCloakAfterText:
 	done
 
 CinnabarIslandGymSignText:
-	text "There's a notice"
-	line "here…"
+	text "CINNABAR ISLAND"
+	line "#MON GYM"
+	cont "LEADER: BLAINE"
 
-	para "CINNABAR GYM has"
-	line "relocated to SEA-"
-	cont "FOAM ISLANDS."
+	para "The hot-headed"
+	line "quiz master!"
 
-	para "BLAINE"
+	para "Now open inside"
+	line "the volcano!"
 	done
 
 CinnabarIslandSignText:
@@ -256,8 +257,9 @@ CinnabarIslandSignText:
 CinnabarIsland_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	db 2 ; warp events
 	warp_event 11, 11, CINNABAR_POKECENTER_1F, 1
+	warp_event  8,  5, CINNABAR_GYM, 1 ; Blaine's gym, inside the volcano
 
 	db 0 ; coord events
 

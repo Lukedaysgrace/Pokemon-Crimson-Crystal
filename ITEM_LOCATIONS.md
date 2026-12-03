@@ -95,7 +95,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 | [Leftovers](#leftovers) | Hidden pickup, Search trash can, Static wild Pokémon, Trainer item, Wild Pokémon |
 | [Life Orb](#life_orb) | Battle Tower prize, Ground pickup, Trainer item |
 | [Light Ball](#light_ball) | Trainer item, Wild Pokémon |
-| [Light Clay](#light_clay) | Unavailable |
+| [Light Clay](#light_clay) | Ground pickup |
 | [Loaded Dice](#loaded_dice) | Hidden pickup |
 | [Lucky Egg](#lucky_egg) | Wild Pokémon |
 | [Lucky Punch](#lucky_punch) | Wild Pokémon |
@@ -1171,7 +1171,9 @@ Unavailable.
 <a id="light_clay"></a>
 ## Light Clay
 
-Unavailable.
+| Location | How to obtain |
+| --- | --- |
+| Seafoam Islands B1F | **Ground pickup** — Collect the item ball. Tile (12, 1). |
 
 <a id="loaded_dice"></a>
 ## Loaded Dice

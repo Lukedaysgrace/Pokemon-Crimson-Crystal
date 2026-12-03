@@ -395,6 +395,35 @@ PortraitTexts:
 	db PORTRAIT_CHUCK
 	dba GetStormBadgeText
 	db 0
+; CinnabarGym
+	dba BlaineAfterBattleText
+	db PORTRAIT_BLAINE
+	dba BlaineFightDoneText
+	db PORTRAIT_BLAINE
+	dba BlaineIntroText
+	db PORTRAIT_BLAINE
+	dba BurglarMortonAfterBattleText
+	db 0
+	dba BurglarMortonSeenText
+	db 0
+	dba BurglarVanceAfterBattleText
+	db 0
+	dba BurglarVanceSeenText
+	db 0
+	dba CinnabarGymGuyWinText
+	db 0
+	dba CinnabarGymGuyWinText2
+	db 0
+	dba FirebreatherBlazeAfterBattleText
+	db 0
+	dba FirebreatherBlazeSeenText
+	db 0
+	dba FirebreatherScorchAfterBattleText
+	db 0
+	dba FirebreatherScorchSeenText
+	db 0
+	dba ReceivedVolcanoBadgeText
+	db 0
 ; CinnabarIsland
 	dba CinnabarIslandBlueCloakAfterText
 	db PORTRAIT_BLUE
@@ -1520,12 +1549,12 @@ PortraitTexts:
 	dba RadioTower5FStudio1SignText
 	db 0
 ; Route20
-	dba CinnabarGymSignText
-	db 0
 	dba Route20GreenAfterText
 	db PORTRAIT_GREEN
 	dba Route20GreenBeforeText
 	db PORTRAIT_GREEN
+	dba SeafoamIslandsSignText
+	db 0
 	dba SwimmerfLoriAfterBattleText
 	db 0
 	dba SwimmerfLoriSeenText
@@ -1689,35 +1718,6 @@ PortraitTexts:
 	dba SaffronGymGuyText
 	db 0
 	dba SaffronGymGuyWinText
-	db 0
-; SeafoamGym
-	dba BlaineAfterBattleText
-	db PORTRAIT_BLAINE
-	dba BlaineFightDoneText
-	db PORTRAIT_BLAINE
-	dba BlaineIntroText
-	db PORTRAIT_BLAINE
-	dba BurglarMortonAfterBattleText
-	db 0
-	dba BurglarMortonSeenText
-	db 0
-	dba BurglarVanceAfterBattleText
-	db 0
-	dba BurglarVanceSeenText
-	db 0
-	dba FirebreatherBlazeAfterBattleText
-	db 0
-	dba FirebreatherBlazeSeenText
-	db 0
-	dba FirebreatherScorchAfterBattleText
-	db 0
-	dba FirebreatherScorchSeenText
-	db 0
-	dba ReceivedVolcanoBadgeText
-	db 0
-	dba SeafoamGymGuyWinText
-	db 0
-	dba SeafoamGymGuyWinText2
 	db 0
 ; SilverCaveRoom3
 	dba Red.Text1
