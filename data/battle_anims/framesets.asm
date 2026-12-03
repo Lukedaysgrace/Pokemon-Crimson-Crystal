@@ -422,6 +422,9 @@ BattleAnimFrameData:
 	dw .Frameset_TwinBeamGlow ; BATTLEANIMFRAMESET_TWIN_BEAM_GLOW
 	dw .Frameset_TwinBeamOrbFull ; BATTLEANIMFRAMESET_TWIN_BEAM_ORB_FULL
 	dw .Frameset_TwinBeamOrbHalf ; BATTLEANIMFRAMESET_TWIN_BEAM_ORB_HALF
+	dw .Frameset_SpikeShieldNNE ; BATTLEANIMFRAMESET_SPIKE_SHIELD_NNE
+	dw .Frameset_SpikeShieldNE ; BATTLEANIMFRAMESET_SPIKE_SHIELD_NE
+	dw .Frameset_SpikeShieldE ; BATTLEANIMFRAMESET_SPIKE_SHIELD_E
 
 
 .Frameset_00:
@@ -2747,3 +2750,15 @@ BattleAnimFrameData:
 	oamframe BATTLEANIMOAMSET_54, 4
 	oamframe BATTLEANIMOAMSET_55, 3
 	oamrestart
+
+.Frameset_SpikeShieldNNE:
+	oamframe BATTLEANIMOAMSET_21, 8
+	oamendanim
+
+.Frameset_SpikeShieldNE:
+	oamframe BATTLEANIMOAMSET_9A, 8
+	oamendanim
+
+.Frameset_SpikeShieldE:
+	oamframe BATTLEANIMOAMSET_7F, 8, OAM_Y_FLIP
+	oamendanim

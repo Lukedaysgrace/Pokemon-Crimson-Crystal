@@ -239,16 +239,6 @@ TilesetSeafoamAnim:
 	dw vTiles2 tile $42, AnimateCaveLavaTileOffset
 	dw NULL,  DoneTileAnimation
 
-TilesetVolcanoGymAnim:
-; The lava lake bubbles with the cave lava frames (tiles $41/$42).
-	dw vTiles2 tile $41, AnimateCaveLavaTile
-	dw vTiles2 tile $42, AnimateCaveLavaTileOffset
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  DoneTileAnimation
-
 TilesetAzaleaGymAnim:
 ; Bugsy's flowers sway like the ones outdoors (tile $03).
 	dw NULL,  WaitTileAnimation
@@ -272,9 +262,11 @@ TilesetEcruteakGymAnim:
 	dw NULL,  DoneTileAnimation
 
 TilesetBlackthornGymAnim:
-; Clair's lava: the bubbling tiles, spaced out over calm lava, use eight
-; slots ($41-$48), each on its own phase so they never pulse in step
-; (tools/gym_themes/build.py places them, with random flips).
+TilesetVolcanoGymAnim:
+; Clair's and Blaine's lava: the bubbling tiles, spaced out over calm lava,
+; use eight slots ($41-$48), each with its own slow bubble pattern so they
+; never pulse in step (tools/gym_themes/build.py and tools/volcano_gym/build.py
+; place them, with random flips).
 	dw vTiles2 tile $41, AnimateDragonLava0
 	dw vTiles2 tile $42, AnimateDragonLava1
 	dw vTiles2 tile $43, AnimateDragonLava2
@@ -966,6 +958,7 @@ LavaBubbleFrames:
 	INCBIN "gfx/tilesets/lava/2.2bpp"
 	INCBIN "gfx/tilesets/lava/3.2bpp"
 	INCBIN "gfx/tilesets/lava/4.2bpp"
+	INCBIN "gfx/tilesets/lava/calm.2bpp" ; frame 4: still lava (AnimateDragonLava only)
 
 AnimateCaveLavaTile:
 ; Animate cave tile $41 with the existing lava frames.
@@ -1074,8 +1067,10 @@ AnimateDragonLava7:
 	; fallthrough
 
 AnimateDragonLava:
-; Write lava frame ((VBlank counter / speed) + phase) & 3 to the tile at de.
-; Phases 0-3 change frame every 8 VBlanks, phases 4-7 every 16.
+; Write slot a's lava frame to the tile at de.  Each slot plays its own
+; 16-step pattern (DragonLavaPatterns), one step every 16 VBlanks, so a
+; bubble swells, pops and settles about once every four seconds and the
+; lava lies still in between.
 	ld [wTileAnimBuffer + 2], a
 	ld a, e
 	ld [wTileAnimBuffer], a
@@ -1085,20 +1080,17 @@ AnimateDragonLava:
 	ld b, h
 	ld c, l
 	ldh a, [hVBlankCounter]
+	swap a
+	and $f ; step 0-15
 	ld e, a
 	ld a, [wTileAnimBuffer + 2]
-	cp 4
-	ld a, e
-	jr c, .fast
-	rrca
-.fast
-	rrca
-	rrca
-	rrca
-	ld e, a
-	ld a, [wTileAnimBuffer + 2]
+	swap a ; slot * 16
 	add e
-	and %11
+	ld e, a
+	ld d, 0
+	ld hl, DragonLavaPatterns
+	add hl, de
+	ld a, [hl]
 	swap a ; * 16 bytes per frame
 	ld e, a
 	ld d, 0
@@ -1110,6 +1102,18 @@ AnimateDragonLava:
 	ld a, [wTileAnimBuffer + 1]
 	ld h, a
 	jp WriteTile
+
+DragonLavaPatterns:
+; LavaBubbleFrames index per step: 3 a bump forms, 0 the bubble swells,
+; 1 it pops, 2 it settles, 4 still lava.
+	db 3, 0, 1, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 ; slot 0
+	db 4, 4, 4, 4, 4, 4, 4, 3, 0, 1, 2, 4, 4, 4, 4, 4 ; slot 1
+	db 4, 4, 4, 3, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 ; slot 2 (just a ripple)
+	db 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 0, 1, 2, 4 ; slot 3
+	db 4, 4, 4, 4, 4, 3, 0, 1, 2, 4, 4, 4, 4, 4, 4, 4 ; slot 4
+	db 1, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 0 ; slot 5
+	db 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 2, 4, 4, 4, 4, 4 ; slot 6 (just a ripple)
+	db 4, 3, 0, 1, 2, 4, 4, 4, 4, 4, 4, 4, 3, 0, 1, 2 ; slot 7 (bubbles twice)
 
 AnimateTowerPillarTile:
 ; Read from struct at de:

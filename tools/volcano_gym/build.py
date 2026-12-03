@@ -11,10 +11,13 @@ Blaine's platform.
 
 Writes gfx/tilesets/volcano_gym.{png,pal}, data/tilesets/volcano_gym_*,
 maps/CinnabarGym.ablk and a preview in _artifacts/volcano_gym/.
-The lava tiles sit in slots $41/$42 so TilesetVolcanoGymAnim can bubble them
-with the cave lava frames (engine/tilesets/tileset_anims.asm).
+The lava lies mostly still; a few widely spaced tiles, picked at random and
+randomly flipped, bubble in the eight slots $41-$48 that TilesetVolcanoGymAnim
+(shared with Clair's gym) runs, each slot on its own slow pattern
+(AnimateDragonLava, engine/tilesets/tileset_anims.asm).
 """
 
+import importlib.util
 import random
 import sys
 from pathlib import Path
@@ -26,7 +29,17 @@ from kit import (ROOT, Canvas, TileStore, TILE_SLOTS, encode_room,  # noqa: E402
 OUT = ROOT / '_artifacts/volcano_gym'
 CAVE = load_png_tiles(ROOT / 'gfx/tilesets/cave.png')
 LAVA = [load_png_tiles(ROOT / f'gfx/tilesets/lava/{i}.png')[0] for i in range(1, 5)]
-LAVA_SLOTS = (0x41, 0x42)
+
+# Clair's gym builder holds the calm lava art and the eight bubbling-slot marker
+# tiles (each distinct under every flip; the animation overwrites them in game).
+_spec = importlib.util.spec_from_file_location(
+    'gym_themes_build', Path(__file__).resolve().parents[1] / 'gym_themes/build.py')
+_gym_themes = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_gym_themes)
+CALM_LAVA = _gym_themes.CALM_LAVA
+LAVA_MARKERS = _gym_themes.LAVA_MARKERS
+LAVA_SLOTS = _gym_themes.LAVA_PHASE_SLOTS       # $41-$48
+BUBBLE_SPACING = 3      # at least two still tiles between any two bubbles
 
 # Each ring's palette: c0 highlight, c1 ground, c2 rock, c3 outline.
 # The rings darken and redden as they sink toward the lava.
@@ -127,6 +140,7 @@ class Gym:
             assert len(r) == self.ws, (len(r), r)
         self.cv = Canvas(self.ws, self.hs)
         self.rng = random.Random(7)
+        self.bubbles = self.place_bubbles()
 
     def at(self, x, y):
         if 0 <= x < self.ws and 0 <= y < self.hs:
@@ -175,8 +189,12 @@ class Gym:
             land[name] = not self.is_lava_tile(tx + dx, ty + dy)
         pal = PALETTES[4]
         if not any(land.values()):
-            frame = LAVA[0] if (tx + ty) % 2 == 0 else LAVA[1]
-            paint_tile(self.cv, tx * 8, ty * 8, frame, pal)
+            r = random.Random(tx * 131 + ty * 977)
+            if (tx, ty) in self.bubbles:
+                frame = LAVA_MARKERS[self.bubbles[(tx, ty)]]
+            else:
+                frame = CALM_LAVA[r.randrange(len(CALM_LAVA))]
+            paint_tile(self.cv, tx * 8, ty * 8, frame, pal, xflip=r.random() < .5, yflip=r.random() < .5)
             return
         # static molten base
         base = [[2] * 8 for _ in range(8)]
@@ -199,6 +217,38 @@ class Gym:
             if land[name]:
                 crust([(cx, cy, 3), (cx + 1, cy, 3), (cx, cy + 1, 3), (cx + 1, cy + 1, 3)])
         paint_tile(self.cv, tx * 8, ty * 8, base, pal)
+
+    def place_bubbles(self):
+        """Scatter the bubbling tiles over the open lava: random spots, kept well
+        apart, and no two neighbours sharing a slot (so none pulse together)."""
+        open_lava = [(tx, ty) for ty in range(self.hs * 2) for tx in range(self.ws * 2)
+                     if all(self.is_lava_tile(tx + dx, ty + dy)
+                            for dx in (-1, 0, 1) for dy in (-1, 0, 1))]
+        if not open_lava:
+            return {}
+        # The moat round the dais is narrow, so try a few random scatterings and
+        # keep the one that fits the most bubbles.
+        best = None
+        for seed in range(200):
+            r = random.Random(seed)
+            cand = open_lava[:]
+            r.shuffle(cand)
+            picked = []
+            for t in cand:
+                if all(max(abs(t[0] - b[0]), abs(t[1] - b[1])) >= BUBBLE_SPACING for b in picked):
+                    picked.append(t)
+            if best is None or len(picked) > len(best[1]):
+                best = (r, picked)
+        r, picked = best
+        if len(picked) < 5:
+            raise SystemExit(f'volcano gym: only room for {len(picked)} bubbling lava tiles')
+        slots = {}
+        order = list(range(len(LAVA_SLOTS)))
+        for i, t in enumerate(picked):
+            if i % len(order) == 0:
+                r.shuffle(order)
+            slots[t] = order[i % len(order)]
+        return slots
 
     def is_lava_tile(self, tx, ty):
         return self.at(tx // 2, ty // 2) == '~'
@@ -262,8 +312,7 @@ class Gym:
 def main():
     gym = Gym(ROWS)
     cv = gym.build()
-    seeded = {LAVA_SLOTS[0]: tuple(tuple(r) for r in LAVA[0]),
-              LAVA_SLOTS[1]: tuple(tuple(r) for r in LAVA[1])}
+    seeded = {slot: tuple(tuple(r) for r in t) for slot, t in zip(LAVA_SLOTS, LAVA_MARKERS)}
     store = TileStore(seeded, TILE_SLOTS)
     # Block 0 is the map border: solid cavern wall.
     border = Canvas(2, 2)
@@ -280,8 +329,9 @@ def main():
     (ROOT / 'maps/CinnabarGym.ablk').write_bytes(blk)
     cv.save_preview(OUT / 'CinnabarGym.png', scale=3)
     cv.save_preview(OUT / 'CinnabarGym_collision.png', scale=3, grid=True)
+    # Slots without a bubble stay reserved anyway: the animation writes all eight.
     print(f'{len(store.slots)} tiles (max slot ${max(store.slots):02x}), {len(blocks)} blocks, '
-          f'map {gym.ws // 2}x{gym.hs // 2} blocks')
+          f'map {gym.ws // 2}x{gym.hs // 2} blocks, {len(gym.bubbles)} bubbling lava tiles')
 
 
 if __name__ == '__main__':
