@@ -1,0 +1,2033 @@
+Crystal Clear Standard v2.5.8 follower system
+Targeted SM83 disassembly. Fields are bank:address, opcode bytes, instruction.
+Section names and comments describe observed or statically identified behavior.
+SHA-256 70bea2838ab5d1d1c13f5fedd993278b4143bf73f21da0ab68aad6a30c8c33a1
+
+Party menu follower callback  09:4298 to 09:42A6 (exclusive)
+  The menu callback far-calls the party follower selection handler at 7D:40A2.
+09:4298  fae4d9 ld a, [$d9e4]
+09:429b  a7     and a
+09:429c  20f8   jr nz, $4296
+09:429e  3e7d   ld a, $7d
+09:42a0  21a240 ld hl, $40a2
+09:42a3  cf     rst $08
+09:42a4  af     xor a
+09:42a5  c9     ret
+
+Select or dismiss a party follower  7D:40A2 to 7D:4101 (exclusive)
+  $CFA9 is the menu slot selection and $DCD7 is the party count. Active state is one-based.
+7d:40a2  21a9cf ld hl, $cfa9
+7d:40a5  fad7dc ld a, [$dcd7]
+7d:40a8  be     cp [hl]
+7d:40a9  384a   jr c, $40f5
+7d:40ab  fa03da ld a, [$da03]
+7d:40ae  a7     and a
+7d:40af  280a   jr z, $40bb
+7d:40b1  cd8a40 call $408a
+7d:40b4  fa04da ld a, [$da04]
+7d:40b7  3c     inc a
+7d:40b8  be     cp [hl]
+7d:40b9  283a   jr z, $40f5
+7d:40bb  faa9cf ld a, [$cfa9]
+7d:40be  3d     dec a
+7d:40bf  ea04da ld [$da04], a
+7d:40c2  cdaa42 call $42aa
+7d:40c5  3803   jr c, $40ca
+7d:40c7  cda242 call $42a2
+7d:40ca  cd2f44 call $442f
+7d:40cd  3808   jr c, $40d7
+7d:40cf  112900 ld de, $0029
+7d:40d2  cd523d call $3d52
+7d:40d5  1806   jr $40dd
+7d:40d7  110300 ld de, $0003
+7d:40da  cd523d call $3d52
+7d:40dd  3e14   ld a, $14
+7d:40df  213642 ld hl, $4236
+7d:40e2  cf     rst $08
+7d:40e3  fa03da ld a, [$da03]
+7d:40e6  a7     and a
+7d:40e7  ca8240 jp z, $4082
+7d:40ea  fe07   cp $07
+7d:40ec  d28240 jp nc, $4082
+7d:40ef  cd8240 call $4082
+7d:40f2  c31f40 jp $401f
+7d:40f5  11c300 ld de, $00c3
+7d:40f8  cd523d call $3d52
+7d:40fb  af     xor a
+7d:40fc  ea03da ld [$da03], a
+7d:40ff  18dc   jr $40dd
+
+Decode selected party index  7D:408A to 7D:40A2 (exclusive)
+7d:408a  fa03da ld a, [$da03]
+7d:408d  a7     and a
+7d:408e  280d   jr z, $409d
+7d:4090  fe07   cp $07
+7d:4092  d49a40 call nc, $409a
+7d:4095  3d     dec a
+7d:4096  ea04da ld [$da04], a
+7d:4099  c9     ret
+7d:409a  d606   sub $06
+7d:409c  c9     ret
+7d:409d  af     xor a
+7d:409e  ea04da ld [$da04], a
+7d:40a1  c9     ret
+
+Release and place selected Pokémon  7D:401F to 7D:407E (exclusive)
+7d:401f  af     xor a
+7d:4020  eaddc2 ld [$c2dd], a
+7d:4023  fa03da ld a, [$da03]
+7d:4026  a7     and a
+7d:4027  c8     ret z
+7d:4028  fa5dd9 ld a, [$d95d]
+7d:402b  fe00   cp $00
+7d:402d  c0     ret nz
+7d:402e  fa07da ld a, [$da07]
+7d:4031  a7     and a
+7d:4032  c0     ret nz
+7d:4033  fa04da ld a, [$da04]
+7d:4036  f5     push af
+7d:4037  cd8a40 call $408a
+7d:403a  cdca42 call $42ca
+7d:403d  383d   jr c, $407c
+7d:403f  cda242 call $42a2
+7d:4042  3e02   ld a, $02
+7d:4044  21c040 ld hl, $40c0
+7d:4047  cf     rst $08
+7d:4048  f1     pop af
+7d:4049  fefa   cp $fa
+7d:404b  2808   jr z, $4055
+7d:404d  fefb   cp $fb
+7d:404f  cc7e40 call z, $407e
+7d:4052  cd734c call $4c73
+7d:4055  f5     push af
+7d:4056  3e09   ld a, $09
+7d:4058  21f345 ld hl, $45f3
+7d:405b  cf     rst $08
+7d:405c  3e02   ld a, $02
+7d:405e  21cd41 ld hl, $41cd
+7d:4061  cf     rst $08
+7d:4062  3e7f   ld a, $7f
+7d:4064  21434d ld hl, $4d43
+7d:4067  cf     rst $08
+7d:4068  cd0849 call $4908
+7d:406b  cdf649 call $49f6
+7d:406e  f1     pop af
+7d:406f  fef2   cp $f2
+7d:4071  2003   jr nz, $4076
+7d:4073  cd0943 call $4309
+7d:4076  3e01   ld a, $01
+7d:4078  eaddc2 ld [$c2dd], a
+7d:407b  c9     ret
+7d:407c  f1     pop af
+7d:407d  c9     ret
+
+Validate active follower state  7D:42A2 to 7D:42F5 (exclusive)
+  The in-ball state preserves the slot by adding six. This layout assumes a six-slot party.
+7d:42a2  fa04da ld a, [$da04]
+7d:42a5  3c     inc a
+7d:42a6  ea03da ld [$da03], a
+7d:42a9  c9     ret
+7d:42aa  fa5dd9 ld a, [$d95d]
+7d:42ad  fe00   cp $00
+7d:42af  2011   jr nz, $42c2
+7d:42b1  af     xor a
+7d:42b2  ea06da ld [$da06], a
+7d:42b5  fa07da ld a, [$da07]
+7d:42b8  a7     and a
+7d:42b9  2007   jr nz, $42c2
+7d:42bb  cdca42 call $42ca
+7d:42be  3808   jr c, $42c8
+7d:42c0  af     xor a
+7d:42c1  c9     ret
+7d:42c2  cda242 call $42a2
+7d:42c5  cde742 call $42e7
+7d:42c8  37     scf
+7d:42c9  c9     ret
+7d:42ca  fa04da ld a, [$da04]
+7d:42cd  21dfdc ld hl, $dcdf
+7d:42d0  cd6d3a call $3a6d
+7d:42d3  44     ld b, h
+7d:42d4  4d     ld c, l
+7d:42d5  3e13   ld a, $13
+7d:42d7  21855c ld hl, $5c85
+7d:42da  cf     rst $08
+7d:42db  3802   jr c, $42df
+7d:42dd  af     xor a
+7d:42de  c9     ret
+7d:42df  cda242 call $42a2
+7d:42e2  cde742 call $42e7
+7d:42e5  37     scf
+7d:42e6  c9     ret
+7d:42e7  fa03da ld a, [$da03]
+7d:42ea  a7     and a
+7d:42eb  c8     ret z
+7d:42ec  fe07   cp $07
+7d:42ee  d0     ret nc
+7d:42ef  c606   add a, $06
+7d:42f1  ea03da ld [$da03], a
+7d:42f4  c9     ret
+
+Follower appearance and movement attributes  7D:4329 to 7D:4395 (exclusive)
+7d:4329  fa03da ld a, [$da03]
+7d:432c  a7     and a
+7d:432d  c8     ret z
+7d:432e  fe07   cp $07
+7d:4330  d0     ret nc
+7d:4331  cd8a40 call $408a
+7d:4334  fa04da ld a, [$da04]
+7d:4337  21d8dc ld hl, $dcd8
+7d:433a  010100 ld bc, $0001
+7d:433d  cd4f32 call $324f
+7d:4340  7e     ld a, [hl]
+7d:4341  ea60cf ld [$cf60], a
+7d:4344  cda239 call $39a2
+7d:4347  fa3dd2 ld a, [$d23d]
+7d:434a  57     ld d, a
+7d:434b  fa3ed2 ld a, [$d23e]
+7d:434e  5f     ld e, a
+7d:434f  d5     push de
+7d:4350  3e01   ld a, $01
+7d:4352  cd431a call $1a43
+7d:4355  3831   jr c, $4388
+7d:4357  d1     pop de
+7d:4358  212400 ld hl, $0024
+7d:435b  09     add hl, bc
+7d:435c  72     ld [hl], d
+7d:435d  212500 ld hl, $0025
+7d:4360  09     add hl, bc
+7d:4361  73     ld [hl], e
+7d:4362  c5     push bc
+7d:4363  cd3d49 call $493d
+7d:4366  301d   jr nc, $4385
+7d:4368  3e01   ld a, $01
+7d:436a  c1     pop bc
+7d:436b  212600 ld hl, $0026
+7d:436e  09     add hl, bc
+7d:436f  77     ld [hl], a
+7d:4370  a7     and a
+7d:4371  200b   jr nz, $437e
+7d:4373  211a00 ld hl, $001a
+7d:4376  09     add hl, bc
+7d:4377  77     ld [hl], a
+7d:4378  3e01   ld a, $01
+7d:437a  21eb4a ld hl, $4aeb
+7d:437d  cf     rst $08
+7d:437e  cd9543 call $4395
+7d:4381  3007   jr nc, $438a
+7d:4383  180a   jr $438f
+7d:4385  af     xor a
+7d:4386  18e2   jr $436a
+7d:4388  d1     pop de
+7d:4389  c9     ret
+7d:438a  af     xor a
+7d:438b  ea02da ld [$da02], a
+7d:438e  c9     ret
+7d:438f  3e01   ld a, $01
+7d:4391  ea02da ld [$da02], a
+7d:4394  c9     ret
+
+Store initial coordinates  7D:4C73 to 7D:4C8B (exclusive)
+7d:4c73  cd274d call $4d27
+7d:4c76  3810   jr c, $4c88
+7d:4c78  3e01   ld a, $01
+7d:4c7a  cd371a call $1a37
+7d:4c7d  210300 ld hl, $0003
+7d:4c80  09     add hl, bc
+7d:4c81  72     ld [hl], d
+7d:4c82  210200 ld hl, $0002
+7d:4c85  09     add hl, bc
+7d:4c86  73     ld [hl], e
+7d:4c87  c9     ret
+7d:4c88  3ef2   ld a, $f2
+7d:4c8a  c9     ret
+
+Find a neighboring tile for placement  7D:4D27 to 7D:4D9F (exclusive)
+  At 7D:4D2D the code tests a candidate tile ID. At 7D:4D88 it tests directional permissions. At 7D:4D97 it rejects an occupied candidate.
+7d:4d27  af     xor a
+7d:4d28  47     ld b, a
+7d:4d29  4f     ld c, a
+7d:4d2a  cda34d call $4da3
+7d:4d2d  7e     ld a, [hl]
+7d:4d2e  21644c ld hl, $4c64
+7d:4d31  110100 ld de, $0001
+7d:4d34  c5     push bc
+7d:4d35  cd3232 call $3232
+7d:4d38  c1     pop bc
+7d:4d39  380d   jr c, $4d48
+7d:4d3b  04     inc b
+7d:4d3c  0c     inc c
+7d:4d3d  79     ld a, c
+7d:4d3e  fe04   cp $04
+7d:4d40  2827   jr z, $4d69
+7d:4d42  78     ld a, b
+7d:4d43  cdce4d call $4dce
+7d:4d46  18e5   jr $4d2d
+7d:4d48  78     ld a, b
+7d:4d49  cdce4d call $4dce
+7d:4d4c  7d     ld a, l
+7d:4d4d  d6fa   sub $fa
+7d:4d4f  f5     push af
+7d:4d50  fae6d4 ld a, [$d4e6]
+7d:4d53  57     ld d, a
+7d:4d54  fae7d4 ld a, [$d4e7]
+7d:4d57  5f     ld e, a
+7d:4d58  f1     pop af
+7d:4d59  fe00   cp $00
+7d:4d5b  280e   jr z, $4d6b
+7d:4d5d  fe01   cp $01
+7d:4d5f  2814   jr z, $4d75
+7d:4d61  fe02   cp $02
+7d:4d63  2813   jr z, $4d78
+7d:4d65  fe03   cp $03
+7d:4d67  2812   jr z, $4d7b
+7d:4d69  37     scf
+7d:4d6a  c9     ret
+7d:4d6b  fa04da ld a, [$da04]
+7d:4d6e  fefb   cp $fb
+7d:4d70  28c9   jr z, $4d3b
+7d:4d72  1c     inc e
+7d:4d73  1807   jr $4d7c
+7d:4d75  1d     dec e
+7d:4d76  1804   jr $4d7c
+7d:4d78  15     dec d
+7d:4d79  1801   jr $4d7c
+7d:4d7b  14     inc d
+7d:4d7c  c5     push bc
+7d:4d7d  7d     ld a, l
+7d:4d7e  d6fa   sub $fa
+7d:4d80  0600   ld b, $00
+7d:4d82  4f     ld c, a
+7d:4d83  219f4d ld hl, $4d9f
+7d:4d86  09     add hl, bc
+7d:4d87  4e     ld c, [hl]
+7d:4d88  fafec2 ld a, [$c2fe]
+7d:4d8b  a1     and c
+7d:4d8c  200e   jr nz, $4d9c
+7d:4d8e  af     xor a
+7d:4d8f  e0af   ldh [$af], a
+7d:4d91  3e01   ld a, $01
+7d:4d93  210c7e ld hl, $7e0c
+7d:4d96  cf     rst $08
+7d:4d97  3803   jr c, $4d9c
+7d:4d99  c1     pop bc
+7d:4d9a  af     xor a
+7d:4d9b  c9     ret
+7d:4d9c  c1     pop bc
+7d:4d9d  189c   jr $4d3b
+
+Find an object on a grid square  01:7E0C to 01:7E6F (exclusive)
+01:7e0c  01d6d4 ld bc, $d4d6
+01:7e0f  af     xor a
+01:7e10  e0b0   ldh [$b0], a
+01:7e12  cdb61b call $1bb6
+01:7e15  2847   jr z, $7e5e
+01:7e17  210400 ld hl, $0004
+01:7e1a  09     add hl, bc
+01:7e1b  cb7e   bit 7, [hl]
+01:7e1d  203f   jr nz, $7e5e
+01:7e1f  210600 ld hl, $0006
+01:7e22  09     add hl, bc
+01:7e23  cb7e   bit 7, [hl]
+01:7e25  2807   jr z, $7e2e
+01:7e27  cdde7e call $7ede
+01:7e2a  301a   jr nc, $7e46
+01:7e2c  1810   jr $7e3e
+01:7e2e  211000 ld hl, $0010
+01:7e31  09     add hl, bc
+01:7e32  7e     ld a, [hl]
+01:7e33  ba     cp d
+01:7e34  2010   jr nz, $7e46
+01:7e36  211100 ld hl, $0011
+01:7e39  09     add hl, bc
+01:7e3a  7e     ld a, [hl]
+01:7e3b  bb     cp e
+01:7e3c  2008   jr nz, $7e46
+01:7e3e  f0af   ldh a, [$af]
+01:7e40  6f     ld l, a
+01:7e41  f0b0   ldh a, [$b0]
+01:7e43  bd     cp l
+01:7e44  2027   jr nz, $7e6d
+01:7e46  211200 ld hl, $0012
+01:7e49  09     add hl, bc
+01:7e4a  7e     ld a, [hl]
+01:7e4b  ba     cp d
+01:7e4c  2010   jr nz, $7e5e
+01:7e4e  211300 ld hl, $0013
+01:7e51  09     add hl, bc
+01:7e52  7e     ld a, [hl]
+01:7e53  bb     cp e
+01:7e54  2008   jr nz, $7e5e
+01:7e56  f0af   ldh a, [$af]
+01:7e58  6f     ld l, a
+01:7e59  f0b0   ldh a, [$b0]
+01:7e5b  bd     cp l
+01:7e5c  200f   jr nz, $7e6d
+01:7e5e  212800 ld hl, $0028
+01:7e61  09     add hl, bc
+01:7e62  44     ld b, h
+01:7e63  4d     ld c, l
+01:7e64  f0b0   ldh a, [$b0]
+01:7e66  3c     inc a
+01:7e67  fe0d   cp $0d
+01:7e69  20a5   jr nz, $7e10
+01:7e6b  a7     and a
+01:7e6c  c9     ret
+01:7e6d  37     scf
+01:7e6e  c9     ret
+
+Player footstep eligibility  20:416B to 20:41D9 (exclusive)
+20:416b  fa5dd9 ld a, [$d95d]
+20:416e  fe04   cp $04
+20:4170  2867   jr z, $41d9
+20:4172  fe08   cp $08
+20:4174  2863   jr z, $41d9
+20:4176  cdc043 call $43c0
+20:4179  385c   jr c, $41d7
+20:417b  cd5a43 call $435a
+20:417e  a7     and a
+20:417f  2856   jr z, $41d7
+20:4181  fe02   cp $02
+20:4183  2852   jr z, $41d7
+20:4185  fae4d4 ld a, [$d4e4]
+20:4188  cd111a call $1a11
+20:418b  3043   jr nc, $41d0
+20:418d  fad1cf ld a, [$cfd1]
+20:4190  e608   and $08
+20:4192  2008   jr nz, $419c
+20:4194  cdf543 call $43f5
+20:4197  2829   jr z, $41c2
+20:4199  c3a841 jp $41a8
+20:419c  21f5db ld hl, $dbf5
+20:419f  cb56   bit 2, [hl]
+20:41a1  2005   jr nz, $41a8
+20:41a3  cdf543 call $43f5
+20:41a6  201a   jr nz, $41c2
+20:41a8  cdec43 call $43ec
+20:41ab  201c   jr nz, $41c9
+20:41ad  21f5db ld hl, $dbf5
+20:41b0  cb56   bit 2, [hl]
+20:41b2  280e   jr z, $41c2
+20:41b4  fa43d0 ld a, [$d043]
+20:41b7  fe00   cp $00
+20:41b9  2807   jr z, $41c2
+20:41bb  3e01   ld a, $01
+20:41bd  cd7842 call $4278
+20:41c0  37     scf
+20:41c1  c9     ret
+20:41c2  3e02   ld a, $02
+20:41c4  cd7842 call $4278
+20:41c7  37     scf
+20:41c8  c9     ret
+20:41c9  3e01   ld a, $01
+20:41cb  cd7842 call $4278
+20:41ce  37     scf
+20:41cf  c9     ret
+20:41d0  3e04   ld a, $04
+20:41d2  cd7842 call $4278
+20:41d5  37     scf
+20:41d6  c9     ret
+20:41d7  af     xor a
+20:41d8  c9     ret
+
+Player destination including follower pass-through  20:435A to 20:43C0 (exclusive)
+  20:4380 compares the found object movement type with $1A. The equal branch allows the player step.
+20:435a  3e00   ld a, $00
+20:435c  e0af   ldh [$af], a
+20:435e  fae6d4 ld a, [$d4e6]
+20:4361  57     ld d, a
+20:4362  fa45d0 ld a, [$d045]
+20:4365  82     add a, d
+20:4366  57     ld d, a
+20:4367  fae7d4 ld a, [$d4e7]
+20:436a  5f     ld e, a
+20:436b  fa46d0 ld a, [$d046]
+20:436e  83     add a, e
+20:436f  5f     ld e, a
+20:4370  01d6d4 ld bc, $d4d6
+20:4373  3e01   ld a, $01
+20:4375  210c7e ld hl, $7e0c
+20:4378  cf     rst $08
+20:4379  3010   jr nc, $438b
+20:437b  210300 ld hl, $0003
+20:437e  09     add hl, bc
+20:437f  7e     ld a, [hl]
+20:4380  fe1a   cp $1a
+20:4382  2807   jr z, $438b
+20:4384  cd9143 call $4391
+20:4387  3805   jr c, $438e
+20:4389  af     xor a
+20:438a  c9     ret
+20:438b  3e01   ld a, $01
+20:438d  c9     ret
+20:438e  3e02   ld a, $02
+20:4390  c9     ret
+20:4391  21f5db ld hl, $dbf5
+20:4394  cb46   bit 0, [hl]
+20:4396  2826   jr z, $43be
+20:4398  210700 ld hl, $0007
+20:439b  09     add hl, bc
+20:439c  7e     ld a, [hl]
+20:439d  feff   cp $ff
+20:439f  201d   jr nz, $43be
+20:43a1  210600 ld hl, $0006
+20:43a4  09     add hl, bc
+20:43a5  cb76   bit 6, [hl]
+20:43a7  2815   jr z, $43be
+20:43a9  210500 ld hl, $0005
+20:43ac  09     add hl, bc
+20:43ad  cbd6   set 2, [hl]
+20:43af  fa43d0 ld a, [$d043]
+20:43b2  57     ld d, a
+20:43b3  212000 ld hl, $0020
+20:43b6  09     add hl, bc
+20:43b7  7e     ld a, [hl]
+20:43b8  e6fc   and $fc
+20:43ba  b2     or d
+20:43bb  77     ld [hl], a
+20:43bc  37     scf
+20:43bd  c9     ret
+20:43be  af     xor a
+20:43bf  c9     ret
+
+Player terrain checks on foot and on water  20:43C0 to 20:43EC (exclusive)
+20:43c0  fafec2 ld a, [$c2fe]
+20:43c3  57     ld d, a
+20:43c4  fa44d0 ld a, [$d044]
+20:43c7  a2     and d
+20:43c8  200a   jr nz, $43d4
+20:43ca  fa47d0 ld a, [$d047]
+20:43cd  cd0244 call $4402
+20:43d0  3802   jr c, $43d4
+20:43d2  af     xor a
+20:43d3  c9     ret
+20:43d4  37     scf
+20:43d5  c9     ret
+20:43d6  fafec2 ld a, [$c2fe]
+20:43d9  57     ld d, a
+20:43da  fa44d0 ld a, [$d044]
+20:43dd  a2     and d
+20:43de  200a   jr nz, $43ea
+20:43e0  fa47d0 ld a, [$d047]
+20:43e3  cd0944 call $4409
+20:43e6  3802   jr c, $43ea
+20:43e8  a7     and a
+20:43e9  c9     ret
+20:43ea  37     scf
+20:43eb  c9     ret
+
+Follower movement handler and special tile branches  01:4DCC to 01:500A (exclusive)
+  The main walking entry is 01:4DEA. Its ordinary-step branch at 01:4EDF uses the direction picked from leader/follower coordinates and the leader movement speed bits.
+01:4dcc  210e00 ld hl, $000e
+01:4dcf  09     add hl, bc
+01:4dd0  7e     ld a, [hl]
+01:4dd1  fe71   cp $71
+01:4dd3  280a   jr z, $4ddf
+01:4dd5  fe7b   cp $7b
+01:4dd7  2806   jr z, $4ddf
+01:4dd9  fe7a   cp $7a
+01:4ddb  2802   jr z, $4ddf
+01:4ddd  af     xor a
+01:4dde  c9     ret
+01:4ddf  210400 ld hl, $0004
+01:4de2  09     add hl, bc
+01:4de3  cbc6   set 0, [hl]
+01:4de5  cddf5f call $5fdf
+01:4de8  37     scf
+01:4de9  c9     ret
+01:4dea  cdcc4d call $4dcc
+01:4ded  d8     ret c
+01:4dee  211000 ld hl, $0010
+01:4df1  09     add hl, bc
+01:4df2  56     ld d, [hl]
+01:4df3  211100 ld hl, $0011
+01:4df6  09     add hl, bc
+01:4df7  5e     ld e, [hl]
+01:4df8  cd944d call $4d94
+01:4dfb  212000 ld hl, $0020
+01:4dfe  09     add hl, bc
+01:4dff  7e     ld a, [hl]
+01:4e00  c5     push bc
+01:4e01  cdaa1b call $1baa
+01:4e04  211200 ld hl, $0012
+01:4e07  09     add hl, bc
+01:4e08  7e     ld a, [hl]
+01:4e09  ba     cp d
+01:4e0a  280a   jr z, $4e16
+01:4e0c  3804   jr c, $4e12
+01:4e0e  3e03   ld a, $03
+01:4e10  1818   jr $4e2a
+01:4e12  3e02   ld a, $02
+01:4e14  1814   jr $4e2a
+01:4e16  211300 ld hl, $0013
+01:4e19  09     add hl, bc
+01:4e1a  7e     ld a, [hl]
+01:4e1b  bb     cp e
+01:4e1c  280a   jr z, $4e28
+01:4e1e  3804   jr c, $4e24
+01:4e20  3e00   ld a, $00
+01:4e22  1806   jr $4e2a
+01:4e24  3e01   ld a, $01
+01:4e26  1802   jr $4e2a
+01:4e28  3eff   ld a, $ff
+01:4e2a  57     ld d, a
+01:4e2b  c1     pop bc
+01:4e2c  cde24e call $4ee2
+01:4e2f  cdf74e call $4ef7
+01:4e32  d8     ret c
+01:4e33  7a     ld a, d
+01:4e34  feff   cp $ff
+01:4e36  200f   jr nz, $4e47
+01:4e38  c5     push bc
+01:4e39  01d6d4 ld bc, $d4d6
+01:4e3c  210800 ld hl, $0008
+01:4e3f  09     add hl, bc
+01:4e40  7e     ld a, [hl]
+01:4e41  c1     pop bc
+01:4e42  210800 ld hl, $0008
+01:4e45  09     add hl, bc
+01:4e46  77     ld [hl], a
+01:4e47  210e00 ld hl, $000e
+01:4e4a  09     add hl, bc
+01:4e4b  7e     ld a, [hl]
+01:4e4c  fe23   cp $23
+01:4e4e  2809   jr z, $4e59
+01:4e50  fe2b   cp $2b
+01:4e52  2805   jr z, $4e59
+01:4e54  cd0f50 call $500f
+01:4e57  1836   jr $4e8f
+01:4e59  212600 ld hl, $0026
+01:4e5c  09     add hl, bc
+01:4e5d  7e     ld a, [hl]
+01:4e5e  a7     and a
+01:4e5f  201e   jr nz, $4e7f
+01:4e61  212400 ld hl, $0024
+01:4e64  09     add hl, bc
+01:4e65  7e     ld a, [hl]
+01:4e66  fe19   cp $19
+01:4e68  281e   jr z, $4e88
+01:4e6a  23     inc hl
+01:4e6b  7e     ld a, [hl]
+01:4e6c  fe19   cp $19
+01:4e6e  2818   jr z, $4e88
+01:4e70  210400 ld hl, $0004
+01:4e73  09     add hl, bc
+01:4e74  cbde   set 3, [hl]
+01:4e76  212700 ld hl, $0027
+01:4e79  09     add hl, bc
+01:4e7a  3e07   ld a, $07
+01:4e7c  77     ld [hl], a
+01:4e7d  1816   jr $4e95
+01:4e7f  212700 ld hl, $0027
+01:4e82  09     add hl, bc
+01:4e83  3e09   ld a, $09
+01:4e85  77     ld [hl], a
+01:4e86  1807   jr $4e8f
+01:4e88  212700 ld hl, $0027
+01:4e8b  09     add hl, bc
+01:4e8c  3e08   ld a, $08
+01:4e8e  77     ld [hl], a
+01:4e8f  210400 ld hl, $0004
+01:4e92  09     add hl, bc
+01:4e93  cb9e   res 3, [hl]
+01:4e95  210900 ld hl, $0009
+01:4e98  09     add hl, bc
+01:4e99  7e     ld a, [hl]
+01:4e9a  fe01   cp $01
+01:4e9c  2018   jr nz, $4eb6
+01:4e9e  7a     ld a, d
+01:4e9f  feff   cp $ff
+01:4ea1  2807   jr z, $4eaa
+01:4ea3  07     rlca
+01:4ea4  07     rlca
+01:4ea5  210800 ld hl, $0008
+01:4ea8  09     add hl, bc
+01:4ea9  77     ld [hl], a
+01:4eaa  210700 ld hl, $0007
+01:4ead  09     add hl, bc
+01:4eae  7e     ld a, [hl]
+01:4eaf  feff   cp $ff
+01:4eb1  2803   jr z, $4eb6
+01:4eb3  3eff   ld a, $ff
+01:4eb5  77     ld [hl], a
+01:4eb6  212300 ld hl, $0023
+01:4eb9  09     add hl, bc
+01:4eba  7e     ld a, [hl]
+01:4ebb  fe01   cp $01
+01:4ebd  ca634f jp z, $4f63
+01:4ec0  c5     push bc
+01:4ec1  01d6d4 ld bc, $d4d6
+01:4ec4  210900 ld hl, $0009
+01:4ec7  09     add hl, bc
+01:4ec8  7e     ld a, [hl]
+01:4ec9  fe09   cp $09
+01:4ecb  2865   jr z, $4f32
+01:4ecd  7a     ld a, d
+01:4ece  feff   cp $ff
+01:4ed0  285e   jr z, $4f30
+01:4ed2  210700 ld hl, $0007
+01:4ed5  09     add hl, bc
+01:4ed6  7e     ld a, [hl]
+01:4ed7  feff   cp $ff
+01:4ed9  2855   jr z, $4f30
+01:4edb  e60c   and $0c
+01:4edd  b2     or d
+01:4ede  c1     pop bc
+01:4edf  c3dd60 jp $60dd
+01:4ee2  c5     push bc
+01:4ee3  01d6d4 ld bc, $d4d6
+01:4ee6  210700 ld hl, $0007
+01:4ee9  09     add hl, bc
+01:4eea  7e     ld a, [hl]
+01:4eeb  feff   cp $ff
+01:4eed  2841   jr z, $4f30
+01:4eef  c1     pop bc
+01:4ef0  212200 ld hl, $0022
+01:4ef3  09     add hl, bc
+01:4ef4  3600   ld [hl], $00
+01:4ef6  c9     ret
+01:4ef7  212200 ld hl, $0022
+01:4efa  09     add hl, bc
+01:4efb  7e     ld a, [hl]
+01:4efc  feff   cp $ff
+01:4efe  2809   jr z, $4f09
+01:4f00  212200 ld hl, $0022
+01:4f03  09     add hl, bc
+01:4f04  7e     ld a, [hl]
+01:4f05  3c     inc a
+01:4f06  77     ld [hl], a
+01:4f07  af     xor a
+01:4f08  c9     ret
+01:4f09  f09b   ldh a, [$9b]
+01:4f0b  a7     and a
+01:4f0c  2809   jr z, $4f17
+01:4f0e  fe7f   cp $7f
+01:4f10  2805   jr z, $4f17
+01:4f12  cd0a50 call $500a
+01:4f15  37     scf
+01:4f16  c9     ret
+01:4f17  cd0a50 call $500a
+01:4f1a  d8     ret c
+01:4f1b  cddd30 call $30dd
+01:4f1e  f0e1   ldh a, [$e1]
+01:4f20  e60c   and $0c
+01:4f22  210800 ld hl, $0008
+01:4f25  09     add hl, bc
+01:4f26  77     ld [hl], a
+01:4f27  212700 ld hl, $0027
+01:4f2a  09     add hl, bc
+01:4f2b  3e01   ld a, $01
+01:4f2d  77     ld [hl], a
+01:4f2e  37     scf
+01:4f2f  c9     ret
+01:4f30  c1     pop bc
+01:4f31  c9     ret
+01:4f32  c1     pop bc
+01:4f33  3e01   ld a, $01
+01:4f35  212300 ld hl, $0023
+01:4f38  09     add hl, bc
+01:4f39  77     ld [hl], a
+01:4f3a  7a     ld a, d
+01:4f3b  feff   cp $ff
+01:4f3d  ca554f jp z, $4f55
+01:4f40  fe02   cp $02
+01:4f42  cad55f jp z, $5fd5
+01:4f45  fe03   cp $03
+01:4f47  cada5f jp z, $5fda
+01:4f4a  fe01   cp $01
+01:4f4c  cad05f jp z, $5fd0
+01:4f4f  fe00   cp $00
+01:4f51  cacb5f jp z, $5fcb
+01:4f54  c9     ret
+01:4f55  3e0f   ld a, $0f
+01:4f57  210a00 ld hl, $000a
+01:4f5a  09     add hl, bc
+01:4f5b  77     ld [hl], a
+01:4f5c  210900 ld hl, $0009
+01:4f5f  09     add hl, bc
+01:4f60  3603   ld [hl], $03
+01:4f62  c9     ret
+01:4f63  c5     push bc
+01:4f64  01d6d4 ld bc, $d4d6
+01:4f67  210900 ld hl, $0009
+01:4f6a  09     add hl, bc
+01:4f6b  7e     ld a, [hl]
+01:4f6c  fe01   cp $01
+01:4f6e  28c0   jr z, $4f30
+01:4f70  fe0b   cp $0b
+01:4f72  28bc   jr z, $4f30
+01:4f74  fe0a   cp $0a
+01:4f76  28b8   jr z, $4f30
+01:4f78  c1     pop bc
+01:4f79  fe09   cp $09
+01:4f7b  281c   jr z, $4f99
+01:4f7d  af     xor a
+01:4f7e  212300 ld hl, $0023
+01:4f81  09     add hl, bc
+01:4f82  77     ld [hl], a
+01:4f83  212700 ld hl, $0027
+01:4f86  09     add hl, bc
+01:4f87  3e04   ld a, $04
+01:4f89  77     ld [hl], a
+01:4f8a  c5     push bc
+01:4f8b  01d6d4 ld bc, $d4d6
+01:4f8e  210700 ld hl, $0007
+01:4f91  09     add hl, bc
+01:4f92  7e     ld a, [hl]
+01:4f93  fe08   cp $08
+01:4f95  3017   jr nc, $4fae
+01:4f97  180a   jr $4fa3
+01:4f99  210800 ld hl, $0008
+01:4f9c  09     add hl, bc
+01:4f9d  7e     ld a, [hl]
+01:4f9e  cdbd4f call $4fbd
+01:4fa1  1814   jr $4fb7
+01:4fa3  c1     pop bc
+01:4fa4  210800 ld hl, $0008
+01:4fa7  09     add hl, bc
+01:4fa8  7e     ld a, [hl]
+01:4fa9  cdd24f call $4fd2
+01:4fac  1809   jr $4fb7
+01:4fae  c1     pop bc
+01:4faf  210800 ld hl, $0008
+01:4fb2  09     add hl, bc
+01:4fb3  7e     ld a, [hl]
+01:4fb4  cde74f call $4fe7
+01:4fb7  cdfc4f call $4ffc
+01:4fba  c3523d jp $3d52
+01:4fbd  fe08   cp $08
+01:4fbf  ca545d jp z, $5d54
+01:4fc2  fe0c   cp $0c
+01:4fc4  ca595d jp z, $5d59
+01:4fc7  fe04   cp $04
+01:4fc9  ca4f5d jp z, $5d4f
+01:4fcc  fe00   cp $00
+01:4fce  ca4a5d jp z, $5d4a
+01:4fd1  c9     ret
+01:4fd2  fe08   cp $08
+01:4fd4  ca685d jp z, $5d68
+01:4fd7  fe0c   cp $0c
+01:4fd9  ca6d5d jp z, $5d6d
+01:4fdc  fe04   cp $04
+01:4fde  ca635d jp z, $5d63
+01:4fe1  fe00   cp $00
+01:4fe3  ca5e5d jp z, $5d5e
+01:4fe6  c9     ret
+01:4fe7  fe08   cp $08
+01:4fe9  ca7c5d jp z, $5d7c
+01:4fec  fe0c   cp $0c
+01:4fee  ca815d jp z, $5d81
+01:4ff1  fe04   cp $04
+01:4ff3  ca775d jp z, $5d77
+01:4ff6  fe00   cp $00
+01:4ff8  ca725d jp z, $5d72
+01:4ffb  c9     ret
+01:4ffc  11cf00 ld de, $00cf
+01:4fff  212600 ld hl, $0026
+01:5002  09     add hl, bc
+01:5003  7e     ld a, [hl]
+01:5004  a7     and a
+01:5005  c8     ret z
+01:5006  11c600 ld de, $00c6
+01:5009  c9     ret
+
+Shared ordinary step initializer  01:60DD to 01:6111 (exclusive)
+01:60dd  cd2a4b call $4b2a
+01:60e0  cdca4a call $4aca
+01:60e3  210b00 ld hl, $000b
+01:60e6  09     add hl, bc
+01:60e7  3602   ld [hl], $02
+01:60e9  210e00 ld hl, $000e
+01:60ec  09     add hl, bc
+01:60ed  7e     ld a, [hl]
+01:60ee  cdf319 call $19f3
+01:60f1  2805   jr z, $60f8
+01:60f3  cdda19 call $19da
+01:60f6  3803   jr c, $60fb
+01:60f8  cd5462 call $6254
+01:60fb  21cfd4 ld hl, $d4cf
+01:60fe  f0af   ldh a, [$af]
+01:6100  be     cp [hl]
+01:6101  2807   jr z, $610a
+01:6103  210900 ld hl, $0009
+01:6106  09     add hl, bc
+01:6107  3602   ld [hl], $02
+01:6109  c9     ret
+01:610a  210900 ld hl, $0009
+01:610d  09     add hl, bc
+01:610e  3606   ld [hl], $06
+01:6110  c9     ret
+
+Follower frame update  7D:4782 to 7D:4816 (exclusive)
+7d:4782  cd2144 call $4421
+7d:4785  d0     ret nc
+7d:4786  fa04da ld a, [$da04]
+7d:4789  fefe   cp $fe
+7d:478b  c8     ret z
+7d:478c  fac0cf ld a, [$cfc0]
+7d:478f  a7     and a
+7d:4790  280d   jr z, $479f
+7d:4792  feff   cp $ff
+7d:4794  2811   jr z, $47a7
+7d:4796  fa38d4 ld a, [$d438]
+7d:4799  a7     and a
+7d:479a  c0     ret nz
+7d:479b  af     xor a
+7d:479c  eac0cf ld [$cfc0], a
+7d:479f  cd7e49 call $497e
+7d:47a2  d8     ret c
+7d:47a3  cd5c49 call $495c
+7d:47a6  d0     ret nc
+7d:47a7  3e01   ld a, $01
+7d:47a9  cd431a call $1a43
+7d:47ac  d8     ret c
+7d:47ad  f09b   ldh a, [$9b]
+7d:47af  1603   ld d, $03
+7d:47b1  cdd61b call $1bd6
+7d:47b4  7c     ld a, h
+7d:47b5  fe03   cp $03
+7d:47b7  2003   jr nz, $47bc
+7d:47b9  3e02   ld a, $02
+7d:47bb  67     ld h, a
+7d:47bc  f5     push af
+7d:47bd  210e00 ld hl, $000e
+7d:47c0  09     add hl, bc
+7d:47c1  7e     ld a, [hl]
+7d:47c2  fed4   cp $d4
+7d:47c4  2839   jr z, $47ff
+7d:47c6  e6f0   and $f0
+7d:47c8  fec0   cp $c0
+7d:47ca  283c   jr z, $4808
+7d:47cc  210f00 ld hl, $000f
+7d:47cf  09     add hl, bc
+7d:47d0  7e     ld a, [hl]
+7d:47d1  fed4   cp $d4
+7d:47d3  282a   jr z, $47ff
+7d:47d5  e6f0   and $f0
+7d:47d7  fec0   cp $c0
+7d:47d9  282d   jr z, $4808
+7d:47db  cda048 call $48a0
+7d:47de  381b   jr c, $47fb
+7d:47e0  f1     pop af
+7d:47e1  d606   sub $06
+7d:47e3  f5     push af
+7d:47e4  1600   ld d, $00
+7d:47e6  212600 ld hl, $0026
+7d:47e9  09     add hl, bc
+7d:47ea  7e     ld a, [hl]
+7d:47eb  fe02   cp $02
+7d:47ed  3804   jr c, $47f3
+7d:47ef  35     dec [hl]
+7d:47f0  d602   sub $02
+7d:47f2  57     ld d, a
+7d:47f3  f1     pop af
+7d:47f4  82     add a, d
+7d:47f5  211a00 ld hl, $001a
+7d:47f8  09     add hl, bc
+7d:47f9  77     ld [hl], a
+7d:47fa  c9     ret
+7d:47fb  f1     pop af
+7d:47fc  3d     dec a
+7d:47fd  18e4   jr $47e3
+7d:47ff  f1     pop af
+7d:4800  212600 ld hl, $0026
+7d:4803  09     add hl, bc
+7d:4804  3606   ld [hl], $06
+7d:4806  18ed   jr $47f5
+7d:4808  f1     pop af
+7d:4809  212600 ld hl, $0026
+7d:480c  09     add hl, bc
+7d:480d  3606   ld [hl], $06
+7d:480f  211a00 ld hl, $001a
+7d:4812  09     add hl, bc
+7d:4813  3600   ld [hl], $00
+7d:4815  c9     ret
+
+A button and facing object dispatch  40:4314 to 40:436A (exclusive)
+  The A-button path tries object events, background events, and then tile events. The follower resolves through map object 1.
+40:4314  f0a7   ldh a, [$a7]
+40:4316  e601   and $01
+40:4318  c8     ret z
+40:4319  cd3043 call $4330
+40:431c  d8     ret c
+40:431d  cdb443 call $43b4
+40:4320  d8     ret c
+40:4321  cd015e call $5e01
+40:4324  d8     ret c
+40:4325  af     xor a
+40:4326  c9     ret
+40:4327  d5     push de
+40:4328  110800 ld de, $0008
+40:432b  cd523d call $3d52
+40:432e  d1     pop de
+40:432f  c9     ret
+40:4330  3e01   ld a, $01
+40:4332  21b07d ld hl, $7db0
+40:4335  cf     rst $08
+40:4336  3802   jr c, $433a
+40:4338  af     xor a
+40:4339  c9     ret
+40:433a  cd2743 call $4327
+40:433d  f0b0   ldh a, [$b0]
+40:433f  cdaa1b call $1baa
+40:4342  210100 ld hl, $0001
+40:4345  09     add hl, bc
+40:4346  7e     ld a, [hl]
+40:4347  e0e0   ldh [$e0], a
+40:4349  f0e0   ldh a, [$e0]
+40:434b  cd371a call $1a37
+40:434e  210800 ld hl, $0008
+40:4351  09     add hl, bc
+40:4352  7e     ld a, [hl]
+40:4353  e60f   and $0f
+40:4355  c5     push bc
+40:4356  110300 ld de, $0003
+40:4359  216a43 ld hl, $436a
+40:435c  cd3232 call $3232
+40:435f  3006   jr nc, $4367
+40:4361  c1     pop bc
+40:4362  23     inc hl
+40:4363  2a     ld a, [hli]
+40:4364  66     ld h, [hl]
+40:4365  6f     ld l, a
+40:4366  e9     jp hl
+40:4367  c1     pop bc
+40:4368  af     xor a
+40:4369  c9     ret
+
+Object script dispatch  40:4380 to 40:438E (exclusive)
+40:4380  210a00 ld hl, $000a
+40:4383  09     add hl, bc
+40:4384  2a     ld a, [hli]
+40:4385  66     ld h, [hl]
+40:4386  6f     ld l, a
+40:4387  cd032d call $2d03
+40:438a  cd9426 call $2694
+40:438d  c9     ret
+
+Exact location override  7F:6020 to 7F:605C (exclusive)
+  Reads current group/map at $DA3A/$DA3B. A match loads a bank-$2A text pointer and sets $C2DD to one.
+7f:6020  21e860 ld hl, $60e8
+7f:6023  110400 ld de, $0004
+7f:6026  fa3ada ld a, [$da3a]
+7f:6029  cd3232 call $3232
+7f:602c  3029   jr nc, $6057
+7f:602e  fa3ada ld a, [$da3a]
+7f:6031  47     ld b, a
+7f:6032  fa3bda ld a, [$da3b]
+7f:6035  4f     ld c, a
+7f:6036  2a     ld a, [hli]
+7f:6037  b8     cp b
+7f:6038  201d   jr nz, $6057
+7f:603a  2a     ld a, [hli]
+7f:603b  b9     cp c
+7f:603c  2804   jr z, $6042
+7f:603e  23     inc hl
+7f:603f  23     inc hl
+7f:6040  18f4   jr $6036
+7f:6042  2a     ld a, [hli]
+7f:6043  66     ld h, [hl]
+7f:6044  6f     ld l, a
+7f:6045  ea4fd4 ld [$d44f], a
+7f:6048  7c     ld a, h
+7f:6049  ea50d4 ld [$d450], a
+7f:604c  3e2a   ld a, $2a
+7f:604e  ea4ed4 ld [$d44e], a
+7f:6051  3e01   ld a, $01
+7f:6053  eaddc2 ld [$c2dd], a
+7f:6056  c9     ret
+7f:6057  af     xor a
+7f:6058  eaddc2 ld [$c2dd], a
+7f:605b  c9     ret
+
+Compare the current landmark to the catch location  7F:5038 to 7F:506B (exclusive)
+  00:2D65 reads the map landmark. The caught-location field is masked with $7F before comparison.
+7f:5038  3e04   ld a, $04
+7f:503a  cd7f4d call $4d7f
+7f:503d  3827   jr c, $5066
+7f:503f  3e7d   ld a, $7d
+7f:5041  218a40 ld hl, $408a
+7f:5044  cf     rst $08
+7f:5045  fa04da ld a, [$da04]
+7f:5048  21fddc ld hl, $dcfd
+7f:504b  cd6d3a call $3a6d
+7f:504e  7e     ld a, [hl]
+7f:504f  e67f   and $7f
+7f:5051  57     ld d, a
+7f:5052  fa3ada ld a, [$da3a]
+7f:5055  47     ld b, a
+7f:5056  fa3bda ld a, [$da3b]
+7f:5059  4f     ld c, a
+7f:505a  cd652d call $2d65
+7f:505d  ba     cp d
+7f:505e  2006   jr nz, $5066
+7f:5060  3e01   ld a, $01
+7f:5062  eaddc2 ld [$c2dd], a
+7f:5065  c9     ret
+7f:5066  af     xor a
+7f:5067  eaddc2 ld [$c2dd], a
+7f:506a  c9     ret
+
+Read the standing tile and flag tile reaction candidates  7F:4DCD to 7F:4DE8 (exclusive)
+7f:4dcd  cdfa4d call $4dfa
+7f:4dd0  feff   cp $ff
+7f:4dd2  2810   jr z, $4de4
+7f:4dd4  21e84d ld hl, $4de8
+7f:4dd7  110100 ld de, $0001
+7f:4dda  cd3232 call $3232
+7f:4ddd  3805   jr c, $4de4
+7f:4ddf  af     xor a
+7f:4de0  eaddc2 ld [$c2dd], a
+7f:4de3  c9     ret
+7f:4de4  3e01   ld a, $01
+7f:4de6  18f8   jr $4de0
+
+Nearby tile reaction lookup  7F:51FB to 7F:5277 (exclusive)
+7f:51fb  3e01   ld a, $01
+7f:51fd  cd431a call $1a43
+7f:5200  38e2   jr c, $51e4
+7f:5202  211000 ld hl, $0010
+7f:5205  09     add hl, bc
+7f:5206  56     ld d, [hl]
+7f:5207  211100 ld hl, $0011
+7f:520a  09     add hl, bc
+7f:520b  5e     ld e, [hl]
+7f:520c  faddc2 ld a, [$c2dd]
+7f:520f  210653 ld hl, $5306
+7f:5212  010100 ld bc, $0001
+7f:5215  cd4f32 call $324f
+7f:5218  7e     ld a, [hl]
+7f:5219  fe00   cp $00
+7f:521b  287c   jr z, $5299
+7f:521d  fe01   cp $01
+7f:521f  287b   jr z, $529c
+7f:5221  fe02   cp $02
+7f:5223  287a   jr z, $529f
+7f:5225  fe03   cp $03
+7f:5227  2879   jr z, $52a2
+7f:5229  18b9   jr $51e4
+7f:522b  faddc2 ld a, [$c2dd]
+7f:522e  3c     inc a
+7f:522f  eaddc2 ld [$c2dd], a
+7f:5232  d5     push de
+7f:5233  cdab2a call $2aab
+7f:5236  d1     pop de
+7f:5237  feff   cp $ff
+7f:5239  28a9   jr z, $51e4
+7f:523b  210f53 ld hl, $530f
+7f:523e  d5     push de
+7f:523f  110200 ld de, $0002
+7f:5242  cd3232 call $3232
+7f:5245  d1     pop de
+7f:5246  30b3   jr nc, $51fb
+7f:5248  23     inc hl
+7f:5249  46     ld b, [hl]
+7f:524a  c5     push bc
+7f:524b  42     ld b, d
+7f:524c  4b     ld c, e
+7f:524d  c5     push bc
+7f:524e  3e01   ld a, $01
+7f:5250  cd431a call $1a43
+7f:5253  388f   jr c, $51e4
+7f:5255  211000 ld hl, $0010
+7f:5258  09     add hl, bc
+7f:5259  56     ld d, [hl]
+7f:525a  211100 ld hl, $0011
+7f:525d  09     add hl, bc
+7f:525e  5e     ld e, [hl]
+7f:525f  c1     pop bc
+7f:5260  3e7d   ld a, $7d
+7f:5262  21274e ld hl, $4e27
+7f:5265  cf     rst $08
+7f:5266  cde31b call $1be3
+7f:5269  7a     ld a, d
+7f:526a  cd041c call $1c04
+7f:526d  3e47   ld a, $47
+7f:526f  cd041c call $1c04
+7f:5272  c1     pop bc
+7f:5273  78     ld a, b
+7f:5274  eaddc2 ld [$c2dd], a
+
+Secondary exact-map check in nearby tile reaction  7F:5277 to 7F:5299 (exclusive)
+  For reaction value 6, a matching exact map in the short table at 7F:52A5 changes the result to 7.
+7f:5277  fe06   cp $06
+7f:5279  c0     ret nz
+7f:527a  21a552 ld hl, $52a5
+7f:527d  fa3ada ld a, [$da3a]
+7f:5280  47     ld b, a
+7f:5281  fa3bda ld a, [$da3b]
+7f:5284  4f     ld c, a
+7f:5285  1801   jr $5288
+7f:5287  23     inc hl
+7f:5288  2a     ld a, [hli]
+7f:5289  feff   cp $ff
+7f:528b  c8     ret z
+7f:528c  b8     cp b
+7f:528d  20f8   jr nz, $5287
+7f:528f  7e     ld a, [hl]
+7f:5290  b9     cp c
+7f:5291  20f4   jr nz, $5287
+7f:5293  3e07   ld a, $07
+7f:5295  eaddc2 ld [$c2dd], a
+7f:5298  c9     ret
+
+Party status and HP dialogue selectors  7F:4F37 to 7F:4F7A (exclusive)
+7f:4f37  3e01   ld a, $01
+7f:4f39  cd7f4d call $4d7f
+7f:4f3c  3834   jr c, $4f72
+7f:4f3e  3e7d   ld a, $7d
+7f:4f40  218a40 ld hl, $408a
+7f:4f43  cf     rst $08
+7f:4f44  fa04da ld a, [$da04]
+7f:4f47  21ffdc ld hl, $dcff
+7f:4f4a  cd6d3a call $3a6d
+7f:4f4d  af     xor a
+7f:4f4e  47     ld b, a
+7f:4f4f  7e     ld a, [hl]
+7f:4f50  04     inc b
+7f:4f51  cb5f   bit 3, a
+7f:4f53  2020   jr nz, $4f75
+7f:4f55  04     inc b
+7f:4f56  cb67   bit 4, a
+7f:4f58  201b   jr nz, $4f75
+7f:4f5a  04     inc b
+7f:4f5b  cb77   bit 6, a
+7f:4f5d  2016   jr nz, $4f75
+7f:4f5f  fa04da ld a, [$da04]
+7f:4f62  21fbdc ld hl, $dcfb
+7f:4f65  cd6d3a call $3a6d
+7f:4f68  7e     ld a, [hl]
+7f:4f69  e60f   and $0f
+7f:4f6b  2805   jr z, $4f72
+7f:4f6d  3e04   ld a, $04
+7f:4f6f  47     ld b, a
+7f:4f70  1803   jr $4f75
+7f:4f72  3e00   ld a, $00
+7f:4f74  47     ld b, a
+7f:4f75  78     ld a, b
+7f:4f76  eaddc2 ld [$c2dd], a
+7f:4f79  c9     ret
+
+Select one of four current-versus-max-HP bands  7F:4FDC to 7F:5020 (exclusive)
+7f:4fdc  3e7d   ld a, $7d
+7f:4fde  218a40 ld hl, $408a
+7f:4fe1  cf     rst $08
+7f:4fe2  fa04da ld a, [$da04]
+7f:4fe5  2103dd ld hl, $dd03
+7f:4fe8  cd6d3a call $3a6d
+7f:4feb  2a     ld a, [hli]
+7f:4fec  47     ld b, a
+7f:4fed  7e     ld a, [hl]
+7f:4fee  4f     ld c, a
+7f:4fef  2b     dec hl
+7f:4ff0  2b     dec hl
+7f:4ff1  cd1650 call $5016
+7f:4ff4  380e   jr c, $5004
+7f:4ff6  23     inc hl
+7f:4ff7  cd1650 call $5016
+7f:4ffa  380e   jr c, $500a
+7f:4ffc  23     inc hl
+7f:4ffd  cd1650 call $5016
+7f:5000  380c   jr c, $500e
+7f:5002  180e   jr $5012
+7f:5004  3e00   ld a, $00
+7f:5006  eaddc2 ld [$c2dd], a
+7f:5009  c9     ret
+7f:500a  3e01   ld a, $01
+7f:500c  18f8   jr $5006
+7f:500e  3e02   ld a, $02
+7f:5010  18f4   jr $5006
+7f:5012  3e03   ld a, $03
+7f:5014  18f0   jr $5006
+7f:5016  cb38   srl b
+7f:5018  cb19   rr c
+7f:501a  79     ld a, c
+7f:501b  96     sub [hl]
+7f:501c  2b     dec hl
+7f:501d  78     ld a, b
+7f:501e  9e     sbc a, [hl]
+7f:501f  c9     ret
+
+Read, write, and clear follower reaction values  7F:69E5 to 7F:6A29 (exclusive)
+7f:69e5  3e7d   ld a, $7d
+7f:69e7  212144 ld hl, $4421
+7f:69ea  cf     rst $08
+7f:69eb  d0     ret nc
+7f:69ec  3e01   ld a, $01
+7f:69ee  cd431a call $1a43
+7f:69f1  d8     ret c
+7f:69f2  212700 ld hl, $0027
+7f:69f5  09     add hl, bc
+7f:69f6  faddc2 ld a, [$c2dd]
+7f:69f9  77     ld [hl], a
+7f:69fa  c9     ret
+7f:69fb  3e7d   ld a, $7d
+7f:69fd  212144 ld hl, $4421
+7f:6a00  cf     rst $08
+7f:6a01  300f   jr nc, $6a12
+7f:6a03  3e01   ld a, $01
+7f:6a05  cd431a call $1a43
+7f:6a08  d8     ret c
+7f:6a09  212700 ld hl, $0027
+7f:6a0c  09     add hl, bc
+7f:6a0d  7e     ld a, [hl]
+7f:6a0e  eaddc2 ld [$c2dd], a
+7f:6a11  c9     ret
+7f:6a12  af     xor a
+7f:6a13  18f9   jr $6a0e
+7f:6a15  3e7d   ld a, $7d
+7f:6a17  212144 ld hl, $4421
+7f:6a1a  cf     rst $08
+7f:6a1b  d0     ret nc
+7f:6a1c  3e01   ld a, $01
+7f:6a1e  cd431a call $1a43
+7f:6a21  d8     ret c
+7f:6a22  212700 ld hl, $0027
+7f:6a25  09     add hl, bc
+7f:6a26  3600   ld [hl], $00
+7f:6a28  c9     ret
+
+Generic script follower queue append and consume  01:619C to 01:620D (exclusive)
+  The generic follower queue is independent of party walking. Its leader and follower IDs remained $FF in the ordinary walk trace.
+01:619c  5f     ld e, a
+01:619d  faced4 ld a, [$d4ce]
+01:61a0  feff   cp $ff
+01:61a2  c8     ret z
+01:61a3  facdd4 ld a, [$d4cd]
+01:61a6  57     ld d, a
+01:61a7  f0af   ldh a, [$af]
+01:61a9  ba     cp d
+01:61aa  c0     ret nz
+01:61ab  7b     ld a, e
+01:61ac  fe3e   cp $3e
+01:61ae  c8     ret z
+01:61af  fe47   cp $47
+01:61b1  c8     ret z
+01:61b2  fe4b   cp $4b
+01:61b4  c8     ret z
+01:61b5  fe50   cp $50
+01:61b7  c8     ret z
+01:61b8  fe08   cp $08
+01:61ba  d8     ret c
+01:61bb  f5     push af
+01:61bc  21d0d4 ld hl, $d4d0
+01:61bf  34     inc [hl]
+01:61c0  5e     ld e, [hl]
+01:61c1  1600   ld d, $00
+01:61c3  21d1d4 ld hl, $d4d1
+01:61c6  19     add hl, de
+01:61c7  f1     pop af
+01:61c8  77     ld [hl], a
+01:61c9  c9     ret
+01:61ca  21d0d4 ld hl, $d4d0
+01:61cd  7e     ld a, [hl]
+01:61ce  a7     and a
+01:61cf  2816   jr z, $61e7
+01:61d1  feff   cp $ff
+01:61d3  2812   jr z, $61e7
+01:61d5  35     dec [hl]
+01:61d6  5f     ld e, a
+01:61d7  1600   ld d, $00
+01:61d9  21d1d4 ld hl, $d4d1
+01:61dc  19     add hl, de
+01:61dd  1c     inc e
+01:61de  3eff   ld a, $ff
+01:61e0  56     ld d, [hl]
+01:61e1  32     ld [hld], a
+01:61e2  7a     ld a, d
+01:61e3  1d     dec e
+01:61e4  20fa   jr nz, $61e0
+01:61e6  c9     ret
+01:61e7  cdee61 call $61ee
+01:61ea  d8     ret c
+01:61eb  3e3e   ld a, $3e
+01:61ed  c9     ret
+01:61ee  facdd4 ld a, [$d4cd]
+01:61f1  feff   cp $ff
+01:61f3  280f   jr z, $6204
+01:61f5  c5     push bc
+01:61f6  cdaa1b call $1baa
+01:61f9  210000 ld hl, $0000
+01:61fc  09     add hl, bc
+01:61fd  7e     ld a, [hl]
+01:61fe  c1     pop bc
+01:61ff  a7     and a
+01:6200  2802   jr z, $6204
+01:6202  a7     and a
+01:6203  c9     ret
+01:6204  3eff   ld a, $ff
+01:6206  eaced4 ld [$d4ce], a
+01:6209  3e47   ld a, $47
+01:620b  37     scf
+01:620c  c9     ret
+
+Generic script follower start and reset  01:65D3 to 01:662B (exclusive)
+01:65d3  c5     push bc
+01:65d4  78     ld a, b
+01:65d5  cde565 call $65e5
+01:65d8  c1     pop bc
+01:65d9  d8     ret c
+01:65da  79     ld a, c
+01:65db  cdfb65 call $65fb
+01:65de  3e02   ld a, $02
+01:65e0  214245 ld hl, $4542
+01:65e3  cf     rst $08
+01:65e4  c9     ret
+01:65e5  cd431a call $1a43
+01:65e8  d8     ret c
+01:65e9  f0b0   ldh a, [$b0]
+01:65eb  eacdd4 ld [$d4cd], a
+01:65ee  c9     ret
+01:65ef  cdf565 call $65f5
+01:65f2  c31666 jp $6616
+01:65f5  3eff   ld a, $ff
+01:65f7  eacdd4 ld [$d4cd], a
+01:65fa  c9     ret
+01:65fb  f5     push af
+01:65fc  cd1666 call $6616
+01:65ff  f1     pop af
+01:6600  cd431a call $1a43
+01:6603  d8     ret c
+01:6604  210300 ld hl, $0003
+01:6607  09     add hl, bc
+01:6608  3613   ld [hl], $13
+01:660a  210900 ld hl, $0009
+01:660d  09     add hl, bc
+01:660e  3600   ld [hl], $00
+01:6610  f0b0   ldh a, [$b0]
+01:6612  eaced4 ld [$d4ce], a
+01:6615  c9     ret
+01:6616  faced4 ld a, [$d4ce]
+01:6619  feff   cp $ff
+01:661b  c8     ret z
+01:661c  cdaa1b call $1baa
+01:661f  3e01   ld a, $01
+01:6621  219b66 ld hl, $669b
+01:6624  cf     rst $08
+01:6625  3eff   ld a, $ff
+01:6627  eaced4 ld [$d4ce], a
+01:662a  c9     ret
+
+Generic script follower initial movement queue  02:4542 to 02:4591 (exclusive)
+02:4542  cd5545 call $4555
+02:4545  3808   jr c, $454f
+02:4547  ead1d4 ld [$d4d1], a
+02:454a  af     xor a
+02:454b  ead0d4 ld [$d4d0], a
+02:454e  c9     ret
+02:454f  3eff   ld a, $ff
+02:4551  ead0d4 ld [$d4d0], a
+02:4554  c9     ret
+02:4555  facdd4 ld a, [$d4cd]
+02:4558  cdaa1b call $1baa
+02:455b  211000 ld hl, $0010
+02:455e  09     add hl, bc
+02:455f  56     ld d, [hl]
+02:4560  211100 ld hl, $0011
+02:4563  09     add hl, bc
+02:4564  5e     ld e, [hl]
+02:4565  faced4 ld a, [$d4ce]
+02:4568  cdaa1b call $1baa
+02:456b  211000 ld hl, $0010
+02:456e  09     add hl, bc
+02:456f  7a     ld a, d
+02:4570  be     cp [hl]
+02:4571  280a   jr z, $457d
+02:4573  3804   jr c, $4579
+02:4575  a7     and a
+02:4576  3e0f   ld a, $0f
+02:4578  c9     ret
+02:4579  a7     and a
+02:457a  3e0e   ld a, $0e
+02:457c  c9     ret
+02:457d  211100 ld hl, $0011
+02:4580  09     add hl, bc
+02:4581  7b     ld a, e
+02:4582  be     cp [hl]
+02:4583  280a   jr z, $458f
+02:4585  3804   jr c, $458b
+02:4587  a7     and a
+02:4588  3e0c   ld a, $0c
+02:458a  c9     ret
+02:458b  a7     and a
+02:458c  3e0d   ld a, $0d
+02:458e  c9     ret
+02:458f  37     scf
+02:4590  c9     ret
+
+Transition and dialogue event script bytecode
+
+Follower interaction entry and branch dispatch
+7f:4bf9  0e 7f b9 4d 0e 7f 60 4d 01 7f 97 4e 09 17 4c 01
+7f:4c09  7f 7a 4f 09 17 4c 01 7f 9d 64 06 fe 18 4c 92 17
+7f:4c19  02 06 01 68 4c 01 7f 20 50 09 17 4c 1b 0a da 05
+7f:4c29  15 0a 0e 7f 48 4d 06 05 60 4c 06 06 48 4c 06 07
+7f:4c39  50 4c 06 08 64 4c 06 09 58 4c 15 45 03 ce 4c 01
+7f:4c49  7f 87 50 08 25 4c 92 01 7f ef 50 08 25 4c 92 01
+7f:4c59  7f 96 51 08 25 4c 92 04 7f 29 6a 04 7f 00 60 1b
+7f:4c69  0a da 0a 15 13 0e 7f 48 4d 06 0a ab 4c 06 0b af
+7f:4c79  4c 06 0c 9b 4c 06 0d a3 4c 06 0e b3 4c 06 0f b7
+7f:4c89  4c 06 10 bb 4c 06 11 bf 4c 06 12 ca 4c 15 44 03
+7f:4c99  ce 4c 01 7f 18 57 08 68 4c 92 01 7f 18 59 08 68
+7f:4ca9  4c 92 04 7f 26 53 04 7f 7b 54 04 7f 02 5a 04 7f
+7f:4cb9  81 5e 04 7f fe 5e 0e 7f cd 4d 09 ca 4c 04 7f 38
+7f:4cc9  5f 04 7f 82 5f
+
+Map dialogue and recent-event branch
+7f:6000  1b 09 da 08 0e 7f 20 60 09 12 60 0e 7f 5c 60 08
+7f:6010  1a 60 01 7f 0d 4d 04 7f e6 4c 15 08 04 7f ce 4c
+
+Exact-map pointer table excerpt
+7f:60e8  01 01 19 69 01 02 2e 69 01 07 45 69 01 0a 58 69
+7f:60f8  01 0d 6a 69 01 0e 84 69 01 0f a3 69 02 02 b8 69
+7f:6108  02 05 e7 69 02 06 05 6a 02 07 1d 6a 02 09 c9 7e
+7f:6118  02 0a e1 7e 02 0b e1 7e 02 0c e1 7e 02 0d 00 7f
+
+Exact-map table terminates with FF at 7F:649C.
+Each record is map group, map number, low pointer byte, high pointer byte.
+Example lookups in text bank 2A
+  18:04 -> 2A:7C8F
+  18:06 -> 2A:754B
+  18:0E -> no exact-map record
+
+Follower recall, Surf, and field-move transitions
+
+Surf-user selection  03:502C to 03:505D (exclusive)
+03:502c  fa03da ld a, [$da03]
+03:502f  a7     and a
+03:5030  2818   jr z, $504a
+03:5032  fe07   cp $07
+03:5034  3014   jr nc, $504a
+03:5036  3e7d   ld a, $7d
+03:5038  21df44 ld hl, $44df
+03:503b  cf     rst $08
+03:503c  380c   jr c, $504a
+03:503e  3e7d   ld a, $7d
+03:5040  218a40 ld hl, $408a
+03:5043  cf     rst $08
+03:5044  fa04da ld a, [$da04]
+03:5047  ea09d1 ld [$d109], a
+03:504a  fa09d1 ld a, [$d109]
+03:504d  5f     ld e, a
+03:504e  1600   ld d, $00
+03:5050  21d8dc ld hl, $dcd8
+03:5053  19     add hl, de
+03:5054  7e     ld a, [hl]
+03:5055  fe19   cp $19
+03:5057  3e08   ld a, $08
+03:5059  c8     ret z
+03:505a  3e04   ld a, $04
+03:505c  c9     ret
+
+Overworld Surf eligibility and prompt  03:5079 to 03:50D7 (exclusive)
+03:5079  fa5dd9 ld a, [$d95d]
+03:507c  fe08   cp $08
+03:507e  2855   jr z, $50d5
+03:5080  fe04   cp $04
+03:5082  2851   jr z, $50d5
+03:5084  3e0e   ld a, $0e
+03:5086  210643 ld hl, $4306
+03:5089  cf     rst $08
+03:508a  3849   jr c, $50d5
+03:508c  fa3ada ld a, [$da3a]
+03:508f  fe10   cp $10
+03:5091  2842   jr z, $50d5
+03:5093  fe0b   cp $0b
+03:5095  200e   jr nz, $50a5
+03:5097  fa3bda ld a, [$da3b]
+03:509a  fe1c   cp $1c
+03:509c  2007   jr nz, $50a5
+03:509e  faf3db ld a, [$dbf3]
+03:50a1  cb67   bit 4, a
+03:50a3  2830   jr z, $50d5
+03:50a5  fa3ed0 ld a, [$d03e]
+03:50a8  cdc219 call $19c2
+03:50ab  fe01   cp $01
+03:50ad  2026   jr nz, $50d5
+03:50af  cd5d50 call $505d
+03:50b2  3821   jr c, $50d5
+03:50b4  1639   ld d, $39
+03:50b6  cdb549 call $49b5
+03:50b9  381a   jr c, $50d5
+03:50bb  21f5db ld hl, $dbf5
+03:50be  cb4e   bit 1, [hl]
+03:50c0  2013   jr nz, $50d5
+03:50c2  cd2c50 call $502c
+03:50c5  eaebd1 ld [$d1eb], a
+03:50c8  cd9a49 call $499a
+03:50cb  3e03   ld a, $03
+03:50cd  21d750 ld hl, $50d7
+03:50d0  cd9426 call $2694
+03:50d3  37     scf
+03:50d4  c9     ret
+03:50d5  af     xor a
+03:50d6  c9     ret
+
+Check whether selected follower knows Surf  7D:44DF to 7D:4509 (exclusive)
+7d:44df  1639   ld d, $39
+7d:44e1  fa04da ld a, [$da04]
+7d:44e4  f5     push af
+7d:44e5  cd8a40 call $408a
+7d:44e8  fa04da ld a, [$da04]
+7d:44eb  21e1dc ld hl, $dce1
+7d:44ee  cd6d3a call $3a6d
+7d:44f1  0604   ld b, $04
+7d:44f3  2a     ld a, [hli]
+7d:44f4  ba     cp d
+7d:44f5  2805   jr z, $44fc
+7d:44f7  05     dec b
+7d:44f8  20f9   jr nz, $44f3
+7d:44fa  1806   jr $4502
+7d:44fc  f1     pop af
+7d:44fd  ea04da ld [$da04], a
+7d:4500  af     xor a
+7d:4501  c9     ret
+7d:4502  f1     pop af
+7d:4503  ea04da ld [$da04], a
+7d:4506  af     xor a
+7d:4507  37     scf
+7d:4508  c9     ret
+
+Restore Surf on map load  05:5C7B to 05:5CF7 (exclusive)
+05:5c7b  cda619 call $19a6
+05:5c7e  2075   jr nz, $5cf5
+05:5c80  fa5dd9 ld a, [$d95d]
+05:5c83  fe04   cp $04
+05:5c85  286c   jr z, $5cf3
+05:5c87  fe08   cp $08
+05:5c89  2868   jr z, $5cf3
+05:5c8b  3eff   ld a, $ff
+05:5c8d  ea06da ld [$da06], a
+05:5c90  3e7d   ld a, $7d
+05:5c92  21df44 ld hl, $44df
+05:5c95  cf     rst $08
+05:5c96  380d   jr c, $5ca5
+05:5c98  3e7d   ld a, $7d
+05:5c9a  218a40 ld hl, $408a
+05:5c9d  cf     rst $08
+05:5c9e  fa04da ld a, [$da04]
+05:5ca1  3c     inc a
+05:5ca2  ea06da ld [$da06], a
+05:5ca5  fa06da ld a, [$da06]
+05:5ca8  feff   cp $ff
+05:5caa  280a   jr z, $5cb6
+05:5cac  fe00   cp $00
+05:5cae  2806   jr z, $5cb6
+05:5cb0  3d     dec a
+05:5cb1  ea09d1 ld [$d109], a
+05:5cb4  180a   jr $5cc0
+05:5cb6  1639   ld d, $39
+05:5cb8  3e03   ld a, $03
+05:5cba  21b549 ld hl, $49b5
+05:5cbd  cf     rst $08
+05:5cbe  3822   jr c, $5ce2
+05:5cc0  fa09d1 ld a, [$d109]
+05:5cc3  5f     ld e, a
+05:5cc4  f5     push af
+05:5cc5  1600   ld d, $00
+05:5cc7  21d8dc ld hl, $dcd8
+05:5cca  19     add hl, de
+05:5ccb  7e     ld a, [hl]
+05:5ccc  fe19   cp $19
+05:5cce  2019   jr nz, $5ce9
+05:5cd0  3e08   ld a, $08
+05:5cd2  ea5dd9 ld [$d95d], a
+05:5cd5  f1     pop af
+05:5cd6  3c     inc a
+05:5cd7  ea06da ld [$da06], a
+05:5cda  3e02   ld a, $02
+05:5cdc  21d47a ld hl, $7ad4
+05:5cdf  cf     rst $08
+05:5ce0  1811   jr $5cf3
+05:5ce2  3e04   ld a, $04
+05:5ce4  ea5dd9 ld [$d95d], a
+05:5ce7  180a   jr $5cf3
+05:5ce9  3e04   ld a, $04
+05:5ceb  ea5dd9 ld [$d95d], a
+05:5cee  f1     pop af
+05:5cef  3c     inc a
+05:5cf0  ea06da ld [$da06], a
+05:5cf3  37     scf
+05:5cf4  c9     ret
+05:5cf5  a7     and a
+05:5cf6  c9     ret
+
+Movement while surfing and landing branch  20:41D9 to 20:420C (exclusive)
+20:41d9  cdd643 call $43d6
+20:41dc  ea40d0 ld [$d040], a
+20:41df  3829   jr c, $420a
+20:41e1  cd5a43 call $435a
+20:41e4  ea3fd0 ld [$d03f], a
+20:41e7  a7     and a
+20:41e8  2820   jr z, $420a
+20:41ea  fe02   cp $02
+20:41ec  281c   jr z, $420a
+20:41ee  fa40d0 ld a, [$d040]
+20:41f1  a7     and a
+20:41f2  2007   jr nz, $41fb
+20:41f4  3e01   ld a, $01
+20:41f6  cd7842 call $4278
+20:41f9  37     scf
+20:41fa  c9     ret
+20:41fb  cd2844 call $4428
+20:41fe  cd363e call $3e36
+20:4201  3e01   ld a, $01
+20:4203  cd7842 call $4278
+20:4206  3e06   ld a, $06
+20:4208  37     scf
+20:4209  c9     ret
+20:420a  af     xor a
+20:420b  c9     ret
+
+Reset player movement mode on landing  20:4428 to 20:4456 (exclusive)
+20:4428  c5     push bc
+20:4429  fa5dd9 ld a, [$d95d]
+20:442c  fe08   cp $08
+20:442e  280a   jr z, $443a
+20:4430  3e00   ld a, $00
+20:4432  ea5dd9 ld [$d95d], a
+20:4435  cd530f call $0f53
+20:4438  c1     pop bc
+20:4439  c9     ret
+20:443a  3e00   ld a, $00
+20:443c  ea5dd9 ld [$d95d], a
+20:443f  3e03   ld a, $03
+20:4441  21695d ld hl, $5d69
+20:4444  cf     rst $08
+20:4445  3e02   ld a, $02
+20:4447  21d47a ld hl, $7ad4
+20:444a  cf     rst $08
+20:444b  cd530f call $0f53
+20:444e  3e03   ld a, $03
+20:4450  21795d ld hl, $5d79
+20:4453  cf     rst $08
+20:4454  c1     pop bc
+20:4455  c9     ret
+
+Pending follower update after movement mode changes  7D:4511 to 7D:456F (exclusive)
+7d:4511  fa03da ld a, [$da03]
+7d:4514  a7     and a
+7d:4515  c8     ret z
+7d:4516  fa06da ld a, [$da06]
+7d:4519  a7     and a
+7d:451a  c8     ret z
+7d:451b  fefc   cp $fc
+7d:451d  2003   jr nz, $4522
+7d:451f  cd6a41 call $416a
+7d:4522  3efa   ld a, $fa
+7d:4524  ea04da ld [$da04], a
+7d:4527  f5     push af
+7d:4528  cd1f40 call $401f
+7d:452b  cd0040 call $4000
+7d:452e  383d   jr c, $456d
+7d:4530  cd8a40 call $408a
+7d:4533  fa04da ld a, [$da04]
+7d:4536  3c     inc a
+7d:4537  47     ld b, a
+7d:4538  fa06da ld a, [$da06]
+7d:453b  b8     cp b
+7d:453c  2805   jr z, $4543
+7d:453e  3eff   ld a, $ff
+7d:4540  ea06da ld [$da06], a
+7d:4543  cdf542 call $42f5
+7d:4546  fa06da ld a, [$da06]
+7d:4549  112900 ld de, $0029
+7d:454c  feff   cp $ff
+7d:454e  2803   jr z, $4553
+7d:4550  116300 ld de, $0063
+7d:4553  f1     pop af
+7d:4554  fefb   cp $fb
+7d:4556  2803   jr z, $455b
+7d:4558  cd523d call $3d52
+7d:455b  af     xor a
+7d:455c  ea06da ld [$da06], a
+7d:455f  2102d5 ld hl, $d502
+7d:4562  cbc6   set 0, [hl]
+7d:4564  cdea43 call $43ea
+7d:4567  cdf542 call $42f5
+7d:456a  c30843 jp $4308
+7d:456d  f1     pop af
+7d:456e  c9     ret
+
+Remove active follower map object  7D:4082 to 7D:408A (exclusive)
+7d:4082  3e01   ld a, $01
+7d:4084  cda31a call $1aa3
+7d:4087  c38a43 jp $438a
+
+Release checks and resume transition  7D:427D to 7D:42A2 (exclusive)
+7d:427d  fa03da ld a, [$da03]
+7d:4280  a7     and a
+7d:4281  c8     ret z
+7d:4282  fa07da ld a, [$da07]
+7d:4285  a7     and a
+7d:4286  c0     ret nz
+7d:4287  cd8a40 call $408a
+7d:428a  cdaa42 call $42aa
+7d:428d  da8240 jp c, $4082
+7d:4290  fa04da ld a, [$da04]
+7d:4293  3c     inc a
+7d:4294  47     ld b, a
+7d:4295  fa03da ld a, [$da03]
+7d:4298  b8     cp b
+7d:4299  c8     ret z
+7d:429a  cda242 call $42a2
+7d:429d  3efb   ld a, $fb
+7d:429f  c32745 jp $4527
+
+Health and status checks for release  13:5C85 to 13:5C9A (exclusive)
+13:5c85  212200 ld hl, $0022
+13:5c88  09     add hl, bc
+13:5c89  2a     ld a, [hli]
+13:5c8a  b6     or [hl]
+13:5c8b  280b   jr z, $5c98
+13:5c8d  212000 ld hl, $0020
+13:5c90  09     add hl, bc
+13:5c91  7e     ld a, [hl]
+13:5c92  e627   and $27
+13:5c94  2002   jr nz, $5c98
+13:5c96  a7     and a
+13:5c97  c9     ret
+13:5c98  37     scf
+13:5c99  c9     ret
+
+Bicycle use, mount, dismount, and mode checks  03:5C03 to 03:5C97 (exclusive)
+03:5c03  cd7a5c call $5c7a
+03:5c06  da695c jp c, $5c69
+03:5c09  fa5dd9 ld a, [$d95d]
+03:5c0c  fe00   cp $00
+03:5c0e  ca195c jp z, $5c19
+03:5c11  fe01   cp $01
+03:5c13  ca505c jp z, $5c50
+03:5c16  c3695c jp $5c69
+03:5c19  21975c ld hl, $5c97
+03:5c1c  11af5c ld de, $5caf
+03:5c1f  cd725c call $5c72
+03:5c22  cd1233 call $3312
+03:5c25  af     xor a
+03:5c26  eaa7c2 ld [$c2a7], a
+03:5c29  110000 ld de, $0000
+03:5c2c  cdb63c call $3cb6
+03:5c2f  cd8906 call $0689
+03:5c32  cde43d call $3de4
+03:5c35  fa43da ld a, [$da43]
+03:5c38  ea70da ld [$da70], a
+03:5c3b  3e04   ld a, $04
+03:5c3d  ea71da ld [$da71], a
+03:5c40  3e20   ld a, $20
+03:5c42  214b69 ld hl, $694b
+03:5c45  cf     rst $08
+03:5c46  7b     ld a, e
+03:5c47  eac0c2 ld [$c2c0], a
+03:5c4a  cdb63c call $3cb6
+03:5c4d  3e01   ld a, $01
+03:5c4f  c9     ret
+03:5c50  21f5db ld hl, $dbf5
+03:5c53  cb4e   bit 1, [hl]
+03:5c55  200d   jr nz, $5c64
+03:5c57  21bf5c ld hl, $5cbf
+03:5c5a  11da5c ld de, $5cda
+03:5c5d  cd725c call $5c72
+03:5c60  3e03   ld a, $03
+03:5c62  1808   jr $5c6c
+03:5c64  21e05c ld hl, $5ce0
+03:5c67  1803   jr $5c6c
+03:5c69  3e00   ld a, $00
+03:5c6b  c9     ret
+03:5c6c  cd1233 call $3312
+03:5c6f  3e01   ld a, $01
+03:5c71  c9     ret
+03:5c72  faefd0 ld a, [$d0ef]
+03:5c75  a7     and a
+03:5c76  c8     ret z
+03:5c77  62     ld h, d
+03:5c78  6b     ld l, e
+03:5c79  c9     ret
+03:5c7a  cd442d call $2d44
+03:5c7d  cd5423 call $2354
+03:5c80  280a   jr z, $5c8c
+03:5c82  fe04   cp $04
+03:5c84  2806   jr z, $5c8c
+03:5c86  fe06   cp $06
+03:5c88  2802   jr z, $5c8c
+03:5c8a  1809   jr $5c95
+03:5c8c  cd9e19 call $199e
+03:5c8f  e60f   and $0f
+03:5c91  2002   jr nz, $5c95
+03:5c93  af     xor a
+03:5c94  c9     ret
+03:5c95  37     scf
+03:5c96  c9     ret
+
+Check whether follower is the field-move user  7D:443A to 7D:4466 (exclusive)
+7d:443a  fa03da ld a, [$da03]
+7d:443d  a7     and a
+7d:443e  281b   jr z, $445b
+7d:4440  faddc2 ld a, [$c2dd]
+7d:4443  fe13   cp $13
+7d:4445  2807   jr z, $444e
+7d:4447  fa03da ld a, [$da03]
+7d:444a  fe07   cp $07
+7d:444c  300d   jr nc, $445b
+7d:444e  cd8a40 call $408a
+7d:4451  fa04da ld a, [$da04]
+7d:4454  47     ld b, a
+7d:4455  fa09d1 ld a, [$d109]
+7d:4458  b8     cp b
+7d:4459  2805   jr z, $4460
+7d:445b  af     xor a
+7d:445c  eaddc2 ld [$c2dd], a
+7d:445f  c9     ret
+7d:4460  3e01   ld a, $01
+7d:4462  eaddc2 ld [$c2dd], a
+7d:4465  c9     ret
+
+Capture initial follower direction for scene scripts  7D:4DF1 to 7D:4E27 (exclusive)
+7d:4df1  af     xor a
+7d:4df2  ea0cda ld [$da0c], a
+7d:4df5  cd2144 call $4421
+7d:4df8  d0     ret nc
+7d:4df9  cd9a48 call $489a
+7d:4dfc  380f   jr c, $4e0d
+7d:4dfe  cdbc48 call $48bc
+7d:4e01  3811   jr c, $4e14
+7d:4e03  cd5648 call $4856
+7d:4e06  380f   jr c, $4e17
+7d:4e08  cd7848 call $4878
+7d:4e0b  380e   jr c, $4e1b
+7d:4e0d  3e01   ld a, $01
+7d:4e0f  3c     inc a
+7d:4e10  ea0cda ld [$da0c], a
+7d:4e13  c9     ret
+7d:4e14  af     xor a
+7d:4e15  18f8   jr $4e0f
+7d:4e17  3e03   ld a, $03
+7d:4e19  18f4   jr $4e0f
+7d:4e1b  3e02   ld a, $02
+7d:4e1d  18f0   jr $4e0f
+7d:4e1f  faddc2 ld a, [$c2dd]
+7d:4e22  3c     inc a
+7d:4e23  ea0cda ld [$da0c], a
+7d:4e26  c9     ret
+
+Selected field-move event script bytes
+These ranges use the event interpreter and include adjacent movement or pointer data where relevant.
+
+Surf use and follower branch  03:4FA7 to 03:501D (exclusive)
+03:4fa7  4c 1d 50 54 49 a5 03 48 09 b5 4f 0f b6 00 0f bd
+03:4fb7  00 15 39 0f bc 00 09 cc 4f 19 eb d1 1d 08 01 7d
+03:4fc7  07 46 03 dd 4f 1b 04 da 00 01 7d 5a 46 01 7d 7a
+03:4fd7  46 19 eb d1 1d 08 a5 03 48 09 e6 4f 80 00 00 87
+03:4fe7  86 cb 00 19 5d d9 07 08 f9 4f 0e 03 69 5d 0e 02
+03:4ff7  d4 7a 0f 38 00 19 5d d9 07 08 07 50 0e 03 79 5d
+03:5007  0f 41 00 6a 00 07 d0 87 a5 03 48 09 1c 50 1b c0
+03:5017  c2 00 0f 3e 00 92
+
+Shared placement and release after bike dismount  7D:458A to 7D:45BA (exclusive)
+7d:458a  0e 7d 6f 45 09 41 46 0e 7d 1f 40 08 41 46 1b 04
+7d:459a  da fe 0e 7d ee 48 0e 7d fc 42 86 29 00 6a 01 be
+7d:45aa  46 6a 01 ba 46 0e 7d ea 43 0e 7d f5 42 1b 06 da
+
+Shared release or forced recall  7D:45D0 to 7D:4607 (exclusive)
+7d:45d0  0e 7d 1f 40 08 41 46 0e 7d ea 43 0e 7d f5 42 1b
+7d:45e0  06 da 00 1b 04 da 00 0e 7d 08 49 0e 7d f6 49 0e
+7d:45f0  7d 08 43 92 19 03 da 08 41 46 0a 06 41 46 0e 7d
+7d:4600  e7 42 0e 7d 82 40 92
+
+Animated recall and move follower under the player  7D:4607 to 7D:467A (exclusive)
+7d:4607  19 03 da 08 41 46 0a 06 41 46 0e 7d e7 42 6a 01
+7d:4617  b7 46 0e 7d ea 43 0e 7d f5 42 1b 04 da fe 0e 7d
+7d:4627  ee 48 0e 7d fc 42 6a 01 bc 46 86 29 00 6a 01 c5
+7d:4637  46 0e 7d 82 40 1b 04 da 00 92 92 0e 7d 5c 4a 08
+7d:4647  59 46 0e 7d 4b 49 08 56 46 86 c6 00 03 59 46 86
+7d:4657  cf 00 92 0e 7d 5c 4a 08 71 46 0e 7d 4b 49 08 6e
+7d:4667  46 86 c6 00 03 71 46 86 cf 00 6a 01 07 d0 0e 7d
+7d:4677  08 43 92
+
+Joint field-move transition, arrival, and held-back recall  7D:467A to 7D:4721 (exclusive)
+7d:467a  19 03 da 08 41 46 0a 06 41 46 6a 01 ba 46 0e 7d
+7d:468a  e7 42 0e 7d 82 40 92 0e 7d 1f 40 08 41 46 0e 7d
+7d:469a  ea 43 0e 7d f5 42 0e 7d f6 49 0f c0 00 0e 7d 08
+7d:46aa  43 92 1b 04 da 00 0f ca 00 0f cb 00 92 3d 00 47
+7d:46ba  3d 47 3c 47 02 3e 01 3e 00 3e 47 00 3e 01 3e 02
+7d:46ca  3e 47 00 3e 01 3e 02 42 47 19 03 da 08 41 46 0a
+7d:46da  06 41 46 1b 04 da fe 0e 7d 16 48 09 26 47 0e 7d
+7d:46ea  36 48 09 2d 47 0e 7d 46 48 09 fa 46 6a 01 43 47
+7d:46fa  6a 01 3a 47 0e 7d e7 42 6a 01 b7 46 0e 7d ea 43
+7d:470a  0e 7d f5 42 0e 7d fb 48 6a 01 bc 46 86 29 00 6a
+7d:471a  01 cc 46 0e 7d 82 40
+
+Bicycle state-change scripts  03:5C97 to 03:5CE6 (exclusive)
+03:5c97  7d 0f 34 00 01 7d 07 46 1b 06 da fa 1e 08 01 4c
+03:5ca7  eb 5c 54 49 0f 38 00 92 01 7d 07 46 1b 06 da fa
+03:5cb7  1e 08 01 49 0f 38 00 92 7d 0f 34 00 1e 08 00 4c
+03:5cc7  f0 5c 54 49 0f 38 00 0f 3e 00 01 7d 8a 45 1b 06
+03:5cd7  da 00 92 1e 08 00 03 ca 5c 4c e6 5c 54 49 92
+
+Fly departure and follower release  03:514B to 03:51FB (exclusive)
+03:514b  0f b9 00 15 13 0f bc 00 09 97 51 01 7d 07 46 7d
+03:515b  1b f7 d9 01 0e 7d f5 42 0e 00 65 31 0f 34 00 0f
+03:516b  ba 00 0e 23 e6 4a 01 04 1c 5d 0f 00 00 0e 05 1e
+03:517b  5c 1e 08 00 8b fc 0e 23 2c 4b 0f 3d 00 0e 03 fb
+03:518b  51 0f c3 00 09 96 51 01 7d 8a 45 92 7d 0f c3 00
+03:519b  08 a3 51 49 01 7d 5a 46 1b f7 d9 01 0e 7d f5 42
+03:51ab  0e 00 65 31 0f 34 00 0f ba 00 0e 23 e6 4a 01 04
+03:51bb  1c 5d 0f 00 00 0e 05 1e 5c 1e 08 00 8b fc 0e 23
+03:51cb  2c 4b 0f 3d 00 0e 03 fb 51 1b 04 da fa 01 7d d0
+03:51db  45 19 01 d0 06 34 ec 51 6a 01 f3 51 01 7d a7 46
+03:51eb  92 6a 01 f7 51 03 e7 51 3c 0e 03 47 3c 0f 02 47
+
+Dig and Escape Rope follower handling  03:5376 to 03:54B7 (exclusive)
+03:5376  0f b9 00 7d 0f 34 00 4c 6c 53 54 49 01 7d 07 46
+03:5386  86 13 00 6a 00 e0 54 00 d3 54 a5 08 07 09 b4 53
+03:5396  19 e4 d4 06 71 a8 53 06 7a a8 53 19 fb c2 07 b3
+03:53a6  be 53 86 14 00 6a 00 ed 54 01 7d 8a 45 92 19 b8
+03:53b6  dc 06 1f a8 53 03 96 53 86 14 00 6a 00 e8 54 03
+03:53c6  af 53 0f b9 00 7d 0f 34 00 4c 67 53 54 49 15 5b
+03:53d6  0f bc 00 08 82 53 71 00 01 1b d1 d4 4f 86 13 00
+03:53e6  6a 00 e0 54 6a 01 e2 54 87 72 01 7d 7a 46 00 d3
+03:53f6  54 1b 04 da fa 01 7d 91 46 a5 08 07 09 55 54 a5
+03:5406  04 09 09 7a 54 a5 0a 05 09 84 54 19 e4 d4 06 71
+03:5416  3e 54 06 7a 3e 54 06 76 a5 54 19 fb c2 07 b3 8e
+03:5426  54 86 14 00 6a 01 f3 54 01 7d a7 46 86 14 00 6a
+03:5436  00 ed 54 01 7d ac 46 92 86 14 00 6a 01 fb 54 01
+03:5446  7d a7 46 86 14 00 6a 00 ed 54 01 7d ac 46 92 19
+03:5456  b7 dc 06 02 bc 54 19 b8 dc 07 1f 05 54 86 14 00
+03:5466  6a 01 18 55 01 7d a7 46 86 14 00 6a 00 ed 54 01
+03:5476  7d ac 46 92 19 b7 dc 0b 08 63 54 03 0b 54 19 b7
+03:5486  dc 0b 06 63 54 03 11 54 86 14 00 6a 01 03 55 01
+03:5496  7d a7 46 86 14 00 6a 00 e4 54 01 7d ac 46 92 86
+03:54a6  14 00 6a 01 0a 55 01 7d a7 46 86 14 00 6a 00 e4
+03:54b6  54
+
+Teleport departure and follower release  03:5617 to 03:56AB (exclusive)
+03:5617  0f b9 00 7d 0f 34 00 4c 0d 56 8c 3c 7d 49 15 64
+03:5627  0f bc 00 08 92 56 1b 04 da fe 0f ba 00 71 00 01
+03:5637  1b d1 d4 4c 86 13 00 6a 00 7b 56 87 72 01 7d 7a
+03:5647  46 00 6e 56 01 7d 91 46 71 00 01 1b d1 d4 4d 86
+03:5657  14 00 6a 00 7d 56 87 72 1b 04 da 00 0f ca 00 0f
+03:5667  cb 00 01 7d a7 46 92 01 04 1c 5d 0f 00 00 1e 08
+03:5677  00 8b f4 92 4c 47 4d 47 0e 1f d3 41 19 c2 d9 1a
+03:5687  01 d0 01 03 92 56 0e 72 6c 6f 92 01 7d 07 46 0f
+03:5697  ba 00 86 13 00 6a 00 7b 56 00 6e 56 86 14 00 6a
+03:56a7  00 7d 56 01
+
+Follower checks during a fall  40:462F to 40:4702 (exclusive)
+40:462f  19 03 da 08 ae 46 0a 06 ae 46 0e 7d f1 4d 19 3a
+40:463f  da 07 04 4b 46 19 3b da 06 07 52 46 0f d6 00 06
+40:464f  60 be 46 6a 00 07 47 86 2f 00 87 86 87 00 76 00
+40:465f  01 0a 87 1b 04 da 02 01 7d 5a 46 86 2f 00 01 7d
+40:466f  7a 46 8b f6 6a 00 03 47 6a 00 05 47 86 1b 00 00
+40:467f  09 47 0f be 00 09 a0 46 1b 04 da fb 01 7d 91 46
+40:468f  19 04 da 06 fe a1 46 6a 01 05 47 86 1b 00 00 09
+40:469f  47 92 87 6a 01 05 47 86 c5 00 1b 04 da 00 92 8b
+40:46af  f6 86 2f 00 6a 00 05 47 86 1b 00 00 09 47 92 71
+40:46bf  00 01 1b d1 d4 59 6a 00 07 47 86 2f 00 87 72 01
+40:46cf  7d 7a 46 8b f6 0f be 00 09 73 46 6a 00 03 47 1b
+40:46df  04 da fb 01 7d 91 46 71 00 01 1b d1 d4 4e 6a 00
+40:46ef  05 47 72 01 7d a7 46 1b 04 da 00 86 1b 00 00 09
+40:46ff  47 92 3d
+
+Example map event clearing and setting follower suppression flag  64:404A to 64:4080 (exclusive)
+64:404a  19 07 da 06 00 59 40 1b 07 da 00 01 7d d0 45 92
+64:405a  8e 57 42 92 8e 6c 42 92 8e c5 42 92 70 07 33 01
+64:406a  00 03 4a 40 19 f1 cf 09 4c 43 1b 07 da 01 01 7d
+64:407a  07 46 47 4c d1 43

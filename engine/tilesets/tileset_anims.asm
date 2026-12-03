@@ -178,11 +178,10 @@ TilesetForestAnim:
 TilesetJohtoAnim:
 	dw vTiles2 tile $14, AnimateWaterTile
 	dw NULL,  AnimateSilentCryptLights
-	; Route 39 windmill sails (engine/tilesets/league_room_anims.asm). Only the
-	; first slot normally uploads; the others retry if VBlank started late.
-	dw Route39WindmillAnim, LeagueRoomAnimTrampoline
-	dw Route39WindmillAnim, LeagueRoomAnimTrampoline
-	dw Route39WindmillAnim, LeagueRoomAnimTrampoline
+	; (former Route 39 windmill slots; kept as waits so the cycle stays 13 frames)
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
 	dw NULL,  AnimateFlowerTile
 	dw WhirlpoolFrames1, AnimateWhirlpoolTile
 	dw WhirlpoolFrames2, AnimateWhirlpoolTile
