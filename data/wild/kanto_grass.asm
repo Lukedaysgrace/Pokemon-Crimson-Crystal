@@ -51,6 +51,141 @@ KantoGrassWildMons:
 	dbw 55, PAWNIARD
 	dbw 57, EXCADRILL
 
+	map_id SEAFOAM_ISLANDS_1F
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	dbw 60, SEEL
+	dbw 60, ZUBAT
+	dbw 61, PSYDUCK
+	dbw 61, SLOWPOKE
+	dbw 62, KRABBY
+	dbw 63, GOLBAT
+	dbw 64, DEWGONG
+	; day
+	dbw 60, SEEL
+	dbw 60, PSYDUCK
+	dbw 61, SLOWPOKE
+	dbw 61, KRABBY
+	dbw 62, SEEL
+	dbw 63, GOLDUCK
+	dbw 64, DEWGONG
+	; nite
+	dbw 60, ZUBAT
+	dbw 60, SEEL
+	dbw 61, GOLBAT
+	dbw 61, SLOWPOKE
+	dbw 62, PSYDUCK
+	dbw 63, GOLBAT
+	dbw 64, DEWGONG
+
+	map_id SEAFOAM_ISLANDS_B1F
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	dbw 61, SEEL
+	dbw 61, ZUBAT
+	dbw 62, PSYDUCK
+	dbw 62, KRABBY
+	dbw 63, GOLBAT
+	dbw 64, SLOWBRO
+	dbw 65, DEWGONG
+	; day
+	dbw 61, SEEL
+	dbw 61, KRABBY
+	dbw 62, SLOWPOKE
+	dbw 62, PSYDUCK
+	dbw 63, SEEL
+	dbw 64, GOLDUCK
+	dbw 65, DEWGONG
+	; nite
+	dbw 61, ZUBAT
+	dbw 61, SEEL
+	dbw 62, GOLBAT
+	dbw 62, SLOWPOKE
+	dbw 63, KRABBY
+	dbw 64, GOLBAT
+	dbw 65, DEWGONG
+
+	map_id SEAFOAM_ISLANDS_B2F
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	dbw 62, SEEL
+	dbw 62, GOLBAT
+	dbw 63, PSYDUCK
+	dbw 63, KRABBY
+	dbw 64, SEEL
+	dbw 65, KINGLER
+	dbw 66, JYNX
+	; day
+	dbw 62, SEEL
+	dbw 62, SLOWPOKE
+	dbw 63, KRABBY
+	dbw 63, PSYDUCK
+	dbw 64, DEWGONG
+	dbw 65, SLOWBRO
+	dbw 66, JYNX
+	; nite
+	dbw 62, GOLBAT
+	dbw 62, SEEL
+	dbw 63, ZUBAT
+	dbw 63, SLOWPOKE
+	dbw 64, DEWGONG
+	dbw 65, GOLBAT
+	dbw 66, JYNX
+
+	map_id SEAFOAM_ISLANDS_B3F
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	dbw 63, SEEL
+	dbw 63, GOLBAT
+	dbw 64, KRABBY
+	dbw 64, PSYDUCK
+	dbw 65, DEWGONG
+	dbw 66, KINGLER
+	dbw 67, JYNX
+	; day
+	dbw 63, SEEL
+	dbw 63, SLOWPOKE
+	dbw 64, PSYDUCK
+	dbw 64, KRABBY
+	dbw 65, DEWGONG
+	dbw 66, GOLDUCK
+	dbw 67, JYNX
+	; nite
+	dbw 63, GOLBAT
+	dbw 63, SEEL
+	dbw 64, SLOWPOKE
+	dbw 64, GOLBAT
+	dbw 65, DEWGONG
+	dbw 66, SLOWBRO
+	dbw 67, JYNX
+
+	map_id SEAFOAM_ISLANDS_B4F
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	dbw 64, SEEL
+	dbw 64, GOLBAT
+	dbw 65, KRABBY
+	dbw 65, DEWGONG
+	dbw 66, KINGLER
+	dbw 67, SLOWBRO
+	dbw 68, JYNX
+	; day
+	dbw 64, SEEL
+	dbw 64, PSYDUCK
+	dbw 65, DEWGONG
+	dbw 65, KRABBY
+	dbw 66, GOLDUCK
+	dbw 67, KINGLER
+	dbw 68, JYNX
+	; nite
+	dbw 64, GOLBAT
+	dbw 64, SEEL
+	dbw 65, DEWGONG
+	dbw 65, SLOWPOKE
+	dbw 66, GOLBAT
+	dbw 67, SLOWBRO
+	dbw 68, JYNX
+
 	map_id MOUNT_MOON
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	; morn

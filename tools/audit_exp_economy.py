@@ -208,8 +208,8 @@ def build_campaign(parties, placements, overrides, order, kanto_order=("Erika", 
             rows += [script("FuchsiaGym", "NINJA", f"NINJA{j}")[0] for j in range(1, 5)]
             boss = script("FuchsiaGym", "JANINE", "JANINE1")
         phase(leader, 11 + i, 58 if i == 0 else 62, 62, rows, boss)
-    phase("Blaine", 14, 62, 66, areas("Route19", "Route20", "SeafoamGym"),
-          script("SeafoamGym", "BLAINE", "BLAINE1"))
+    phase("Blaine", 14, 62, 66, areas("Route19", "Route20", "CinnabarGym"),
+          script("CinnabarGym", "BLAINE", "BLAINE1"))
     phase("Blue", 15, 66, 69, areas("Route21", "Route1", "ViridianGym"),
           script("ViridianGym", "BLUE", "BLUE1"))
     phase("League", 16, 69, 73, area("VictoryRoad")

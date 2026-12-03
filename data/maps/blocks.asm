@@ -795,17 +795,23 @@ OlivineFishingCove_Blocks:
 OlivineFishingCoveGate_Blocks:
 	INCBIN "maps/OlivineFishingCoveGate.ablk"
 
+SeafoamIslands1F_Blocks:
+	INCBIN "maps/SeafoamIslands1F.ablk"
+
+SeafoamIslandsB1F_Blocks:
+	INCBIN "maps/SeafoamIslandsB1F.ablk"
+
+SeafoamIslandsB2F_Blocks:
+	INCBIN "maps/SeafoamIslandsB2F.ablk"
+
+SeafoamIslandsB3F_Blocks:
+	INCBIN "maps/SeafoamIslandsB3F.ablk"
+
+SeafoamIslandsB4F_Blocks:
+	INCBIN "maps/SeafoamIslandsB4F.ablk"
+
 ShiverIsle_Blocks:
 	INCBIN "maps/ShiverIsle.ablk"
-
-FireIsland_Blocks:
-	INCBIN "maps/FireIsland.ablk"
-
-ThunderIsland_Blocks:
-	INCBIN "maps/ThunderIsland.ablk"
-
-IceIsland_Blocks:
-	INCBIN "maps/IceIsland.ablk"
 
 BetaSlowpokeWell1F_Blocks:
 	INCBIN "maps/unused/BetaSlowpokeWell1F.ablk"
@@ -970,8 +976,8 @@ DiglettsCave_Blocks:
 MountMoon_Blocks:
 	INCBIN "maps/MountMoon.ablk"
 
-SeafoamGym_Blocks:
-	INCBIN "maps/SeafoamGym.ablk"
+CinnabarGym_Blocks:
+	INCBIN "maps/CinnabarGym.ablk"
 
 MrPokemonsHouse_Blocks:
 	INCBIN "maps/MrPokemonsHouse.ablk"

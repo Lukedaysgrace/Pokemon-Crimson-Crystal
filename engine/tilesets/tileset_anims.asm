@@ -218,6 +218,7 @@ TilesetEliteFourRoomAnim:
 
 TilesetCaveAnim:
 TilesetDarkCaveAnim:
+TilesetSeafoamAnim:
 	dw vTiles2 tile $14, WriteTileToBuffer
 	dw NULL,  FlickeringCaveEntrancePalette
 	dw wTileAnimBuffer, ScrollTileRightLeft
@@ -237,6 +238,16 @@ TilesetDarkCaveAnim:
 	dw vTiles2 tile $40, WriteTileFromBuffer
 	dw vTiles2 tile $41, AnimateCaveLavaTile
 	dw vTiles2 tile $42, AnimateCaveLavaTileOffset
+	dw NULL,  DoneTileAnimation
+
+TilesetVolcanoGymAnim:
+; The lava lake bubbles with the cave lava frames (tiles $41/$42).
+	dw vTiles2 tile $41, AnimateCaveLavaTile
+	dw vTiles2 tile $42, AnimateCaveLavaTileOffset
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
 	dw NULL,  DoneTileAnimation
 
 TilesetIcePathAnim:

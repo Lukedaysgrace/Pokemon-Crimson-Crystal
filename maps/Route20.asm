@@ -83,8 +83,8 @@ Route20GreenScript:
 .NotReady:
 	end
 
-CinnabarGymSign:
-	jumptext CinnabarGymSignText
+SeafoamIslandsSign:
+	jumptext SeafoamIslandsSignText
 
 SwimmerfNicoleSeenText:
 	text "I feel so much"
@@ -209,24 +209,24 @@ Route20GreenAfterText:
 	line "battle!"
 	done
 
-CinnabarGymSignText:
-	text "What does this"
-	line "sign say?"
+SeafoamIslandsSignText:
+	text "SEAFOAM ISLANDS"
 
-	para "CINNABAR GYM"
-	line "LEADER: BLAINE"
+	para "Beware of strong"
+	line "currents below!"
 	done
 
 Route20_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
-	warp_event 38,  7, SEAFOAM_GYM, 1
+	db 2 ; warp events
+	warp_event 30,  5, SEAFOAM_ISLANDS_1F, 1 ; west cave
+	warp_event 38,  7, SEAFOAM_ISLANDS_1F, 3 ; east cave
 
 	db 0 ; coord events
 
 	db 1 ; bg events
-	bg_event 37, 11, BGEVENT_READ, CinnabarGymSign
+	bg_event 37, 11, BGEVENT_READ, SeafoamIslandsSign
 
 	db 4 ; object events
 	object_event 52,  8, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfNicole, -1

@@ -52,6 +52,18 @@ KantoWaterWildMons:
 	dbw 59, QUAGSIRE
 	dbw 59, TENTACRUEL
 
+	map_id SEAFOAM_ISLANDS_B3F
+	db 4 percent ; encounter rate
+	dbw 63, SEEL
+	dbw 63, HORSEA
+	dbw 66, DEWGONG
+
+	map_id SEAFOAM_ISLANDS_B4F
+	db 4 percent ; encounter rate
+	dbw 64, SEEL
+	dbw 65, SEADRA
+	dbw 67, DEWGONG
+
 	map_id ROUTE_19
 	db 6 percent ; encounter rate
 	dbw 64, TENTACOOL

@@ -46,6 +46,8 @@
 	const TILESET_SHUCKS
 	const TILESET_TRIAD_LOUNGE         ; Beast Triad card clubs (tools/triad_club/rooms.py)
 	const TILESET_TRIAD_VAULT
+	const TILESET_SEAFOAM              ; Seafoam Islands: cave graphics
+	const TILESET_VOLCANO_GYM          ; Blaine's lava bowl
 NUM_LEAGUE_ROOM_TILESETS EQU TILESET_LANCES_ROOM - TILESET_KOGAS_ROOM + 1
 ; Tilesets from TILESET_KOGAS_ROOM up to here load a whole BG palette set
 ; from LeagueRoomPalettes (engine/tilesets/league_room_palettes.asm).
