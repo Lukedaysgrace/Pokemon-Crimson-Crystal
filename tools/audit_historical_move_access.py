@@ -101,12 +101,10 @@ def source_reference():
         if ident != no:
             region = next((r for r in ['Alolan', 'Galarian', 'Hisuian', 'Paldean'] if r in name), None)
             if region:
-                if no != 128 and name != region + ' ' + base:
+                if name != region + ' ' + base:
                     continue
                 suffix = {'Alolan': 'alola', 'Galarian': 'galar', 'Hisuian': 'hisui', 'Paldean': 'paldea'}[region]
                 key += suffix
-                if no == 128 and region == 'Paldean':
-                    key = 'taurospaldea' + ('blaze' if 'Blaze' in name else 'aqua' if 'Aqua' in name else 'combat')
             elif no == 901 and 'Bloodmoon' in name:
                 key = 'ursalunabloodmoon'
             else:

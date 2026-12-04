@@ -581,6 +581,7 @@ FearowEvosAttacks:
 	dbw 15, WING_ATTACK
 	dbw 18, FACADE
 	dbw 18, MIRROR_MOVE
+	dbw 21, FOCUS_ENERGY
 	dbw 23, TAKE_DOWN
 	dbw 27, DRILL_PECK
 	dbw 30, U_TURN
@@ -588,7 +589,6 @@ FearowEvosAttacks:
 	dbw 32, DUALWINGBEAT
 	dbw 34, DRILL_RUN
 	dbw 36, DEFOG
-	dbw 39, FOCUS_ENERGY
 	dbw 43, ROOST
 	dbw 51, DOUBLE_EDGE
 	dbw 55, BRAVE_BIRD
@@ -1386,6 +1386,7 @@ PersianEvosAttacks:
 	dbw 34, HYPNOSIS
 	dbw 36, HYPER_VOICE
 	dbw 38, NASTY_PLOT
+	dbw 40, DARK_PULSE
 	dbw 42, PLAY_ROUGH
 	dbw 44, TAKE_DOWN
 	dbw 46, BODY_SLAM
@@ -2225,15 +2226,16 @@ DodrioEvosAttacks:
 	dbw 24, TAUNT
 	dbw 26, TAKE_DOWN
 	dbw 30, DRILL_PECK
+	dbw 31, BULLDOZE
 	dbw 34, JUMP_KICK
 	dbw 36, ROOST
-	dbw 40, DRILL_RUN
+	dbw 36, DRILL_RUN
 	dbw 40, SWORDS_DANCE
 	dbw 42, BODY_SLAM
 	dbw 43, LUNGE
 	dbw 50, THRASH
-	dbw 54, BRAVE_BIRD
 	dbw 54, HI_JUMP_KICK
+	dbw 54, BRAVE_BIRD
 	dbw 56, DOUBLE_EDGE
 	dbw 58, GIGA_IMPACT
 	dbw 60, SKULL_BASH
@@ -2653,6 +2655,7 @@ ElectrodeEvosAttacks:
 	dbw 31, LIGHT_SCREEN
 	dbw 36, SIGNAL_BEAM
 	dbw 39, THUNDERBOLT
+	dbw 42, ENERGY_BALL
 	dbw 43, EXPLOSION
 	dbw 51, MIRROR_COAT
 	dbw 55, THUNDER

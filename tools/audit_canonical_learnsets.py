@@ -26,8 +26,6 @@ ALIASES = {
     'ZORUA': 'zoruahisui', 'ZOROARK': 'zoroarkhisui',
     'TEDDIURSABM': 'teddiursa', 'URSARINGBM': 'ursaring',
     'URSALUNABM': 'ursalunabloodmoon',
-    'TAUROS_PALDEAN_FIRE': 'taurospaldeablaze',
-    'TAUROS_PALDEAN_WATER': 'taurospaldeaaqua',
 }
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
 

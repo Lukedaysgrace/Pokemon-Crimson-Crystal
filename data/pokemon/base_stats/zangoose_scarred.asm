@@ -1,7 +1,7 @@
 ; Unique forest survivor. Offspring use ordinary Zangoose; Dire Claw is encounter-only.
 	db 0 ; species ID placeholder
 
-	db  75, 125,  60, 110,  60,  60
+	db  85, 120,  75,  95,  55,  60
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, POISON ; type
@@ -13,7 +13,7 @@
 	db 20 ; step cycles to hatch
 	db 5 ; unknown 2
 	INCBIN "gfx/pokemon/zangoose/front.dimensions"
-	abilities_for ZANGOOSE_SCARRED, IMMUNITY, SCRAPPY, SHARPNESS
+	abilities_for ZANGOOSE_SCARRED, POISON_TOUCH, SCRAPPY, SHARPNESS
 	db 0 ; padding
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups

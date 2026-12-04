@@ -7956,6 +7956,7 @@ PunchMoves:
 	dw HEADLONGRUSH
 	dw METEOR_MASH
 	dw SKY_UPPERCUT
+	dw JET_PUNCH
 	dw -1
 
 SliceMoves:
@@ -8055,6 +8056,7 @@ BiteMoves:
 	dw ICE_FANG
 	dw THUNDER_FANG
 	dw POISON_FANG
+	dw PSYCHIC_FANGS
 	dw -1
 
 TryEnemyFlee_Core::

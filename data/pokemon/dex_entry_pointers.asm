@@ -446,8 +446,8 @@ PokedexDataPointerTable:
 	dba SneaslerPokedexEntry
 	dba WooperPaldeanPokedexEntry
 	dba ClodsirePokedexEntry
-	dba TaurosPaldeanFirePokedexEntry
-	dba TaurosPaldeanWaterPokedexEntry
+	dba ElectrikePokedexEntry
+	dba ManectricPokedexEntry
 	dba WatuPokedexEntry
 	dba BounsweetPokedexEntry
 	dba SteeneePokedexEntry

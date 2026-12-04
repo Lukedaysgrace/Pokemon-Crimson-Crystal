@@ -451,8 +451,8 @@ TyphlosionHisuianIcon: INCBIN "gfx/icons/typhlosion_hisuian.2bpp"
 SneaselHisuianIcon: INCBIN "gfx/icons/sneasel_hisuian.2bpp"
 WooperPaldeanIcon: INCBIN "gfx/icons/wooper_paldean.2bpp"
 ClodsireIcon: INCBIN "gfx/icons/clodsire.2bpp"
-TaurosPaldeanFireIcon: INCBIN "gfx/icons/tauros_paldean_fire.2bpp"
-TaurosPaldeanWaterIcon: INCBIN "gfx/icons/tauros_paldean_water.2bpp"
+ElectrikeIcon: INCBIN "gfx/menu_icons/electrike.2bpp"
+ManectricIcon: INCBIN "gfx/menu_icons/manectric.2bpp"
 SneaslerIcon: INCBIN "gfx/icons/sneasler.2bpp"
 WatuIcon: INCBIN "gfx/icons/bird.2bpp" ; TODO: gfx/icons/watu.png
 BounsweetIcon: INCBIN "gfx/icons/oddish.2bpp" ; TODO: gfx/icons/bounsweet.png

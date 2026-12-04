@@ -12,7 +12,7 @@
 	db 15 ; step cycles to hatch
 	db 5 ; unknown 2
 	INCBIN "gfx/pokemon/spearow/front.dimensions"
-	abilities_for SPEAROW, KEEN_EYE, SNIPER, INTIMIDATE
+	abilities_for SPEAROW, SUPER_LUCK, SNIPER, INTIMIDATE
 	db 0 ; padding
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups

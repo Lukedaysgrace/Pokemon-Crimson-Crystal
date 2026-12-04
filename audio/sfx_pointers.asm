@@ -225,3 +225,4 @@ SFX:
 	dba Sfx_BeastTriadTake
 	dba Sfx_BeastTriadLose
 	dba Sfx_Puddle
+	dba Sfx_SpiteDistorted

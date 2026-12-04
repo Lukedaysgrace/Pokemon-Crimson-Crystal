@@ -3134,30 +3134,6 @@ make test-learnsets BATTLE_TEST_PYTHON=.venv/bin/python
 - **Removed family egg entries:** Fake Out, Super Fang.
 - **Restored natural entries:** Brick Break, Cross Chop, Mach Punch, Superpower.
 
-### Paldean Aqua Tauros
-
-**Added:** Aerial Ace, Avalanche, Bullet Seed, Frustration, Iron Tail, Light Screen, Low Sweep, Reflect, Scald, Taunt.
-
-**Removed:** Attract, Blizzard, Drain Punch, Ice Beam.
-
-- **Removed machine flags:** Attract, Blizzard, Drain Punch, Ice Beam.
-- **Added Blackthorn lessons:** Aerial Ace, Avalanche, Bullet Seed, Frustration, Iron Tail, Light Screen, Low Sweep, Reflect, Scald, Taunt.
-- **Restored natural entries:** Horn Attack.
-- **Restored family egg entries:** Horn Attack.
-
-### Paldean Blaze Tauros
-
-**Added:** Aerial Ace, Bullet Seed, Frustration, Heat Crash, Iron Tail, Light Screen, Low Sweep, Reflect, Taunt.
-
-**Removed:** Aqua Jet, Attract, Drain Punch, Heat Wave, Hidden Power, Horn Attack, Solar Beam.
-
-- **Removed natural entries:** Horn Attack.
-- **Removed machine flags:** Attract, Drain Punch, Hidden Power, Solar Beam.
-- **Removed family egg entries:** Horn Attack.
-- **Removed fallback lessons:** Aqua Jet, Heat Wave.
-- **Added Blackthorn lessons:** Aerial Ace, Bullet Seed, Frustration, Heat Crash, Iron Tail, Light Screen, Low Sweep, Reflect, Taunt.
-- **Restored natural entries:** Flame Wheel, Raging Fury.
-
 ### Paldean Wooper
 
 **Added:** Flip Turn, Frustration, Weather Ball, Whirlpool.

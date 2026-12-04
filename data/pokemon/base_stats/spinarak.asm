@@ -1,6 +1,6 @@
 	db 0 ; species ID placeholder
 
-	db  40,  70,  40,  45,  40,  40
+	db  50,  60,  50,  30,  35,  50
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, POISON ; type

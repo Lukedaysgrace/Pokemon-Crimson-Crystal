@@ -47,7 +47,6 @@ Both routes have independent natural donors and work with either parent deposit 
 | Grumpig | Thunderbolt | Electrical coverage outside its natural psychic progression. |
 | Archeops | X-Scissor | Trained cutting coverage. |
 | Tsareena | Iron Tail | Unusual Steel coverage outside its natural kicking and plant progression. |
-| Paldean Tauros, Fire form | Aqua Jet | Unusual Water coverage; its male-only family cannot import an unrelated father's egg move through breeding. |
 | Pikachu | Hyper Voice | Trained vocal coverage. |
 | Raichu | Hyper Voice | Direct access after evolution; Alolan Raichu receives matching access. |
 | Pidgeot | Signal Beam | Unusual beam coverage. |

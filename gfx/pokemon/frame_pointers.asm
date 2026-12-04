@@ -445,8 +445,8 @@ FramesPointers:
 	dba SneaslerFrames
 	dba WooperPaldeanFrames
 	dba ClodsireFrames
-	dba TaurosPaldeanFireFrames
-	dba TaurosPaldeanWaterFrames
+	dba ElectrikeFrames
+	dba ManectricFrames
 	dba WatuFrames
 	dba BounsweetFrames
 	dba SteeneeFrames

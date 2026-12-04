@@ -447,8 +447,8 @@ IconPointers:
 	dba SneaslerIcon
 	dba WooperPaldeanIcon
 	dba ClodsireIcon
-	dba TaurosPaldeanFireIcon
-	dba TaurosPaldeanWaterIcon
+	dba ElectrikeIcon
+	dba ManectricIcon
 	dba WatuIcon
 	dba BounsweetIcon
 	dba SteeneeIcon

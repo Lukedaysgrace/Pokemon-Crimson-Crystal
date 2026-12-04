@@ -270,7 +270,6 @@ The complete list is included so these cases are not hidden or rediscovered piec
 | [BORIS](C:/Users/luked/Documents/GitHub/Pokemon-Crimson-Crystal/data/trainers/parties.asm:1735) | Pidgeot 60 | Hyper Voice | Authored NPC move-access exception; no theme-only change recommended. |
 | [JULIA](C:/Users/luked/Documents/GitHub/Pokemon-Crimson-Crystal/data/trainers/parties.asm:2861) | Tsareena 61 | Iron Tail | Authored NPC move-access exception; no theme-only change recommended. |
 | [BRENT4](C:/Users/luked/Documents/GitHub/Pokemon-Crimson-Crystal/data/trainers/parties.asm:3008) | Tauros 77 | Superpower | Authored NPC move-access exception; no theme-only change recommended. |
-| [LYLE](C:/Users/luked/Documents/GitHub/Pokemon-Crimson-Crystal/data/trainers/parties.asm:4804) | Tauros Paldean Fire 58 | Aqua Jet | Authored NPC move-access exception; no theme-only change recommended. |
 | [IRWIN3](C:/Users/luked/Documents/GitHub/Pokemon-Crimson-Crystal/data/trainers/parties.asm:4901) | Rapidash Galarian 56 | Moonblast | Authored NPC move-access exception; no theme-only change recommended. |
 | [IRWIN4](C:/Users/luked/Documents/GitHub/Pokemon-Crimson-Crystal/data/trainers/parties.asm:4917) | Rapidash Galarian 63 | Moonblast | Authored NPC move-access exception; no theme-only change recommended. |
 | [SHARON](C:/Users/luked/Documents/GitHub/Pokemon-Crimson-Crystal/data/trainers/parties.asm:5606) | Smeargle 51 | Baton Pass / Extremespeed / Shell Smash / Spore | Expected Sketch access; keep. |

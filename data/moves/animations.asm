@@ -483,6 +483,10 @@ BattleAnimations::
 	banim BattleAnim_HeavySlam ; HEAVY_SLAM
 	banim BattleAnim_TwinBeam_PC ; TWIN_BEAM
 	banim BattleAnim_Detect ; KINGS_SHIELD
+	banim BattleAnim_FirePunch_PC4 ; FIRE_LASH
+	banim BattleAnim_Poltergeist ; POLTERGEIST
+	banim BattleAnim_SpiritBreak ; PSYCHIC_FANGS
+	banim BattleAnim_JetPunch ; JET_PUNCH
 	banim BattleAnim_SweetScent2
 	banim BattleAnim_StatUp
 	banim BattleAnim_StatDown

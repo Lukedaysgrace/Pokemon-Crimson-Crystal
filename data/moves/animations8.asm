@@ -294,6 +294,42 @@ BattleAnim_InfernalParade_Creative:
 	anim_wait 16
 	anim_ret
 
+BattleAnim_Poltergeist:
+; A shadow slides under the foe and opens into a dark portal. A purple ghost
+; rises out of it, the screen shakes as it strikes, and wisps peel off it
+; before it pales and flickers away into the dark.
+	anim_3gfx ANIM_GFX_SHADOW_SNEAK_SA, ANIM_GFX_POLTERGEIST_GHOST, ANIM_GFX_FIRE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SHADOW_BALL
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_POLTERGEIST_GHOST
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_LIGHT_PURPLE
+	anim_sound 6, 2, SFX_WHIRLWIND
+.slide
+	anim_obj ANIM_OBJ_SHADOW_SNEAK, 44, 120, $2
+	anim_wait 2
+	anim_loop 4, .slide
+	anim_wait 34
+	anim_clearobjs
+	; created first so the portal draws over the rising ghost's cut edge
+	anim_obj ANIM_OBJ_POLTERGEIST_PORTAL, 132, 72, $0
+	anim_sound 0, 1, SFX_CURSE
+	anim_obj ANIM_OBJ_POLTERGEIST_GHOST, 132, 72, $0
+	anim_wait 36
+	anim_sound 0, 1, SFX_SPITE_DISTORTED
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $4, $0
+.wisps
+	anim_obj ANIM_OBJ_POLTERGEIST_WISP, 116, 52, $0
+	anim_obj ANIM_OBJ_POLTERGEIST_WISP, 148, 54, $20
+	anim_wait 8
+	anim_obj ANIM_OBJ_POLTERGEIST_WISP, 124, 40, $10
+	anim_obj ANIM_OBJ_POLTERGEIST_WISP, 142, 42, $30
+	anim_wait 8
+	anim_loop 4, .wisps
+	anim_wait 20
+	; pales as it flickers out into the portal
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_LIGHT_PURPLE
+	anim_wait 30
+	anim_ret
+
 BattleAnim_Infestation_Creative:
 ; A swarm of beetles fans out around the foe, circles and closes in; a web
 ; drops over them as they bite.

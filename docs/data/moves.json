@@ -5326,5 +5326,17 @@
     "accuracy": 100,
     "pp": 10,
     "chance": 0
+  },
+  {
+    "const": "PSYCHIC_FANGS",
+    "name": "Psychic Fangs",
+    "rom_name": "PSYCHIC FANGS",
+    "description": "Psychic bite that breaks barriers.",
+    "power": 85,
+    "type": "Psychic",
+    "category": "Physical",
+    "accuracy": 100,
+    "pp": 10,
+    "chance": 0
   }
 ]

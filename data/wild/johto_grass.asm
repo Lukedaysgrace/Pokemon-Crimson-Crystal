@@ -1705,7 +1705,7 @@ JohtoGrassWildMons:
 	dbw 24, PONYTA_GALARIAN
 	dbw 25, RHYHORN ; uncommon (10%)
 	dbw 26, TAUROS ; rare (5%)
-	dbw 26, TAUROS_PALDEAN_FIRE ; rare (4%); unlocks at 5 Johto badges
+	dbw 24, ELECTRIKE ; rare (4%)
 	dbw 26, KANGASKHAN ; rare (1%); unlocks at 5 Johto badges
 	; day
 	dbw 23, MEOWTH_ALOLAN
@@ -1713,7 +1713,7 @@ JohtoGrassWildMons:
 	dbw 24, PONYTA_GALARIAN
 	dbw 25, RHYHORN ; uncommon (10%)
 	dbw 26, TAUROS ; rare (5%)
-	dbw 26, TAUROS_PALDEAN_WATER ; rare (4%); unlocks at 5 Johto badges
+	dbw 26, MANECTRIC ; rare (4%); unlocks at 5 Johto badges
 	dbw 26, CHANSEY ; rare (1%)
 	; nite
 	dbw 23, RATTATA_ALOLAN
@@ -1722,7 +1722,7 @@ JohtoGrassWildMons:
 	dbw 25, VOLTORB_HISUIAN
 	dbw 26, SNEASEL_HISUIAN
 	dbw 26, LICKITUNG ; rare (4%)
-	dbw 26, TAUROS_PALDEAN_WATER ; rare (1%); unlocks at 5 Johto badges
+	dbw 26, MANECTRIC ; rare (1%); unlocks at 5 Johto badges
 
 	db -1 ; end
 

@@ -445,8 +445,8 @@ AnimationIdlePointers:
 	dba SneaslerAnimationIdle
 	dba WooperPaldeanAnimationIdle
 	dba ClodsireAnimationIdle
-	dba TaurosPaldeanFireAnimationIdle
-	dba TaurosPaldeanWaterAnimationIdle
+	dba ElectrikeAnimationIdle
+	dba ManectricAnimationIdle
 	dba WatuAnimationIdle
 	dba BounsweetAnimationIdle
 	dba SteeneeAnimationIdle

@@ -451,8 +451,8 @@ PokemonCries::
 	mon_cry CRY_SNEASLER,    $000,  $100 ; SNEASLER
 	mon_cry CRY_WOOPER,      $093,  $0af ; WOOPER_PALDEAN
 	mon_cry CRY_WOOPER,     -$0c6,  $140 ; CLODSIRE
-	mon_cry CRY_SQUIRTLE,    $011,  $0c0 ; TAUROS_PALDEAN_FIRE
-	mon_cry CRY_SQUIRTLE,    $011,  $0c0 ; TAUROS_PALDEAN_WATER
+	mon_cry CRY_VOLTORB,     $0b0,  $0d0 ; ELECTRIKE
+	mon_cry CRY_VOLTORB,     $028,  $168 ; MANECTRIC
 	mon_cry CRY_NATU,       -$087,  $130 ; WATU
 	mon_cry CRY_SHROOMISH,   $0c0,  $0a0 ; BOUNSWEET
 	mon_cry CRY_SHROOMISH,   $040,  $100 ; STEENEE

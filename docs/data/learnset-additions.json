@@ -6344,7 +6344,7 @@
     },
     {
       "species": "NIDORAN_F",
-      "name": "Nidoran\u2640",
+      "name": "Nidoran♀",
       "newly_available": [
         "LOVELY_KISS",
         "MOONLIGHT",
@@ -6362,7 +6362,7 @@
     },
     {
       "species": "NIDORAN_M",
-      "name": "Nidoran\u2642",
+      "name": "Nidoran♂",
       "newly_available": [
         "LOVELY_KISS",
         "MORNING_SUN",
@@ -6586,77 +6586,6 @@
         "WORK_UP"
       ],
       "new_tutor_routes": [],
-      "breeding_fallbacks": {}
-    },
-    {
-      "species": "TAUROS_PALDEAN_WATER",
-      "name": "Paldean Aqua Tauros",
-      "newly_available": [
-        "AERIAL_ACE",
-        "AVALANCHE",
-        "BULLET_SEED",
-        "FRUSTRATION",
-        "IRON_TAIL",
-        "LIGHT_SCREEN",
-        "LOW_SWEEP",
-        "REFLECT",
-        "SCALD",
-        "TAUNT"
-      ],
-      "removed_moves": [
-        "ATTRACT",
-        "BLIZZARD",
-        "DRAIN_PUNCH",
-        "ICE_BEAM"
-      ],
-      "new_tutor_routes": [
-        "AERIAL_ACE",
-        "AVALANCHE",
-        "BULLET_SEED",
-        "FRUSTRATION",
-        "IRON_TAIL",
-        "LIGHT_SCREEN",
-        "LOW_SWEEP",
-        "REFLECT",
-        "SCALD",
-        "TAUNT"
-      ],
-      "breeding_fallbacks": {}
-    },
-    {
-      "species": "TAUROS_PALDEAN_FIRE",
-      "name": "Paldean Blaze Tauros",
-      "newly_available": [
-        "AERIAL_ACE",
-        "BULLET_SEED",
-        "FRUSTRATION",
-        "HEAT_CRASH",
-        "IRON_TAIL",
-        "LIGHT_SCREEN",
-        "LOW_SWEEP",
-        "REFLECT",
-        "TAUNT"
-      ],
-      "removed_moves": [
-        "AQUA_JET",
-        "ATTRACT",
-        "DRAIN_PUNCH",
-        "HEAT_WAVE",
-        "HIDDEN_POWER",
-        "HORN_ATTACK",
-        "SOLARBEAM"
-      ],
-      "new_tutor_routes": [
-        "AERIAL_ACE",
-        "BULLET_SEED",
-        "FRUSTRATION",
-        "HEAT_CRASH",
-        "IRON_TAIL",
-        "LIGHT_SCREEN",
-        "LOW_SWEEP",
-        "REFLECT",
-        "TAUNT"
-      ],
       "breeding_fallbacks": {}
     },
     {

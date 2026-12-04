@@ -448,8 +448,8 @@ MenuIconPointers:
 	dba SneaslerMenuIcon
 	dba WooperPaldeanMenuIcon
 	dba ClodsireMenuIcon
-	dba TaurosPaldeanFireMenuIcon
-	dba TaurosPaldeanWaterMenuIcon
+	dba ElectrikeMenuIcon
+	dba ManectricMenuIcon
 	dba WatuMenuIcon
 	dba BounsweetMenuIcon
 	dba SteeneeMenuIcon
