@@ -3,7 +3,7 @@
 
 The gym is a bowl of rock rings around a lava lake.  The challenger enters
 on the outer rim and walks a spiral down: each ring sits lower (and hotter)
-than the last, a carved stair leads down to the next one, and one gym
+than the last, a gap in its ring of rocks leads down to the next one, and one gym
 trainer guards each ring.  At the bottom a rock bridge crosses the lava to
 Blaine's platform.
 
@@ -54,62 +54,97 @@ PALETTES = [
     [(31, 31, 16), (31, 31, 16), (14, 9, 0), (0, 0, 0)],    # 7 text
 ]
 
-# Step map: 24 x 22 steps = 12 x 11 blocks, generated ring by ring below.
+# Step map: 26 x 24 steps = 13 x 12 blocks, generated ring by ring below.
 #  #  cavern wall (boulders)      T  cavern wall face        E  exit
 #  1-4  ring floors               a-c  rim of rings 1-3 (boulders)
 #  A-C  cliff face below rings 1-3 (north side of the bowl)
-#  s/t/u  stairs down out of rings 1/2/3
+#  s/t/u  gaps in the rocks down out of rings 1/2/3
 #  p/q/r/z  loose boulders blocking rings 1-4
 #  ~  lava    =  rock bridge    P  Blaine's dais
-W, H = 24, 22
-EXIT = (11, 21)
+W, H = 26, 24
+# The bowl is round: a near-circle filling cols 1-24 and rows 2-22.  A touch
+# squarer than a true ellipse (ROUNDNESS 2) so the inner rings and the lava
+# lake keep their room where the curve runs diagonally.
+CX, CY = (W - 1) / 2, 12.0
+RX, RY = (W - 2) / 2, 10.5
+ROUNDNESS = 2.25
+EXIT = (12, 23)
+DAIS = [(x, y) for y in (11, 12) for x in range(11, 15)]
 # (x, y, char): the spiral route.  Enter ring 1 at the bottom, go right and
-# round to the stairs at the top left; ring 2 runs down the left side to the
-# stairs at the bottom right; ring 3 runs up the right side to the stairs at
+# round to the gap at the top left; ring 2 runs down the left side to the
+# gap at the bottom right; ring 3 runs up the right side to the gap at
 # the top left; ring 4 leads down the left side to the bridge.
 SPECIALS = [
-    (9, 20, 'p'), (5, 3, 's'),
-    (7, 4, 'q'), (16, 17, 't'),
-    (14, 16, 'r'), (9, 7, 'u'),
-    (11, 8, 'z'),
-    (12, 12, '='), (12, 13, '='),
-    # trainer nooks, cut into the wall beside each ring's path
-    (14, 1, '1'), (2, 11, '2'), (19, 11, '3'), (6, 11, '4'),
+    (10, 22, 'p'), (8, 4, 's'),
+    (10, 5, 'q'), (16, 18, 't'),
+    (14, 17, 'r'), (10, 8, 'u'),
+    (12, 9, 'z'),
+    (13, 13, '='), (13, 14, '='),
+    # trainer nooks, cut into the wall/rim beside each ring's path
+    (15, 1, '1'), (2, 12, '2'), (21, 12, '3'), (7, 12, '4'),
 ]
 TRAINERS = [  # (x, y, facing) of the nook each ring's trainer stands in
-    (14, 1, 'DOWN'), (2, 11, 'RIGHT'), (19, 11, 'LEFT'), (6, 11, 'RIGHT'),
+    (15, 1, 'DOWN'), (2, 12, 'RIGHT'), (21, 12, 'LEFT'), (7, 12, 'RIGHT'),
 ]
+BLAINE = (13, 11)
+
+N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+N8 = N4 + ((1, 1), (1, -1), (-1, 1), (-1, -1))
 
 
 def design():
+    """Peel the round bowl into rings from the outside in.  Each ring floor is
+    the bowl's edge taken with diagonal neighbours (so it is always walkable
+    step by step), and each rim the next edge taken without them (one boulder
+    is enough to wall two rings apart).  What is left in the middle is lava."""
+    region = {(x, y) for y in range(H) for x in range(W)
+              if (abs(x - CX) / RX) ** ROUNDNESS + (abs(y - CY) / RY) ** ROUNDNESS < 1}
     g = [['#'] * W for _ in range(H)]
-    for x in range(W):
-        g[1][x] = 'T'
-    # concentric rings: (inset, floor, rim, face)
-    rings = [(1, '1', 'a', 'A'), (3, '2', 'b', 'B'), (5, '3', 'c', 'C'), (7, '4', None, None)]
-    for inset, floor, rim, face in rings:
-        top = inset + 1
-        x0, x1, y0, y1 = inset, W - 1 - inset, top, H - 1 - inset
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                g[y][x] = floor
-        if rim:
-            for y in range(y0 + 1, y1):
-                for x in range(x0 + 1, x1):
-                    g[y][x] = rim
-            for x in range(x0 + 1, x1):
-                g[y0 + 1][x] = face
-    # lava lake and Blaine's dais
-    for y in range(9, 14):
-        for x in range(8, 16):
-            g[y][x] = '~'
-    for y in (10, 11):
-        for x in range(10, 14):
-            g[y][x] = 'P'
+    for ch, nb in (('1', N8), ('a', N4), ('2', N8), ('b', N4), ('3', N8), ('c', N4), ('4', N8)):
+        edge = {(x, y) for (x, y) in region if any((x + dx, y + dy) not in region for dx, dy in nb)}
+        for x, y in edge:
+            g[y][x] = ch
+        region -= edge
+    for x, y in region:
+        g[y][x] = '~'
+    for x, y in DAIS:
+        g[y][x] = 'P'
     for x, y, c in SPECIALS:
         g[y][x] = c
     g[EXIT[1]][EXIT[0]] = 'E'
-    return [''.join(r) for r in g]
+    rows = [''.join(r) for r in g]
+    check_route(rows)
+    return rows
+
+
+def check_route(rows):
+    """The way from the door to Blaine must exist and must pass in front of
+    every trainer (each only looks one step ahead)."""
+    walk = set('1234stu=PE')
+    blocked = {(x, y) for x, y, _ in TRAINERS} | {BLAINE}
+    step = {'DOWN': (0, 1), 'UP': (0, -1), 'LEFT': (-1, 0), 'RIGHT': (1, 0)}
+
+    def reach(extra=frozenset()):
+        start = EXIT
+        seen, todo = {start}, [start]
+        while todo:
+            x, y = todo.pop()
+            for dx, dy in N4:
+                n = (x + dx, y + dy)
+                if (0 <= n[0] < W and 0 <= n[1] < H and n not in seen and n not in blocked
+                        and n not in extra and rows[n[1]][n[0]] in walk):
+                    seen.add(n)
+                    todo.append(n)
+        return seen
+
+    goal = (BLAINE[0], BLAINE[1] + 1)
+    if goal not in reach():
+        raise SystemExit('volcano gym: no way from the door to Blaine')
+    for x, y, facing in TRAINERS:
+        dx, dy = step[facing]
+        watched = (x + dx, y + dy)
+        if goal in reach({watched}):
+            raise SystemExit(f'volcano gym: the trainer at {x},{y} can be walked around')
 
 
 ROWS = design()
@@ -290,7 +325,8 @@ class Gym:
                 elif c in 'ABC':
                     self.face(sx, sy, PALETTES[LEVEL[c]])
                 elif c in 'stu':
-                    self.stairs(sx, sy, PALETTES[LEVEL[c]])
+                    # a gap left in the rocks leads down to the next ring
+                    self.floor(sx, sy, PALETTES[LEVEL[c]])
                     coll = FLOOR
                 elif c == '#':
                     self.boulder(sx, sy, PALETTES[5])
