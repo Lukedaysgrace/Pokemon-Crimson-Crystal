@@ -119,3 +119,4 @@ AnimObjGFX:
 	anim_obj_gfx 10, AnimObjAcidBubbleGFX
 	anim_obj_gfx 12, AnimObjBerryGFX
 	anim_obj_gfx 16, AnimObjSpikeShieldGFX
+	anim_obj_gfx 16, AnimObjPoltergeistGhostGFX

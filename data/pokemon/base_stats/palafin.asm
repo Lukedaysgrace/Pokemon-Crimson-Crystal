@@ -1,6 +1,6 @@
 	db 0 ; species ID placeholder
 
-	db  90, 120, 100,  90,  85,  75
+	db  90, 115,  90,  90,  70,  75
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, FIGHTING ; type

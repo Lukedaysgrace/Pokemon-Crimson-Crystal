@@ -298,17 +298,13 @@ SafariZoneLobbyLassText:
 	done
 
 SafariZoneLobbyPokefanMText:
-	text "Whoa! A TAUROS"
-	line "out there charged"
-	cont "me head-on!"
+	text "An ELECTRIKE ran"
+	line "past me so fast,"
+	cont "its fur sparked!"
 
-	para "It was jet black"
-	line "with a fiery"
-	cont "temper!"
-
-	para "They come in an"
-	line "aqua breed too,"
-	cont "y'know."
+	para "I hear MANECTRIC"
+	line "show up when you"
+	cont "have five BADGES."
 	done
 
 SafariZoneLobbyTeacherText:

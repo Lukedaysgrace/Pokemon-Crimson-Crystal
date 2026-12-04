@@ -905,10 +905,10 @@ PokemonPicPointers::
 	dba WooperPaldeanBackpic
 	dba ClodsireFrontpic
 	dba ClodsireBackpic
-	dba TaurosPaldeanFireFrontpic
-	dba TaurosPaldeanFireBackpic
-	dba TaurosPaldeanWaterFrontpic
-	dba TaurosPaldeanWaterBackpic
+	dba ElectrikeFrontpic
+	dba ElectrikeBackpic
+	dba ManectricFrontpic
+	dba ManectricBackpic
 	dba WatuFrontpic
 	dba WatuBackpic
 	dba BounsweetFrontpic

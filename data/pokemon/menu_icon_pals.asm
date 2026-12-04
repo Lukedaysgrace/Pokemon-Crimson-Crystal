@@ -454,8 +454,8 @@ MonMenuIconPals:
 	icon_pals GRAY  , GRAY   ; SNEASLER
 	icon_pals GRAY  , GRAY   ; WOOPER_PALDEAN
 	icon_pals BROWN , BROWN  ; CLODSIRE
-	icon_pals GRAY  , GRAY   ; TAUROS_PALDEAN_FIRE
-	icon_pals GRAY  , GRAY   ; TAUROS_PALDEAN_WATER
+	icon_pals GREEN,  BLUE   ; ELECTRIKE
+	icon_pals BROWN,  GRAY   ; MANECTRIC
 	icon_pals GREEN,  TEAL   ; WATU
 	icon_pals GREEN,  BROWN   ; BOUNSWEET
 	icon_pals GREEN,  BROWN   ; STEENEE

@@ -450,26 +450,18 @@ ApplySafariBadgeEncounterGate:
 
 	ld a, h
 	cp HIGH(KANGASKHAN)
-	jr nz, .check_fire_tauros
+	jr nz, .check_manectric
 	ld a, l
 	cp LOW(KANGASKHAN)
 	jr z, .kangaskhan
 
-.check_fire_tauros
+.check_manectric
 	ld a, h
-	cp HIGH(TAUROS_PALDEAN_FIRE)
-	jr nz, .check_water_tauros
-	ld a, l
-	cp LOW(TAUROS_PALDEAN_FIRE)
-	jr z, .fire_tauros
-
-.check_water_tauros
-	ld a, h
-	cp HIGH(TAUROS_PALDEAN_WATER)
+	cp HIGH(MANECTRIC)
 	jr nz, .check_skarmory
 	ld a, l
-	cp LOW(TAUROS_PALDEAN_WATER)
-	jr z, .water_tauros
+	cp LOW(MANECTRIC)
+	jr z, .manectric
 
 .check_skarmory
 	ld a, h
@@ -485,12 +477,8 @@ ApplySafariBadgeEncounterGate:
 	ld hl, FARFETCH_D
 	ret
 
-.fire_tauros
-	ld hl, PONYTA_GALARIAN
-	ret
-
-.water_tauros
-	ld hl, TAUROS
+.manectric
+	ld hl, ELECTRIKE
 	ret
 
 INCLUDE "data/wild/probabilities.asm"

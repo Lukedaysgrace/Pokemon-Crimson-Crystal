@@ -1,0 +1,53 @@
+# Behavioral checks for Fire Lash, Poltergeist, Psychic Fangs and Jet Punch.
+- name: Fire Lash damages and drops Defense
+  player: {species: MEW, level: 70, ability: FRISK, moves: [FIRE_LASH]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: FRISK, moves: [SPLASH]}
+  rng: seeded
+  rng_value: 0x20
+  turns: 1
+  snapshot: true
+  assert:
+    - "enemy.hp < enemy.start_hp"
+    - "enemy.stat_levels[1] == 6"
+- name: Poltergeist hits without a held item (doubled, like Acrobatics)
+  player: {species: MEW, level: 70, ability: FRISK, moves: [POLTERGEIST]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: MEW, level: 100, ability: FRISK, moves: [SPLASH]}
+  rng: seeded
+  rng_value: 0x20
+  turns: 1
+  snapshot: true
+  assert:
+    - "enemy.hp < enemy.start_hp"
+- name: Poltergeist still hits while holding an item
+  player: {species: MEW, level: 70, ability: FRISK, item: LEFTOVERS, moves: [POLTERGEIST]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: MEW, level: 100, ability: FRISK, moves: [SPLASH]}
+  rng: seeded
+  rng_value: 0x20
+  turns: 1
+  snapshot: true
+  assert:
+    - "enemy.hp < enemy.start_hp"
+- name: Psychic Fangs shatters Reflect
+  player: {species: MEW, level: 50, ability: FRISK, moves: [PSYCHIC_FANGS]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: JOLTEON, level: 100, ability: FRISK, moves: [REFLECT]}
+  rng: seeded
+  rng_value: 0x20
+  turns: 1
+  snapshot: true
+  assert:
+    - "enemy.hp < enemy.start_hp"
+    - "(enemy.screens & 16) == 0"
+- name: Jet Punch moves first against a faster foe
+  player: {species: SNORLAX, level: 50, ability: FRISK, moves: [JET_PUNCH]}
+  player2: {species: MEW, level: 50, moves: [SPLASH]}
+  enemy: {species: JOLTEON, level: 100, ability: FRISK, moves: [FALSE_SWIPE]}
+  rng: seeded
+  rng_value: 0x20
+  turns: 1
+  snapshot: true
+  assert:
+    - "enemy.hp < enemy.start_hp"

@@ -465,8 +465,8 @@ JOHTO_POKEMON EQU const_value
 	const SNEASLER          ;
 	const WOOPER_PALDEAN    ;
 	const CLODSIRE          ;
-	const TAUROS_PALDEAN_FIRE;
-	const TAUROS_PALDEAN_WATER;
+	const ELECTRIKE;
+	const MANECTRIC;
 	const WATU              ;
 	const BOUNSWEET         ;
 	const STEENEE           ;

@@ -193401,7 +193401,7 @@
   {
     "const": "WARWOLF",
     "name": "Warwolf",
-    "number": 420,
+    "number": 419,
     "stats": {
       "HP": 80,
       "Attack": 115,
@@ -193803,7 +193803,7 @@
   {
     "const": "SCRAGGY",
     "name": "Scraggy",
-    "number": 421,
+    "number": 420,
     "stats": {
       "HP": 50,
       "Attack": 75,
@@ -194286,7 +194286,7 @@
   {
     "const": "SCRAFTY",
     "name": "Scrafty",
-    "number": 422,
+    "number": 421,
     "stats": {
       "HP": 77,
       "Attack": 90,
@@ -194788,7 +194788,7 @@
   {
     "const": "HONEDGE",
     "name": "Honedge",
-    "number": 423,
+    "number": 422,
     "stats": {
       "HP": 45,
       "Attack": 80,
@@ -195111,7 +195111,7 @@
   {
     "const": "DOUBLADE",
     "name": "Doublade",
-    "number": 424,
+    "number": 423,
     "stats": {
       "HP": 59,
       "Attack": 110,
@@ -195448,7 +195448,7 @@
   {
     "const": "AEGISLASH",
     "name": "Aegislash",
-    "number": 425,
+    "number": 424,
     "stats": {
       "HP": 60,
       "Attack": 50,
@@ -195813,7 +195813,7 @@
   {
     "const": "TEDDIURSABM",
     "name": "Teddiursa",
-    "number": 426,
+    "number": 425,
     "stats": {
       "HP": 60,
       "Attack": 80,
@@ -196291,7 +196291,7 @@
   {
     "const": "URSARINGBM",
     "name": "Ursaring",
-    "number": 427,
+    "number": 426,
     "stats": {
       "HP": 90,
       "Attack": 75,
@@ -196766,7 +196766,7 @@
   {
     "const": "URSALUNABM",
     "name": "Ursaluna",
-    "number": 428,
+    "number": 427,
     "stats": {
       "HP": 113,
       "Attack": 70,
@@ -197167,7 +197167,7 @@
   {
     "const": "CETODDLE",
     "name": "Cetoddle",
-    "number": 429,
+    "number": 428,
     "stats": {
       "HP": 108,
       "Attack": 68,
@@ -197530,7 +197530,7 @@
   {
     "const": "CETITAN",
     "name": "Cetitan",
-    "number": 430,
+    "number": 429,
     "stats": {
       "HP": 170,
       "Attack": 113,
@@ -197879,7 +197879,7 @@
   {
     "const": "CORSOLA_GALARIAN",
     "name": "Corsola",
-    "number": 431,
+    "number": 430,
     "stats": {
       "HP": 60,
       "Attack": 55,
@@ -198318,7 +198318,7 @@
   {
     "const": "CURSOLA",
     "name": "Cursola",
-    "number": 432,
+    "number": 431,
     "stats": {
       "HP": 60,
       "Attack": 60,
@@ -198780,7 +198780,7 @@
   {
     "const": "RATTATA_ALOLAN",
     "name": "Rattata",
-    "number": 433,
+    "number": 432,
     "stats": {
       "HP": 30,
       "Attack": 56,
@@ -199197,7 +199197,7 @@
   {
     "const": "RATICATE_ALOLAN",
     "name": "Raticate",
-    "number": 434,
+    "number": 433,
     "stats": {
       "HP": 90,
       "Attack": 88,
@@ -199654,7 +199654,7 @@
   {
     "const": "RAICHU_ALOLAN",
     "name": "Raichu",
-    "number": 435,
+    "number": 434,
     "stats": {
       "HP": 60,
       "Attack": 85,
@@ -200168,7 +200168,7 @@
   {
     "const": "SANDSHREW_ALOLAN",
     "name": "Sandshrew",
-    "number": 436,
+    "number": 435,
     "stats": {
       "HP": 50,
       "Attack": 75,
@@ -200696,7 +200696,7 @@
   {
     "const": "SANDSLASH_ALOLAN",
     "name": "Sandslash",
-    "number": 437,
+    "number": 436,
     "stats": {
       "HP": 85,
       "Attack": 100,
@@ -201220,7 +201220,7 @@
   {
     "const": "VULPIX_ALOLAN",
     "name": "Vulpix",
-    "number": 438,
+    "number": 437,
     "stats": {
       "HP": 38,
       "Attack": 41,
@@ -201659,7 +201659,7 @@
   {
     "const": "NINETALES_ALOLAN",
     "name": "Ninetales",
-    "number": 439,
+    "number": 438,
     "stats": {
       "HP": 73,
       "Attack": 67,
@@ -202108,7 +202108,7 @@
   {
     "const": "DIGLETT_ALOLAN",
     "name": "Diglett",
-    "number": 440,
+    "number": 439,
     "stats": {
       "HP": 10,
       "Attack": 55,
@@ -202528,7 +202528,7 @@
   {
     "const": "DUGTRIO_ALOLAN",
     "name": "Dugtrio",
-    "number": 441,
+    "number": 440,
     "stats": {
       "HP": 60,
       "Attack": 100,
@@ -202980,7 +202980,7 @@
   {
     "const": "MEOWTH_ALOLAN",
     "name": "Meowth",
-    "number": 442,
+    "number": 441,
     "stats": {
       "HP": 40,
       "Attack": 35,
@@ -203405,7 +203405,7 @@
   {
     "const": "PERSIAN_ALOLAN",
     "name": "Persian",
-    "number": 443,
+    "number": 442,
     "stats": {
       "HP": 70,
       "Attack": 70,
@@ -203874,7 +203874,7 @@
   {
     "const": "GEODUDE_ALOLAN",
     "name": "Geodude",
-    "number": 444,
+    "number": 443,
     "stats": {
       "HP": 40,
       "Attack": 80,
@@ -204316,7 +204316,7 @@
   {
     "const": "GRAVELER_ALOLAN",
     "name": "Graveler",
-    "number": 445,
+    "number": 444,
     "stats": {
       "HP": 55,
       "Attack": 95,
@@ -204810,7 +204810,7 @@
   {
     "const": "GOLEM_ALOLAN",
     "name": "Golem",
-    "number": 446,
+    "number": 445,
     "stats": {
       "HP": 80,
       "Attack": 120,
@@ -205302,7 +205302,7 @@
   {
     "const": "GRIMER_ALOLAN",
     "name": "Grimer",
-    "number": 447,
+    "number": 446,
     "stats": {
       "HP": 80,
       "Attack": 80,
@@ -205761,7 +205761,7 @@
   {
     "const": "MUK_ALOLAN",
     "name": "Muk",
-    "number": 448,
+    "number": 447,
     "stats": {
       "HP": 105,
       "Attack": 105,
@@ -206236,7 +206236,7 @@
   {
     "const": "EXEGGUTOR_ALOLAN",
     "name": "Exeggutor",
-    "number": 449,
+    "number": 448,
     "stats": {
       "HP": 95,
       "Attack": 125,
@@ -206769,7 +206769,7 @@
   {
     "const": "MAROWAK_ALOLAN",
     "name": "Marowak",
-    "number": 450,
+    "number": 449,
     "stats": {
       "HP": 60,
       "Attack": 80,
@@ -207340,7 +207340,7 @@
   {
     "const": "MEOWTH_GALARIAN",
     "name": "Meowth",
-    "number": 451,
+    "number": 450,
     "stats": {
       "HP": 50,
       "Attack": 65,
@@ -207797,7 +207797,7 @@
   {
     "const": "PERRSERKER",
     "name": "Perrserker",
-    "number": 452,
+    "number": 451,
     "stats": {
       "HP": 85,
       "Attack": 110,
@@ -208274,7 +208274,7 @@
   {
     "const": "PONYTA_GALARIAN",
     "name": "Ponyta",
-    "number": 453,
+    "number": 452,
     "stats": {
       "HP": 50,
       "Attack": 85,
@@ -208605,7 +208605,7 @@
   {
     "const": "RAPIDASH_GALARIAN",
     "name": "Rapidash",
-    "number": 454,
+    "number": 453,
     "stats": {
       "HP": 65,
       "Attack": 105,
@@ -209036,7 +209036,7 @@
   {
     "const": "SLOWPOKE_GALARIAN",
     "name": "Slowpoke",
-    "number": 455,
+    "number": 454,
     "stats": {
       "HP": 90,
       "Attack": 65,
@@ -209518,7 +209518,7 @@
   {
     "const": "SLOWBRO_GALARIAN",
     "name": "Slowbro",
-    "number": 456,
+    "number": 455,
     "stats": {
       "HP": 95,
       "Attack": 100,
@@ -210111,7 +210111,7 @@
   {
     "const": "SLOWKING_GALARIAN",
     "name": "Slowking",
-    "number": 457,
+    "number": 456,
     "stats": {
       "HP": 95,
       "Attack": 65,
@@ -210691,7 +210691,7 @@
   {
     "const": "WEEZING_GALARIAN",
     "name": "Weezing",
-    "number": 458,
+    "number": 457,
     "stats": {
       "HP": 65,
       "Attack": 80,
@@ -211131,7 +211131,7 @@
   {
     "const": "GROWLITHE_HISUIAN",
     "name": "Growlithe",
-    "number": 459,
+    "number": 458,
     "stats": {
       "HP": 60,
       "Attack": 75,
@@ -211545,7 +211545,7 @@
   {
     "const": "ARCANINE_HISUIAN",
     "name": "Arcanine",
-    "number": 460,
+    "number": 459,
     "stats": {
       "HP": 95,
       "Attack": 120,
@@ -212024,7 +212024,7 @@
   {
     "const": "VOLTORB_HISUIAN",
     "name": "Voltorb",
-    "number": 461,
+    "number": 460,
     "stats": {
       "HP": 40,
       "Attack": 30,
@@ -212472,7 +212472,7 @@
   {
     "const": "ELECTRODE_HISUIAN",
     "name": "Electrode",
-    "number": 462,
+    "number": 461,
     "stats": {
       "HP": 60,
       "Attack": 50,
@@ -212916,7 +212916,7 @@
   {
     "const": "TYPHLOSION_HISUIAN",
     "name": "Typhlosion",
-    "number": 463,
+    "number": 462,
     "stats": {
       "HP": 73,
       "Attack": 84,
@@ -213491,7 +213491,7 @@
   {
     "const": "SNEASEL_HISUIAN",
     "name": "Sneasel",
-    "number": 464,
+    "number": 463,
     "stats": {
       "HP": 55,
       "Attack": 95,
@@ -214041,7 +214041,7 @@
   {
     "const": "SNEASLER",
     "name": "Sneasler",
-    "number": 465,
+    "number": 464,
     "stats": {
       "HP": 80,
       "Attack": 130,
@@ -214583,7 +214583,7 @@
   {
     "const": "WOOPER_PALDEAN",
     "name": "Wooper",
-    "number": 466,
+    "number": 465,
     "stats": {
       "HP": 55,
       "Attack": 55,
@@ -214971,7 +214971,7 @@
   {
     "const": "CLODSIRE",
     "name": "Clodsire",
-    "number": 467,
+    "number": 466,
     "stats": {
       "HP": 130,
       "Attack": 75,
@@ -215357,851 +215357,276 @@
     ]
   },
   {
-    "const": "TAUROS_PALDEAN_FIRE",
-    "name": "Tauros",
-    "number": 468,
+    "const": "ELECTRIKE",
+    "name": "Electrike",
+    "number": 467,
     "stats": {
-      "HP": 75,
-      "Attack": 115,
-      "Defense": 110,
-      "Speed": 100,
-      "Sp. Atk": 40,
-      "Sp. Def": 80
+      "HP": 40,
+      "Attack": 45,
+      "Defense": 40,
+      "Speed": 65,
+      "Sp. Atk": 65,
+      "Sp. Def": 40
     },
     "types": [
-      "Fighting",
-      "Fire"
+      "Electric"
     ],
     "abilities": [
-      "Intimidate",
-      "Anger Point",
-      "Reckless"
+      "Static",
+      "Lightning Rod",
+      "Intimidate"
     ],
     "ability_slots": [
       {
-        "name": "Intimidate",
+        "name": "Static",
         "slot": 1
       },
       {
-        "name": "Anger Point",
+        "name": "Lightning Rod",
         "slot": 2
       },
       {
-        "name": "Reckless",
+        "name": "Intimidate",
         "slot": 3
       }
     ],
     "learnset": [
       {
         "level": 1,
+        "const": "LEER",
+        "move": "Leer"
+      },
+      {
+        "level": 1,
         "const": "TACKLE",
         "move": "Tackle"
       },
       {
-        "level": 1,
-        "const": "TAIL_WHIP",
-        "move": "Tail Whip"
-      },
-      {
         "level": 4,
-        "const": "SCARY_FACE",
-        "move": "Scary Face"
+        "const": "THUNDER_WAVE",
+        "move": "Thunder Wave"
       },
       {
-        "level": 5,
-        "const": "WORK_UP",
-        "move": "Work Up"
+        "level": 8,
+        "const": "THUNDERSHOCK",
+        "move": "Thunder Shock"
       },
       {
         "level": 10,
-        "const": "FLAME_CHARGE",
-        "move": "Flame Charge"
+        "const": "QUICK_ATTACK",
+        "move": "Quick Attack"
       },
       {
         "level": 13,
-        "const": "DOUBLE_KICK",
-        "move": "Double Kick"
+        "const": "SPARK",
+        "move": "Spark"
       },
       {
-        "level": 19,
-        "const": "BULLDOZE",
-        "move": "Bulldoze"
-      },
-      {
-        "level": 20,
-        "const": "HEADBUTT",
-        "move": "Headbutt"
+        "level": 16,
+        "const": "BITE",
+        "move": "Bite"
       },
       {
         "level": 22,
-        "const": "STOMP",
-        "move": "Stomp"
+        "const": "ROAR",
+        "move": "Roar"
       },
       {
         "level": 25,
-        "const": "REST",
-        "move": "Rest"
+        "const": "FIRE_FANG",
+        "move": "Fire Fang"
       },
       {
-        "level": 28,
-        "const": "FLAME_WHEEL",
-        "move": "Flame Wheel"
+        "level": 25,
+        "const": "ICE_FANG",
+        "move": "Ice Fang"
       },
       {
-        "level": 28,
-        "const": "BLAZE_KICK",
-        "move": "Blaze Kick"
-      },
-      {
-        "level": 30,
-        "const": "ZEN_HEADBUTT",
-        "move": "Zen Headbutt"
+        "level": 25,
+        "const": "THUNDER_FANG",
+        "move": "Thunder Fang"
       },
       {
         "level": 30,
-        "const": "REVERSAL",
-        "move": "Reversal"
+        "const": "SNARL",
+        "move": "Snarl"
       },
       {
-        "level": 30,
-        "const": "ENDURE",
-        "move": "Endure"
+        "level": 31,
+        "const": "DISCHARGE",
+        "move": "Discharge"
       },
       {
-        "level": 30,
-        "const": "ROCK_SLIDE",
-        "move": "Rock Slide"
-      },
-      {
-        "level": 30,
-        "const": "BODY_SLAM",
-        "move": "Body Slam"
-      },
-      {
-        "level": 32,
-        "const": "BRICK_BREAK",
-        "move": "Brick Break"
-      },
-      {
-        "level": 34,
-        "const": "SWAGGER",
-        "move": "Swagger"
-      },
-      {
-        "level": 36,
-        "const": "RAGING_BULL",
-        "move": "Raging Bull"
-      },
-      {
-        "level": 36,
-        "const": "WILD_CHARGE",
-        "move": "Wild Charge"
-      },
-      {
-        "level": 38,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
-      },
-      {
-        "level": 40,
-        "const": "IRON_HEAD",
-        "move": "Iron Head"
-      },
-      {
-        "level": 44,
-        "const": "SUBMISSION",
-        "move": "Submission"
-      },
-      {
-        "level": 46,
-        "const": "RAGING_FURY",
-        "move": "Raging Fury"
-      },
-      {
-        "level": 48,
-        "const": "MEGAHORN",
-        "move": "Megahorn"
-      },
-      {
-        "level": 50,
-        "const": "THRASH",
-        "move": "Thrash"
-      },
-      {
-        "level": 52,
-        "const": "DOUBLE_EDGE",
-        "move": "Double-Edge"
-      },
-      {
-        "level": 55,
-        "const": "FLARE_BLITZ",
-        "move": "Flare Blitz"
-      },
-      {
-        "level": 56,
-        "const": "OUTRAGE",
-        "move": "Outrage"
-      },
-      {
-        "level": 60,
-        "const": "CLOSE_COMBAT",
-        "move": "Close Combat"
-      }
-    ],
-    "evolutions": [],
-    "egg_moves": [
-      "REVERSAL",
-      "ENDURE",
-      "ROCK_SLIDE",
-      "BODY_SLAM",
-      "CURSE"
-    ],
-    "tmhm": [
-      "HEADBUTT",
-      "CURSE",
-      "ROCK_TOMB",
-      "TOXIC",
-      "ROCK_SMASH",
-      "SUNNY_DAY",
-      "WORK_UP",
-      "HYPER_BEAM",
-      "PROTECT",
-      "RAIN_DANCE",
-      "WILL_O_WISP",
-      "FACADE",
-      "IRON_HEAD",
-      "EARTHQUAKE",
-      "RETURN",
-      "DIG",
-      "SWAGGER",
-      "SANDSTORM",
-      "FIRE_BLAST",
-      "BULK_UP",
-      "REST",
-      "THIEF",
-      "ZEN_HEADBUTT",
-      "STRENGTH",
-      "FLAMETHROWER"
-    ],
-    "info": {
-      "catch_rate": 45,
-      "base_exp": 172,
-      "items": [
-        "NO_ITEM",
-        "NO_ITEM"
-      ],
-      "gender": "100% male",
-      "egg_cycles": 20,
-      "growth": "Slow",
-      "egg_groups": [
-        "Field"
-      ]
-    },
-    "sprite": "assets/pokemon/tauros-paldean-fire.png",
-    "tutor_moves": [
-      "SUBSTITUTE",
-      "SLEEP_TALK"
-    ],
-    "blackthorn_tutor_moves": [
-      "AERIAL_ACE",
-      "BULLET_SEED",
-      "DRILL_RUN",
-      "FIRE_SPIN",
-      "FRUSTRATION",
-      "GIGA_IMPACT",
-      "HEAT_CRASH",
-      "IRON_TAIL",
-      "LIGHT_SCREEN",
-      "LOW_SWEEP",
-      "OVERHEAT",
-      "REFLECT",
-      "STONE_EDGE",
-      "TAKE_DOWN",
-      "TAUNT"
-    ],
-    "evolves_from": null,
-    "original_types": [
-      "Fighting",
-      "Fire"
-    ],
-    "updated_types": [
-      "Fighting",
-      "Fire"
-    ],
-    "updated_stats": {
-      "HP": 75,
-      "Attack": 115,
-      "Defense": 110,
-      "Speed": 100,
-      "Sp. Atk": 40,
-      "Sp. Def": 80
-    },
-    "original_stats": {
-      "HP": 75,
-      "Attack": 110,
-      "Defense": 105,
-      "Speed": 100,
-      "Sp. Atk": 30,
-      "Sp. Def": 70
-    },
-    "original_stats_source": "modern main games",
-    "sprite_size": 56,
-    "back": "assets/pokemon/tauros-paldean-fire.back.png",
-    "back_size": 48,
-    "anim": {
-      "sheet": "assets/pokemon/tauros-paldean-fire.sheet.png",
-      "size": 56,
-      "frames": 8,
-      "main": [
-        [
-          0,
-          8
-        ],
-        [
-          1,
-          12
-        ],
-        [
-          0,
-          5
-        ],
-        [
-          3,
-          7
-        ],
-        [
-          4,
-          7
-        ],
-        [
-          5,
-          7
-        ],
-        [
-          6,
-          7
-        ],
-        [
-          3,
-          7
-        ],
-        [
-          4,
-          7
-        ],
-        [
-          5,
-          7
-        ],
-        [
-          6,
-          7
-        ],
-        [
-          1,
-          4
-        ],
-        [
-          0,
-          4
-        ],
-        [
-          7,
-          12
-        ]
-      ],
-      "idle": [
-        [
-          0,
-          6
-        ],
-        [
-          2,
-          6
-        ],
-        [
-          0,
-          6
-        ],
-        [
-          2,
-          6
-        ]
-      ],
-      "gap": 18
-    },
-    "tmhm_labeled": [
-      {
-        "tm": "TM02",
-        "const": "HEADBUTT",
-        "move": "Headbutt"
-      },
-      {
-        "tm": "TM03",
-        "const": "CURSE",
-        "move": "Curse"
-      },
-      {
-        "tm": "TM04",
-        "const": "ROCK_TOMB",
-        "move": "Rock Tomb"
-      },
-      {
-        "tm": "TM06",
-        "const": "TOXIC",
-        "move": "Toxic"
-      },
-      {
-        "tm": "TM08",
-        "const": "ROCK_SMASH",
-        "move": "Rock Smash"
-      },
-      {
-        "tm": "TM11",
-        "const": "SUNNY_DAY",
-        "move": "Sunny Day"
-      },
-      {
-        "tm": "TM13",
-        "const": "WORK_UP",
-        "move": "Work Up"
-      },
-      {
-        "tm": "TM15",
-        "const": "HYPER_BEAM",
-        "move": "Hyper Beam"
-      },
-      {
-        "tm": "TM17",
-        "const": "PROTECT",
-        "move": "Protect"
-      },
-      {
-        "tm": "TM18",
-        "const": "RAIN_DANCE",
-        "move": "Rain Dance"
-      },
-      {
-        "tm": "TM20",
-        "const": "WILL_O_WISP",
-        "move": "Will-O-Wisp"
-      },
-      {
-        "tm": "TM21",
-        "const": "FACADE",
-        "move": "Facade"
-      },
-      {
-        "tm": "TM23",
-        "const": "IRON_HEAD",
-        "move": "Iron Head"
-      },
-      {
-        "tm": "TM26",
-        "const": "EARTHQUAKE",
-        "move": "Earthquake"
-      },
-      {
-        "tm": "TM27",
-        "const": "RETURN",
-        "move": "Return"
-      },
-      {
-        "tm": "TM28",
-        "const": "DIG",
-        "move": "Dig"
-      },
-      {
-        "tm": "TM32",
-        "const": "SWAGGER",
-        "move": "Swagger"
-      },
-      {
-        "tm": "TM37",
-        "const": "SANDSTORM",
-        "move": "Sandstorm"
-      },
-      {
-        "tm": "TM38",
-        "const": "FIRE_BLAST",
-        "move": "Fire Blast"
-      },
-      {
-        "tm": "TM40",
-        "const": "BULK_UP",
-        "move": "Bulk Up"
-      },
-      {
-        "tm": "TM44",
-        "const": "REST",
-        "move": "Rest"
-      },
-      {
-        "tm": "TM46",
-        "const": "THIEF",
-        "move": "Thief"
-      },
-      {
-        "tm": "TM52",
-        "const": "ZEN_HEADBUTT",
-        "move": "Zen Headbutt"
-      },
-      {
-        "tm": "HM04",
-        "const": "STRENGTH",
-        "move": "Strength"
-      },
-      {
-        "tm": "Tutor",
+        "level": 33,
         "const": "FLAMETHROWER",
         "move": "Flamethrower"
-      }
-    ]
-  },
-  {
-    "const": "TAUROS_PALDEAN_WATER",
-    "name": "Tauros",
-    "number": 469,
-    "stats": {
-      "HP": 75,
-      "Attack": 115,
-      "Defense": 110,
-      "Speed": 100,
-      "Sp. Atk": 40,
-      "Sp. Def": 80
-    },
-    "types": [
-      "Fighting",
-      "Water"
-    ],
-    "abilities": [
-      "Intimidate",
-      "Anger Point",
-      "Water Veil"
-    ],
-    "ability_slots": [
-      {
-        "name": "Intimidate",
-        "slot": 1
-      },
-      {
-        "name": "Anger Point",
-        "slot": 2
-      },
-      {
-        "name": "Water Veil",
-        "slot": 3
-      }
-    ],
-    "learnset": [
-      {
-        "level": 1,
-        "const": "TACKLE",
-        "move": "Tackle"
-      },
-      {
-        "level": 1,
-        "const": "TAIL_WHIP",
-        "move": "Tail Whip"
-      },
-      {
-        "level": 4,
-        "const": "SCARY_FACE",
-        "move": "Scary Face"
-      },
-      {
-        "level": 5,
-        "const": "WORK_UP",
-        "move": "Work Up"
-      },
-      {
-        "level": 7,
-        "const": "AQUA_JET",
-        "move": "Aqua Jet"
-      },
-      {
-        "level": 13,
-        "const": "DOUBLE_KICK",
-        "move": "Double Kick"
-      },
-      {
-        "level": 19,
-        "const": "BULLDOZE",
-        "move": "Bulldoze"
-      },
-      {
-        "level": 20,
-        "const": "HEADBUTT",
-        "move": "Headbutt"
-      },
-      {
-        "level": 22,
-        "const": "LIQUIDATION",
-        "move": "Liquidation"
-      },
-      {
-        "level": 22,
-        "const": "STOMP",
-        "move": "Stomp"
-      },
-      {
-        "level": 25,
-        "const": "REST",
-        "move": "Rest"
-      },
-      {
-        "level": 30,
-        "const": "ZEN_HEADBUTT",
-        "move": "Zen Headbutt"
-      },
-      {
-        "level": 30,
-        "const": "REVERSAL",
-        "move": "Reversal"
-      },
-      {
-        "level": 30,
-        "const": "ENDURE",
-        "move": "Endure"
-      },
-      {
-        "level": 30,
-        "const": "ROCK_SLIDE",
-        "move": "Rock Slide"
-      },
-      {
-        "level": 30,
-        "const": "BODY_SLAM",
-        "move": "Body Slam"
-      },
-      {
-        "level": 30,
-        "const": "HORN_ATTACK",
-        "move": "Horn Attack"
-      },
-      {
-        "level": 32,
-        "const": "BRICK_BREAK",
-        "move": "Brick Break"
       },
       {
         "level": 34,
-        "const": "SWAGGER",
-        "move": "Swagger"
+        "const": "CRUNCH",
+        "move": "Crunch"
       },
       {
-        "level": 36,
-        "const": "RAGING_BULL",
-        "move": "Raging Bull"
-      },
-      {
-        "level": 36,
+        "level": 37,
         "const": "WILD_CHARGE",
         "move": "Wild Charge"
       },
       {
-        "level": 38,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
-      },
-      {
         "level": 40,
-        "const": "IRON_HEAD",
-        "move": "Iron Head"
+        "const": "THUNDERBOLT",
+        "move": "Thunderbolt"
       },
       {
-        "level": 44,
-        "const": "SUBMISSION",
-        "move": "Submission"
+        "level": 43,
+        "const": "THUNDER",
+        "move": "Thunder"
       },
       {
         "level": 48,
-        "const": "MEGAHORN",
-        "move": "Megahorn"
-      },
-      {
-        "level": 50,
-        "const": "THRASH",
-        "move": "Thrash"
-      },
-      {
-        "level": 52,
-        "const": "DOUBLE_EDGE",
-        "move": "Double-Edge"
-      },
-      {
-        "level": 56,
-        "const": "OUTRAGE",
-        "move": "Outrage"
-      },
-      {
-        "level": 60,
-        "const": "CLOSE_COMBAT",
-        "move": "Close Combat"
+        "const": "OVERHEAT",
+        "move": "Overheat"
       }
     ],
-    "evolutions": [],
+    "evolutions": [
+      {
+        "method": "EVOLVE_LEVEL",
+        "args": [
+          "26"
+        ],
+        "target": "MANECTRIC",
+        "text": "Level 26",
+        "target_name": "Manectric",
+        "target_slug": "manectric"
+      }
+    ],
     "egg_moves": [
-      "REVERSAL",
-      "ENDURE",
-      "ROCK_SLIDE",
-      "BODY_SLAM",
-      "HORN_ATTACK",
-      "CURSE"
+      "HEADBUTT",
+      "CURSE",
+      "SWIFT",
+      "SPARK",
+      "CRUNCH",
+      "THUNDER_FANG",
+      "ICE_FANG",
+      "FIRE_FANG",
+      "DISCHARGE"
     ],
     "tmhm": [
       "HEADBUTT",
       "CURSE",
-      "ROCK_TOMB",
+      "ROAR",
       "TOXIC",
-      "ROCK_SMASH",
+      "ZAP_CANNON",
       "HIDDEN_POWER",
-      "WORK_UP",
-      "HYPER_BEAM",
       "PROTECT",
       "RAIN_DANCE",
       "FACADE",
-      "IRON_HEAD",
-      "EARTHQUAKE",
+      "THUNDER",
       "RETURN",
-      "DIG",
+      "MUD_SLAP",
       "SWAGGER",
-      "SANDSTORM",
-      "BULK_UP",
+      "SWIFT",
       "REST",
+      "ATTRACT",
       "THIEF",
-      "ZEN_HEADBUTT",
-      "SURF",
       "STRENGTH",
-      "WHIRLPOOL",
-      "WATERFALL"
+      "FLASH",
+      "FLAMETHROWER",
+      "THUNDERBOLT"
     ],
     "info": {
-      "catch_rate": 45,
-      "base_exp": 172,
+      "catch_rate": 120,
+      "base_exp": 59,
       "items": [
         "NO_ITEM",
         "NO_ITEM"
       ],
-      "gender": "100% male",
+      "gender": "50% male, 50% female",
       "egg_cycles": 20,
       "growth": "Slow",
       "egg_groups": [
         "Field"
       ]
     },
-    "sprite": "assets/pokemon/tauros-paldean-water.png",
+    "sprite": "assets/pokemon/electrike.png",
     "tutor_moves": [
       "SUBSTITUTE",
-      "SLEEP_TALK"
+      "SLEEP_TALK",
+      "LIGHT_SCREEN",
+      "THUNDER_WAVE"
     ],
     "blackthorn_tutor_moves": [
-      "AERIAL_ACE",
-      "AVALANCHE",
-      "BULLET_SEED",
-      "DRILL_RUN",
+      "AGILITY",
+      "BODY_SLAM",
+      "DOUBLE_EDGE",
+      "DOUBLE_TEAM",
+      "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
-      "HYDRO_PUMP",
       "IRON_TAIL",
-      "LIGHT_SCREEN",
-      "LOW_SWEEP",
-      "REFLECT",
-      "SCALD",
-      "STONE_EDGE",
-      "TAKE_DOWN",
-      "TAUNT",
-      "WATER_PULSE"
+      "MIMIC",
+      "PSYCHIC_FANGS",
+      "SIGNAL_BEAM",
+      "SNORE",
+      "VOLT_SWITCH"
     ],
     "evolves_from": null,
     "original_types": [
-      "Fighting",
-      "Water"
+      "Electric"
     ],
     "updated_types": [
-      "Fighting",
-      "Water"
+      "Electric"
     ],
     "updated_stats": {
-      "HP": 75,
-      "Attack": 115,
-      "Defense": 110,
-      "Speed": 100,
-      "Sp. Atk": 40,
-      "Sp. Def": 80
+      "HP": 40,
+      "Attack": 45,
+      "Defense": 40,
+      "Speed": 65,
+      "Sp. Atk": 65,
+      "Sp. Def": 40
     },
     "original_stats": {
-      "HP": 75,
-      "Attack": 110,
-      "Defense": 105,
-      "Speed": 100,
-      "Sp. Atk": 30,
-      "Sp. Def": 70
+      "HP": 40,
+      "Attack": 45,
+      "Defense": 40,
+      "Speed": 65,
+      "Sp. Atk": 65,
+      "Sp. Def": 40
     },
     "original_stats_source": "modern main games",
-    "sprite_size": 56,
-    "back": "assets/pokemon/tauros-paldean-water.back.png",
+    "sprite_size": 40,
+    "back": "assets/pokemon/electrike.back.png",
     "back_size": 48,
     "anim": {
-      "sheet": "assets/pokemon/tauros-paldean-water.sheet.png",
-      "size": 56,
-      "frames": 8,
+      "sheet": "assets/pokemon/electrike.sheet.png",
+      "size": 40,
+      "frames": 6,
       "main": [
         [
-          0,
+          1,
+          4
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          1,
           8
         ],
         [
-          1,
-          12
-        ],
-        [
-          0,
-          5
-        ],
-        [
           3,
-          7
-        ],
-        [
-          4,
-          7
-        ],
-        [
-          5,
-          7
-        ],
-        [
-          6,
-          7
-        ],
-        [
-          3,
-          7
-        ],
-        [
-          4,
-          7
-        ],
-        [
-          5,
-          7
-        ],
-        [
-          6,
-          7
-        ],
-        [
-          1,
           4
         ],
         [
-          0,
-          4
+          4,
+          6
         ],
         [
-          7,
-          12
+          0,
+          6
+        ],
+        [
+          4,
+          6
         ]
       ],
       "idle": [
@@ -216210,15 +215635,7 @@
           6
         ],
         [
-          2,
-          6
-        ],
-        [
-          0,
-          6
-        ],
-        [
-          2,
+          5,
           6
         ]
       ],
@@ -216236,9 +215653,9 @@
         "move": "Curse"
       },
       {
-        "tm": "TM04",
-        "const": "ROCK_TOMB",
-        "move": "Rock Tomb"
+        "tm": "TM05",
+        "const": "ROAR",
+        "move": "Roar"
       },
       {
         "tm": "TM06",
@@ -216246,9 +215663,9 @@
         "move": "Toxic"
       },
       {
-        "tm": "TM08",
-        "const": "ROCK_SMASH",
-        "move": "Rock Smash"
+        "tm": "TM07",
+        "const": "ZAP_CANNON",
+        "move": "Zap Cannon"
       },
       {
         "tm": "TM10",
@@ -216256,9 +215673,389 @@
         "move": "Hidden Power"
       },
       {
-        "tm": "TM13",
-        "const": "WORK_UP",
-        "move": "Work Up"
+        "tm": "TM17",
+        "const": "PROTECT",
+        "move": "Protect"
+      },
+      {
+        "tm": "TM18",
+        "const": "RAIN_DANCE",
+        "move": "Rain Dance"
+      },
+      {
+        "tm": "TM21",
+        "const": "FACADE",
+        "move": "Facade"
+      },
+      {
+        "tm": "TM25",
+        "const": "THUNDER",
+        "move": "Thunder"
+      },
+      {
+        "tm": "TM27",
+        "const": "RETURN",
+        "move": "Return"
+      },
+      {
+        "tm": "TM31",
+        "const": "MUD_SLAP",
+        "move": "Mud-Slap"
+      },
+      {
+        "tm": "TM32",
+        "const": "SWAGGER",
+        "move": "Swagger"
+      },
+      {
+        "tm": "TM39",
+        "const": "SWIFT",
+        "move": "Swift"
+      },
+      {
+        "tm": "TM44",
+        "const": "REST",
+        "move": "Rest"
+      },
+      {
+        "tm": "TM45",
+        "const": "ATTRACT",
+        "move": "Attract"
+      },
+      {
+        "tm": "TM46",
+        "const": "THIEF",
+        "move": "Thief"
+      },
+      {
+        "tm": "HM04",
+        "const": "STRENGTH",
+        "move": "Strength"
+      },
+      {
+        "tm": "HM05",
+        "const": "FLASH",
+        "move": "Flash"
+      },
+      {
+        "tm": "Tutor",
+        "const": "FLAMETHROWER",
+        "move": "Flamethrower"
+      },
+      {
+        "tm": "Tutor",
+        "const": "THUNDERBOLT",
+        "move": "Thunderbolt"
+      }
+    ]
+  },
+  {
+    "const": "MANECTRIC",
+    "name": "Manectric",
+    "number": 468,
+    "stats": {
+      "HP": 70,
+      "Attack": 75,
+      "Defense": 60,
+      "Speed": 105,
+      "Sp. Atk": 105,
+      "Sp. Def": 60
+    },
+    "types": [
+      "Electric"
+    ],
+    "abilities": [
+      "Static",
+      "Lightning Rod",
+      "Intimidate"
+    ],
+    "ability_slots": [
+      {
+        "name": "Static",
+        "slot": 1
+      },
+      {
+        "name": "Lightning Rod",
+        "slot": 2
+      },
+      {
+        "name": "Intimidate",
+        "slot": 3
+      }
+    ],
+    "learnset": [
+      {
+        "level": 1,
+        "const": "LEER",
+        "move": "Leer"
+      },
+      {
+        "level": 1,
+        "const": "TACKLE",
+        "move": "Tackle"
+      },
+      {
+        "level": 4,
+        "const": "THUNDER_WAVE",
+        "move": "Thunder Wave"
+      },
+      {
+        "level": 8,
+        "const": "THUNDERSHOCK",
+        "move": "Thunder Shock"
+      },
+      {
+        "level": 10,
+        "const": "QUICK_ATTACK",
+        "move": "Quick Attack"
+      },
+      {
+        "level": 13,
+        "const": "SPARK",
+        "move": "Spark"
+      },
+      {
+        "level": 16,
+        "const": "BITE",
+        "move": "Bite"
+      },
+      {
+        "level": 22,
+        "const": "ROAR",
+        "move": "Roar"
+      },
+      {
+        "level": 25,
+        "const": "FIRE_FANG",
+        "move": "Fire Fang"
+      },
+      {
+        "level": 25,
+        "const": "ICE_FANG",
+        "move": "Ice Fang"
+      },
+      {
+        "level": 25,
+        "const": "THUNDER_FANG",
+        "move": "Thunder Fang"
+      },
+      {
+        "level": 30,
+        "const": "SNARL",
+        "move": "Snarl"
+      },
+      {
+        "level": 33,
+        "const": "DISCHARGE",
+        "move": "Discharge"
+      },
+      {
+        "level": 35,
+        "const": "FLAMETHROWER",
+        "move": "Flamethrower"
+      },
+      {
+        "level": 37,
+        "const": "CRUNCH",
+        "move": "Crunch"
+      },
+      {
+        "level": 40,
+        "const": "THUNDERBOLT",
+        "move": "Thunderbolt"
+      },
+      {
+        "level": 41,
+        "const": "WILD_CHARGE",
+        "move": "Wild Charge"
+      },
+      {
+        "level": 49,
+        "const": "THUNDER",
+        "move": "Thunder"
+      },
+      {
+        "level": 50,
+        "const": "OVERHEAT",
+        "move": "Overheat"
+      }
+    ],
+    "evolutions": [],
+    "egg_moves": [
+      "HEADBUTT",
+      "CURSE",
+      "SWIFT",
+      "SPARK",
+      "CRUNCH",
+      "THUNDER_FANG",
+      "ICE_FANG",
+      "FIRE_FANG",
+      "DISCHARGE"
+    ],
+    "tmhm": [
+      "HEADBUTT",
+      "CURSE",
+      "ROAR",
+      "TOXIC",
+      "ZAP_CANNON",
+      "HIDDEN_POWER",
+      "HYPER_BEAM",
+      "PROTECT",
+      "RAIN_DANCE",
+      "FACADE",
+      "THUNDER",
+      "RETURN",
+      "MUD_SLAP",
+      "SWAGGER",
+      "SWIFT",
+      "REST",
+      "ATTRACT",
+      "THIEF",
+      "STRENGTH",
+      "FLASH",
+      "FLAMETHROWER",
+      "THUNDERBOLT"
+    ],
+    "info": {
+      "catch_rate": 45,
+      "base_exp": 166,
+      "items": [
+        "NO_ITEM",
+        "NO_ITEM"
+      ],
+      "gender": "50% male, 50% female",
+      "egg_cycles": 20,
+      "growth": "Slow",
+      "egg_groups": [
+        "Field"
+      ]
+    },
+    "sprite": "assets/pokemon/manectric.png",
+    "tutor_moves": [
+      "SUBSTITUTE",
+      "SLEEP_TALK",
+      "LIGHT_SCREEN",
+      "THUNDER_WAVE"
+    ],
+    "blackthorn_tutor_moves": [
+      "AGILITY",
+      "BODY_SLAM",
+      "DOUBLE_EDGE",
+      "DOUBLE_TEAM",
+      "ENDURE",
+      "FLAME_CHARGE",
+      "FRUSTRATION",
+      "GIGA_IMPACT",
+      "HYPER_VOICE",
+      "IRON_TAIL",
+      "MIMIC",
+      "PSYCHIC_FANGS",
+      "RAZOR_WIND",
+      "SCARY_FACE",
+      "SIGNAL_BEAM",
+      "SNORE",
+      "VOLT_SWITCH"
+    ],
+    "evolves_from": {
+      "const": "ELECTRIKE",
+      "name": "Electrike",
+      "slug": "electrike",
+      "text": "Level 26"
+    },
+    "original_types": [
+      "Electric"
+    ],
+    "updated_types": [
+      "Electric"
+    ],
+    "updated_stats": {
+      "HP": 70,
+      "Attack": 75,
+      "Defense": 60,
+      "Speed": 105,
+      "Sp. Atk": 105,
+      "Sp. Def": 60
+    },
+    "original_stats": {
+      "HP": 70,
+      "Attack": 75,
+      "Defense": 60,
+      "Speed": 105,
+      "Sp. Atk": 105,
+      "Sp. Def": 60
+    },
+    "original_stats_source": "modern main games",
+    "sprite_size": 56,
+    "back": "assets/pokemon/manectric.back.png",
+    "back_size": 48,
+    "anim": {
+      "sheet": "assets/pokemon/manectric.sheet.png",
+      "size": 56,
+      "frames": 5,
+      "main": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          3,
+          18
+        ]
+      ],
+      "idle": [
+        [
+          1,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "gap": 18
+    },
+    "tmhm_labeled": [
+      {
+        "tm": "TM02",
+        "const": "HEADBUTT",
+        "move": "Headbutt"
+      },
+      {
+        "tm": "TM03",
+        "const": "CURSE",
+        "move": "Curse"
+      },
+      {
+        "tm": "TM05",
+        "const": "ROAR",
+        "move": "Roar"
+      },
+      {
+        "tm": "TM06",
+        "const": "TOXIC",
+        "move": "Toxic"
+      },
+      {
+        "tm": "TM07",
+        "const": "ZAP_CANNON",
+        "move": "Zap Cannon"
+      },
+      {
+        "tm": "TM10",
+        "const": "HIDDEN_POWER",
+        "move": "Hidden Power"
       },
       {
         "tm": "TM15",
@@ -216281,14 +216078,9 @@
         "move": "Facade"
       },
       {
-        "tm": "TM23",
-        "const": "IRON_HEAD",
-        "move": "Iron Head"
-      },
-      {
-        "tm": "TM26",
-        "const": "EARTHQUAKE",
-        "move": "Earthquake"
+        "tm": "TM25",
+        "const": "THUNDER",
+        "move": "Thunder"
       },
       {
         "tm": "TM27",
@@ -216296,9 +216088,9 @@
         "move": "Return"
       },
       {
-        "tm": "TM28",
-        "const": "DIG",
-        "move": "Dig"
+        "tm": "TM31",
+        "const": "MUD_SLAP",
+        "move": "Mud-Slap"
       },
       {
         "tm": "TM32",
@@ -216306,14 +216098,9 @@
         "move": "Swagger"
       },
       {
-        "tm": "TM37",
-        "const": "SANDSTORM",
-        "move": "Sandstorm"
-      },
-      {
-        "tm": "TM40",
-        "const": "BULK_UP",
-        "move": "Bulk Up"
+        "tm": "TM39",
+        "const": "SWIFT",
+        "move": "Swift"
       },
       {
         "tm": "TM44",
@@ -216321,19 +216108,14 @@
         "move": "Rest"
       },
       {
+        "tm": "TM45",
+        "const": "ATTRACT",
+        "move": "Attract"
+      },
+      {
         "tm": "TM46",
         "const": "THIEF",
         "move": "Thief"
-      },
-      {
-        "tm": "TM52",
-        "const": "ZEN_HEADBUTT",
-        "move": "Zen Headbutt"
-      },
-      {
-        "tm": "HM03",
-        "const": "SURF",
-        "move": "Surf"
       },
       {
         "tm": "HM04",
@@ -216341,21 +216123,26 @@
         "move": "Strength"
       },
       {
-        "tm": "HM06",
-        "const": "WHIRLPOOL",
-        "move": "Whirlpool"
+        "tm": "HM05",
+        "const": "FLASH",
+        "move": "Flash"
       },
       {
-        "tm": "HM07",
-        "const": "WATERFALL",
-        "move": "Waterfall"
+        "tm": "Tutor",
+        "const": "FLAMETHROWER",
+        "move": "Flamethrower"
+      },
+      {
+        "tm": "Tutor",
+        "const": "THUNDERBOLT",
+        "move": "Thunderbolt"
       }
     ]
   },
   {
     "const": "BOUNSWEET",
     "name": "Bounsweet",
-    "number": 470,
+    "number": 469,
     "stats": {
       "HP": 42,
       "Attack": 30,
@@ -216678,7 +216465,7 @@
   {
     "const": "STEENEE",
     "name": "Steenee",
-    "number": 471,
+    "number": 470,
     "stats": {
       "HP": 52,
       "Attack": 40,
@@ -217025,7 +216812,7 @@
   {
     "const": "TSAREENA",
     "name": "Tsareena",
-    "number": 472,
+    "number": 471,
     "stats": {
       "HP": 72,
       "Attack": 120,
@@ -217402,7 +217189,7 @@
   {
     "const": "ARON",
     "name": "Aron",
-    "number": 473,
+    "number": 472,
     "stats": {
       "HP": 50,
       "Attack": 70,
@@ -217827,7 +217614,7 @@
   {
     "const": "LAIRON",
     "name": "Lairon",
-    "number": 474,
+    "number": 473,
     "stats": {
       "HP": 60,
       "Attack": 90,
@@ -218275,7 +218062,7 @@
   {
     "const": "AGGRON",
     "name": "Aggron",
-    "number": 475,
+    "number": 474,
     "stats": {
       "HP": 80,
       "Attack": 110,
@@ -218841,7 +218628,7 @@
   {
     "const": "GLIMMET",
     "name": "Glimmet",
-    "number": 476,
+    "number": 475,
     "stats": {
       "HP": 48,
       "Attack": 35,
@@ -219148,7 +218935,7 @@
   {
     "const": "GLIMMORA",
     "name": "Glimmora",
-    "number": 477,
+    "number": 476,
     "stats": {
       "HP": 83,
       "Attack": 55,
@@ -219481,7 +219268,7 @@
   {
     "const": "MAREANIE",
     "name": "Mareanie",
-    "number": 478,
+    "number": 477,
     "stats": {
       "HP": 50,
       "Attack": 53,
@@ -219822,7 +219609,7 @@
   {
     "const": "TOXAPEX",
     "name": "Toxapex",
-    "number": 479,
+    "number": 478,
     "stats": {
       "HP": 50,
       "Attack": 63,
@@ -220196,7 +219983,7 @@
   {
     "const": "ZANGOOSE",
     "name": "Zangoose",
-    "number": 480,
+    "number": 479,
     "stats": {
       "HP": 75,
       "Attack": 125,
@@ -220769,7 +220556,7 @@
   {
     "const": "SEVIPER",
     "name": "Seviper",
-    "number": 481,
+    "number": 480,
     "stats": {
       "HP": 75,
       "Attack": 115,
@@ -221247,7 +221034,7 @@
   {
     "const": "SHUPPET",
     "name": "Shuppet",
-    "number": 482,
+    "number": 481,
     "stats": {
       "HP": 44,
       "Attack": 75,
@@ -221689,7 +221476,7 @@
   {
     "const": "BANETTE",
     "name": "Banette",
-    "number": 483,
+    "number": 482,
     "stats": {
       "HP": 74,
       "Attack": 125,
@@ -222150,7 +221937,7 @@
   {
     "const": "ARCHEN",
     "name": "Archen",
-    "number": 484,
+    "number": 483,
     "stats": {
       "HP": 55,
       "Attack": 112,
@@ -222593,7 +222380,7 @@
   {
     "const": "ARCHEOPS",
     "name": "Archeops",
-    "number": 485,
+    "number": 484,
     "stats": {
       "HP": 75,
       "Attack": 135,
@@ -223081,7 +222868,7 @@
   {
     "const": "TIRTOUGA",
     "name": "Tirtouga",
-    "number": 486,
+    "number": 485,
     "stats": {
       "HP": 54,
       "Attack": 78,
@@ -223517,7 +223304,7 @@
   {
     "const": "CARRACOSTA",
     "name": "Carracosta",
-    "number": 487,
+    "number": 486,
     "stats": {
       "HP": 70,
       "Attack": 117,
@@ -223984,7 +223771,7 @@
   {
     "const": "LITWICK",
     "name": "Litwick",
-    "number": 488,
+    "number": 487,
     "stats": {
       "HP": 50,
       "Attack": 30,
@@ -224385,7 +224172,7 @@
   {
     "const": "LAMPENT",
     "name": "Lampent",
-    "number": 489,
+    "number": 488,
     "stats": {
       "HP": 60,
       "Attack": 40,
@@ -224799,7 +224586,7 @@
   {
     "const": "CHANDELURE",
     "name": "Chandelure",
-    "number": 490,
+    "number": 489,
     "stats": {
       "HP": 60,
       "Attack": 55,
@@ -225257,7 +225044,7 @@
   {
     "const": "JOLTIK",
     "name": "Joltik",
-    "number": 491,
+    "number": 490,
     "stats": {
       "HP": 50,
       "Attack": 47,
@@ -225647,7 +225434,7 @@
   {
     "const": "GALVANTULA",
     "name": "Galvantula",
-    "number": 492,
+    "number": 491,
     "stats": {
       "HP": 70,
       "Attack": 77,
@@ -226017,7 +225804,7 @@
   {
     "const": "MAWILE",
     "name": "Mawile",
-    "number": 493,
+    "number": 492,
     "stats": {
       "HP": 60,
       "Attack": 60,
@@ -226465,7 +226252,7 @@
   {
     "const": "NOIBAT",
     "name": "Noibat",
-    "number": 494,
+    "number": 493,
     "stats": {
       "HP": 40,
       "Attack": 30,
@@ -226887,7 +226674,7 @@
   {
     "const": "NOIVERN",
     "name": "Noivern",
-    "number": 495,
+    "number": 494,
     "stats": {
       "HP": 85,
       "Attack": 60,
@@ -227368,7 +227155,7 @@
   {
     "const": "SALANDIT",
     "name": "Salandit",
-    "number": 496,
+    "number": 495,
     "stats": {
       "HP": 48,
       "Attack": 44,
@@ -227805,7 +227592,7 @@
   {
     "const": "SALAZZLE",
     "name": "Salazzle",
-    "number": 497,
+    "number": 496,
     "stats": {
       "HP": 68,
       "Attack": 64,
@@ -228309,7 +228096,7 @@
   {
     "const": "SABLEYE",
     "name": "Sableye",
-    "number": 498,
+    "number": 497,
     "stats": {
       "HP": 60,
       "Attack": 75,
@@ -228855,7 +228642,7 @@
   {
     "const": "FINIZEN",
     "name": "Finizen",
-    "number": 499,
+    "number": 498,
     "stats": {
       "HP": 70,
       "Attack": 45,
@@ -229221,7 +229008,7 @@
   {
     "const": "PALAFIN",
     "name": "Palafin",
-    "number": 500,
+    "number": 499,
     "stats": {
       "HP": 90,
       "Attack": 120,
@@ -229665,7 +229452,7 @@
   {
     "const": "JIRACHI",
     "name": "Jirachi",
-    "number": 501,
+    "number": 500,
     "stats": {
       "HP": 100,
       "Attack": 100,

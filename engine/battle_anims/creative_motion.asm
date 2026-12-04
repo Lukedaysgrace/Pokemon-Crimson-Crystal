@@ -226,3 +226,51 @@ BattleAnimFunction_BubbleRise:
 	add hl, bc
 	dec [hl]
 	ret
+
+BattleAnimFunction_GhostRise:
+; Poltergeist's ghost. Rises 36px out of its portal at 1px/frame while shaking
+; side to side, bobs while
+; it hovers, then dips into the portal as it fades out. Its frameset reveals
+; the tile rows in step with the rise; the portal (created first, so drawn on
+; top) hides the cut edge of the lowest visible row.
+	ld hl, BATTLEANIMSTRUCT_0F
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	cp 36
+	jr c, .rise
+	cp 36 + 84
+	jr c, .hover
+	cp 36 + 84 + 16
+	ret nc
+	sub 36 + 84
+	srl a
+	sub 36 ; sink 8px at 0.5px/frame while the frameset flickers it out
+	jr .set
+.rise
+	; shake side to side (3px either way, flipping every 2 frames) as it rises
+	ld d, 3
+	bit 1, a
+	jr z, .shake
+	ld d, -3
+.shake
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], d
+	inc a
+	cpl
+	inc a ; -(frame + 1)
+	jr .set
+.hover
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], 0 ; settle once it has fully risen
+	add a ; one bob every 32 frames
+	ld d, 2
+	call BattleAnim_Sine
+	sub 36
+.set
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ret

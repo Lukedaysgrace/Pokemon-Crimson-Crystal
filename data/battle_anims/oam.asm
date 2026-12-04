@@ -447,6 +447,11 @@ BattleAnimOAMData:
 	dbbw $01, 1, .OAMData_ACID_BUBBLE_1x1 ; BATTLEANIMOAMSET_ACID_BUBBLE_MEDIUM
 	dbbw $02, 4, .OAMData_ACID_BUBBLE_2x2 ; BATTLEANIMOAMSET_ACID_BUBBLE_LARGE
 	dbbw $06, 4, .OAMData_ACID_BUBBLE_2x2 ; BATTLEANIMOAMSET_ACID_BUBBLE_POP
+	dbbw $00, 4, .OAMData_PoltergeistGhost ; BATTLEANIMOAMSET_POLTERGEIST_1ROW
+	dbbw $00, 8, .OAMData_PoltergeistGhost ; BATTLEANIMOAMSET_POLTERGEIST_2ROWS
+	dbbw $00, 12, .OAMData_PoltergeistGhost ; BATTLEANIMOAMSET_POLTERGEIST_3ROWS
+	dbbw $00, 16, .OAMData_PoltergeistGhost ; BATTLEANIMOAMSET_POLTERGEIST_4ROWS
+	dbbw $00, 1, .OAMData_PoltergeistHidden ; BATTLEANIMOAMSET_POLTERGEIST_HIDDEN
 
 
 .OAMData_lumina_crash:
@@ -3160,3 +3165,27 @@ BattleAnimOAMData:
 	dsprite 0, -8, 0, 0, $01, $0
 	dsprite 0, 0, 0, -8, $02, $0
 	dsprite 0, 0, 0, 0, $03, $0
+
+.OAMData_PoltergeistGhost:
+; 32x32 ghost, top row first; drawn 4px above the anchor so a row only
+; shows once it has cleared the portal
+	dsprite -1, 4, -2, 0, $00, $0
+	dsprite -1, 4, -1, 0, $01, $0
+	dsprite -1, 4, 0, 0, $02, $0
+	dsprite -1, 4, 1, 0, $03, $0
+	dsprite 0, 4, -2, 0, $04, $0
+	dsprite 0, 4, -1, 0, $05, $0
+	dsprite 0, 4, 0, 0, $06, $0
+	dsprite 0, 4, 1, 0, $07, $0
+	dsprite 1, 4, -2, 0, $08, $0
+	dsprite 1, 4, -1, 0, $09, $0
+	dsprite 1, 4, 0, 0, $0a, $0
+	dsprite 1, 4, 1, 0, $0b, $0
+	dsprite 2, 4, -2, 0, $0c, $0
+	dsprite 2, 4, -1, 0, $0d, $0
+	dsprite 2, 4, 0, 0, $0e, $0
+	dsprite 2, 4, 1, 0, $0f, $0
+
+.OAMData_PoltergeistHidden:
+; one sprite pushed below the screen: a blank flicker frame
+	dsprite 17, 4, 0, 0, $00, $0

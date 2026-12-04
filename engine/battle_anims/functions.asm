@@ -130,6 +130,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_SwarmOrbit
 	dw BattleAnimFunction_FlameTwirl
 	dw BattleAnimFunction_BubbleRise
+	dw BattleAnimFunction_GhostRise
 
 BattleAnimFunction_Stat:
 ; Polished Crystal's RadialMoveOut_Stats: speed 3, distance 80.

@@ -445,8 +445,8 @@ AnimationPointers:
 	dba SneaslerAnimation
 	dba WooperPaldeanAnimation
 	dba ClodsireAnimation
-	dba TaurosPaldeanFireAnimation
-	dba TaurosPaldeanWaterAnimation
+	dba ElectrikeAnimation
+	dba ManectricAnimation
 	dba WatuAnimation
 	dba BounsweetAnimation
 	dba SteeneeAnimation

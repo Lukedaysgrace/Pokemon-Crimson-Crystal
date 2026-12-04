@@ -443,3 +443,7 @@ MoveNames::
 	db "HEAVY SLAM@"
 	db "TWIN BEAM@"
 	db "KING SHIELD@"
+	db "FIRE LASH@"
+	db "POLTERGEIST@"
+	db "PSYCHICFANGS@"
+	db "JET PUNCH@"

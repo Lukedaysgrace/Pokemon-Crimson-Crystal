@@ -122,6 +122,7 @@ AlphabeticalPokedexOrder:
 	dw EKANS
 	dw ELECTABUZZ
 	dw ELECTIVIRE
+	dw ELECTRIKE
 	dw ELECTRODE
 	dw ELECTRODE_HISUIAN
 	dw ELEKID
@@ -256,6 +257,7 @@ AlphabeticalPokedexOrder:
 	dw MAGNETON
 	dw MAGNEZONE
 	dw MAMOSWINE
+	dw MANECTRIC
 	dw MANKEY
 	dw MANTINE
 	dw MANTYKE
@@ -426,8 +428,6 @@ AlphabeticalPokedexOrder:
 	dw TANGELA
 	dw TANGROWTH
 	dw TAUROS
-	dw TAUROS_PALDEAN_FIRE
-	dw TAUROS_PALDEAN_WATER
 	dw TEDDIURSA
 	dw TEDDIURSABM
 	dw TENTACOOL

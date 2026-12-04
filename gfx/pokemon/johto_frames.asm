@@ -301,8 +301,8 @@ TyphlosionHisuianFrames:  INCLUDE "gfx/pokemon/typhlosion_hisuian/frames.asm"
 SneaselHisuianFrames:  INCLUDE "gfx/pokemon/sneasel_hisuian/frames.asm"
 WooperPaldeanFrames:  INCLUDE "gfx/pokemon/wooper_paldean/frames.asm"
 ClodsireFrames:  INCLUDE "gfx/pokemon/clodsire/frames.asm"
-TaurosPaldeanFireFrames:  INCLUDE "gfx/pokemon/tauros_paldean_fire/frames.asm"
-TaurosPaldeanWaterFrames:  INCLUDE "gfx/pokemon/tauros_paldean_water/frames.asm"
+ElectrikeFrames:  INCLUDE "gfx/pokemon/electrike/frames.asm"
+ManectricFrames:  INCLUDE "gfx/pokemon/manectric/frames.asm"
 SneaslerFrames:  INCLUDE "gfx/pokemon/sneasler/frames.asm"
 SECTION "Pic Animations 4", ROMX
 

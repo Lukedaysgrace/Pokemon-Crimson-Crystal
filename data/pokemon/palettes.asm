@@ -922,10 +922,10 @@ INCBIN "gfx/pokemon/wooper_paldean/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/wooper_paldean/shiny.pal"
 INCBIN "gfx/pokemon/clodsire/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/clodsire/shiny.pal"
-INCBIN "gfx/pokemon/tauros_paldean_fire/front.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/tauros_paldean_fire/shiny.pal"
-INCBIN "gfx/pokemon/tauros_paldean_water/front.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/tauros_paldean_water/shiny.pal"
+INCBIN "gfx/pokemon/electrike/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/electrike/shiny.pal"
+INCBIN "gfx/pokemon/manectric/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/manectric/shiny.pal"
 INCBIN "gfx/pokemon/watu/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/watu/shiny.pal"
 INCBIN "gfx/pokemon/bounsweet/front.gbcpal", middle_colors

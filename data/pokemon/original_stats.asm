@@ -244,6 +244,8 @@ OriginalPokemonStats:
 	db  65,  83,  57, 105,  95,  85
 	dw ELECTIVIRE
 	db  75, 123,  67,  95,  95,  85
+	dw ELECTRIKE
+	db  40,  45,  40,  65,  65,  40
 	dw ELECTRODE
 	db  60,  50,  70, 150,  80,  80
 	dw ELECTRODE_HISUIAN
@@ -506,6 +508,8 @@ OriginalPokemonStats:
 	db  70,  70, 115,  60, 130,  90
 	dw MAMOSWINE
 	db 110, 130,  80,  80,  70,  60
+	dw MANECTRIC
+	db  70,  75,  60, 105, 105,  60
 	dw MANKEY
 	db  40,  80,  35,  70,  35,  45
 	dw MANTINE
@@ -846,10 +850,6 @@ OriginalPokemonStats:
 	db 100, 100, 125,  50, 110,  50
 	dw TAUROS
 	db  75, 100,  95, 110,  40,  70
-	dw TAUROS_PALDEAN_FIRE
-	db  75, 110, 105, 100,  30,  70
-	dw TAUROS_PALDEAN_WATER
-	db  75, 110, 105, 100,  30,  70
 	dw TEDDIURSA
 	db  60,  80,  50,  40,  50,  50
 	dw TENTACOOL

@@ -1,6 +1,6 @@
 	db 0 ; species ID placeholder
 
-	db 110,  50,  80,  50,  80,  80
+	db 110,  50,  80,  60,  60,  90
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, FAIRY ; type

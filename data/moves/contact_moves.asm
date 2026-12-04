@@ -22,4 +22,5 @@ ContactMoves::
 	db $cc, $4d, $25, $96, $44, $28, $ea, $37
 	; TORMENT..STICKY_WEB make no contact
 	db $00, $0c, $70
-	db $07 ; HORN_LEECH (440), GRASS_KNOT (441), HEAVY_SLAM (442) make contact
+	db $e7 ; HORN_LEECH (440), GRASS_KNOT (441), HEAVY_SLAM (442), FIRE_LASH (445), POLTERGEIST (446), PSYCHIC_FANGS (447) make contact
+	db $01 ; JET_PUNCH (448) makes contact

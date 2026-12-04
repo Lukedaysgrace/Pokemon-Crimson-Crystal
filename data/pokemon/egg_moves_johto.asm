@@ -296,8 +296,8 @@ EggMovePointers2::
 	dw NoEggMoves2 ; SNEASLER
 	dw CanonicalWOOPER_PALDEANEggMoves ; WOOPER_PALDEAN
 	dw NoEggMoves2 ; CLODSIRE
-	dw CanonicalTAUROS_PALDEAN_FIREEggMoves ; TAUROS_PALDEAN_FIRE
-	dw CanonicalTAUROS_PALDEAN_WATEREggMoves ; TAUROS_PALDEAN_WATER
+	dw CanonicalELECTRIKEEggMoves ; ELECTRIKE
+	dw NoEggMoves2 ; MANECTRIC
 	dw NoEggMoves2 ; WATU
 	dw CanonicalBOUNSWEETEggMoves ; BOUNSWEET
 	dw NoEggMoves2 ; STEENEE
@@ -1223,22 +1223,6 @@ WooperPaldeanEggMoves:
 	dw SAFEGUARD
 	dw SPIKES
 	dw ACID_ARMOR
-	dw -1 ; end
-
-TaurosPaldeanFireEggMoves:
-	dw REVERSAL
-	dw ENDURE
-	dw ROCK_SLIDE
-	dw BODY_SLAM
-	dw HORN_ATTACK
-	dw -1 ; end
-
-TaurosPaldeanWaterEggMoves:
-	dw REVERSAL
-	dw ENDURE
-	dw ROCK_SLIDE
-	dw BODY_SLAM
-	dw HORN_ATTACK
 	dw -1 ; end
 
 BounsweetEggMoves:
@@ -2823,21 +2807,16 @@ CanonicalWOOPER_PALDEANEggMoves:
 	dw RECOVER
 	dw -1 ; end
 
-CanonicalTAUROS_PALDEAN_FIREEggMoves:
-	dw REVERSAL
-	dw ENDURE
-	dw ROCK_SLIDE
-	dw BODY_SLAM
+CanonicalELECTRIKEEggMoves:
+	dw HEADBUTT
 	dw CURSE
-	dw -1 ; end
-
-CanonicalTAUROS_PALDEAN_WATEREggMoves:
-	dw REVERSAL
-	dw ENDURE
-	dw ROCK_SLIDE
-	dw BODY_SLAM
-	dw HORN_ATTACK
-	dw CURSE
+	dw SWIFT
+	dw SPARK
+	dw CRUNCH
+	dw THUNDER_FANG
+	dw ICE_FANG
+	dw FIRE_FANG
+	dw DISCHARGE
 	dw -1 ; end
 
 CanonicalBOUNSWEETEggMoves:

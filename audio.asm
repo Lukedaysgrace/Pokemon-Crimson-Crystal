@@ -235,6 +235,9 @@ INCLUDE "audio/sfx_beast_triad.asm"
 SECTION "Puddle Sound Effects", ROMX
 INCLUDE "audio/sfx_puddle.asm"
 
+SECTION "Poltergeist Sound Effects", ROMX
+INCLUDE "audio/sfx_poltergeist.asm"
+
 
 SECTION "Cries", ROMX
 

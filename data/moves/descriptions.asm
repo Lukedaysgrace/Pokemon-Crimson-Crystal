@@ -449,6 +449,10 @@ MoveDescriptions1:
 	dw HeavySlamDescription
 	dw TwinBeamDescription
 	dw KingsShieldDescription
+	dw FireLashDescription
+	dw PoltergeistDescription
+	dw PsychicFangsDescription
+	dw JetPunchDescription
 
 InvalidMoveDescription:
 	db "?@"
@@ -2196,3 +2200,19 @@ TwinBeamDescription:
 KingsShieldDescription:
 	db   "Guards from hits."
 	next "Contact drops ATK.@"
+
+FireLashDescription:
+	db   "A fiery whip that"
+	next "lowers DEFENSE.@"
+
+PoltergeistDescription:
+	db   "Twice the power if"
+	next "user has no item.@"
+
+PsychicFangsDescription:
+	db   "Psychic bite that"
+	next "breaks barriers.@"
+
+JetPunchDescription:
+	db   "A torrent punch."
+	next "Always goes first.@"

@@ -445,8 +445,8 @@ BitmasksPointers:
 	dw SneaslerBitmasks
 	dw WooperPaldeanBitmasks
 	dw ClodsireBitmasks
-	dw TaurosPaldeanFireBitmasks
-	dw TaurosPaldeanWaterBitmasks
+	dw ElectrikeBitmasks
+	dw ManectricBitmasks
 	dw WatuBitmasks
 	dw BounsweetBitmasks
 	dw SteeneeBitmasks
