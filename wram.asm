@@ -3463,8 +3463,11 @@ wPalFadeDelayFrames:: db
 wPalFadeDelay:: db
 wPalFadeStepBase:: dw
 wPalFadeFrameStamp:: db
+; Nonzero: the next full-screen menu to show itself fades in from white
+; (see MenuFadeIn in engine/gfx/fade.asm).
+wMenuFadeInPending:: db
 
-	ds 101
+	ds 100
 
 wLYOverridesBackup:: ds SCREEN_HEIGHT_PX ; d200
 wLYOverridesBackupEnd::

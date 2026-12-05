@@ -68,7 +68,7 @@ TrainerCard:
 	call WaitBGMap
 	ld b, SCGB_TRAINER_CARD
 	call GetSGBLayout
-	call SetPalettes
+	farcall MenuFadeIn
 	call WaitBGMap
 	ld hl, wJumptableIndex
 	xor a ; TRAINERCARDSTATE_PAGE1_LOADGFX
@@ -677,17 +677,17 @@ TrainerCard_KantoBadgesOAM:
 	dw wKantoBadges
 
 	; Boulderbadge
-	db $80, $38, 0, 0, 0, 0
+	db $68, $18, 0, 0, 0, 0
 	db $00, $20, $24, $20 | (1 << 7)
 	db $00, $20, $24, $20 | (1 << 7)
 
 	; Cascadebadge
-	db $68, $58, 1, 1, 1, 1
+	db $68, $38, 1, 1, 1, 1
 	db $04, $20, $24, $20 | (1 << 7)
 	db $04, $20, $24, $20 | (1 << 7)
 
 	; Thunderbadge
-	db $68, $18, 2, 2, 2, 2
+	db $68, $58, 2, 2, 2, 2
 	db $08, $20, $24, $20 | (1 << 7)
 	db $08, $20, $24, $20 | (1 << 7)
 
@@ -702,7 +702,7 @@ TrainerCard_KantoBadgesOAM:
 	db $10, $20, $24, $20 | (1 << 7)
 
 	; Marshbadge
-	db $68, $38, 5, 5, 5, 5
+	db $80, $38, 5, 5, 5, 5
 	db $14, $20, $24, $20 | (1 << 7)
 	db $14, $20, $24, $20 | (1 << 7)
 

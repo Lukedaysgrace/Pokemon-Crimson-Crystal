@@ -28,7 +28,7 @@ RotateFourPalettesRight::
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 4 ; 4 steps x 2 frames = 8 frames total
+	ld c, 31 ; Polished: 31-frame fades to/from black
 	jr FadePalettes
 
 .dmg
@@ -41,7 +41,7 @@ RotateThreePalettesRight::
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 3 ; 3 steps x 2 frames = 6 frames total
+	ld c, 15 ; Polished: 15-frame fades to/from white
 	jr FadeToWhitePals
 
 .dmg
@@ -70,7 +70,7 @@ RotateFourPalettesLeft::
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 4 ; 4 steps x 2 frames = 8 frames total
+	ld c, 31 ; Polished: 31-frame fades to/from black
 	jr FadeToBlackPals
 
 .dmg
@@ -83,7 +83,7 @@ RotateThreePalettesLeft::
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 3 ; 3 steps x 2 frames = 6 frames total
+	ld c, 15 ; Polished: 15-frame fades to/from white
 	jr FadePalettes
 
 .dmg

@@ -5,8 +5,9 @@ SECTION "Smooth Palette Fades", ROMX
 ; CGB color channel (red, green, blue) toward its destination over up to
 ; 31 steps, one step per frame, producing smooth transitions on CGB.
 ;
-; Unlike Polished (which always runs the CGB at double speed), Crimson runs
-; at single speed, so the per-step math is streamlined: channel step sizes
+; Crimson now runs the CGB at double speed like Polished, so fades use
+; Polished's pacing of one color step per frame. The per-step math is
+; still streamlined (it was written for single speed): channel step sizes
 ; come from a precomputed table (data/fade_step_amounts.asm) indexed by a
 ; per-step base pointer, keeping one full step well inside one frame. Each
 ; step is fully computed before hCGBPalUpdate is raised, so the screen only
@@ -80,14 +81,24 @@ _DoFadePalettes::
 	ld [hl], a
 .delay_finished
 	ldh [hCGBPalUpdate], a
-	; c = this step's total length: 2 frames (one computing, one showing).
-	; A full step's math takes most of a frame at single speed, so a fixed
-	; 2-frame cadence is the fastest EVEN pacing available; durations below
-	; are chosen so total fade time matches Polished (total = 2 * steps).
+	; c = this step's total length in frames, at least the minimum cadence.
+	; Crimson runs the CGB in double speed (see Init), where a full step's
+	; math fits comfortably inside one frame, so - exactly like Polished
+	; Crystal/Coral - every frame shows a new color step and a fade of
+	; c frames is c distinct steps. If the CPU is ever at single speed, a
+	; step needs most of a frame to compute, so fall back to an even
+	; 2-frame cadence instead of letting steps land unevenly.
+	ldh a, [rKEY1]
+	rlca ; carry = double speed
+	ld a, 1
+	jr c, .got_min_length
+	inc a
+.got_min_length
+	cp b
+	jr c, .use_step_length
+	jr .got_length
+.use_step_length
 	ld a, b
-	cp 2
-	jr nc, .got_length
-	ld a, 2
 .got_length
 	ld c, a
 .wait_loop
@@ -363,3 +374,143 @@ FadeStepAmounts:
 ; Polished Crystal's FadeColorStep, so every channel lands exactly on
 ; its destination as the step counter reaches zero.
 INCLUDE "data/fade_step_amounts.asm"
+
+
+; Smooth menu screen transitions -----------------------------------------
+; Full-screen menus (the title/main menu/new game screens, Options, and the
+; screens opened from the Start menu) fade out to white and the next screen
+; fades in from white, 10 frames each - Polished's menu fade length.
+;
+; A transition into a menu leaves a request in wMenuFadeInPending (FadeToMenu
+; does this, and so do the startup menus). The next screen to reveal itself
+; through MenuFadeIn consumes the request and fades in; without one,
+; MenuFadeIn is a plain SetPalettes. Screens that are also used outside
+; those transitions (the Pack, in battle) therefore look exactly as before.
+
+FadeOutMenuScreen::
+; Drop-in replacement for ClearBGPalettes on menu screens: fade out to white
+; over 10 frames instead of cutting, then let VBlank push the BG map. If the
+; screen is already white, don't wait the extra 10 frames. Also drops any
+; fade-in request, since whatever comes next decides that for itself.
+	call CancelMenuFadeIn
+	ldh a, [hCGB]
+	and a
+	jr z, .done
+	call .IsBGPal0White
+	jr nz, .done
+	ld c, 10
+	call FadeToWhitePals
+.done
+	call ClearPalettes
+	jp WaitBGMap
+
+.IsBGPal0White:
+; nz if every color of the active BG palette 0 is white (nothing to fade).
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals2)
+	ldh [rSVBK], a
+	ld hl, wBGPals2
+	ld bc, NUM_PAL_COLORS << 8 ; b = colors left, c = result (0 = no)
+.loop
+	ld a, [hli]
+	cp $ff
+	jr nz, .no
+	ld a, [hli]
+	or $80 ; bit 15 is unused
+	cp $ff
+	jr nz, .no
+	dec b
+	jr nz, .loop
+	inc c
+.no
+	pop af
+	ldh [rSVBK], a
+	ld a, c
+	and a
+	ret
+
+FadeOutForMenu::
+; FadeToMenu's fade out; the menu screen it opens then fades in.
+	farcall FadeOutPalettes
+	; fallthrough
+RequestMenuFadeIn::
+	ld a, TRUE
+	jr SetMenuFadeInPending
+
+FadeInAfterMenu::
+; FinishExitMenu's fade back in to the map.
+	call CancelMenuFadeIn
+	farcall FadeInPalettes
+	ret
+
+CancelMenuFadeIn::
+; Returns the previous request in a.
+	xor a
+SetMenuFadeInPending:
+; Store a in wMenuFadeInPending; return the previous value in a.
+; Preserves bc, de and hl.
+	push bc
+	ld b, a
+	ldh a, [rSVBK]
+	ld c, a
+	ld a, BANK(wMenuFadeInPending)
+	ldh [rSVBK], a
+	ld a, [wMenuFadeInPending]
+	push af
+	ld a, b
+	ld [wMenuFadeInPending], a
+	ld a, c
+	ldh [rSVBK], a
+	pop af
+	pop bc
+	ret
+
+MenuHoldWhiteIfPending::
+; For screens that apply their colors before they finish drawing: if a
+; fade-in is pending, keep the screen white for now (leaving the request in
+; place); MenuFadeIn/MenuFadeInIfPending then fades it in once it's drawn.
+	call CancelMenuFadeIn
+	and a
+	ret z
+	call RequestMenuFadeIn
+	ldh a, [hCGB]
+	and a
+	ret z
+	jp ClearPalettes
+
+MenuFadeIn::
+; Drop-in replacement for SetPalettes where a full-screen menu reveals itself
+; (call it once the screen is drawn).
+	call MenuFadeInIfPending
+	ret c
+	jp SetPalettes
+
+MenuFadeInNow::
+; Fade the drawn screen in from white whether or not a request is pending.
+	call RequestMenuFadeIn
+	; fallthrough
+MenuFadeInIfPending::
+; If a fade-in was requested, fade the screen in from white to
+; wBGPals1/wOBPals1 over 10 frames and return carry. Otherwise return no
+; carry and change nothing. Preserves bc, de and hl.
+	call CancelMenuFadeIn
+	and a
+	ret z ; no carry
+	ldh a, [hCGB]
+	and a
+	ret z
+	push hl
+	push de
+	push bc
+	; Make the active palettes white first. A layout routine that just
+	; applied its colors may have queued them for this VBlank; this
+	; overwrites them before they can flash on screen.
+	call ClearPalettes
+	ld c, 10
+	call FadePalettes
+	pop bc
+	pop de
+	pop hl
+	scf
+	ret

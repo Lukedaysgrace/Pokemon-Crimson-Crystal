@@ -625,6 +625,7 @@ QuitItemSubmenu:
 	ret
 
 BattlePack:
+	farcall CancelMenuFadeIn ; the battle Pack never fades in
 	ld hl, wOptions
 	set NO_TEXT_SCROLL, [hl]
 	call InitPackBuffers
@@ -1476,7 +1477,9 @@ Pack_InitColors:
 	call WaitBGMap
 	ld b, SCGB_PACKPALS
 	call GetSGBLayout
-	call SetPalettes
+	; Fades in when opened from the Start menu/marts/PC (FadeToMenu);
+	; otherwise (e.g. in battle) appears at once as before.
+	farcall MenuFadeIn
 	call DelayFrame
 	ret
 

@@ -797,7 +797,7 @@ _CGB_TrainerCardKanto:
 	ld a, BROCK
 	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
-	ld a, SABRINA ; also BLAINE
+	ld a, SABRINA
 	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 	ld a, ERIKA ; also LT_SURGE
@@ -809,7 +809,7 @@ _CGB_TrainerCardKanto:
 	ld a, JANINE
 	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
-	ld a, BLUE
+	ld a, BLUE ; also BLAINE
 	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 	; each badge has its own OBJ palette (Polished Crystal style)
@@ -847,20 +847,20 @@ _CGB_TrainerCardKanto:
 	xor a ; gold/indigo/mint
 .got_pic_pal
 	call FillBoxCGB
-	; Lt.Surge (shares Erika's palette)
+	; Brock
 	hlcoord 3, 10, wAttrMap
 	lb bc, 3, 3
-	ld a, $4
-	call FillBoxCGB
-	; Sabrina
-	hlcoord 7, 10, wAttrMap
-	lb bc, 3, 3
-	ld a, $3
+	ld a, $2
 	call FillBoxCGB
 	; Misty
-	hlcoord 11, 10, wAttrMap
+	hlcoord 7, 10, wAttrMap
 	lb bc, 3, 3
 	ld a, $5
+	call FillBoxCGB
+	; Lt.Surge (shares Erika's palette)
+	hlcoord 11, 10, wAttrMap
+	lb bc, 3, 3
+	ld a, $4
 	call FillBoxCGB
 	; Erika
 	hlcoord 15, 10, wAttrMap
@@ -872,15 +872,15 @@ _CGB_TrainerCardKanto:
 	lb bc, 3, 3
 	ld a, $6
 	call FillBoxCGB
-	; Brock
+	; Sabrina
 	hlcoord 7, 13, wAttrMap
 	lb bc, 3, 3
-	ld a, $2
+	ld a, $3
 	call FillBoxCGB
-	; Blaine (shares Sabrina's palette)
+	; Blaine (shares Blue's palette)
 	hlcoord 11, 13, wAttrMap
 	lb bc, 3, 3
-	ld a, $3
+	ld a, $7
 	call FillBoxCGB
 	; Blue
 	hlcoord 15, 13, wAttrMap

@@ -80,8 +80,10 @@ InitGender:
 	call PlaceString
 	call CharSelect_PlaceArrow
 	call CharSelect_LoadCharPals
+	; Keep the screen white while it's pushed to VRAM, then fade it in.
+	call ClearPalettes
 	call WaitBGMap2
-	call SetPalettes
+	farcall MenuFadeInNow
 	ld hl, TextJump_AreYouABoyOrAreYouAGirl
 	call PrintText
 	call CharSelect_Loop

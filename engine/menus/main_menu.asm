@@ -2,12 +2,16 @@ GFX_49c0c:
 INCBIN "gfx/unknown/049c0c.2bpp"
 
 MainMenu:
+	; Fade out whatever screen we came back from (skipped if it's already
+	; white), then build the menu while the screen stays white and fade it
+	; in (see MainMenuJoypadLoop).
+	farcall FadeOutMenuScreen
 	xor a
 	ld [wDisableTextAcceleration], a
 	call Function49ed0
 	ld b, SCGB_DIPLOMA
 	call GetSGBLayout
-	call SetPalettes
+	call ClearPalettes
 	ld hl, wGameTimerPause
 	res GAMETIMERPAUSE_TIMER_PAUSED_F, [hl]
 	call MainMenu_GetWhichMenu
@@ -16,6 +20,9 @@ MainMenu:
 	ld hl, .MenuHeader
 	call LoadMenuHeader
 	call MainMenuJoypadLoop
+	push af
+	farcall FadeOutMenuScreen
+	pop af
 	call CloseWindow
 	jr c, .quit
 	call ClearTileMap
@@ -190,6 +197,9 @@ MainMenu_GetWhichMenu:
 
 MainMenuJoypadLoop:
 	call SetUpMenu
+	call MainMenu_PrintCurrentTimeAndDay
+	call WaitBGMap
+	farcall MenuFadeInNow
 .loop
 	call MainMenu_PrintCurrentTimeAndDay
 	ld a, [w2DMenuFlags1]
@@ -325,6 +335,7 @@ MainMenu_NewGame:
 	ret
 
 MainMenu_Options:
+	farcall RequestMenuFadeIn
 	farcall OptionsMenu
 	ret
 

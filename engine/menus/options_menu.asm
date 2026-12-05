@@ -35,7 +35,7 @@ _OptionsMenu:
 	call WaitBGMap
 	ld b, SCGB_DIPLOMA
 	call GetSGBLayout
-	call SetPalettes
+	farcall MenuFadeIn
 
 .joypad_loop
 	call JoyTextDelay
