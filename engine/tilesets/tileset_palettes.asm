@@ -92,7 +92,7 @@ LoadSpecialMapPalette:
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
 	farcall ApplyOceanPalette ; open-sea maps: sand-coloured foam on the normal water palette
-	call ApplyLakeOfRagePuddlePalette
+	call ApplyPuddlePalettes
 	farcall LoadGoldenrodStreetlightPalette
 	scf
 	ret
@@ -155,18 +155,70 @@ LoadSpecialMapPalette:
 	and a
 	ret
 
-ApplyLakeOfRagePuddlePalette:
-; Lake of Rage's ground is grass, so its puddles can't use the water slot (whose
-; colour 0 is the pale path colour). The red slot is unused on that map, so turn
-; it into grass + water: colour 0 = grass, 1-2 = water, 3 = grass shading.
-; Built from the palettes just loaded, so it follows johto.pal at every time of
-; day. The grass puddle block (see johto_collision.asm) only goes on this map.
-	ld a, [wMapGroup]
-	cp GROUP_LAKE_OF_RAGE
-	ret nz
-	ld a, [wMapNumber]
-	cp MAP_LAKE_OF_RAGE
-	ret nz
+; Puddle blocks draw the ground around the water in their own palette, so
+; the ground at their edges matches the blocks around them. This sets that
+; palette up on the maps that have puddles. Everything is copied from the
+; palettes just loaded, so it follows johto.pal / johto_modern.pal /
+; kanto.pal at every time of day, and the weather tint (which treats colours
+; 1-3 alike) still keeps the edges matching.
+;  - Path puddles use the water palette, with the grey dots of the dirt path
+;    in colour 3. Water itself only uses colours 0-2 on these maps (and on the
+;    edges of their neighbours that show on screen), so colour 3 is set to
+;    the dot grey (gray colour 1).
+;  - Grass puddles (Lake of Rage) use the red slot, unused there, set to the
+;    three grass colours plus the puddle's water (water colour 1). Their rim
+;    is drawn in the darkest grass colour.
+; A map listed here must not use the colour it gives up (see above), or show
+; another map's edge that does; Route 43 is the one exception, handled by
+; UpdateRoute43PuddlePalette.
+
+DEF PUDDLES_PATH  EQU 0
+DEF PUDDLES_GRASS EQU 1
+
+puddle_map: MACRO
+; map, PUDDLES_* type
+	map_id \1
+	db \2
+ENDM
+
+PuddlePaletteMaps:
+	; Johto
+	puddle_map ROUTE_43,      PUDDLES_PATH
+	puddle_map ROUTE_33,      PUDDLES_PATH
+	puddle_map AZALEA_TOWN,   PUDDLES_PATH
+	puddle_map LAKE_OF_RAGE,  PUDDLES_GRASS
+	; Kanto
+	puddle_map PALLET_TOWN,   PUDDLES_PATH
+	puddle_map VIRIDIAN_CITY, PUDDLES_PATH
+	puddle_map PEWTER_CITY,   PUDDLES_PATH
+	puddle_map CERULEAN_CITY, PUDDLES_PATH
+	puddle_map FUCHSIA_CITY,  PUDDLES_PATH
+	db -1
+
+; Route 43 runs straight into Mahogany Town, whose snowy trees need water
+; colour 3 to stay black. From this row down, Mahogany's top edge can be on
+; screen, and the southern puddle (block row 22) no longer can.
+DEF ROUTE_43_MAHOGANY_VIEW_Y EQU 50
+
+ApplyPuddlePalettes:
+; (wMapGroup, wMapNumber and wYCoord are in another WRAM bank than wBGPals1,
+; so everything that reads them happens before switching banks.)
+	call GetPuddleMapType
+	ret c
+	cp PUDDLES_GRASS
+	jr z, .grass
+	call Route43ShowsMahogany
+	ret c
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rSVBK], a
+	ld hl, wBGPals1 palette PAL_BG_GRAY color 1
+	ld de, wBGPals1 palette PAL_BG_WATER color 3
+	call .CopyColor
+	jr .done
+
+.grass
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBGPals1)
@@ -174,11 +226,11 @@ ApplyLakeOfRagePuddlePalette:
 	ld de, wBGPals1 palette PAL_BG_RED color 0
 	ld hl, wBGPals1 palette PAL_BG_GREEN color 0
 	call .CopyColor
+	call .CopyColor
+	call .CopyColor
 	ld hl, wBGPals1 palette PAL_BG_WATER color 1
 	call .CopyColor
-	call .CopyColor
-	ld hl, wBGPals1 palette PAL_BG_GREEN color 1
-	call .CopyColor
+.done
 	pop af
 	ldh [rSVBK], a
 	ret
@@ -189,6 +241,101 @@ rept PAL_COLOR_SIZE
 	ld [de], a
 	inc de
 endr
+	ret
+
+GetPuddleMapType:
+; Return the current map's PUDDLES_* type in a, or carry if it has none.
+	ld a, [wMapGroup]
+	ld b, a
+	ld a, [wMapNumber]
+	ld c, a
+	ld hl, PuddlePaletteMaps
+.loop
+	ld a, [hli]
+	cp -1
+	jr z, .none
+	cp b
+	jr nz, .next
+	ld a, [hl]
+	cp c
+	jr nz, .next
+	inc hl
+	ld a, [hl]
+	and a
+	ret
+
+.next
+	inc hl
+	inc hl
+	jr .loop
+
+.none
+	scf
+	ret
+
+Route43ShowsMahogany:
+; Carry if this is Route 43 and Mahogany Town's edge can be on screen.
+	ld a, [wMapGroup]
+	cp GROUP_ROUTE_43
+	jr nz, .no
+	ld a, [wMapNumber]
+	cp MAP_ROUTE_43
+	jr nz, .no
+	ld a, [wYCoord]
+	cp ROUTE_43_MAHOGANY_VIEW_Y
+	ccf
+	ret
+
+.no
+	and a
+	ret
+
+UpdateRoute43PuddlePalette::
+; Called every overworld frame on Route 43's map group. Gives water colour 3
+; the path dots' grey while the puddles can be on screen and back its own
+; black while Mahogany Town's edge can be, rebuilding the shown palettes
+; only when that changes.
+	ld a, [wMapNumber]
+	cp MAP_ROUTE_43
+	ret nz
+	ld a, [wEnvironment]
+	and 7
+	cp ROUTE
+	ret nz
+	ld de, wBGPals1 palette PAL_BG_GRAY color 1
+	call Route43ShowsMahogany
+	jr nc, .got_color
+	ld de, wBGPals1 palette PAL_BG_GRAY color 3 ; the same black as water's own
+.got_color
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rSVBK], a
+	ld hl, wBGPals1 palette PAL_BG_WATER color 3
+	ld a, [de]
+	cp [hl]
+	jr nz, .change
+	inc de
+	inc hl
+	ld a, [de]
+	cp [hl]
+	jr z, .unchanged
+	dec de
+	dec hl
+.change
+	ld a, [de]
+	ld [hli], a
+	inc de
+	ld a, [de]
+	ld [hl], a
+	pop af
+	ldh [rSVBK], a
+	farcall _RebuildTimePalBuffers
+	ret
+
+.unchanged
+	pop af
+	ldh [rSVBK], a
 	ret
 
 LoadPokeComPalette:

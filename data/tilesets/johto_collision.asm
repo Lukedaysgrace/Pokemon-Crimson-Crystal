@@ -224,3 +224,4 @@
 	tilecoll WALL, WALL, WALL, WALL ; df (tin tower pagoda eave right)
 	tilecoll WALL, WALL, WALL, WALL ; e0 (sprout tower pagoda eave left)
 	tilecoll WALL, WALL, WALL, WALL ; e1 (sprout tower pagoda eave right)
+	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; e2 (puddle on dotted dirt path: Route 43)
