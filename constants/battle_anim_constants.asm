@@ -1851,6 +1851,8 @@ PAL_BATTLE_BG_TARGET EQU 9
 	const PAL_BTLCUSTOM_PSYBEAM_PURPLE
 ; Poltergeist ghost: light purple outline, purple inner edge, black body.
 	const PAL_BTLCUSTOM_POLTERGEIST_GHOST
+; Poltergeist shadow and portal: solid black.
+	const PAL_BTLCUSTOM_POLTERGEIST_PORTAL
 
 NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 

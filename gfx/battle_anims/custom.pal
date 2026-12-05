@@ -346,3 +346,5 @@ INCLUDE "gfx/battle_anims/battle_anims.pal"
 	RGB 31,31,31, 25,16,31, 19,7,28, 10,2,18
 ; Poltergeist ghost: light purple outline, purple inner edge, black body.
 	RGB 31,31,31, 27,20,31, 18,8,27, 0,0,0
+; Poltergeist shadow and portal: solid black.
+	RGB 31,31,31, 0,0,0, 0,0,0, 0,0,0
