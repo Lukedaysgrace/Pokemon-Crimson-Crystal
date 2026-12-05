@@ -40,9 +40,9 @@ GoldenrodTriadLoungeHostScript:
 	end
 
 .StarterCaseText:
-	text "New to BEAST TRIAD?"
-	line "Here, take a"
-	cont "starter deck."
+	text "You play BEAST"
+	line "TRIAD? Here, I've"
+	cont "got a spare deck."
 	done
 
 .StarterCardsText:
@@ -53,8 +53,9 @@ GoldenrodTriadLoungeHostScript:
 	done
 
 .PracticeText:
-	text "Ready for a BEAST"
-	line "TRIAD practice?"
+	text "Care for a game?"
+	line "Your cards are on"
+	cont "the line."
 	done
 
 GoldenrodTriadLoungeSuperNerdScript:
@@ -147,25 +148,21 @@ GoldenrodTriadLoungeBoosterRackScript:
 	jumptext GoldenrodTriadLoungeBoosterRackText
 
 GoldenrodTriadLoungeHostText:
-	text "Welcome to the"
-	line "TRIAD LOUNGE!"
+	text "I'd start at one"
+	line "of the tables on"
+	cont "the left."
 
-	para "Pull up a chair."
-	line "Everyone here"
-	cont "plays BEAST TRIAD."
+	para "The folks on the"
+	line "right play with"
+	cont "stronger cards."
 
-	para "The left tables"
-	line "are friendly."
+	para "Beat someone and"
+	line "you get to pick"
+	cont "one of their five."
 
-	para "The right table"
-	line "plays tougher"
-	cont "decks."
-
-	para "And they say the"
-	line "true GRAND MASTERS"
-
-	para "play behind a"
-	line "poster in CELADON…"
+	para "Lose, and they'll"
+	line "take the strongest"
+	cont "one you brought."
 	done
 
 GoldenrodTriadLoungeSuperNerdText:
@@ -184,68 +181,73 @@ GoldenrodTriadLoungeSuperNerdAfterText:
 	done
 
 GoldenrodTriadLoungeLassText:
-	text "This lounge is my"
-	line "favorite place in"
-	cont "GOLDENROD."
+	text "See those binders?"
+	line "I've got a whole"
+	cont "page of BUG cards."
 
-	para "Quiet, cozy and"
-	line "full of cards!"
-
-	para "Want to play?"
+	para "Want to play? I'm"
+	line "still looking for"
+	cont "a SCYTHER."
 	done
 
 GoldenrodTriadLoungeLassAfterText:
-	text "That was fun!"
-	line "Come back soon!"
+	text "Dad still calls"
+	line "them all CATERPIE."
+
+	para "Even SCIZOR."
 	done
 
 GoldenrodTriadLoungeYoungsterText:
-	text "I just pulled a"
-	line "shiny new card!"
+	text "I won a card off"
+	line "my big brother!"
 
-	para "Let me try it out"
-	line "on you. Deal?"
+	para "Wanna play before"
+	line "he asks for it"
+	cont "back?"
 	done
 
 GoldenrodTriadLoungeYoungsterAfterText:
-	text "I need more packs."
-	line "Way more packs."
+	text "If my brother asks"
+	line "where I am, tell"
+	cont "him I went home."
 	done
 
 GoldenrodTriadLoungePokefanMText:
-	text "My deck's been"
-	line "tuned over many"
-	cont "long nights here."
+	text "Used to bring five"
+	line "big hitters and"
+	cont "call it a deck."
 
-	para "Think you can keep"
-	line "up?"
+	para "Then I lost all"
+	line "five in one night."
+	cont "Care for a game?"
 	done
 
 GoldenrodTriadLoungePokefanMAfterText:
-	text "Not bad. You've"
-	line "got the makings of"
-	cont "a real player."
+	text "I got four of 'em"
+	line "back the next day."
+
+	para "The fifth one's"
+	line "still out there."
 	done
 
 GoldenrodTriadLoungeCooltrainerFText:
-	text "Type matchups"
-	line "matter at this"
-	cont "table."
+	text "A GRASS card gets"
+	line "an extra point"
+	cont "when it attacks a"
+	cont "WATER card."
 
-	para "Ready to test your"
-	line "deck?"
+	para "Want to see what"
+	line "one point can do?"
 	done
 
 GoldenrodTriadLoungeCooltrainerFAfterText:
-	text "Keep that edge."
-	line "You'll need it in"
-	cont "CELADON."
+	text "A tie won't flip"
+	line "a card. One point"
+	cont "is all it takes."
 	done
 
 GoldenrodTriadLoungeDeclinedText:
-	text "No? The seat will"
-	line "be here when you"
-	cont "change your mind."
+	text "Maybe later."
 	done
 
 GoldenrodTriadLoungeNoCardCaseText:
@@ -273,12 +275,10 @@ GoldenrodTriadLoungeBindersText:
 	done
 
 GoldenrodTriadLoungeBoosterRackText:
-	text "Booster boxes,"
-	line "sealed tight."
-
-	para "Someone has"
-	line "written SOLD OUT"
-	cont "on the shelf."
+	text "An empty card box."
+	line "Someone's written"
+	cont "SPARE SLEEVES"
+	cont "across the lid."
 	done
 
 GoldenrodTriadLounge_MapEvents:

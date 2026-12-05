@@ -88,47 +88,47 @@ CeladonTriadVaultPortraitScript:
 	jumptext CeladonTriadVaultPortraitText
 
 CeladonTriadVaultDoormanText:
-	text "…So you found the"
-	line "switch."
+	text "You got the door"
+	line "open. Good."
 
-	para "Welcome to the"
-	line "GRAND MASTER room."
+	para "Beat a GRAND"
+	line "MASTER and you"
+	cont "get first pick of"
+	cont "their five cards."
 
-	para "Only the finest"
-	line "decks in the land"
-	cont "are played here."
-
-	para "Win, and you may"
-	line "claim one of their"
-	cont "cards."
-
-	para "Lose, and they"
-	line "will claim one of"
-	cont "yours."
+	para "If they beat you,"
+	line "they'll take the"
+	cont "strongest card"
+	cont "you brought."
 	done
 
 CeladonTriadVaultDuelistText:
-	text "Few find this"
-	line "room. Fewer leave"
-	cont "it with a win."
+	text "My favorite cards"
+	line "all have one bad"
+	cont "side."
 
-	para "I am a GRAND"
-	line "MASTER. Shall we"
-	cont "duel?"
+	para "Care for a game?"
+	line "See if I let you"
+	cont "get at it."
 	done
 
 CeladonTriadVaultDuelistAfterText:
-	text "Every card has a"
-	line "weak edge. Find it"
-	cont "before I do."
+	text "Nobody can flip a"
+	line "card from off the"
+	cont "board."
+
+	para "That's why I like"
+	line "the corners."
 	done
 
 CeladonTriadVaultHexManiacText:
-	text "The cards whisper"
-	line "to me…"
+	text "Shh. My cards are"
+	line "arguing over who"
+	cont "gets to go first."
 
-	para "They say you will"
-	line "lose. Shall we see?"
+	para "Play me? One of"
+	line "them's dying to"
+	cont "see you lose."
 	done
 
 CeladonTriadVaultHexManiacAfterText:
@@ -138,38 +138,38 @@ CeladonTriadVaultHexManiacAfterText:
 	done
 
 CeladonTriadVaultMysticalmanText:
-	text "Legends sleep in"
-	line "my deck."
+	text "I've got a card"
+	line "wedged under the"
+	cont "table leg."
 
-	para "Do you dare wake"
-	line "them?"
+	para "That's the only"
+	line "card here I won't"
+	cont "risk. One game?"
 	done
 
 CeladonTriadVaultMysticalmanAfterText:
-	text "The beasts have"
-	line "spoken. Return"
-	cont "when you're ready."
+	text "That's my oldest"
+	line "card under there."
+
+	para "Still holds up"
+	line "better than I do."
 	done
 
 CeladonTriadVaultGrannyText:
-	text "Heh heh. I've"
-	line "played since long"
+	text "I've been playing"
+	line "since your folks"
+	cont "were in diapers."
 
-	para "before your folks"
-	line "were born, dearie."
-
-	para "One game?"
+	para "One game, dearie?"
 	done
 
 CeladonTriadVaultGrannyAfterText:
-	text "Not bad, not bad!"
-	line "Come keep an old"
-	cont "lady sharp."
+	text "Come back and keep"
+	line "an old lady sharp."
 	done
 
 CeladonTriadVaultDeclinedText:
-	text "Then watch, and"
-	line "learn."
+	text "Suit yourself."
 	done
 
 CeladonTriadVaultNoCardCaseText:
@@ -189,6 +189,9 @@ CeladonTriadVaultTrophyText:
 CeladonTriadVaultPortraitText:
 	text "Portraits of past"
 	line "GRAND MASTERS."
+
+	para "One of them looks"
+	line "like the doorman."
 	done
 
 CeladonTriadVault_MapEvents:
