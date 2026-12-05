@@ -483,7 +483,7 @@ BeastTriadCatalog:
 	db 1, 4, 1, 6, "SENTRET   "
 	db BANK(BeastTriadArt1)
 	dw BeastTriadArt1 + 14400
-	db 2, 8, 6, 4, "FURRET    "
+	db 2, 4, 8, 6, "FURRET    "
 	db BANK(BeastTriadArt1)
 	dw BeastTriadArt1 + 14592
 	db 1, 1, 4, 6, "HOOTHOOT  "
@@ -498,10 +498,10 @@ BeastTriadCatalog:
 	db 2, 9, 4, 6, "LEDIAN    "
 	db BANK(BeastTriadArt1)
 	dw BeastTriadArt1 + 15360
-	db 4, 6, 1, 1, "SPINARAK  "
+	db 1, 6, 4, 1, "SPINARAK  "
 	db BANK(BeastTriadArt1)
 	dw BeastTriadArt1 + 15552
-	db 2, 9, 6, 4, "ARIADOS   "
+	db 2, 4, 6, 8, "ARIADOS   "
 	db BANK(BeastTriadArt1)
 	dw BeastTriadArt1 + 15744
 	db 8, 8, 6, 2, "CROBAT    "
@@ -806,7 +806,7 @@ BeastTriadCardTypes:
 	db FIGHTING, FIRE, FIRE, WATER, WATER, WATER, PSYCHIC, PSYCHIC
 	db PSYCHIC, FIGHTING, FIGHTING, FIGHTING, GRASS, GRASS, GRASS, WATER
 	db WATER, ROCK, ROCK, ROCK, FIRE, FIRE, WATER, WATER
-	db ELECTRIC, ELECTRIC, NORMAL, NORMAL, NORMAL, WATER, WATER, POISON
+	db ELECTRIC, ELECTRIC, NORMAL, NORMAL, GROUND, WATER, WATER, POISON
 	db POISON, WATER, WATER, GHOST, GHOST, GHOST, ROCK, PSYCHIC
 	db PSYCHIC, WATER, WATER, ELECTRIC, ELECTRIC, GRASS, GRASS, GROUND
 	db GROUND, FIGHTING, FIGHTING, NORMAL, POISON, POISON, GROUND, GROUND
@@ -835,7 +835,7 @@ BeastTriadCardIcons:
 	db 6, 6, 17, 17, 1, 1, 0, 0, 6, 6, 5, 5, 5, 12, 12, 12
 	db 12, 8, 8, 0, 0, 3, 3, 2, 2, 1, 1, 3, 3, 3, 9, 9
 	db 9, 2, 2, 2, 5, 5, 5, 3, 3, 10, 10, 10, 1, 1, 3, 3
-	db 7, 7, 0, 0, 0, 3, 3, 6, 6, 3, 3, 14, 14, 14, 10, 9
+	db 7, 7, 0, 0, 8, 3, 3, 6, 6, 3, 3, 14, 14, 14, 10, 9
 	db 9, 3, 3, 7, 7, 5, 5, 8, 8, 2, 2, 0, 6, 6, 8, 8
 	db 0, 5, 0, 3, 3, 3, 3, 3, 3, 9, 12, 11, 7, 1, 12, 0
 	db 3, 3, 3, 0, 0, 3, 7, 1, 0, 10, 10, 10, 10, 10, 0, 11

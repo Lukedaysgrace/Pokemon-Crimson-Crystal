@@ -295,11 +295,11 @@ BattleAnim_InfernalParade_Creative:
 	anim_ret
 
 BattleAnim_Poltergeist:
-; A shadow slides under the foe and opens into a dark portal. A purple ghost
+; A black shadow slides under the foe and opens into a black portal. A purple ghost
 ; rises out of it, the screen shakes as it strikes, and wisps peel off it
 ; before it pales and flickers away into the dark.
 	anim_3gfx ANIM_GFX_SHADOW_SNEAK_SA, ANIM_GFX_POLTERGEIST_GHOST, ANIM_GFX_FIRE
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SHADOW_BALL
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_POLTERGEIST_PORTAL
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_POLTERGEIST_GHOST
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_LIGHT_PURPLE
 	anim_sound 6, 2, SFX_WHIRLWIND
