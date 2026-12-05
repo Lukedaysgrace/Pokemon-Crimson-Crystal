@@ -179,3 +179,4 @@
 	tilecoll FLOOR, FLOOR, WALL, WALL ; b2
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b3
 	tilecoll WALL, WALL, WALL, WALL ; b4
+	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; b5 (puddle on dirt path)
