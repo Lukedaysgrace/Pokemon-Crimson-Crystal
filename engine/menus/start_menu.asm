@@ -169,7 +169,7 @@ StartMenu::
 .Clear:
 	; Decompress before whiting the screen; see CloseSubmenu.
 	farcall _DecompressTilesetGFX
-	call ClearBGPalettes
+	farcall FadeOutMenuScreen
 	call ExitMenu
 	call ReloadTilesetAndPalettesPredecomp
 	call .DrawMenuClock
@@ -544,7 +544,7 @@ StartMenu_Pokemon:
 	farcall WritePartyMenuTilemap
 	farcall PrintPartyMenuText
 	call WaitBGMap
-	call SetPalettes ; load regular palettes?
+	farcall MenuFadeIn ; fade in from FadeToMenu's white
 	call DelayFrame
 	farcall PartyMenuSelect
 	jr c, .return ; if cancelled or pressed B

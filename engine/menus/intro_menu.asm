@@ -6,6 +6,9 @@ _MainMenu:
 	ld a, e
 	ld [wMapMusic], a
 	call PlayMusic
+	; The title screen faded out to white; keep it white so the main menu
+	; can fade in once it's drawn.
+	call ClearPalettes
 	farcall MainMenu
 	jp StartTitleScreen
 
@@ -105,7 +108,7 @@ ConfirmPlayerChoice:
 	farcall DrawIntroPlayerPic
 	ld b, SCGB_PLAYER_OR_MON_FRONTPIC_PALS
 	call GetSGBLayout
-	call RotateThreePalettesLeft
+	call Intro_RotatePalettesLeftFrontpic
 	ld hl, SoThisIsYouText
 	call PrintText
 	jp YesNoBox
@@ -336,8 +339,18 @@ LoadOrRegenerateLuckyIDNumber:
 
 Continue:
 	farcall TryLoadSaveFile
-	jr c, .FailToLoad
+	jp c, .FailToLoad
 	farcall _LoadData
+	; Typing, stats and abilities are always the enhanced versions now;
+	; clear the old per-save choices (Original typing/stats, abilities off).
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wGameplayRules)
+	ldh [rSVBK], a
+	xor a
+	ld [wGameplayRules], a
+	pop af
+	ldh [rSVBK], a
 	; Remove the old Pokégear contact from existing saves.
 	ld c, PHONE_CRYSTAL
 	farcall DelCellNum
@@ -348,6 +361,7 @@ Continue:
 	ldh [hBGMapMode], a
 	ld c, 20
 	call DelayFrames
+	farcall MenuFadeInNow
 	call ConfirmContinue
 	jr nc, .Check1Pass
 	call CloseWindow
@@ -366,7 +380,7 @@ Continue:
 	ld [wMusicFadeID], a
 	ld a, HIGH(MUSIC_NONE)
 	ld [wMusicFadeID + 1], a
-	call ClearBGPalettes
+	farcall FadeOutMenuScreen
 	call Continue_MobileAdapterMenu
 	call CloseWindow
 	call ClearTileMap
@@ -648,8 +662,9 @@ OakSpeech:
 	ld de, MUSIC_ROUTE_30
 	call PlayMusic
 
-	call RotateFourPalettesRight
-	call RotateThreePalettesRight
+	; Fade from black straight to white, like Polished Crystal/Coral.
+	ld c, 31
+	call FadeToWhitePals
 	xor a
 	ld [wCurPartySpecies], a
 	ld a, POKEMON_PROF
@@ -680,7 +695,7 @@ OakSpeech:
 
 	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
 	call GetSGBLayout
-	call Intro_WipeInFrontpic
+	call Intro_RotatePalettesLeftFrontpic
 
 	ld hl, OakText2
 	call PrintText
@@ -726,6 +741,12 @@ OakText1:
 OakText2:
 	text_far _OakText2
 	text_asm
+	; Make sure the entire sentence, through "#MON.", is on screen before
+	; the animation starts loading graphics (which otherwise holds up the
+	; last letters and makes them appear staggered), then pause briefly.
+	call WaitBGMap
+	ld c, 10
+	call DelayFrames
 	ld hl, PHANPY
 	call GetPokemonIDFromIndex
 	ld [wCurSpecies], a
@@ -736,6 +757,12 @@ OakText2:
 	ld c, ANIM_MON_MENU
 	predef HOF_AnimateFrontpic
 	call WaitSFX
+	; Ignore anything pressed or held during the animation: only a fresh
+	; press of A/B after Phanpy finishes moves the dialogue on.
+	call DelayFrame
+	call GetJoypad
+	xor a
+	ldh [hJoyLast], a
 	ld hl, OakText3
 	ret
 
@@ -787,7 +814,7 @@ NamePlayer:
 
 	ld b, SCGB_PLAYER_OR_MON_FRONTPIC_PALS
 	call GetSGBLayout
-	call RotateThreePalettesLeft
+	call Intro_RotatePalettesLeftFrontpic
 
 	ld hl, wPlayerName
 	ld de, .Gold
@@ -1017,8 +1044,8 @@ StartTitleScreen:
 	call RunTitleScreen
 	jr nc, .loop
 
+	farcall FadeOutMenuScreen
 	call ClearSprites
-	call ClearBGPalettes
 
 	pop af
 	ldh [rSVBK], a

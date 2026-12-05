@@ -1682,15 +1682,16 @@ FadeToMenu::
 	xor a
 	ldh [hBGMapMode], a
 	call LoadStandardMenuHeader
-	farcall FadeOutPalettes
+	farcall FadeOutForMenu ; the menu screen then fades in (MenuFadeIn)
 	call ClearSprites
 	jp DisableSpriteUpdates
 
 CloseSubmenu::
 	; Decompress with the old screen still visible so the white flash
-	; only lasts as long as the actual VRAM reload.
+	; only lasts as long as the actual VRAM reload. The menu screen then
+	; fades out to white smoothly instead of cutting.
 	farcall _DecompressTilesetGFX
-	call ClearBGPalettes
+	farcall FadeOutMenuScreen
 	call ReloadTilesetAndPalettesPredecomp
 	call UpdateSprites
 	call ExitMenu
@@ -1698,7 +1699,7 @@ CloseSubmenu::
 
 ExitAllMenus::
 	farcall _DecompressTilesetGFX
-	call ClearBGPalettes
+	farcall FadeOutMenuScreen
 	call ExitMenu
 	call ReloadTilesetAndPalettesPredecomp
 	call UpdateSprites
@@ -1713,14 +1714,14 @@ FinishExitMenu::
 	call _OpenAndCloseMenu_HDMATransferTileMapAndAttrMap
 	ld a, 1
 	ldh [hBGMapMode], a
-	farcall FadeInPalettes
+	farcall FadeInAfterMenu
 	jp EnableSpriteUpdates
 
 ReturnToMapWithSpeechTextbox::
 	push af
 	ld a, $1
 	ld [wSpriteUpdatesEnabled], a
-	call ClearBGPalettes
+	farcall FadeOutMenuScreen
 	call ClearSprites
 	call ReloadTilesetAndPalettes
 	hlcoord 0, 12
@@ -1733,7 +1734,7 @@ ReturnToMapWithSpeechTextbox::
 	ld b, SCGB_MAPPALS
 	call GetSGBLayout
 	farcall LoadOW_BGPal7
-	call UpdateTimePals
+	farcall FadeInPalettes ; fade the map back in, as FinishExitMenu does
 	call DelayFrame
 	ld a, $1
 	ldh [hMapAnims], a

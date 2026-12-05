@@ -58,7 +58,7 @@ PokeGear:
 	ldh [hInMenu], a
 	pop af
 	ld [wOptions], a
-	call ClearBGPalettes
+	farcall FadeOutMenuScreen
 	xor a ; LOW(vBGMap0)
 	ldh [hBGMapAddress], a
 	ld a, HIGH(vBGMap0)
@@ -104,7 +104,7 @@ PokeGear:
 	call InitPokegearTilemap
 	ld b, SCGB_POKEGEAR_PALS
 	call GetSGBLayout
-	call SetPalettes
+	farcall MenuFadeIn
 	ldh a, [hCGB]
 	and a
 	ret z

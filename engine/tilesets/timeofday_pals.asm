@@ -133,7 +133,7 @@ FadeInPalettes::
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 4 ; 4 steps x 2 frames = 8 frames total (Polished runs ~10)
+	ld c, 10 ; same as Polished: 10 frames, one color step per frame
 	jr FadeInSmooth
 
 .dmg
@@ -149,7 +149,7 @@ FadeOutPalettes::
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 4 ; 4 steps x 2 frames = 8 frames total (Polished runs ~10)
+	ld c, 10 ; same as Polished: 10 frames, one color step per frame
 	jp FadeToWhitePals
 
 .dmg
@@ -165,7 +165,7 @@ BattleTowerFade:
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 8 ; deliberately slower fade (16 frames)
+	ld c, 28 ; deliberately slower fade (28 frames, vanilla's length)
 	jp FadeToWhitePals
 
 .dmg
@@ -188,7 +188,7 @@ FadeInQuickly:
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 3 ; 6 frames total
+	ld c, 8 ; 8 frames, vanilla's length, but smooth
 	jr FadeInSmooth
 
 .dmg
@@ -203,7 +203,7 @@ FadeBlackQuickly:
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 3 ; 6 frames total
+	ld c, 8 ; 8 frames, vanilla's length, but smooth
 	jp FadeToBlackPals
 
 .dmg

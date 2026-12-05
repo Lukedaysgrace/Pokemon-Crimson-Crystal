@@ -303,8 +303,12 @@ RotatePalettesRightMapAndMusic:
 	ld a, [wMusicFadeID + 1]
 	ld a, $4
 	ld [wMusicFade], a
-	call RotateThreePalettesRight
-	ret
+	; Same 10-frame fade to white Polished uses when leaving a map.
+	ldh a, [hCGB]
+	and a
+	jp z, RotateThreePalettesRight
+	ld c, 10
+	jp FadeToWhitePals
 
 ForceMapMusic:
 	ld a, [wPlayerState]

@@ -56,6 +56,8 @@ Pokedex:
 .exit
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
+	; Fade out while the Pokedex (list window, cursor) is still intact.
+	farcall FadeOutMenuScreen
 	call WaitSFX
 	call ClearSprites
 	ld a, [wCurDexMode]
@@ -318,6 +320,8 @@ Pokedex_InitMainScreen:
 	ld [wCurPartySpecies], a
 	ld a, SCGB_POKEDEX
 	call Pokedex_GetSGBLayout
+	; Opening from the Start menu: stay white until the list is drawn.
+	farcall MenuHoldWhiteIfPending
 	call Pokedex_UpdateCursorOAM
 	farcall DrawPokedexListWindow
 	hlcoord 0, 17
@@ -326,6 +330,10 @@ Pokedex_InitMainScreen:
 	ld a, 7
 	ld [wDexListingHeight], a
 	call Pokedex_PrintListing
+	; Fade in from the Start menu's white (only when opening the Pokedex),
+	; then restore the Pokedex's own OBJ palette mapping.
+	farcall MenuFadeInIfPending
+	call Pokedex_ApplyUsualPals
 	call Pokedex_IncrementDexPointer
 	ret
 
