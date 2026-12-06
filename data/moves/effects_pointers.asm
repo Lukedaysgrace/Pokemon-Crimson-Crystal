@@ -200,7 +200,7 @@ MoveEffectsPointers:
 	dw GlaiveRush ; EFFECT_GLAIVE_RUSH
 	dw EerieSpell ; EFFECT_EERIE_SPELL
 	dw BanefulBunker ; EFFECT_BANEFUL_BUNKER
-	dw BrickBreak ; EFFECT_RAGING_BULL (same screen-shattering hit)
+	dw NormalHit ; EFFECT_UNUSED_RAGING_BULL
 	dw FickleBeam ; EFFECT_FICKLE_BEAM
 	dw StoneAxe ; EFFECT_STEALTH_ROCK_HIT
 	dw QuiverDance ; EFFECT_QUIVER_DANCE
@@ -216,7 +216,7 @@ MoveEffectsPointers:
 	dw CircleThrow ; EFFECT_CIRCLE_THROW
 	dw FreezeHit ; EFFECT_FREEZE_DRY (type override in the matchup code)
 	dw Bounce ; EFFECT_BOUNCE
-	dw SpecialDefenseDown2Hit ; EFFECT_SP_DEF_DOWN_2_HIT
+	dw NormalHit ; EFFECT_UNUSED_SP_DEF_DOWN_2_HIT
 	dw Torment ; EFFECT_TORMENT
 	dw Taunt ; EFFECT_TAUNT
 	dw Yawn ; EFFECT_YAWN
@@ -234,3 +234,6 @@ MoveEffectsPointers:
 	dw LowKick ; EFFECT_LOW_KICK
 	dw HeavySlam ; EFFECT_HEAVY_SLAM
 	dw SpecialDefenseDownDoubleHit ; EFFECT_SP_DEF_DOWN_DOUBLE_HIT
+	dw ClearSmog
+	dw ElectroBall
+	dw NormalHit ; EFFECT_KINESIS (defense choice: MoveHitsDefense)

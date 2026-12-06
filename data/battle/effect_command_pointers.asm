@@ -222,3 +222,5 @@ BattleCommandPointers:
 	dw BattleCommand_Recycle
 	dw BattleCommand_LowKickPower
 	dw BattleCommand_HeavySlamPower
+	dw BattleCommand_ResetFoeStats
+	dw BattleCommand_ElectroBallPower

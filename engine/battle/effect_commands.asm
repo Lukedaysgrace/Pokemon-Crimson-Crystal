@@ -1931,6 +1931,8 @@ BattleCommand_CheckHit:
 	call GetBattleVar
 	cp EFFECT_ALWAYS_HIT
 	ret z
+	cp EFFECT_CLEAR_SMOG
+	ret z
 	cp EFFECT_BIDE
 	ret z ; Bide's release does not roll accuracy
 	cp EFFECT_SKILL_SWAP
@@ -5247,7 +5249,7 @@ BattleCommand_LowerSubNoAnim:
 	call CallBattleCore
 	jp WaitBGMap
 
-CalcPlayerStats:
+CalcPlayerStats::
 	ld hl, wPlayerAtkLevel
 	ld de, wPlayerStats
 	ld bc, wBattleMonAttack
@@ -5268,7 +5270,7 @@ CalcPlayerStats:
 
 	jp BattleCommand_SwitchTurn
 
-CalcEnemyStats:
+CalcEnemyStats::
 	ld hl, wEnemyAtkLevel
 	ld de, wEnemyStats
 	ld bc, wEnemyMonAttack
@@ -6435,6 +6437,14 @@ BattleCommand_ResetStats:
 	ld [hli], a
 	dec b
 	jr nz, .next
+	ret
+
+BattleCommand_ResetFoeStats:
+	callfar BattleClearSmogReset_Core
+	ret
+
+BattleCommand_ElectroBallPower:
+	callfar BattleElectroBallPower_Core
 	ret
 
 BattleCommand_Heal:

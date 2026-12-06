@@ -190,7 +190,7 @@
 	const PROTECT      ; b6
 	const MACH_PUNCH   ; b7
 	const SCARY_FACE   ; b8
-	const FAINT_ATTACK ; b9
+	const FEINT_ATTACK ; b9
 	const SWEET_KISS   ; ba
 	const BELLY_DRUM   ; bb
 	const SLUDGE_BOMB  ; bc
@@ -277,7 +277,7 @@
 	const TRIPLE_AXEL      ; 113
 	const ICICLE_CRASH     ; 114
 	const STRUGGLE_BUG     ; 115
-	const INFESTATION      ; 116
+	const RETIRED_INFESTATION      ; 116
 	const BUG_BUZZ         ; 117
 	const ACCELROCK        ; 118
 	const STONE_EDGE       ; 119
@@ -323,7 +323,7 @@
 	const FLARE_BLITZ
 	const FLASH_CANNON
 	const FOCUS_BLAST
-	const GIGA_IMPACT
+	const RETIRED_GIGA_IMPACT
 	const GUNK_SHOT
 	const GYRO_BALL
 	const HEX
@@ -400,7 +400,7 @@
 	const STRANGESTEAM
 	const EERIE_SPELL
 	const BANEFUL_BUNKER
-	const RAGING_BULL
+	const RETIRED_RAGING_BULL ; reserved for older saves
 	const FICKLE_BEAM
 	const STONE_AXE
 	const QUIVER_DANCE
@@ -419,7 +419,7 @@
 	const FREEZE_DRY
 	const BOUNCE
 	const DRAGON_TAIL
-	const LUMINA_CRASH
+	const RETIRED_LUMINA_CRASH
 	const TORMENT
 	const TAUNT
 	const YAWN
@@ -450,10 +450,14 @@
 	const HEAVY_SLAM
 	const TWIN_BEAM
 	const KINGS_SHIELD
-	const FIRE_LASH
+	const RETIRED_FIRE_LASH ; reserved for older saves
 	const POLTERGEIST
 	const PSYCHIC_FANGS
 	const JET_PUNCH
+	const CLEAR_SMOG
+	const ELECTRO_BALL
+	const ROCK_WRECKER
+	const SHOCK_WAVE
 NUM_ATTACKS EQU const_value + -1
 
 	if NUM_ATTACKS > $3fff

@@ -330,30 +330,6 @@ BattleAnim_Poltergeist:
 	anim_wait 30
 	anim_ret
 
-BattleAnim_Infestation_Creative:
-; A swarm of beetles fans out around the foe, circles and closes in; a web
-; drops over them as they bite.
-	anim_3gfx ANIM_GFX_INFESTATION_BUG, ANIM_GFX_WEB, ANIM_GFX_HIT
-	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_DARK_PULSE
-	anim_sound 0, 1, SFX_SPITE
-	anim_call BattleAnimSub_Swarm_Creative
-	anim_wait 20
-	anim_sound 0, 1, SFX_SPIDER_WEB
-	anim_obj ANIM_OBJ_SPIDER_WEB, 136, 52, $0
-	anim_wait 12
-	anim_sound 0, 1, SFX_BITE
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 124, 44, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_BITE
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 148, 56, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_BITE
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 132, 60, $0
-	anim_wait 6
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 44, $0
-	anim_wait 28
-	anim_ret
-
 BattleAnimSub_Swarm_Creative:
 	anim_obj ANIM_OBJ_INFESTATION_BUG, 136, 56, $0
 	anim_obj ANIM_OBJ_INFESTATION_BUG, 136, 56, $a

@@ -8,7 +8,7 @@ ContactMoves::
 	db $7f, $00, $01, $08, $0c, $00, $20, $84
 	db $15, $21, $04, $45, $ac, $91, $88, $02
 	db $00, $61, $0e, $85, $b1, $43, $24, $82 ; bit 4 = GIGA_HAMMER: Gigaton Hammer makes no contact
-	db $eb, $2f, $25, $ff, $d3, $bf, $01, $4e
+	db $eb, $2f, $24, $ff, $d3, $bf, $01, $0e
 	db $c1, $0a, $00, $be ; bit 7 of this byte = VOLT_TACKLE (contact)
 	; new moves 352-413:
 	; $cc = FAKE_OUT, FLIP_TURN, WOOD_HAMMER, HEAD_SMASH
@@ -16,11 +16,11 @@ ContactMoves::
 	; $25 = DUALWINGBEAT, LOW_SWEEP, CROSS_POISON
 	; $96 = PHANTOMFORCE, HEADLONGRUSH, DIRE_CLAW, KOWTOW_CLEAVE
 	; $44 = GLAIVE_RUSH, PSYSHIELD (RAGING_FURY makes no contact per canon)
-	; $28 = RAGING_BULL, STONE_AXE
+	; $20 = STONE_AXE
 	; $ea = BODY_PRESS, SUPERPOWER, FOUL_PLAY, RAGE_FIST, CRUSH_CLAW
 	; $37 = FORCE_PALM, HAMMER_ARM, CIRCLE_THROW, BOUNCE, DRAGON_TAIL
-	db $cc, $4d, $25, $96, $44, $28, $ea, $37
+	db $cc, $4d, $25, $96, $44, $20, $ea, $37
 	; TORMENT..STICKY_WEB make no contact
 	db $00, $0c, $70
-	db $e7 ; HORN_LEECH (440), GRASS_KNOT (441), HEAVY_SLAM (442), FIRE_LASH (445), POLTERGEIST (446), PSYCHIC_FANGS (447) make contact
+	db $c7 ; HORN_LEECH (440), GRASS_KNOT (441), HEAVY_SLAM (442), POLTERGEIST (446), PSYCHIC_FANGS (447) make contact
 	db $01 ; JET_PUNCH (448) makes contact

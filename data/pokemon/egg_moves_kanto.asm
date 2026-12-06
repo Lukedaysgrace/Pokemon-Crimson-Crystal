@@ -178,7 +178,7 @@ SquirtleEggMoves:
 
 PidgeyEggMoves:
 	dw PURSUIT
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw FORESIGHT
 	dw AIR_CUTTER
 	dw DEFOG
@@ -193,7 +193,7 @@ RattataEggMoves:
 	dw -1 ; end
 
 SpearowEggMoves:
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw FALSE_SWIPE
 	dw SCARY_FACE
 	dw QUICK_ATTACK
@@ -245,7 +245,7 @@ VulpixEggMoves:
 ZubatEggMoves:
 	dw QUICK_ATTACK
 	dw PURSUIT
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw GUST
 	dw WHIRLWIND
 	dw -1 ; end
@@ -277,7 +277,7 @@ VenonatEggMoves:
 	dw -1 ; end
 
 DiglettEggMoves:
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw SCREECH
 	dw ANCIENTPOWER
 	dw PURSUIT
@@ -399,7 +399,7 @@ FarfetchDEggMoves:
 DoduoEggMoves:
 	dw SUPERSONIC
 	dw HAZE
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw FLAIL
 	dw -1 ; end
 
@@ -673,7 +673,7 @@ CanonicalSQUIRTLEEggMoves:
 
 CanonicalPIDGEYEggMoves:
 	dw PURSUIT
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw FORESIGHT
 	dw AIR_CUTTER
 	dw DEFOG
@@ -695,7 +695,7 @@ CanonicalRATTATAEggMoves:
 	dw -1 ; end
 
 CanonicalSPEAROWEggMoves:
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw FALSE_SWIPE
 	dw SCARY_FACE
 	dw QUICK_ATTACK
@@ -775,7 +775,7 @@ CanonicalVULPIXEggMoves:
 	dw DISABLE
 	dw ENERGY_BALL
 	dw EXTRASENSORY
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw FLAME_CHARGE
 	dw HEAT_WAVE
 	dw HYPNOSIS
@@ -786,7 +786,7 @@ CanonicalVULPIXEggMoves:
 CanonicalZUBATEggMoves:
 	dw QUICK_ATTACK
 	dw PURSUIT
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw GUST
 	dw WHIRLWIND
 	dw BRAVE_BIRD
@@ -840,7 +840,7 @@ CanonicalVENONATEggMoves:
 	dw -1 ; end
 
 CanonicalDIGLETTEggMoves:
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw SCREECH
 	dw ANCIENTPOWER
 	dw PURSUIT
@@ -866,6 +866,7 @@ CanonicalMEOWTHEggMoves:
 	dw -1 ; end
 
 CanonicalPSYDUCKEggMoves:
+	dw CLEAR_SMOG
 	dw PSYBEAM
 	dw FORESIGHT
 	dw LIGHT_SCREEN
@@ -952,6 +953,7 @@ CanonicalMACHOPEggMoves:
 	dw -1 ; end
 
 CanonicalBELLSPROUTEggMoves:
+	dw CLEAR_SMOG
 	dw SWORDS_DANCE
 	dw ENCORE
 	dw REFLECT
@@ -1024,7 +1026,7 @@ CanonicalFARFETCH_DEggMoves:
 CanonicalDODUOEggMoves:
 	dw SUPERSONIC
 	dw HAZE
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw FLAIL
 	dw BRAVE_BIRD
 	dw MIRROR_MOVE
@@ -1075,6 +1077,7 @@ CanonicalSHELLDEREggMoves:
 	dw -1 ; end
 
 CanonicalGASTLYEggMoves:
+	dw CLEAR_SMOG
 	dw PERISH_SONG
 	dw HAZE
 	dw NIGHTMARE
@@ -1237,6 +1240,7 @@ CanonicalKANGASKHANEggMoves:
 	dw -1 ; end
 
 CanonicalHORSEAEggMoves:
+	dw CLEAR_SMOG
 	dw FLAIL
 	dw DISABLE
 	dw HAZE
@@ -1286,7 +1290,7 @@ CanonicalPINSIREggMoves:
 	dw BUG_BITE
 	dw CLOSE_COMBAT
 	dw FALSE_SWIPE
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw QUICK_ATTACK
 	dw THRASH
 	dw -1 ; end

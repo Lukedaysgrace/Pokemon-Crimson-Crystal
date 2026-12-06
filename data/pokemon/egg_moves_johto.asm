@@ -389,7 +389,7 @@ SentretEggMoves:
 HoothootEggMoves:
 	dw MIRROR_MOVE
 	dw SUPERSONIC
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw WING_ATTACK
 	dw WHIRLWIND
 	dw SKY_ATTACK
@@ -438,7 +438,7 @@ CleffaEggMoves:
 
 IgglybuffEggMoves:
 	dw PERISH_SONG
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw WISH
 	dw SLEEP_TALK
 	dw -1 ; end
@@ -454,7 +454,7 @@ NatuEggMoves:
 	dw HAZE
 	dw DRILL_PECK
 	dw QUICK_ATTACK
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw -1 ; end
 
 MareepEggMoves:
@@ -557,7 +557,7 @@ GligarEggMoves:
 
 SnubbullEggMoves:
 	dw METRONOME
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw REFLECT
 	dw LEER
 	dw -1 ; end
@@ -578,7 +578,7 @@ HeracrossEggMoves:
 	dw HARDEN
 	dw FLAIL
 	dw DOUBLE_EDGE
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw PURSUIT
 	dw SEISMIC_TOSS
 	dw -1 ; end
@@ -1008,7 +1008,7 @@ PawniardEggMoves:
 ScraggyEggMoves:
 	dw DETECT
 	dw FAKE_OUT
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw COUNTER
 	dw DRAGON_TAIL
 	dw -1 ; end
@@ -1251,7 +1251,6 @@ GlimmetEggMoves:
 
 MareanieEggMoves:
 	dw HAZE
-	dw INFESTATION
 	dw SPIKES
 	dw -1 ; end
 
@@ -1428,7 +1427,7 @@ CanonicalCLEFFAEggMoves:
 
 CanonicalIGGLYBUFFEggMoves:
 	dw PERISH_SONG
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw WISH
 	dw SLEEP_TALK
 	dw ROLLOUT
@@ -1580,7 +1579,7 @@ CanonicalSENTRETEggMoves:
 CanonicalHOOTHOOTEggMoves:
 	dw MIRROR_MOVE
 	dw SUPERSONIC
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw WING_ATTACK
 	dw WHIRLWIND
 	dw SKY_ATTACK
@@ -1625,6 +1624,7 @@ CanonicalCHINCHOUEggMoves:
 	dw AMNESIA
 	dw HEAL_BELL
 	dw SCALD
+	dw SHOCK_WAVE
 	dw VOLT_SWITCH
 	dw WATER_PULSE
 	dw FLAIL
@@ -1653,7 +1653,7 @@ CanonicalNATUEggMoves:
 	dw HAZE
 	dw DRILL_PECK
 	dw QUICK_ATTACK
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw PSYCH_UP
 	dw ROOST
 	dw SKILL_SWAP
@@ -1745,7 +1745,7 @@ CanonicalYANMAEggMoves:
 	dw LEECH_LIFE
 	dw DOUBLE_EDGE
 	dw PURSUIT
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw SIGNAL_BEAM
 	dw -1 ; end
 
@@ -1770,7 +1770,7 @@ CanonicalMURKROWEggMoves:
 	dw BRAVE_BIRD
 	dw CONFUSE_RAY
 	dw DRILL_PECK
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw PERISH_SONG
 	dw ROOST
 	dw SCREECH
@@ -1845,7 +1845,7 @@ CanonicalGLIGAREggMoves:
 
 CanonicalSNUBBULLEggMoves:
 	dw METRONOME
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw REFLECT
 	dw LEER
 	dw CLOSE_COMBAT
@@ -1881,7 +1881,6 @@ CanonicalSHUCKLEEggMoves:
 	dw STICKY_WEB
 	dw ACID
 	dw DEFENSE_CURL
-	dw INFESTATION
 	dw KNOCK_OFF
 	dw MUD_SLAP
 	dw ROCK_BLAST
@@ -2240,7 +2239,7 @@ CanonicalDUSKULLEggMoves:
 	dw HAZE
 	dw NIGHTMARE
 	dw DESTINY_BOND
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw -1 ; end
 
 CanonicalTIMBURREggMoves:
@@ -2434,6 +2433,7 @@ CanonicalCROAGUNKEggMoves:
 
 CanonicalDRIFLOONEggMoves:
 	dw BODY_SLAM
+	dw CLEAR_SMOG
 	dw DISABLE
 	dw HAZE
 	dw SPITE
@@ -2514,7 +2514,7 @@ CanonicalPAWNIARDEggMoves:
 CanonicalSCRAGGYEggMoves:
 	dw DETECT
 	dw FAKE_OUT
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw COUNTER
 	dw DRAGON_TAIL
 	dw AMNESIA
@@ -2717,7 +2717,7 @@ CanonicalDIGLETT_ALOLANEggMoves:
 	dw ENDURE
 	dw REVERSAL
 	dw THRASH
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw HEADBUTT
 	dw HONE_CLAWS
 	dw PURSUIT
@@ -2916,6 +2916,7 @@ CanonicalTIRTOUGAEggMoves:
 
 CanonicalLITWICKEggMoves:
 	dw ACID_ARMOR
+	dw CLEAR_SMOG
 	dw ENDURE
 	dw HAZE
 	dw HEAT_WAVE
@@ -2929,8 +2930,7 @@ CanonicalJOLTIKEggMoves:
 	dw STICKY_WEB
 	dw CROSS_POISON
 	dw DOUBLE_TEAM
-	dw FAINT_ATTACK
-	dw INFESTATION
+	dw FEINT_ATTACK
 	dw LUNGE
 	dw PIN_MISSILE
 	dw POISON_STING
@@ -3096,7 +3096,7 @@ CanonicalDUSKULLEggMoves2:
 	dw HAZE
 	dw NIGHTMARE
 	dw DESTINY_BOND
-	dw FAINT_ATTACK
+	dw FEINT_ATTACK
 	dw OMINOUS_WIND
 	dw -1 ; end
 
@@ -3188,6 +3188,7 @@ CanonicalTORKOALEggMoves2:
 	dw -1 ; end
 
 CanonicalGRIMER_ALOLANEggMoves2:
+	dw CLEAR_SMOG
 	dw MEAN_LOOK
 	dw SCARY_FACE
 	dw SPITE

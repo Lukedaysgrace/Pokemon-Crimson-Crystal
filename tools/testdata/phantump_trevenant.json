@@ -43,7 +43,7 @@
         ],
         [
           19,
-          "FAINT_ATTACK"
+          "FEINT_ATTACK"
         ],
         [
           20,
@@ -206,7 +206,7 @@
           "7M",
           "6M"
         ],
-        "FAINT_ATTACK": [
+        "FEINT_ATTACK": [
           "7L19",
           "6L19"
         ],
@@ -458,7 +458,7 @@
         "ENDURE",
         "ENERGY_BALL",
         "FACADE",
-        "FAINT_ATTACK",
+        "FEINT_ATTACK",
         "FOUL_PLAY",
         "FRUSTRATION",
         "GIGA_DRAIN",
@@ -550,7 +550,7 @@
         ],
         [
           19,
-          "FAINT_ATTACK"
+          "FEINT_ATTACK"
         ],
         [
           20,
@@ -736,7 +736,7 @@
           "7M",
           "6M"
         ],
-        "FAINT_ATTACK": [
+        "FEINT_ATTACK": [
           "7L19",
           "6L19"
         ],
@@ -1035,7 +1035,7 @@
         "ENDURE",
         "ENERGY_BALL",
         "FACADE",
-        "FAINT_ATTACK",
+        "FEINT_ATTACK",
         "FOCUS_BLAST",
         "FOUL_PLAY",
         "FRUSTRATION",

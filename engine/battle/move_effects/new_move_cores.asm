@@ -157,6 +157,8 @@ AIPredictVariableMovePower_Core:
 	jr z, .frustration
 	cp EFFECT_GYRO_BALL
 	jp z, BattleGyroBall_Core
+	cp EFFECT_ELECTRO_BALL
+	jp z, BattleElectroBallPower_Core
 	cp EFFECT_RAGE_FIST
 	jp z, BattleRageFistPower_Core
 	cp EFFECT_HP_SCALED
@@ -2004,3 +2006,83 @@ CheckTauntTormentCantMove_Core:
 .allowed
 	and a
 	ret
+
+BattleElectroBallPower_Core:
+; Power tiers use floor(user effective Speed / target effective Speed).
+; Preserve b, c and e for the damage formula.
+	push bc
+	push de
+	callfar GetBattleEffectiveSpeeds ; hl = player, de = enemy
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .enemy_user
+	ld b, d
+	ld c, e
+	jr .divide
+.enemy_user
+	ld b, h
+	ld c, l
+	ld h, d
+	ld l, e
+.divide
+	ld e, 0
+.loop
+	ld a, h
+	cp b
+	jr c, .power
+	jr nz, .subtract
+	ld a, l
+	cp c
+	jr c, .power
+.subtract
+	ld a, l
+	sub c
+	ld l, a
+	ld a, h
+	sbc b
+	ld h, a
+	inc e
+	ld a, e
+	cp 4
+	jr c, .loop
+.power
+	ld d, 0
+	ld hl, .powers
+	add hl, de
+	ld a, [hl]
+	pop de
+	ld d, a
+	pop bc
+	ret
+.powers
+	db 40, 60, 80, 120, 150
+
+BattleClearSmogReset_Core:
+	ld a, [wAttackMissed]
+	and a
+	ret nz
+	ld a, [wHitSubstitute]
+	and a
+	ret nz
+	ldh a, [hBattleTurn]
+	push af
+	and a
+	ld a, 7 ; neutral
+	jr nz, .player
+	ld hl, wEnemyStatLevels
+	ld bc, wPlayerStatLevelsEnd - wPlayerStatLevels
+	call ByteFill
+	call SetEnemyTurn
+	farcall CalcEnemyStats
+	jr .done
+.player
+	ld hl, wPlayerStatLevels
+	ld bc, wPlayerStatLevelsEnd - wPlayerStatLevels
+	call ByteFill
+	call SetPlayerTurn
+	farcall CalcPlayerStats
+.done
+	pop af
+	ldh [hBattleTurn], a
+	ld hl, FoeStatChangesResetText
+	jp StdBattleTextbox

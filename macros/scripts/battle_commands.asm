@@ -224,6 +224,8 @@ ENDM
 	command recycle                  ; d8
 	command lowkickpower             ; d9
 	command heavyslampower           ; da
+	command resetfoestats            ; db
+	command electroballpower         ; dc
 
 	enum_start $fe
 	command endturn                 ; fe

@@ -1407,7 +1407,7 @@
     "const": "METRONOME",
     "name": "Metronome",
     "rom_name": "METRONOME",
-    "description": "Randomly uses any Pok\u00e9mon move.",
+    "description": "Randomly uses any Pokémon move.",
     "power": 0,
     "type": "Normal",
     "category": "Status",
@@ -2208,9 +2208,9 @@
     "chance": 0
   },
   {
-    "const": "FAINT_ATTACK",
+    "const": "FEINT_ATTACK",
     "name": "Feint Attack",
-    "rom_name": "FAINT ATTACK",
+    "rom_name": "FEINT ATTACK",
     "description": "An attack that never misses.",
     "power": 60,
     "type": "Dark",
@@ -2727,7 +2727,7 @@
     "const": "PURSUIT",
     "name": "Pursuit",
     "rom_name": "PURSUIT",
-    "description": "Heavily strikes switching Pok\u00e9mon.",
+    "description": "Heavily strikes switching Pokémon.",
     "power": 40,
     "type": "Dark",
     "category": "Physical",
@@ -2835,7 +2835,7 @@
     "const": "HIDDEN_POWER",
     "name": "Hidden Power",
     "rom_name": "HIDDEN POWER",
-    "description": "The power varies with the Pok\u00e9mon.",
+    "description": "The power varies with the Pokémon.",
     "power": 1,
     "type": "Normal",
     "category": "Special",
@@ -3003,7 +3003,7 @@
     "const": "BEAT_UP",
     "name": "Beat Up",
     "rom_name": "BEAT UP",
-    "description": "Party Pok\u00e9mon join in the attack.",
+    "description": "Party Pokémon join in the attack.",
     "power": 10,
     "type": "Dark",
     "category": "Physical",
@@ -3245,18 +3245,6 @@
     "rom_name": "STRUGGLE BUG",
     "description": "A weak bug wave. May cut Sp. Atk.",
     "power": 50,
-    "type": "Bug",
-    "category": "Special",
-    "accuracy": 100,
-    "pp": 20,
-    "chance": 10
-  },
-  {
-    "const": "INFESTATION",
-    "name": "Infestation",
-    "rom_name": "INFESTATION",
-    "description": "Swarming bugs may poison the target.",
-    "power": 60,
     "type": "Bug",
     "category": "Special",
     "accuracy": 100,
@@ -3804,18 +3792,6 @@
     "chance": 10
   },
   {
-    "const": "GIGA_IMPACT",
-    "name": "Giga Impact",
-    "rom_name": "GIGA IMPACT",
-    "description": "Must recharge unless foe faints.",
-    "power": 150,
-    "type": "Normal",
-    "category": "Physical",
-    "accuracy": 90,
-    "pp": 5,
-    "chance": 0
-  },
-  {
     "const": "GUNK_SHOT",
     "name": "Gunk Shot",
     "rom_name": "GUNK SHOT",
@@ -4083,7 +4059,7 @@
     "const": "TRICK_ROOM",
     "name": "Trick Room",
     "rom_name": "TRICK ROOM",
-    "description": "Slow Pok\u00e9mon move first for 5 turns.",
+    "description": "Slow Pokémon move first for 5 turns.",
     "power": 0,
     "type": "Psychic",
     "category": "Status",
@@ -4728,18 +4704,6 @@
     "chance": 0
   },
   {
-    "const": "RAGING_BULL",
-    "name": "Raging Bull",
-    "rom_name": "RAGING BULL",
-    "description": "A wild charge that breaks barriers.",
-    "power": 90,
-    "type": "Normal",
-    "category": "Physical",
-    "accuracy": 100,
-    "pp": 10,
-    "chance": 0
-  },
-  {
     "const": "FICKLE_BEAM",
     "name": "Fickle Beam",
     "rom_name": "FICKLE BEAM",
@@ -4954,18 +4918,6 @@
     "accuracy": 90,
     "pp": 10,
     "chance": 0
-  },
-  {
-    "const": "LUMINA_CRASH",
-    "name": "Lumina Crash",
-    "rom_name": "LUMINA CRASH",
-    "description": "Harsh light that cuts Sp. Def 2x.",
-    "power": 80,
-    "type": "Psychic",
-    "category": "Special",
-    "accuracy": 100,
-    "pp": 10,
-    "chance": 100
   },
   {
     "const": "TORMENT",
@@ -5337,6 +5289,54 @@
     "category": "Physical",
     "accuracy": 100,
     "pp": 10,
+    "chance": 0
+  },
+  {
+    "const": "CLEAR_SMOG",
+    "name": "Clear Smog",
+    "rom_name": "CLEAR SMOG",
+    "description": "Damages and resets the target’s stat changes. Ignores accuracy and evasion.",
+    "power": 50,
+    "type": "Poison",
+    "category": "Special",
+    "accuracy": 100,
+    "pp": 15,
+    "chance": 0
+  },
+  {
+    "const": "ELECTRO_BALL",
+    "name": "Electro Ball",
+    "rom_name": "ELECTRO BALL",
+    "description": "Power ranges from 40 to 150 based on the user’s Speed compared with the target.",
+    "power": 1,
+    "type": "Electric",
+    "category": "Special",
+    "accuracy": 100,
+    "pp": 10,
+    "chance": 0
+  },
+  {
+    "const": "ROCK_WRECKER",
+    "name": "Rock Wrecker",
+    "rom_name": "ROCK WRECKER",
+    "description": "Hurls a boulder. The user recharges on the next turn.",
+    "power": 150,
+    "type": "Rock",
+    "category": "Physical",
+    "accuracy": 90,
+    "pp": 5,
+    "chance": 0
+  },
+  {
+    "const": "SHOCK_WAVE",
+    "name": "Shock Wave",
+    "rom_name": "SHOCK WAVE",
+    "description": "An Electric attack that never misses.",
+    "power": 60,
+    "type": "Electric",
+    "category": "Special",
+    "accuracy": 100,
+    "pp": 20,
     "chance": 0
   }
 ]

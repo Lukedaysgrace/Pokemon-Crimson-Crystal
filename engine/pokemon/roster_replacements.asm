@@ -80,8 +80,108 @@ NormalizeLoadedRoster::
 	call TransferRetiredDexFlag
 	call NormalizeLoadedReplacementNames
 	call RecalculateReplacementPartyStats
+	ld a, BANK(wPartyMon1Moves)
+	ldh [rSVBK], a
+	call NormalizeLoadedMoves
 	pop af
 	ldh [rSVBK], a
+	ret
+
+NormalizeLoadedMoves:
+	ld hl, wPartyMon1Moves
+	ld a, [wPartyCount]
+	and a
+	jr z, .daycare
+	ld b, a
+.party
+	push bc
+	push hl
+	call NormalizeRetiredMonMoves
+	pop hl
+	ld bc, PARTYMON_STRUCT_LENGTH
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .party
+.daycare
+	ld hl, wBreedMon1Moves
+	call NormalizeRetiredMonMoves
+	ld hl, wBreedMon2Moves
+	call NormalizeRetiredMonMoves
+	ld hl, wEggMonMoves
+	jr NormalizeRetiredMonMoves
+
+NormalizeRetiredTempMonMoves::
+	ld hl, wTempMonMoves
+	; fallthrough
+
+NormalizeRetiredMonMoves:
+; hl points to the moves in a party or box struct. Remove retired moves
+; together with their PP bytes and keep the remaining moves in order.
+	ld a, [hl]
+	and a
+	ret z
+	push hl
+	ld c, NUM_MOVES
+.check
+	ld a, [hl]
+	and a
+	jr z, .done
+	push hl
+	push bc
+	call GetMoveIndexFromID
+	ld b, h
+	ld c, l
+	farcall CheckRetiredMove
+	pop bc
+	pop hl
+	jr c, .remove
+	inc hl
+	dec c
+	jr nz, .check
+.done
+	pop hl
+	ld a, [hl]
+	and a
+	ret nz
+	; A Pokémon whose only move was retired still needs a usable move.
+	push hl
+	ld hl, TACKLE
+	call GetMoveIDFromIndex
+	pop hl
+	ld [hl], a
+	ld de, MON_PP - MON_MOVES
+	add hl, de
+	push hl
+	ld l, a
+	ld a, MOVE_PP
+	call GetMoveAttribute
+	pop hl
+	ld [hl], a
+	ret
+.remove
+	push hl
+	call .shift
+	pop hl
+	push hl
+	ld de, MON_PP - MON_MOVES
+	add hl, de
+	call .shift
+	pop hl
+	jr .check
+.shift
+	ld b, c
+	dec b
+	jr z, .clear
+.copy
+	inc hl
+	ld a, [hld]
+	ld [hli], a
+	dec b
+	jr nz, .copy
+.clear
+	xor a
+	ld [hl], a
 	ret
 
 TransferRetiredDexFlag:

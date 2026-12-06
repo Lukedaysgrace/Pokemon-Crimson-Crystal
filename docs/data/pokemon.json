@@ -1079,7 +1079,6 @@
       "DRAGON_TAIL",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "IRON_TAIL",
       "LEAF_BLADE",
@@ -2494,7 +2493,6 @@
       "ENDURE",
       "FIRE_SPIN",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "IRON_TAIL",
       "LOW_KICK",
@@ -4064,7 +4062,6 @@
       "FALSE_SWIPE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "ICICLE_SPEAR",
       "ICY_WIND",
@@ -4465,7 +4462,7 @@
     ],
     "egg_moves": [
       "PURSUIT",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FORESIGHT",
       "AIR_CUTTER",
       "DEFOG",
@@ -4882,7 +4879,7 @@
     ],
     "egg_moves": [
       "PURSUIT",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FORESIGHT",
       "AIR_CUTTER",
       "DEFOG",
@@ -5263,7 +5260,7 @@
     "evolutions": [],
     "egg_moves": [
       "PURSUIT",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FORESIGHT",
       "AIR_CUTTER",
       "DEFOG",
@@ -5320,7 +5317,6 @@
       "DUALWINGBEAT",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GROWL",
       "MIMIC",
       "OMINOUS_WIND",
@@ -5707,7 +5703,6 @@
       "DUALWINGBEAT",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUST",
       "HEAT_WAVE",
       "HURRICANE",
@@ -6111,7 +6106,6 @@
       "DUALWINGBEAT",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUST",
       "HEAT_WAVE",
       "HURRICANE",
@@ -6491,11 +6485,6 @@
         "level": 55,
         "const": "DOUBLE_EDGE",
         "move": "Double-Edge"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 58,
@@ -6923,7 +6912,7 @@
       }
     ],
     "egg_moves": [
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FALSE_SWIPE",
       "SCARY_FACE",
       "QUICK_ATTACK",
@@ -7339,16 +7328,11 @@
         "level": 55,
         "const": "BRAVE_BIRD",
         "move": "Brave Bird"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
     "egg_moves": [
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FALSE_SWIPE",
       "SCARY_FACE",
       "QUICK_ATTACK",
@@ -7775,7 +7759,7 @@
     "egg_moves": [
       "MIRROR_MOVE",
       "SUPERSONIC",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "WING_ATTACK",
       "WHIRLWIND",
       "SKY_ATTACK",
@@ -8221,7 +8205,7 @@
     "egg_moves": [
       "MIRROR_MOVE",
       "SUPERSONIC",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "WING_ATTACK",
       "WHIRLWIND",
       "SKY_ATTACK",
@@ -8288,7 +8272,6 @@
       "DUALWINGBEAT",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAZE",
       "MIMIC",
       "NIGHTMARE",
@@ -8585,6 +8568,11 @@
         "move": "Fire Spin"
       },
       {
+        "level": 16,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
+      },
+      {
         "level": 17,
         "const": "CURSE",
         "move": "Curse"
@@ -8755,7 +8743,6 @@
       "DOUBLE_TEAM",
       "FLAME_CHARGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HEAVY_SLAM",
       "IRON_TAIL",
@@ -9519,11 +9506,6 @@
         "level": 43,
         "const": "REVERSAL",
         "move": "Reversal"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 58,
@@ -10457,11 +10439,6 @@
         "level": 54,
         "const": "DOUBLE_EDGE",
         "move": "Double-Edge"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -11292,6 +11269,11 @@
         "move": "Double Kick"
       },
       {
+        "level": 18,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
         "level": 19,
         "const": "SPARK",
         "move": "Spark"
@@ -11888,6 +11870,11 @@
         "move": "Double Kick"
       },
       {
+        "level": 18,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
         "level": 19,
         "const": "SPARK",
         "move": "Spark"
@@ -12041,7 +12028,6 @@
       "DYNAMICPUNCH",
       "EXTREMESPEED",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HYPER_VOICE",
       "ICE_PUNCH",
@@ -12523,7 +12509,6 @@
       "DRAINING_KISS",
       "DYNAMICPUNCH",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HYPER_VOICE",
       "MEGA_KICK",
@@ -13248,8 +13233,8 @@
       },
       {
         "level": 18,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 19,
@@ -13288,13 +13273,13 @@
       },
       {
         "level": 36,
-        "const": "SIGNAL_BEAM",
-        "move": "Signal Beam"
+        "const": "ROOST",
+        "move": "Roost"
       },
       {
         "level": 36,
-        "const": "ROOST",
-        "move": "Roost"
+        "const": "SIGNAL_BEAM",
+        "move": "Signal Beam"
       },
       {
         "level": 37,
@@ -13376,7 +13361,6 @@
       "FLY",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "IRON_DEFENSE",
       "MEGA_DRAIN",
       "MIMIC",
@@ -14211,8 +14195,6 @@
       "FLY",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
-      "INFESTATION",
       "IRON_DEFENSE",
       "LUNGE",
       "MEGA_DRAIN",
@@ -14822,7 +14804,6 @@
       "DYNAMICPUNCH",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "INFESTATION",
       "MEGA_PUNCH",
       "MIMIC",
       "OMINOUS_WIND",
@@ -15262,8 +15243,6 @@
       "FOCUS_BLAST",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
-      "INFESTATION",
       "MEGA_PUNCH",
       "MIMIC",
       "OMINOUS_WIND",
@@ -15590,8 +15569,8 @@
       },
       {
         "level": 8,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 9,
@@ -16006,8 +15985,8 @@
       },
       {
         "level": 8,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 9,
@@ -16158,7 +16137,6 @@
       "FOUL_PLAY",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GROWTH",
       "HEADBUTT",
       "HEX",
@@ -17557,7 +17535,6 @@
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "INCINERATE",
       "MEGA_KICK",
       "METRONOME",
@@ -17952,7 +17929,7 @@
     "egg_moves": [
       "QUICK_ATTACK",
       "PURSUIT",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "GUST",
       "WHIRLWIND",
       "BRAVE_BIRD",
@@ -18412,7 +18389,7 @@
     "egg_moves": [
       "QUICK_ATTACK",
       "PURSUIT",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "GUST",
       "WHIRLWIND",
       "BRAVE_BIRD",
@@ -18477,7 +18454,6 @@
       "ENDURE",
       "FLAIL",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HURRICANE",
       "MEGA_DRAIN",
       "MIMIC",
@@ -18910,7 +18886,7 @@
     "egg_moves": [
       "QUICK_ATTACK",
       "PURSUIT",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "GUST",
       "WHIRLWIND",
       "BRAVE_BIRD",
@@ -18975,7 +18951,6 @@
       "ENDURE",
       "FLAIL",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEX",
       "KNOCK_OFF",
       "MEGA_DRAIN",
@@ -20201,6 +20176,11 @@
       },
       {
         "level": 1,
+        "const": "DISARMING_VOICE",
+        "move": "Disarming Voice"
+      },
+      {
+        "level": 1,
         "const": "GROWL",
         "move": "Growl"
       },
@@ -20223,11 +20203,6 @@
         "level": 1,
         "const": "TELEPORT",
         "move": "Teleport"
-      },
-      {
-        "level": 1,
-        "const": "DISARMING_VOICE",
-        "move": "Disarming Voice"
       },
       {
         "level": 4,
@@ -20306,13 +20281,13 @@
       },
       {
         "level": 44,
-        "const": "DAZZLING_GLEAM",
-        "move": "Dazzling Gleam"
+        "const": "COSMIC_POWER",
+        "move": "Cosmic Power"
       },
       {
         "level": 44,
-        "const": "COSMIC_POWER",
-        "move": "Cosmic Power"
+        "const": "DAZZLING_GLEAM",
+        "move": "Dazzling Gleam"
       },
       {
         "level": 59,
@@ -20416,7 +20391,6 @@
       "FOCUS_BLAST",
       "FRUSTRATION",
       "FUTURE_SIGHT",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HEAL_BELL",
       "HYPER_VOICE",
@@ -20821,7 +20795,7 @@
     ],
     "egg_moves": [
       "PERISH_SONG",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "WISH",
       "SLEEP_TALK",
       "ROLLOUT",
@@ -21332,7 +21306,7 @@
     ],
     "egg_moves": [
       "PERISH_SONG",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "WISH",
       "SLEEP_TALK",
       "ROLLOUT",
@@ -21902,7 +21876,7 @@
     "evolutions": [],
     "egg_moves": [
       "PERISH_SONG",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "WISH",
       "SLEEP_TALK",
       "ROLLOUT",
@@ -21991,7 +21965,6 @@
       "FAKE_OUT",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HEAL_BELL",
       "ICY_WIND",
@@ -22839,13 +22812,13 @@
       },
       {
         "level": 1,
-        "const": "POUND",
-        "move": "Pound"
+        "const": "MAGICAL_LEAF",
+        "move": "Magical Leaf"
       },
       {
         "level": 1,
-        "const": "MAGICAL_LEAF",
-        "move": "Magical Leaf"
+        "const": "POUND",
+        "move": "Pound"
       },
       {
         "level": 5,
@@ -23036,7 +23009,6 @@
       "DUALWINGBEAT",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HEAL_BELL",
       "HURRICANE",
@@ -23549,7 +23521,6 @@
       "DUALWINGBEAT",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HEAL_BELL",
       "HURRICANE",
@@ -24573,7 +24544,6 @@
       "FALSE_SWIPE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "IRON_TAIL",
       "LEECH_LIFE",
@@ -25871,7 +25841,6 @@
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GUNK_SHOT",
       "INCINERATE",
@@ -26327,7 +26296,6 @@
       "FRUSTRATION",
       "GIGA_DRAIN",
       "ICE_FANG",
-      "INFESTATION",
       "MEGA_DRAIN",
       "MIMIC",
       "MUD_SHOT",
@@ -26847,8 +26815,6 @@
       "FISSURE",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
-      "INFESTATION",
       "MEGA_DRAIN",
       "MIMIC",
       "MUD_SHOT",
@@ -27254,11 +27220,6 @@
         "level": 52,
         "const": "OUTRAGE",
         "move": "Outrage"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [
@@ -27794,11 +27755,6 @@
         "level": 56,
         "const": "HURRICANE",
         "move": "Hurricane"
-      },
-      {
-        "level": 58,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -28229,6 +28185,11 @@
         "move": "Confuse Ray"
       },
       {
+        "level": 22,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
         "level": 25,
         "const": "DISCHARGE",
         "move": "Discharge"
@@ -28347,6 +28308,7 @@
       "ENDURE",
       "FRUSTRATION",
       "MIMIC",
+      "SHOCK_WAVE",
       "SNORE",
       "WILD_CHARGE"
     ],
@@ -28595,6 +28557,11 @@
         "move": "Confuse Ray"
       },
       {
+        "level": 25,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
         "level": 29,
         "const": "DISCHARGE",
         "move": "Discharge"
@@ -28726,6 +28693,7 @@
       "MEGA_PUNCH",
       "MIMIC",
       "SEISMIC_TOSS",
+      "SHOCK_WAVE",
       "SNORE",
       "WILD_CHARGE"
     ],
@@ -29016,6 +28984,11 @@
       },
       {
         "level": 1,
+        "const": "TAIL_GLOW",
+        "move": "Tail Glow"
+      },
+      {
+        "level": 1,
         "const": "THUNDERPUNCH",
         "move": "Thunder Punch"
       },
@@ -29023,11 +28996,6 @@
         "level": 1,
         "const": "ZAP_CANNON",
         "move": "Zap Cannon"
-      },
-      {
-        "level": 1,
-        "const": "TAIL_GLOW",
-        "move": "Tail Glow"
       },
       {
         "level": 4,
@@ -29060,6 +29028,11 @@
         "move": "Confuse Ray"
       },
       {
+        "level": 25,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
         "level": 29,
         "const": "DISCHARGE",
         "move": "Discharge"
@@ -29076,13 +29049,13 @@
       },
       {
         "level": 36,
-        "const": "THUNDERBOLT",
-        "move": "Thunderbolt"
+        "const": "HYPER_VOICE",
+        "move": "Hyper Voice"
       },
       {
         "level": 36,
-        "const": "HYPER_VOICE",
-        "move": "Hyper Voice"
+        "const": "THUNDERBOLT",
+        "move": "Thunderbolt"
       },
       {
         "level": 40,
@@ -29196,13 +29169,13 @@
       "ENDURE",
       "FLASH_CANNON",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "LOW_KICK",
       "MEGA_KICK",
       "MEGA_PUNCH",
       "MIMIC",
       "OUTRAGE",
       "SEISMIC_TOSS",
+      "SHOCK_WAVE",
       "SNORE",
       "WILD_CHARGE"
     ],
@@ -29653,7 +29626,6 @@
       "HAIL",
       "HYDRO_PUMP",
       "ICY_WIND",
-      "INFESTATION",
       "IRON_TAIL",
       "MIMIC",
       "ROCK_SLIDE",
@@ -30101,11 +30073,9 @@
       "FLIP_TURN",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HYDRO_PUMP",
       "ICY_WIND",
-      "INFESTATION",
       "IRON_TAIL",
       "MEGA_KICK",
       "MEGA_PUNCH",
@@ -30491,16 +30461,17 @@
       }
     ],
     "egg_moves": [
-      "PERISH_SONG",
-      "HAZE",
-      "NIGHTMARE",
       "ASTONISH",
+      "CLEAR_SMOG",
       "DISABLE",
-      "SCARY_FACE",
       "EXPLOSION",
       "FIRE_PUNCH",
+      "HAZE",
       "ICE_PUNCH",
+      "NIGHTMARE",
+      "PERISH_SONG",
       "PSYWAVE",
+      "SCARY_FACE",
       "SMOG",
       "THUNDERPUNCH",
       "TOXIC",
@@ -30564,7 +30535,6 @@
       "GIGA_DRAIN",
       "GUNK_SHOT",
       "ICY_WIND",
-      "INFESTATION",
       "MEGA_DRAIN",
       "MIMIC",
       "OMINOUS_WIND",
@@ -30946,16 +30916,17 @@
       }
     ],
     "egg_moves": [
-      "PERISH_SONG",
-      "HAZE",
-      "NIGHTMARE",
       "ASTONISH",
+      "CLEAR_SMOG",
       "DISABLE",
-      "SCARY_FACE",
       "EXPLOSION",
       "FIRE_PUNCH",
+      "HAZE",
       "ICE_PUNCH",
+      "NIGHTMARE",
+      "PERISH_SONG",
       "PSYWAVE",
+      "SCARY_FACE",
       "SMOG",
       "THUNDERPUNCH",
       "TOXIC",
@@ -31021,7 +30992,6 @@
       "GIGA_DRAIN",
       "GUNK_SHOT",
       "ICY_WIND",
-      "INFESTATION",
       "MEGA_DRAIN",
       "METRONOME",
       "MIMIC",
@@ -31410,16 +31380,17 @@
     ],
     "evolutions": [],
     "egg_moves": [
-      "PERISH_SONG",
-      "HAZE",
-      "NIGHTMARE",
       "ASTONISH",
+      "CLEAR_SMOG",
       "DISABLE",
-      "SCARY_FACE",
       "EXPLOSION",
       "FIRE_PUNCH",
+      "HAZE",
       "ICE_PUNCH",
+      "NIGHTMARE",
+      "PERISH_SONG",
       "PSYWAVE",
+      "SCARY_FACE",
       "SMOG",
       "THUNDERPUNCH",
       "TOXIC",
@@ -31491,10 +31462,8 @@
       "FOUL_PLAY",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "ICY_WIND",
-      "INFESTATION",
       "MEGA_DRAIN",
       "MEGA_KICK",
       "MEGA_PUNCH",
@@ -32660,7 +32629,6 @@
       "ENDURE",
       "FISSURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "MIMIC",
       "PSYCH_UP",
       "SCARY_FACE",
@@ -33016,16 +32984,17 @@
       }
     ],
     "egg_moves": [
-      "SWORDS_DANCE",
-      "ENCORE",
-      "REFLECT",
-      "SYNTHESIS",
       "BULLET_SEED",
+      "CLEAR_SMOG",
+      "ENCORE",
       "GIGA_DRAIN",
       "LEECH_LIFE",
       "MAGICAL_LEAF",
       "POWER_WHIP",
+      "REFLECT",
       "SUCKER_PUNCH",
+      "SWORDS_DANCE",
+      "SYNTHESIS",
       "WEATHER_BALL"
     ],
     "tmhm": [
@@ -33078,7 +33047,6 @@
       "ENDURE",
       "FRUSTRATION",
       "GRASS_KNOT",
-      "INFESTATION",
       "LOVELY_KISS",
       "LUNGE",
       "MEGA_DRAIN",
@@ -33451,16 +33419,17 @@
       }
     ],
     "egg_moves": [
-      "SWORDS_DANCE",
-      "ENCORE",
-      "REFLECT",
-      "SYNTHESIS",
       "BULLET_SEED",
+      "CLEAR_SMOG",
+      "ENCORE",
       "GIGA_DRAIN",
       "LEECH_LIFE",
       "MAGICAL_LEAF",
       "POWER_WHIP",
+      "REFLECT",
       "SUCKER_PUNCH",
+      "SWORDS_DANCE",
+      "SYNTHESIS",
       "WEATHER_BALL"
     ],
     "tmhm": [
@@ -33516,7 +33485,6 @@
       "ENDURE",
       "FRUSTRATION",
       "GRASS_KNOT",
-      "INFESTATION",
       "LOVELY_KISS",
       "LUNGE",
       "MEGA_DRAIN",
@@ -33767,6 +33735,11 @@
       },
       {
         "level": 1,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
+      },
+      {
+        "level": 1,
         "const": "GROWTH",
         "move": "Growth"
       },
@@ -33868,16 +33841,17 @@
     ],
     "evolutions": [],
     "egg_moves": [
-      "SWORDS_DANCE",
-      "ENCORE",
-      "REFLECT",
-      "SYNTHESIS",
       "BULLET_SEED",
+      "CLEAR_SMOG",
+      "ENCORE",
       "GIGA_DRAIN",
       "LEECH_LIFE",
       "MAGICAL_LEAF",
       "POWER_WHIP",
+      "REFLECT",
       "SUCKER_PUNCH",
+      "SWORDS_DANCE",
+      "SYNTHESIS",
       "WEATHER_BALL"
     ],
     "tmhm": [
@@ -33933,9 +33907,7 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
-      "INFESTATION",
       "LOVELY_KISS",
       "LUNGE",
       "MEGA_DRAIN",
@@ -34276,13 +34248,13 @@
       },
       {
         "level": 30,
-        "const": "PAY_DAY",
-        "move": "Pay Day"
+        "const": "COTTON_GUARD",
+        "move": "Cotton Guard"
       },
       {
         "level": 30,
-        "const": "COTTON_GUARD",
-        "move": "Cotton Guard"
+        "const": "PAY_DAY",
+        "move": "Pay Day"
       },
       {
         "level": 31,
@@ -34374,7 +34346,6 @@
       "DOUBLE_TEAM",
       "FRUSTRATION",
       "GRASS_KNOT",
-      "INFESTATION",
       "LUNGE",
       "MIMIC",
       "SNORE",
@@ -34763,7 +34734,6 @@
       "DOUBLE_TEAM",
       "FRUSTRATION",
       "GRASS_KNOT",
-      "INFESTATION",
       "LUNGE",
       "MIMIC",
       "SNORE",
@@ -35165,10 +35135,8 @@
       "FALSE_SWIPE",
       "FLY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HURRICANE",
-      "INFESTATION",
       "LUNGE",
       "MIMIC",
       "SNORE",
@@ -35968,7 +35936,6 @@
       "FRUSTRATION",
       "FURY_SWIPES",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "MEGA_DRAIN",
       "MIMIC",
@@ -37343,7 +37310,6 @@
       "DOUBLE_TEAM",
       "FISSURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GROWTH",
       "HAIL",
       "ICY_WIND",
@@ -37817,7 +37783,6 @@
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GROWTH",
       "HAIL",
       "ICY_WIND",
@@ -38461,7 +38426,6 @@
       "ENDURE",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HURRICANE",
       "ICY_WIND",
@@ -39272,7 +39236,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "ICY_WIND",
       "LIQUIDATION",
@@ -40124,7 +40087,6 @@
       "DRILL_RUN",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "ICY_WIND",
       "MIMIC",
@@ -41107,7 +41069,6 @@
       "FOCUS_BLAST",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "ICY_WIND",
@@ -41724,7 +41685,6 @@
       "FOCUS_BLAST",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "ICY_WIND",
@@ -42232,7 +42192,6 @@
       "ENDURE",
       "FRUSTRATION",
       "GRASS_KNOT",
-      "INFESTATION",
       "MIMIC",
       "RAGE",
       "REFLECT",
@@ -42638,7 +42597,6 @@
       "ENDURE",
       "FRUSTRATION",
       "GRASS_KNOT",
-      "INFESTATION",
       "MIMIC",
       "RAGE",
       "REFLECT",
@@ -43046,9 +43004,7 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
-      "INFESTATION",
       "LEAF_BLADE",
       "MIMIC",
       "QUIVER_DANCE",
@@ -43490,9 +43446,7 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
-      "INFESTATION",
       "MIMIC",
       "RAGE",
       "REFLECT",
@@ -44510,7 +44464,6 @@
       "FOCUS_BLAST",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAZE",
       "HEX",
@@ -45857,7 +45810,6 @@
       "FORESIGHT",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HYPNOSIS",
       "IRON_TAIL",
@@ -46831,7 +46783,6 @@
       "EARTH_POWER",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "LUNGE",
       "MIMIC",
       "PAIN_SPLIT",
@@ -48195,7 +48146,6 @@
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEX",
       "HORN_DRILL",
       "ICY_WIND",
@@ -49649,7 +49599,6 @@
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEX",
       "ICY_WIND",
       "INCINERATE",
@@ -50135,7 +50084,7 @@
       "LEECH_LIFE",
       "DOUBLE_EDGE",
       "PURSUIT",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "SIGNAL_BEAM"
     ],
     "tmhm": [
@@ -50562,7 +50511,7 @@
       "LEECH_LIFE",
       "DOUBLE_EDGE",
       "PURSUIT",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "SIGNAL_BEAM"
     ],
     "tmhm": [
@@ -50613,7 +50562,6 @@
       "DREAM_EATER",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HURRICANE",
       "LUNGE",
       "MIMIC",
@@ -51455,7 +51403,6 @@
     "blackthorn_tutor_moves": [
       "DOUBLE_TEAM",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "MIMIC",
       "PETAL_BLIZZARD",
@@ -51903,7 +51850,6 @@
       "EXPLOSION",
       "FRUSTRATION",
       "GRASS_KNOT",
-      "INFESTATION",
       "MIMIC",
       "NIGHTMARE",
       "PSYSHOCK",
@@ -52401,9 +52347,7 @@
       "ENDURE",
       "EXPLOSION",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
-      "INFESTATION",
       "LOW_KICK",
       "MAGICAL_LEAF",
       "MIMIC",
@@ -52711,7 +52655,7 @@
       },
       {
         "level": 19,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -53131,7 +53075,7 @@
       },
       {
         "level": 21,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -53268,7 +53212,6 @@
       "EARTH_POWER",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "LOW_SWEEP",
       "MEGA_KICK",
@@ -53964,11 +53907,6 @@
         "move": "Psybeam"
       },
       {
-        "level": 18,
-        "const": "INFESTATION",
-        "move": "Infestation"
-      },
-      {
         "level": 21,
         "const": "POISON_FANG",
         "move": "Poison Fang"
@@ -54425,11 +54363,6 @@
         "move": "Psybeam"
       },
       {
-        "level": 18,
-        "const": "INFESTATION",
-        "move": "Infestation"
-      },
-      {
         "level": 25,
         "const": "MEGA_DRAIN",
         "move": "Mega Drain"
@@ -54543,7 +54476,6 @@
       "ENDURE",
       "FLY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HURRICANE",
       "LUNGE",
       "MIMIC",
@@ -55056,7 +54988,6 @@
       "DETECT",
       "DOUBLE_EDGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "LUNGE",
       "MIMIC",
       "MORNING_SUN",
@@ -55535,7 +55466,6 @@
       "DETECT",
       "DOUBLE_EDGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "LUNGE",
       "MIMIC",
       "MORNING_SUN",
@@ -56035,7 +55965,6 @@
       "DETECT",
       "DOUBLE_EDGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "LUNGE",
       "MIMIC",
       "MORNING_SUN",
@@ -56426,7 +56355,7 @@
       "BUG_BITE",
       "CLOSE_COMBAT",
       "FALSE_SWIPE",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "QUICK_ATTACK",
       "THRASH"
     ],
@@ -56488,7 +56417,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "IRON_DEFENSE",
       "LUNGE",
       "MIMIC",
@@ -56943,7 +56871,6 @@
       "DOUBLE_TEAM",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "IRON_DEFENSE",
       "LUNGE",
       "MIMIC",
@@ -57220,6 +57147,11 @@
         "move": "Pain Split"
       },
       {
+        "level": 15,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
+      },
+      {
         "level": 18,
         "const": "VENOSHOCK",
         "move": "Venoshock"
@@ -57282,7 +57214,7 @@
           "35"
         ],
         "target": "WEEZING_GALARIAN",
-        "text": "Level 35",
+        "text": "Level 35 while knowing Strange Steam",
         "target_name": "Weezing (Galarian)",
         "target_slug": "weezing-galarian"
       },
@@ -57358,7 +57290,6 @@
       "ENDURE",
       "FRUSTRATION",
       "INCINERATE",
-      "INFESTATION",
       "MIMIC",
       "RAGE",
       "ROLLOUT",
@@ -57609,6 +57540,11 @@
     "learnset": [
       {
         "level": 1,
+        "const": "HEAT_WAVE",
+        "move": "Heat Wave"
+      },
+      {
+        "level": 1,
         "const": "POISON_GAS",
         "move": "Poison Gas"
       },
@@ -57616,11 +57552,6 @@
         "level": 1,
         "const": "TACKLE",
         "move": "Tackle"
-      },
-      {
-        "level": 1,
-        "const": "HEAT_WAVE",
-        "move": "Heat Wave"
       },
       {
         "level": 4,
@@ -57641,6 +57572,11 @@
         "level": 13,
         "const": "PAIN_SPLIT",
         "move": "Pain Split"
+      },
+      {
+        "level": 15,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
       },
       {
         "level": 18,
@@ -57765,9 +57701,7 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "INCINERATE",
-      "INFESTATION",
       "MIMIC",
       "RAGE",
       "ROLLOUT",
@@ -58195,7 +58129,6 @@
       "GIGA_DRAIN",
       "HEX",
       "INCINERATE",
-      "INFESTATION",
       "MEGA_DRAIN",
       "METRONOME",
       "MIMIC",
@@ -58685,10 +58618,8 @@
       "FOCUS_BLAST",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "HEX",
       "INCINERATE",
-      "INFESTATION",
       "LUNGE",
       "MEGA_DRAIN",
       "METRONOME",
@@ -59037,6 +58968,11 @@
         "level": 22,
         "const": "VOLT_SWITCH",
         "move": "Volt Switch"
+      },
+      {
+        "level": 24,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
       },
       {
         "level": 26,
@@ -59415,6 +59351,11 @@
         "move": "Volt Switch"
       },
       {
+        "level": 24,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
         "level": 28,
         "const": "DISCHARGE",
         "move": "Discharge"
@@ -59531,7 +59472,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HEAVY_SLAM",
       "MIMIC",
@@ -59831,6 +59771,11 @@
         "move": "Volt Switch"
       },
       {
+        "level": 24,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
         "level": 28,
         "const": "DISCHARGE",
         "move": "Discharge"
@@ -59936,7 +59881,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HEAVY_SLAM",
       "MIMIC",
@@ -60213,18 +60157,23 @@
       },
       {
         "level": 15,
-        "const": "SPARK",
-        "move": "Spark"
+        "const": "SONICBOOM",
+        "move": "Sonic Boom"
       },
       {
         "level": 15,
-        "const": "SONICBOOM",
-        "move": "Sonic Boom"
+        "const": "SPARK",
+        "move": "Spark"
       },
       {
         "level": 21,
         "const": "SWIFT",
         "move": "Swift"
+      },
+      {
+        "level": 22,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
       },
       {
         "level": 24,
@@ -60238,23 +60187,23 @@
       },
       {
         "level": 27,
-        "const": "VOLT_SWITCH",
-        "move": "Volt Switch"
-      },
-      {
-        "level": 27,
         "const": "DISCHARGE",
         "move": "Discharge"
       },
       {
-        "level": 30,
-        "const": "LIGHT_SCREEN",
-        "move": "Light Screen"
+        "level": 27,
+        "const": "VOLT_SWITCH",
+        "move": "Volt Switch"
       },
       {
         "level": 30,
         "const": "AGILITY",
         "move": "Agility"
+      },
+      {
+        "level": 30,
+        "const": "LIGHT_SCREEN",
+        "move": "Light Screen"
       },
       {
         "level": 30,
@@ -60350,6 +60299,7 @@
       "GYRO_BALL",
       "MIMIC",
       "RAGE",
+      "SHOCK_WAVE",
       "SNORE",
       "SUCKER_PUNCH",
       "TAKE_DOWN",
@@ -60600,13 +60550,13 @@
       },
       {
         "level": 1,
-        "const": "TACKLE",
-        "move": "Tackle"
+        "const": "SONICBOOM",
+        "move": "Sonic Boom"
       },
       {
         "level": 1,
-        "const": "SONICBOOM",
-        "move": "Sonic Boom"
+        "const": "TACKLE",
+        "move": "Tackle"
       },
       {
         "level": 9,
@@ -60629,6 +60579,11 @@
         "move": "Swift"
       },
       {
+        "level": 22,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
         "level": 24,
         "const": "SELFDESTRUCT",
         "move": "Self-Destruct"
@@ -60640,13 +60595,13 @@
       },
       {
         "level": 27,
-        "const": "VOLT_SWITCH",
-        "move": "Volt Switch"
+        "const": "DISCHARGE",
+        "move": "Discharge"
       },
       {
         "level": 27,
-        "const": "DISCHARGE",
-        "move": "Discharge"
+        "const": "VOLT_SWITCH",
+        "move": "Volt Switch"
       },
       {
         "level": 28,
@@ -60739,11 +60694,11 @@
       "ENDURE",
       "ENERGY_BALL",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "MIMIC",
       "RAGE",
       "SCARY_FACE",
+      "SHOCK_WAVE",
       "SKULL_BASH",
       "SNORE",
       "SUCKER_PUNCH",
@@ -61475,11 +61430,6 @@
         "level": 56,
         "const": "DOUBLE_EDGE",
         "move": "Double-Edge"
-      },
-      {
-        "level": 58,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -61988,7 +61938,7 @@
     ],
     "egg_moves": [
       "METRONOME",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "REFLECT",
       "LEER",
       "CLOSE_COMBAT",
@@ -62515,7 +62465,7 @@
     "evolutions": [],
     "egg_moves": [
       "METRONOME",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "REFLECT",
       "LEER",
       "CLOSE_COMBAT",
@@ -62601,7 +62551,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HYPER_VOICE",
       "INCINERATE",
       "IRON_TAIL",
@@ -62974,7 +62923,7 @@
       },
       {
         "level": 23,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -63033,7 +62982,7 @@
       "DISABLE",
       "ENERGY_BALL",
       "EXTRASENSORY",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FLAME_CHARGE",
       "HEAT_WAVE",
       "HYPNOSIS",
@@ -63416,7 +63365,7 @@
       },
       {
         "level": 23,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -63474,7 +63423,7 @@
       "DISABLE",
       "ENERGY_BALL",
       "EXTRASENSORY",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FLAME_CHARGE",
       "HEAT_WAVE",
       "HYPNOSIS",
@@ -63539,7 +63488,6 @@
       "FLAME_WHEEL",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEAL_BELL",
       "IRON_TAIL",
       "MIMIC",
@@ -64413,7 +64361,6 @@
       "ENDURE",
       "FLAME_CHARGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HYPER_VOICE",
       "MIMIC",
       "RAGE",
@@ -64776,11 +64723,6 @@
         "level": 51,
         "const": "DOUBLE_EDGE",
         "move": "Double-Edge"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [
@@ -65258,11 +65200,6 @@
         "level": 52,
         "const": "MEGAHORN",
         "move": "Megahorn"
-      },
-      {
-        "level": 58,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 60,
@@ -66727,7 +66664,6 @@
       "FOCUS_BLAST",
       "FRUSTRATION",
       "FUTURE_SIGHT",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "ICY_WIND",
@@ -67096,7 +67032,7 @@
       }
     ],
     "egg_moves": [
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "SCREECH",
       "ANCIENTPOWER",
       "PURSUIT",
@@ -67496,7 +67432,7 @@
     ],
     "evolutions": [],
     "egg_moves": [
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "SCREECH",
       "ANCIENTPOWER",
       "PURSUIT",
@@ -67565,7 +67501,6 @@
       "FALSE_SWIPE",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "MIMIC",
       "RAGE",
       "ROCK_BLAST",
@@ -68600,7 +68535,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "IRON_TAIL",
       "KNOCK_OFF",
@@ -69161,7 +69095,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "IRON_TAIL",
       "KNOCK_OFF",
@@ -69548,7 +69481,7 @@
       },
       {
         "level": 21,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -70002,7 +69935,7 @@
       },
       {
         "level": 21,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -70054,11 +69987,6 @@
         "level": 54,
         "const": "DOUBLE_EDGE",
         "move": "Double-Edge"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 58,
@@ -70580,17 +70508,18 @@
       }
     ],
     "egg_moves": [
-      "PSYBEAM",
-      "FORESIGHT",
-      "LIGHT_SCREEN",
+      "CLEAR_SMOG",
       "CONFUSE_RAY",
-      "ENCORE",
-      "SLEEP_TALK",
-      "YAWN",
       "CROSS_CHOP",
+      "ENCORE",
+      "FORESIGHT",
       "FUTURE_SIGHT",
       "HYPNOSIS",
-      "PSYCHIC_M"
+      "LIGHT_SCREEN",
+      "PSYBEAM",
+      "PSYCHIC_M",
+      "SLEEP_TALK",
+      "YAWN"
     ],
     "tmhm": [
       "HEADBUTT",
@@ -71078,17 +71007,18 @@
     ],
     "evolutions": [],
     "egg_moves": [
-      "PSYBEAM",
-      "FORESIGHT",
-      "LIGHT_SCREEN",
+      "CLEAR_SMOG",
       "CONFUSE_RAY",
-      "ENCORE",
-      "SLEEP_TALK",
-      "YAWN",
       "CROSS_CHOP",
+      "ENCORE",
+      "FORESIGHT",
       "FUTURE_SIGHT",
       "HYPNOSIS",
-      "PSYCHIC_M"
+      "LIGHT_SCREEN",
+      "PSYBEAM",
+      "PSYCHIC_M",
+      "SLEEP_TALK",
+      "YAWN"
     ],
     "tmhm": [
       "HEADBUTT",
@@ -71160,7 +71090,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "HAZE",
@@ -72660,7 +72589,6 @@
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEAVY_SLAM",
       "INCINERATE",
       "MACH_PUNCH",
@@ -73552,7 +73480,6 @@
       "DYNAMICPUNCH",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "LUNGE",
       "MEGA_PUNCH",
       "METRONOME",
@@ -74030,7 +73957,6 @@
       "ENCORE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "LEER",
       "MEGA_KICK",
       "METRONOME",
@@ -74529,7 +74455,6 @@
       "DRILL_RUN",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "MEGA_KICK",
       "MEGA_PUNCH",
       "MIMIC",
@@ -74902,11 +74827,6 @@
         "level": 56,
         "const": "DOUBLE_EDGE",
         "move": "Double-Edge"
-      },
-      {
-        "level": 58,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [
@@ -75397,11 +75317,6 @@
         "level": 56,
         "const": "DOUBLE_EDGE",
         "move": "Double-Edge"
-      },
-      {
-        "level": 58,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -75917,11 +75832,6 @@
         "move": "Double-Edge"
       },
       {
-        "level": 44,
-        "const": "RAGING_BULL",
-        "move": "Raging Bull"
-      },
-      {
         "level": 46,
         "const": "MEGAHORN",
         "move": "Megahorn"
@@ -75930,11 +75840,6 @@
         "level": 49,
         "const": "OUTRAGE",
         "move": "Outrage"
-      },
-      {
-        "level": 52,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 56,
@@ -76430,11 +76335,6 @@
         "level": 53,
         "const": "DOUBLE_EDGE",
         "move": "Double-Edge"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -76838,7 +76738,7 @@
       },
       {
         "level": 12,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -76855,6 +76755,11 @@
         "level": 16,
         "const": "WILL_O_WISP",
         "move": "Will-O-Wisp"
+      },
+      {
+        "level": 19,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
       },
       {
         "level": 19,
@@ -77252,7 +77157,7 @@
       },
       {
         "level": 12,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -77269,6 +77174,11 @@
         "level": 16,
         "const": "WILL_O_WISP",
         "move": "Will-O-Wisp"
+      },
+      {
+        "level": 19,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
       },
       {
         "level": 19,
@@ -77441,7 +77351,6 @@
       "FLAME_CHARGE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "LOW_SWEEP",
       "MEGA_KICK",
       "METRONOME",
@@ -77738,7 +77647,7 @@
       },
       {
         "level": 12,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -77755,6 +77664,11 @@
         "level": 16,
         "const": "WILL_O_WISP",
         "move": "Will-O-Wisp"
+      },
+      {
+        "level": 19,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
       },
       {
         "level": 19,
@@ -77932,7 +77846,6 @@
       "ENDURE",
       "FLAME_CHARGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HYPER_VOICE",
       "LOW_SWEEP",
       "MEGA_KICK",
@@ -78878,7 +78791,6 @@
       "DYNAMICPUNCH",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "HEAL_BELL",
@@ -79359,7 +79271,6 @@
       "DYNAMICPUNCH",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "HEAL_BELL",
@@ -79684,6 +79595,11 @@
         "move": "Swift"
       },
       {
+        "level": 15,
+        "const": "SHOCK_WAVE",
+        "move": "Shock Wave"
+      },
+      {
         "level": 16,
         "const": "THUNDER_WAVE",
         "move": "Thunder Wave"
@@ -79692,6 +79608,11 @@
         "level": 19,
         "const": "THUNDERPUNCH",
         "move": "Thunder Punch"
+      },
+      {
+        "level": 22,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
       },
       {
         "level": 22,
@@ -80173,6 +80094,11 @@
         "move": "Swift"
       },
       {
+        "level": 15,
+        "const": "SHOCK_WAVE",
+        "move": "Shock Wave"
+      },
+      {
         "level": 16,
         "const": "THUNDER_WAVE",
         "move": "Thunder Wave"
@@ -80181,6 +80107,11 @@
         "level": 19,
         "const": "THUNDERPUNCH",
         "move": "Thunder Punch"
+      },
+      {
+        "level": 22,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
       },
       {
         "level": 22,
@@ -80236,11 +80167,6 @@
         "level": 53,
         "const": "THUNDER",
         "move": "Thunder"
-      },
-      {
-        "level": 64,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [
@@ -80719,6 +80645,11 @@
       },
       {
         "level": 1,
+        "const": "MACH_PUNCH",
+        "move": "Mach Punch"
+      },
+      {
+        "level": 1,
         "const": "QUICK_ATTACK",
         "move": "Quick Attack"
       },
@@ -80726,11 +80657,6 @@
         "level": 1,
         "const": "THUNDERSHOCK",
         "move": "Thunder Shock"
-      },
-      {
-        "level": 1,
-        "const": "MACH_PUNCH",
-        "move": "Mach Punch"
       },
       {
         "level": 7,
@@ -80741,6 +80667,11 @@
         "level": 10,
         "const": "SWIFT",
         "move": "Swift"
+      },
+      {
+        "level": 15,
+        "const": "SHOCK_WAVE",
+        "move": "Shock Wave"
       },
       {
         "level": 16,
@@ -80756,6 +80687,11 @@
         "level": 19,
         "const": "THUNDERPUNCH",
         "move": "Thunder Punch"
+      },
+      {
+        "level": 22,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
       },
       {
         "level": 22,
@@ -80816,11 +80752,6 @@
         "level": 56,
         "const": "FOCUS_BLAST",
         "move": "Focus Blast"
-      },
-      {
-        "level": 57,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -81466,7 +81397,6 @@
       "FRUSTRATION",
       "GRASS_KNOT",
       "HAZE",
-      "INFESTATION",
       "IRON_DEFENSE",
       "MIST",
       "PSYSHOCK",
@@ -81945,10 +81875,8 @@
       "FOCUS_BLAST",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAZE",
-      "INFESTATION",
       "IRON_DEFENSE",
       "MEGA_KICK",
       "MEGA_PUNCH",
@@ -82487,12 +82415,10 @@
       "FOCUS_BLAST",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "HAZE",
       "ICICLE_SPEAR",
-      "INFESTATION",
       "IRON_DEFENSE",
       "MEGA_KICK",
       "MEGA_PUNCH",
@@ -84144,7 +84070,7 @@
       "HAZE",
       "DRILL_PECK",
       "QUICK_ATTACK",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "PSYCH_UP",
       "ROOST",
       "SKILL_SWAP",
@@ -84514,7 +84440,7 @@
       "HAZE",
       "DRILL_PECK",
       "QUICK_ATTACK",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "PSYCH_UP",
       "ROOST",
       "SKILL_SWAP",
@@ -84955,7 +84881,7 @@
       "HAZE",
       "DRILL_PECK",
       "QUICK_ATTACK",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "PSYCH_UP",
       "ROOST",
       "SKILL_SWAP",
@@ -85020,7 +84946,6 @@
       "FOUL_PLAY",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "MIMIC",
       "NIGHTMARE",
@@ -85468,7 +85393,6 @@
       "ENDURE",
       "EXPLOSION",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HAIL",
       "HEX",
@@ -85905,7 +85829,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HAIL",
       "HEX",
@@ -86370,7 +86293,6 @@
       "FRUSTRATION",
       "HAIL",
       "ICY_WIND",
-      "INFESTATION",
       "MIMIC",
       "MUD_SHOT",
       "RAGE",
@@ -86789,10 +86711,8 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "ICY_WIND",
-      "INFESTATION",
       "MIMIC",
       "MUD_SHOT",
       "RAGE",
@@ -87717,7 +87637,6 @@
       "DOUBLE_TEAM",
       "FALSE_SWIPE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HYDRO_PUMP",
       "ICY_WIND",
@@ -88148,7 +88067,6 @@
       "STICKY_WEB",
       "ACID",
       "DEFENSE_CURL",
-      "INFESTATION",
       "KNOCK_OFF",
       "MUD_SLAP",
       "ROCK_BLAST",
@@ -89079,7 +88997,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "ICY_WIND",
@@ -89987,7 +89904,6 @@
       "ENDURE",
       "EXPLOSION",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "ICY_WIND",
       "MIMIC",
@@ -91257,7 +91173,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "ICY_WIND",
       "MIMIC",
       "MIST",
@@ -91553,6 +91468,11 @@
       },
       {
         "level": 9,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
+        "level": 9,
         "const": "WATER_GUN",
         "move": "Water Gun"
       },
@@ -91578,13 +91498,13 @@
       },
       {
         "level": 30,
-        "const": "FLAIL",
-        "move": "Flail"
+        "const": "AMNESIA",
+        "move": "Amnesia"
       },
       {
         "level": 30,
-        "const": "AMNESIA",
-        "move": "Amnesia"
+        "const": "FLAIL",
+        "move": "Flail"
       },
       {
         "level": 30,
@@ -91622,15 +91542,16 @@
     "egg_moves": [
       "AGILITY",
       "AMNESIA",
-      "HEAL_BELL",
-      "SCALD",
-      "VOLT_SWITCH",
-      "WATER_PULSE",
       "FLAIL",
+      "HEAL_BELL",
       "MIST",
       "PSYBEAM",
+      "SCALD",
       "SCREECH",
+      "SHOCK_WAVE",
       "SUCKER_PUNCH",
+      "VOLT_SWITCH",
+      "WATER_PULSE",
       "WHIRLPOOL"
     ],
     "tmhm": [
@@ -91973,6 +91894,11 @@
       },
       {
         "level": 9,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
+        "level": 9,
         "const": "WATER_GUN",
         "move": "Water Gun"
       },
@@ -92036,15 +91962,16 @@
     "egg_moves": [
       "AGILITY",
       "AMNESIA",
-      "HEAL_BELL",
-      "SCALD",
-      "VOLT_SWITCH",
-      "WATER_PULSE",
       "FLAIL",
+      "HEAL_BELL",
       "MIST",
       "PSYBEAM",
+      "SCALD",
       "SCREECH",
+      "SHOCK_WAVE",
       "SUCKER_PUNCH",
+      "VOLT_SWITCH",
+      "WATER_PULSE",
       "WHIRLPOOL"
     ],
     "tmhm": [
@@ -92098,12 +92025,12 @@
       "ENDURE",
       "FLIP_TURN",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "ICY_WIND",
       "LIGHT_SCREEN",
       "LIQUIDATION",
       "MIMIC",
+      "SHOCK_WAVE",
       "SNORE",
       "TAKE_DOWN",
       "WILD_CHARGE"
@@ -92947,7 +92874,6 @@
       "ENDURE",
       "FLAIL",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "MIMIC",
       "PAY_DAY",
       "PLAY_ROUGH",
@@ -93287,11 +93213,6 @@
         "level": 52,
         "const": "POWER_WHIP",
         "move": "Power Whip"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 58,
@@ -93826,11 +93747,6 @@
         "level": 52,
         "const": "POWER_WHIP",
         "move": "Power Whip"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 58,
@@ -94429,9 +94345,7 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
-      "INFESTATION",
       "MIMIC",
       "MORNING_SUN",
       "PAIN_SPLIT",
@@ -94823,9 +94737,7 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
-      "INFESTATION",
       "MIMIC",
       "MORNING_SUN",
       "PAIN_SPLIT",
@@ -95748,7 +95660,6 @@
       "DOUBLE_TEAM",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GROWTH",
       "HAIL",
@@ -96217,7 +96128,6 @@
       "FALSE_SWIPE",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GROWTH",
       "IRON_TAIL",
@@ -96676,7 +96586,6 @@
       "FLAME_CHARGE",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GROWTH",
       "HEAT_WAVE",
@@ -97157,7 +97066,6 @@
       "DRAINING_KISS",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GROWTH",
       "IRON_TAIL",
@@ -97497,7 +97405,7 @@
       },
       {
         "level": 20,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -97626,7 +97534,6 @@
       "DREAM_EATER",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GROWTH",
       "IRON_TAIL",
@@ -98095,7 +98002,6 @@
       "DOUBLE_TEAM",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GROWTH",
       "HAZE",
@@ -98567,7 +98473,6 @@
       "FOCUS_ENERGY",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GROWTH",
       "IRON_TAIL",
@@ -99049,7 +98954,6 @@
       "DOUBLE_TEAM",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GROWTH",
       "IRON_TAIL",
@@ -99409,16 +99313,17 @@
       }
     ],
     "egg_moves": [
-      "FLAIL",
-      "DISABLE",
-      "HAZE",
-      "SIGNAL_BEAM",
       "AURORA_BEAM",
+      "CLEAR_SMOG",
+      "DISABLE",
       "DRAGONBREATH",
       "DRAGON_RAGE",
+      "FLAIL",
+      "HAZE",
       "OCTAZOOKA",
       "OUTRAGE",
       "RAZOR_WIND",
+      "SIGNAL_BEAM",
       "SPLASH",
       "WATER_PULSE"
     ],
@@ -99725,6 +99630,11 @@
       },
       {
         "level": 1,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
+      },
+      {
+        "level": 1,
         "const": "LEER",
         "move": "Leer"
       },
@@ -99817,16 +99727,17 @@
       }
     ],
     "egg_moves": [
-      "FLAIL",
-      "DISABLE",
-      "HAZE",
-      "SIGNAL_BEAM",
       "AURORA_BEAM",
+      "CLEAR_SMOG",
+      "DISABLE",
       "DRAGONBREATH",
       "DRAGON_RAGE",
+      "FLAIL",
+      "HAZE",
       "OCTAZOOKA",
       "OUTRAGE",
       "RAZOR_WIND",
+      "SIGNAL_BEAM",
       "SPLASH",
       "WATER_PULSE"
     ],
@@ -99882,7 +99793,6 @@
       "ENDURE",
       "FLIP_TURN",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "ICY_WIND",
       "LIQUIDATION",
@@ -100260,16 +100170,17 @@
     ],
     "evolutions": [],
     "egg_moves": [
-      "FLAIL",
-      "DISABLE",
-      "HAZE",
-      "SIGNAL_BEAM",
       "AURORA_BEAM",
+      "CLEAR_SMOG",
+      "DISABLE",
       "DRAGONBREATH",
       "DRAGON_RAGE",
+      "FLAIL",
+      "HAZE",
       "OCTAZOOKA",
       "OUTRAGE",
       "RAZOR_WIND",
+      "SIGNAL_BEAM",
       "SPLASH",
       "WATER_PULSE"
     ],
@@ -100326,7 +100237,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HURRICANE",
       "ICY_WIND",
@@ -100643,7 +100553,7 @@
       },
       {
         "level": 19,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -101212,7 +101122,7 @@
       },
       {
         "level": 19,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -101385,7 +101295,6 @@
       "ENDURE",
       "FALSE_SWIPE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "IRON_TAIL",
       "LUNGE",
@@ -101870,7 +101779,6 @@
       "ENDURE",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "MEGA_KICK",
       "MEGA_PUNCH",
@@ -102732,7 +102640,6 @@
       "DOUBLE_TEAM",
       "EARTH_POWER",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HAZE",
       "MIMIC",
@@ -103163,7 +103070,6 @@
       "DOUBLE_TEAM",
       "EARTH_POWER",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAZE",
       "HEAVY_SLAM",
       "MIMIC",
@@ -103471,7 +103377,7 @@
       },
       {
         "level": 15,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -103985,7 +103891,7 @@
       },
       {
         "level": 15,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -104082,11 +103988,6 @@
         "level": 55,
         "const": "CLOSE_COMBAT",
         "move": "Close Combat"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 59,
@@ -104568,7 +104469,7 @@
       },
       {
         "level": 15,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -104670,11 +104571,6 @@
         "level": 56,
         "const": "PLAY_ROUGH",
         "move": "Play Rough"
-      },
-      {
-        "level": 58,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 59,
@@ -105663,11 +105559,6 @@
         "move": "Ice Shard"
       },
       {
-        "level": 46,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
-      },
-      {
         "level": 50,
         "const": "PLAY_ROUGH",
         "move": "Play Rough"
@@ -106501,7 +106392,6 @@
       "EARTH_POWER",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEAVY_SLAM",
       "HYPER_VOICE",
       "IRON_TAIL",
@@ -107361,7 +107251,6 @@
       "DUALWINGBEAT",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "GUST",
       "HAIL",
@@ -107808,7 +107697,6 @@
       "DOUBLE_TEAM",
       "DRILL_RUN",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HURRICANE",
       "ICY_WIND",
       "MIMIC",
@@ -108197,7 +108085,7 @@
     "egg_moves": [
       "SUPERSONIC",
       "HAZE",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FLAIL",
       "BRAVE_BIRD",
       "MIRROR_MOVE",
@@ -108601,11 +108489,6 @@
         "move": "Double-Edge"
       },
       {
-        "level": 58,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
-      },
-      {
         "level": 60,
         "const": "SKULL_BASH",
         "move": "Skull Bash"
@@ -108615,7 +108498,7 @@
     "egg_moves": [
       "SUPERSONIC",
       "HAZE",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FLAIL",
       "BRAVE_BIRD",
       "MIRROR_MOVE",
@@ -109505,7 +109388,6 @@
       "DRILL_RUN",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "IRON_TAIL",
       "MIMIC",
       "PAY_DAY",
@@ -110462,7 +110344,6 @@
       "FOCUS_BLAST",
       "FRUSTRATION",
       "FURY_ATTACK",
-      "GIGA_IMPACT",
       "ICY_WIND",
       "INCINERATE",
       "IRON_DEFENSE",
@@ -110906,11 +110787,6 @@
         "move": "Reversal"
       },
       {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
-      },
-      {
         "level": 58,
         "const": "SKULL_BASH",
         "move": "Skull Bash"
@@ -111001,7 +110877,7 @@
       "BULLDOZE",
       "DOUBLE_TEAM",
       "DYNAMICPUNCH",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
@@ -111559,7 +111435,6 @@
       "ENDURE",
       "FISSURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEAD_SMASH",
       "HEAVY_SLAM",
       "ICY_WIND",
@@ -112083,7 +111958,6 @@
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEAD_SMASH",
       "HEAT_CRASH",
       "HEAVY_SLAM",
@@ -112544,6 +112418,11 @@
       },
       {
         "level": 1,
+        "const": "POISON_JAB",
+        "move": "Poison Jab"
+      },
+      {
+        "level": 1,
         "const": "TACKLE",
         "move": "Tackle"
       },
@@ -112556,11 +112435,6 @@
         "level": 1,
         "const": "THUNDER_FANG",
         "move": "Thunder Fang"
-      },
-      {
-        "level": 1,
-        "const": "POISON_JAB",
-        "move": "Poison Jab"
       },
       {
         "level": 4,
@@ -112688,6 +112562,11 @@
         "move": "Head Smash"
       },
       {
+        "level": 61,
+        "const": "ROCK_WRECKER",
+        "move": "Rock Wrecker"
+      },
+      {
         "level": 68,
         "const": "HORN_DRILL",
         "move": "Horn Drill"
@@ -112787,7 +112666,6 @@
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEAT_CRASH",
       "HEAVY_SLAM",
       "HYDRO_PUMP",
@@ -113258,7 +113136,7 @@
       },
       {
         "level": 35,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -113312,7 +113190,7 @@
       "BRAVE_BIRD",
       "CONFUSE_RAY",
       "DRILL_PECK",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "PERISH_SONG",
       "ROOST",
       "SCREECH",
@@ -113374,7 +113252,6 @@
       "DRILL_RUN",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEX",
       "ICY_WIND",
       "MIMIC",
@@ -113696,7 +113573,7 @@
       },
       {
         "level": 35,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -113754,7 +113631,7 @@
       "BRAVE_BIRD",
       "CONFUSE_RAY",
       "DRILL_PECK",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "PERISH_SONG",
       "ROOST",
       "SCREECH",
@@ -113817,7 +113694,6 @@
       "DRILL_RUN",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEX",
       "ICY_WIND",
       "INCINERATE",
@@ -115131,7 +115007,6 @@
       "FIRE_SPIN",
       "FLAME_CHARGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "INCINERATE",
       "IRON_DEFENSE",
       "IRON_TAIL",
@@ -115532,11 +115407,6 @@
         "level": 45,
         "const": "GUILLOTINE",
         "move": "Guillotine"
-      },
-      {
-        "level": 48,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [
@@ -116012,11 +115882,6 @@
         "level": 51,
         "const": "GUILLOTINE",
         "move": "Guillotine"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [
@@ -116490,11 +116355,6 @@
         "level": 53,
         "const": "GUILLOTINE",
         "move": "Guillotine"
-      },
-      {
-        "level": 60,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -117909,7 +117769,6 @@
       "DOUBLE_EDGE",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HEAL_BELL",
       "ICE_BEAM",
@@ -118475,7 +118334,6 @@
       "FOCUS_BLAST",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HEX",
       "HYPER_VOICE",
@@ -119538,7 +119396,6 @@
       "DOUBLE_TEAM",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "MACH_PUNCH",
       "MEGA_KICK",
       "MEGA_PUNCH",
@@ -120480,7 +120337,6 @@
       "FOCUS_BLAST",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "LOW_SWEEP",
       "MEGA_KICK",
@@ -120938,7 +120794,6 @@
       "EXTRASENSORY",
       "FRUSTRATION",
       "FUTURE_SIGHT",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HEAL_BELL",
       "HYPER_VOICE",
@@ -121411,7 +121266,6 @@
       "EXTRASENSORY",
       "FRUSTRATION",
       "FUTURE_SIGHT",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HEAL_BELL",
       "ICY_WIND",
@@ -121739,7 +121593,7 @@
       },
       {
         "level": 23,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -121862,9 +121716,7 @@
       "ENDURE",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "HEX",
-      "INFESTATION",
       "LEECH_LIFE",
       "NIGHT_SHADE",
       "PSYCH_UP",
@@ -122264,7 +122116,6 @@
       "FLASH_CANNON",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "ICY_WIND",
       "IRON_TAIL",
       "MIMIC",
@@ -122697,7 +122548,6 @@
       "ENDURE",
       "FLASH_CANNON",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "ICY_WIND",
       "IRON_TAIL",
       "MIMIC",
@@ -123104,7 +122954,6 @@
       "FLAMETHROWER",
       "FLASH_CANNON",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "ICY_WIND",
       "IRON_TAIL",
       "MIMIC",
@@ -123412,8 +123261,8 @@
       },
       {
         "level": 18,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 20,
@@ -123711,6 +123560,11 @@
       },
       {
         "level": 1,
+        "const": "IRON_DEFENSE",
+        "move": "Iron Defense"
+      },
+      {
+        "level": 1,
         "const": "POISON_STING",
         "move": "Poison Sting"
       },
@@ -123723,11 +123577,6 @@
         "level": 1,
         "const": "ROLLOUT",
         "move": "Rollout"
-      },
-      {
-        "level": 1,
-        "const": "IRON_DEFENSE",
-        "move": "Iron Defense"
       },
       {
         "level": 12,
@@ -123746,8 +123595,8 @@
       },
       {
         "level": 18,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 20,
@@ -124231,7 +124080,6 @@
       "ENDURE",
       "FIRST_IMPRESSION",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "GYRO_BALL",
       "HEX",
@@ -124565,7 +124413,7 @@
       },
       {
         "level": 10,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -124736,7 +124584,6 @@
       "ENDURE",
       "FALSE_SWIPE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "ICICLE_SPEAR",
       "IRON_TAIL",
@@ -125045,7 +124892,7 @@
       },
       {
         "level": 10,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -125209,7 +125056,6 @@
       "FALSE_SWIPE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "ICICLE_SPEAR",
       "IRON_TAIL",
@@ -125658,7 +125504,6 @@
       "DOUBLE_TEAM",
       "FRUSTRATION",
       "GRASS_KNOT",
-      "INFESTATION",
       "MIMIC",
       "MUD_SHOT",
       "PAIN_SPLIT",
@@ -126072,9 +125917,7 @@
       "DOUBLE_EDGE",
       "DOUBLE_TEAM",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
-      "INFESTATION",
       "MIMIC",
       "MUD_SHOT",
       "PAIN_SPLIT",
@@ -126935,7 +126778,6 @@
       "ENDURE",
       "FALSE_SWIPE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "IRON_TAIL",
       "LOW_KICK",
       "MIMIC",
@@ -127971,7 +127813,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEAVY_SLAM",
       "INCINERATE",
       "OUTRAGE",
@@ -128933,7 +128774,6 @@
       "BULLDOZE",
       "DOUBLE_TEAM",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "INCINERATE",
       "IRON_TAIL",
       "OUTRAGE",
@@ -129807,11 +129647,6 @@
         "level": 56,
         "const": "SUPERPOWER",
         "move": "Superpower"
-      },
-      {
-        "level": 60,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 60,
@@ -130885,7 +130720,6 @@
       "DREAM_EATER",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "ICICLE_SPEAR",
       "IRON_TAIL",
       "MUD_SHOT",
@@ -131870,7 +131704,6 @@
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GYRO_BALL",
       "HARDEN",
@@ -132246,7 +132079,7 @@
       },
       {
         "level": 19,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -132645,7 +132478,7 @@
       },
       {
         "level": 19,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -132749,7 +132582,6 @@
       "FOUL_PLAY",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAZE",
       "LEAF_STORM",
@@ -133114,7 +132946,7 @@
       "HAZE",
       "NIGHTMARE",
       "DESTINY_BOND",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "OMINOUS_WIND"
     ],
     "tmhm": [
@@ -133169,7 +133001,6 @@
       "FUTURE_SIGHT",
       "HEX",
       "ICY_WIND",
-      "INFESTATION",
       "LEECH_LIFE",
       "MIMIC",
       "PSYCH_UP",
@@ -133546,7 +133377,7 @@
       "HAZE",
       "NIGHTMARE",
       "DESTINY_BOND",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "OMINOUS_WIND"
     ],
     "tmhm": [
@@ -133611,9 +133442,7 @@
       "DYNAMICPUNCH",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "ICY_WIND",
-      "INFESTATION",
       "LEECH_LIFE",
       "MEGA_KICK",
       "MEGA_PUNCH",
@@ -134035,7 +133864,7 @@
       "HAZE",
       "NIGHTMARE",
       "DESTINY_BOND",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "OMINOUS_WIND"
     ],
     "tmhm": [
@@ -134103,9 +133932,7 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "ICY_WIND",
-      "INFESTATION",
       "LEECH_LIFE",
       "MEGA_KICK",
       "MEGA_PUNCH",
@@ -135592,7 +135419,6 @@
       "DOUBLE_TEAM",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "MEGA_KICK",
       "MEGA_PUNCH",
@@ -136397,7 +136223,6 @@
       "DOUBLE_TEAM",
       "DUALWINGBEAT",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "LUNGE",
       "POISON_JAB",
       "ROOST",
@@ -137652,7 +137477,6 @@
       "FIRE_SPIN",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HYDRO_PUMP",
       "INCINERATE",
       "IRON_TAIL",
@@ -137949,13 +137773,13 @@
       },
       {
         "level": 1,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "QUICK_ATTACK",
+        "move": "Quick Attack"
       },
       {
         "level": 1,
-        "const": "QUICK_ATTACK",
-        "move": "Quick Attack"
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 18,
@@ -138211,13 +138035,13 @@
       },
       {
         "level": 1,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "QUICK_ATTACK",
+        "move": "Quick Attack"
       },
       {
         "level": 1,
-        "const": "QUICK_ATTACK",
-        "move": "Quick Attack"
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 6,
@@ -138630,13 +138454,13 @@
       },
       {
         "level": 1,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "QUICK_ATTACK",
+        "move": "Quick Attack"
       },
       {
         "level": 1,
-        "const": "QUICK_ATTACK",
-        "move": "Quick Attack"
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 1,
@@ -138782,7 +138606,6 @@
       "BODY_SLAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HYDRO_PUMP",
       "NIGHT_SHADE",
       "SCALD",
@@ -139893,7 +139716,6 @@
       "FOCUS_BLAST",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "LEECH_LIFE",
       "LOW_KICK",
       "MEGA_KICK",
@@ -142009,7 +141831,6 @@
       "DRACO_METEOR",
       "ENDURE",
       "FALSE_SWIPE",
-      "GIGA_IMPACT",
       "SCARY_FACE",
       "THUNDER_FANG"
     ],
@@ -142251,6 +142072,11 @@
         "level": 1,
         "const": "LEER",
         "move": "Leer"
+      },
+      {
+        "level": 8,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
       },
       {
         "level": 12,
@@ -142567,6 +142393,11 @@
         "move": "Psyshock"
       },
       {
+        "level": 8,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
+      },
+      {
         "level": 12,
         "const": "FIRE_SPIN",
         "move": "Fire Spin"
@@ -142593,13 +142424,13 @@
       },
       {
         "level": 32,
-        "const": "PSYBEAM",
-        "move": "Psybeam"
+        "const": "LAVA_PLUME",
+        "move": "Lava Plume"
       },
       {
         "level": 32,
-        "const": "LAVA_PLUME",
-        "move": "Lava Plume"
+        "const": "PSYBEAM",
+        "move": "Psybeam"
       },
       {
         "level": 34,
@@ -142959,6 +142790,11 @@
         "move": "Solar Blade"
       },
       {
+        "level": 8,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
+      },
+      {
         "level": 12,
         "const": "FIRE_SPIN",
         "move": "Fire Spin"
@@ -142990,6 +142826,11 @@
       },
       {
         "level": 40,
+        "const": "CLOSE_COMBAT",
+        "move": "Close Combat"
+      },
+      {
+        "level": 40,
         "const": "PHANTOMFORCE",
         "move": "Phantom Force"
       },
@@ -142997,11 +142838,6 @@
         "level": 40,
         "const": "PSYCHO_CUT",
         "move": "Psycho Cut"
-      },
-      {
-        "level": 40,
-        "const": "CLOSE_COMBAT",
-        "move": "Close Combat"
       },
       {
         "level": 48,
@@ -143066,7 +142902,6 @@
       "CUT",
       "ENDURE",
       "FALSE_SWIPE",
-      "GIGA_IMPACT",
       "HEX",
       "IRON_DEFENSE",
       "OMINOUS_WIND",
@@ -144307,7 +144142,6 @@
       "ENDURE",
       "FOCUS_ENERGY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUST",
       "HEAVY_SLAM",
       "HURRICANE",
@@ -144604,7 +144438,7 @@
       },
       {
         "level": 4,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -145079,7 +144913,7 @@
       },
       {
         "level": 4,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -145260,7 +145094,6 @@
       "DREAM_EATER",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HYPER_VOICE",
       "IRON_TAIL",
       "MIMIC",
@@ -145606,6 +145439,11 @@
         "move": "Rock Tomb"
       },
       {
+        "level": 20,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
+      },
+      {
         "level": 21,
         "const": "INCINERATE",
         "move": "Incinerate"
@@ -145719,7 +145557,6 @@
       "FLAME_CHARGE",
       "FRUSTRATION",
       "HEAT_CRASH",
-      "INFESTATION",
       "IRON_DEFENSE",
       "MIMIC",
       "MUD_SHOT",
@@ -145993,6 +145830,11 @@
       },
       {
         "level": 20,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
+      },
+      {
+        "level": 20,
         "const": "ROCK_TOMB",
         "move": "Rock Tomb"
       },
@@ -146123,10 +145965,8 @@
       "FLAME_CHARGE",
       "FLARE_BLITZ",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HEAT_CRASH",
-      "INFESTATION",
       "MIMIC",
       "MUD_SHOT",
       "PAIN_SPLIT",
@@ -146942,7 +146782,6 @@
       "FAIRY_WIND",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "ICY_WIND",
@@ -147463,7 +147302,6 @@
       "FAIRY_WIND",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "ICY_WIND",
@@ -148005,7 +147843,6 @@
       "DRILL_RUN",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HAZE",
       "HYPER_VOICE",
@@ -148916,7 +148753,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HAIL",
       "HORN_ATTACK",
@@ -149810,7 +149646,6 @@
       "DOUBLE_TEAM",
       "EARTH_POWER",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HYDRO_PUMP",
       "LOW_KICK",
@@ -150223,11 +150058,6 @@
         "level": 60,
         "const": "HEAD_SMASH",
         "move": "Head Smash"
-      },
-      {
-        "level": 61,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 65,
@@ -150701,11 +150531,6 @@
         "level": 46,
         "const": "TAKE_DOWN",
         "move": "Take Down"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [
@@ -151261,11 +151086,6 @@
         "level": 48,
         "const": "SLACK_OFF",
         "move": "Slack Off"
-      },
-      {
-        "level": 51,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 56,
@@ -154546,7 +154366,6 @@
       "DOUBLE_TEAM",
       "FALSE_SWIPE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "MEGA_DRAIN",
       "MIMIC",
@@ -159161,7 +158980,6 @@
       "FLAME_CHARGE",
       "FRUSTRATION",
       "FURY_SWIPES",
-      "GIGA_IMPACT",
       "HURRICANE",
       "LEER",
       "MEGA_KICK",
@@ -163732,7 +163550,6 @@
       "FISSURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HAIL",
       "HEAVY_SLAM",
@@ -165197,7 +165014,6 @@
       "ENDURE",
       "EXTRASENSORY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEAL_BELL",
       "ICICLE_SPEAR",
       "LEER",
@@ -165631,7 +165447,6 @@
       "ENDURE",
       "EXTRASENSORY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "LEER",
       "MIMIC",
@@ -165639,6 +165454,7 @@
       "RAGE",
       "RAZOR_WIND",
       "REFLECT",
+      "SHOCK_WAVE",
       "SNORE",
       "TAKE_DOWN",
       "TWISTER",
@@ -166068,7 +165884,6 @@
       "EXTRASENSORY",
       "FLAME_CHARGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "MIMIC",
       "MORNING_SUN",
       "OMINOUS_WIND",
@@ -166587,7 +166402,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "IRON_TAIL",
       "MIMIC",
       "PSYCH_UP",
@@ -167068,7 +166882,6 @@
       "ENDURE",
       "FLAME_CHARGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "IRON_TAIL",
       "MIMIC",
       "PSYCH_UP",
@@ -167496,7 +167309,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HURRICANE",
       "ICY_WIND",
@@ -167979,7 +167791,6 @@
       "ENDURE",
       "FIRE_SPIN",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HYDRO_PUMP",
       "ICY_WIND",
@@ -168433,7 +168244,6 @@
       "FIRE_SPIN",
       "FLY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HORN_DRILL",
       "HYDRO_PUMP",
@@ -168993,7 +168803,6 @@
       "FIRE_SPIN",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HEAL_BELL",
       "HORN_DRILL",
@@ -169595,7 +169404,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "MIMIC",
       "RAGE",
       "SNARL",
@@ -170008,7 +169816,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "MIMIC",
       "RAGE",
       "SNARL",
@@ -170427,11 +170234,6 @@
         "level": 54,
         "const": "HYPER_BEAM",
         "move": "Hyper Beam"
-      },
-      {
-        "level": 60,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -171071,7 +170873,6 @@
       "ENDURE",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "HAIL",
       "HYPER_VOICE",
       "ICY_WIND",
@@ -171593,7 +171394,6 @@
       "FLAME_CHARGE",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "HYPER_VOICE",
       "MIMIC",
       "NIGHTMARE",
@@ -172151,7 +171951,6 @@
       "FOCUS_BLAST",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "HEX",
@@ -172837,7 +172636,7 @@
       "ENCORE",
       "ENDURE",
       "EXPLOSION",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "FAKE_OUT",
       "FALSE_SWIPE",
       "FIRE_FANG",
@@ -172851,7 +172650,6 @@
       "FOUL_PLAY",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GUNK_SHOT",
       "GYRO_BALL",
@@ -172870,7 +172668,6 @@
       "ICICLE_SPEAR",
       "ICY_WIND",
       "INCINERATE",
-      "INFESTATION",
       "IRON_DEFENSE",
       "IRON_TAIL",
       "LEAF_BLADE",
@@ -173606,7 +173403,6 @@
       "ENDURE",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "LEAF_BLADE",
       "METRONOME",
@@ -174466,7 +174262,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "ICICLE_SPEAR",
@@ -175340,7 +175135,6 @@
       "FALSE_SWIPE",
       "FIRE_SPIN",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "INCINERATE",
       "IRON_TAIL",
       "MIMIC",
@@ -175837,8 +175631,13 @@
       },
       {
         "level": 1,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "RECYCLE",
+        "move": "Recycle"
+      },
+      {
+        "level": 1,
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 1,
@@ -175849,11 +175648,6 @@
         "level": 1,
         "const": "WITHDRAW",
         "move": "Withdraw"
-      },
-      {
-        "level": 1,
-        "const": "RECYCLE",
-        "move": "Recycle"
       },
       {
         "level": 4,
@@ -175997,7 +175791,6 @@
       "BUG_BITE",
       "ENDURE",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GYRO_BALL",
       "TAKE_DOWN"
@@ -176378,7 +176171,6 @@
       "ENDURE",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GYRO_BALL",
       "HEAVY_SLAM",
@@ -176797,7 +176589,6 @@
       "FOCUS_ENERGY",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HEAVY_SLAM",
       "SCARY_FACE",
@@ -177016,8 +176807,13 @@
       },
       {
         "level": 1,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "RECYCLE",
+        "move": "Recycle"
+      },
+      {
+        "level": 1,
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 1,
@@ -177033,11 +176829,6 @@
         "level": 1,
         "const": "YAWN",
         "move": "Yawn"
-      },
-      {
-        "level": 1,
-        "const": "RECYCLE",
-        "move": "Recycle"
       },
       {
         "level": 4,
@@ -177091,13 +176882,13 @@
       },
       {
         "level": 44,
-        "const": "SUBSTITUTE",
-        "move": "Substitute"
+        "const": "DRACO_METEOR",
+        "move": "Draco Meteor"
       },
       {
         "level": 44,
-        "const": "DRACO_METEOR",
-        "move": "Draco Meteor"
+        "const": "SUBSTITUTE",
+        "move": "Substitute"
       },
       {
         "level": 50,
@@ -177160,7 +176951,6 @@
       "DOUBLE_EDGE",
       "ENDURE",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GYRO_BALL",
       "HEAVY_SLAM",
@@ -177552,7 +177342,6 @@
       "DOUBLE_EDGE",
       "ENDURE",
       "FOUL_PLAY",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HEAVY_SLAM",
       "SCARY_FACE",
@@ -177909,7 +177698,6 @@
       "DOUBLE_EDGE",
       "ENDURE",
       "FOUL_PLAY",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HEAVY_SLAM",
       "SCARY_FACE",
@@ -178697,7 +178485,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GUNK_SHOT",
       "IRON_TAIL",
@@ -179525,11 +179312,6 @@
         "level": 44,
         "const": "HI_JUMP_KICK",
         "move": "High Jump Kick"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -180584,7 +180366,6 @@
       "FIRE_SPIN",
       "FLAME_CHARGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "MIMIC",
       "ROCK_POLISH",
       "SELFDESTRUCT",
@@ -181284,7 +181065,6 @@
       "ENDURE",
       "FLAME_CHARGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HEAT_WAVE",
       "OVERHEAT",
@@ -182348,7 +182128,6 @@
       "DOUBLE_TEAM",
       "DUALWINGBEAT",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HURRICANE",
       "LUNGE",
       "POISON_JAB",
@@ -182652,7 +182431,7 @@
       },
       {
         "level": 16,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -183122,7 +182901,7 @@
       },
       {
         "level": 16,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -183301,7 +183080,6 @@
       "ENDURE",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "ICY_WIND",
       "MEGA_KICK",
       "MEGA_PUNCH",
@@ -183724,13 +183502,14 @@
     ],
     "egg_moves": [
       "BODY_SLAM",
-      "DISABLE",
-      "HAZE",
-      "SPITE",
-      "PAIN_SPLIT",
+      "CLEAR_SMOG",
       "DEFOG",
       "DESTINY_BOND",
+      "DISABLE",
+      "HAZE",
       "HYPNOSIS",
+      "PAIN_SPLIT",
+      "SPITE",
       "WEATHER_BALL"
     ],
     "tmhm": [
@@ -184166,13 +183945,14 @@
     "evolutions": [],
     "egg_moves": [
       "BODY_SLAM",
-      "DISABLE",
-      "HAZE",
-      "SPITE",
-      "PAIN_SPLIT",
+      "CLEAR_SMOG",
       "DEFOG",
       "DESTINY_BOND",
+      "DISABLE",
+      "HAZE",
       "HYPNOSIS",
+      "PAIN_SPLIT",
+      "SPITE",
       "WEATHER_BALL"
     ],
     "tmhm": [
@@ -184234,7 +184014,6 @@
       "EXTRASENSORY",
       "FLAMETHROWER",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "ICY_WIND",
       "NIGHT_SHADE",
@@ -185078,7 +184857,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "LEER",
       "MEGAHORN",
       "POISON_JAB",
@@ -186376,11 +186154,6 @@
         "level": 63,
         "const": "WILD_CHARGE",
         "move": "Wild Charge"
-      },
-      {
-        "level": 69,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -187820,7 +187593,6 @@
       "ENDURE",
       "FIRE_SPIN",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "SKY_ATTACK",
       "SNORE",
       "SWORDS_DANCE",
@@ -188089,7 +187861,7 @@
       },
       {
         "level": 1,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -188479,7 +188251,7 @@
       },
       {
         "level": 1,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -188682,7 +188454,6 @@
       "DUALWINGBEAT",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "HEAT_WAVE",
       "HURRICANE",
       "HYPER_VOICE",
@@ -189000,7 +188771,7 @@
       },
       {
         "level": 1,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -189200,7 +188971,6 @@
       "FIRE_SPIN",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "HEAT_WAVE",
       "HURRICANE",
       "HYPER_VOICE",
@@ -190121,7 +189891,6 @@
       "DREAM_EATER",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAZE",
       "ICICLE_SPEAR",
       "MIMIC",
@@ -190867,7 +190636,6 @@
       "FALSE_SWIPE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "HAIL",
       "ICY_WIND",
@@ -191277,7 +191045,6 @@
       "DARK_PULSE",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEX",
       "ICY_WIND",
       "NIGHT_SHADE",
@@ -191651,7 +191418,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HEX",
       "HYPER_VOICE",
@@ -191875,7 +191641,7 @@
       },
       {
         "level": 17,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -192299,7 +192065,7 @@
       },
       {
         "level": 17,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -192447,7 +192213,6 @@
       "FALSE_SWIPE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "LOW_KICK",
       "POISON_JAB",
@@ -192852,7 +192617,6 @@
       "FALSE_SWIPE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "LOW_KICK",
       "POISON_JAB",
@@ -193574,7 +193338,6 @@
       "BODY_SLAM",
       "DOUBLE_TEAM",
       "FOCUS_BLAST",
-      "GIGA_IMPACT",
       "ICE_PUNCH",
       "ICY_WIND",
       "LOW_KICK",
@@ -193853,7 +193616,7 @@
       },
       {
         "level": 9,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -193952,7 +193715,7 @@
     "egg_moves": [
       "DETECT",
       "FAKE_OUT",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "COUNTER",
       "DRAGON_TAIL",
       "AMNESIA",
@@ -194336,7 +194099,7 @@
       },
       {
         "level": 1,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -194439,7 +194202,7 @@
     "egg_moves": [
       "DETECT",
       "FAKE_OUT",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "COUNTER",
       "DRAGON_TAIL",
       "AMNESIA",
@@ -194514,7 +194277,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "INCINERATE",
       "IRON_DEFENSE",
@@ -195589,7 +195351,6 @@
       "ENDURE",
       "FALSE_SWIPE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "PSYCHO_CUT",
       "PURSUIT",
@@ -195867,7 +195628,7 @@
       },
       {
         "level": 15,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -196346,7 +196107,7 @@
       },
       {
         "level": 15,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -196487,7 +196248,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "HAMMER_ARM",
       "LOW_KICK",
@@ -196940,7 +196700,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "HAMMER_ARM",
       "HEADLONGRUSH",
@@ -197696,7 +197455,6 @@
       "BULLDOZE",
       "CHARM",
       "ENDURE",
-      "GIGA_IMPACT",
       "HEAVY_SLAM",
       "HYPER_VOICE",
       "ICY_WIND",
@@ -198534,7 +198292,6 @@
       "EXPLOSION",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "HAIL",
       "HEAL_BELL",
       "HYDRO_PUMP",
@@ -199324,11 +199081,6 @@
         "level": 39,
         "const": "REVERSAL",
         "move": "Reversal"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -199753,6 +199505,11 @@
         "move": "Spark"
       },
       {
+        "level": 20,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
         "level": 21,
         "const": "DOUBLE_TEAM",
         "move": "Double Team"
@@ -199819,13 +199576,13 @@
       },
       {
         "level": 56,
-        "const": "FUTURE_SIGHT",
-        "move": "Future Sight"
+        "const": "DISCHARGE",
+        "move": "Discharge"
       },
       {
         "level": 56,
-        "const": "DISCHARGE",
-        "move": "Discharge"
+        "const": "FUTURE_SIGHT",
+        "move": "Future Sight"
       }
     ],
     "evolutions": [],
@@ -199909,7 +199666,6 @@
       "DYNAMICPUNCH",
       "EXTREMESPEED",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HYPER_VOICE",
       "ICE_PUNCH",
@@ -200414,7 +200170,6 @@
       "DOUBLE_TEAM",
       "FALSE_SWIPE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HYPER_BEAM",
       "ICY_WIND",
       "LEECH_LIFE",
@@ -200953,7 +200708,6 @@
       "FALSE_SWIPE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "ICY_WIND",
       "LEECH_LIFE",
       "LOW_KICK",
@@ -201314,7 +201068,7 @@
       },
       {
         "level": 23,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -201704,6 +201458,11 @@
       },
       {
         "level": 1,
+        "const": "MIST",
+        "move": "Mist"
+      },
+      {
+        "level": 1,
         "const": "NASTY_PLOT",
         "move": "Nasty Plot"
       },
@@ -201716,11 +201475,6 @@
         "level": 1,
         "const": "TAIL_WHIP",
         "move": "Tail Whip"
-      },
-      {
-        "level": 1,
-        "const": "MIST",
-        "move": "Mist"
       },
       {
         "level": 3,
@@ -201784,7 +201538,7 @@
       },
       {
         "level": 23,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -201897,7 +201651,6 @@
       "FOUL_PLAY",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "HAIL",
       "HEAL_BELL",
       "ICE_FANG",
@@ -202245,7 +201998,7 @@
       "ENDURE",
       "REVERSAL",
       "THRASH",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "HEADBUTT",
       "HONE_CLAWS",
       "PURSUIT"
@@ -202669,7 +202422,7 @@
       "ENDURE",
       "REVERSAL",
       "THRASH",
-      "FAINT_ATTACK",
+      "FEINT_ATTACK",
       "HEADBUTT",
       "HONE_CLAWS",
       "PURSUIT"
@@ -202730,7 +202483,6 @@
       "FOUL_PLAY",
       "FRUSTRATION",
       "FURY_SWIPES",
-      "GIGA_IMPACT",
       "MUD_SHOT",
       "ROCK_BLAST",
       "SCARY_FACE",
@@ -203054,7 +202806,7 @@
       },
       {
         "level": 21,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -203484,7 +203236,7 @@
       },
       {
         "level": 21,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -203623,7 +203375,6 @@
       "ENDURE",
       "FALSE_SWIPE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "HYPER_VOICE",
       "ICY_WIND",
@@ -204536,7 +204287,6 @@
       "EARTH_POWER",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAMMER_ARM",
       "HEAVY_SLAM",
       "METRONOME",
@@ -205042,7 +204792,6 @@
       "FOCUS_BLAST",
       "FRUSTRATION",
       "FURY_CUTTER",
-      "GIGA_IMPACT",
       "HEAVY_SLAM",
       "METRONOME",
       "MUD_SHOT",
@@ -205434,14 +205183,15 @@
       }
     ],
     "egg_moves": [
-      "MEAN_LOOK",
-      "SCARY_FACE",
-      "SPITE",
-      "HAZE",
+      "CLEAR_SMOG",
       "CURSE",
+      "HAZE",
+      "MEAN_LOOK",
       "PURSUIT",
+      "RECYCLE",
+      "SCARY_FACE",
       "SHADOW_SNEAK",
-      "RECYCLE"
+      "SPITE"
     ],
     "tmhm": [
       "DRAIN_PUNCH",
@@ -205504,9 +205254,7 @@
       "EXPLOSION",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "HEX",
-      "INFESTATION",
       "LICK",
       "MEGA_DRAIN",
       "METRONOME",
@@ -205897,14 +205645,15 @@
     ],
     "evolutions": [],
     "egg_moves": [
-      "MEAN_LOOK",
-      "SCARY_FACE",
-      "SPITE",
-      "HAZE",
+      "CLEAR_SMOG",
       "CURSE",
+      "HAZE",
+      "MEAN_LOOK",
       "PURSUIT",
+      "RECYCLE",
+      "SCARY_FACE",
       "SHADOW_SNEAK",
-      "RECYCLE"
+      "SPITE"
     ],
     "tmhm": [
       "DRAIN_PUNCH",
@@ -205969,9 +205718,7 @@
       "FOCUS_BLAST",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "HEX",
-      "INFESTATION",
       "LICK",
       "MEGA_DRAIN",
       "METRONOME",
@@ -206515,9 +206262,7 @@
       "ENDURE",
       "EXPLOSION",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
-      "INFESTATION",
       "IRON_TAIL",
       "LOW_KICK",
       "MAGICAL_LEAF",
@@ -207021,7 +206766,6 @@
       "FOCUS_BLAST",
       "FRUSTRATION",
       "FURY_ATTACK",
-      "GIGA_IMPACT",
       "HEAT_WAVE",
       "ICY_WIND",
       "INCINERATE",
@@ -207404,7 +207148,7 @@
       },
       {
         "level": 18,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -207871,7 +207615,7 @@
       },
       {
         "level": 18,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -208022,7 +207766,6 @@
       "FALSE_SWIPE",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "GYRO_BALL",
       "HEAVY_SLAM",
@@ -208640,6 +208383,11 @@
     "learnset": [
       {
         "level": 1,
+        "const": "BLAZE_KICK",
+        "move": "Blaze Kick"
+      },
+      {
+        "level": 1,
         "const": "CONFUSION",
         "move": "Confusion"
       },
@@ -208665,6 +208413,11 @@
       },
       {
         "level": 1,
+        "const": "PSYCHO_CUT",
+        "move": "Psycho Cut"
+      },
+      {
+        "level": 1,
         "const": "QUICK_ATTACK",
         "move": "Quick Attack"
       },
@@ -208672,16 +208425,6 @@
         "level": 1,
         "const": "TACKLE",
         "move": "Tackle"
-      },
-      {
-        "level": 1,
-        "const": "PSYCHO_CUT",
-        "move": "Psycho Cut"
-      },
-      {
-        "level": 1,
-        "const": "BLAZE_KICK",
-        "move": "Blaze Kick"
       },
       {
         "level": 4,
@@ -208819,7 +208562,6 @@
       "FLAME_CHARGE",
       "FRUSTRATION",
       "FUTURE_SIGHT",
-      "GIGA_IMPACT",
       "HEAT_CRASH",
       "HEAT_WAVE",
       "IRON_TAIL",
@@ -209797,7 +209539,6 @@
       "FOUL_PLAY",
       "FRUSTRATION",
       "FURY_CUTTER",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "HAZE",
@@ -210384,7 +210125,6 @@
       "FOCUS_BLAST",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GUNK_SHOT",
       "HAIL",
@@ -210736,6 +210476,11 @@
       },
       {
         "level": 1,
+        "const": "HEAT_WAVE",
+        "move": "Heat Wave"
+      },
+      {
+        "level": 1,
         "const": "POISON_GAS",
         "move": "Poison Gas"
       },
@@ -210743,11 +210488,6 @@
         "level": 1,
         "const": "TACKLE",
         "move": "Tackle"
-      },
-      {
-        "level": 1,
-        "const": "HEAT_WAVE",
-        "move": "Heat Wave"
       },
       {
         "level": 4,
@@ -210768,6 +210508,11 @@
         "level": 13,
         "const": "PAIN_SPLIT",
         "move": "Pain Split"
+      },
+      {
+        "level": 15,
+        "const": "CLEAR_SMOG",
+        "move": "Clear Smog"
       },
       {
         "level": 18,
@@ -210902,9 +210647,7 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "INCINERATE",
-      "INFESTATION",
       "MIMIC",
       "OVERHEAT",
       "RAGE",
@@ -211775,7 +211518,6 @@
       "FLAME_CHARGE",
       "FLASH_CANNON",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HYPER_VOICE",
       "IRON_TAIL",
       "MUD_SLAP",
@@ -212084,13 +211826,13 @@
       },
       {
         "level": 9,
-        "const": "THUNDER_WAVE",
-        "move": "Thunder Wave"
+        "const": "BULLET_SEED",
+        "move": "Bullet Seed"
       },
       {
         "level": 9,
-        "const": "BULLET_SEED",
-        "move": "Bullet Seed"
+        "const": "THUNDER_WAVE",
+        "move": "Thunder Wave"
       },
       {
         "level": 12,
@@ -212108,6 +211850,11 @@
         "move": "Energy Ball"
       },
       {
+        "level": 22,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
+      },
+      {
         "level": 24,
         "const": "SELFDESTRUCT",
         "move": "Self-Destruct"
@@ -212119,13 +211866,13 @@
       },
       {
         "level": 30,
-        "const": "LEECH_SEED",
-        "move": "Leech Seed"
+        "const": "GIGA_DRAIN",
+        "move": "Giga Drain"
       },
       {
         "level": 30,
-        "const": "STUN_SPORE",
-        "move": "Stun Spore"
+        "const": "LEECH_SEED",
+        "move": "Leech Seed"
       },
       {
         "level": 30,
@@ -212134,13 +211881,18 @@
       },
       {
         "level": 30,
-        "const": "GIGA_DRAIN",
-        "move": "Giga Drain"
+        "const": "RECYCLE",
+        "move": "Recycle"
       },
       {
         "level": 30,
-        "const": "RECYCLE",
-        "move": "Recycle"
+        "const": "STUN_SPORE",
+        "move": "Stun Spore"
+      },
+      {
+        "level": 34,
+        "const": "DISCHARGE",
+        "move": "Discharge"
       },
       {
         "level": 34,
@@ -212151,11 +211903,6 @@
         "level": 34,
         "const": "REFLECT",
         "move": "Reflect"
-      },
-      {
-        "level": 34,
-        "const": "DISCHARGE",
-        "move": "Discharge"
       },
       {
         "level": 37,
@@ -212537,13 +212284,13 @@
       },
       {
         "level": 9,
-        "const": "THUNDER_WAVE",
-        "move": "Thunder Wave"
+        "const": "BULLET_SEED",
+        "move": "Bullet Seed"
       },
       {
         "level": 9,
-        "const": "BULLET_SEED",
-        "move": "Bullet Seed"
+        "const": "THUNDER_WAVE",
+        "move": "Thunder Wave"
       },
       {
         "level": 12,
@@ -212559,6 +212306,11 @@
         "level": 21,
         "const": "ENERGY_BALL",
         "move": "Energy Ball"
+      },
+      {
+        "level": 22,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
       },
       {
         "level": 24,
@@ -212582,6 +212334,11 @@
       },
       {
         "level": 34,
+        "const": "DISCHARGE",
+        "move": "Discharge"
+      },
+      {
+        "level": 34,
         "const": "LIGHT_SCREEN",
         "move": "Light Screen"
       },
@@ -212589,11 +212346,6 @@
         "level": 34,
         "const": "REFLECT",
         "move": "Reflect"
-      },
-      {
-        "level": 34,
-        "const": "DISCHARGE",
-        "move": "Discharge"
       },
       {
         "level": 35,
@@ -212684,7 +212436,6 @@
       "ENDURE",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GYRO_BALL",
       "SAFEGUARD",
@@ -213190,7 +212941,6 @@
       "ENDURE",
       "FIRE_SPIN",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "IRON_TAIL",
       "LOW_KICK",
       "MIMIC",
@@ -213747,7 +213497,6 @@
       "FORESIGHT",
       "FRUSTRATION",
       "FURY_CUTTER",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "IRON_TAIL",
@@ -214323,7 +214072,6 @@
       "FORESIGHT",
       "FRUSTRATION",
       "FURY_CUTTER",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HAIL",
       "HEX",
@@ -215174,7 +214922,6 @@
       "ENDURE",
       "FLIP_TURN",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEAVY_SLAM",
       "HYDRO_PUMP",
       "LIQUIDATION",
@@ -215425,6 +215172,11 @@
         "level": 16,
         "const": "BITE",
         "move": "Bite"
+      },
+      {
+        "level": 16,
+        "const": "SHOCK_WAVE",
+        "move": "Shock Wave"
       },
       {
         "level": 22,
@@ -215820,6 +215572,11 @@
         "move": "Bite"
       },
       {
+        "level": 16,
+        "const": "SHOCK_WAVE",
+        "move": "Shock Wave"
+      },
+      {
         "level": 22,
         "const": "ROAR",
         "move": "Roar"
@@ -215945,7 +215702,6 @@
       "ENDURE",
       "FLAME_CHARGE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HYPER_VOICE",
       "IRON_TAIL",
       "MIMIC",
@@ -216998,7 +216754,6 @@
       "DAZZLING_GLEAM",
       "DOUBLE_TEAM",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "GROWTH",
       "LOW_KICK",
@@ -218323,7 +218078,6 @@
       "FALSE_SWIPE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HYDRO_PUMP",
       "ICY_WIND",
       "INCINERATE",
@@ -219094,7 +218848,6 @@
       "DAZZLING_GLEAM",
       "EARTH_POWER",
       "ENDURE",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "ROCK_SLIDE",
       "STONE_EDGE",
@@ -219338,13 +219091,13 @@
       },
       {
         "level": 30,
-        "const": "TOXIC_SPIKES",
-        "move": "Toxic Spikes"
+        "const": "STRUGGLE_BUG",
+        "move": "Struggle Bug"
       },
       {
         "level": 30,
-        "const": "INFESTATION",
-        "move": "Infestation"
+        "const": "TOXIC_SPIKES",
+        "move": "Toxic Spikes"
       },
       {
         "level": 35,
@@ -219406,7 +219159,6 @@
     ],
     "egg_moves": [
       "HAZE",
-      "INFESTATION",
       "SPIKES"
     ],
     "tmhm": [
@@ -219736,7 +219488,6 @@
     "evolutions": [],
     "egg_moves": [
       "HAZE",
-      "INFESTATION",
       "SPIKES"
     ],
     "tmhm": [
@@ -219781,7 +219532,6 @@
       "DOUBLE_TEAM",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HAIL",
       "HEX",
       "ICY_WIND",
@@ -220164,11 +219914,6 @@
         "level": 49,
         "const": "DOUBLE_EDGE",
         "move": "Double-Edge"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       }
     ],
     "evolutions": [],
@@ -220774,8 +220519,6 @@
       "FIRE_FANG",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
-      "INFESTATION",
       "LEER",
       "MIMIC",
       "REVERSAL",
@@ -221113,7 +220856,7 @@
       },
       {
         "level": 25,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -221551,7 +221294,7 @@
       },
       {
         "level": 25,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -221603,11 +221346,6 @@
         "level": 53,
         "const": "TRICK",
         "move": "Trick"
-      },
-      {
-        "level": 56,
-        "const": "GIGA_IMPACT",
-        "move": "Giga Impact"
       },
       {
         "level": 58,
@@ -221687,7 +221425,6 @@
       "FRUSTRATION",
       "ICICLE_SPEAR",
       "ICY_WIND",
-      "INFESTATION",
       "LICK",
       "METRONOME",
       "MIMIC",
@@ -222634,7 +222371,6 @@
       "DRILL_PECK",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "IRON_TAIL",
       "SHADOW_CLAW",
       "SNORE",
@@ -223551,7 +223287,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "HEAVY_SLAM",
       "ICY_WIND",
       "IRON_TAIL",
@@ -223928,11 +223663,12 @@
       }
     ],
     "egg_moves": [
+      "ACID",
       "ACID_ARMOR",
+      "CLEAR_SMOG",
       "ENDURE",
       "HAZE",
-      "HEAT_WAVE",
-      "ACID"
+      "HEAT_WAVE"
     ],
     "tmhm": [
       "CURSE",
@@ -224324,11 +224060,12 @@
       }
     ],
     "egg_moves": [
+      "ACID",
       "ACID_ARMOR",
+      "CLEAR_SMOG",
       "ENDURE",
       "HAZE",
-      "HEAT_WAVE",
-      "ACID"
+      "HEAT_WAVE"
     ],
     "tmhm": [
       "CURSE",
@@ -224732,11 +224469,12 @@
     ],
     "evolutions": [],
     "egg_moves": [
+      "ACID",
       "ACID_ARMOR",
+      "CLEAR_SMOG",
       "ENDURE",
       "HAZE",
-      "HEAT_WAVE",
-      "ACID"
+      "HEAT_WAVE"
     ],
     "tmhm": [
       "CURSE",
@@ -224786,7 +224524,6 @@
       "FLAME_WHEEL",
       "FLARE_BLITZ",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "OMINOUS_WIND",
       "PSYCH_UP",
       "SAFEGUARD",
@@ -225079,6 +224816,11 @@
     "learnset": [
       {
         "level": 1,
+        "const": "ABSORB",
+        "move": "Absorb"
+      },
+      {
+        "level": 1,
         "const": "LEECH_LIFE",
         "move": "Leech Life"
       },
@@ -225086,11 +224828,6 @@
         "level": 1,
         "const": "STRING_SHOT",
         "move": "String Shot"
-      },
-      {
-        "level": 1,
-        "const": "ABSORB",
-        "move": "Absorb"
       },
       {
         "level": 4,
@@ -225131,6 +224868,11 @@
         "level": 28,
         "const": "SPARK",
         "move": "Spark"
+      },
+      {
+        "level": 29,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
       },
       {
         "level": 29,
@@ -225202,8 +224944,7 @@
       "STICKY_WEB",
       "CROSS_POISON",
       "DOUBLE_TEAM",
-      "FAINT_ATTACK",
-      "INFESTATION",
+      "FEINT_ATTACK",
       "LUNGE",
       "PIN_MISSILE",
       "POISON_STING",
@@ -225469,6 +225210,11 @@
     "learnset": [
       {
         "level": 1,
+        "const": "ABSORB",
+        "move": "Absorb"
+      },
+      {
+        "level": 1,
         "const": "LEECH_LIFE",
         "move": "Leech Life"
       },
@@ -225476,11 +225222,6 @@
         "level": 1,
         "const": "STRING_SHOT",
         "move": "String Shot"
-      },
-      {
-        "level": 1,
-        "const": "ABSORB",
-        "move": "Absorb"
       },
       {
         "level": 4,
@@ -225516,6 +225257,11 @@
         "level": 28,
         "const": "SUCKER_PUNCH",
         "move": "Sucker Punch"
+      },
+      {
+        "level": 29,
+        "const": "ELECTRO_BALL",
+        "move": "Electro Ball"
       },
       {
         "level": 29,
@@ -225556,8 +225302,7 @@
       "STICKY_WEB",
       "CROSS_POISON",
       "DOUBLE_TEAM",
-      "FAINT_ATTACK",
-      "INFESTATION",
+      "FEINT_ATTACK",
       "LUNGE",
       "PIN_MISSILE",
       "POISON_STING",
@@ -225609,7 +225354,6 @@
       "BOUNCE",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "SNORE"
     ],
     "evolves_from": {
@@ -225849,13 +225593,13 @@
       },
       {
         "level": 6,
-        "const": "VICEGRIP",
-        "move": "Vise Grip"
+        "const": "PIXIE_PUNCH",
+        "move": "Pixie Punch"
       },
       {
         "level": 6,
-        "const": "PIXIE_PUNCH",
-        "move": "Pixie Punch"
+        "const": "VICEGRIP",
+        "move": "Vise Grip"
       },
       {
         "level": 11,
@@ -225889,7 +225633,7 @@
       },
       {
         "level": 26,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -226002,7 +225746,6 @@
       "FOCUS_BLAST",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "ICY_WIND",
       "INCINERATE",
@@ -226894,7 +226637,6 @@
       "ENDURE",
       "FOCUS_BLAST",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "IRON_TAIL",
       "SCARY_FACE",
       "SHADOW_CLAW",
@@ -227824,7 +227566,6 @@
       "FLARE_BLITZ",
       "FOUL_PLAY",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GUNK_SHOT",
       "HYPER_VOICE",
       "IRON_TAIL",
@@ -228176,7 +227917,7 @@
       },
       {
         "level": 19,
-        "const": "FAINT_ATTACK",
+        "const": "FEINT_ATTACK",
         "move": "Feint Attack"
       },
       {
@@ -228336,7 +228077,6 @@
       "ENDURE",
       "FRUSTRATION",
       "GIGA_DRAIN",
-      "GIGA_IMPACT",
       "GYRO_BALL",
       "HEX",
       "ICY_WIND",
@@ -229230,7 +228970,6 @@
       "DISARMING_VOICE",
       "DRAINING_KISS",
       "ENDURE",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "HYPER_VOICE",
       "ICY_WIND",
@@ -229613,7 +229352,6 @@
       "ENCORE",
       "ENDURE",
       "FRUSTRATION",
-      "GIGA_IMPACT",
       "GRASS_KNOT",
       "ICY_WIND",
       "IRON_DEFENSE",

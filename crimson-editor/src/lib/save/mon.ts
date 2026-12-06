@@ -48,6 +48,20 @@ export function parseMon(
       ? (((pp[i] & 63) === 63 ? 255 : pp[i] & 63) << 8) | n
       : (idToIndex(moveTable, n, l.tables.move) ?? -1),
   );
+  if (moves.some((move) => g.retiredMoves?.includes(move))) {
+    for (let i = moves.length - 1; i >= 0; i--) {
+      if (!g.retiredMoves?.includes(moves[i])) continue;
+      moves.splice(i, 1);
+      pp.splice(i, 1);
+      moves.push(0);
+      pp.push(0);
+    }
+    if (!moves[0]) {
+      const tackle = g.moves.find((move) => move.const === 'TACKLE')!;
+      moves[0] = tackle.index;
+      pp[0] = box ? 0 : tackle.pp;
+    }
+  }
   return {
     raw: Array.from(raw),
     species: box ? le16(raw, f.Species) : (idToIndex(monTable, raw[f.Species], l.tables.mon) ?? -1),

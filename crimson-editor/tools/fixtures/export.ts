@@ -8,6 +8,7 @@ mkdirSync('tests/output', { recursive: true });
 const m = parse(fixture(), game),
   s = game.species.find((s) => s.const === 'JIRACHI')!;
 const item = (name: string) => game.items.find((candidate) => candidate.const === name)!.index;
+const movePP = new Map(game.moves.map((move) => [move.index, move.pp]));
 const mon = m.party[0];
 mon.item = item('COVERT_CLOAK');
 m.bag.items = [{ item: item('SHUCKS_SPECIAL'), quantity: 2 }];
@@ -21,7 +22,7 @@ mon.moves = ['DOOM_DESIRE', 'METEOR_MASH', 'PSYSHOCK', 'RECYCLE'].map(
   (constant) => game.moves.find((move) => move.const === constant)!.index,
 );
 mon.ups = [3, 1, 2, 0];
-mon.pp = mon.moves.map((n, i) => maxPP(game.moves[n - 1].pp, mon.ups[i]));
+mon.pp = mon.moves.map((id, i) => maxPP(movePP.get(id)!, mon.ups[i]));
 mon.shiny = true;
 mon.male = true;
 mon.hpType = game.layout.constants.HIDDEN_POWER_DEFAULT_TYPE;
@@ -37,7 +38,7 @@ for (const constant of ['PHANTUMP', 'TREVENANT']) {
   added.species = game.species.find((species) => species.const === constant)!.index;
   added.moves = [...ghostMoves];
   added.ups = [0, 1, 2, 3];
-  added.pp = added.moves.map((id, slot) => maxPP(game.moves[id - 1].pp, added.ups[slot]));
+  added.pp = added.moves.map((id, slot) => maxPP(movePP.get(id)!, added.ups[slot]));
   added.personality = (added.personality & 159) | (3 << 5);
   added.shiny = constant === 'TREVENANT';
   m.party.push(added);

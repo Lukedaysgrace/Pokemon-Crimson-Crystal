@@ -22,6 +22,48 @@ NormalHit:
 	kingsrock
 	endmove
 
+ClearSmog:
+	checkobedience
+	usedmovetext
+	doturn
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	checkhit
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	checkfaint
+	buildopponentrage
+	resetfoestats
+	kingsrock
+	endmove
+
+ElectroBall:
+	checkobedience
+	usedmovetext
+	doturn
+	critical
+	damagestats
+	electroballpower
+	damagecalc
+	stab
+	damagevariation
+	checkhit
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	checkfaint
+	buildopponentrage
+	kingsrock
+	endmove
+
 GigaHammer:
 	checkobedience
 	gigahammercheck
@@ -730,29 +772,6 @@ SpecialDefenseDownHit:
 	statdownmessage
 	endmove
 
-SpecialDefenseDown2Hit:
-; as SpecialDefenseDownHit, but drops Sp.Def by two stages (LUMINA_CRASH)
-	checkobedience
-	usedmovetext
-	doturn
-	critical
-	damagestats
-	damagecalc
-	stab
-	damagevariation
-	checkhit
-	effectchance
-	moveanim
-	failuretext
-	applydamage
-	criticaltext
-	supereffectivetext
-	checkfaint
-	buildopponentrage
-	specialdefensedown2
-	statdownmessage
-	endmove
-
 AccuracyDownHit:
 	checkobedience
 	usedmovetext
@@ -1248,7 +1267,7 @@ HyperBeam:
 	criticaltext
 	supereffectivetext
 	checkfaint
-	; Hyper Beam and Giga Impact skip recharge when checkfaint ends the move on a KO.
+	; Hyper Beam skips recharge when checkfaint ends the move on a KO.
 	rechargenextturn
 	buildopponentrage
 	endmove

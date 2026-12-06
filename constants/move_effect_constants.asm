@@ -200,7 +200,7 @@
 	const EFFECT_GLAIVE_RUSH
 	const EFFECT_EERIE_SPELL
 	const EFFECT_BANEFUL_BUNKER
-	const EFFECT_RAGING_BULL
+	const EFFECT_UNUSED_RAGING_BULL
 	const EFFECT_FICKLE_BEAM
 	const EFFECT_STEALTH_ROCK_HIT
 	const EFFECT_QUIVER_DANCE
@@ -216,7 +216,7 @@
 	const EFFECT_CIRCLE_THROW
 	const EFFECT_FREEZE_DRY
 	const EFFECT_BOUNCE
-	const EFFECT_SP_DEF_DOWN_2_HIT
+	const EFFECT_UNUSED_SP_DEF_DOWN_2_HIT
 	const EFFECT_TORMENT
 	const EFFECT_TAUNT
 	const EFFECT_YAWN
@@ -234,3 +234,6 @@
 	const EFFECT_LOW_KICK   ; Low Kick, Grass Knot: power from the target's weight
 	const EFFECT_HEAVY_SLAM ; Heavy Slam, Heat Crash: power from the weight ratio
 	const EFFECT_SP_DEF_DOWN_DOUBLE_HIT ; Twin Beam: independent secondary on each hit
+	const EFFECT_CLEAR_SMOG
+	const EFFECT_ELECTRO_BALL
+	const EFFECT_KINESIS ; special hit on the target's lower defense (MoveHitsDefense)

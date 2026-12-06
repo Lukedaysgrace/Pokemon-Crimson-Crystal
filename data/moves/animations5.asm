@@ -1361,47 +1361,6 @@ BattleAnim_BanefulBunker_CC:
 	anim_wait 56
 	anim_ret
 
-BattleAnim_RagingBull_CC:
-; Steam, stamping, seeing red - then the bull charges clean through
-; whatever wall stands in its way.
-	anim_1gfx ANIM_GFX_MISC
-; (`anim_obp0 $0` moved down to the impact: on CGB it maps the gray/yellow
-; object palettes to all-white, so the wall (a gray-palette object) was
-; invisible until the flash; now it shows up gray and flashes white.)
-	anim_call BattleAnim_TargetObj_1Row_CC
-	anim_sound 0, 0, SFX_RAGE
-	anim_obj ANIM_OBJ_ANGER, 40, 56, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_ANGER, 60, 52, $0
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
-	anim_wait 12
-	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_TACKLE
-	anim_wait 6
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
-	anim_clearobjs ; not before: the target's 1-row copy covers its top row until here
-	anim_wait 2
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
-	anim_clearobjs
-	; the target's 1-row copy is gone now: load the impact graphics (all
-	; four sets plus the copy's two entries overflowed the 5-entry tile list)
-	anim_3gfx ANIM_GFX_HIT_2, ANIM_GFX_REFLECT, ANIM_GFX_ROCKS
-	anim_obj ANIM_OBJ_SCREEN, 136, 48, $0
-	anim_wait 8
-	anim_sound 0, 1, SFX_GLASS_TING
-	anim_obp0 $0
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $28
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $5c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $10
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $e8
-	anim_wait 24
-	anim_call BattleAnim_ShowMon_0_CC
-	anim_ret
-
 BattleAnim_FickleBeam_CC:
 ; A wavering draconic beam - sometimes every head fires at once.
 ; Full Hyper Beam-style segment chain so the beam actually reaches
@@ -1910,61 +1869,6 @@ BattleAnim_DragonTail_CC:
 	anim_wait 32
 	anim_ret
 
-BattleAnim_LuminaCrash_CC:
-; (polishedcoral) The user gathers light, then a blinding starburst detonates
-; on itself and again on the target, sparks flying outward each time.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PSYCHO_BOOST_2
-	anim_3gfx ANIM_GFX_LUMINA_CRASH, ANIM_GFX_SHINE, ANIM_GFX_CHARGE
-	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
-	anim_sound 0, 0, SFX_PSYBEAM
-	anim_obj ANIM_OBJ_POWER_GEM, 48, 96, $0
-	anim_wait 16
-	anim_clearobjs
-	anim_obj ANIM_OBJ_LUMINA_CRASH, 48, 96, $0
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $0
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $28
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $30
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $38
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $20
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $8
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $18
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $4
-	anim_wait 64
-	anim_clearobjs
-	anim_sound 0, 0, SFX_RAGE
-	anim_obj ANIM_OBJ_GLIMMER, 48, 80, $0
-	anim_wait 16
-	anim_bgeffect ANIM_BG_CYCLE_BGPALS_INVERTED, $0, $4, $0
-	anim_sound 0, 0, SFX_BIND
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
-	anim_obj ANIM_OBJ_LUMINA_CRASH, 136, 56, $0
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $0
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $28
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $30
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $38
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $20
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $8
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $18
-	anim_wait 2
-	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $4
-	anim_wait 64
-	anim_ret
-
-; ==== Ported from pokeorange (new status moves, 2026-08) ==================
-
 BattleAnim_Torment_PO:
 	anim_2gfx ANIM_GFX_MISC, ANIM_GFX_STATUS
 	anim_sound 0, 1, SFX_HORN_ATTACK
@@ -2236,3 +2140,52 @@ BattleAnim_ShadowPunch:
 	anim_obj ANIM_OBJ_01, 136, 56, $0
 	anim_wait 32
 	anim_jump BattleAnim_ShowMon_0_CC
+
+; KINESIS (moved here from animations.asm: that bank is full)
+BattleAnim_Kinesis:
+; The spoon rises beside the user, glowing. Telekinetic energy then closes
+; in on the target, which ripples and pulses in its grip; as the spoon
+; bends, the force slams down and the target shudders.
+	anim_1gfx ANIM_GFX_MISC
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_KINESIS
+	anim_obj ANIM_OBJ_KINESIS, 80, 76, $0
+	; MISC stays first, so the spoon keeps its tiles while the rest loads
+	anim_3gfx ANIM_GFX_MISC, ANIM_GFX_CHARGE, ANIM_GFX_GLOW
+	; the psychic energy (glows and orbs) is pink and purple
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PSYCHO_BOOST_2
+	anim_wait 8
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_SHRINKING_GLOW, 84, 66, $0
+	anim_wait 20
+	anim_bgeffect ANIM_BG_KINESIS_WOBBLE, $0, BG_EFFECT_TARGET, $2
+	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_TARGET, $20
+.loop
+	anim_sound 6, 2, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $38
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $18
+	anim_wait 6
+	anim_obj ANIM_OBJ_SHRINKING_GLOW, 118, 34, $0
+	anim_wait 6
+	anim_sound 6, 2, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $28
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $8
+	anim_wait 6
+	anim_obj ANIM_OBJ_SHRINKING_GLOW, 152, 58, $0
+	anim_wait 6
+	anim_loop 4, .loop
+	anim_sound 0, 1, SFX_KINESIS
+	anim_obj ANIM_OBJ_SHRINKING_GLOW, 136, 48, $0
+	anim_wait 24
+	anim_sound 0, 0, SFX_KINESIS_2
+	anim_wait 8
+	; the spoon bends: the force slams into the target
+	anim_incbgeffect ANIM_BG_KINESIS_WOBBLE
+	anim_wait 1
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, BG_EFFECT_TARGET, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $18, $2, $0
+	anim_sound 0, 1, SFX_GRAVITY
+	anim_obj ANIM_OBJ_SHRINKING_GLOW, 136, 48, $0
+	anim_wait 36
+	anim_ret

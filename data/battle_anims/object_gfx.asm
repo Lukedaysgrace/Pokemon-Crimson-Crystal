@@ -120,3 +120,10 @@ AnimObjGFX:
 	anim_obj_gfx 12, AnimObjBerryGFX
 	anim_obj_gfx 16, AnimObjSpikeShieldGFX
 	anim_obj_gfx 16, AnimObjPoltergeistGhostGFX
+
+	anim_obj_gfx 26, AnimObjCoral_LIGHTNING
+	anim_obj_gfx 19, AnimObjCoral_ROCKS
+	anim_obj_gfx 16, AnimObjCoral_HUGE_ROCK
+	anim_obj_gfx 4, AnimObjCoral_WIND_BG
+	anim_obj_gfx 6, AnimObjCoral_STARS
+	anim_obj_gfx 9, AnimObjCoral_HIT_2

@@ -15,4 +15,11 @@ MetronomeExcepts:
 	dw THIEF
 	dw BANEFUL_BUNKER
 	dw KINGS_SHIELD
+; Retired indexes also need to be removed when loading an older save.
+RetiredMoves:
+	dw RETIRED_INFESTATION
+	dw RETIRED_GIGA_IMPACT
+	dw RETIRED_RAGING_BULL
+	dw RETIRED_LUMINA_CRASH
+	dw RETIRED_FIRE_LASH
 	dw -1

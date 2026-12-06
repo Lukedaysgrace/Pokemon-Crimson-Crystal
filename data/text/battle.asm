@@ -946,6 +946,11 @@ EliminatedStatsText:
 	line "were eliminated!"
 	prompt
 
+FoeStatChangesResetText:
+	text "The target's stat"
+	line "changes vanished!"
+	prompt
+
 TransformedText:
 	text "<USER>"
 	line "TRANSFORMED into"

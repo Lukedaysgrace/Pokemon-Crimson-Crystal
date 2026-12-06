@@ -276,7 +276,7 @@ MoveDescriptions1:
 	dw TripleAxelDescription
 	dw IcicleCrashDescription
 	dw StruggleBugDescription
-	dw InfestationDescription
+	dw RetiredMoveDescription
 	dw BugBuzzDescription
 	dw AccelrockDescription
 	dw StoneEdgeDescription
@@ -322,7 +322,7 @@ MoveDescriptions1:
 	dw FlareBlitzDescription
 	dw EarthPowerDescription
 	dw EarthPowerDescription
-	dw GigaImpactDescription
+	dw RetiredMoveDescription
 	dw GunkShotDescription
 	dw GyroBallDescription
 	dw HexDescription
@@ -399,7 +399,7 @@ MoveDescriptions1:
 	dw StrangeSteamDescription
 	dw EerieSpellDescription
 	dw BanefulBunkerDescription
-	dw RagingBullDescription
+	dw RetiredMoveDescription
 	dw FickleBeamDescription
 	dw StoneAxeDescription
 	dw QuiverDanceDescription
@@ -418,7 +418,7 @@ MoveDescriptions1:
 	dw FreezeDryDescription
 	dw BounceDescription
 	dw DragonTailDescription
-	dw LuminaCrashDescription
+	dw RetiredMoveDescription
 	dw TormentDescription
 	dw TauntDescription
 	dw YawnDescription
@@ -449,10 +449,14 @@ MoveDescriptions1:
 	dw HeavySlamDescription
 	dw TwinBeamDescription
 	dw KingsShieldDescription
-	dw FireLashDescription
+	dw RetiredMoveDescription
 	dw PoltergeistDescription
 	dw PsychicFangsDescription
 	dw JetPunchDescription
+	dw ClearSmogDescription
+	dw ElectroBallDescription
+	dw RockWreckerDescription
+	dw ShockWaveDescription
 
 InvalidMoveDescription:
 	db "?@"
@@ -1118,8 +1122,8 @@ AmnesiaDescription:
 	next "user's SPCL.DEF.@"
 
 KinesisDescription:
-	db   "Reduces the foe's"
-	next "accuracy.@"
+	db   "Strikes the foe's"
+	next "weaker defense.@"
 
 SoftboiledDescription:
 	db   "Restores HP by 1/2"
@@ -1613,10 +1617,6 @@ SpiritBreakDescription:
 	db   "Shatters spirit."
 	next "Lowers SPCL.ATK.@"
 
-FairyWindDescription:
-	db   "A sparkling wind"
-	next "hits the target.@"
-
 SuckerPunchDescription:
 	db   "Strikes first if"
 	next "foe is attacking.@"
@@ -1668,10 +1668,6 @@ IcicleCrashDescription:
 StruggleBugDescription:
 	db   "A weak bug wave."
 	next "May cut SPCL.ATK.@"
-
-InfestationDescription:
-	db   "Swarming bugs may"
-	next "poison the target.@"
 
 BugBuzzDescription:
 	db   "An attack that may"
@@ -1832,10 +1828,6 @@ FacadeDescription:
 FlameChargeDescription:
 	db   "An attack that may"
 	next "up user's SPEED.@"
-
-GigaImpactDescription:
-	db   "Must recharge"
-	next "unless foe faints.@"
 
 GunkShotDescription:
 	db   "An attack that may"
@@ -2001,9 +1993,8 @@ BanefulBunkerDescription:
 	db   "Protects, poisons"
 	next "on contact.@"
 
-RagingBullDescription:
-	db   "A wild charge that"
-	next "breaks barriers.@"
+RetiredMoveDescription:
+	db "@"
 
 FickleBeamDescription:
 	db   "Sometimes fires at"
@@ -2076,10 +2067,6 @@ BounceDescription:
 DragonTailDescription:
 	db   "Bats the foe away"
 	next "to force a switch.@"
-
-LuminaCrashDescription:
-	db   "Harsh light that"
-	next "cuts SPCL.DEF 2x.@"
 
 TormentDescription:
 	db   "Bars using the"
@@ -2201,10 +2188,6 @@ KingsShieldDescription:
 	db   "Guards from hits."
 	next "Contact drops ATK.@"
 
-FireLashDescription:
-	db   "A fiery whip that"
-	next "lowers DEFENSE.@"
-
 PoltergeistDescription:
 	db   "Twice the power if"
 	next "user has no item.@"
@@ -2216,3 +2199,23 @@ PsychicFangsDescription:
 JetPunchDescription:
 	db   "A torrent punch."
 	next "Always goes first.@"
+
+FairyWindDescription:
+	db   "A sparkling wind"
+	next "hits the target.@"
+
+ClearSmogDescription:
+	db   "Resets the foe's"
+	next "stat changes.@"
+
+ElectroBallDescription:
+	db   "More power if the"
+	next "user is faster.@"
+
+RockWreckerDescription:
+	db   "Hurls a boulder."
+	next "Needs recharge.@"
+
+ShockWaveDescription:
+	db   "A jolt that"
+	next "never misses.@"

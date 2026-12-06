@@ -183,7 +183,7 @@ MoveNames::
 	db "PROTECT@"
 	db "MACH PUNCH@"
 	db "SCARY FACE@"
-	db "FAINT ATTACK@"
+	db "FEINT ATTACK@"
 	db "SWEET KISS@"
 	db "BELLY DRUM@"
 	db "SLUDGE BOMB@"
@@ -270,7 +270,7 @@ MoveNames::
 	db "TRIPLE AXEL@"
 	db "ICICLE CRASH@"
 	db "STRUGGLE BUG@"
-	db "INFESTATION@"
+	db "@" ; RETIRED_INFESTATION
 	db "BUG BUZZ@"
 	db "ACCELROCK@"
 	db "STONE EDGE@"
@@ -316,7 +316,7 @@ MoveNames::
 	db "FLARE BLITZ@"
 	db "FLASH CANNON@"
 	db "FOCUS BLAST@"
-	db "GIGA IMPACT@"
+	db "@" ; RETIRED_GIGA_IMPACT
 	db "GUNK SHOT@"
 	db "GYRO BALL@"
 	db "HEX@"
@@ -393,7 +393,7 @@ MoveNames::
 	db "STRANGESTEAM@"
 	db "EERIE SPELL@"
 	db "BANE BUNKER@"
-	db "RAGING BULL@"
+	db "@" ; RETIRED_RAGING_BULL
 	db "FICKLE BEAM@"
 	db "STONE AXE@"
 	db "QUIVER DANCE@"
@@ -412,7 +412,7 @@ MoveNames::
 	db "FREEZE-DRY@"
 	db "BOUNCE@"
 	db "DRAGON TAIL@"
-	db "LUMINA CRASH@"
+	db "@" ; RETIRED_LUMINA_CRASH
 	db "TORMENT@"
 	db "TAUNT@"
 	db "YAWN@"
@@ -443,7 +443,11 @@ MoveNames::
 	db "HEAVY SLAM@"
 	db "TWIN BEAM@"
 	db "KING SHIELD@"
-	db "FIRE LASH@"
+	db "@" ; RETIRED_FIRE_LASH
 	db "POLTERGEIST@"
 	db "PSYCHICFANGS@"
 	db "JET PUNCH@"
+	db "CLEAR SMOG@"
+	db "ELECTRO BALL@"
+	db "ROCK WRECKER@"
+	db "SHOCK WAVE@"
