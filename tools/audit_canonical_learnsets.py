@@ -108,7 +108,7 @@ def analyze():
     implemented = set(re.findall(r'^\s*move\s+.*?;\s*(\w+)\s*$', read('data/moves/moves.asm'), re.M))
     mapping = {norm(c): c for c in implemented}
     mapping.update({k: v for k, v in MOVE_MAP.items() if v in implemented})
-    mapping.update({'vicegrip': 'VICEGRIP', 'visegrip': 'VICEGRIP', 'psychic': 'PSYCHIC_M', 'feintattack': 'FAINT_ATTACK'})
+    mapping.update({'vicegrip': 'VICEGRIP', 'visegrip': 'VICEGRIP', 'psychic': 'PSYCHIC_M', 'feintattack': 'FEINT_ATTACK'})
     known = available(data)
     missing, unsupported = {}, {}
     for c, pool in canonical.items():

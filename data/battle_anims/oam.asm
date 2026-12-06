@@ -452,6 +452,20 @@ BattleAnimOAMData:
 	dbbw $00, 12, .OAMData_PoltergeistGhost ; BATTLEANIMOAMSET_POLTERGEIST_3ROWS
 	dbbw $00, 16, .OAMData_PoltergeistGhost ; BATTLEANIMOAMSET_POLTERGEIST_4ROWS
 	dbbw $00, 1, .OAMData_PoltergeistHidden ; BATTLEANIMOAMSET_POLTERGEIST_HIDDEN
+	dbbw $08,  1, .OAMData_Coral_0f ; BATTLEANIMOAMSET_CORAL_20
+	dbbw $04,  4, .OAMData_Coral_03 ; BATTLEANIMOAMSET_CORAL_21
+	dbbw $00,  4, .OAMData_Coral_03 ; BATTLEANIMOAMSET_CORAL_1B
+	dbbw $08,  4, .OAMData_Coral_8f ; BATTLEANIMOAMSET_CORAL_91
+	dbbw $0c,  4, .OAMData_Coral_8f ; BATTLEANIMOAMSET_CORAL_92
+	dbbw $10,  1, .OAMData_Coral_0f ; BATTLEANIMOAMSET_CORAL_82
+	dbbw $00,  2, .OAMData_Coral_36 ; BATTLEANIMOAMSET_CORAL_36
+	dbbw $00,  6, .OAMData_Coral_36 ; BATTLEANIMOAMSET_CORAL_37
+	dbbw $00, 10, .OAMData_Coral_36 ; BATTLEANIMOAMSET_CORAL_38
+	dbbw $00, 14, .OAMData_Coral_36 ; BATTLEANIMOAMSET_CORAL_39
+	dbbw $04,  1, .OAMData_Coral_0f ; BATTLEANIMOAMSET_CORAL_0F
+	dbbw $00, 16, .OAMData_Coral_1c ; BATTLEANIMOAMSET_CORAL_A3
+	dbbw $05, 12, .OAMData_Coral_1c ; BATTLEANIMOAMSET_CORAL_1C
+	dbbw $00,  4, .OAMData_Coral_59 ; BATTLEANIMOAMSET_CORAL_AC
 
 
 .OAMData_lumina_crash:
@@ -3189,3 +3203,62 @@ BattleAnimOAMData:
 .OAMData_PoltergeistHidden:
 ; one sprite pushed below the screen: a blank flicker frame
 	dsprite 17, 4, 0, 0, $00, $0
+
+.OAMData_Coral_0f:
+	dbsprite  -1, -1,  4,  4, $00, $0
+	dbsprite  -2, -1,  4,  4, $01, $0
+	dbsprite  -1, -1,  4,  4, $01, $0 | X_FLIP
+	dbsprite  -2,  0,  4,  4, $01, $0 | Y_FLIP
+	dbsprite  -1,  0,  4,  4, $01, $0 | X_FLIP | Y_FLIP
+
+.OAMData_Coral_03:
+	dbsprite  -1, -1,  0,  0, $00, $0
+	dbsprite   0, -1,  0,  0, $01, $0
+	dbsprite  -1,  0,  0,  0, $02, $0
+	dbsprite   0,  0,  0,  0, $03, $0
+
+.OAMData_Coral_8f:
+	dbsprite  -2, -1,  0,  4, $00, $0
+	dbsprite  -1, -1,  0,  4, $01, $0
+	dbsprite   0, -1,  0,  4, $02, $0
+	dbsprite   1, -1,  0,  4, $03, $0
+
+.OAMData_Coral_36:
+	dbsprite  -1, -7,  0,  4, $00, $0
+	dbsprite   0, -7,  0,  4, $01, $0
+	dbsprite  -1, -6,  0,  4, $02, $0
+	dbsprite   0, -6,  0,  4, $03, $0
+	dbsprite  -1, -5,  0,  4, $04, $0
+	dbsprite   0, -5,  0,  4, $05, $0
+	dbsprite  -1, -4,  0,  4, $06, $0
+	dbsprite   0, -4,  0,  4, $07, $0
+	dbsprite  -1, -3,  0,  4, $08, $0
+	dbsprite   0, -3,  0,  4, $09, $0
+	dbsprite  -1, -2,  0,  4, $0a, $0
+	dbsprite   0, -2,  0,  4, $0b, $0
+	dbsprite  -1, -1,  0,  4, $0c, $0
+	dbsprite   0, -1,  0,  4, $0d, $0
+
+.OAMData_Coral_1c:
+	dbsprite  -2, -2,  0,  0, $00, $0
+	dbsprite  -1, -2,  0,  0, $01, $0
+	dbsprite   0, -2,  0,  0, $02, $0
+	dbsprite   1, -2,  0,  0, $03, $0
+	dbsprite  -2, -1,  0,  0, $04, $0
+	dbsprite  -1, -1,  0,  0, $05, $0
+	dbsprite   0, -1,  0,  0, $06, $0
+	dbsprite   1, -1,  0,  0, $07, $0
+	dbsprite  -2,  0,  0,  0, $08, $0
+	dbsprite  -1,  0,  0,  0, $09, $0
+	dbsprite   0,  0,  0,  0, $0a, $0
+	dbsprite   1,  0,  0,  0, $0b, $0
+	dbsprite  -2,  1,  0,  0, $0c, $0
+	dbsprite  -1,  1,  0,  0, $0d, $0
+	dbsprite   0,  1,  0,  0, $0e, $0
+	dbsprite   1,  1,  0,  0, $0f, $0
+
+.OAMData_Coral_59:
+	dbsprite  -2, -1,  0,  4, $00, $0
+	dbsprite  -1, -1,  0,  4, $01, $0
+	dbsprite   0, -1,  0,  4, $01, $0 | X_FLIP
+	dbsprite   1, -1,  0,  4, $00, $0 | X_FLIP

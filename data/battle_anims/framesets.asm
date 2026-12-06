@@ -428,6 +428,15 @@ BattleAnimFrameData:
 	dw .Frameset_PoltergeistPortal ; BATTLEANIMFRAMESET_POLTERGEIST_PORTAL
 	dw .Frameset_PoltergeistGhost ; BATTLEANIMFRAMESET_POLTERGEIST_GHOST
 	dw .Frameset_PoltergeistWisp ; BATTLEANIMFRAMESET_POLTERGEIST_WISP
+	dw .Frameset_Coral_ClearSmog ; BATTLEANIMFRAMESET_CORAL_CLEAR_SMOG
+	dw .Frameset_Coral_Mist ; BATTLEANIMFRAMESET_CORAL_MIST
+	dw .Frameset_Coral_ShockWaveSparks ; BATTLEANIMFRAMESET_CORAL_SHOCK_WAVE_SPARKS
+	dw .Frameset_Coral_ThunderCenter ; BATTLEANIMFRAMESET_CORAL_THUNDER_CENTER
+	dw .Frameset_Coral_SmallRockStarHeart ; BATTLEANIMFRAMESET_CORAL_SMALL_ROCK_STAR_HEART
+	dw .Frameset_Coral_SeismicToss ; BATTLEANIMFRAMESET_CORAL_SEISMIC_TOSS
+	dw .Frameset_Coral_RockWreckerGrow ; BATTLEANIMFRAMESET_CORAL_ROCK_WRECKER_GROW
+	dw .Frameset_Coral_BigRockStarHeart ; BATTLEANIMFRAMESET_CORAL_BIG_ROCK_STAR_HEART
+	dw .Frameset_Coral_Agility ; BATTLEANIMFRAMESET_CORAL_AGILITY
 
 
 .Frameset_00:
@@ -2802,3 +2811,48 @@ BattleAnimFrameData:
 	oamframe BATTLEANIMOAMSET_0F_PO19, 4
 	oamframe BATTLEANIMOAMSET_10_PO19, 4
 	oamdelanim
+
+.Frameset_Coral_ClearSmog:
+	oamframe BATTLEANIMOAMSET_CORAL_20,  2
+	oamframe BATTLEANIMOAMSET_CORAL_21,  2
+	oamframe BATTLEANIMOAMSET_CORAL_1B,  2
+	oamendanim
+
+.Frameset_Coral_Mist:
+	oamframe BATTLEANIMOAMSET_CORAL_91, $10
+	oamframe BATTLEANIMOAMSET_CORAL_92, $10
+	oamrestart
+
+.Frameset_Coral_ShockWaveSparks:
+	oamframe BATTLEANIMOAMSET_CORAL_82,  8
+	oamendanim
+
+.Frameset_Coral_ThunderCenter:
+	oamframe BATTLEANIMOAMSET_CORAL_36, $02
+	oamframe BATTLEANIMOAMSET_CORAL_37, $02
+	oamframe BATTLEANIMOAMSET_CORAL_38, $02
+	oamframe BATTLEANIMOAMSET_CORAL_39, $20
+	oamdelanim
+
+.Frameset_Coral_SmallRockStarHeart:
+	oamframe BATTLEANIMOAMSET_CORAL_0F, $08
+	oamendanim
+
+.Frameset_Coral_SeismicToss:
+	oamframe BATTLEANIMOAMSET_CORAL_A3, $08
+	oamendanim
+
+.Frameset_Coral_RockWreckerGrow:
+	oamdowait 20
+	oamframe BATTLEANIMOAMSET_CORAL_0F, 40
+	oamframe BATTLEANIMOAMSET_CORAL_1B, 40
+	oamframe BATTLEANIMOAMSET_CORAL_1C, 58
+	oamdelanim
+
+.Frameset_Coral_BigRockStarHeart:
+	oamframe BATTLEANIMOAMSET_CORAL_1B, $08
+	oamendanim
+
+.Frameset_Coral_Agility:
+	oamframe BATTLEANIMOAMSET_CORAL_AC, $08
+	oamendanim

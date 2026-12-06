@@ -270,7 +270,8 @@ if (existsSync(resolve(root, 'data/pokemon/first_stages.asm'))) {
     s.eggMoves = [...eggLists[roots[i] - 1]];
   });
 }
-const moves = rows('data/moves/moves.asm', 'move').map((r, i) => {
+const moveRows = rows('data/moves/moves.asm', 'move');
+const moves = moveRows.map((r, i) => {
   if (r.length !== 7 || !moveConsts[i]) throw new Error(`bad move row ${i}`);
   const [effect, power, type, category, accuracy, pp, effectChance] = r.map(value);
   oracle(
@@ -294,7 +295,7 @@ const moves = rows('data/moves/moves.asm', 'move').map((r, i) => {
   const displayNames: Record<string, string> = { DRAGON_HAMMER: 'DRAGON HAMMER', PETAL_BLIZZARD: 'PETAL BLIZZARD' };
   const displayName = displayNames[moveConsts[i].const];
   return { ...moveConsts[i], ...(displayName ? { name: displayName } : {}), effect, power, type, category, accuracy, pp, effectChance };
-});
+}).filter((move) => !move.const.startsWith('RETIRED_'));
 const itemNames = names('data/items/names.asm'),
   attributes = rows('data/items/attributes.asm', 'item_attribute');
 const expandedItems = Boolean(symbols.sItemIndexTable);
@@ -559,6 +560,7 @@ const bundle: GameData = {
   layout,
   species,
   moves,
+  retiredMoves: moveConsts.filter((move) => move.const.startsWith('RETIRED_')).map((move) => move.index),
   items,
   abilities,
   types,
@@ -573,7 +575,7 @@ const bundle: GameData = {
   flags,
   caps,
 };
-if (moves.length !== c.get('NUM_ATTACKS') || attributes.length !== itemCount || itemNames.length !== itemCount)
+if (moveRows.length !== c.get('NUM_ATTACKS') || attributes.length !== itemCount || itemNames.length !== itemCount)
   throw new Error(`roster counts mismatch: ${moves.length} moves, ${attributes.length} item attributes, ${itemNames.length} item names`);
 for (const s of species)
   for (const m of [...s.tmhm, ...s.tutor, ...s.eggMoves, ...s.levelMoves.map((x) => x.move)])

@@ -18,7 +18,8 @@ def generate_move_smoke_tests(constants=None):
         name = con.moves_by_index.get(index)
         if name is None:
             raise RuntimeError(f"move constants have a gap at index {index}")
-        moves.append((index, name))
+        if not name.startswith("RETIRED_"):
+            moves.append((index, name))
 
     tests = []
     for index, name in moves:

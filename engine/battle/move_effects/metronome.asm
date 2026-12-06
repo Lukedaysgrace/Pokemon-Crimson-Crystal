@@ -18,9 +18,7 @@ BattleCommand_Metronome:
 	call ChooseRandomMove
 
 ; None of the moves in MetronomeExcepts.
-	ld de, 2
-	ld hl, MetronomeExcepts
-	call IsInHalfwordArray
+	farcall CheckMetronomeException
 	jr c, .GetMove
 	ld h, b
 	ld l, c
@@ -68,5 +66,3 @@ ChooseRandomMove:
 		ld b, 0
 	endc
 	ret
-
-INCLUDE "data/moves/metronome_exception_moves.asm"

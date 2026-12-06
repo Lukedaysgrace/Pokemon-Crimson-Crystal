@@ -139,6 +139,7 @@ BattleBGEffects:
 	dw BattleBGEffect_FadeMonFromBlack     ; ANIM_BG_FADE_MON_FROM_BLACK
 	dw BattleBGEffect_FadeMonGlow          ; ANIM_BG_FADE_MON_GLOW
 	dw BattleBGEffect_CycleOBPalsFullShiftCoral ; ANIM_BG_CYCLE_OBPALS_FULL_SHIFT_CORAL
+	dw BattleBGEffect_KinesisWobble        ; ANIM_BG_KINESIS_WOBBLE
 
 BattleBGEffect_End:
 	call EndBattleBGEffect
@@ -2214,6 +2215,46 @@ BattleBGEffect_1e:
 
 .Pals:
 	db $00, $40, $90, $e4, $ff
+
+BattleBGEffect_KinesisWobble:
+; A gentle wave rolling through one mon only, like Psychic's wavy screen
+; confined to that mon's rows. Params: turn (BG_EFFECT_TARGET/USER), then
+; the wave's amplitude in pixels. Runs until anim_incbgeffect.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+	dw .two
+
+.zero
+	call BattleBGEffects_IncrementJumptable
+	call BattleBGEffects_ClearLYOverrides
+	ld a, LOW(rSCX)
+	call BattleBGEffect_SetLCDStatCustoms1
+	ldh a, [hLYOverrideEnd]
+	inc a
+	ldh [hLYOverrideEnd], a
+	ld hl, BG_EFFECT_STRUCT_03
+	add hl, bc
+	ld d, [hl]
+	ld [hl], $0 ; now a frame counter
+	ld e, 8
+	call Functionc8f2e
+	ret
+
+.one
+	ld hl, BG_EFFECT_STRUCT_03
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	and $1
+	ret nz
+	call BattleBGEffect_WavyScreenFX
+	ret
+
+.two
+	call BattleAnim_ResetLCDStatCustom
+	ret
 
 BattleBGEffect_VibrateMon:
 	call BattleBGEffects_AnonJumptable

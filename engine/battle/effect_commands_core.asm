@@ -1083,13 +1083,58 @@ DoubleDamage_Core:
 .quit
 	ret
 
-DefendedStatCategory:
-; Return in a which defense the current move hits: CATEGORIZE_PHYSICAL or
-; CATEGORIZE_SPECIAL. That's the move's category, except for Psystrike,
-; which is special but hits Defense. Preserves bc, de and hl.
+MoveHitsDefense:
+; Z if the current special move hits the target's Defense instead of its
+; SPCL.DEF: always for Psyshock (EFFECT_PSYSTRIKE); for Kinesis, whenever the
+; target's current Defense (stat stages included) is lower than its SPCL.DEF.
+; A tie stays on SPCL.DEF. Preserves bc, de and hl.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_PSYSTRIKE
+	ret z
+	cp EFFECT_KINESIS
+	ret nz
+	push hl
+	push de
+	push bc
+	; the battle mon structs hold the staged stats (wEnemyStats/wPlayerStats
+	; keep the unmodified ones)
+	ld hl, wEnemyMonDefense
+	ld de, wEnemyMonSpclDef
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_target
+	ld hl, wBattleMonDefense
+	ld de, wBattleMonSpclDef
+.got_target
+	; bc = SPCL.DEF; carry below if Defense < SPCL.DEF (big-endian words)
+	ld a, [de]
+	ld b, a
+	inc de
+	ld a, [de]
+	ld c, a
+	ld a, [hli]
+	cp b
+	jr nz, .compared
+	ld a, [hl]
+	cp c
+.compared
+	pop bc
+	pop de
+	pop hl
+	jr c, .defense
+	or 1 ; nz: SPCL.DEF
+	ret
+.defense
+	xor a ; z: Defense
+	ret
+
+DefendedStatCategory:
+; Return in a which defense the current move hits: CATEGORIZE_PHYSICAL or
+; CATEGORIZE_SPECIAL. That's the move's category, except for Psystrike,
+; which is special but hits Defense, and Kinesis, which hits whichever
+; defense is lower (see MoveHitsDefense). Preserves bc, de and hl.
+	call MoveHitsDefense
 	ld a, CATEGORIZE_PHYSICAL
 	ret z
 	push hl
@@ -2297,6 +2342,20 @@ INCLUDE "engine/battle/move_effects/october_move_cores.asm"
 INCLUDE "engine/battle/move_effects/weight_power.asm"
 INCLUDE "engine/battle/move_effects/thief.asm"
 
+CheckMetronomeException::
+; bc = move index, carry if Metronome cannot call it.
+	ld hl, MetronomeExcepts
+	jr CheckMoveExceptionList
+
+CheckRetiredMove::
+; bc = move index, carry if the index is reserved for older saves.
+	ld hl, RetiredMoves
+CheckMoveExceptionList:
+	ld de, 2
+	jp IsInHalfwordArray
+
+INCLUDE "data/moves/metronome_exception_moves.asm"
+
 CheckDefScreenPierced:
 ; a = screens mask. z = the screen has no effect: either it isn't up, or
 ; the attacker's Infiltrator ignores it. Preserves de, hl; preserves bc.
@@ -2384,9 +2443,7 @@ UnawareStats_Player:
 
 .ReloadUnboostedDef
 	; Psystrike is special but explicitly targets physical Defense.
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
+	call MoveHitsDefense
 	jr z, .physical
 	; special when the attacking stat is a Sp.Atk pointer
 	ld a, h
@@ -2470,9 +2527,7 @@ UnawareStats_Enemy:
 	dw 0
 
 .ReloadUnboostedDef
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
+	call MoveHitsDefense
 	jr z, .physical
 	ld a, h
 	cp HIGH(wEnemySpAtk)
@@ -2595,9 +2650,7 @@ PlayerAttackDamage_Core:
 	call LightBallBoostValue
 	jr .done
 .special
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
+	call MoveHitsDefense
 	jr z, .psystrike
 	push de
 	ld hl, wEnemyMonSpclDef
@@ -3020,9 +3073,7 @@ EnemyAttackDamage_Core:
 	call LightBallBoostValue
 	jr .done
 .special
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
+	call MoveHitsDefense
 	jr z, .psystrike
 	push de
 	ld hl, wBattleMonSpclDef

@@ -10,7 +10,9 @@ ENDM
 
 	enum anim_obj_command ; $d0
 anim_obj: MACRO
-if HIGH(\1)
+if (\1) >= $200
+	db anim_extobj_command, HIGH(\1)
+elif (\1) >= $100
 	db anim_hiobj_command
 else
 	db anim_obj_command
@@ -264,10 +266,7 @@ anim_purplepal: MACRO
 	db anim_0xf5_command
 ENDM
 
-	enum anim_0xf6_command ; $f6
-anim_0xf6: MACRO
-	db anim_0xf6_command
-ENDM
+	enum anim_extobj_command ; $f6, followed by the object's high and low bytes
 
 	enum anim_0xf7_command ; $f7
 anim_0xf7: MACRO

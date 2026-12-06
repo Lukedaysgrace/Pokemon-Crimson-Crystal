@@ -344,6 +344,7 @@ endr
 	farcall_a NormalizeReplacementNickname
 
 	; current PP
+	farcall NormalizeRetiredTempMonMoves
 	call RestoreTempMonPP
 
 	; stats, HP, status

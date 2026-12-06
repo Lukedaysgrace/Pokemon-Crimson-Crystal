@@ -382,7 +382,7 @@ ButterfreeEvosAttacks:
 	dbw 11, CONFUSION
 	dbw 13, POISONPOWDER
 	dbw 13, STUN_SPORE
-	dbw 18, INFESTATION
+	dbw 18, STRUGGLE_BUG
 	dbw 19, PSYBEAM
 	dbw 21, SUPERSONIC
 	dbw 21, SLEEP_POWDER
@@ -543,7 +543,6 @@ RaticateEvosAttacks:
 	dbw 39, DOUBLE_EDGE
 	dbw 42, BODY_SLAM
 	dbw 43, REVERSAL
-	dbw 56, GIGA_IMPACT
 	dbw 58, SKULL_BASH
 	db 0 ; no more level-up moves
 
@@ -592,7 +591,6 @@ FearowEvosAttacks:
 	dbw 43, ROOST
 	dbw 51, DOUBLE_EDGE
 	dbw 55, BRAVE_BIRD
-	dbw 56, GIGA_IMPACT
 	db 0 ; no more level-up moves
 
 EkansEvosAttacks:
@@ -657,6 +655,7 @@ PikachuEvosAttacks:
 	dbw 7, THUNDER_WAVE
 	dbw 8, NUZZLE
 	dbw 11, DOUBLE_KICK
+	dbw 18, ELECTRO_BALL
 	dbw 19, SPARK
 	dbw 21, DOUBLE_TEAM
 	dbw 23, SLAM
@@ -686,6 +685,7 @@ RaichuEvosAttacks:
 	dbw 7, THUNDER_WAVE
 	dbw 8, NUZZLE
 	dbw 11, DOUBLE_KICK
+	dbw 18, ELECTRO_BALL
 	dbw 19, SPARK
 	dbw 21, DOUBLE_TEAM
 	dbw 23, SLAM
@@ -972,7 +972,7 @@ VulpixEvosAttacks:
 	dbw 17, WILL_O_WISP
 	dbw 19, INCINERATE
 	dbw 23, EXTRASENSORY
-	dbw 23, FAINT_ATTACK
+	dbw 23, FEINT_ATTACK
 	dbw 26, HEX
 	dbw 27, SAFEGUARD
 	dbw 29, FLAMETHROWER
@@ -997,7 +997,7 @@ NinetalesEvosAttacks:
 	dbw 17, WILL_O_WISP
 	dbw 19, INCINERATE
 	dbw 23, EXTRASENSORY
-	dbw 23, FAINT_ATTACK
+	dbw 23, FEINT_ATTACK
 	dbw 24, ENCORE
 	dbw 27, SAFEGUARD
 	dbw 30, CALM_MIND
@@ -1257,7 +1257,6 @@ VenonatEvosAttacks:
 	dbw 15, POISONPOWDER
 	dbw 15, STUN_SPORE
 	dbw 17, PSYBEAM
-	dbw 18, INFESTATION
 	dbw 21, POISON_FANG
 	dbw 21, SLEEP_POWDER
 	dbw 24, LEECH_LIFE
@@ -1285,7 +1284,6 @@ VenomothEvosAttacks:
 	dbw 15, POISONPOWDER
 	dbw 15, STUN_SPORE
 	dbw 17, PSYBEAM
-	dbw 18, INFESTATION
 	dbw 21, SLEEP_POWDER
 	dbw 25, MEGA_DRAIN
 	dbw 30, U_TURN
@@ -1356,7 +1354,7 @@ MeowthEvosAttacks:
 	dbw 18, PAY_DAY
 	dbw 20, SLASH
 	dbw 20, TAUNT
-	dbw 21, FAINT_ATTACK
+	dbw 21, FEINT_ATTACK
 	dbw 33, HYPNOSIS
 	dbw 36, NASTY_PLOT
 	dbw 39, PLAY_ROUGH
@@ -1379,7 +1377,7 @@ PersianEvosAttacks:
 	dbw 15, SCREECH
 	dbw 18, SWIFT
 	dbw 20, SLASH
-	dbw 21, FAINT_ATTACK
+	dbw 21, FEINT_ATTACK
 	dbw 24, TAUNT
 	dbw 28, POWER_GEM
 	dbw 30, U_TURN
@@ -1391,7 +1389,6 @@ PersianEvosAttacks:
 	dbw 44, TAKE_DOWN
 	dbw 46, BODY_SLAM
 	dbw 54, DOUBLE_EDGE
-	dbw 56, GIGA_IMPACT
 	dbw 58, SKULL_BASH
 	dbw 61, NIGHT_SLASH
 	db 0 ; no more level-up moves
@@ -1830,6 +1827,7 @@ VictreebelEvosAttacks:
 	dbw 1, ACID
 	dbw 1, GROWTH
 	dbw 1, VINE_WHIP
+	dbw 1, CLEAR_SMOG
 	dbw 7, WRAP
 	dbw 10, POISONPOWDER
 	dbw 10, SLEEP_POWDER
@@ -2124,6 +2122,7 @@ MagnemiteEvosAttacks:
 	dbw 16, LIGHT_SCREEN
 	dbw 17, SONICBOOM
 	dbw 22, VOLT_SWITCH
+	dbw 24, ELECTRO_BALL
 	dbw 26, SIGNAL_BEAM
 	dbw 28, DISCHARGE
 	dbw 31, FLASH_CANNON
@@ -2145,6 +2144,7 @@ MagnetonEvosAttacks:
 	dbw 16, LIGHT_SCREEN
 	dbw 17, SONICBOOM
 	dbw 22, VOLT_SWITCH
+	dbw 24, ELECTRO_BALL
 	dbw 28, DISCHARGE
 	dbw 30, TRI_ATTACK
 	dbw 33, FLASH_CANNON
@@ -2237,7 +2237,6 @@ DodrioEvosAttacks:
 	dbw 54, HI_JUMP_KICK
 	dbw 54, BRAVE_BIRD
 	dbw 56, DOUBLE_EDGE
-	dbw 58, GIGA_IMPACT
 	dbw 60, SKULL_BASH
 	db 0 ; no more level-up moves
 
@@ -2625,6 +2624,7 @@ VoltorbEvosAttacks:
 	dbw 15, SPARK
 	dbw 15, SONICBOOM
 	dbw 21, SWIFT
+	dbw 22, ELECTRO_BALL
 	dbw 26, SIGNAL_BEAM
 	dbw 27, VOLT_SWITCH
 	dbw 27, DISCHARGE
@@ -2647,6 +2647,7 @@ ElectrodeEvosAttacks:
 	dbw 12, ROLLOUT
 	dbw 15, SPARK
 	dbw 21, SWIFT
+	dbw 22, ELECTRO_BALL
 	dbw 24, TAUNT
 	dbw 27, VOLT_SWITCH
 	dbw 27, DISCHARGE
@@ -2857,14 +2858,13 @@ LickitungEvosAttacks:
 	dbw 43, THRASH
 	dbw 46, SCREECH
 	dbw 52, POWER_WHIP
-	dbw 56, GIGA_IMPACT
 	dbw 58, DOUBLE_EDGE
 	dbw 60, BELLY_DRUM
 	dbw 62, SKULL_BASH
 	db 0 ; no more level-up moves
 
 KoffingEvosAttacks:
-	dbbw EVOLVE_LEVEL, 35, WEEZING_GALARIAN ; only when it knows Fairy Wind (see engine/pokemon/evolve.asm)
+	dbbw EVOLVE_LEVEL, 35, WEEZING_GALARIAN ; only when it knows Strange Steam (see engine/pokemon/evolve.asm)
 	dbbw EVOLVE_LEVEL, 35, WEEZING
 	db 0 ; no more evolutions
 	dbw 1, POISON_GAS
@@ -2873,6 +2873,7 @@ KoffingEvosAttacks:
 	dbw 7, SMOKESCREEN
 	dbw 12, SLUDGE
 	dbw 13, PAIN_SPLIT
+	dbw 15, CLEAR_SMOG
 	dbw 18, VENOSHOCK
 	dbw 22, HAZE
 	dbw 25, GYRO_BALL
@@ -2895,6 +2896,7 @@ WeezingEvosAttacks:
 	dbw 7, SMOKESCREEN
 	dbw 12, SLUDGE
 	dbw 13, PAIN_SPLIT
+	dbw 15, CLEAR_SMOG
 	dbw 18, VENOSHOCK
 	dbw 22, HAZE
 	dbw 24, TAUNT
@@ -3042,7 +3044,6 @@ KangaskhanEvosAttacks:
 	dbw 44, AQUA_TAIL
 	dbw 46, DOUBLE_EDGE
 	dbw 49, REVERSAL
-	dbw 56, GIGA_IMPACT
 	dbw 58, SKULL_BASH
 	db 0 ; no more level-up moves
 
@@ -3077,6 +3078,7 @@ SeadraEvosAttacks:
 	dbw 1, LEER
 	dbw 1, SMOKESCREEN
 	dbw 1, TWISTER
+	dbw 1, CLEAR_SMOG
 	dbw 7, WATER_GUN
 	dbw 10, FOCUS_ENERGY
 	dbw 13, DRAGONBREATH
@@ -3333,9 +3335,11 @@ ElectabuzzEvosAttacks:
 	dbw 1, THUNDERSHOCK
 	dbw 7, LOW_KICK
 	dbw 10, SWIFT
+	dbw 15, SHOCK_WAVE
 	dbw 16, THUNDER_WAVE
 	dbw 19, THUNDERPUNCH
 	dbw 22, LIGHT_SCREEN
+	dbw 22, ELECTRO_BALL
 	dbw 26, SIGNAL_BEAM
 	dbw 28, DISCHARGE
 	dbw 30, VOLT_SWITCH
@@ -3346,7 +3350,6 @@ ElectabuzzEvosAttacks:
 	dbw 45, WILD_CHARGE
 	dbw 49, CLOSE_COMBAT
 	dbw 53, THUNDER
-	dbw 64, GIGA_IMPACT
 	db 0 ; no more level-up moves
 
 MagmarEvosAttacks:
@@ -3356,11 +3359,12 @@ MagmarEvosAttacks:
 	dbw 1, LEER
 	dbw 1, SMOG
 	dbw 7, SMOKESCREEN
-	dbw 12, FAINT_ATTACK
+	dbw 12, FEINT_ATTACK
 	dbw 13, FIRE_SPIN
 	dbw 16, FLAME_WHEEL
 	dbw 16, WILL_O_WISP
 	dbw 19, FIRE_PUNCH
+	dbw 19, CLEAR_SMOG
 	dbw 22, CONFUSE_RAY
 	dbw 24, SCARY_FACE
 	dbw 28, INCINERATE
@@ -3428,10 +3432,8 @@ TaurosEvosAttacks:
 	dbw 40, IRON_HEAD
 	dbw 40, CLOSE_COMBAT
 	dbw 43, DOUBLE_EDGE
-	dbw 44, RAGING_BULL
 	dbw 46, MEGAHORN
 	dbw 49, OUTRAGE
-	dbw 52, GIGA_IMPACT
 	dbw 56, SKULL_BASH
 	db 0 ; no more level-up moves
 
@@ -3772,7 +3774,6 @@ AerodactylEvosAttacks:
 	dbw 49, STONE_EDGE
 	dbw 53, BRAVE_BIRD
 	dbw 60, HEAD_SMASH
-	dbw 61, GIGA_IMPACT
 	dbw 65, SKY_ATTACK
 	db 0 ; no more level-up moves
 
@@ -3804,7 +3805,6 @@ SnorlaxEvosAttacks:
 	dbw 45, DOUBLE_EDGE
 	dbw 46, TAKE_DOWN
 	dbw 48, SLACK_OFF
-	dbw 51, GIGA_IMPACT
 	dbw 56, SKULL_BASH
 	db 0 ; no more level-up moves
 

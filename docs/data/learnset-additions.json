@@ -185,7 +185,7 @@
     "PROTECT": "Protect",
     "MACH_PUNCH": "Mach Punch",
     "SCARY_FACE": "Scary Face",
-    "FAINT_ATTACK": "Feint Attack",
+    "FEINT_ATTACK": "Feint Attack",
     "SWEET_KISS": "Sweet Kiss",
     "BELLY_DRUM": "Belly Drum",
     "SLUDGE_BOMB": "Sludge Bomb",
@@ -258,7 +258,6 @@
     "DRAINING_KISS": "Draining Kiss",
     "PLAY_ROUGH": "Play Rough",
     "SPIRIT_BREAK": "Spirit Break",
-    "FAIRY_WIND": "Fairy Wind",
     "SUCKER_PUNCH": "Sucker Punch",
     "DARK_PULSE": "Dark Pulse",
     "FIRE_FANG": "Fire Fang",
@@ -272,7 +271,6 @@
     "TRIPLE_AXEL": "Triple Axel",
     "ICICLE_CRASH": "Icicle Crash",
     "STRUGGLE_BUG": "Struggle Bug",
-    "INFESTATION": "Infestation",
     "BUG_BUZZ": "Bug Buzz",
     "ACCELROCK": "Accelerock",
     "STONE_EDGE": "Stone Edge",
@@ -318,7 +316,6 @@
     "FLARE_BLITZ": "Flare Blitz",
     "FLASH_CANNON": "Flash Cannon",
     "FOCUS_BLAST": "Focus Blast",
-    "GIGA_IMPACT": "Giga Impact",
     "GUNK_SHOT": "Gunk Shot",
     "GYRO_BALL": "Gyro Ball",
     "HEX": "Hex",
@@ -395,7 +392,6 @@
     "STRANGESTEAM": "Strange Steam",
     "EERIE_SPELL": "Eerie Spell",
     "BANEFUL_BUNKER": "Baneful Bunker",
-    "RAGING_BULL": "Raging Bull",
     "FICKLE_BEAM": "Fickle Beam",
     "STONE_AXE": "Stone Axe",
     "QUIVER_DANCE": "Quiver Dance",
@@ -414,7 +410,6 @@
     "FREEZE_DRY": "Freeze-Dry",
     "BOUNCE": "Bounce",
     "DRAGON_TAIL": "Dragon Tail",
-    "LUMINA_CRASH": "Lumina Crash",
     "TORMENT": "Torment",
     "TAUNT": "Taunt",
     "YAWN": "Yawn",
@@ -642,7 +637,6 @@
       "newly_available": [
         "ANCIENTPOWER",
         "BODY_PRESS",
-        "GIGA_IMPACT",
         "HAMMER_ARM",
         "HEAVY_SLAM",
         "SUCKER_PUNCH"
@@ -655,7 +649,6 @@
       "new_tutor_routes": [
         "ANCIENTPOWER",
         "BODY_PRESS",
-        "GIGA_IMPACT",
         "HAMMER_ARM",
         "HEAVY_SLAM",
         "SUCKER_PUNCH"
@@ -908,7 +901,6 @@
       "name": "Alolan Sandshrew",
       "newly_available": [
         "FALSE_SWIPE",
-        "GIGA_IMPACT",
         "HYPER_BEAM",
         "MUD_SLAP"
       ],
@@ -917,7 +909,6 @@
       ],
       "new_tutor_routes": [
         "FALSE_SWIPE",
-        "GIGA_IMPACT",
         "HYPER_BEAM",
         "MUD_SLAP"
       ],
@@ -1597,8 +1588,7 @@
       "species": "BLISSEY",
       "name": "Blissey",
       "newly_available": [
-        "DRAINING_KISS",
-        "FAIRY_WIND"
+        "DRAINING_KISS"
       ],
       "removed_moves": [
         "ENCORE",
@@ -1606,7 +1596,6 @@
       ],
       "new_tutor_routes": [
         "DRAINING_KISS",
-        "FAIRY_WIND",
         "WISH"
       ],
       "breeding_fallbacks": {}
@@ -1802,7 +1791,6 @@
       "name": "Ceruledge",
       "newly_available": [
         "CUT",
-        "GIGA_IMPACT",
         "OMINOUS_WIND",
         "RAZOR_WIND",
         "SMOKESCREEN",
@@ -1818,7 +1806,6 @@
       ],
       "new_tutor_routes": [
         "CUT",
-        "GIGA_IMPACT",
         "HEX",
         "OMINOUS_WIND",
         "RAZOR_WIND",
@@ -1885,8 +1872,7 @@
       "species": "CHANSEY",
       "name": "Chansey",
       "newly_available": [
-        "DRAINING_KISS",
-        "FAIRY_WIND"
+        "DRAINING_KISS"
       ],
       "removed_moves": [
         "ENCORE",
@@ -1894,7 +1880,6 @@
       ],
       "new_tutor_routes": [
         "DRAINING_KISS",
-        "FAIRY_WIND",
         "WISH"
       ],
       "breeding_fallbacks": {}
@@ -4002,7 +3987,6 @@
         "DRAINING_KISS",
         "DYNAMICPUNCH",
         "FRUSTRATION",
-        "GIGA_IMPACT",
         "GRASS_KNOT",
         "HYPER_VOICE",
         "MEGA_KICK",
@@ -4137,7 +4121,6 @@
         "CALM_MIND",
         "DOUBLE_EDGE",
         "DRAINING_KISS",
-        "FAIRY_WIND",
         "SOFTBOILED",
         "ZAP_CANNON"
       ],
@@ -4154,7 +4137,6 @@
         "CALM_MIND",
         "DOUBLE_EDGE",
         "DRAINING_KISS",
-        "FAIRY_WIND",
         "SOFTBOILED",
         "ZAP_CANNON"
       ],
@@ -4198,7 +4180,7 @@
         "SLASH"
       ],
       "removed_moves": [
-        "FAINT_ATTACK",
+        "FEINT_ATTACK",
         "LOW_SWEEP"
       ],
       "new_tutor_routes": [
@@ -4292,7 +4274,6 @@
         "FIRE_FANG",
         "FISSURE",
         "FRUSTRATION",
-        "GIGA_IMPACT",
         "HEADBUTT",
         "HEAVY_SLAM",
         "HIDDEN_POWER",
@@ -4959,14 +4940,14 @@
       "species": "KANGASKHAN",
       "name": "Kangaskhan",
       "newly_available": [
-        "FAINT_ATTACK",
+        "FEINT_ATTACK",
         "TACKLE"
       ],
       "removed_moves": [
         "IRON_HEAD"
       ],
       "new_tutor_routes": [
-        "FAINT_ATTACK",
+        "FEINT_ATTACK",
         "TACKLE"
       ],
       "breeding_fallbacks": {}
@@ -5831,7 +5812,6 @@
         "DYNAMICPUNCH",
         "ENDURE",
         "FRUSTRATION",
-        "GIGA_IMPACT",
         "GRASS_KNOT",
         "HAIL",
         "HEAL_BELL",
@@ -6002,7 +5982,6 @@
         "FORCE_PALM",
         "FRUSTRATION",
         "FURY_SWIPES",
-        "GIGA_IMPACT",
         "GRASS_KNOT",
         "HIDDEN_POWER",
         "HI_JUMP_KICK",
@@ -7305,7 +7284,6 @@
       "species": "RHYHORN",
       "name": "Rhyhorn",
       "newly_available": [
-        "GIGA_IMPACT",
         "HEAD_SMASH",
         "WILD_CHARGE"
       ],
@@ -7313,7 +7291,6 @@
         "IRON_HEAD"
       ],
       "new_tutor_routes": [
-        "GIGA_IMPACT",
         "HEAD_SMASH",
         "WILD_CHARGE"
       ],
@@ -8114,7 +8091,6 @@
       "species": "STARAVIA",
       "name": "Staravia",
       "newly_available": [
-        "GIGA_IMPACT",
         "GUST",
         "KNOCK_OFF",
         "PECK",
@@ -8127,7 +8103,6 @@
         "HEADBUTT"
       ],
       "new_tutor_routes": [
-        "GIGA_IMPACT",
         "GUST",
         "KNOCK_OFF",
         "PECK",
@@ -8141,7 +8116,6 @@
       "species": "STARLY",
       "name": "Starly",
       "newly_available": [
-        "GIGA_IMPACT",
         "GUST",
         "KNOCK_OFF",
         "PECK"
@@ -8151,7 +8125,6 @@
         "HEADBUTT"
       ],
       "new_tutor_routes": [
-        "GIGA_IMPACT",
         "GUST",
         "KNOCK_OFF",
         "PECK"
@@ -8590,14 +8563,12 @@
       "species": "TOGEPI",
       "name": "Togepi",
       "newly_available": [
-        "FAIRY_WIND",
         "TACKLE"
       ],
       "removed_moves": [
         "ROCK_TOMB"
       ],
       "new_tutor_routes": [
-        "FAIRY_WIND",
         "TACKLE"
       ],
       "breeding_fallbacks": {}

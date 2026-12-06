@@ -442,7 +442,7 @@ BattleAnimCommands::
 	dw BattleAnimCmd_OBP1
 	dw BattleAnimCmd_KeepSprites
 	dw BattleAnimCmd_F5
-	dw BattleAnimCmd_F6
+	dw BattleAnimCmd_ExtObj
 	dw BattleAnimCmd_F7
 	dw BattleAnimCmd_IfParamEqual
 	dw BattleAnimCmd_SetVar
@@ -845,6 +845,12 @@ BattleAnimCmd_IfParamAnd:
 BattleAnimCmd_HiObj:
 ; index (+$100), x, y, param
 	ld a, 1
+	ld [wBattleObjectTempIDHi], a
+	jr BattleAnimCmd_Obj_common
+
+BattleAnimCmd_ExtObj:
+; index high, index low, x, y, param
+	call GetBattleAnimByte
 	ld [wBattleObjectTempIDHi], a
 	jr BattleAnimCmd_Obj_common
 
@@ -1521,9 +1527,6 @@ DefaultAnimObjGreenPalette:
 	RGB 12, 25, 01
 	RGB 05, 14, 00
 	RGB 00, 00, 00
-
-BattleAnimCmd_F6:
-	ret
 
 BattleAnimCmd_F7:
 	ret

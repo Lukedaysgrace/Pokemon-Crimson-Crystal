@@ -77,6 +77,7 @@ export interface GameData {
   layout: Layout;
   species: Species[];
   moves: Move[];
+  retiredMoves?: number[];
   items: Item[];
   abilities: Entry[];
   types: Entry[];

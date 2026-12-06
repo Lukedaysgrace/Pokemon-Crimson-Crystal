@@ -1,0 +1,56 @@
+- name: Clear Smog damages and resets only the target through evasion
+  player: {species: WEEZING, level: 50, moves: [CLEAR_SMOG], stages: {satk: 1, acc: -6}}
+  enemy: {species: MEW, level: 65, moves: [SPLASH], stages: {atk: 2, def: -1, eva: 6}}
+  rng: forced_high
+  assert:
+    - "enemy.hp < enemy.start_hp"
+    - "enemy.stat_levels == [7, 7, 7, 7, 7, 7, 7]"
+    - "player.stat_levels == player.start_stat_levels"
+
+- name: Clear Smog leaves the target's stages behind Substitute
+  player: {species: WEEZING, level: 50, moves: [SPLASH, CLEAR_SMOG]}
+  enemy: {species: MEW, level: 65, moves: [SUBSTITUTE], stages: {def: 2}}
+  move_script: [1, 2]
+  rng: forced_low
+  turns: 2
+  assert:
+    - "enemy.stat_levels[1] == 9"
+    - "player.pp[1] == player.start_pp[1] - 1"
+
+- name: Electro Ball at equal Speed
+  id: electro_ball_equal_speed
+  player: {species: MEW, level: 50, ability: FRISK, moves: [ELECTRO_BALL]}
+  enemy: {species: MEW, level: 50, ability: FRISK, moves: [SPLASH]}
+  rng: forced_low
+  assert:
+    - "enemy.hp < enemy.start_hp"
+
+- name: Electro Ball gains power from Speed boosts
+  player: {species: MEW, level: 50, ability: FRISK, moves: [ELECTRO_BALL], stages: {spd: 6}}
+  enemy: {species: MEW, level: 50, ability: FRISK, moves: [SPLASH]}
+  rng: forced_low
+  assert:
+    - "enemy.start_hp - enemy.hp > result('electro_ball_equal_speed')['enemy']['damage'] * 2"
+
+- name: Rock Wrecker lands and forces a recharge turn
+  player: {species: RHYPERIOR, level: 61, moves: [ROCK_WRECKER]}
+  enemy: {species: SNORLAX, level: 75, moves: [SPLASH]}
+  rng: forced_low
+  turns: 2
+  assert:
+    - "enemy.hp < enemy.start_hp"
+    - "player.pp[0] == player.start_pp[0] - 1"
+
+- name: Shock Wave hits through accuracy and evasion changes
+  player: {species: AMPHAROS, level: 50, moves: [SHOCK_WAVE], stages: {acc: -6}}
+  enemy: {species: MEW, level: 65, moves: [SPLASH], stages: {eva: 6}}
+  rng: forced_high
+  assert:
+    - "enemy.hp < enemy.start_hp"
+
+- name: Restored Fairy Wind lands as a damaging move
+  player: {species: CLEFAIRY, level: 50, moves: [FAIRY_WIND]}
+  enemy: {species: MEW, level: 65, moves: [SPLASH]}
+  rng: forced_low
+  assert:
+    - "enemy.hp < enemy.start_hp"

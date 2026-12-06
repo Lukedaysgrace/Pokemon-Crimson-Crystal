@@ -407,20 +407,20 @@ EvolveAfterBattle_MasterLoop:
 	cp LOW(WEEZING_GALARIAN)
 	jr nz, .check_ursaring
 	push hl
-	ld hl, FAIRY_WIND
+	ld hl, STRANGESTEAM
 	call GetMoveIDFromIndex
 	ld c, a
 	ld hl, wTempMonMoves
 	ld b, NUM_MOVES
-.fairy_wind_loop
+.check_strange_steam
 	ld a, [hli]
 	cp c
-	jr z, .fairy_wind_found
+	jr z, .knows_strange_steam
 	dec b
-	jr nz, .fairy_wind_loop
+	jr nz, .check_strange_steam
 	pop hl
 	jp .skip_evolution_species
-.fairy_wind_found
+.knows_strange_steam
 	pop hl
 	jp .proceed
 

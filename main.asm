@@ -351,6 +351,15 @@ INCLUDE "engine/events/halloffame.asm"
 INCLUDE "gfx/battle_anims2.asm"
 
 
+SECTION "Coral Move Graphics", ROMX
+
+AnimObjCoral_LIGHTNING: INCBIN "gfx/battle_anims/coral_lightning.lz.bin"
+AnimObjCoral_ROCKS: INCBIN "gfx/battle_anims/coral_rocks.lz.bin"
+AnimObjCoral_HUGE_ROCK: INCBIN "gfx/battle_anims/coral_huge_rock.lz.bin"
+AnimObjCoral_WIND_BG: INCBIN "gfx/battle_anims/coral_wind_bg.lz.bin"
+AnimObjCoral_STARS: INCBIN "gfx/battle_anims/coral_stars.lz.bin"
+AnimObjCoral_HIT_2: INCBIN "gfx/battle_anims/coral_hit2.lz.bin"
+
 SECTION "Crystal Features 2", ROMX
 
 INCLUDE "engine/events/kurt.asm"
@@ -543,6 +552,10 @@ SECTION "Move Animations 7", ROMX
 
 INCLUDE "data/moves/animations7.asm"
 
+SECTION "Coral Move Animations", ROMX
+
+INCLUDE "data/moves/animations_coral.asm"
+
 SECTION "Move Descriptions", ROMX
 
 INCLUDE "data/moves/descriptions.asm"
@@ -567,9 +580,12 @@ INCLUDE "engine/battle_anims/functions.asm"
 INCLUDE "engine/battle_anims/helpers.asm"
 
 
-SECTION "Battle Anim Data", ROMX
+SECTION "Battle Animation Frames", ROMX
 
 INCLUDE "data/battle_anims/framesets.asm"
+INCLUDE "engine/battle_anims/frame_readers.asm"
+
+SECTION "Battle Anim Data", ROMX
 INCLUDE "data/battle_anims/oam.asm"
 INCLUDE "engine/battle_anims/data_readers.asm"
 

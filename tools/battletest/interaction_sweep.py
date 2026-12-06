@@ -34,6 +34,7 @@ def generate_interaction_tests(count=128, constants=None, seed=0xC11A0, extended
     if last_move is None:
         raise RuntimeError("NUM_ATTACKS was not parsed from move constants")
     moves = [con.moves_by_index[index] for index in range(1, last_move + 1)]
+    moves = [name for name in moves if not name.startswith("RETIRED_")]
     abilities = [
         name
         for index, name in sorted(con.abilities_by_id.items())

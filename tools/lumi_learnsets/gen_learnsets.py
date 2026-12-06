@@ -234,7 +234,7 @@ MOVE_MAP = {
     "curse": "CURSE", "flail": "FLAIL", "conversion2": "CONVERSION2",
     "aeroblast": "AEROBLAST", "cottonspore": "COTTON_SPORE", "reversal": "REVERSAL",
     "spite": "SPITE", "powdersnow": "POWDER_SNOW", "protect": "PROTECT",
-    "machpunch": "MACH_PUNCH", "scaryface": "SCARY_FACE", "feintattack": "FAINT_ATTACK",
+    "machpunch": "MACH_PUNCH", "scaryface": "SCARY_FACE", "feintattack": "FEINT_ATTACK",
     "sweetkiss": "SWEET_KISS", "bellydrum": "BELLY_DRUM", "sludgebomb": "SLUDGE_BOMB",
     "mudslap": "MUD_SLAP", "octazooka": "OCTAZOOKA", "spikes": "SPIKES",
     "zapcannon": "ZAP_CANNON", "foresight": "FORESIGHT", "destinybond": "DESTINY_BOND",

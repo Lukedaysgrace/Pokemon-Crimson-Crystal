@@ -1,0 +1,72 @@
+# KINESIS: 80 BP special Psychic move that hits whichever of the target's
+# Defense or SPCL.DEF is currently lower (stat stages included; a tie stays
+# on SPCL.DEF). Paired battles compare damage under a fixed RNG.
+# SNORLAX: Defense (65) < SPCL.DEF (110). STEELIX: Defense (200) > SPCL.DEF (65).
+- name: Psyshock control vs Snorlax (hits Defense)
+  id: psyshock_snorlax
+  player: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [PSYSHOCK]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Psychic control vs Snorlax (hits SPCL.DEF)
+  id: psychic_snorlax
+  player: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [PSYCHIC_M]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Kinesis hits Snorlax's lower Defense, exactly like Psyshock
+  id: kinesis_snorlax
+  player: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [KINESIS]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp == result('psyshock_snorlax')['enemy']['damage']"
+    - "enemy.start_hp - enemy.hp > result('psychic_snorlax')['enemy']['damage']"
+    - "enemy.stat_levels == enemy.start_stat_levels"
+    - "player.stat_levels == player.start_stat_levels"
+- name: Kinesis switches to SPCL.DEF once Snorlax's Defense is raised above it (+2)
+  id: kinesis_snorlax_def2
+  player: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [KINESIS]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, moves: [SPLASH], stages: {def: 2}}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp < result('kinesis_snorlax')['enemy']['damage']"
+- name: Kinesis ignores any further Defense boosts once it is on SPCL.DEF (+6)
+  player: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [KINESIS]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, moves: [SPLASH], stages: {def: 6}}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp == result('kinesis_snorlax_def2')['enemy']['damage']"
+- name: Psyshock control vs Steelix (hits Defense)
+  id: psyshock_steelix
+  player: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [PSYSHOCK]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: STEELIX, level: 100, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Kinesis hits Steelix's lower SPCL.DEF, not its Defense
+  player: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [KINESIS]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: STEELIX, level: 100, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp > result('psyshock_steelix')['enemy']['damage']"
+- name: Enemy Psyshock control vs the player's Snorlax
+  id: enemy_psyshock
+  player: {species: SNORLAX, level: 100, moves: [SPLASH]}
+  player2: {species: KADABRA, level: 50, moves: [SPLASH]}
+  enemy: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [PSYSHOCK]}
+  rng: forced_high
+  assert: ["player.hp < player.start_hp"]
+- name: Enemy Kinesis also picks the player's lower Defense
+  player: {species: SNORLAX, level: 100, moves: [SPLASH]}
+  player2: {species: KADABRA, level: 50, moves: [SPLASH]}
+  enemy: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [KINESIS]}
+  rng: forced_high
+  assert:
+    - "player.start_hp - player.hp == result('enemy_psyshock')['player']['damage']"

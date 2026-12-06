@@ -223,7 +223,7 @@ BattleAnimations::
 	banim BattleAnim_Protect_PC3 ; PROTECT (was BattleAnim_Protect)
 	banim BattleAnim_MachPunch_PC3 ; MACH_PUNCH (was BattleAnim_MachPunch)
 	banim BattleAnim_ScaryFace_PC4 ; SCARY_FACE (was BattleAnim_ScaryFace)
-	banim BattleAnim_FeintAttack_PC3 ; FAINT_ATTACK (was BattleAnim_FaintAttack)
+	banim BattleAnim_FeintAttack_PC3 ; FEINT_ATTACK (was BattleAnim_FaintAttack)
 	banim BattleAnim_SweetKiss_PC3 ; SWEET_KISS (was BattleAnim_SweetKiss)
 	banim BattleAnim_BellyDrum_PC3 ; BELLY_DRUM (was BattleAnim_BellyDrum)
 	banim BattleAnim_SludgeBomb_PC4 ; SLUDGE_BOMB (was BattleAnim_SludgeBomb)
@@ -310,7 +310,7 @@ BattleAnimations::
 	banim BattleAnim_TripleAxel
 	banim BattleAnim_IcicleCrash_PC3 ; ICICLE_CRASH (was BattleAnim_IcicleCrash)
 	banim BattleAnim_StruggleBug
-	banim BattleAnim_Infestation_Creative
+	banim BattleAnim_0 ; RETIRED_INFESTATION
 	banim BattleAnim_BugBuzz_SourApple
 	banim BattleAnim_Accelrock
 	banim BattleAnim_StoneEdge_PC3 ; STONE_EDGE (was BattleAnim_StoneEdge)
@@ -356,7 +356,7 @@ BattleAnimations::
 	banim BattleAnim_FlareBlitz_PC3 ; FLARE_BLITZ (was BattleAnim_FlareBlitz)
 	banim BattleAnim_FlashCannon ; FLASH_CANNON
 	banim BattleAnim_FocusBlast_PC3 ; FOCUS_BLAST (was BattleAnim_FocusBlast)
-	banim BattleAnim_GigaImpact_PC3 ; GIGA_IMPACT (was BattleAnim_GigaImpact)
+	banim BattleAnim_0 ; RETIRED_GIGA_IMPACT
 	banim BattleAnim_GunkShot_PC3 ; GUNK_SHOT (was BattleAnim_GunkShot)
 	banim BattleAnim_GyroBall ; GYRO_BALL
 	banim BattleAnim_Hex_PC3 ; HEX (was BattleAnim_Hex)
@@ -428,12 +428,12 @@ BattleAnimations::
 	banim BattleAnim_DragonDarts_CC ; DRAGON_DARTS
 	banim BattleAnim_AppleAcid_Creative ; APPLE_ACID
 	banim BattleAnim_GravApple_Creative ; GRAV_APPLE
-	banim BattleAnim_PsyshieldBash_CC ; PSYSHIELD
+	banim BattleAnim_PsyshieldBash_Coral ; PSYSHIELD
 	banim BattleAnim_RagingFury_CC ; RAGING_FURY
 	banim BattleAnim_StrangeSteam_CC ; STRANGESTEAM
 	banim BattleAnim_EerieSpell_CC ; EERIE_SPELL
 	banim BattleAnim_BanefulBunker_CC ; BANEFUL_BUNKER
-	banim BattleAnim_RagingBull_CC ; RAGING_BULL
+	banim BattleAnim_0 ; RETIRED_RAGING_BULL
 	banim BattleAnim_FickleBeam_CC ; FICKLE_BEAM
 	banim BattleAnim_StoneAxe_CC ; STONE_AXE
 	banim BattleAnim_QuiverDance_Creative ; QUIVER_DANCE
@@ -452,7 +452,7 @@ BattleAnimations::
 	banim BattleAnim_FreezeDry_CC ; FREEZE_DRY
 	banim BattleAnim_Bounce_CC ; BOUNCE
 	banim BattleAnim_DragonTail_CC ; DRAGON_TAIL
-	banim BattleAnim_LuminaCrash_CC ; LUMINA_CRASH
+	banim BattleAnim_0 ; RETIRED_LUMINA_CRASH
 	banim BattleAnim_Torment_PO ; TORMENT (ported from pokeorange)
 	banim BattleAnim_Taunt_PO ; TAUNT (ported from pokeorange)
 	banim BattleAnim_Yawn_PO ; YAWN (ported from pokeorange)
@@ -483,10 +483,14 @@ BattleAnimations::
 	banim BattleAnim_HeavySlam ; HEAVY_SLAM
 	banim BattleAnim_TwinBeam_PC ; TWIN_BEAM
 	banim BattleAnim_Detect ; KINGS_SHIELD
-	banim BattleAnim_FirePunch_PC4 ; FIRE_LASH
+	banim BattleAnim_0 ; RETIRED_FIRE_LASH
 	banim BattleAnim_Poltergeist ; POLTERGEIST
 	banim BattleAnim_SpiritBreak ; PSYCHIC_FANGS
 	banim BattleAnim_JetPunch ; JET_PUNCH
+	banim BattleAnim_ClearSmog_Coral ; CLEAR_SMOG
+	banim BattleAnim_ElectroBall_Coral ; ELECTRO_BALL
+	banim BattleAnim_RockWrecker_Coral ; ROCK_WRECKER
+	banim BattleAnim_ShockWave_Coral ; SHOCK_WAVE
 	banim BattleAnim_SweetScent2
 	banim BattleAnim_StatUp
 	banim BattleAnim_StatDown
@@ -692,32 +696,6 @@ BattleAnim_SpiritBreak:
 	anim_wait 8
 	anim_sound 0, 1, SFX_COMET_PUNCH
 	anim_obj ANIM_OBJ_00, 136, 52, $18
-	anim_wait 16
-	anim_ret
-
-BattleAnim_FairyWind:
-; Sparkling gust like Gust but with fairy shimmer
-; (the shimmer used to be ANIM_OBJ_MOONLIGHT, which is the slanted solid
-; beam segment from Moonlight - it drew a yellow slab next to the target.
-; Use the Dazzling Gleam sparkles, tinted pink, instead.)
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BRIGHT_PINK
-	anim_3gfx ANIM_GFX_WIND, ANIM_GFX_SPEED, ANIM_GFX_SHINE
-	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
-.loop
-	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_GUST, 136, 72, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_DAZZLE, 136, 56, $0
-	anim_obj ANIM_OBJ_DAZZLE, 136, 56, $10
-	anim_obj ANIM_OBJ_DAZZLE, 136, 56, $20
-	anim_obj ANIM_OBJ_DAZZLE, 136, 56, $30
-	anim_wait 4
-	anim_loop 8, .loop
-	anim_sound 0, 1, SFX_SPARK
-	anim_obj ANIM_OBJ_GLIMMER, 136, 56, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_GLIMMER, 128, 48, $18
 	anim_wait 16
 	anim_ret
 
@@ -3418,21 +3396,6 @@ BattleAnim_SkullBash:
 	anim_wait 8
 	anim_loop 3, .loop
 	anim_call BattleAnim_ShowMon_0
-	anim_ret
-
-BattleAnim_Kinesis:
-	anim_2gfx ANIM_GFX_MISC, ANIM_GFX_NOISE
-	anim_bgeffect ANIM_BG_06, $0, $2, $0
-	anim_obj ANIM_OBJ_KINESIS, 80, 76, $0
-	anim_wait 32
-.loop
-	anim_sound 0, 0, SFX_KINESIS
-	anim_obj ANIM_OBJ_4B, 64, 88, $0
-	anim_wait 32
-	anim_loop 3, .loop
-	anim_wait 32
-	anim_sound 0, 0, SFX_KINESIS_2
-	anim_wait 32
 	anim_ret
 
 BattleAnim_Peck:
@@ -6526,5 +6489,31 @@ BattleAnim_CloseCombat:
 	anim_obj ANIM_OBJ_05, 128, 52, $0
 	anim_wait 8
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 16
+	anim_ret
+
+BattleAnim_FairyWind:
+; Sparkling gust like Gust but with fairy shimmer
+; (the shimmer used to be ANIM_OBJ_MOONLIGHT, which is the slanted solid
+; beam segment from Moonlight - it drew a yellow slab next to the target.
+; Use the Dazzling Gleam sparkles, tinted pink, instead.)
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BRIGHT_PINK
+	anim_3gfx ANIM_GFX_WIND, ANIM_GFX_SPEED, ANIM_GFX_SHINE
+	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
+.loop
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, 136, 72, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_DAZZLE, 136, 56, $0
+	anim_obj ANIM_OBJ_DAZZLE, 136, 56, $10
+	anim_obj ANIM_OBJ_DAZZLE, 136, 56, $20
+	anim_obj ANIM_OBJ_DAZZLE, 136, 56, $30
+	anim_wait 4
+	anim_loop 8, .loop
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_GLIMMER, 136, 56, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_GLIMMER, 128, 48, $18
 	anim_wait 16
 	anim_ret

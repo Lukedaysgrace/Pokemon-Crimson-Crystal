@@ -1,15 +1,4 @@
-# Behavioral checks for Fire Lash, Poltergeist, Psychic Fangs and Jet Punch.
-- name: Fire Lash damages and drops Defense
-  player: {species: MEW, level: 70, ability: FRISK, moves: [FIRE_LASH]}
-  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
-  enemy: {species: SNORLAX, level: 100, ability: FRISK, moves: [SPLASH]}
-  rng: seeded
-  rng_value: 0x20
-  turns: 1
-  snapshot: true
-  assert:
-    - "enemy.hp < enemy.start_hp"
-    - "enemy.stat_levels[1] == 6"
+# Behavioral checks for Poltergeist, Psychic Fangs and Jet Punch.
 - name: Poltergeist hits without a held item (doubled, like Acrobatics)
   player: {species: MEW, level: 70, ability: FRISK, moves: [POLTERGEIST]}
   player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
