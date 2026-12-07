@@ -777,6 +777,7 @@ LoadPlayerData:
 	call CopyBytes
 	call CloseSRAM
 	farcall NormalizeRetiredBerryInventories
+	call ClearRetiredSpecialPhoneCall
 	ld a, BANK(sBattleTowerChallengeState)
 	call GetSRAMBank
 	ld a, [sBattleTowerChallengeState]
@@ -892,6 +893,14 @@ LoadBackupPlayerData:
 	call CopyBytes
 	call CloseSRAM
 	farcall NormalizeRetiredBerryInventories
+
+ClearRetiredSpecialPhoneCall:
+	ld a, [wSpecialPhoneCallID]
+	cp RETIRED_SPECIALCALL_EXP_RELAY
+	ret nz
+	xor a ; SPECIALCALL_NONE
+	ld [wSpecialPhoneCallID], a
+	ld [wSpecialPhoneCallID + 1], a
 	ret
 
 LoadBackupPokemonData:

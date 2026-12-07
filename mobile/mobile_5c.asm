@@ -251,7 +251,7 @@ CheckBTMonMovesForErrors:
 	jr nz, .loop
 	ret
 
-Function170cc6:
+LoadMobilePichuGFX::
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wDecompressScratch)
@@ -270,7 +270,7 @@ Function170cc6:
 	ld hl, ElectroBallMobileGFX
 	ld de, wDecompressScratch
 	call Decompress
-	ld de, wBGPals1
+	ld de, wDecompressScratch
 	ld hl, vTiles0
 	lb bc, BANK(wDecompressScratch), 83
 	call Get2bpp

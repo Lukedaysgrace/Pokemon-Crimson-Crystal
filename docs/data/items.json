@@ -11333,23 +11333,6 @@
       "notes": ""
     },
     {
-      "const": "EXP_RELAY",
-      "name": "Exp Relay",
-      "category": "Key item",
-      "sources": [
-        {
-          "location": "Elms Lab",
-          "method": "Gift / reward",
-          "details": "Speak to Professor Elm in his New Bark Town lab after earning six total badges in any order; he calls to invite you back.",
-          "source": "maps/ElmsLab.asm",
-          "line": 617
-        }
-      ],
-      "description": "Transfers all Stat EXP to a Pok\u00e9mon.",
-      "availability": "World sources",
-      "notes": "Professor Elm calls after six total badges, regardless of order. Speak to him at his New Bark Town lab for this one-time gift. Reusable outside battle. Choose a donor and a different non-Egg recipient, then confirm. All five Gen 2 Stat EXP values are added to the recipient (each capped at 65,535); all five donor values become zero. Both Pok\u00e9mon\u2019s stats are recalculated. Regular EXP, levels, DVs, moves, abilities, items and happiness stay unchanged. Current HP stays unchanged unless it exceeds the new maximum; fainted Pok\u00e9mon stay fainted."
-    },
-    {
       "const": "GOOD_ROD",
       "name": "Good Rod",
       "category": "Key item",

@@ -266,16 +266,12 @@ ItemEffects:
 	dw NoEffect ; retired $012d
 	dw NoEffect ; CUSTAP_BERRY
 	dw NoEffect ; SALAC_BERRY
-	dw ExpRelayEffect ; EXP_RELAY
+	dw NoEffect ; retired $0130
 	dw EvoStoneEffect ; DUBIOUS_DISC
 	dw ShucksSpecialEffect
 	dw ShucksReserveEffect
 	dw NoEffect ; STOUT_CHARM
 	dw CardCaseEffect ; CARD_CASE
-
-ExpRelayEffect:
-	farcall ExpRelayCore
-	ret
 
 PokeBallEffect:
 	ld a, [wBattleMode]

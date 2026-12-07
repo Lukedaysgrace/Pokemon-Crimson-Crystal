@@ -12,6 +12,11 @@ SelectMonFromParty:
 	ret
 
 SelectTradeOrDayCareMon:
+	call OpenPartyMenuForSelection
+	call PartyMenuSelect
+	jp ReturnToMapWithSpeechTextbox
+
+OpenPartyMenuForSelection:
 	ld a, b
 	ld [wPartyMenuActionText], a
 	call DisableSpriteUpdates
@@ -21,10 +26,7 @@ SelectTradeOrDayCareMon:
 	ld b, SCGB_PARTY_MENU
 	call GetSGBLayout
 	call SetPalettes
-	call DelayFrame
-	call PartyMenuSelect
-	call ReturnToMapWithSpeechTextbox
-	ret
+	jp DelayFrame
 
 InitPartyMenuLayout:
 	call LoadPartyMenuGFX

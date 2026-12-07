@@ -78,6 +78,7 @@ NormalizeRetiredBerryInventories::
 NormalizeLoadedRetiredItems::
 ; Called after the saved conversion table and Pokemon data are loaded.
 ; Boxed indexes use GetItemIDFromIndex on decode and normalize there.
+	farcall NormalizeLoadedKeyItems
 	ld hl, wPartyMon1Item
 	ld de, PARTYMON_STRUCT_LENGTH
 	ld b, PARTY_LENGTH
@@ -100,6 +101,40 @@ NormalizeLoadedRetiredItems::
 	dec b
 	jr nz, .held
 	ret
+
+PUSHS
+SECTION "Saved Key Item Cleanup", ROMX
+
+NormalizeLoadedKeyItems:
+; The old Exp. Relay was stored as a runtime ID in the Key Items pocket.
+	ld a, [wNumKeyItems]
+	and a
+	ret z
+	cp MAX_KEY_ITEMS + 1
+	ret nc
+	ld b, a
+	ld hl, wKeyItems
+.next_key
+	ld a, [hli]
+	cp -1
+	ret z
+	push hl
+	call GetItemIndexFromID
+	ld a, h
+	or l
+	pop hl
+	jr z, .remove_key
+	dec b
+	jr nz, .next_key
+	ret
+.remove_key
+	ld a, [wNumKeyItems]
+	sub b
+	ld [wCurItemQuantity], a
+	farcall TossKeyItem
+	jr NormalizeLoadedKeyItems
+
+POPS
 
 GetCurItemIndexBC:
 	push hl

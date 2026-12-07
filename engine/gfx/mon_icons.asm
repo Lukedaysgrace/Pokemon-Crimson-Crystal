@@ -598,7 +598,7 @@ GetIconPointer:
 	ld hl, EggIcon
 	ret
 
-GetMenuIconPointer:
+GetMenuIconPointer::
 ; a = species id (or EGG)
 ; Output: b = bank, hl = address of menu icon gfx
 ; MenuIconPointers lives in its own bank, so read it with far accessors.

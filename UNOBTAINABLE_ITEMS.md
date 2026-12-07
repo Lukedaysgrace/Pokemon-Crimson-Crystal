@@ -8,7 +8,6 @@ These implemented items currently have no player acquisition route:
 | CLEAR_AMULET | Clear Amulet |
 | COVERT_CLOAK | Covert Cloak |
 | ELEMENTAL_SPHERE | Elemental Sphere (Route 19 bird islands removed; slot kept for reuse) |
-| EXP_RELAY | EXP RELAY (reusable Key Item; acquisition intentionally undecided) |
 | METRONOME_ITEM | Metronome |
 | PUNCHING_GLOVE | Punching Glove |
 

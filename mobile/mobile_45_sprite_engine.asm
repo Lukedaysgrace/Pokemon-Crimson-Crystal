@@ -515,7 +515,7 @@ Function116294:
 	ret
 
 Function1162cb:
-	farcall Function170cc6
+	farcall LoadMobilePichuGFX
 	ld a, [$c319]
 	inc a
 	ld [$c319], a
@@ -523,7 +523,7 @@ Function1162cb:
 	push af
 	ld a, $5
 	ldh [rSVBK], a
-	ld hl, Palette_11730e
+	ld hl, MobilePichuOBPals
 	ld de, wOBPals1 + 2 palettes
 	ld bc, 6 palettes
 	call CopyBytes
@@ -542,7 +542,7 @@ Function1162f2:
 	sla a
 	ld c, a
 	ld b, 0
-	ld hl, Unknown_1168c5
+	ld hl, MobilePichuOAMFrames
 	add hl, bc
 	ld a, [hli]
 	ld e, a
@@ -559,31 +559,13 @@ Function1162f2:
 	ld a, [hli]
 	sub e
 	ld de, wVirtualOAMSprite09
-.asm_116321
-	push af
-	ld a, [hli]
-	add b
-	ld [de], a ; y
-	inc de
-	ld a, [hli]
-	add c
-	ld [de], a ; x
-	inc de
-	ld a, [hli]
-	ld [de], a ; tile id
-	inc de
-	ld a, [hli]
-	ld [de], a ; attributes
-	inc de
-	pop af
-	dec a
-	jr nz, .asm_116321
+	call DrawMobilePichuOAM
 	call Function116468
 	ld a, [wc3f5]
 	sla a
 	ld c, a
 	ld b, 0
-	ld hl, Unknown_1168c5
+	ld hl, MobilePichuOAMFrames
 	add hl, bc
 	ld a, [hli]
 	ld e, a
@@ -600,7 +582,9 @@ Function1162f2:
 	ld a, [hli]
 	sub e
 	ld de, wVirtualOAMSprite00
-.asm_11635a
+
+DrawMobilePichuOAM:
+.loop
 	push af
 	ld a, [hli]
 	add b
@@ -618,8 +602,23 @@ Function1162f2:
 	inc de
 	pop af
 	dec a
-	jr nz, .asm_11635a
+	jr nz, .loop
 	ret
+
+DrawMobilePichuFrame::
+; a = frame, b/c = OAM y/x origin, de = output OAM pointer.
+	push bc
+	add a
+	ld l, a
+	ld h, 0
+	ld bc, MobilePichuOAMFrames
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop bc
+	ld a, [hli]
+	jr DrawMobilePichuOAM
 
 Function11636e:
 	ldh a, [rSVBK]
