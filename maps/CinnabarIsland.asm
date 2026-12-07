@@ -259,19 +259,18 @@ CinnabarIsland_MapEvents:
 
 	db 2 ; warp events
 	warp_event 11, 11, CINNABAR_POKECENTER_1F, 1
-	warp_event  8,  5, CINNABAR_GYM, 1 ; Blaine's gym, inside the volcano
+	warp_event 15,  5, CINNABAR_GYM, 1 ; Blaine's gym, through the volcano's cave mouth
 
 	db 0 ; coord events
 
-	db 4 ; bg events
+	db 3 ; bg events
 	bg_event 12, 11, BGEVENT_READ, CinnabarIslandPokecenterSign
-	bg_event  9, 11, BGEVENT_READ, CinnabarIslandGymSign
 	bg_event  7,  7, BGEVENT_READ, CinnabarIslandSign
-	bg_event  9,  1, BGEVENT_ITEM, CinnabarIslandHiddenRareCandy
+	bg_event 11,  1, BGEVENT_ITEM, CinnabarIslandHiddenRareCandy
 
 	db 2 ; object events
 	object_event  9,  6, SPRITE_BLUE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlue, EVENT_BLUE_IN_CINNABAR
-	object_event  9,  6, SPRITE_BLUE_CLOAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlueCloakScript, EVENT_BLUE_CLOAK_IN_CINNABAR
+	object_event 16, 14, SPRITE_BLUE_CLOAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlueCloakScript, EVENT_BLUE_CLOAK_IN_CINNABAR
 
 CinnabarIslandBlueNeedBadgesText:
 	text "Defeat the other"
