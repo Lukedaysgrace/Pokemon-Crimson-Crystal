@@ -435,8 +435,6 @@ PortraitTexts:
 	db PORTRAIT_BLUE
 	dba CinnabarIslandBlueText
 	db PORTRAIT_BLUE
-	dba CinnabarIslandGymSignText
-	db 0
 	dba CinnabarIslandSignText
 	db 0
 ; DanceTheatre
@@ -768,12 +766,6 @@ PortraitTexts:
 	db PORTRAIT_ELM
 	dba ElmDirectionsText3
 	db PORTRAIT_ELM
-	dba ElmExpRelayExplainText
-	db PORTRAIT_ELM
-	dba ElmExpRelayGiftText
-	db PORTRAIT_ELM
-	dba ElmExpRelayReminderText
-	db PORTRAIT_ELM
 	dba ElmGiveAbilityCapText1
 	db PORTRAIT_ELM
 	dba ElmGiveAbilityCapText2
@@ -960,6 +952,8 @@ PortraitTexts:
 	db 0
 	dba GoldenrodPokecenter1FLassText
 	db 0
+	dba GoldenrodPokecenter1FOfficeVisitorText
+	db 0
 	dba GoldenrodPokecenter1FPlayerGaveAwayTheEonMailText
 	db 0
 	dba GoldenrodPokecenter1FPokefanFAnotherTimeThenText
@@ -971,6 +965,14 @@ PortraitTexts:
 	dba GoldenrodPokecenter1FPokefanFThisIsForYouText
 	db 0
 	dba GoldenrodPokecenter1FPokefanFTooBadText
+	db 0
+	dba GoldenrodPokecenter1FRelayAttendantText
+	db 0
+	dba GoldenrodPokecenter1FRelayTerminal.UseRelayText
+	db 0
+	dba GoldenrodPokecenter1FRelayVisitorText
+	db 0
+	dba GoldenrodPokecenter1FWaitingTrainerText
 	db 0
 ; GoldenrodUndergroundSwitchRoomEntrances
 	dba BurglarDuncanAfterBattleText

@@ -18,246 +18,97 @@ PokecomCenterAdminOfficeMobileScientist3Script:
 	jumptextfaceplayer PokecomCenterAdminOfficeMobileScientist3Text
 
 PokecomCenterAdminOfficeMobileComputer1:
-	opentext
-	writetext PokecomCenterAdminOfficeMobileComputer1Text
-	waitbutton
-.loop:
-	reloadmappart
-	loadmenu .Computer1MenuHeader
-	verticalmenu
-	closewindow
-	ifequal 1, .PokeComClub
-	ifequal 2, .MobileCenter
-	sjump .Quit
-
-.PokeComClub:
-	opentext
-	writetext PokecomCenterAdminOfficeMobileComputer1Text_PokeComClub
-	waitbutton
-	sjump .loop
-
-.MobileCenter:
-	opentext
-	writetext PokecomCenterAdminOfficeMobileComputer1Text_MobileCenter
-	waitbutton
-	sjump .loop
-
-.Quit:
-	closetext
-	end
-
-.Computer1MenuHeader:
-	db MENU_BACKUP_TILES ; flags
-	menu_coords 0, 0, 15, 8
-	dw .MenuData
-	db 1 ; default option
-
-.MenuData:
-	db STATICMENU_CURSOR ; flags
-	db 3 ; items
-	db "#　つうしん　クラブ@" ; # COM CLUB
-	db "モバイルセンター@" ; MOBILE CENTER
-	db "やめる@" ; QUIT
+	jumptext PokecomCenterAdminOfficeMobileTrainingNotes
 
 PokecomCenterAdminOfficeMobileComputer2:
-	opentext
-	writetext PokecomCenterAdminOfficeMobileComputer2Text
-	waitbutton
-.loop:
-	reloadmappart
-	loadmenu .Computer2MenuHeader
-	verticalmenu
-	closewindow
-	ifequal 1, .UsePhone
-	ifequal 2, .DontUsePhone
-	sjump .Quit
-
-.UsePhone:
-	opentext
-	writetext PokecomCenterAdminOfficeMobileComputer2Text_UsePhone
-	waitbutton
-	sjump .loop
-
-.DontUsePhone:
-	opentext
-	writetext PokecomCenterAdminOfficeMobileComputer2Text_DontUsePhone
-	waitbutton
-	sjump .loop
-
-.Quit:
-	closetext
-	end
-
-.Computer2MenuHeader:
-	db MENU_BACKUP_TILES ; flags
-	menu_coords 0, 0, 15, 8
-	dw .MenuData
-	db 1 ; default option
-
-.MenuData:
-	db STATICMENU_CURSOR ; flags
-	db 3 ; items
-	db "でんわ<WO>つかうとき@" ; Use phone
-	db "でんわ<GA>つながらないとき@" ; Don't use phone
-	db "やめる@" ; QUIT
+	jumptext PokecomCenterAdminOfficeMobileTypeNotes
 
 PokecomCenterAdminOfficeMobileComputer3:
-	jumptext PokecomCenterAdminOfficeMobileComputer3Text
+	jumptext PokecomCenterAdminOfficeMobileRelayNotes
 
 PokecomCenterAdminOfficeMobileScientist1Text:
-	text "#COM CENTER and"
-	line "MOBILE CENTER were"
+	text "Two #MON of the"
+	line "same species and"
+	cont "level can have"
+	cont "different stats."
 
-	para "built to satisfy"
-	line "demands for trades"
+	para "They have natural"
+	line "differences, and"
+	cont "battles build Stat"
+	cont "EXP over time."
 
-	para "and battles with"
-	line "trainers far away"
-
-	para "and with total"
-	line "strangers."
+	para "That's why I take"
+	line "notes before and"
+	cont "after training."
 	done
 
 PokecomCenterAdminOfficeMobileScientist2Text:
-	text "When you linked"
-	line "with someone by"
+	text "High stats help,"
+	line "but type matters."
 
-	para "mobile phone for"
-	line "the first time,"
+	para "A sturdy ROCK type"
+	line "can still take a"
+	cont "big hit from a"
+	cont "WATER move."
 
-	para "weren't you"
-	line "impressed?"
-
-	para "When my first try"
-	line "worked, I was so"
-
-	para "impressed that I"
-	line "got the shakes!"
+	para "I study how a team"
+	line "can cover each"
+	cont "other's weak side."
 	done
 
 PokecomCenterAdminOfficeMobileScientist3Text:
-	text "They were able to"
-	line "build this huge"
+	text "I calibrate the"
+	line "STAT RELAY. It's"
+	cont "the big machine on"
+	cont "the right in the"
+	cont "main hall."
 
-	para "facility thanks to"
-	line "advances in wire-"
-	cont "less technology."
+	para "It moves all the"
+	line "donor's Stat EXP"
+	cont "to a teammate."
+
+	para "The donor gives up"
+	line "that training."
+	cont "Extra Stat EXP"
+	cont "past the limit is"
+	cont "lost in transfer."
 	done
 
-PokecomCenterAdminOfficeMobileComputer1Text:
-	text "It's a notice"
-	line "about where MOBILE"
+PokecomCenterAdminOfficeMobileTrainingNotes:
+	text "Training notes"
+	line "Battles build"
+	cont "Stat EXP for HP,"
+	cont "ATTACK, DEFENSE,"
+	cont "SPEED and SPECIAL."
 
-	para "ADAPTERS are to be"
-	line "used…"
+	para "SPECIAL training"
+	line "raises SPCL.ATK"
+	cont "and SPCL.DEF."
 	done
 
-PokecomCenterAdminOfficeMobileComputer1Text_PokeComClub:
-	text "There's a #COM"
-	line "CLUB upstairs in"
+PokecomCenterAdminOfficeMobileTypeNotes:
+	text "Matchup notes"
+	line "For two types,"
+	cont "both affect how"
+	cont "hard a move hits."
 
-	para "any #MON"
-	line "CENTER."
-
-	para "There, you can"
-	line "battle or trade"
-
-	para "with a friend far"
-	line "away by using a"
-	cont "MOBILE ADAPTER."
-
-	para "To link up, your"
-	line "friend must have"
-
-	para "the same kind of"
-	line "MOBILE ADAPTER as"
-	cont "you."
+	para "One type can make"
+	line "up for the other's"
+	cont "weakness."
 	done
 
-PokecomCenterAdminOfficeMobileComputer1Text_MobileCenter:
-	text "To use the TRADE"
-	line "CORNER or read the"
+PokecomCenterAdminOfficeMobileRelayNotes:
+	text "STAT RELAY manual"
+	line "Put two #MON in"
+	cont "your party. Choose"
+	cont "a donor and a"
+	cont "recipient."
 
-	para "#MON NEWS, you"
-	line "need to phone the"
-	cont "MOBILE CENTER."
-
-	para "You must register"
-	line "at the MOBILE"
-
-	para "CENTER before"
-	line "connecting there."
-	done
-
-PokecomCenterAdminOfficeMobileComputer2Text:
-	text "It's a notice"
-	line "about using the"
-	cont "phone…"
-	done
-
-PokecomCenterAdminOfficeMobileComputer2Text_UsePhone:
-	text "Please ensure that"
-	line "your phone and"
-
-	para "MOBILE ADAPTER are"
-	line "properly linked."
-
-	para "Please make sure"
-	line "the wireless phone"
-	cont "signal is strong."
-
-	para "Don't touch or"
-	line "hang up the phone"
-	cont "while linking."
-	done
-
-PokecomCenterAdminOfficeMobileComputer2Text_DontUsePhone:
-	text "If the server is"
-	line "busy, it may not"
-
-	para "be possible to log"
-	line "on."
-
-	para "If so, please call"
-	line "back later."
-
-	para "If you are unable"
-	line "to log on or don't"
-
-	para "understand the"
-	line "error messages,"
-
-	para "call a support"
-	line "center or read the"
-	cont "instructions."
-	done
-
-PokecomCenterAdminOfficeMobileComputer3Text:
-	text "The ADMINISTRATION"
-	line "OFFICE received an"
-	cont "e-mail. It says…"
-
-	para "<……> <……> <……>"
-
-	para "To the #COM"
-	line "CENTER staff…"
-
-	para "Wireless communi-"
-	line "cation has enabled"
-
-	para "#MON trainers"
-	line "to interact across"
-
-	para "the nation. Let's"
-	line "keep working for"
-
-	para "the day when all"
-	line "the trainers in"
-
-	para "the world can link"
-	line "without barriers!"
-
-	para "<……> <……> <……>"
+	para "Both keep their"
+	line "level and regular"
+	cont "EXP. The RELAY"
+	cont "only moves Stat"
+	cont "EXP."
 	done
 
 PokecomCenterAdminOfficeMobile_MapEvents:

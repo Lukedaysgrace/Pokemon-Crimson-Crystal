@@ -304,7 +304,7 @@ ItemDescriptions:
 	dw QuestionMarkDesc ; retired $012d
 	dw QuestionMarkDesc ; retired item
 	dw QuestionMarkDesc ; retired item
-	dw EXP_RELAYDesc
+	dw QuestionMarkDesc ; retired $0130
 	dw DUBIOUS_DISCDesc
 	dw SHUCKS_SPECIALDesc
 	dw SHUCKS_RESERVEDesc
@@ -1208,10 +1208,6 @@ SAFETY_GOGGLESDesc:
 BIG_ROOTDesc:
 	db "Boosts HP drained"
 	next "from a foe. (HOLD)@"
-
-EXP_RELAYDesc:
-	db "Transfers all Stat"
-	next "EXP to a #MON.@"
 
 DUBIOUS_DISCDesc:
 	db   "A transparent disc"

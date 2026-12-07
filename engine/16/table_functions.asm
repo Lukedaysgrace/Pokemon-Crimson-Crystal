@@ -162,6 +162,8 @@ NormalizeRetiredBerryIndex::
 	jr z, .removed
 	cp LOW(RETIRED_SALAC_BERRY)
 	jr z, .removed
+	cp LOW(RETIRED_EXP_RELAY)
+	jr z, .removed
 	cp $2d ; retired Sitrus Berry from the first held-item expansion
 	jr nz, .status_berries
 	ld hl, GOLD_BERRY
@@ -217,7 +219,7 @@ ItemTableGarbageCollection:
 	; Mart menus retain an array of runtime IDs.
 	___conversion_bitmap_check_structs wCurMart + 1, 1, 14, .set_bit
 	; The Key Item pocket stores 1-byte runtime IDs. Expanded key items
-	; (EXP RELAY) have temporary IDs, so the whole pocket must be a root or
+	; have temporary IDs, so the whole pocket must be a root or
 	; the next collection (every save runs one) frees the ID under it.
 	; Bytes past the $ff terminator only over-protect; $ff is never a slot.
 	___conversion_bitmap_check_structs wKeyItems, 1, MAX_KEY_ITEMS, .set_bit

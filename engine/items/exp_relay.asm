@@ -1,9 +1,47 @@
 PUSHS
-SECTION "EXP RELAY", ROMX
+SECTION "Stat Relay", ROMX
+
+DEF RELAY_STATIC_TILE EQU $0e ; PokeCom Center VRAM bank 1
+DEF RELAY_STATIC_CYCLES EQU 10
+DEF RELAY_STATIC_FRAME_DELAY EQU 5 ; plus one VBlank for each tile upload
+
+ExpRelayBootScreen::
+	ld a, RELAY_STATIC_CYCLES ; 20 phases at 6 frames each
+.cycle
+	push af
+	ld de, ExpRelayAlternateStatic
+	call .show_tile
+	ld de, ExpRelayOriginalStatic
+	call .show_tile
+	pop af
+	dec a
+	jr nz, .cycle
+	ret
+
+.show_tile
+	call .upload_tile
+	ld c, RELAY_STATIC_FRAME_DELAY
+	jp DelayFrames
+
+.upload_tile
+	ldh a, [rVBK]
+	push af
+	ld a, BANK(vTiles5)
+	ldh [rVBK], a
+	ld hl, vTiles5 tile RELAY_STATIC_TILE
+	lb bc, BANK(ExpRelayOriginalStatic), 1
+	call Get2bpp
+	pop af
+	ldh [rVBK], a
+	ret
+
+ExpRelayStopStatic:
+	xor a
+	ld [wExpRelayStaticActive], a
+	ld de, ExpRelayOriginalStatic
+	jp ExpRelayBootScreen.upload_tile
 
 ExpRelayCore::
-	xor a
-	ld [wItemEffectSucceeded], a
 	ld a, [wBattleMode]
 	and a
 	ret nz
@@ -12,27 +50,16 @@ ExpRelayCore::
 	jr c, .need_two
 	cp PARTY_LENGTH + 1
 	ret nc
-	ld b, PARTYMENUACTION_EXP_RELAY_DONOR
-	callfar UseItem_SelectMon
-	jp c, ClearPalettes
-	ld a, [wCurPartyMon]
-	push af ; keep donor off menu scratch RAM
-.recipient
-	ld b, PARTYMENUACTION_EXP_RELAY_RECIPIENT
-	callfar UseItem_SelectMon
-	jr c, .cancel_donor
-	ld a, [wCurPartyMon]
-	ld c, a
-	pop af
-	push af
-	ld b, a
-	cp c
-	jr z, .same_mon
+	call .select_pair
+	ret c
 	push bc
 	call ExpRelayValidatePair
+	jr c, .invalid_pair
+	ld a, TRUE
+	ld [wExpRelayStaticActive], a
+	call ReturnToMapWithSpeechTextbox
 	pop bc
-	jr c, .cancel_donor
-	; Copy names only after both menus, which use the string buffers.
+	; Copy names after closing the party menu, which uses the string buffers.
 	push bc
 	ld a, b
 	ld hl, wPartyMonNicknames
@@ -50,32 +77,85 @@ ExpRelayCore::
 	call PrintText
 	call YesNoBox
 	pop bc
-	jr c, .cancel_donor
+	jp c, ExpRelayStopStatic
+	push bc
 	call ExpRelayTransfer
-	jr c, .cancel_donor
-	pop af
-	ld a, 1
-	ld [wItemEffectSucceeded], a
-	ld de, SFX_FULL_HEAL
-	call PlaySFX
-	call WaitSFX
+	pop bc
+	jp c, ExpRelayStopStatic
+	farcall ExpRelayAnimation
 	ld hl, .SuccessText
-	call PrintText
-	jp ClearPalettes
+	jp PrintText
 
-.same_mon
-	ld hl, .SameMonText
-	call PrintText
-	jr .recipient
-
-.cancel_donor
-	pop af
-	jp ClearPalettes
+.invalid_pair
+	pop bc
+	jp ReturnToMapWithSpeechTextbox
 
 .need_two
 	ld hl, .NeedTwoText
+	jp PrintText
+
+.select_pair
+	ld b, PARTYMENUACTION_EXP_RELAY_DONOR
+	farcall OpenPartyMenuForSelection
+	farcall PartyMenuSelect
+	jr c, .cancel_selection
+	ld a, [wCurPartySpecies]
+	cp EGG
+	jr z, .egg
+	ld a, [wCurPartyMon]
+	call ExpRelayHasStatExp
+	jr z, .no_stat_exp
+	ld a, [wCurPartyMon]
+	ld b, a
+	push bc ; hold the donor outside party menu scratch RAM
+.recipient
+	ld a, PARTYMENUACTION_EXP_RELAY_RECIPIENT
+	ld [wPartyMenuActionText], a
+	farcall PrintPartyMenuText
+	farcall PartyMenuSelect
+	pop bc
+	jr c, .cancel_selection
+	ld a, [wCurPartySpecies]
+	cp EGG
+	jr z, .egg
+	ld a, [wCurPartyMon]
+	ld c, a
+	cp b
+	jr z, .same_mon
+	and a
+	ret
+
+.same_mon
+	push bc
+	hlcoord 0, 14
+	lb bc, 2, 18
+	call Textbox
+	bccoord 1, 15
+	ld hl, .SameMonText
+	call PlaceHLTextAtBC
+	jr .recipient
+
+.cancel_selection
+	jp ReturnToMapWithSpeechTextbox
+
+.egg
+	call ReturnToMapWithSpeechTextbox
+	ld hl, .EggText
+	jr .cancel_with_text
+
+.no_stat_exp
+	ld a, [wCurPartyMon]
+	push af
+	call ReturnToMapWithSpeechTextbox
+	pop af
+	ld hl, wPartyMonNicknames
+	call GetNick
+	ld hl, .NoStatExpText
+
+.cancel_with_text
 	call PrintText
-	jp ClearPalettes
+	scf
+	ret
 
 .ConfirmText:
 	text "Move all Stat EXP"
@@ -97,14 +177,37 @@ ExpRelayCore::
 	prompt
 
 .SameMonText:
-	text "Choose a different"
-	line "#MON."
+	text "Choose a different<LF>#MON."
 	prompt
 
 .NeedTwoText:
 	text "You need two"
 	line "#MON to relay."
 	prompt
+
+.EggText:
+	text "An EGG can't use"
+	line "the STAT RELAY."
+	prompt
+
+.NoStatExpText:
+	text_ram wStringBuffer1
+	text " has no"
+	line "Stat EXP to give."
+	prompt
+
+ExpRelayHasStatExp:
+; a = party slot. Return zero if all five Stat EXP words are zero.
+	ld hl, wPartyMon1StatExp
+	call GetPartyLocation
+	ld b, 2 * NUM_EXP_STATS
+.loop
+	ld a, [hli]
+	and a
+	ret nz
+	dec b
+	jr nz, .loop
+	ret
 
 ExpRelayValidatePair:
 ; b = donor, c = recipient (zero based). Carry rejects without writes.
@@ -128,6 +231,15 @@ ExpRelayValidatePair:
 	call .valid_mon
 	ret c
 	ld a, c
+	call .valid_mon
+	ret c
+	push bc
+	ld a, b
+	call ExpRelayHasStatExp
+	pop bc
+	jr z, .invalid
+	ret
+
 .valid_mon
 	ld e, a
 	ld d, 0

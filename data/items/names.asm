@@ -302,7 +302,7 @@ ItemNames::
 	db "?@" ; retired $012d
 	db "?@" ; retired $012e
 	db "?@" ; retired $012f
-	db "EXP RELAY@"
+	db "?@" ; retired $0130
 	db "DUBIOUS DISC@"
 	db "SHUCK'S SPC.@"
 	db "SHUCK'S RSV.@"

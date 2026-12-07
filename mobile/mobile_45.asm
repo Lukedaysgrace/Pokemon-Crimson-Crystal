@@ -5708,7 +5708,7 @@ Unknown_1168ae:
 	db $2e, $4
 	db $fe
 
-Unknown_1168c5:
+MobilePichuOAMFrames:
 	dw Unknown_116923
 	dw Unknown_116960
 	dw Unknown_1169a1
@@ -6521,7 +6521,7 @@ Unknown_1172e9:
 	db $0, $8, $0, $2
 	db $4, $10, $10, $6
 
-Palette_11730e:
+MobilePichuOBPals::
 	RGB 31, 31, 31
 	RGB  7,  5,  4
 	RGB 31, 28,  4

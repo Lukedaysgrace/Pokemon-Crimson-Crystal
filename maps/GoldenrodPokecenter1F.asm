@@ -20,6 +20,40 @@ GoldenrodPokecenter1FNurseScript:
 GoldenrodPokecenter1FChanseyScript:
 	jumpstd pokecenterchansey
 
+GoldenrodPokecenter1FRelayTerminal:
+	opentext
+	writetext .UseRelayText
+	yesorno
+	iffalse .close
+	closetext
+	playsound SFX_BOOT_PC
+	callasm ExpRelayBootScreen
+	opentext
+	callasm ExpRelayCore
+.close
+	closetext
+	end
+
+.UseRelayText:
+	text "Use the STAT"
+	line "RELAY?"
+	done
+
+GoldenrodPokecenter1FOfficeVisitor:
+	jumptextfaceplayer GoldenrodPokecenter1FOfficeVisitorText
+
+GoldenrodPokecenter1FRockerScript:
+	end
+
+GoldenrodPokecenter1FWaitingTrainer:
+	jumptextfaceplayer GoldenrodPokecenter1FWaitingTrainerText
+
+GoldenrodPokecenter1FRelayAttendant:
+	jumptextfaceplayer GoldenrodPokecenter1FRelayAttendantText
+
+GoldenrodPokecenter1FRelayVisitor:
+	jumptextfaceplayer GoldenrodPokecenter1FRelayVisitorText
+
 GoldenrodPokecenter1F_GSBallSceneLeft:
 	; Unlock immediately after the battle, before the Dragon's Den ceremony.
 	checkevent EVENT_BEAT_CLAIR
@@ -150,12 +184,10 @@ GoldenrodPokecenter1FFeebasSalesmanScript:
 	writetext GoldenrodPokecenter1FFeebasSalesmanSuckerText
 	waitbutton
 	closetext
-; He stands at (8, 13), so he can only have been spoken to from (7, 13),
-; (9, 13), (8, 12) or (8, 14). Leave for the right door mat at (7, 15) by
-; whichever route does not walk through the player: cut left first if
-; they are below him, otherwise step down first.
+; From (9, 9), take the left route to the door at (7, 15)
+; if the player is standing directly below him.
 	readvar VAR_YCOORD
-	ifequal 14, .LeaveLeftFirst
+	ifequal 10, .LeaveLeftFirst
 	applymovement GOLDENRODPOKECENTER1F_FEEBAS_SALESMAN, GoldenrodPokecenter1FFeebasSalesmanLeavesDownFirstMovement
 	sjump .LeaveDone
 
@@ -188,17 +220,25 @@ GoldenrodPokecenter1FFeebasSalesmanScript:
 	end
 
 GoldenrodPokecenter1FFeebasSalesmanLeavesLeftFirstMovement:
-; player is at (8, 14): cut into column 7 and walk down to the door
-	step LEFT
-	step DOWN
-	step DOWN
+	big_step LEFT
+	big_step LEFT
+	big_step DOWN
+	big_step DOWN
+	big_step DOWN
+	big_step DOWN
+	big_step DOWN
+	big_step DOWN
 	step_end
 
 GoldenrodPokecenter1FFeebasSalesmanLeavesDownFirstMovement:
-; player is at (7, 13), (9, 13) or (8, 12): step down, then across to the door
-	step DOWN
-	step LEFT
-	step DOWN
+	big_step DOWN
+	big_step DOWN
+	big_step DOWN
+	big_step DOWN
+	big_step DOWN
+	big_step LEFT
+	big_step LEFT
+	big_step DOWN
 	step_end
 
 GoldenrodPokeCenter1FBillApproachPlayerAtLeftDoorwayTileMovement:
@@ -245,487 +285,53 @@ GoldenrodPokeCenter1FBillWalkToStairsFromRightDoorwayTileMovement:
 	step DOWN
 	step_end
 
-; unused
-UnknownText_0x61072:
-	text "Hello! Welcome to"
-	line "#COM CENTER"
-	cont "TRADE CORNER."
-
-	para "You can trade"
-	line "#MON with other"
-	cont "people far away."
-	done
-
-UnknownText_0x610ce:
-	text "To make a trade,"
-	line "we must hold your"
-	cont "#MON."
-
-	para "Would you like to"
-	line "trade?"
-	done
-
-UnknownText_0x61111:
-	text "What kind of"
-	line "#MON do you"
-	cont "want in return?"
-	done
-
-UnknownText_0x6113b:
-	text "Fine. We will try"
-	line "to trade your"
-
-	para "@"
-	text_ram wStringBuffer3
-	text " for"
-	line "@"
-	text_ram wStringBuffer4
-	text "."
-
-	para "We'll have to hold"
-	line "your #MON"
-	cont "during the trade."
-
-	para "Please wait while"
-	line "we prepare the"
-	cont "room for it."
-	done
-
-UnknownText_0x611c9:
-	text "Fine. We will try"
-	line "to trade your"
-
-	para "@"
-	text_ram wStringBuffer3
-	text " for a"
-	line "#MON that you"
-	cont "have never seen."
-
-	para "We'll have to hold"
-	line "your #MON"
-	cont "during the trade."
-
-	para "Please wait while"
-	line "we prepare the"
-	cont "room for it."
-	done
-
-UnknownText_0x61271:
-	text "Your trade #MON"
-	line "has been received."
-
-	para "It will take time"
-	line "to find a trade"
-
-	para "partner. Please"
-	line "come back later."
-	done
-
-UnknownText_0x612d8:
-	text "Oh? You have only"
-	line "one #MON in"
-	cont "your party. "
-
-	para "Please come back"
-	line "once you've in-"
-	cont "creased the size"
-	cont "of your party."
-	done
-
-UnknownText_0x61344:
-	text "We hope to see you"
-	line "again."
-	done
-
-UnknownText_0x6135f:
-	text "Communication"
-	line "error…"
-	done
-
-UnknownText_0x61375:
-	text "If we accept that"
-	line "#MON, what will"
-	cont "you battle with?"
-	done
-
-UnknownText_0x613a9:
-	text "Sorry. We can't"
-	line "accept an EGG."
-	done
-
-UnknownText_0x613c8:
-	text "Sorry, but your"
-	line "#MON appears to"
-
-	para "be abnormal. We"
-	line "can't accept it."
-	done
-
-UnknownText_0x61409:
-	text "Oh? Aren't we"
-	line "already holding a"
-	cont "#MON of yours?"
-	done
-
-UnknownText_0x61438:
-	text "We'll check the"
-	line "rooms."
-
-	para "Please wait."
-	done
-
-UnknownText_0x6145c:
-	text "Thank you for your"
-	line "patience."
-
-	para "A trade partner"
-	line "has been found."
-	done
-
-UnknownText_0x6149a:
-	text "It's your new"
-	line "partner."
-
-	para "Please take care"
-	line "of it with love."
-
-	para "We hope to see you"
-	line "again."
-	done
-
-UnknownText_0x614ed:
-	text "Uh-oh. Your party"
-	line "is already full."
-
-	para "Please come back"
-	line "when you have room"
-	cont "in your party."
-	done
-
-UnknownText_0x61544:
-	text "It's unfortunate,"
-	line "but no one has"
-
-	para "come forward as a"
-	line "trade partner."
-
-	para "Would you like"
-	line "your #MON back?"
-	done
-
-UnknownText_0x615a5:
-	text "We have returned"
-	line "your #MON."
-	done
-
-UnknownText_0x615c2:
-	text "It's unfortunate,"
-	line "but no one has"
-
-	para "come forward as a"
-	line "trade partner."
-
-	para "We've held your"
-	line "#MON for a long"
-
-	para "time. As a result,"
-	line "it is very lonely."
-
-	para "Sorry, but we must"
-	line "return it to you."
-	done
-
-UnknownText_0x6166e:
-	text "We hope to see you"
-	line "again."
-	done
-
-UnknownText_0x61689:
-	text "Fine. We will"
-	line "continue to hold"
-	cont "your #MON."
-	done
-
-UnknownText_0x616b4:
-	text "Oh? You left your"
-	line "#MON with us"
-	cont "only recently."
-
-	para "Please come back"
-	line "later."
-	done
-
-UnknownText_0x616fb:
-	text "We'll SAVE before"
-	line "connecting to the"
-	cont "CENTER."
-	done
-
-UnknownText_0x61727:
-	text "Which #MON do"
-	line "you want to trade?"
-	done
-
-UnknownText_0x61749:
-	text "Sorry, but we must"
-	line "cancel the trade."
-	done
-
-UnknownText_0x6191f:
-	text "Please wait a"
-	line "moment."
-	done
-
-UnknownText_0x619db:
-	text "It's a #MON"
-	line "NEWS MACHINE."
-	done
-
-UnknownText_0x619f5:
-	text "What would you"
-	line "like to do?"
-	done
-
-UnknownText_0x61a11:
-	text "#MON NEWS is"
-	line "news compiled from"
-
-	para "the SAVE files of"
-	line "#MON trainers."
-
-	para "When reading the"
-	line "NEWS, your SAVE"
-
-	para "file may be sent"
-	line "out."
-
-	para "The SAVE file data"
-	line "will contain your"
-
-	para "adventure log and"
-	line "mobile profile."
-
-	para "Your phone number"
-	line "will not be sent."
-
-	para "The contents of"
-	line "the NEWS will vary"
-
-	para "depending on the"
-	line "SAVE files sent by"
-
-	para "you and the other"
-	line "#MON trainers."
-
-	para "You might even be"
-	line "in the NEWS!"
-	done
-
-UnknownText_0x61b7c:
-	text "Would you like to"
-	line "get the NEWS?"
-	done
-
-UnknownText_0x61b9d:
-	text "Reading the latest"
-	line "NEWS… Please wait."
-	done
-
-UnknownText_0x61bc4:
-	text "There is no old"
-	line "NEWS…"
-	done
-
-UnknownText_0x61bdb:
-	text "The NEWS data is"
-	line "corrupted."
-
-	para "Please download"
-	line "the NEWS again."
-	done
-
-UnknownText_0x61c18:
-	text "We're making"
-	line "preparations."
-
-	para "Please come back"
-	line "later."
-	done
-
-UnknownText_0x61c4b:
-	text "We will SAVE your"
-	line "progress before"
-
-	para "starting the NEWS"
-	line "MACHINE."
-	done
-
-UnknownText_0x61c89:
-	text "Whoa, this #MON"
-	line "CENTER is huge."
-
-	para "They just built"
-	line "this place. They"
-
-	para "installed lots of"
-	line "new machines too."
-	done
-
-UnknownText_0x61cef:
-	text "I thought up a fun"
-	line "new thing for the"
-	cont "TRADE CORNER!"
-
-	para "I make a PIDGEY"
-	line "hold MAIL, then"
-
-	para "put it up for"
-	line "trade for another"
-	cont "one!"
-
-	para "If everyone did"
-	line "that, MAIL could"
-
-	para "be traded with all"
-	line "sorts of people!"
-
-	para "I call it PIDGEY"
-	line "MAIL!"
-
-	para "If it becomes"
-	line "popular, I might"
-
-	para "make lots of new"
-	line "friends!"
-	done
-
-UnknownText_0x61dfd:
-	text "They said you can"
-	line "trade #MON with"
-
-	para "total strangers up"
-	line "here."
-
-	para "But they're still"
-	line "adjusting things."
-	done
-
-UnknownText_0x61e5c:
-	text "Some girl I don't"
-	line "know sent me her"
-
-	para "HOPPIP."
-	line "You should trade"
-
-	para "for a #MON that"
-	line "you want."
-	done
-
-UnknownText_0x61eb2:
-	text "I received a"
-	line "female HOPPIP, but"
-	cont "its named STANLEY!"
-
-	para "That's my dad's"
-	line "name!"
-	done
-
-UnknownText_0x61efa:
-	text "What is the NEWS"
-	line "MACHINE?"
-
-	para "Does it get news"
-	line "from a wider area"
-	cont "than the radio?"
-	done
-
-UnknownText_0x61f48:
-	text "The #COM CENTER"
-	line "will link with all"
-
-	para "#MON CENTERS in"
-	line "a wireless net."
-
-	para "That must mean"
-	line "I'll be able to"
-
-	para "link with all"
-	line "sorts of people."
-	done
-
-UnknownText_0x61fc9:
-	text "The machines here"
-	line "can't be used yet."
-
-	para "Still, it's nice"
-	line "coming to a trendy"
-
-	para "place before other"
-	line "people."
-	done
-
-UnknownText_0x6202c:
-	text "My friend was in"
-	line "the NEWS a while"
-
-	para "back. I was really"
-	line "surprised!"
-	done
-
-UnknownText_0x6206d:
-	text "I get anxious if I"
-	line "don't check out"
-	cont "the latest NEWS!"
-	done
-
-UnknownText_0x620a1:
-	text "If I get in the"
-	line "NEWS and become"
-
-	para "famous, I bet I'll"
-	line "be adored."
-
-	para "I wonder how I"
-	line "could get in the"
-	cont "NEWS?"
-	done
-
 GoldenrodPokecenter1FGameboyKidText:
-	text "The COLOSSEUM"
-	line "upstairs is for"
-	cont "link battles."
+	text "I like checking"
+	line "my team's stats"
+	cont "after a big match."
 
-	para "Battle records are"
-	line "posted on the"
-
-	para "wall, so I can't"
-	line "afford to lose."
+	para "My #MON got"
+	line "stronger without"
+	cont "gaining a level!"
 	done
 
-UnknownText_0x62173:
-	text "I came over here"
-	line "when I got word"
+GoldenrodPokecenter1FOfficeVisitorText:
+	text "I came to see the"
+	line "new equipment."
 
-	para "that GOLDENROD's"
-	line "#MON CENTER has"
-
-	para "new machines that"
-	line "no one's ever seen"
-	cont "before."
-
-	para "But it looks like"
-	line "they're still busy"
-
-	para "with all their"
-	line "preparations…"
+	para "The researchers"
+	line "work up the"
+	cont "left-hand stairs."
 	done
 
-UnknownText_0x62222:
-	text "Just seeing all"
-	line "these new things"
+GoldenrodPokecenter1FWaitingTrainerText:
+	text "My team is resting"
+	line "after the GYM."
 
-	para "here makes me feel"
-	line "younger!"
+	para "We can do another"
+	line "round once they've"
+	cont "had time to heal."
+	done
+
+GoldenrodPokecenter1FRelayAttendantText:
+	text "The STAT RELAY is"
+	line "in the back."
+
+	para "Pick the #MON"
+	line "giving its Stat"
+	cont "EXP, then pick the"
+	cont "one receiving it."
+	done
+
+GoldenrodPokecenter1FRelayVisitorText:
+	text "I caught a #MON"
+	line "to fill a gap in"
+	cont "my team."
+
+	para "With the RELAY, my"
+	line "new partner can"
+	cont "catch up on some"
+	cont "of that training."
 	done
 
 GoldenrodPokecenter1FLassText:
@@ -780,28 +386,6 @@ GoldenrodPokeCenter1FBillAfterGSBallText:
 	para "I have to get back"
 	line "to work. See you"
 	cont "later!"
-	done
-
-UnknownText_0x62370:
-	text "#COM CENTER"
-	line "1F INFORMATION"
-
-	para "Left:"
-	line "ADMINISTRATION"
-
-	para "Center:"
-	line "TRADE CORNER"
-
-	para "Right:"
-	line "#MON NEWS"
-	done
-
-UnknownText_0x623c7:
-	text "It's a #MON"
-	line "NEWS MACHINE!"
-
-	para "It's not in"
-	line "operation yet…"
 	done
 
 GoldenrodPokecenter1FPokefanFDoYouHaveEonMailText:
@@ -921,14 +505,20 @@ GoldenrodPokecenter1F_MapEvents:
 	coord_event  6, 14, SCENE_DEFAULT, GoldenrodPokecenter1F_GSBallSceneLeft
 	coord_event  7, 14, SCENE_DEFAULT, GoldenrodPokecenter1F_GSBallSceneRight
 
-	db 0 ; bg events
+	db 1 ; bg events
+	bg_event 21,  3, BGEVENT_UP, GoldenrodPokecenter1FRelayTerminal
 
-	db 7 ; object events
+	db 12 ; object events
 	object_event  7,  7, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FNurseScript, -1
 	; Bill waits off the bottom of the map until the GS Ball scene moves him in.
 	object_event  0, 24, SPRITE_BILL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
 	object_event 11, 12, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FGameboyKidScript, -1
 	object_event  4, 11, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FLassScript, -1
-	object_event 27, 13, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FPokefanF, -1
-	object_event  8, 13, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FFeebasSalesmanScript, EVENT_GOLDENROD_POKECENTER_FEEBAS_SALESMAN_LEFT
+	object_event 28, 14, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FPokefanF, -1
+	object_event  9,  9, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FFeebasSalesmanScript, EVENT_GOLDENROD_POKECENTER_FEEBAS_SALESMAN_LEFT
 	object_event  8,  7, SPRITE_NURSE_CHANSEY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FChanseyScript, -1
+	object_event  1,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FOfficeVisitor, -1
+	object_event 15,  8, SPRITE_ROCKER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FRockerScript, -1
+	object_event 15, 13, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FWaitingTrainer, -1
+	object_event 22, 13, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FRelayAttendant, -1
+	object_event 28, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FRelayVisitor, -1
