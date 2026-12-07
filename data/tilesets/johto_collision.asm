@@ -157,8 +157,8 @@
 	tilecoll WALL, WALL, WALL, WALL ; 9c
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 9d
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 9e
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 9f
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; a0
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 9f
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; a0
 	tilecoll FLOOR, WALL, FLOOR, WALL ; a1
 	tilecoll WALL, WALL, FLOOR, WALL ; a2
 	tilecoll WALL, FLOOR, WALL, FLOOR ; a3
@@ -216,12 +216,13 @@
 	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; d7
 	tilecoll WALL, FLOOR, WALL, FLOOR ; d8
 	tilecoll FLOOR, WALL, FLOOR, WALL ; d9
-	tilecoll WALL, WALL, WALL, WALL ; da (pagoda roof top-left: dance theater / tin tower / sprout tower)
-	tilecoll WALL, WALL, WALL, WALL ; db (pagoda roof top-right)
-	tilecoll WALL, WALL, WALL, DOOR ; dc (dance theater bottom-left, door)
-	tilecoll WALL, WALL, WALL, WALL ; dd (dance theater bottom-right)
-	tilecoll WALL, WALL, WALL, WALL ; de (tin tower pagoda eave left)
-	tilecoll WALL, WALL, WALL, WALL ; df (tin tower pagoda eave right)
-	tilecoll WALL, WALL, WALL, WALL ; e0 (sprout tower pagoda eave left)
-	tilecoll WALL, WALL, WALL, WALL ; e1 (sprout tower pagoda eave right)
-	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; e2 (puddle on dotted dirt path: Route 43)
+	tilecoll WALL, WALL, WALL, WALL ; da
+	tilecoll WALL, WALL, WALL, WALL ; db
+	tilecoll WALL, WALL, WALL, DOOR ; dc
+	tilecoll WALL, WALL, WALL, WALL ; dd
+	tilecoll WALL, WALL, WALL, WALL ; de
+	tilecoll WALL, WALL, WALL, WALL ; df
+	tilecoll WALL, WALL, WALL, WALL ; e0
+	tilecoll WALL, WALL, WALL, WALL ; e1
+	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; e2
+	tilecoll WATER, WATER, WATER, WATER ; e3
