@@ -392,6 +392,7 @@ StartTrainerBattle_SineWave:
 
 StartTrainerBattle_SetUpForSpinOutro:
 	farcall Function5602
+	call BlackenGoldenrodWipeColor
 	ld a, BANK(wLYOverrides)
 	ldh [rSVBK], a
 	call StartTrainerBattle_NextScene
@@ -534,6 +535,7 @@ ENDM
 
 StartTrainerBattle_SetUpForRandomScatterOutro:
 	farcall Function5602
+	call BlackenGoldenrodWipeColor
 	ld a, BANK(wLYOverrides)
 	ldh [rSVBK], a
 	call StartTrainerBattle_NextScene
@@ -541,6 +543,32 @@ StartTrainerBattle_SetUpForRandomScatterOutro:
 	ld [wcf64], a
 	ld a, $1
 	ldh [hBGMapMode], a
+	ret
+
+BlackenGoldenrodWipeColor:
+; The wild battle wipe draws its black tiles with the map's current palettes.
+; Goldenrod uses this shade for streetlights, so reset it as the wipe starts.
+	ld a, [wOtherTrainerClass]
+	and a
+	ret nz
+	ld a, [wMapGroup]
+	cp GROUP_GOLDENROD_CITY
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_GOLDENROD_CITY
+	ret nz
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals2)
+	ldh [rSVBK], a
+	ld hl, wBGPals2 palette PAL_BG_WATER color 3
+	xor a
+	ld [hli], a
+	ld [hl], a
+	pop af
+	ldh [rSVBK], a
+	ld a, 1
+	ldh [hCGBPalUpdate], a
 	ret
 
 StartTrainerBattle_SpeckleToBlack:

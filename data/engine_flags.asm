@@ -201,3 +201,10 @@ EngineFlags:
 	engine_flag wGameplayRules, GAMEPLAYRULES_NO_ABILITIES_F
 	engine_flag wFishingContestDailyFlags, 0
 	engine_flag wFishingContestFlags, 0
+	engine_flag wGoldenrodTrashFlags, GOLDENROD_TRASH_SHUCKS_OPEN_F
+	engine_flag wGoldenrodTrashFlags, GOLDENROD_TRASH_FRIEND_BALL_F
+	engine_flag wGoldenrodTrashFlags, GOLDENROD_TRASH_HYPER_POTION_F
+	engine_flag wGoldenrodTrashFlags, GOLDENROD_TRASH_FUDGE_F
+	engine_flag wGoldenrodTrashFlags, GOLDENROD_TRASH_CAUGHT_MUNCHLAX_F
+	engine_flag wGoldenrodTrashFlags, GOLDENROD_TRASH_NIGHT_OPEN_F
+	engine_flag wGoldenrodTrashFlags, GOLDENROD_TRASH_FOUGHT_MUNCHLAX_F

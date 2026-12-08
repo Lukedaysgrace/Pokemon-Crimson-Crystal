@@ -509,7 +509,7 @@ GoldenrodGroupSprites:
 	db SPRITE_COOLTRAINER_F
 	db SPRITE_SHUCKLE_SIGN ; neon sign on the SHUCKS bar (was a free slot)
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_MUNCHLAX
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO

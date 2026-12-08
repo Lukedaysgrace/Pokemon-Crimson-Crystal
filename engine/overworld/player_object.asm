@@ -234,7 +234,7 @@ CopyMapObjectToObjectStruct:
 	ld [wTempObjectCopyRadius], a
 	ret
 
-InitializeVisibleSprites:
+InitializeVisibleSprites::
 	ld bc, wMapObjects + OBJECT_LENGTH
 	ld a, 1
 .loop

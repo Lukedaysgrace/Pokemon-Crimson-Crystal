@@ -134,9 +134,9 @@
 	tilecoll WALL, WALL, WALL, DOOR ; 85
 	tilecoll WALL, WALL, WALL, WALL ; 86
 	tilecoll WALL, WALL, WALL, WALL ; 87
-	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 88
-	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 89
-	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 8a
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 88
+	tilecoll WALL, FLOOR, WALL, FLOOR ; 89
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 8a
 	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 8b
 	tilecoll WALL, WALL, WALL, WALL ; 8c
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 8d
@@ -168,3 +168,13 @@
 	tilecoll WALL, WALL, WALL, DOOR ; a7
 	tilecoll WALL, WALL, WALL, WALL ; a8
 	tilecoll WALL, WALL, WALL, WALL ; a9
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; aa
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; ab
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; ac
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; ad
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; ae
+	tilecoll WALL, WALL, FLOOR, FLOOR ; af
+	tilecoll WALL, WALL, FLOOR, FLOOR ; b0, open Shucks trash can
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; b1, open Friend Ball trash can
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b2, open Hyper Potion trash can
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b3, open Moomoo Fudge trash can

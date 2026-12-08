@@ -2541,6 +2541,12 @@ Script_changeblock:
 	call GetBlockLocation
 	call GetScriptByte
 	ld [hl], a
+	; A connection's MAPCALLBACK_TILES runs before SaveScreen, which still
+	; needs the previous map's screen in wScreenSave (LoadConnectionGraphics
+	; re-applies these changes afterwards).
+	ldh a, [hMapEntryMethod]
+	cp MAPSETUP_CONNECTION
+	ret z
 	call BufferScreen
 	ret
 
@@ -2613,7 +2619,16 @@ Script_closetext:
 ; script command 0x49
 
 	call _OpenAndCloseMenu_HDMATransferTileMapAndAttrMap
+	ld hl, wVramState
+	bit VRAMSTATE_SPEECH_TEXTBOX_F, [hl]
+	jp z, CloseText
+	; Trainer scripts can branch or call other scripts after the textbox.
+	; Restore the graphics at the same speed regardless of what follows.
+	ld hl, wSpriteFlags
+	set SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 	call CloseText
+	ld hl, wSpriteFlags
+	res SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 	ret
 
 Script_autoinput:

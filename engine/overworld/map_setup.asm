@@ -65,7 +65,7 @@ MapSetupCommands:
 	dba SaveScreen ; 0c
 	dba BufferScreen ; 0d
 	dba LoadGraphics ; 0e
-	dba LoadTileset ; 0f
+	dba LoadConnectionGraphics ; 0f
 	dba LoadMapTimeOfDay ; 10
 	dba LoadMapPalettes ; 11
 	dba LoadWildMonData ; 12
@@ -125,6 +125,13 @@ LoadObjectsRunCallback_02:
 UpdateSavedMapObjects:
 	; Continue normally keeps saved NPCs. Refresh maps with outdated object scripts.
 	ld a, [wMapGroup]
+	cp GROUP_GOLDENROD_CITY
+	jr nz, .CheckOtherMaps
+	ld a, [wMapNumber]
+	cp MAP_GOLDENROD_CITY
+	jr z, .Reload
+	ld a, [wMapGroup]
+.CheckOtherMaps:
 	cp GROUP_VERMILION_GYM
 	jr z, .CheckVermilionGym
 	cp GROUP_MAHOGANY_TOWN
@@ -176,7 +183,7 @@ UpdateSavedMapObjects:
 	ret z
 .Reload:
 	farcall LoadMapAttributes
-	jr LoadObjectsRunCallback_02
+	jp LoadObjectsRunCallback_02
 
 ; unused
 	ret

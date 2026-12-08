@@ -138,6 +138,8 @@ PlaceMapNameSign::
 .draw_sign
 	cp 59
 	jr nz, .graphics_ok
+	xor a
+	ldh [hBGMapMode], a
 	call InitMapNameFrame
 	call PlaceMapNameCenterAlign
 	farcall HDMATransfer_OnlyTopFourRows
@@ -166,7 +168,17 @@ LoadMapNameSignGFX:
 	ld de, MapEntryFrameGFX
 	ld hl, vTiles0 tile MAP_NAME_SIGN_START
 	lb bc, BANK(MapEntryFrameGFX), 14
-	jp Get2bpp_2
+	jr CopyMapNameSignTiles
+
+CopyMapNameSignTiles:
+	ldh a, [rVBK]
+	push af
+	xor a
+	ldh [rVBK], a
+	call Get2bpp_2
+	pop af
+	ldh [rVBK], a
+	ret
 
 LoadMapNameSignFontChunk:
 ; Copy only the glyphs used by one eight-character half of this landmark.
@@ -262,7 +274,7 @@ endr
 	ld hl, vTiles1 tile (MAP_NAME_FONT_TILE_START - $80)
 	add hl, bc
 	lb bc, BANK(MapNameFontGFX), 1
-	jp Get2bpp_2
+	jp CopyMapNameSignTiles
 
 ReloadNextMapNameSignSpriteFacing:
 ; Work backward so the highest bank-0 tiles (the ones overlapping the map
@@ -296,6 +308,10 @@ ReloadNextMapNameSignSpriteFacing:
 	set 7, [hl] ; skip the first facing
 	res 6, [hl]
 	set 5, [hl] ; load VRAM bank 0
+	; This runs once per overworld frame while the player walks. The queued
+	; Get2bpp waits out two VBlanks per sheet, so a map with several bank-0
+	; sprites stuttered for a few steps after the sign hid. Copy in-frame.
+	set SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 	farcall GetUsedSprite
 	pop af
 	ld [wSpriteFlags], a
@@ -340,7 +356,13 @@ PlaceMapNameCenterAlign:
 	hlcoord 0, 2
 	add hl, bc
 	ld de, wStringBuffer1
+	ld a, [wTextboxFlags]
+	push af
+	res NO_TEXT_DELAY_F, a
+	ld [wTextboxFlags], a
 	call PlaceString
+	pop af
+	ld [wTextboxFlags], a
 	call RemapMapNameFont
 	ret
 

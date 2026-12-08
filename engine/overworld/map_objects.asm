@@ -2414,10 +2414,20 @@ Function5645:
 	ret
 
 Function565c:
+	ld a, [wVramState]
+	bit 6, a ; only window tilemaps contain text that can cover objects
+	jr z, .visible
+	bit VRAMSTATE_TEXTBOX_DRAWN_F, a
+	jr nz, .check_window
+	ld a, [wWindowStackSize]
+	and a
+	jr z, .visible
+.check_window
 	push bc
 	call Function56cd
 	pop bc
 	jr c, SetFacing_Standing
+.visible
 	call Function56a3
 	jr c, SetFacing_Standing
 	call Function5688
@@ -2559,14 +2569,12 @@ Function56cd:
 .ok7
 	ld a, d
 	ldh [hFFBF], a
-	; The well's Jirachi floats over scenery, whose $60-$7f tile IDs would
-	; otherwise be mistaken for text and hide it during idle sprite redraws.
-	; Keep the usual screen bounds above, and only bypass the tile mask when
-	; the entire floating sprite is safely above the speech textbox.
-	ld hl, OBJECT_SPRITE
-	add hl, bc
-	ld a, [hl]
-	cp SPRITE_JIRACHI
+	; In an ordinary speech window, the upper rows still contain scenery.
+	ld a, [wVramState]
+	bit VRAMSTATE_SPEECH_TEXTBOX_F, a
+	jr z, .loop
+	ld a, [wWindowStackSize]
+	and a
 	jr nz, .loop
 	ld hl, OBJECT_SPRITE_Y_OFFSET
 	add hl, bc
@@ -2600,8 +2608,7 @@ Function56cd:
 	push bc
 	call Coord2Tile
 	pop bc
-; NPCs disappear if standing on tile $60-$7f (or $e0-$ff),
-; since those IDs are for text characters and textbox frames.
+; The window uses these tile IDs for characters and textbox frames.
 	ld a, [hl]
 	cp FIRST_REGULAR_TEXT_CHAR
 	jr nc, .nope

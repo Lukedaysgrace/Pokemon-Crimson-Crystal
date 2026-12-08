@@ -546,7 +546,17 @@ _Get2bpp::
 	pop hl
 	pop bc
 
+	; Like Request2bpp, keep VBlank's BG map refresh out of the copy. It
+	; writes with whatever rVBK is set and then forces bank 0, so a refresh
+	; between bursts of a bank-1 copy (portraits, sprite reloads) would put
+	; tile IDs in the attribute map and the rest of the copy on bank-0 tiles.
+	ldh a, [hBGMapMode]
+	push af
+	xor a
+	ldh [hBGMapMode], a
 	call CopyScratchToVRAM
+	pop af
+	ldh [hBGMapMode], a
 
 	; restore the previous bank
 	pop af

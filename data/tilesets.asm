@@ -1,7 +1,7 @@
 tileset: MACRO
 	dba \1GFX, \1Meta, \1Coll, \1Attr
 	dw \1Anim
-	db 0 ; unused padding (keeps each entry 15 bytes, matching wTileset in wram.asm)
+	db 0 ; clears wConnectionSourceTileset
 ENDM
 
 ; Associated data:

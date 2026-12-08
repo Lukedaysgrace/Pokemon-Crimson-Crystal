@@ -198,7 +198,7 @@ SPRITE_POKEMON EQU const_value
 	const SPRITE_LAPRAS ; 9c
 	const SPRITE_RHYDON ; 9d
 	const SPRITE_MOLTRES ; 9e
-	const SPRITE_SNORLAX ; 9f
+	const SPRITE_MUNCHLAX ; c1; was SPRITE_SNORLAX (never placed). Uses MunchlaxSpriteData, not SpriteMons
 	const SPRITE_GYARADOS ; a0
 	const SPRITE_LUGIA ; a1
 	const SPRITE_HO_OH ; a2
@@ -239,6 +239,10 @@ SPRITE_POKEMON EQU const_value
 	assert const_value <= $e7, "Pokemon sprites overlap Day-Care sprite IDs"
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)
+; SPRITE_MUNCHLAX (three authored poses) reuses an unplaced SpriteMons slot
+; above. $e6 is SPRITE_STARYU, which the Starmie Doll decoration still uses.
+
+SPRITEFLAGS_FAST_TRANSFER_F EQU 4 ; scoped to closing a scripted speech textbox
 	const_def $e7
 	const SPRITE_DAY_CARE_MON_1 ; e7
 	const SPRITE_DAY_CARE_MON_2 ; e8

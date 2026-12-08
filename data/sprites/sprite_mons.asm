@@ -30,7 +30,7 @@ SpriteMons:
 	dw LAPRAS
 	dw RHYDON
 	dw MOLTRES
-	dw SNORLAX
+	dw SNORLAX ; slot used by SPRITE_MUNCHLAX, which loads its own sheet
 	dw GYARADOS
 	dw LUGIA
 	dw HO_OH

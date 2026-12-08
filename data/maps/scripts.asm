@@ -369,7 +369,6 @@ INCLUDE "maps/Route31VioletGate.asm"
 SECTION "Map Scripts 19", ROMX
 
 INCLUDE "maps/AzaleaTown.asm"
-INCLUDE "maps/GoldenrodCity.asm"
 INCLUDE "maps/SaffronCity.asm"
 INCLUDE "maps/MahoganyRedGyaradosSpeechHouse.asm"
 INCLUDE "maps/MahoganyGym.asm"
@@ -383,6 +382,11 @@ INCLUDE "maps/RedsHouse1F.asm"
 INCLUDE "maps/RedsHouse2F.asm"
 INCLUDE "maps/BluesHouse.asm"
 INCLUDE "maps/OaksLab.asm"
+
+
+SECTION "Goldenrod City Map Scripts", ROMX
+
+INCLUDE "maps/GoldenrodCity.asm"
 
 
 SECTION "Shucks Map Scripts", ROMX

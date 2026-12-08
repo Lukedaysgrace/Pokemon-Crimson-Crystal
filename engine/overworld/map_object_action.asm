@@ -60,6 +60,8 @@ SetFacingStepAction:
 	ld a, [hl]
 	cp SPRITE_HOSTESS_DANCE
 	jr z, SetFacingHostessDance
+	cp SPRITE_MUNCHLAX
+	jr z, SetFacingSleepingMunchlax
 	farcall_a GetOverworldSpriteType
 	cp MON_ICON_SPRITE
 	jp z, SetFacingBounce
@@ -100,6 +102,24 @@ SetFacingHostessDance:
 	ld a, FACING_STEP_UP_0
 	jr z, .show_pose
 	ld a, FACING_STEP_LEFT_0
+.show_pose
+	ld hl, OBJECT_FACING_STEP
+	add hl, bc
+	ld [hl], a
+	ret
+
+SetFacingSleepingMunchlax:
+	; The encounter script turns it left to select the third, awake pose.
+	call GetSpriteDirection
+	cp FACING_STEP_LEFT_0
+	jr z, .show_pose
+	ld hl, OBJECT_STEP_FRAME
+	add hl, bc
+	inc [hl]
+	ld a, FACING_STEP_DOWN_0
+	bit 5, [hl]
+	jr z, .show_pose
+	ld a, FACING_STEP_UP_0
 .show_pose
 	ld hl, OBJECT_FACING_STEP
 	add hl, bc

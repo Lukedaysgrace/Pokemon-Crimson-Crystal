@@ -339,3 +339,7 @@ SECTION "Nurse Chansey Sprite", ROMX
 NurseChanseySpriteGFX:: INCBIN "gfx/sprites/nurse_chansey.2bpp"
 NurseChanseySpriteGFXEnd::
 assert NurseChanseySpriteGFXEnd - NurseChanseySpriteGFX == 12 * 16
+
+SECTION "Munchlax Sprite", ROMX
+MunchlaxSpriteGFX:: INCBIN "gfx/sprites/munchlax.2bpp"
+assert @ - MunchlaxSpriteGFX == 12 * 16
