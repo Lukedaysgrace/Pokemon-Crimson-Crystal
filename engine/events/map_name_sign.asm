@@ -145,7 +145,7 @@ PlaceMapNameSign::
 	farcall HDMATransfer_OnlyTopFourRows
 
 .graphics_ok
-	ld a, SCREEN_HEIGHT_PX - 4 * TILE_WIDTH
+	ld a, MAP_NAME_SIGN_WINDOW_Y ; weather particles clip to this (weather.asm)
 	ldh [rWY], a
 	ldh [hWY], a
 	ret

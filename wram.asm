@@ -150,7 +150,7 @@ wDebugFlags:: db
 wGameLogicPaused:: db ; c2cd
 wSpriteUpdatesEnabled:: db
 
-wUnusedScriptByteBuffer:: db
+wTimeGatedRefreshHour:: db ; hHours of the last RefreshTimeGatedMapState pass (was an unused script byte)
 
 wMapTimeOfDay:: db
 

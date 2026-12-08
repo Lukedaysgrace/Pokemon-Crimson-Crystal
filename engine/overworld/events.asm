@@ -213,6 +213,8 @@ HandleMapTimeAndJoypad:
 	call UpdateTime
 	call GetJoypad
 	call TimeOfDayPals
+	; time-window NPCs, weekday visitors and day/night songs follow the clock
+	farcall RefreshTimeGatedMapState
 	ld a, [wMapGroup]
 	cp GROUP_GOLDENROD_CITY
 	ret nz

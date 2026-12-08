@@ -1075,3 +1075,4 @@ INCLUDE "data/trainers/open_progression.asm"
 SECTION "Night Music Switch", ROMX
 
 INCLUDE "engine/overworld/night_music.asm"
+INCLUDE "engine/overworld/time_gated_objects.asm"

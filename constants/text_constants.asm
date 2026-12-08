@@ -33,6 +33,10 @@ TEXTBOX_INNERY EQU TEXTBOX_Y + 2
 ; this is the lowest y whose bottom row would land on the box's top border; a
 ; particle at or past it is dropped and reads as having slipped behind the box.
 DEF SPEECH_TEXTBOX_CLIP_Y EQU TEXTBOX_Y * TILE_WIDTH + 2 * TILE_WIDTH - (TILE_WIDTH - 1)
+; The location sign's window top (PlaceMapNameSign) and the OAM y at which an
+; 8-pixel weather particle would start to overlap it.
+DEF MAP_NAME_SIGN_WINDOW_Y EQU SCREEN_HEIGHT_PX - 4 * TILE_WIDTH
+DEF MAP_NAME_SIGN_CLIP_Y EQU MAP_NAME_SIGN_WINDOW_Y + 2 * TILE_WIDTH - (TILE_WIDTH - 1)
 
 ; PrintNum bit flags
 	const_def 5

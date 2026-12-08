@@ -8,6 +8,13 @@ UpdateTimeOfDayPal::
 	ld [wCurTimeOfDay], a
 	call GetTimePalette
 	ld [wTimeOfDayPal], a
+	; Settling wCurTimeOfDay here means _TimeOfDayPals never sees a dusk or
+	; dawn that passed while a submenu (party, Pack, Pokegear, ...) was open,
+	; so it never got to swap harsh sunlight for plain sun. The sun then kept
+	; tinting the night palette until the next map load. Settle it here too;
+	; the callers rebuild the palettes afterwards (map setup also re-reads the
+	; weather right after, which this does not disturb).
+	farcall RefreshTimeGatedWeather
 	ret
 
 _TimeOfDayPals::
