@@ -1953,6 +1953,7 @@ BattleCommand_CheckHit:
 	ret nz
 .not_minimize_slam
 
+	farcall WonderSkinBaseAccuracy_Core
 	call .StatModifiers
 
 	ld a, [wPlayerMoveStruct + MOVE_ACC]

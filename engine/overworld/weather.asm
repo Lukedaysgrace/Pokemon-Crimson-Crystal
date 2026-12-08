@@ -1150,6 +1150,22 @@ AppendWeatherParticle:
 	jr nc, .clipped
 .not_behind_textbox
 
+; The location sign that pops up on entering an area is a window over the
+; bottom four rows. OAM draws on top of the window, so without this the rain,
+; snow, sand and petals streamed straight across the place name. Hold them
+; above it exactly like the speech textbox: they vanish at its top edge and
+; come back the moment PlaceMapNameSign drops the window again.
+	ld a, [wLandmarkSignTimer]
+	and a
+	jr z, .no_location_sign
+	ldh a, [hWY]
+	cp MAP_NAME_SIGN_WINDOW_Y
+	jr nz, .no_location_sign
+	ld a, b
+	cp MAP_NAME_SIGN_CLIP_Y
+	jr nc, .clipped
+.no_location_sign
+
 	ld a, [wVramState]
 	bit 1, a
 	jr z, .full_budget

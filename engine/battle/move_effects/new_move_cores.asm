@@ -2064,6 +2064,16 @@ BattleClearSmogReset_Core:
 	ld a, [wHitSubstitute]
 	and a
 	ret nz
+	; Runs before checkfaint now: a knocked-out target has nothing to reset.
+	ld hl, wEnemyMonHP
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_target_hp
+	ld hl, wBattleMonHP
+.got_target_hp
+	ld a, [hli]
+	or [hl]
+	ret z
 	ldh a, [hBattleTurn]
 	push af
 	and a

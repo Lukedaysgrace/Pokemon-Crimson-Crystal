@@ -37,9 +37,11 @@ ClearSmog:
 	applydamage
 	criticaltext
 	supereffectivetext
+	; Showdown: Clear Smog's onHit reset precedes the target's DamagingHit
+	; reactions (Stamina, Weak Armor, ...), which run from checkfaint.
+	resetfoestats
 	checkfaint
 	buildopponentrage
-	resetfoestats
 	kingsrock
 	endmove
 

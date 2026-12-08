@@ -875,10 +875,15 @@ IntimidateAbility:
 	ld [wEffectFailed], a
 	ld b, ATTACK
 	call AbilityLowerOppStat
-	; if the stat fell, proc the opponent's Rattled
+	; Rattled reacts to Intimidate's Attack drop unless something blocked it
+	; (Substitute, Mist, Clear Body & co.). Showdown's AfterBoost still sees
+	; the drop when Attack was already at -6, so "won't go lower" (3) counts.
 	ld a, [wFailedMessage]
 	and a
+	jr z, .rattled
+	cp 3
 	jp nz, EndAbility
+.rattled
 	call SwitchTurn
 	call GetTrueUserIgnorableAbility
 	cp RATTLED
@@ -4175,8 +4180,7 @@ AbilityAccuracyMods::
 	jp z, .snow_cloak
 	cp TANGLED_FEET
 	jp z, .tangled_feet
-	cp WONDER_SKIN
-	jp z, .wonder_skin
+	; Wonder Skin is applied before the stage math: WonderSkinBaseAccuracy_Core
 	ret
 
 .status_class_block
@@ -4285,17 +4289,6 @@ AbilityAccuracyMods::
 	srl b
 	ret
 
-.wonder_skin
-	; status moves get 50% accuracy at most
-	call GetMoveCategory
-	cp CATEGORIZE_STATUS
-	ret nz
-	ld a, b
-	cp 50 percent + 1
-	ret c
-	ld b, 50 percent + 1
-	ret
-
 .armor_tail_blocks
 ; carry if the attacker's move has increased EFFECTIVE priority
 ; (base priority plus the attacker's Prankster/Gale Wings/Triage boosts)
@@ -4386,6 +4379,27 @@ ApplyWideLensAccuracy_Core::
 .scale
 	ld a, 110
 	jp AccuracyPercent
+
+WonderSkinBaseAccuracy_Core::
+; Showdown's Wonder Skin (ModifyAccuracy, priority 10) replaces a status
+; move's numeric accuracy with 50 before accuracy/evasion stages and the
+; other accuracy modifiers (Compound Eyes, ...) apply. checkhit calls this
+; just before .StatModifiers scales the move struct's accuracy byte; the
+; always-hit paths have already returned by then.
+	call GetOpponentIgnorableAbility
+	cp WONDER_SKIN
+	ret nz
+	call GetMoveCategory
+	cp CATEGORIZE_STATUS
+	ret nz
+	ld hl, wPlayerMoveStruct + MOVE_ACC
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_acc
+	ld hl, wEnemyMoveStruct + MOVE_ACC
+.got_acc
+	ld [hl], 50 percent
+	ret
 
 DefenderUnawareAccuracy_Core::
 ; b = the user's accuracy stage. The target's Unaware ignores the user's
@@ -8001,6 +8015,7 @@ SoundMoves:
 	dw DISARMING_VOICE
 	dw SNARL
 	dw EERIE_SPELL
+	dw HEAL_BELL ; no foe target; counts for Throat Spray
 	dw -1
 
 BallBombMoves:
@@ -8019,6 +8034,8 @@ BallBombMoves:
 	dw SEED_BOMB
 	dw BULLET_SEED
 	dw WEATHER_BALL
+	dw ELECTRO_BALL
+	dw ROCK_WRECKER
 	dw -1
 
 WindMoves:
@@ -8033,7 +8050,7 @@ WindMoves:
 	dw HEAT_WAVE
 	dw AIR_CUTTER
 	dw PETAL_BLIZZARD
-	dw OMINOUS_WIND
+	dw FAIRY_WIND
 	dw -1
 
 PowderMoves:
@@ -8499,8 +8516,9 @@ CopyOppMovesToBuffer:
 	ret
 
 ForewarnAbility:
-; Reveals the foe's strongest move (highest base power; if the foe only
-; has status moves, the first move is revealed).
+; Reveals the foe's strongest move (Showdown: highest Forewarn power, ties
+; picked at random). Status moves rank 0 and are never revealed, so a foe
+; with nothing but status moves gives no warning at all.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBuffer1)
@@ -8508,7 +8526,7 @@ ForewarnAbility:
 	call CopyOppMovesToBuffer
 	ld hl, wBuffer1
 	ld b, 0 ; best power
-	ld c, 0 ; best move id
+	ld c, 0 ; chosen move id
 	ld e, NUM_MOVES
 .scan
 	ld a, [hli]
@@ -8522,10 +8540,31 @@ ForewarnAbility:
 	pop bc
 	pop de
 	pop hl
+	and a
+	jr z, .next ; status move
 	cp b
 	jr c, .next
-	jr z, .next
+	jr z, .tie
+	; a new best: it is the only candidate so far
 	ld b, a
+	ld c, d
+	ld a, 1
+	ld [wBuffer6], a
+	jr .next
+.tie
+	; reservoir pick: the n-th equally strong move replaces the choice 1/n
+	ld a, [wBuffer6]
+	inc a
+	ld [wBuffer6], a
+	push hl
+	push de
+	push bc
+	call BattleRandomRange
+	pop bc
+	pop de
+	pop hl
+	and a
+	jr nz, .next
 	ld c, d
 .next
 	dec e
@@ -8534,14 +8573,9 @@ ForewarnAbility:
 	ld a, c
 	and a
 	jr nz, .got_move
-	ld a, [wBuffer1]
-	and a
-	jr nz, .use_first
 	pop af
 	ldh [rSVBK], a
-	ret ; no moves at all
-.use_first
-	ld c, a
+	ret ; no damaging moves: Forewarn stays silent
 .got_move
 	pop af
 	ldh [rSVBK], a
@@ -8636,11 +8670,12 @@ AnticipationAbility:
 	call GetMoveAttribute
 	cp EFFECT_OHKO
 	jr z, .shudder
-	; only damaging moves count
+	; only damaging moves count - by category, as in Showdown, so fixed- and
+	; variable-damage moves (Seismic Toss, Counter, ...) are included
 	ld l, e
-	ld a, MOVE_POWER
+	ld a, MOVE_CATEGORY
 	call GetMoveAttribute
-	and a
+	cp CATEGORIZE_STATUS
 	jr z, .next
 	; super effective vs the holder's typing?
 	call AnticipationMoveType

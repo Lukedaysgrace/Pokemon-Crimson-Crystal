@@ -1,0 +1,140 @@
+# Showdown parity checks for the December ability fixes.
+
+# Filter / Solid Rock: x0.75 on 2x hits, but deliberately x0.5 on 4x hits
+# (a house rule to soften crippling double weaknesses; not Showdown).
+- name: Filter control - 4x Ice Beam on Gligar
+  id: filter_4x_control
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ICE_BEAM]}
+  enemy: {species: GLIGAR, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  turns: 1
+  assert:
+    - "enemy.hp < enemy.start_hp"
+- name: Filter halves a 4x hit (house rule)
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ICE_BEAM]}
+  enemy: {species: GLIGAR, level: 100, ability: FILTER, moves: [SPLASH]}
+  rng: forced_high
+  turns: 1
+  assert:
+    - "(enemy.start_hp - enemy.hp) * 100 >= result('filter_4x_control')['enemy']['damage'] * 45"
+    - "(enemy.start_hp - enemy.hp) * 100 <= result('filter_4x_control')['enemy']['damage'] * 55"
+- name: Solid Rock halves a 4x hit (house rule)
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ICE_BEAM]}
+  enemy: {species: GLIGAR, level: 100, ability: SOLID_ROCK, moves: [SPLASH]}
+  rng: forced_high
+  turns: 1
+  assert:
+    - "(enemy.start_hp - enemy.hp) * 100 >= result('filter_4x_control')['enemy']['damage'] * 45"
+    - "(enemy.start_hp - enemy.hp) * 100 <= result('filter_4x_control')['enemy']['damage'] * 55"
+
+# Wonder Skin sets a status move's accuracy to 50 BEFORE accuracy stages.
+- name: Wonder Skin control - Thunder Wave lands on a 160 roll
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0xA0
+  turns: 1
+  assert:
+    - "enemy.status != 0"
+- name: Wonder Skin makes the same roll miss
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: SNORLAX, level: 50, ability: WONDER_SKIN, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0xA0
+  turns: 1
+  assert:
+    - "enemy.status == 0"
+- name: Accuracy stages scale Wonder Skin's 50 (+6 accuracy always hits)
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: SNORLAX, level: 50, ability: WONDER_SKIN, moves: [SPLASH]}
+  setup_wram: {wPlayerAccLevel: 13}
+  rng: forced
+  rng_value: 0xC0
+  turns: 1
+  assert:
+    - "enemy.status != 0"
+
+# Rattled reacts to Intimidate even when Attack is already at -6.
+- name: Rattled control - Intimidate from a Roared-in Gyarados
+  player: {species: MEW, level: 50, ability: RATTLED, moves: [ROAR]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2: {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced
+  rng_value: 1
+  turns: 1
+  assert:
+    - "enemy.species == 'GYARADOS'"
+    - "player.stat_levels[0] == 6"
+    - "player.stat_levels[2] == 8"
+- name: Rattled still triggers when Attack cannot drop further
+  player: {species: MEW, level: 50, ability: RATTLED, moves: [ROAR]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2: {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy_class: FALKNER
+  setup_wram: {wPlayerStatLevels: [1, 7, 7, 7, 7, 7, 7]}
+  rng: forced
+  rng_value: 1
+  turns: 1
+  assert:
+    - "enemy.species == 'GYARADOS'"
+    - "player.stat_levels[0] == 1"
+    - "player.stat_levels[2] == 8"
+
+# Anticipation counts every damaging move by category, fixed damage included.
+# (Entry banners at battle start are not logged, so Roar brings the holder in.)
+- name: Anticipation shudders at Seismic Toss
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ROAR, SEISMIC_TOSS]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2: {species: SNORLAX, level: 50, ability: ANTICIPATION, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced
+  rng_value: 1
+  turns: 1
+  assert:
+    - "enemy.species == 'SNORLAX'"
+    - "ability_seen('ANTICIPATION')"
+- name: Anticipation stays quiet against status moves
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ROAR, GROWL]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2: {species: SNORLAX, level: 50, ability: ANTICIPATION, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced
+  rng_value: 1
+  turns: 1
+  assert:
+    - "enemy.species == 'SNORLAX'"
+    - "not ability_seen('ANTICIPATION')"
+
+# Forewarn: ties are random, status-only movesets reveal nothing.
+- name: Forewarn control - a status move beside a damaging one is skipped
+  player: {species: JYNX, level: 50, ability: FOREWARN, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GROWL, PSYBEAM]}
+  rng: forced_high
+  turns: 0
+  assert:
+    - "text_seen('PSYBEAM')"
+- name: Forewarn reveals nothing when the foe has only status moves
+  player: {species: JYNX, level: 50, ability: FOREWARN, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH, GROWL]}
+  rng: forced_high
+  turns: 0
+  assert:
+    - "not text_seen('SPLASH')"
+    - "not text_seen('GROWL')"
+- name: Forewarn tie picks the later move on an even roll
+  player: {species: JYNX, level: 50, ability: FOREWARN, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDERBOLT, ICE_BEAM]}
+  rng: forced
+  rng_value: 0x14
+  turns: 0
+  assert:
+    - "text_seen('ICE BEAM')"
+- name: Forewarn tie keeps the earlier move on an odd roll
+  player: {species: JYNX, level: 50, ability: FOREWARN, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDERBOLT, ICE_BEAM]}
+  rng: forced
+  rng_value: 0x15
+  turns: 0
+  assert:
+    - "text_seen('THUNDERBOLT')"

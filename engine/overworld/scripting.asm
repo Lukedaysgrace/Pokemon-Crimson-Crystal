@@ -2609,9 +2609,9 @@ Script_writeunusedbytebuffer:
 ; script command 0x4a
 ; parameters: byte
 
-	call GetScriptByte
-	ld [wUnusedScriptByteBuffer], a
-	ret
+	; The byte it wrote was never read; its WRAM now tracks the clock hour
+	; for RefreshTimeGatedMapState, so the parameter is just consumed.
+	jp GetScriptByte
 
 	db closetext_command ; unused
 
