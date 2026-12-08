@@ -310,6 +310,11 @@ ItemDescriptions:
 	dw SHUCKS_RESERVEDesc
 	dw STOUT_CHARMDesc
 	dw CardCaseDesc
+	dw MoomooFudgeDesc
+
+MoomooFudgeDesc:
+	db   "Sweet farm fudge."
+	next "Restores 80 HP.@"
 
 MasterBallDesc:
 	db   "The best BALL. It"

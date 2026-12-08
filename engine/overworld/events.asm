@@ -213,6 +213,13 @@ HandleMapTimeAndJoypad:
 	call UpdateTime
 	call GetJoypad
 	call TimeOfDayPals
+	ld a, [wMapGroup]
+	cp GROUP_GOLDENROD_CITY
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_GOLDENROD_CITY
+	ret nz
+	farcall GoldenrodCityRefreshTrashClock
 	ret
 
 HandleMapObjects:
@@ -227,13 +234,7 @@ HandleMapBackground:
 	farcall PlaceMapNameSign
 	ld a, [wMapGroup]
 	cp GROUP_ROUTE_43
-	jr z, .route_43
-	cp GROUP_GOLDENROD_CITY
 	ret nz
-	farcall UpdateGoldenrodStreetlightCorners
-	ret
-
-.route_43
 	farcall UpdateRoute43PuddlePalette
 	ret
 

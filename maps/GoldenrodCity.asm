@@ -14,13 +14,22 @@
 	const GOLDENRODCITY_ROCKET5
 	const GOLDENRODCITY_ROCKET6
 	const GOLDENRODCITY_MOVETUTOR
+	const GOLDENRODCITY_MUNCHLAX
+
+DEF GOLDENROD_SHUCKS_CAN_OPEN_BLOCK EQU $b0
+DEF GOLDENROD_FRIEND_BALL_CAN_OPEN_BLOCK EQU $b1
+DEF GOLDENROD_HYPER_POTION_CAN_OPEN_BLOCK EQU $b2
+DEF GOLDENROD_FUDGE_CAN_OPEN_BLOCK EQU $b3
+DEF GOLDENROD_FUDGE_CAN_CLOSED_BLOCK EQU $ae
+DEF EVENT_GOLDENROD_MUNCHLAX_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 
 GoldenrodCity_MapScripts:
 	db 0 ; scene scripts
 
-	db 2 ; callbacks
+	db 3 ; callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPointAndFloria
-	callback MAPCALLBACK_OBJECTS, .MoveTutor
+	callback MAPCALLBACK_OBJECTS, .Objects
+	callback MAPCALLBACK_TILES, .TrashCans
 
 .FlyPointAndFloria:
 	setflag ENGINE_FLYPOINT_GOLDENROD
@@ -31,6 +40,14 @@ GoldenrodCity_MapScripts:
 .FloriaDone:
 	return
 
+.Objects:
+	clearevent EVENT_GOLDENROD_MUNCHLAX_HIDDEN
+	checkflag ENGINE_GOLDENROD_CAUGHT_MUNCHLAX
+	iftrue .HideMunchlax
+	checkflag ENGINE_GOLDENROD_FOUGHT_MUNCHLAX_TONIGHT
+	iffalse .MoveTutor
+.HideMunchlax:
+	setevent EVENT_GOLDENROD_MUNCHLAX_HIDDEN
 .MoveTutor:
 	checkevent EVENT_BEAT_PRYCE
 	iffalse .MoveTutorDone
@@ -49,6 +66,266 @@ GoldenrodCity_MapScripts:
 	appear GOLDENRODCITY_MOVETUTOR
 .MoveTutorDone:
 	return
+
+.TrashCans:
+	callasm GoldenrodCityInitTrashNight
+	checkflag ENGINE_GOLDENROD_SHUCKS_CAN_OPEN
+	iffalse .FriendBallCan
+	changeblock 7, 22, GOLDENROD_SHUCKS_CAN_OPEN_BLOCK
+.FriendBallCan:
+	checkflag ENGINE_GOLDENROD_TRASH_FRIEND_BALL
+	iffalse .HyperPotionCan
+	changeblock 11, 31, GOLDENROD_FRIEND_BALL_CAN_OPEN_BLOCK
+.HyperPotionCan:
+	checkflag ENGINE_GOLDENROD_TRASH_HYPER_POTION
+	iffalse .FudgeCan
+	changeblock 6, 6, GOLDENROD_HYPER_POTION_CAN_OPEN_BLOCK
+.FudgeCan:
+	callasm GoldenrodCitySetFudgeCanBlock
+	return
+
+GoldenrodCityInitTrashNight:
+	call UpdateTime
+GoldenrodCityUpdateTrashNight:
+	call GoldenrodCityGetTrashNight
+.update
+	ld hl, wGoldenrodTrashFlags
+	bit GOLDENROD_TRASH_INITIALIZED_F, [hl]
+	jr nz, .check_night
+	ld [hl], 1 << GOLDENROD_TRASH_INITIALIZED_F
+.check_night
+	cp -1
+	jr z, .clear_night
+	ld hl, wGoldenrodTrashNight
+	cp [hl]
+	ret z
+	ld [hl], a
+.clear_night
+	ld hl, wGoldenrodTrashFlags
+	ld a, [hl]
+	and $ff ^ GOLDENROD_TRASH_NIGHT_MASK
+	ld [hl], a
+	ret
+
+GoldenrodCityGetTrashNight:
+	ld a, [wTimeOfDay]
+	cp NITE_F
+	ld a, -1
+	ret nz
+	; Early morning hours below 4 AM belong to the previous evening.
+	; The RTC day wraps at 140 independently of the player's start day.
+	ld a, [wStartDay]
+	ld b, a
+	ld a, [wCurDay]
+	sub b
+	ld b, a
+	ldh a, [hHours]
+	cp MORN_HOUR
+	ld a, b
+	jr nc, .normalize
+	dec a
+.normalize
+	cp -1
+	jr nz, .wrap
+	ld a, 139
+.wrap
+	cp 140
+	ret c
+	sub 140
+	ret
+
+GoldenrodCitySetFudgeCanBlock:
+	ld de, (36 + 4) * $100 + 26 + 4
+	call GetBlockLocation
+	ld a, [wGoldenrodTrashFlags]
+	and (1 << GOLDENROD_TRASH_FUDGE_F) | (1 << GOLDENROD_TRASH_NIGHT_OPEN_F)
+	ld a, GOLDENROD_FUDGE_CAN_CLOSED_BLOCK
+	jr z, .write
+	ld a, GOLDENROD_FUDGE_CAN_OPEN_BLOCK
+.write
+	cp [hl]
+	ld [hl], a
+	ret
+
+GoldenrodCityRefreshTrashClock::
+	; Keep the last sprite refresh separate from the night used by the tile
+	; callback. Closing a menu can reload tiles and leave the object masks live.
+	call GoldenrodCityGetTrashNight
+	ld hl, wGoldenrodTrashObservedNight
+	cp [hl]
+	ret z
+	ld b, a
+	ld a, [wScriptRunning]
+	and a
+	ret nz
+	; QueueMapTopLeftQuarter places the can from wXCoord and wBGMapAnchor,
+	; which only agree once the camera has settled. Mid-step the anchor has
+	; already moved, so the quarter would be drawn one tile off. Leave the
+	; observed night alone and retry once the player is standing still.
+	ld a, [wPlayerStepFlags]
+	and a
+	ret nz
+	ld a, b
+	ld [hl], a
+	call GoldenrodCityUpdateTrashNight.update
+	ld a, [wTimeOfDay]
+	cp NITE_F
+	jr nz, .hide_munchlax
+	ld a, [wGoldenrodTrashFlags]
+	and (1 << GOLDENROD_TRASH_CAUGHT_MUNCHLAX_F) | (1 << GOLDENROD_TRASH_FOUGHT_MUNCHLAX_F)
+	jr nz, .hide_munchlax
+	xor a
+	ld [wObjectMasks + GOLDENRODCITY_MUNCHLAX - 1], a
+	farcall InitializeVisibleSprites
+	jr .can
+.hide_munchlax
+	ld a, GOLDENRODCITY_MUNCHLAX - 1
+	call DeleteObjectStruct
+.can
+	call GoldenrodCitySetFudgeCanBlock
+	ret z
+	push af
+	call BufferScreen
+	; The changed quadrant contains the can at (36, 26). The viewport
+	; starts four movement tiles before the player's current coordinates.
+	ld a, [wXCoord]
+	ld c, a
+	ld a, 36 + 4
+	sub c
+	cp SCREEN_WIDTH / 2
+	jr nc, .offscreen
+	ld c, a
+	ld a, [wYCoord]
+	ld b, a
+	ld a, 26 + 4
+	sub b
+	cp SCREEN_HEIGHT / 2
+	jr nc, .offscreen
+	ld b, a
+	pop af
+	farcall_a QueueMapTopLeftQuarter
+	ret
+.offscreen
+	pop af
+	ret
+
+GoldenrodCityShucksTrashCan:
+	checkflag ENGINE_GOLDENROD_SHUCKS_CAN_OPEN
+	iftrue .Read
+	setflag ENGINE_GOLDENROD_SHUCKS_CAN_OPEN
+	changeblock 7, 22, GOLDENROD_SHUCKS_CAN_OPEN_BLOCK
+.Read:
+	jumptext GoldenrodCityShucksTrashCanText
+
+GoldenrodCityFriendBallTrashCan:
+	checkflag ENGINE_GOLDENROD_TRASH_FRIEND_BALL
+	iftrue GoldenrodCityEmptyTrashCan
+	opentext
+	verbosegiveitem FRIEND_BALL
+	iffalse GoldenrodCityTrashCanCloseText
+	setflag ENGINE_GOLDENROD_TRASH_FRIEND_BALL
+	changeblock 11, 31, GOLDENROD_FRIEND_BALL_CAN_OPEN_BLOCK
+	sjump GoldenrodCityTrashCanCloseText
+
+GoldenrodCityHyperPotionTrashCan:
+	checkflag ENGINE_GOLDENROD_TRASH_HYPER_POTION
+	iftrue GoldenrodCityEmptyTrashCan
+	opentext
+	verbosegiveitem HYPER_POTION
+	iffalse GoldenrodCityTrashCanCloseText
+	setflag ENGINE_GOLDENROD_TRASH_HYPER_POTION
+	changeblock 6, 6, GOLDENROD_HYPER_POTION_CAN_OPEN_BLOCK
+	sjump GoldenrodCityTrashCanCloseText
+
+GoldenrodCityFudgeTrashCan:
+	callasm GoldenrodCityUpdateTrashNight
+	checkflag ENGINE_GOLDENROD_TRASH_FUDGE
+	iftrue GoldenrodCityEmptyTrashCan
+	checktime NITE
+	iftrue .AtNight
+	opentext
+	verbosegiveitem MOOMOO_FUDGE
+	iffalse GoldenrodCityTrashCanCloseText
+	setflag ENGINE_GOLDENROD_TRASH_FUDGE
+	changeblock 36, 26, GOLDENROD_FUDGE_CAN_OPEN_BLOCK
+	sjump GoldenrodCityTrashCanCloseText
+.AtNight:
+	checkflag ENGINE_GOLDENROD_TRASH_NIGHT_OPEN
+	iftrue .Read
+	setflag ENGINE_GOLDENROD_TRASH_NIGHT_OPEN
+	changeblock 36, 26, GOLDENROD_FUDGE_CAN_OPEN_BLOCK
+.Read:
+	jumptext GoldenrodCityMunchlaxTrashCanText
+
+GoldenrodCityTrashCanCloseText:
+	closetext
+	end
+
+GoldenrodCityEmptyTrashCan:
+	jumptext GoldenrodCityEmptyTrashCanText
+
+GoldenrodCityMunchlax:
+	callasm GoldenrodCityUpdateTrashNight
+	checktime NITE
+	iffalse .Leave
+	checkflag ENGINE_GOLDENROD_CAUGHT_MUNCHLAX
+	iftrue .Leave
+	checkflag ENGINE_GOLDENROD_FOUGHT_MUNCHLAX_TONIGHT
+	iftrue .Leave
+	checkitem MOOMOO_FUDGE
+	iftrue .Awake
+	jumptext GoldenrodCityMunchlaxAsleepText
+.Awake:
+	turnobject GOLDENRODCITY_MUNCHLAX, LEFT
+	pause 1
+	opentext
+	writetext GoldenrodCityMunchlaxAwakeText
+	cry MUNCHLAX
+	waitbutton
+	closetext
+	setflag ENGINE_GOLDENROD_FOUGHT_MUNCHLAX_TONIGHT
+	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
+	loadwildmon MUNCHLAX, 15
+	startbattle
+	special CheckCaughtWildMon
+	iffalse .AfterBattle
+	setflag ENGINE_GOLDENROD_CAUGHT_MUNCHLAX
+.AfterBattle:
+	disappear GOLDENRODCITY_MUNCHLAX
+	reloadmapafterbattle
+	end
+.Leave:
+	disappear GOLDENRODCITY_MUNCHLAX
+	end
+
+GoldenrodCityShucksTrashCanText:
+	text "YUCK! Shouldn't"
+	line "have looked."
+	done
+
+GoldenrodCityEmptyTrashCanText:
+	text "It's empty."
+	done
+
+GoldenrodCityMunchlaxTrashCanText:
+	text "Looks like"
+	line "Munchlax ate"
+	cont "everything in"
+	cont "here…"
+	done
+
+GoldenrodCityMunchlaxAsleepText:
+	text "Munchlax must have"
+	line "ate everything in"
+	cont "the trashcan and"
+	cont "passed out."
+	done
+
+GoldenrodCityMunchlaxAwakeText:
+	text "Munchlax smells"
+	line "the fudge in your"
+	cont "PACK!"
+	done
 
 MoveTutorScript:
 	faceplayer
@@ -582,7 +859,7 @@ GoldenrodCity_MapEvents:
 
 	db 0 ; coord events
 
-	db 15 ; bg events
+	db 19 ; bg events
 	bg_event 10, 14, BGEVENT_READ, GoldenrodCityStationSign
 	bg_event  4, 17, BGEVENT_READ, GoldenrodCityRadioTowerSign
 	bg_event 26, 27, BGEVENT_READ, GoldenrodDeptStoreSign
@@ -598,8 +875,12 @@ GoldenrodCity_MapEvents:
 	bg_event  8, 30, BGEVENT_READ, GoldenrodCityUndergroundSignSouth
 	bg_event 16, 27, BGEVENT_UP, GoldenrodCityPokecenterSign
 	bg_event 30,  6, BGEVENT_READ, GoldenrodCityFlowerShopSign
+	bg_event  7, 22, BGEVENT_READ, GoldenrodCityShucksTrashCan
+	bg_event 11, 31, BGEVENT_READ, GoldenrodCityFriendBallTrashCan
+	bg_event  6,  6, BGEVENT_READ, GoldenrodCityHyperPotionTrashCan
+	bg_event 36, 26, BGEVENT_READ, GoldenrodCityFudgeTrashCan
 
-	db 15 ; object events
+	db 16 ; object events
 	object_event  8, 17, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityPokefanMScript, EVENT_GOLDENROD_CITY_CIVILIANS
 	object_event 10, 20, SPRITE_SHUCKLE_SIGN, SPRITEMOVEDATA_STILL_BG_ALIGNED, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, GoldenrodCityShucksSign, -1
 	object_event 14, 16, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodCityCooltrainerF1Script, EVENT_GOLDENROD_CITY_CIVILIANS
@@ -615,3 +896,4 @@ GoldenrodCity_MapEvents:
 	object_event 29,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityRocket5Script, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 31, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityRocket6Script, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 16, 22, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MoveTutorScript, EVENT_GOLDENROD_CITY_MOVE_TUTOR
+	object_event 37, 26, SPRITE_MUNCHLAX, SPRITEMOVEDATA_ANIMATED_DOWN, 0, 0, -1, NITE, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityMunchlax, EVENT_GOLDENROD_MUNCHLAX_HIDDEN

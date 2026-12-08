@@ -308,3 +308,4 @@ ItemNames::
 	db "SHUCK'S RSV.@"
 	db "STOUT CHARM@"
 	db "CARD CASE@"
+	db "MOOMOO FUDGE@"

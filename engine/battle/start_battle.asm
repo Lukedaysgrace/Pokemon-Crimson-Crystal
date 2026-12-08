@@ -23,8 +23,6 @@ FindFirstAliveMonAndStartBattle:
 	call DelayFrame
 	predef DoBattleTransition
 	farcall CrimsonVSIntro
-	ld hl, wVramState
-	res VRAMSTATE_SUPPRESS_WEATHER_F, [hl]
 	farcall _LoadBattleFontsHPBar
 	ld a, 1
 	ldh [hBGMapMode], a

@@ -303,6 +303,7 @@ TrainerPortrait_IsOnScreen:
 
 TrainerPortrait_LoadGFX:
 ; Copy portrait e's header to WRAM and stream its tiles into VRAM bank 1.
+	assert PORTRAIT_NUM_TILES + PORTRAIT_MAX_MOUTH < 64 ; four bursts per tile
 	ld a, e
 	dec a
 	ld c, a
@@ -345,7 +346,7 @@ TrainerPortrait_LoadGFX:
 	push af
 	ld a, 1
 	ldh [rVBK], a
-	call Get2bpp
+	call Get2bpp_2
 	pop af
 	ldh [rVBK], a
 	ret

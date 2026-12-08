@@ -2,11 +2,15 @@ LoadOverworldFont::
 	ld de, MapNameFontGFX
 	ld hl, vTiles1 tile (MAP_NAME_FONT_TILE_START - $80)
 	lb bc, BANK(MapNameFontGFX), MAP_NAME_FONT_NUM_TILES
-	call Get2bpp
+	call .CopyTiles
 
 	ld de, OverworldFontSpaceGFX
 	ld hl, vTiles2 tile " "
 	lb bc, BANK(OverworldFontSpaceGFX), 1
+.CopyTiles
+	ld a, [wSpriteFlags]
+	bit SPRITEFLAGS_FAST_TRANSFER_F, a
+	jp nz, Get2bpp_2
 	jp Get2bpp
 
 MapNameFontGFX::

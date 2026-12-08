@@ -178,3 +178,6 @@ ExtendedNPCSprites:
 	overworld_sprite SnowBurstSpriteGFX, 12, STANDING_SPRITE, PAL_OW_SILVER
 	overworld_sprite NurseChanseySpriteGFX, 12, STANDING_SPRITE, PAL_OW_RED
 	assert @ - ExtendedNPCSprites == (SPRITE_EXTENDED_NPC_END - SPRITE_GAMBLER) * NUM_SPRITEDATA_FIELDS
+
+MunchlaxSpriteData:
+	overworld_sprite MunchlaxSpriteGFX, 12, STANDING_SPRITE, PAL_OW_BLUE

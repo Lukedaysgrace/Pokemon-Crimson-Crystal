@@ -2319,7 +2319,7 @@ wTilesetCollisionAddress:: dw ; d1e0
 wTilesetAttributesBank:: db ; d1e2
 wTilesetAttributesAddress:: dw ; d1e3
 wTilesetAnim:: dw ; bank 3f ; d1e5
-	ds 1 ; unused ; d1e7 (keeps the struct 15 bytes so later WRAM addresses don't shift)
+wConnectionSourceTileset:: db ; d1e7, cleared when the destination tileset loads
 wTilesetEnd::
 
 wEvolvableFlags:: flag_array PARTY_LENGTH ; d1e8
@@ -3012,7 +3012,9 @@ wSwarmFlags:: db
 wFishingContestDailyFlags:: db ; also cleared by CheckDailyResetTimer
 wShucksReserveStock:: db ; 0 if available, otherwise SHUCKS_RESERVE_SOLD_*
 wTimerEventStartDay:: db
-	ds 3
+wGoldenrodTrashFlags:: db
+wGoldenrodTrashNight:: db
+wGoldenrodTrashObservedNight:: db
 
 wFruitTreeFlags:: flag_array NUM_FRUIT_TREES ; dc27
 

@@ -246,6 +246,9 @@ GetSprite:
 	ret
 
 GetNPCSpriteData:
+	ld hl, MunchlaxSpriteData
+	cp SPRITE_MUNCHLAX
+	ret z
 	sub SPRITE_GAMBLER
 	ld hl, ExtendedNPCSprites
 	cp SPRITE_EXTENDED_NPC_END - SPRITE_GAMBLER
@@ -352,6 +355,8 @@ GetMintPlayerSprite:
 GetMonSprite:
 ; Return carry if a monster sprite was loaded.
 
+	cp SPRITE_MUNCHLAX
+	jr z, .Normal
 	cp SPRITE_GAMBLER
 	jr c, .CheckPokemon
 	cp SPRITE_EXTENDED_NPC_END
@@ -444,6 +449,8 @@ _DoesSpriteHaveFacings::
 ; Checks to see whether we can apply a facing to a sprite.
 ; Carry skips the second sprite table for still/big sprites.
 	call ResolveVariableSprite
+	cp SPRITE_MUNCHLAX
+	ret z
 	cp SPRITE_GAMBLER
 	jr c, .check_pokemon
 	cp SPRITE_EXTENDED_NPC_END
@@ -479,6 +486,8 @@ GetOverworldSpriteType::
 ; Resolve variable NPCs and return their declared type without touching the
 ; caller's object/graphics pointers. SpriteMons use two-frame icon animation.
 	call ResolveVariableSprite
+	cp SPRITE_MUNCHLAX
+	jr z, .npc
 	cp SPRITE_GAMBLER
 	jr c, .check_pokemon
 	cp SPRITE_EXTENDED_NPC_END
@@ -987,7 +996,14 @@ endr
 
 .bankswitch
 	ldh [rVBK], a
+	ld a, [wSpriteFlags]
+	bit SPRITEFLAGS_FAST_TRANSFER_F, a
+	jr z, .normal_copy
+	call Get2bpp_2
+	jr .copied
+.normal_copy
 	call Get2bpp
+.copied
 	pop af
 	ldh [rVBK], a
 	ret

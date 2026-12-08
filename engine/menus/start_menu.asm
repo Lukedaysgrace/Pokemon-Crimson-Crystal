@@ -103,7 +103,14 @@ StartMenu::
 	; Back to the overworld: let the weather resume.
 	ld hl, wVramState
 	res VRAMSTATE_SUPPRESS_WEATHER_F, [hl]
+	; Restore the font and sprite sheets in-frame, as a speech textbox's
+	; closetext does. The queued copies took about a second to close the
+	; menu on maps with several bank-0 sprites (Viridian Forest).
+	ld hl, wSpriteFlags
+	set SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 	call CloseText
+	ld hl, wSpriteFlags
+	res SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 	call UpdateTimePals
 	ret
 

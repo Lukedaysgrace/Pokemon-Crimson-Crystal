@@ -9,7 +9,7 @@ LoadOverworldMonIcon:
 	ret
 
 SetMenuMonIconColor:
-; Load the actual battle colors (shiny-aware; shininess data at hl)
+; Load the menu icon colors (shiny-aware; shininess data at hl)
 ; of the species in wTempIconSpecies into OBJ palette 1, and give
 ; that palette to menu icon 0.
 	push hl
@@ -43,7 +43,7 @@ LoadPartyMenuMonIconColors:
 	ld a, [hl]
 	push af ; held item
 
-; Party mon icon palettes hold each mon's actual battle colors,
+; Party mon icon palettes hold each mon's menu icon colors,
 ; loaded into OBJ palettes 2-7 by LoadPartyMenuMonPals.
 	ldh a, [hObjectStructIndexBuffer]
 	add 2

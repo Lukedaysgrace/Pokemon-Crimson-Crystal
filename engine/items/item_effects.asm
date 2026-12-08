@@ -272,6 +272,7 @@ ItemEffects:
 	dw ShucksReserveEffect
 	dw NoEffect ; STOUT_CHARM
 	dw CardCaseEffect ; CARD_CASE
+	dw RestoreHPEffect ; MOOMOO_FUDGE
 
 PokeBallEffect:
 	ld a, [wBattleMode]
@@ -2342,17 +2343,19 @@ GetHealingItemAmount:
 	and a
 	ret
 .ordinary
-	pop hl
-	push hl
-	ld a, [wCurItem]
+	ld d, h
+	ld e, l
 	ld hl, HealingHPAmounts
-	ld d, a
 .next
 	ld a, [hli]
-	cp -1
-	jr z, .NotFound
+	cp e
+	ld a, [hli]
+	jr nz, .skip
 	cp d
 	jr z, .done
+.skip
+	cp -1
+	jr z, .NotFound
 	inc hl
 	inc hl
 	jr .next

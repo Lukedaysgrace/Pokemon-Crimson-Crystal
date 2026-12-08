@@ -666,13 +666,17 @@ InitPartyMenuOBPals:
 	ret
 
 LoadMonMenuIconPal::
-; Load the two middle colors of species d's battle palette (or of its
-; shiny palette, depending on the shininess data at bc) into OBJ
-; palette e, between white and black.
+; Load species d's menu icon colors, using the shininess data at bc.
 	push de
 	ld a, d
 	call GetMonNormalOrShinyPalettePointer
+	ld b, h
+	ld c, l
+	call GetMenuIconPaletteOverride
 	pop de
+
+LoadMonIconOBJPalette:
+; Load the two colors at hl into OBJ palette e, between white and black.
 	; de = wOBPals1 palette e
 	ld a, e
 	add a
@@ -691,8 +695,10 @@ LoadMonMenuIconPal::
 SetFirstOBJPaletteFromMonColors::
 ; Load species d's battle colors (shininess data at bc) into
 ; OBJ palette 0 and apply. Used for the Fly animation.
+	ld a, d
+	call GetMonNormalOrShinyPalettePointer
 	ld e, 0
-	call LoadMonMenuIconPal
+	call LoadMonIconOBJPalette
 	call ApplyPals
 	; ApplyPals rebuilds wBGPals2 from the untinted wBGPals1, which would
 	; strip the overcast/rain darkening mid-animation. Reapply it before
@@ -703,7 +709,7 @@ SetFirstOBJPaletteFromMonColors::
 	ret
 
 LoadPartyMenuMonPals::
-; Load each party mon's actual battle palette colors into
+; Load each party mon's menu icon colors into
 ; OBJ palettes 2-7 for their menu icons. Also loads the caught ball
 ; colors into BG palettes 4-6 (both party-menu palette paths call here).
 	farcall LoadCaughtBallBGPals
@@ -998,6 +1004,44 @@ rept 4
 	inc hl
 endr
 	ret
+
+GetMenuIconPaletteOverride::
+; bc = battle palette address. Return the menu icon palette address in hl.
+; The overrides match only the normal half of each species' palette row.
+	ld hl, .Overrides
+	ld de, 2 + 2 * PAL_COLOR_SIZE
+	call IsInHalfwordArray
+	jr nc, .battle_palette
+	inc hl
+	inc hl
+	ret
+.battle_palette
+	ld h, b
+	ld l, c
+	ret
+
+.Overrides:
+; Replace blue on Milotic and red on the Ralts line with the menu orange.
+	dw PokemonPalettes + MILOTIC * 8
+	RGB 31, 19, 10
+	INCBIN "gfx/pokemon/milotic/front.gbcpal", 2 * PAL_COLOR_SIZE, PAL_COLOR_SIZE
+	dw PokemonPalettes + RALTS * 8
+	INCBIN "gfx/pokemon/ralts/front.gbcpal", PAL_COLOR_SIZE, PAL_COLOR_SIZE
+	RGB 31, 19, 10
+	dw PokemonPalettes + KIRLIA * 8
+	INCBIN "gfx/pokemon/kirlia/front.gbcpal", PAL_COLOR_SIZE, PAL_COLOR_SIZE
+	RGB 31, 19, 10
+	dw PokemonPalettes + GARDEVOIR * 8
+	INCBIN "gfx/pokemon/gardevoir/front.gbcpal", PAL_COLOR_SIZE, PAL_COLOR_SIZE
+	RGB 31, 19, 10
+; Keep a slight blue-gray tint in the armor shadows beside the black outline.
+	dw PokemonPalettes + LAIRON * 8
+	INCBIN "gfx/pokemon/lairon/front.gbcpal", PAL_COLOR_SIZE, PAL_COLOR_SIZE
+	RGB 03, 03, 05
+	dw PokemonPalettes + AGGRON * 8
+	INCBIN "gfx/pokemon/aggron/front.gbcpal", PAL_COLOR_SIZE, PAL_COLOR_SIZE
+	RGB 03, 03, 05
+	dw -1
 
 PushSGBPals:
 	ld a, [wcfbe]

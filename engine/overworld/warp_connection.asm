@@ -30,6 +30,9 @@ ResetMapLockedIDs:
 
 EnterMapConnection:
 ; Return carry if a connection has been entered.
+	call GetConnectionGraphicsID
+	ld [wConnectionSourceTileset], a
+	call ResolveSavedScreenBorder
 	ld a, [wPlayerStepDirection]
 	and a ; DOWN
 	jp z, .south
@@ -310,6 +313,180 @@ LoadMapTimeOfDay:
 	jr nz, .row
 	ld a, $0
 	ldh [rVBK], a
+	ret
+
+ReapplyConnectionTileChanges:
+; MAPCALLBACK_TILES already ran in map_load_blocks, but SaveScreen then pasted
+; the previous screen over any of its changes in view (an open trash can, the
+; Mahogany snowman, Route 19's rocks). Run it again; if that alters anything
+; on screen, redraw the screen from the blocks so buffer and VRAM agree.
+	call BufferScreen
+	ld a, MAPCALLBACK_TILES
+	call RunMapCallback
+	ld hl, wOverworldMapAnchor
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld de, wScreenSave
+	ld a, [wMapWidth]
+	add 6
+	ld c, a
+	ld b, SCREEN_META_HEIGHT
+.row
+	push hl
+	push bc
+	ld c, SCREEN_META_WIDTH
+.col
+	ld a, [de]
+	inc de
+	cp [hl]
+	inc hl
+	jr nz, .changed
+	dec c
+	jr nz, .col
+	pop bc
+	pop hl
+	push bc
+	ld b, 0
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .row
+	ret
+
+.changed
+	pop bc
+	pop hl
+	call BufferScreen
+	xor a
+	ldh [hBGMapMode], a
+	call OverworldTextModeSwitch
+	farcall ReloadMapPart
+	ret
+
+ResolveSavedScreenBorder:
+; Block 0 in the map buffer means "this map's border block". SaveScreen copies
+; the old screen into the next map, where a 0 would mean that map's border
+; instead: the screen kept showing the old border (Route 46's trees) while the
+; new buffer said otherwise, so it popped once the area scrolled out and back.
+; Pin the old map's real border block into the saved screen first.
+	ld a, [wMapBorderBlock]
+	and a
+	ret z
+	ld b, a
+	ld hl, wScreenSave
+	ld c, SCREEN_META_WIDTH * SCREEN_META_HEIGHT
+.loop
+	ld a, [hl]
+	and a
+	jr nz, .next
+	ld [hl], b
+.next
+	inc hl
+	dec c
+	jr nz, .loop
+	ret
+
+DEF CONNECTION_GFX_ROOF_F EQU 6
+DEF CONNECTION_GFX_TILESET_MASK EQU %11111000
+
+LoadConnectionGraphics:
+; The seamless path reuses the previous screen and expects its tileset in VRAM.
+; If the graphics changed, decode a fresh viewport before showing the new map.
+	call GetConnectionGraphicsID
+	ld hl, wConnectionSourceTileset
+	ld b, [hl] ; LoadTileset clears it but preserves bc
+	cp b
+	push af
+	call LoadTileset
+	pop af
+	jr z, .seamless
+	; Same tileset, different map-group roof: both IDs carry the roof flag
+	; and the same tileset bits. Swap the nine roof tiles with the LCD on
+	; instead of blanking the screen for a full reload.
+	ld c, a
+	cp -1
+	jr z, .reload
+	ld a, b
+	cp -1
+	jr z, .reload
+	and c
+	bit CONNECTION_GFX_ROOF_F, a
+	jr z, .reload
+	ld a, b
+	xor c
+	and CONNECTION_GFX_TILESET_MASK
+	jr nz, .reload
+	call .seamless
+	farcall LoadMapGroupRoofLCDOn
+	ret
+
+.seamless
+	call SaveScreen
+	farcall OceanMapBlocks
+	call ReapplyConnectionTileChanges
+	; Route 34 shares Goldenrod's tileset but loads the stock light-pool
+	; tiles, which are the lit night art. Swap in the current pool tiles.
+	farcall RefreshGoldenrodStreetlightTiles
+	ret
+
+.reload
+	farcall OceanMapBlocks
+	call GetCoordOfUpperLeftCorner
+	farcall _DecompressTilesetGFX
+	xor a
+	ldh [hBGMapMode], a
+	ldh [hBGMapUpdate], a
+	call DisableLCD
+	farcall _StartSoundKeepalive
+	farcall _CopyTilesetGFX
+	call LoadMapTimeOfDay
+	xor a
+	ldh [rSCX], a
+	ldh [rSCY], a
+	call BufferScreen
+	farcall _StopSoundKeepalive
+	jp EnableLCD
+
+GetConnectionGraphicsID:
+; Return an ID that differs whenever two maps need different VRAM graphics.
+; Route 42 replaces tiles in the base Johto graphics when the map loads (-1).
+; Roof tilesets also swap in their map group's roof (see _CopyTilesetGFX):
+; those return 1, tileset bit, roof index (01ttt rrr), above every plain
+; tileset ID. A group without a roof keeps the plain tileset ID.
+	assert TILESET_FUCHSIA_GYM < 1 << CONNECTION_GFX_ROOF_F ; last tileset
+	assert TILESET_JOHTO < 8 && TILESET_JOHTO_MODERN < 8 && TILESET_BATTLE_TOWER_OUTSIDE < 8
+	farcall CheckRoute42TilesetVariant
+	ld a, -1
+	ret z
+	ld a, [wMapTileset]
+	cp TILESET_JOHTO
+	jr z, .roof
+	cp TILESET_JOHTO_MODERN
+	jr z, .roof
+	cp TILESET_BATTLE_TOWER_OUTSIDE
+	ret nz
+.roof
+	push de
+	push bc
+	farcall GetMapGroupRoof
+	pop bc
+	pop de
+	cp -1
+	jr z, .no_roof
+	push bc
+	ld c, a
+	ld a, [wMapTileset]
+	add a
+	add a
+	add a
+	or c
+	or 1 << CONNECTION_GFX_ROOF_F
+	pop bc
+	ret
+
+.no_roof
+	ld a, [wMapTileset]
 	ret
 
 LoadGraphics:

@@ -7354,7 +7354,7 @@ FinishBattleAnim:
 	ld b, SCGB_BATTLE_COLORS
 	call GetSGBLayout
 	call SetPalettes
-	call DelayFrame
+	farcall CommitTilemapAndAttrmap
 	pop hl
 	pop de
 	pop bc
@@ -8473,6 +8473,8 @@ BattleIntro:
 	farcall ShowLinkBattleParticipants
 	farcall FindFirstAliveMonAndStartBattle
 	call DisableSpriteUpdates
+	ld hl, wVramState
+	res VRAMSTATE_SUPPRESS_WEATHER_F, [hl]
 	farcall ClearBattleRAM
 	call InitEnemy
 	call BackUpBGMap2
@@ -9273,6 +9275,9 @@ InitBattleDisplay:
 	ldh [hWY], a
 	xor a
 	ldh [hSCX], a
+	; The frontpic animation queues its own tilemap transfers. Publish the
+	; colored battle screen first so those transfers can't defer the palette.
+	farcall CommitTilemapAndAttrmap
 	ret
 
 .BlankBGMap:
@@ -9282,7 +9287,7 @@ InitBattleDisplay:
 	ldh [rSVBK], a
 
 	ld hl, wDecompressScratch
-	ld bc, wScratchAttrMap - wDecompressScratch
+	ld bc, BG_MAP_WIDTH * BG_MAP_HEIGHT
 	ld a, " "
 	call ByteFill
 

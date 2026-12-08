@@ -34,14 +34,14 @@ LoadGoldenrodStreetlightPalette:
 .UnlitLens:
 	RGB 16,15,18
 .LitLens:
-	RGB 30,30,11
+	RGB 31,31,13
 
-; A hood uses pavement (0), the lens (1), pole pink (2), and black (3).
-; Normal text and frames use only colors 0 and 3 of their palette.
+; The hood uses only the lens (1), pole pink (2), and black (3).
+; Color 0 stays white for the textbox and map-name sign.
 LoadGoldenrodStreetlightHeadPalette:
 	call CheckGoldenrodStreetlights
 	ret nz
-	ld hl, wBGPals1 palette PAL_BG_TEXT color 1
+	ld hl, wBGPals1 palette PAL_BG_TEXT
 	ld de, wBGPals1 palette PAL_BG_WATER color 3
 	ld bc, wBGPals1 palette PAL_BG_RED color 1
 	jr CopyGoldenrodStreetlightHeadColors
@@ -51,18 +51,20 @@ ApplyGoldenrodStreetlightHeadPalette:
 	ret nz
 	ld a, [wPortraitShown]
 	and a
-	jr nz, RefreshGoldenrodStreetlightCorners
-	ld hl, wBGPals2 palette PAL_BG_TEXT color 1
+	ret nz
+	ld hl, wBGPals2 palette PAL_BG_TEXT
 	ld de, wBGPals2 palette PAL_BG_WATER color 3
 	ld bc, wBGPals2 palette PAL_BG_RED color 1
-	call CopyGoldenrodStreetlightHeadColors
-	jr RefreshGoldenrodStreetlightCorners
 
 CopyGoldenrodStreetlightHeadColors:
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBGPals1)
 	ldh [rSVBK], a
+	ld a, LOW($7fff) ; white
+	ld [hli], a
+	ld a, HIGH($7fff)
+	ld [hli], a
 	ld a, [de]
 	ld [hli], a
 	inc de
@@ -76,56 +78,6 @@ CopyGoldenrodStreetlightHeadColors:
 	pop af
 	ldh [rSVBK], a
 	ret
-
-UpdateGoldenrodStreetlightCorners::
-	call CheckGoldenrodStreetlights
-	ret nz
-RefreshGoldenrodStreetlightCorners:
-	; The text and landmark sign share color 0. Use white while a window
-	; is visible, and the actual tinted pavement during ordinary play.
-	ld de, wBGPals2 palette PAL_BG_RED color 0
-	ld a, [wVramState]
-	and (1 << VRAMSTATE_SUPPRESS_WEATHER_F) | (1 << VRAMSTATE_SPEECH_TEXTBOX_F) | (1 << 6)
-	jr nz, .use_white
-	ld a, [wWindowStackSize]
-	and a
-	jr nz, .use_white
-	ld a, [wLandmarkSignTimer]
-	and a
-	jr z, .copy
-.use_white
-	ld de, GoldenrodStreetlightWhite
-.copy
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wBGPals2)
-	ldh [rSVBK], a
-	ld hl, wBGPals2 palette PAL_BG_TEXT color 0
-	ld a, [de]
-	cp [hl]
-	jr nz, .write
-	inc de
-	inc hl
-	ld a, [de]
-	cp [hl]
-	jr z, .done
-	dec de
-	dec hl
-.write
-	ld a, [de]
-	ld [hli], a
-	inc de
-	ld a, [de]
-	ld [hl], a
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
-.done
-	pop af
-	ldh [rSVBK], a
-	ret
-
-GoldenrodStreetlightWhite:
-	RGB 31,31,31
 
 DEF GOLDENROD_LIGHT_POOL_TILE EQU $30
 DEF GOLDENROD_LIGHT_POOL_TILES EQU 12

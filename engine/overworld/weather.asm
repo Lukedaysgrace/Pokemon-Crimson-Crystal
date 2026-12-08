@@ -1773,11 +1773,7 @@ LoadRoute42ApricornTreeGFX:
 	push af
 	ld a, BANK(wMapGroup)
 	ldh [rSVBK], a
-	ld a, [wMapGroup]
-	cp GROUP_ROUTE_42
-	jr nz, .other_map
-	ld a, [wMapNumber]
-	cp MAP_ROUTE_42
+	call CheckRoute42TilesetVariant
 	jr nz, .other_map
 	pop af
 	ldh [rSVBK], a
@@ -1797,15 +1793,19 @@ LoadRoute42ApricornTreeGFX:
 	ldh [rSVBK], a
 	ret
 
-LoadRoute42ApricornTreeBackgroundPalette:
-; Route 42 has no yellow background tiles. Use that free palette for the
-; surrounding water/snow colors on these three tree bodies only. Their
-; artwork, solid collision and apricorn scripts are unchanged.
+CheckRoute42TilesetVariant::
 	ld a, [wMapGroup]
 	cp GROUP_ROUTE_42
 	ret nz
 	ld a, [wMapNumber]
 	cp MAP_ROUTE_42
+	ret
+
+LoadRoute42ApricornTreeBackgroundPalette:
+; Route 42 has no yellow background tiles. Use that free palette for the
+; surrounding water/snow colors on these three tree bodies only. Their
+; artwork, solid collision and apricorn scripts are unchanged.
+	call CheckRoute42TilesetVariant
 	ret nz
 	ld hl, wBGPals1 palette PAL_BG_WATER
 	ld de, wBGPals1 palette PAL_BG_YELLOW

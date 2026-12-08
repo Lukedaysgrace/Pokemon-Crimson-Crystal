@@ -78,9 +78,7 @@ MapSetupScript_Connection:
 	db map_change_callback
 	db map_player_coord
 	db map_load_blocks
-	db map_load_tileset
-	db map_save_screen
-	db map_ocean_blocks
+	db map_connection_graphics
 	db map_load_objects
 	db map_fade_music
 	db map_palettes

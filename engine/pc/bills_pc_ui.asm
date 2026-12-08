@@ -969,7 +969,7 @@ PCIconLoop:
 	push de
 	call BillsPC_GetMonPalAddr ; hl = staged palette (4 bytes)
 	pop de
-	call BillsPC_WriteSpeciesPalette
+	call BillsPC_WriteIconPalette
 .no_pal
 	pop bc
 	pop hl
@@ -1073,7 +1073,7 @@ BillsPC_LoadIconForSlot:
 	push de
 	ld a, d
 	or e
-	call nz, BillsPC_WriteSpeciesPalette
+	call nz, BillsPC_WriteIconPalette
 	pop de
 	pop bc
 	call BillsPC_GetMonTileAddr ; hl = VRAM tiles
@@ -1201,9 +1201,17 @@ BillsPC_GetFormPaletteIndex:
 	pop af
 	ret
 
+BillsPC_WriteIconPalette:
+	scf
+	jr BillsPC_WritePalette
+
 BillsPC_WriteSpeciesPalette:
-; Writes the two middle colors (4 bytes) of encoded species de's palette to hl.
+	and a
+BillsPC_WritePalette:
+; Copy the middle colors of encoded species de's palette to hl.
+; Carry selects the icon palette. The frontpic uses the battle palette.
 	push hl
+	push af
 	bit 7, d
 	jr z, .not_egg
 	ld hl, EGG ; negative index: the palette table has an egg entry before it
@@ -1226,17 +1234,16 @@ BillsPC_WriteSpeciesPalette:
 .not_shiny
 	ld bc, PokemonPalettes
 	add hl, bc
+	pop af
+	jr nc, .copy
+	ld b, h
+	ld c, l
+	farcall GetMenuIconPaletteOverride
+.copy
 	pop de ; destination
-	ld c, 4
-.loop
+	ld bc, 2 * PAL_COLOR_SIZE
 	ld a, BANK(PokemonPalettes)
-	call GetFarByte
-	inc hl
-	ld [de], a
-	inc de
-	dec c
-	jr nz, .loop
-	ret
+	jp FarCopyBytes
 
 BillsPC_LoadGenderTiles:
 ; Builds a dark (color 2, male blue) "♂" and a light (color 1, female red)

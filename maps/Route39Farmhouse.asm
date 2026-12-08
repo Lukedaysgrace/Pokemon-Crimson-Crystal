@@ -1,4 +1,5 @@
 ROUTE39FARMHOUSE_MILK_PRICE EQU 500
+ROUTE39FARMHOUSE_FUDGE_PRICE EQU 400
 
 	object_const_def ; object_event constants
 	const ROUTE39FARMHOUSE_POKEFAN_M
@@ -13,12 +14,34 @@ PokefanM_DairyFarmer:
 	faceplayer
 	opentext
 	checkevent EVENT_HEALED_MOOMOO
-	iftrue FarmerMScript_SellMilk
+	iftrue FarmerMScript_ChooseProduct
 	writetext FarmerMText_SickCow
 	waitbutton
 	closetext
 	setevent EVENT_TALKED_TO_FARMER_ABOUT_MOOMOO
 	end
+
+FarmerMScript_ChooseProduct:
+	writetext FarmerMText_ChooseProduct
+	loadmenu .MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, FarmerMScript_SellMilk
+	ifequal 2, FarmerMScript_SellFudge
+	closetext
+	end
+
+.MenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 6, 16, 11
+	dw .MenuData
+	db 1
+
+.MenuData:
+	db STATICMENU_CURSOR
+	db 2
+	db "MOOMOO MILK@"
+	db "MOOMOO FUDGE@"
 
 FarmerMScript_SellMilk:
 	checkitem MOOMOO_MILK
@@ -32,6 +55,19 @@ FarmerMScript_SellMilk:
 	giveitem MOOMOO_MILK
 	iffalse FarmerMScript_NoRoom
 	takemoney YOUR_MONEY, ROUTE39FARMHOUSE_MILK_PRICE
+	sjump FarmerMScript_CompleteSale
+
+FarmerMScript_SellFudge:
+	writetext FarmerMText_BuyFudge
+	special PlaceMoneyTopRight
+	yesorno
+	iffalse FarmerMScript_NoSale
+	checkmoney YOUR_MONEY, ROUTE39FARMHOUSE_FUDGE_PRICE
+	ifequal HAVE_LESS, FarmerMScript_NoMoney
+	giveitem MOOMOO_FUDGE
+	iffalse FarmerMScript_NoRoom
+	takemoney YOUR_MONEY, ROUTE39FARMHOUSE_FUDGE_PRICE
+FarmerMScript_CompleteSale:
 	special PlaceMoneyTopRight
 	waitsfx
 	playsound SFX_TRANSACTION
@@ -125,9 +161,18 @@ FarmerMText_BuyMilk:
 	line "fer just ¥500."
 	done
 
+FarmerMText_ChooseProduct:
+	text "What'll it be?"
+	done
+
+FarmerMText_BuyFudge:
+	text "MOOMOO FUDGE?"
+	line "That's ¥400."
+	done
+
 FarmerMText_GotMilk:
 	text "Here ya go!"
-	line "Drink up'n enjoy!"
+	line "Enjoy!"
 	done
 
 FarmerMText_NoMoney:

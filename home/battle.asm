@@ -156,12 +156,14 @@ MobileTextBorder::
 	ret
 
 BattleTextbox::
-; Open a textbox and print text at hl.
+; Restore the battle map and its palettes together before printing at hl.
 	push hl
 	call SpeechTextbox
 	call MobileTextBorder
 	call UpdateSprites
-	call ApplyTilemap
+	farcall CommitTilemapAndAttrmap
+	ld a, 1
+	ldh [hBGMapMode], a
 	pop hl
 	call PrintTextboxText
 	ret
