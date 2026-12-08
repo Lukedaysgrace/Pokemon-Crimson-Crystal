@@ -1,0 +1,278 @@
+# Showdown semantics, part 2: weather, damage boosters, entry and KO
+# abilities, accuracy modifiers (December sweep).
+
+# ---------- controls ----------
+- name: Part 2 Tackle control
+  id: s2_tackle
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Part 2 Thunderpunch control
+  id: s2_tpunch
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDERPUNCH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Part 2 Double-Edge control
+  id: s2_double_edge
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [DOUBLE_EDGE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Part 2 Flamethrower control (no secondary proc)
+  id: s2_flamethrower
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FLAMETHROWER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Part 2 Quick Attack control vs Normal
+  id: s2_quick_attack
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [QUICK_ATTACK]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+
+# ---------- damage boosters ----------
+- name: Iron Fist boosts Thunderpunch by 20%
+  player: {species: MEW, level: 50, ability: IRON_FIST, moves: [THUNDERPUNCH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 10 - result('s2_tpunch')['enemy']['damage'] * 12) <= 12"
+- name: Reckless boosts Double-Edge by 20%
+  player: {species: MEW, level: 50, ability: RECKLESS, moves: [DOUBLE_EDGE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 10 - result('s2_double_edge')['enemy']['damage'] * 12) <= 12"
+- name: Sheer Force boosts Flamethrower by 30%
+  player: {species: MEW, level: 50, ability: SHEER_FORCE, moves: [FLAMETHROWER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 10 - result('s2_flamethrower')['enemy']['damage'] * 13) <= 13"
+    - "enemy.status == 0"
+- name: Sheer Force leaves Tackle (no secondary) alone
+  player: {species: MEW, level: 50, ability: SHEER_FORCE, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == result('s2_tackle')['enemy']['damage']"]
+- name: Pixilate turns Quick Attack Fairy with a 20% boost
+  player: {species: MEW, level: 50, ability: PIXILATE, moves: [QUICK_ATTACK]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 10 - result('s2_quick_attack')['enemy']['damage'] * 12) <= 12"
+- name: Pixilate Tackle hits a Ghost
+  player: {species: MEW, level: 50, ability: PIXILATE, moves: [TACKLE]}
+  enemy: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Adaptability makes STAB 2x
+  id: s2_adapt
+  player: {species: MEW, level: 50, ability: ADAPTABILITY, moves: [PSYCHIC_M]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Adaptability control
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PSYCHIC_M]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs(result('s2_adapt')['enemy']['damage'] * 3 - (enemy.start_hp - enemy.hp) * 4) <= 8"
+- name: Blaze boosts Fire moves at 1/3 HP
+  player: {species: MEW, level: 50, ability: BLAZE, moves: [FLAMETHROWER], hp: 30}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 2 - result('s2_flamethrower')['enemy']['damage'] * 3) <= 3"
+- name: Blaze does nothing above 1/3 HP
+  player: {species: MEW, level: 50, ability: BLAZE, moves: [FLAMETHROWER], hp: 60}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == result('s2_flamethrower')['enemy']['damage']"]
+- name: Tinted Lens doubles not-very-effective damage
+  id: s2_tinted
+  player: {species: MEW, level: 50, ability: TINTED_LENS, moves: [EMBER]}
+  enemy: {species: GYARADOS, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Tinted Lens control
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [EMBER]}
+  enemy: {species: GYARADOS, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["abs(result('s2_tinted')['enemy']['damage'] - 2 * (enemy.start_hp - enemy.hp)) <= 2"]
+- name: Fluffy halves contact damage
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: FLUFFY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["abs((enemy.start_hp - enemy.hp) * 2 - result('s2_tackle')['enemy']['damage']) <= 2"]
+- name: Fur Coat halves physical damage taken
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: FUR_COAT, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["abs((enemy.start_hp - enemy.hp) * 2 - result('s2_tackle')['enemy']['damage']) <= 2"]
+- name: Marvel Scale cuts physical damage to 2/3 while statused
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: MARVEL_SCALE, moves: [SPLASH], status_byte: 64}
+  rng: forced_high
+  assert: ["abs((enemy.start_hp - enemy.hp) * 3 - result('s2_tackle')['enemy']['damage'] * 2) <= 3"]
+- name: Supreme Overlord adds nothing with no fainted allies
+  player: {species: MEW, level: 50, ability: SUPREME_OVERLORD, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == result('s2_tackle')['enemy']['damage']"]
+
+# ---------- weather abilities ----------
+- name: Swift Swim doubles Speed in rain
+  player: {species: GOLDEEN, level: 50, ability: SWIFT_SWIM, moves: [TACKLE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: rain
+  rng: forced_high
+  assert: ["wram('wEnemyGoesFirst') == 0"]
+- name: Chlorophyll does nothing outside sun
+  player: {species: SNORLAX, level: 50, ability: CHLOROPHYLL, moves: [TACKLE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: rain
+  rng: forced_high
+  assert: ["wram('wEnemyGoesFirst') == 1"]
+- name: Rain Dish heals 1/16 in rain
+  player: {species: MEW, level: 50, ability: RAIN_DISH, moves: [SPLASH], hp: 50}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: rain
+  rng: forced_high
+  assert: ["player.hp - player.start_hp == player.maxhp // 16"]
+- name: Ice Body heals 1/16 in hail and ignores hail damage
+  player: {species: MEW, level: 50, ability: ICE_BODY, moves: [SPLASH], hp: 50}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: hail
+  rng: forced_high
+  assert: ["player.hp - player.start_hp == player.maxhp // 16"]
+- name: Dry Skin heals 1/8 in rain
+  player: {species: MEW, level: 50, ability: DRY_SKIN, moves: [SPLASH], hp: 50}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: rain
+  rng: forced_high
+  assert: ["player.hp - player.start_hp == player.maxhp // 8"]
+- name: Dry Skin loses 1/8 in sun
+  player: {species: MEW, level: 50, ability: DRY_SKIN, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: sun
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 8"]
+- name: Solar Power loses 1/8 in sun
+  player: {species: MEW, level: 50, ability: SOLAR_POWER, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: sun
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 8"]
+- name: Hydration cures status at the end of a rainy turn
+  player: {species: MEW, level: 50, ability: HYDRATION, moves: [SPLASH], status_byte: 64}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: rain
+  rng: forced_high
+  assert: ["player.status == 0"]
+- name: Poison Heal restores 1/8 instead of taking poison damage
+  player: {species: MEW, level: 50, ability: POISON_HEAL, moves: [SPLASH], status_byte: 8, hp: 50}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.hp - player.start_hp == player.maxhp // 8"]
+- name: Sand Veil makes a 0xD4 roll miss in sandstorm (80% accuracy)
+  player: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: SAND_VEIL, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced
+  rng_value: 0xD4
+  assert: ["enemy.hp == enemy.start_hp"]
+- name: Cloud Nine control - Water Gun into Drizzle rain
+  id: s2_rain_water_gun
+  player: {species: GOLDUCK, level: 50, ability: NO_ABILITY, moves: [WATER_GUN]}
+  enemy: {species: POLITOED, level: 100, ability: DRIZZLE, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["weather == 1"]
+- name: Cloud Nine cancels the rain boost
+  player: {species: GOLDUCK, level: 50, ability: CLOUD_NINE, moves: [WATER_GUN]}
+  enemy: {species: POLITOED, level: 100, ability: DRIZZLE, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 3 - result('s2_rain_water_gun')['enemy']['damage'] * 2) <= 3"
+
+# ---------- accuracy modifiers ----------
+- name: Hustle lowers physical accuracy to 80% (0xD4 roll misses)
+  player: {species: MEW, level: 50, ability: HUSTLE, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0xD4
+  assert: ["enemy.hp == enemy.start_hp"]
+- name: Hustle leaves special accuracy alone
+  player: {species: MEW, level: 50, ability: HUSTLE, moves: [EMBER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0xD4
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Keen Eye ignores the target's evasion boosts
+  player: {species: MEW, level: 50, ability: KEEN_EYE, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], stages: {eva: 6}}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: No Guard hits through +6 evasion
+  player: {species: MEW, level: 50, ability: NO_GUARD, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], stages: {eva: 6}}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+
+# ---------- entry / KO abilities ----------
+- name: Intimidate lowers the foe's Attack on entry
+  player: {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[0] == 6"]
+- name: Inner Focus blocks Intimidate
+  player: {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy: {species: ALAKAZAM, level: 100, ability: INNER_FOCUS, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[0] == 7"]
+- name: Defiant answers Intimidate with +2 Attack (net +1)
+  player: {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy: {species: PRIMEAPE, level: 100, ability: DEFIANT, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[0] == 8"]
+- name: Contrary turns Intimidate into +1 Attack
+  player: {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy: {species: SHUCKLE, level: 100, ability: CONTRARY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[0] == 8"]
+- name: Download raises Attack when the foe's Defense is lower
+  player: {species: PORYGON, level: 50, ability: DOWNLOAD, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[0] == 8", "player.stat_levels[3] == 7"]
+- name: Download raises Sp. Atk when the foe's Sp. Def is lower
+  player: {species: PORYGON, level: 50, ability: DOWNLOAD, moves: [SPLASH]}
+  enemy: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[3] == 8", "player.stat_levels[0] == 7"]
+- name: Trace copies the foe's ability
+  player: {species: MEW, level: 50, ability: TRACE, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: THICK_FAT, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.ability == 'THICK_FAT'"]
+- name: Drizzle starts rain
+  player: {species: POLITOED, level: 50, ability: DRIZZLE, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["weather == 1"]
+- name: Moxie raises Attack after a KO
+  player: {species: MEW, level: 100, ability: MOXIE, moves: [PSYCHIC_M]}
+  enemy: {species: MAGIKARP, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2: {species: MAGIKARP, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced_high
+  assert: ["player.stat_levels[0] == 8"]
+- name: Anger Point maxes Attack after a critical hit
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: ANGER_POINT, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0x04
+  assert: ["enemy.stat_levels[0] == 13"]

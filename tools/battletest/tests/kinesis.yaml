@@ -1,4 +1,4 @@
-# KINESIS: 80 BP special Psychic move that hits whichever of the target's
+# KINESIS: 90 BP special Psychic move (Psyshock is 80 BP) that hits whichever of the target's
 # Defense or SPCL.DEF is currently lower (stat stages included; a tie stays
 # on SPCL.DEF). Paired battles compare damage under a fixed RNG.
 # SNORLAX: Defense (65) < SPCL.DEF (110). STEELIX: Defense (200) > SPCL.DEF (65).
@@ -16,14 +16,14 @@
   enemy: {species: SNORLAX, level: 100, moves: [SPLASH]}
   rng: forced_high
   assert: ["enemy.hp < enemy.start_hp"]
-- name: Kinesis hits Snorlax's lower Defense, exactly like Psyshock
+- name: Kinesis hits Snorlax's lower Defense, like Psyshock at 90/80 power
   id: kinesis_snorlax
   player: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [KINESIS]}
   player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
   enemy: {species: SNORLAX, level: 100, moves: [SPLASH]}
   rng: forced_high
   assert:
-    - "enemy.start_hp - enemy.hp == result('psyshock_snorlax')['enemy']['damage']"
+    - "abs((enemy.start_hp - enemy.hp) * 80 - result('psyshock_snorlax')['enemy']['damage'] * 90) <= 90 * 2"
     - "enemy.start_hp - enemy.hp > result('psychic_snorlax')['enemy']['damage']"
     - "enemy.stat_levels == enemy.start_stat_levels"
     - "player.stat_levels == player.start_stat_levels"
@@ -69,4 +69,4 @@
   enemy: {species: KADABRA, level: 50, ability: SYNCHRONIZE, moves: [KINESIS]}
   rng: forced_high
   assert:
-    - "player.start_hp - player.hp == result('enemy_psyshock')['player']['damage']"
+    - "abs((player.start_hp - player.hp) * 80 - result('enemy_psyshock')['player']['damage'] * 90) <= 90 * 2"

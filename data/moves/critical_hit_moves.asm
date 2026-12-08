@@ -16,4 +16,5 @@ CriticalHitMoves:
 	dw CROSS_POISON
 	dw BLAZE_KICK
 	dw POISON_TAIL
+	dw SKY_ATTACK
 	dw -1

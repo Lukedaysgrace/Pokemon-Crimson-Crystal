@@ -359,9 +359,9 @@ CheckPlayerTurn:
 	ld de, ANIM_CONFUSED
 	call FarPlayBattleAnimation
 
-	; 50% chance of hitting itself
+	; 1-in-3 chance of hitting itself (Gen VII+; Gen II-VI used 50%)
 	call BattleRandom
-	cp 50 percent + 1
+	cp 33 percent + 1 ; 85/256
 	jr nc, .not_confused
 
 	; clear confusion-dependent substatus
@@ -591,9 +591,9 @@ CheckEnemyTurn:
 	ld de, ANIM_CONFUSED
 	call FarPlayBattleAnimation
 
-	; 50% chance of hitting itself
+	; 1-in-3 chance of hitting itself (Gen VII+; Gen II-VI used 50%)
 	call BattleRandom
-	cp 50 percent + 1
+	cp 33 percent + 1 ; 85/256
 	jr nc, .not_confused
 
 	; clear confusion-dependent substatus
@@ -1937,21 +1937,11 @@ BattleCommand_CheckHit:
 	ret z ; Bide's release does not roll accuracy
 	cp EFFECT_SKILL_SWAP
 	ret z ; Always hits eligible targets; protection/priority checks ran above.
-	cp EFFECT_HEAVY_SLAM
-	jr nz, .not_minimize_slam
-	; Heavy Slam and Heat Crash can't miss a minimized target (Gen VI+).
-	ld a, [wEnemyMinimized]
-	ld b, a
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .got_minimized
-	ld a, [wPlayerMinimized]
-	ld b, a
-.got_minimized
-	ld a, b
-	and a
-	ret nz
-.not_minimize_slam
+	; Showdown `accuracy: true` status moves (Roar, Yawn, Defog, ...) and
+	; Minimize-punishing moves against a minimized target skip the roll, so
+	; neither evasion nor Wonder Skin can make them miss.
+	farcall CurrentMoveSkipsAccuracy_Core
+	ret c
 
 	farcall WonderSkinBaseAccuracy_Core
 	call .StatModifiers
@@ -2696,25 +2686,9 @@ GetFailureResultText:
 	cp EFFECT_JUMP_KICK
 	ret nz
 
-	ld a, [wTypeModifier]
-	and $7f
-	ret z
-
-	ld hl, wCurDamage
-	ld a, [hli]
-	ld b, [hl]
-rept 3
-	srl a
-	rr b
-endr
-	ld [hl], b
-	dec hl
-	ld [hli], a
-	or b
-	jr nz, .do_at_least_1_damage
-	inc a
-	ld [hl], a
-.do_at_least_1_damage
+	; Gen V+ (Showdown onMoveFail): any failure - a miss, Protect, or a
+	; target immune to the move - crashes for half the user's max HP.
+	farcall JumpKickCrashDamage_Core
 	ld hl, CrashedText
 	call StdBattleTextbox
 	ld a, $1
@@ -3415,17 +3389,8 @@ BattleCommand_ConstantDamage:
 	jr .got_power
 
 .psywave
-	ld a, b
-	srl a
-	add b
-	ld b, a
-.psywave_loop
-	call BattleRandom
-	and a
-	jr z, .psywave_loop
-	cp b
-	jr nc, .psywave_loop
-	ld b, a
+	; Gen V+: 50-150% of the user's level (b = level on entry)
+	farcall PsywaveDamage_Core
 	ld a, 0
 	jr .got_power
 
@@ -4107,34 +4072,9 @@ BattleCommand_EatDream:
 	jp StdBattleTextbox
 
 SapHealth:
-	; Modern half-damage draining rounds up (including Substitute damage).
-	; Divide damage by 2, store it in hDividend
-	ld hl, wCurDamage
-	ld a, [hli]
-	srl a
-	ldh [hDividend], a
-	ld b, a
-	ld a, [hl]
-	rr a
-	jr nc, .rounded
-	inc a
-	jr nz, .rounded
-	inc b
-	push af
-	ld a, b
-	ldh [hDividend], a
-	pop af
-.rounded
-	ldh [hDividend + 1], a
-	or b
-	jr nz, .at_least_one
-	ld a, 1
-	ldh [hDividend + 1], a
-.at_least_one
-	ldh a, [hDividend]
-	ld b, a
-	ldh a, [hDividend + 1]
-	ld c, a
+	; bc = HP drained: half the damage (3/4 for Draining Kiss), rounded,
+	; at least 1 (including Substitute damage). Big Root adds 30%.
+	farcall DrainedHPAmount_Core
 	farcall ModernBigRoot_Core
 	ld a, b
 	ldh [hDividend], a

@@ -1,0 +1,201 @@
+# Showdown numbers for residual damage, recoil and fixed-fraction moves
+# (December sweep). The player (MEW L50) outspeeds the enemy (SNORLAX L100).
+
+- name: Burn deals 1/16 at the end of the turn
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH], status_byte: 16}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 16"]
+- name: Poison deals 1/8 at the end of the turn
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH], status_byte: 8}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 8"]
+- name: Toxic deals 1/16 on its first turn
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TOXIC]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.start_hp - enemy.hp == enemy.maxhp // 16"]
+- name: Sandstorm chips 1/16
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 16", "enemy.hp == enemy.start_hp"]
+- name: Leech Seed drains 1/8 to the user
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [LEECH_SEED], hp: 50}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert:
+    - "enemy.start_hp - enemy.hp == enemy.maxhp // 8"
+    - "player.hp - player.start_hp == enemy.maxhp // 8"
+- name: Substitute costs 1/4 of max HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SUBSTITUTE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 4"]
+- name: Belly Drum costs half and maxes Attack
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BELLY_DRUM]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 2", "player.stat_levels[0] == 13"]
+- name: Recover heals half of max HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [RECOVER], hp: 10}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.hp - player.start_hp == player.maxhp // 2"]
+- name: Curse (Ghost user) costs half and curses for 1/4
+  player: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [CURSE]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "player.start_hp - player.hp == player.maxhp // 2"
+    - "enemy.start_hp - enemy.hp == enemy.maxhp // 4"
+- name: Bind deals 1/8 at the end of the turn
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BIND]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Super Fang halves current HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SUPER_FANG]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == enemy.start_hp // 2"]
+- name: Seismic Toss deals the user's level
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SEISMIC_TOSS]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 50"]
+- name: Struggle recoil is 1/4 of max HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [STRUGGLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == (player.maxhp + 2) // 4"]
+- name: Double-Edge recoil is 33% of the damage
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [DOUBLE_EDGE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["abs((player.start_hp - player.hp) - ((enemy.start_hp - enemy.hp) * 33 + 50) // 100) <= 1"]
+- name: Take Down recoil is 1/4 of the damage
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TAKE_DOWN]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["abs((player.start_hp - player.hp) - ((enemy.start_hp - enemy.hp) + 2) // 4) <= 1"]
+- name: Head Smash recoil is 1/2 of the damage
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [HEAD_SMASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["abs((player.start_hp - player.hp) - ((enemy.start_hp - enemy.hp) + 1) // 2) <= 1"]
+- name: Explosion faints the user
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [EXPLOSION]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+
+# ---------- conditional power ----------
+- name: Facade control (healthy)
+  id: facade_healthy
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FACADE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Facade doubles while burned and ignores the burn cut
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FACADE], status_byte: 16}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) - 2 * result('facade_healthy')['enemy']['damage']) <= 2"
+- name: Hex control (healthy target)
+  id: hex_healthy
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [HEX]}
+  enemy: {species: ALAKAZAM, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Hex doubles against a statused target
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [HEX]}
+  enemy: {species: ALAKAZAM, level: 100, ability: NO_ABILITY, moves: [SPLASH], status_byte: 64}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) - 2 * result('hex_healthy')['enemy']['damage']) <= 2"
+- name: Knock Off control (no item)
+  id: knock_no_item
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [KNOCK_OFF]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Knock Off does 1.5x to an item holder and removes the item
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [KNOCK_OFF]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, item: LEFTOVERS, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "enemy.item == 'NO_ITEM'"
+    - "abs((enemy.start_hp - enemy.hp) * 2 - result('knock_no_item')['enemy']['damage'] * 3) <= 4"
+- name: Acrobatics control (holding an item)
+  id: acro_item
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: LEFTOVERS, moves: [ACROBATICS]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Acrobatics doubles with no item
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ACROBATICS]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) - 2 * result('acro_item')['enemy']['damage']) <= 2"
+- name: Venoshock control
+  id: veno_healthy
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [VENOSHOCK]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Venoshock doubles against a poisoned target
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [VENOSHOCK]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], status_byte: 8}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp - enemy.maxhp // 8) - 2 * result('veno_healthy')['enemy']['damage']) <= 2"
+- name: Eruption at full HP is 150 BP
+  id: eruption_full
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ERUPTION]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Eruption at half HP is 75 BP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ERUPTION], hp: 50}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 2 - result('eruption_full')['enemy']['damage']) <= 4"
+
+# ---------- misc ----------
+- name: Haze resets both sides' stat stages
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [HAZE], stages: {atk: 2}}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], stages: {def: -2}}
+  rng: forced_high
+  assert: ["player.stat_levels == [7]*7", "enemy.stat_levels == [7]*7"]
+- name: Swagger raises Attack by 2 and confuses
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SWAGGER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.stat_levels[0] == 9", "(enemy.substatus[2] & 128) != 0"]
+- name: Pain Split averages HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PAIN_SPLIT], hp: 10}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["abs(player.hp - enemy.hp) <= 1 or player.hp == player.maxhp"]
+- name: Roost heals half
+  player: {species: PIDGEOT, level: 50, ability: NO_ABILITY, moves: [ROOST], hp: 10}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.hp - player.start_hp == (player.maxhp + 1) // 2"]
+- name: Spite removes 4 PP from the target's last move
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPITE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GROWL]}
+  rng: forced_high
+  assert: ["enemy.pp[0] == 40 - 1 - 4"]
+- name: Eerie Spell removes 3 PP from the target's last move
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [EERIE_SPELL]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GROWL]}
+  rng: forced_low
+  assert: ["enemy.pp[0] == 40 - 1 - 3"]

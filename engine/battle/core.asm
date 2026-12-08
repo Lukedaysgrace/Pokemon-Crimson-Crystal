@@ -949,7 +949,7 @@ Battle_PlayerFirst:
 	xor a
 	ld [wEnemyGoesFirst], a
 	call SetEnemyTurn
-	callfar AI_SwitchOrTryItem
+	callfar AI_SwitchOrTryItemBeforePlayer
 	push af
 	call PlayerTurn_EndOpponentProtectEndureDestinyBond
 	pop bc

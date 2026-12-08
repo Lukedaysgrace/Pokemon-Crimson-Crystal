@@ -253,6 +253,7 @@ ParalyzeHit:
 	damagecalc
 	stab
 	damagevariation
+	doubleminimizedamage ; Body Slam only (see BattleDoubleMinimizeDamage_Core)
 	checkhit
 	effectchance
 	moveanim
@@ -1967,6 +1968,9 @@ Pursuit:
 	endmove
 
 RapidSpin:
+; Gen VIII+: clears the user's hazards/binding/Leech Seed and raises its
+; Speed. Sheer Force removes both (Showdown: secondary self-boost plus
+; onAfterHit gated on hasSheerForce).
 	checkobedience
 	usedmovetext
 	doturn
@@ -1976,12 +1980,17 @@ RapidSpin:
 	stab
 	damagevariation
 	checkhit
+	savemiss
+	effectchance
 	moveanim
 	failuretext
 	applydamage
 	criticaltext
 	supereffectivetext
 	clearhazards
+	speedup
+	statupmessage
+	restoremiss
 	checkfaint
 	buildopponentrage
 	kingsrock
@@ -2265,6 +2274,29 @@ Solarbeam:
 	checkfaint
 	buildopponentrage
 	kingsrock
+	endmove
+
+Hurricane:
+; ConfuseHit plus Thunder's weather accuracy (50% in sun, sure hit in rain).
+	checkobedience
+	usedmovetext
+	doturn
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	thunderaccuracy
+	checkhit
+	effectchance
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	checkfaint
+	buildopponentrage
+	confusetarget
 	endmove
 
 Thunder:

@@ -2911,106 +2911,119 @@ RunDamageModifiers:
 	cp SAND_FORCE
 	jp z, .sand_force
 	cp HUGE_POWER
-	jr z, .huge_power
+	jp z, .huge_power
 	cp GUTS
-	jr z, .guts
+	jp z, .guts
 	cp HUSTLE
-	jr z, .hustle
+	jp z, .hustle
+	cp FUR_COAT
+	jp z, .fur_coat_body_press
+	cp MARVEL_SCALE
+	jp z, .marvel_scale_body_press
 	cp TECHNICIAN
-	jr z, .technician
+	jp z, .technician
 	cp TINTED_LENS
-	jr z, .tinted_lens
+	jp z, .tinted_lens
 	cp STRONG_JAW
 	jp z, .strong_jaw
 	cp SUPREME_OVERLORD
 	jp z, .supreme_overlord
 	cp SOLAR_POWER
-	jr z, .solar_power
+	jp z, .solar_power
 	cp OVERGROW
 	ld b, GRASS
-	jr z, .pinch_boost
+	jp z, .pinch_boost
 	cp BLAZE
 	ld b, FIRE
-	jr z, .pinch_boost
+	jp z, .pinch_boost
 	cp TORRENT
 	ld b, WATER
-	jr z, .pinch_boost
+	jp z, .pinch_boost
 	cp SWARM
 	ld b, BUG
-	jr z, .pinch_boost
+	jp z, .pinch_boost
 	call CheckAteAbilityBoost
-	jr nc, .defender
+	jp nc, .defender
 	call DamageX1_2
-	jr .defender
+	jp .defender
 
 .huge_power
+	; Attack modifier (Showdown ModifyAtk): Body Press reads Defense instead.
 	ld a, e
 	and a ; CATEGORIZE_PHYSICAL == 0
-	jr nz, .defender
+	jp nz, .defender
+	call CurrentMoveIsBodyPress
+	jp z, .defender
 	call DoubleDamage
-	jr .defender
+	jp .defender
 
 .guts
 	ld a, e
 	and a
-	jr nz, .defender
+	jp nz, .defender
+	; Guts' x1.5 modifies Attack, which Body Press doesn't use; its burn
+	; exemption was already applied to Body Press's Defense read.
+	call CurrentMoveIsBodyPress
+	jp z, .defender
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVar
 	and a
-	jr z, .defender
+	jp z, .defender
 	; Guts ignores the burn attack cut: an extra x2 when burned makes
 	; the net effect x1.5 of unburned damage
 	bit BRN, a
-	jr z, .guts_boost
+	jp z, .guts_boost
 	; Facade's damage-stat loader already restores its unburned Attack.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_FACADE
-	jr z, .guts_boost
+	jp z, .guts_boost
 	call DoubleDamage
 .guts_boost
 	call DamageX1_5
-	jr .defender
+	jp .defender
 
 .hustle
 	ld a, e
 	and a ; physical?
-	jr nz, .defender
+	jp nz, .defender
+	call CurrentMoveIsBodyPress
+	jp z, .defender
 	call DamageX1_5
-	jr .defender
+	jp .defender
 
 .technician
 	call TechnicianBoostsCurrentHit
-	jr nc, .defender
+	jp nc, .defender
 	call DamageX1_5
-	jr .defender
+	jp .defender
 
 .tinted_lens
 	ld a, [wTypeModifier]
 	and $7f
 	cp EFFECTIVE
-	jr nc, .defender
+	jp nc, .defender
 	call DoubleDamage
-	jr .defender
+	jp .defender
 
 .solar_power
 	ld a, e
 	cp CATEGORIZE_SPECIAL
-	jr nz, .defender
+	jp nz, .defender
 	ld a, [wBattleWeather]
 	cp WEATHER_SUN
-	jr nz, .defender
+	jp nz, .defender
 	call DamageX1_5
-	jr .defender
+	jp .defender
 
 .pinch_boost
 	; 1.5x for the matching type when at 1/3 max HP or less
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar
 	cp b
-	jr nz, .defender
+	jp nz, .defender
 	call CheckUserThirdHP
-	jr nc, .defender
+	jp nc, .defender
 	call DamageX1_5
 	; fallthrough
 
@@ -3019,21 +3032,21 @@ RunDamageModifiers:
 	call GetOpponentIgnorableAbility
 	ld d, a
 	cp THICK_FAT
-	jr z, .thick_fat
+	jp z, .thick_fat
 	cp MULTISCALE
-	jr z, .multiscale
+	jp z, .multiscale
 	cp FUR_COAT
-	jr z, .fur_coat
+	jp z, .fur_coat
 	cp MARVEL_SCALE
-	jr z, .marvel_scale
+	jp z, .marvel_scale
 	cp FILTER
-	jr z, .filter
+	jp z, .filter
 	cp SOLID_ROCK
-	jr z, .filter
+	jp z, .filter
 	cp DRY_SKIN
-	jr z, .dry_skin
+	jp z, .dry_skin
 	cp FLUFFY
-	jr z, .fluffy
+	jp z, .fluffy
 	ret
 
 .thick_fat
@@ -3089,7 +3102,7 @@ RunDamageModifiers:
 .fluffy
 	; halves contact damage, but doubles Fire damage taken (both can apply)
 	call CheckContactMove
-	jr nc, .fluffy_fire
+	jp nc, .fluffy_fire
 	call HalveDamage
 .fluffy_fire
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -3130,12 +3143,12 @@ RunDamageModifiers:
 	ld b, a
 	ldh a, [hBattleTurn]
 	and a
-	jr z, .analytic_player
+	jp z, .analytic_player
 	; enemy attacker: boost only if the player went first
 	ld a, b
 	and a
 	jp nz, .defender
-	jr .analytic_boost
+	jp .analytic_boost
 .analytic_player
 	; player attacker: boost only if the enemy went first
 	ld a, b
@@ -3169,7 +3182,7 @@ RunDamageModifiers:
 	call CheckGenderMatchup
 	pop de
 	and a
-	jr z, .rivalry_boost
+	jp z, .rivalry_boost
 	dec a
 	jp nz, .defender ; genderless involved: no change
 	call DamageX0_75
@@ -3223,11 +3236,11 @@ RunDamageModifiers:
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_RECOIL_HIT
-	jr z, .reckless_boost
+	jp z, .reckless_boost
 	cp EFFECT_FLARE_BLITZ
-	jr z, .reckless_boost
+	jp z, .reckless_boost
 	cp EFFECT_VOLT_TACKLE
-	jr z, .reckless_boost
+	jp z, .reckless_boost
 	cp EFFECT_JUMP_KICK
 	jp nz, .defender
 .reckless_boost
@@ -3240,22 +3253,41 @@ RunDamageModifiers:
 	ld hl, wBattleMonType1
 	ldh a, [hBattleTurn]
 	and a
-	jr z, .adapt_got_types
+	jp z, .adapt_got_types
 	ld hl, wEnemyMonType1
 .adapt_got_types
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar
 	cp [hl]
 	inc hl
-	jr z, .adapt_boost
+	jp z, .adapt_boost
 	cp [hl]
-	jr z, .adapt_boost
+	jp z, .adapt_boost
 	pop hl
 	jp .defender
 .adapt_boost
 	pop hl
 	ld a, 133
 	call DamagePercent
+	jp .defender
+
+.fur_coat_body_press
+	; Showdown runs the user's own ModifyDef for Body Press, so the
+	; attacker's Defense abilities boost it: Fur Coat x2 ...
+	call CurrentMoveIsBodyPress
+	jp nz, .defender
+	call DoubleDamage
+	jp .defender
+
+.marvel_scale_body_press
+	; ... and Marvel Scale x1.5 while the user has a status condition.
+	call CurrentMoveIsBodyPress
+	jp nz, .defender
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	and a
+	jp z, .defender
+	call DamageX1_5
 	jp .defender
 
 .steely_spirit
@@ -3275,9 +3307,9 @@ RunDamageModifiers:
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar
 	cp ROCK
-	jr z, .sand_force_boost
+	jp z, .sand_force_boost
 	cp GROUND
-	jr z, .sand_force_boost
+	jp z, .sand_force_boost
 	cp STEEL
 	jp nz, .defender
 .sand_force_boost
@@ -3292,11 +3324,11 @@ RunDamageModifiers:
 	cp WEATHER_SUN
 	jp z, .defender ; real sun already applied
 	cp WEATHER_RAIN
-	jr z, .mega_sol_rain
+	jp z, .mega_sol_rain
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar
 	cp FIRE
-	jr z, .mega_sol_fire
+	jp z, .mega_sol_fire
 	cp WATER
 	jp nz, .defender
 	call HalveDamage
@@ -3309,7 +3341,7 @@ RunDamageModifiers:
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar
 	cp FIRE
-	jr z, .mega_sol_rain_fire
+	jp z, .mega_sol_rain_fire
 	cp WATER
 	jp nz, .defender
 	ld a, 33 ; x1.5 rain boost -> x0.5 net
@@ -3319,6 +3351,15 @@ RunDamageModifiers:
 	call DoubleDamage
 	call DamageX1_5 ; x0.5 rain cut -> x1.5 net
 	jp .defender
+
+CurrentMoveIsBodyPress:
+; z if the current move is Body Press, whose offense is the user's Defense:
+; Attack modifiers (Huge Power, Hustle, Guts) skip it and Defense
+; modifiers (Fur Coat, Marvel Scale) apply. Preserves bc, de, hl.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_BODY_PRESS
+	ret
 
 ApplyHeldItemDamageModifiers:
 	farcall ModernDamageItems_Core
@@ -3338,9 +3379,12 @@ ApplyHeldItemDamageModifiers:
 	jr z, .special_10
 	ret
 .physical_50
+	; Choice Band modifies Attack, which Body Press doesn't use.
 	ld a, e
 	and a
 	ret nz
+	call CurrentMoveIsBodyPress
+	ret z
 	ld a, 150
 	jp DamagePercent
 .special_50
@@ -3883,9 +3927,13 @@ SemiInvulnerableMiss_Core::
 	push bc
 	ld b, a
 	call NoGuardOnField_Core
+	jr c, .reach_pop
+	push hl
+	call PoisonTypeUsingToxic
+	pop hl
+	jr c, .reach_pop
 	ld a, b
 	pop bc
-	jr c, .reach
 	; A Phantom Force user sets both bits at once: no move reaches it.
 	cp 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
 	jr z, .miss
@@ -3901,23 +3949,160 @@ SemiInvulnerableMiss_Core::
 .miss
 	or 1 ; nz
 	ret
+.reach_pop
+	pop bc
 .reach
 	xor a ; z
 	ret
 
 CurrentMoveHitsUnderground_Core::
 ; Carry if the current move is one that reaches an underground target
-; (Earthquake, Fissure, Magnitude). Farcalled by checkhit's Lock-On rule.
+; (Earthquake, Magnitude). Farcalled by checkhit's Lock-On rule.
 	push bc
 	ld hl, DigHittingMoves
 	call CurrentMoveInList
 	pop bc
 	ret
 
-FlyHittingMoves:
-; moves that hit a target using Fly or Bounce
-	dw GUST
+DrainedHPAmount_Core::
+; bc = HP a draining move restores from wCurDamage. Showdown heals
+; round(damage * drain): drain is 1/2, or 3/4 for Draining Kiss. At least 1.
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	call GetMoveIndexFromID
+	ld a, [wCurDamage]
+	ld b, a
+	ld a, [wCurDamage + 1]
+	ld c, a
+	ld a, h
+	cp HIGH(DRAINING_KISS)
+	jr nz, .half
+	ld a, l
+	cp LOW(DRAINING_KISS)
+	jr nz, .half
+	; (3 * damage + 2) >> 2, with the 18-bit sum in a:hl
+	ld h, b
+	ld l, c
+	xor a
+	add hl, bc
+	adc 0
+	add hl, bc
+	adc 0
+	ld bc, 2
+	add hl, bc
+	adc 0
+	srl a
+	rr h
+	rr l
+	jr .shift_once
+.half
+	; (damage + 1) >> 1
+	ld h, b
+	ld l, c
+	xor a
+	ld bc, 1
+	add hl, bc
+	adc 0
+.shift_once
+	srl a
+	rr h
+	rr l
+	ld b, h
+	ld c, l
+	ld a, b
+	or c
+	ret nz
+	inc c
+	ret
+
+CurrentMoveSkipsAccuracy_Core::
+; Carry if checkhit should skip the accuracy roll: the move never misses in
+; Showdown (`accuracy: true`), a Poison-type user's Toxic (Gen VIII+), or a
+; Minimize-punishing move (Stomp, Body Slam, Heavy Slam, Heat Crash) against
+; a minimized target. Protect and semi-invulnerability were already
+; resolved. Clobbers bc and hl.
+	ld hl, NeverMissMoves
+	call CurrentMoveInList
+	ret c
+	call PoisonTypeUsingToxic
+	ret c
+	call OpponentIsMinimized
+	ret z ; nc
+	ld hl, MinimizeBoostMoves
+	jp CurrentMoveInList
+
+CurrentMoveDoublesOnMinimize_Core::
+; Carry if the current move deals double damage to the minimized target.
+; Clobbers bc and hl.
+	call OpponentIsMinimized
+	ret z ; nc
+	ld hl, MinimizeBoostMoves
+	jp CurrentMoveInList
+
+PoisonTypeUsingToxic:
+; Carry if the user is Poison-type and using Toxic: Showdown (Gen VIII+)
+; skips both the accuracy check and semi-invulnerability for it.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_TOXIC
+	jr nz, .no
+	ld hl, wBattleMonType1
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_types
+	ld hl, wEnemyMonType1
+.got_types
+	ld a, [hli]
+	cp POISON
+	jr z, .yes
+	ld a, [hl]
+	cp POISON
+	jr z, .yes
+.no
+	and a
+	ret
+.yes
+	scf
+	ret
+
+OpponentIsMinimized:
+; nz if the current move's target used Minimize (clears carry).
+	ld hl, wEnemyMinimized
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_minimized
+	ld hl, wPlayerMinimized
+.got_minimized
+	ld a, [hl]
+	and a
+	ret
+
+NeverMissMoves:
+; Targeted moves with `accuracy: true` in Showdown that still run checkhit
+; here (Swift, Aerial Ace, ... use EFFECT_ALWAYS_HIT instead).
 	dw WHIRLWIND
+	dw ROAR
+	dw LOCK_ON
+	dw MIND_READER
+	dw FORESIGHT
+	dw PAIN_SPLIT
+	dw DEFOG
+	dw YAWN
+	dw STRUGGLE
+	dw -1
+
+MinimizeBoostMoves:
+; Moves that never miss and deal double damage against a minimized target.
+	dw STOMP
+	dw BODY_SLAM
+	dw HEAVY_SLAM
+	dw HEAT_CRASH
+	dw -1
+
+FlyHittingMoves:
+; moves that hit a target using Fly or Bounce (Showdown's Fly/Bounce
+; onInvulnerability list; Whirlwind only reached it in Gen I-IV)
+	dw GUST
 	dw THUNDER
 	dw TWISTER
 	dw HURRICANE
@@ -3925,9 +4110,9 @@ FlyHittingMoves:
 	dw -1
 
 DigHittingMoves:
-; moves that hit a target using Dig
+; moves that hit a target using Dig (Showdown: Earthquake and Magnitude;
+; Fissure only reached it in Gen I-IV)
 	dw EARTHQUAKE
-	dw FISSURE
 	dw MAGNITUDE
 	dw -1
 
@@ -4325,8 +4510,10 @@ ReduceAccuracyQuarter:
 	jr AccuracyPercent
 
 AccuracyPercent:
-; a = percent, b = hit chance. Returns floor(b * a / 100) in b,
-; capped below the engine's special never-miss value. Preserves c, de, hl.
+; a = percent, b = hit chance. Returns floor(b * a / 100) in b. A result of
+; 100% or more caps at $ff, which checkhit treats as a sure hit - as in
+; Showdown, where any accuracy of 100 or above never misses (e.g. Compound
+; Eyes on a 100% or 90% move). Preserves c, de, hl.
 	push hl
 	push de
 	push bc
@@ -4345,10 +4532,9 @@ AccuracyPercent:
 	and a
 	jr nz, .cap
 	ldh a, [hQuotient + 3]
-	cp $ff
-	jr c, .done
+	jr .done
 .cap
-	ld a, $fe
+	ld a, $ff
 .done
 	pop bc
 	ld b, a
@@ -4369,14 +4555,7 @@ ApplyWideLensAccuracy_Core::
 	pop bc
 	cp HELD_WIDE_LENS
 	ret nz
-	; AccuracyPercent caps at $fe to avoid its callers' never-miss sentinel.
-	; Here ordinary accuracy may reach $ff: defender modifiers still run.
-	ld a, b
-	cp 232 ; floor(232 * 110 / 100) reaches $ff
-	jr c, .scale
-	ld b, $ff
-	ret
-.scale
+	; Reaching $ff (100%+) is fine: defender modifiers still run after this.
 	ld a, 110
 	jp AccuracyPercent
 
@@ -4803,6 +4982,43 @@ GetUserMaxHPFraction:
 	or b
 	ret nz
 	inc c
+	ret
+
+PsywaveDamage_Core::
+; b = user's level -> b = Psywave damage: floor(level * (50..150) / 100),
+; at least 1 (Showdown: random(50, 151)).
+	ld c, b
+	ld a, 101
+	call BattleRandomRange
+	add 50
+	ldh [hMultiplier], a
+	xor a
+	ldh [hMultiplicand + 0], a
+	ldh [hMultiplicand + 1], a
+	ld a, c
+	ldh [hMultiplicand + 2], a
+	call Multiply
+	ld a, 100
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+	ldh a, [hQuotient + 3]
+	and a
+	jr nz, .got_damage
+	inc a
+.got_damage
+	ld b, a
+	ret
+
+JumpKickCrashDamage_Core::
+; wCurDamage = Jump Kick / High Jump Kick crash damage: half the user's max
+; HP, at least 1 (Showdown: damage(source.baseMaxhp / 2)).
+	ld d, 2
+	call GetUserMaxHPFraction
+	ld a, b
+	ld [wCurDamage], a
+	ld a, c
+	ld [wCurDamage + 1], a
 	ret
 
 RunContactAbilitiesHook::
@@ -6770,6 +6986,8 @@ AbilityEffectChanceMods::
 	jr z, .check_user_ability
 	cp EFFECT_SPEED_UP_HIT
 	jr z, .check_user_ability
+	cp EFFECT_RAPID_SPIN
+	jr z, .check_user_ability
 	cp EFFECT_SP_ATK_UP_HIT
 	jr nz, .suppress
 .check_user_ability
@@ -6894,6 +7112,7 @@ SheerForceEffects:
 	db EFFECT_HURRICANE
 	db EFFECT_SCALD
 	db EFFECT_MORTAL_SPIN
+	db EFFECT_RAPID_SPIN ; Gen VIII+ self Speed boost
 	db EFFECT_VOLT_TACKLE
 	db EFFECT_DIRE_CLAW
 	db EFFECT_BARB_BARRAGE
@@ -7747,6 +7966,8 @@ BattleCommand_EffectChance_Core::
 	cp EFFECT_ALL_UP_HIT
 	jr z, .check_chance
 	cp EFFECT_SPEED_UP_HIT
+	jr z, .check_chance
+	cp EFFECT_RAPID_SPIN
 	jr z, .check_chance
 	cp EFFECT_SP_ATK_UP_HIT
 	jr z, .check_chance

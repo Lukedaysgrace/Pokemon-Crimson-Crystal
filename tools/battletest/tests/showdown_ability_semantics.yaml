@@ -1,0 +1,457 @@
+# Showdown semantics for abilities and ability/move interactions (December
+# sweep). MEW L50 outspeeds SNORLAX L100, so the player acts first.
+
+# ---------- recoil / indirect damage ----------
+- name: Double-Edge recoil control
+  id: de_control
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [DOUBLE_EDGE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.hp < player.start_hp"]
+- name: Rock Head takes no Double-Edge recoil
+  player: {species: MEW, level: 50, ability: ROCK_HEAD, moves: [DOUBLE_EDGE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.hp == player.start_hp", "enemy.hp < enemy.start_hp"]
+- name: Magic Guard takes no Double-Edge recoil
+  player: {species: MEW, level: 50, ability: MAGIC_GUARD, moves: [DOUBLE_EDGE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.hp == player.start_hp"]
+- name: Magic Guard takes no Life Orb recoil
+  player: {species: MEW, level: 50, ability: MAGIC_GUARD, item: LIFE_ORB, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.hp == player.start_hp"]
+- name: Magic Guard takes no poison damage
+  player: {species: MEW, level: 50, ability: MAGIC_GUARD, moves: [SPLASH], status_byte: 8}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.hp == player.start_hp"]
+- name: High Jump Kick into a Ghost crashes for half the user's max HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [HI_JUMP_KICK]}
+  enemy: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 2"]
+- name: High Jump Kick into Protect crashes for half the user's max HP
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [HI_JUMP_KICK]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PROTECT]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 2"]
+- name: A missed Jump Kick crashes for half the user's max HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [JUMP_KICK]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], stages: {eva: 6}}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 2"]
+- name: Magic Guard takes no High Jump Kick crash damage
+  player: {species: MEW, level: 50, ability: MAGIC_GUARD, moves: [HI_JUMP_KICK]}
+  enemy: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.hp == player.start_hp"]
+- name: Tackle control
+  id: sem_tackle
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Klutz ignores Life Orb (no boost, no recoil)
+  player: {species: MEW, level: 50, ability: KLUTZ, item: LIFE_ORB, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "player.hp == player.start_hp"
+    - "enemy.start_hp - enemy.hp == result('sem_tackle')['enemy']['damage']"
+- name: Technician boosts Tackle (40 BP) by half
+  player: {species: MEW, level: 50, ability: TECHNICIAN, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 2 - result('sem_tackle')['enemy']['damage'] * 3) <= 3"
+- name: Tough Claws boosts contact by 30%
+  player: {species: MEW, level: 50, ability: TOUGH_CLAWS, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 10 - result('sem_tackle')['enemy']['damage'] * 13) <= 13"
+- name: Multiscale halves damage at full HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: MULTISCALE, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 2 - result('sem_tackle')['enemy']['damage']) <= 2"
+- name: Unaware target ignores the attacker's +6 Attack
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE], stages: {atk: 6}}
+  enemy: {species: SNORLAX, level: 100, ability: UNAWARE, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp == result('sem_tackle')['enemy']['damage']"
+- name: Unaware attacker ignores the target's +6 Defense
+  player: {species: MEW, level: 50, ability: UNAWARE, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], stages: {def: 6}}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp == result('sem_tackle')['enemy']['damage']"
+- name: Mold Breaker ignores Unaware
+  player: {species: MEW, level: 50, ability: MOLD_BREAKER, moves: [TACKLE], stages: {atk: 2}}
+  enemy: {species: SNORLAX, level: 100, ability: UNAWARE, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp > result('sem_tackle')['enemy']['damage']"
+
+# ---------- Sturdy ----------
+- name: Sturdy survives a KO from full HP with 1 HP
+  player: {species: MEW, level: 100, ability: NO_ABILITY, moves: [PSYCHIC_M]}
+  enemy: {species: MAGIKARP, level: 5, ability: STURDY, moves: [SPLASH]}
+  enemy2: {species: MAGIKARP, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced_high
+  assert: ["enemy.hp == 1"]
+- name: Sturdy blocks OHKO moves
+  player: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [HORN_DRILL]}
+  enemy: {species: MEW, level: 50, ability: STURDY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.hp == enemy.start_hp"]
+
+# ---------- absorbing / immunity abilities vs status moves ----------
+- name: Volt Absorb absorbs Thunder Wave
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: SNORLAX, level: 100, ability: VOLT_ABSORB, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0"]
+- name: Lightning Rod absorbs Thunder Wave for +1 Sp. Atk
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: SNORLAX, level: 100, ability: LIGHTNING_ROD, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "enemy.stat_levels[3] == 8"]
+- name: Motor Drive absorbs Thunder Wave for +1 Speed
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: SNORLAX, level: 100, ability: MOTOR_DRIVE, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "enemy.stat_levels[2] == 8"]
+- name: Sap Sipper absorbs Spore for +1 Attack
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPORE]}
+  enemy: {species: SNORLAX, level: 100, ability: SAP_SIPPER, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "enemy.stat_levels[0] == 8"]
+- name: Sap Sipper absorbs Leech Seed for +1 Attack
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [LEECH_SEED]}
+  enemy: {species: SNORLAX, level: 100, ability: SAP_SIPPER, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.stat_levels[0] == 8", "enemy.hp == enemy.start_hp"]
+- name: Overcoat blocks Spore
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPORE]}
+  enemy: {species: SNORLAX, level: 100, ability: OVERCOAT, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0"]
+- name: Overcoat takes no sandstorm damage
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: OVERCOAT, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced_high
+  assert: ["enemy.hp == enemy.start_hp", "player.hp < player.start_hp"]
+- name: Levitate dodges Earthquake
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  enemy: {species: SNORLAX, level: 100, ability: LEVITATE, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp == enemy.start_hp"]
+- name: Mold Breaker Earthquake hits a Levitate target
+  player: {species: MEW, level: 50, ability: MOLD_BREAKER, moves: [EARTHQUAKE]}
+  enemy: {species: SNORLAX, level: 100, ability: LEVITATE, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Neutralizing Gas lets Earthquake hit a Levitate target
+  player: {species: MEW, level: 50, ability: NEUTRALIZING_GAS, moves: [EARTHQUAKE]}
+  enemy: {species: SNORLAX, level: 100, ability: LEVITATE, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Scrappy Tackle hits a Ghost
+  player: {species: MEW, level: 50, ability: SCRAPPY, moves: [TACKLE]}
+  enemy: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Soundproof is immune to Perish Song, the user is not
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PERISH_SONG]}
+  enemy: {species: SNORLAX, level: 100, ability: SOUNDPROOF, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["(enemy.substatus[0] & 16) == 0", "(player.substatus[0] & 16) != 0"]
+- name: Bulletproof blocks Shadow Ball
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SHADOW_BALL]}
+  enemy: {species: MEW, level: 50, ability: BULLETPROOF, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp == enemy.start_hp"]
+- name: Wind Rider absorbs Gust for +1 Attack
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GUST]}
+  enemy: {species: SNORLAX, level: 100, ability: WIND_RIDER, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp == enemy.start_hp", "enemy.stat_levels[0] == 8"]
+- name: Damp stops Explosion
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [EXPLOSION]}
+  enemy: {species: SNORLAX, level: 100, ability: DAMP, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.hp == player.start_hp", "enemy.hp == enemy.start_hp"]
+- name: Mold Breaker Explosion ignores Damp
+  player: {species: MEW, level: 50, ability: MOLD_BREAKER, moves: [EXPLOSION]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: DAMP, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+
+# ---------- status-blocking abilities ----------
+- name: Limber blocks Thunder Wave
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: SNORLAX, level: 100, ability: LIMBER, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0"]
+- name: Insomnia blocks Yawn
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [YAWN]}
+  enemy: {species: SNORLAX, level: 100, ability: INSOMNIA, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["wram('wEnemyYawnCount') == 0"]
+- name: Immunity blocks Toxic
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TOXIC]}
+  enemy: {species: SNORLAX, level: 100, ability: IMMUNITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0"]
+- name: Water Veil blocks Will-O-Wisp
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [WILL_O_WISP]}
+  enemy: {species: SNORLAX, level: 100, ability: WATER_VEIL, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0"]
+- name: Own Tempo blocks Confuse Ray
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [CONFUSE_RAY]}
+  enemy: {species: SNORLAX, level: 100, ability: OWN_TEMPO, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(enemy.substatus[2] & 128) == 0"]
+- name: Leaf Guard blocks Toxic in sun
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TOXIC]}
+  enemy: {species: SNORLAX, level: 100, ability: LEAF_GUARD, moves: [SPLASH]}
+  weather: sun
+  rng: forced_low
+  assert: ["enemy.status == 0"]
+- name: Leaf Guard does nothing outside sun
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TOXIC]}
+  enemy: {species: SNORLAX, level: 100, ability: LEAF_GUARD, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status != 0"]
+- name: Corrosion badly poisons a Steel type
+  player: {species: MEW, level: 50, ability: CORROSION, moves: [TOXIC]}
+  enemy: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(enemy.status & 8) != 0"]
+- name: Limber cures a Mold Breaker Thunder Wave straight away
+  player: {species: MEW, level: 50, ability: MOLD_BREAKER, moves: [THUNDER_WAVE]}
+  enemy: {species: SNORLAX, level: 100, ability: LIMBER, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "ability_seen('LIMBER')"]
+- name: Synchronize passes back Toxic as Toxic
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TOXIC]}
+  enemy: {species: SNORLAX, level: 100, ability: SYNCHRONIZE, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(player.status & 8) != 0", "(player.substatus[4] & 1) != 0"]
+- name: Magic Bounce reflects Thunder Wave
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: SNORLAX, level: 100, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(player.status & 64) != 0", "enemy.status == 0"]
+- name: Prankster status moves fail against Dark types
+  player: {species: MEW, level: 50, ability: PRANKSTER, moves: [THUNDER_WAVE]}
+  enemy: {species: UMBREON, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0"]
+
+# ---------- secondary effects ----------
+- name: Shield Dust blocks Flamethrower's burn
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FLAMETHROWER]}
+  enemy: {species: SNORLAX, level: 100, ability: SHIELD_DUST, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "enemy.hp < enemy.start_hp"]
+- name: Mold Breaker Flamethrower ignores Shield Dust
+  player: {species: MEW, level: 50, ability: MOLD_BREAKER, moves: [FLAMETHROWER]}
+  enemy: {species: SNORLAX, level: 100, ability: SHIELD_DUST, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(enemy.status & 16) != 0"]
+- name: Flinch control - Headbutt flinches a slower Growl user
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [HEADBUTT]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [GROWL]}
+  rng: forced_low
+  assert: ["player.stat_levels[0] == 7"]
+- name: Inner Focus prevents flinching
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [HEADBUTT]}
+  enemy: {species: SNORLAX, level: 100, ability: INNER_FOCUS, moves: [GROWL]}
+  rng: forced_low
+  assert: ["player.stat_levels[0] == 6"]
+- name: Steadfast raises Speed when it flinches
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [HEADBUTT]}
+  enemy: {species: SNORLAX, level: 100, ability: STEADFAST, moves: [GROWL]}
+  rng: forced_low
+  assert: ["player.stat_levels[0] == 7", "enemy.stat_levels[2] == 8"]
+
+# ---------- stat-change abilities ----------
+- name: Contrary turns Swords Dance into -2 Attack
+  player: {species: MEW, level: 50, ability: CONTRARY, moves: [SWORDS_DANCE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[0] == 5"]
+- name: Contrary Superpower raises Attack and Defense
+  player: {species: MEW, level: 50, ability: CONTRARY, moves: [SUPERPOWER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[0] == 8", "player.stat_levels[1] == 8"]
+- name: Clear Body blocks Growl but not the holder's own Superpower drop
+  player: {species: MEW, level: 50, ability: CLEAR_BODY, moves: [SUPERPOWER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [GROWL]}
+  rng: forced_high
+  assert: ["player.stat_levels[0] == 6", "player.stat_levels[1] == 6"]
+- name: Defiant answers Growl with +2 Attack
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GROWL]}
+  enemy: {species: SNORLAX, level: 100, ability: DEFIANT, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[0] == 8"]
+- name: Competitive answers Leer with +2 Sp. Atk
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [LEER]}
+  enemy: {species: SNORLAX, level: 100, ability: COMPETITIVE, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[1] == 6", "enemy.stat_levels[3] == 9"]
+- name: Defiant ignores the holder's own Superpower drop
+  player: {species: MEW, level: 50, ability: DEFIANT, moves: [SUPERPOWER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[0] == 6"]
+- name: Mirror Armor reflects Growl
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GROWL]}
+  enemy: {species: SNORLAX, level: 100, ability: MIRROR_ARMOR, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[0] == 7", "player.stat_levels[0] == 6"]
+- name: Big Pecks blocks Leer
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [LEER]}
+  enemy: {species: SNORLAX, level: 100, ability: BIG_PECKS, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[1] == 7"]
+- name: Justified - Dark hit raises Attack
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BITE]}
+  enemy: {species: SNORLAX, level: 100, ability: JUSTIFIED, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[0] == 8"]
+- name: Weak Armor - physical hit trades Defense for Speed
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: WEAK_ARMOR, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[1] == 6", "enemy.stat_levels[2] == 9"]
+- name: Stamina - any hit raises Defense
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [EMBER]}
+  enemy: {species: SNORLAX, level: 100, ability: STAMINA, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[1] == 8"]
+- name: Rattled - Bug hit raises Speed
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [X_SCISSOR]}
+  enemy: {species: SNORLAX, level: 100, ability: RATTLED, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.stat_levels[2] == 8"]
+- name: Speed Boost raises Speed at the end of the turn
+  player: {species: MEW, level: 50, ability: SPEED_BOOST, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  turns: 2
+  move_script: [1, 1]
+  assert: ["player.stat_levels[2] >= 8"]
+
+# ---------- contact abilities (forced_low procs every 30% roll) ----------
+- name: Static paralyzes a contact attacker
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: STATIC, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(player.status & 64) != 0"]
+- name: Static doesn't touch a non-contact attacker
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SWIFT]}
+  enemy: {species: SNORLAX, level: 100, ability: STATIC, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["player.status == 0"]
+- name: Flame Body burns a contact attacker
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: FLAME_BODY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(player.status & 16) != 0"]
+- name: Poison Point poisons a contact attacker
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: POISON_POINT, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(player.status & 8) != 0"]
+- name: Iron Barbs deals 1/8 to a contact attacker
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: IRON_BARBS, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 8"]
+- name: Tangling Hair lowers a contact attacker's Speed
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: TANGLING_HAIR, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[2] == 6"]
+- name: Poison Touch poisons the target on contact
+  player: {species: MEW, level: 50, ability: POISON_TOUCH, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(enemy.status & 8) != 0"]
+- name: Sticky Hold keeps its item from Thief
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THIEF]}
+  enemy: {species: SNORLAX, level: 100, ability: STICKY_HOLD, item: LEFTOVERS, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.item == 'LEFTOVERS'", "player.item == 'NO_ITEM'"]
+
+# ---------- damage abilities ----------
+- name: Ember control
+  id: sem_ember
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [EMBER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Thick Fat halves Fire damage
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [EMBER]}
+  enemy: {species: SNORLAX, level: 100, ability: THICK_FAT, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 2 - result('sem_ember')['enemy']['damage']) <= 2"
+- name: Dry Skin takes 1.25x Fire damage
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [EMBER]}
+  enemy: {species: SNORLAX, level: 100, ability: DRY_SKIN, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 4 - result('sem_ember')['enemy']['damage'] * 5) <= 5"
+- name: Water Absorb heals from Water Gun
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [WATER_GUN]}
+  enemy: {species: SNORLAX, level: 100, ability: WATER_ABSORB, moves: [SPLASH], hp: 50}
+  rng: forced_high
+  assert: ["enemy.hp > enemy.start_hp"]
+- name: Analytic boosts the slower attacker by 30%
+  id: sem_analytic
+  player: {species: SNORLAX, level: 50, ability: ANALYTIC, moves: [TACKLE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Analytic control
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 13 - result('sem_analytic')['enemy']['damage'] * 10) <= 13"
+- name: Disguise takes the first hit with no HP loss (Sun/Moon house rule)
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: MIMIKYU, level: 50, ability: DISGUISE, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp == enemy.start_hp"]
+- name: Parental Bond hits twice for 1.25x total
+  player: {species: MEW, level: 50, ability: PARENTAL_BOND, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) * 4 - result('sem_tackle')['enemy']['damage'] * 5) <= 8"
+- name: Infiltrator hits through a Substitute
+  player: {species: MEW, level: 50, ability: INFILTRATOR, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemySubstituteHP: 200}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Armor Tail blocks Quick Attack
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [QUICK_ATTACK]}
+  enemy: {species: SNORLAX, level: 100, ability: ARMOR_TAIL, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp == enemy.start_hp"]

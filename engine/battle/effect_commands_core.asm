@@ -1059,15 +1059,10 @@ BattleDoubleUndergroundDamage_Core:
 	jr DoubleDamage_Core
 
 BattleDoubleMinimizeDamage_Core:
-	ld hl, wEnemyMinimized
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .ok
-	ld hl, wPlayerMinimized
-.ok
-	ld a, [hl]
-	and a
-	ret z
+; Stomp, Body Slam, Heavy Slam and Heat Crash double against a minimized
+; target. ParalyzeHit runs this for every paralyzing hit, so check the move.
+	farcall CurrentMoveDoublesOnMinimize_Core
+	ret nc
 	jr DoubleDamage_Core
 
 DoubleDamage_Core:
@@ -2797,6 +2792,13 @@ ReadOffensiveStat_Core:
 	call GetBattleVar
 	bit BRN, a
 	jr z, .done
+	; Guts ignores the burn cut (though its x1.5 can't boost Defense).
+	push hl
+	farcall GetTrueUserAbility_b
+	pop hl
+	ld a, b
+	cp GUTS
+	jr z, .done
 	jr .halve
 .foul_play
 	; Recalculate the borrowed Attack from raw stats + its selected stage
@@ -2910,6 +2912,11 @@ RebuildUnburnedAttack_Core:
 
 ThickClubBoostValue_Core:
 ; ReadOffensiveStat_Core already returned the value in hl.
+	; Thick Club modifies Attack; Body Press's offense is Defense.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_BODY_PRESS
+	ret z
 	push bc
 	push de
 	ld bc, CUBONE
@@ -2967,6 +2974,11 @@ LightBallBoostValue:
 ; Double the stat value already in hl if the attacking monster is Pikachu
 ; holding a Light Ball. The physical path uses this after ThickClubBoost,
 ; which has already read the stat pointer into hl.
+	; Light Ball modifies Attack/Sp. Atk; Body Press's offense is Defense.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_BODY_PRESS
+	ret z
 	push bc
 	push de
 	ld bc, PIKACHU
