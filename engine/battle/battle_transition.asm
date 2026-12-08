@@ -293,7 +293,7 @@ StartTrainerBattle_Flash:
 
 .DoFlashAnimation:
 	ld a, [wTimeOfDayPalset]
-	cp %11111111 ; dark cave
+	cp DARKNESS_PALSET ; dark cave
 	jr z, .done
 	ld hl, wcf64
 	ld a, [hl]
@@ -703,9 +703,8 @@ StartTrainerBattle_LoadPokeBallGraphics:
 
 .cgb
 	ld hl, .daypals
-	ld a, [wTimeOfDayPal]
-	maskbits NUM_DAYTIMES
-	cp DARKNESS_F
+	ld a, [wTimeOfDayPalset]
+	cp DARKNESS_PALSET
 	jr nz, .daytime
 	ld hl, .nightpals
 .daytime

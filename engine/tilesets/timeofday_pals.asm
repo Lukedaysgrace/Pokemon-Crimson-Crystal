@@ -259,10 +259,20 @@ endr
 	ret
 
 ReplaceTimeOfDayPals:
+; Flash darkness is a separate IN_DARKNESS bit on the map palette, so dark
+; maps use their normal palette once Flash is lit.
+	ld a, [wMapTimeOfDay]
+	bit IN_DARKNESS_F, a
+	jr z, .not_dark
+	ld a, [wStatusFlags]
+	bit STATUSFLAGS_FLASH_F, a
+	jr nz, .not_dark
+	ld a, DARKNESS_PALSET
+	jr .done
+
+.not_dark:
 	ld hl, .BrightnessLevels
 	ld a, [wMapTimeOfDay]
-	cp $4 ; Dark cave, needs Flash
-	jr z, .DarkCave
 	and $7
 	add l
 	ld l, a
@@ -270,31 +280,21 @@ ReplaceTimeOfDayPals:
 	adc h
 	ld h, a
 	ld a, [hl]
-	ld [wTimeOfDayPalset], a
-	ret
-
-.DarkCave:
-	ld a, [wStatusFlags]
-	bit STATUSFLAGS_FLASH_F, a
-	jr nz, .UsedFlash
-	ld a, %11111111 ; 3, 3, 3, 3
-	ld [wTimeOfDayPalset], a
-	ret
-
-.UsedFlash:
-	ld a, %10101010 ; 2, 2, 2, 2
+.done:
 	ld [wTimeOfDayPalset], a
 	ret
 
 .BrightnessLevels:
-	dc 3, 2, 1, 0
-	dc 1, 1, 1, 1
-	dc 2, 2, 2, 2
-	dc 0, 0, 0, 0
-	dc 3, 3, 3, 3
-	dc 3, 2, 1, 0
-	dc 3, 2, 1, 0
-	dc 3, 2, 1, 0
+; actual palettes used when time is
+; DUSK_F,  NITE_F,  DAY_F,   MORN_F
+	dc DUSK_F, NITE_F, DAY_F,  MORN_F ; PALETTE_AUTO
+	dc DAY_F,  DAY_F,  DAY_F,  DAY_F  ; PALETTE_DAY
+	dc NITE_F, NITE_F, NITE_F, NITE_F ; PALETTE_NITE
+	dc MORN_F, MORN_F, MORN_F, MORN_F ; PALETTE_MORN
+	dc DUSK_F, DUSK_F, DUSK_F, DUSK_F ; PALETTE_DUSK
+	dc DUSK_F, NITE_F, DAY_F,  MORN_F
+	dc DUSK_F, NITE_F, DAY_F,  MORN_F
+	dc DUSK_F, NITE_F, DAY_F,  MORN_F
 
 GetTimePalette:
 	ld a, [wTimeOfDay]
@@ -312,7 +312,7 @@ GetTimePalette:
 	dw .MorningPalette
 	dw .DayPalette
 	dw .NitePalette
-	dw .DarknessPalette
+	dw .DuskPalette
 
 .MorningPalette:
 	ld a, [wTimeOfDayPalset]
@@ -332,7 +332,7 @@ GetTimePalette:
 	swap a
 	ret
 
-.DarknessPalette:
+.DuskPalette:
 	ld a, [wTimeOfDayPalset]
 	and %11000000 ; 3
 	rlca

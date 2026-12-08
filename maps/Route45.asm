@@ -65,7 +65,7 @@ TrainerBlackbeltKenji:
 	ifnotequal 1, Route45NumberAcceptedM
 	checktime MORN
 	iftrue .Morning
-	checktime NITE
+	checktime DUSK | NITE
 	iftrue .Night
 	checkevent EVENT_KENJI_ON_BREAK
 	iffalse Route45NumberAcceptedM
@@ -712,4 +712,4 @@ Route45_MapEvents:
 	object_event  6, 20, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route45Elixer, EVENT_ROUTE_45_ELIXER
 	object_event  7, 33, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route45MaxPotion, EVENT_ROUTE_45_MAX_POTION
 	object_event  4, 70, SPRITE_CAMPER_NEW, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, TrainerCamperQuentin, -1
-	object_event 12, 77, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, 18, 0, 0, OBJECTTYPE_SCRIPT, 0, Route45GrampsScript, EVENT_ROUTE_45_STAR_SHARD_GRAMPS
+	object_event 12, 77, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, NITE_HOUR, 0, 0, OBJECTTYPE_SCRIPT, 0, Route45GrampsScript, EVENT_ROUTE_45_STAR_SHARD_GRAMPS

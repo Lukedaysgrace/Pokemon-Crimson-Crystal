@@ -84,7 +84,7 @@ SelectCurrentWeather:
 
 IsHarshSunAllowed:
 ; Return carry if harsh sunlight may be on screen right now. MORN_F and DAY_F
-; qualify; NITE_F and DARKNESS_F do not. Clobbers a, so callers that still
+; qualify; NITE_F and DUSK_F do not. Clobbers a, so callers that still
 ; need the weather reload it afterwards.
 	ld a, [wTimeOfDay]
 	cp NITE_F

@@ -356,8 +356,10 @@ OakText_ResponseToSetTime:
 	jr c, .nite
 	cp DAY_HOUR + 1
 	jr c, .morn
-	cp NITE_HOUR
+	cp DUSK_HOUR
 	jr c, .day
+	cp NITE_HOUR
+	jr c, .dusk
 .nite:
 	ld hl, .sodark
 	ret
@@ -366,6 +368,9 @@ OakText_ResponseToSetTime:
 	ret
 .day:
 	ld hl, .yikes
+	ret
+.dusk:
+	ld hl, .napped
 	ret
 
 .overslept
@@ -381,6 +386,11 @@ OakText_ResponseToSetTime:
 .sodark
 	; ! No wonder it's so dark!
 	text_far _OakTimeText12
+	text_end
+
+.napped
+	; ! I napped for too long!
+	text_far _OakTimeNappedText
 	text_end
 
 TimeSetBackgroundGFX:
@@ -705,8 +715,10 @@ GetTimeOfDayString:
 	jr c, .nite
 	cp DAY_HOUR
 	jr c, .morn
-	cp NITE_HOUR
+	cp DUSK_HOUR
 	jr c, .day
+	cp NITE_HOUR
+	jr c, .dusk
 .nite
 	ld de, .nite_string
 	ret
@@ -716,10 +728,14 @@ GetTimeOfDayString:
 .day
 	ld de, .day_string
 	ret
+.dusk
+	ld de, .dusk_string
+	ret
 
 .nite_string: db "NITE@"
 .morn_string: db "MORN@"
 .day_string:  db "DAY@"
+.dusk_string: db "DUSK@"
 
 AdjustHourForAMorPM:
 ; Convert the hour stored in c (0-23) to a 1-12 value

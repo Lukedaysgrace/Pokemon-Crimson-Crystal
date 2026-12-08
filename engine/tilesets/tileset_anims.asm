@@ -858,7 +858,7 @@ AnimateShucksNeonSign:
 	ld a, [wTimeOfDayPal]
 	maskbits NUM_DAYTIMES
 	cp NITE_F
-	ret c
+	ret nz ; switched off at dusk too, since SHUCKS only opens at night
 ; No palette changes on DMG.
 	ldh a, [hCGB]
 	and a
@@ -1451,7 +1451,7 @@ FlickeringCaveEntrancePalette:
 	ret nz
 ; We only want to be here if we're in a dark cave.
 	ld a, [wTimeOfDayPalset]
-	cp %11111111 ; 3,3,3,3
+	cp DARKNESS_PALSET ; 3,3,3,3
 	ret nz
 
 	ldh a, [rSVBK]

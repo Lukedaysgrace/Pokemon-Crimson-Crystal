@@ -156,7 +156,7 @@ UpdateShucksReserveStock:
 	; Older saves stored a calendar-day flag. Use the saved hour to place
 	; that purchase in the evening or the previous night's overnight hours.
 	ld a, [wRTC + 1]
-	cp NITE_HOUR
+	cp MORN_HOUR ; same split as the purchase in mart.asm (stays right now that NITE_HOUR is 8 PM)
 	ld a, SHUCKS_RESERVE_SOLD_OVERNIGHT
 	jr c, .migrate
 	ld a, SHUCKS_RESERVE_SOLD_EVENING

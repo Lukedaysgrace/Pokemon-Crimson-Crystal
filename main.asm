@@ -1076,3 +1076,8 @@ SECTION "Night Music Switch", ROMX
 
 INCLUDE "engine/overworld/night_music.asm"
 INCLUDE "engine/overworld/time_gated_objects.asm"
+
+
+SECTION "Map Roof Palettes", ROMX
+
+INCLUDE "engine/tilesets/map_roof_pals.asm"

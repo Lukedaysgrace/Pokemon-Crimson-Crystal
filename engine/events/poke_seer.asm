@@ -179,13 +179,14 @@ GetCaughtLevel:
 	db "???@"
 
 GetCaughtTime:
+; Stored as time of day + 1, so DUSK_F wraps around to 0 and back.
+; (Before dusk existed, 0 meant "unknown", i.e. traded from Gen 1/GS.)
 	ld a, [wSeerCaughtData]
 	and CAUGHT_TIME_MASK
-	jr z, .none
-
 	rlca
 	rlca
 	dec a
+	maskbits NUM_DAYTIMES
 	ld hl, .times
 	call GetNthString
 	ld d, h
@@ -195,15 +196,11 @@ GetCaughtTime:
 	and a
 	ret
 
-.none
-	ld de, wSeerTimeOfDay
-	call UnknownCaughtData
-	ret
-
 .times
 	db "Morning@"
 	db "Day@"
 	db "Night@"
+	db "Dusk@"
 
 UnknownCaughtData:
 	ld hl, .unknown

@@ -62,6 +62,8 @@ PokecenterNurseScript:
 	iftrue .morn
 	checktime DAY
 	iftrue .day
+	checktime DUSK
+	iftrue .dusk
 	checktime NITE
 	iftrue .nite
 	sjump .ok
@@ -85,6 +87,17 @@ PokecenterNurseScript:
 	sjump .ok
 .day_comcenter
 	farwritetext PokeComNurseDayText
+	buttonsound
+	sjump .ok
+
+.dusk
+	checkevent EVENT_WELCOMED_TO_POKECOM_CENTER
+	iftrue .dusk_comcenter
+	farwritetext NurseDuskText
+	buttonsound
+	sjump .ok
+.dusk_comcenter
+	farwritetext PokeComNurseDuskText
 	buttonsound
 	sjump .ok
 
