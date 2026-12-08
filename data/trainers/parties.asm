@@ -2386,7 +2386,7 @@ CooltrainerMGroup:
 	db -1 ; end
 
 	next_list_item ; COOLTRAINERM (17) LARRY2 - Viridian Gym
-	db "LANDON@", TRAINERTYPE_ITEM_MOVES_ABILITY
+	db "LARRY@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 67
 	dw SCOLIPEDE
 	db LIFE_ORB
@@ -2410,7 +2410,7 @@ CooltrainerMGroup:
 	db -1 ; end
 
 	next_list_item ; COOLTRAINERM (18) SNOW - Viridian Gym
-	db "DESMOND@", TRAINERTYPE_ITEM_MOVES_ABILITY
+	db "SNOW@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 68
 	dw LAPRAS
 	db LEFTOVERS
