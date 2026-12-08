@@ -185,7 +185,7 @@ MoveEffectsPointers:
 	dw ToxicSpikes
 	dw TrickRoom
 	dw DoBurn
-	dw ConfuseHit ; EFFECT_HURRICANE
+	dw Hurricane ; EFFECT_HURRICANE
 	dw FlameWheel ; EFFECT_SCALD (thaws the user)
 	dw MortalSpin ; EFFECT_MORTAL_SPIN
 	dw FirstImpression ; EFFECT_FIRST_IMPRESSION

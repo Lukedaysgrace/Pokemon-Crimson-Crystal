@@ -1,8 +1,8 @@
 BattleCommand_ClearHazards:
 ; clearhazards
 
-	; Mortal Spin's clearing is part of what Sheer Force removes. Rapid
-	; Spin has no removable effect, so this never stops it.
+	; Sheer Force removes Mortal Spin's and Rapid Spin's clearing along
+	; with their secondary effects (Showdown onAfterHit: !hasSheerForce).
 	farcall UserSheerForceSuppresses_Core
 	ret c
 

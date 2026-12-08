@@ -1,9 +1,13 @@
 BattleCommand_ThunderAccuracy:
 ; thunderaccuracy
 
+	; Thunder and Hurricane: 50% accuracy in sun, 100% in rain. The move
+	; struct is type, category, accuracy - skip the category byte (writing
+	; it there used to turn the move's category into $80/$ff instead).
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
-	inc hl
+	inc hl ; category
+	inc hl ; accuracy
 	ld a, [wBattleWeather]
 	cp WEATHER_RAIN
 	jr z, .rain

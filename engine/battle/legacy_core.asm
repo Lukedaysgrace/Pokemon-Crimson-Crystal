@@ -350,3 +350,16 @@ ENDC
 	pop bc
 	pop hl
 	ret
+
+AI_SwitchOrTryItemBeforePlayer::
+; Battle_PlayerFirst: an AI switch or item use resolves before the player's
+; move, so for move-order checks the enemy has already acted this turn. As
+; in Showdown, the player's Analytic then boosts (its target won't move),
+; Sucker Punch fails, and Stench/flinch can't hit a mon that won't move.
+; Returns AI_SwitchOrTryItem's carry (set = the AI switched or used an item).
+	farcall AI_SwitchOrTryItem
+	ret nc
+	ld a, 1
+	ld [wEnemyGoesFirst], a
+	scf
+	ret

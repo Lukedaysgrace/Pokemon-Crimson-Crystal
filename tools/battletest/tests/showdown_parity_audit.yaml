@@ -1,0 +1,323 @@
+# Showdown parity audit (December sweep). Each block pairs a control with the
+# behavior Pokemon Showdown produces for the same situation.
+
+# --- Body Press uses Defense: Attack-only boosts don't apply (Showdown runs
+# ModifyDef, not ModifyAtk, for it). Guts still skips the burn cut.
+- name: Body Press control
+  id: body_press_control
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BODY_PRESS]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Huge Power does not boost Body Press
+  player: {species: MEW, level: 50, ability: HUGE_POWER, moves: [BODY_PRESS]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp == result('body_press_control')['enemy']['damage']"
+- name: Hustle does not boost Body Press
+  player: {species: MEW, level: 50, ability: HUSTLE, moves: [BODY_PRESS]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp == result('body_press_control')['enemy']['damage']"
+- name: Guts doesn't boost Body Press but still ignores the burn cut
+  player: {species: MEW, level: 50, ability: GUTS, moves: [BODY_PRESS], status_byte: 16}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp == result('body_press_control')['enemy']['damage']"
+- name: Huge Power control - Tackle
+  id: huge_power_tackle_control
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Huge Power still doubles Tackle
+  player: {species: MEW, level: 50, ability: HUGE_POWER, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) - 2 * result('huge_power_tackle_control')['enemy']['damage']) <= 2"
+
+# --- Accuracy raised to 100% or more always hits (no 1/256 miss).
+- name: Compound Eyes control - Tackle on a 255 roll
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH, SPLASH, SPLASH, SPLASH]}
+  rng: forced
+  rng_value: 0xFF
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Compound Eyes never makes a 100% move miss
+  player: {species: MEW, level: 50, ability: COMPOUND_EYES, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH, SPLASH, SPLASH, SPLASH]}
+  rng: forced
+  rng_value: 0xFF
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Compound Eyes lifts a 90% move past 100%
+  player: {species: MEW, level: 50, ability: COMPOUND_EYES, moves: [HYDRO_PUMP]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH, SPLASH, SPLASH, SPLASH]}
+  rng: forced
+  rng_value: 0xFE
+  assert: ["enemy.hp < enemy.start_hp"]
+
+# --- Gale Wings keeps its X/Y behavior here (house rule documented in
+# AbilityCompareMovePriority): Flying moves get +1 at any HP.
+- name: Gale Wings at full HP moves first
+  player: {species: MEW, level: 20, ability: GALE_WINGS, moves: [WING_ATTACK]}
+  enemy: {species: MEW, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["wram('wEnemyGoesFirst') == 0"]
+- name: Gale Wings below full HP still moves first (X/Y house rule)
+  player: {species: MEW, level: 20, ability: GALE_WINGS, moves: [WING_ATTACK], hp: 99}
+  enemy: {species: MEW, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["wram('wEnemyGoesFirst') == 0"]
+
+# --- Semi-invulnerability: only Gust/Twister/Thunder/Hurricane/Sky Uppercut
+# reach Fly; only Earthquake/Magnitude reach Dig.
+- name: Whirlwind misses a Flying target
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [WHIRLWIND]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FLY, FLY, FLY, FLY]}
+  enemy2: {species: GYARADOS, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  # &7 == 1 picks the bench slot if the phaze were to land (no RNG reroll hang)
+  rng: forced
+  rng_value: 0xB9
+  assert: ["enemy.species == 'MEW'"]
+- name: Whirlwind control - phazes a grounded trainer mon
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [WHIRLWIND]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH, SPLASH, SPLASH, SPLASH]}
+  enemy2: {species: GYARADOS, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced
+  rng_value: 0xB9
+  assert: ["enemy.species == 'GYARADOS'"]
+- name: Fissure misses a Digging target
+  player: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [FISSURE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [DIG]}
+  rng: forced_low
+  assert: ["enemy.hp == enemy.start_hp"]
+- name: Earthquake still hits a Digging target
+  player: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [DIG]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp"]
+
+# --- Showdown "accuracy: true" moves skip the accuracy check entirely, so
+# neither evasion nor Wonder Skin makes them miss.
+- name: Roar ignores +6 evasion
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [ROAR]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH, SPLASH, SPLASH, SPLASH], stages: {eva: 6}}
+  enemy2: {species: GYARADOS, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced
+  rng_value: 0xB9
+  assert: ["enemy.species == 'GYARADOS'"]
+- name: Yawn ignores Wonder Skin
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [YAWN]}
+  enemy: {species: MEW, level: 50, ability: WONDER_SKIN, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["wram('wEnemyYawnCount') != 0"]
+- name: Pain Split ignores +6 evasion
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PAIN_SPLIT], hp: 20}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], stages: {eva: 6}}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Thunder Wave still respects Wonder Skin (numeric accuracy)
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: SNORLAX, level: 50, ability: WONDER_SKIN, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.status == 0"]
+
+# --- Draining Kiss restores 3/4 of the damage dealt.
+- name: Draining Kiss heals three quarters of its damage
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [DRAINING_KISS], hp: 10}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((player.hp - player.start_hp) * 4 - (enemy.start_hp - enemy.hp) * 3) <= 4"
+
+# --- Crunch lowers Defense; Acid lowers Special Defense (Gen 4+).
+- name: Crunch lowers Defense
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [CRUNCH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.stat_levels[1] == 6", "enemy.stat_levels[4] == 7"]
+- name: Acid lowers Special Defense
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ACID]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.stat_levels[4] == 6", "enemy.stat_levels[1] == 7"]
+
+# --- Thunder/Hurricane: 50% accuracy in sun (100% in rain) without
+# disturbing the move's category (special).
+- name: Thunder in sun misses a 0x98 roll (50% accuracy)
+  player: {species: ALAKAZAM, level: 50, ability: NO_ABILITY, moves: [THUNDER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0x98
+  weather: sun
+  assert: ["enemy.hp == enemy.start_hp"]
+- name: Thunder without weather hits a 0x98 roll (70% accuracy)
+  player: {species: ALAKAZAM, level: 50, ability: NO_ABILITY, moves: [THUNDER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0x98
+  weather: none
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Hurricane in sun misses a 0x98 roll (50% accuracy)
+  player: {species: ALAKAZAM, level: 50, ability: NO_ABILITY, moves: [HURRICANE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0x98
+  weather: sun
+  assert: ["enemy.hp == enemy.start_hp"]
+- name: Solar Power control - Thunderbolt in sun
+  id: solar_power_tbolt
+  player: {species: ALAKAZAM, level: 50, ability: SOLAR_POWER, moves: [THUNDERBOLT]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  weather: sun
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: No-ability control - Thunderbolt in sun
+  id: plain_tbolt_sun
+  player: {species: ALAKAZAM, level: 50, ability: NO_ABILITY, moves: [THUNDERBOLT]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  weather: sun
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: No-ability control - Thunder in sun
+  id: plain_thunder_sun
+  player: {species: ALAKAZAM, level: 50, ability: NO_ABILITY, moves: [THUNDER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  weather: sun
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Solar Power boosts Thunder in sun like any special move
+  player: {species: ALAKAZAM, level: 50, ability: SOLAR_POWER, moves: [THUNDER]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  weather: sun
+  assert:
+    - "(enemy.start_hp - enemy.hp) * 100 >= result('plain_thunder_sun')['enemy']['damage'] * 145"
+
+# --- Body Press: the user's Defense modifiers apply, Attack items don't.
+- name: Choice Band does not boost Body Press
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: CHOICE_BAND, moves: [BODY_PRESS]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp == result('body_press_control')['enemy']['damage']"
+- name: The user's Fur Coat doubles Body Press
+  player: {species: MEW, level: 50, ability: FUR_COAT, moves: [BODY_PRESS]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) - 2 * result('body_press_control')['enemy']['damage']) <= 2"
+- name: The user's Fur Coat leaves Tackle alone
+  player: {species: MEW, level: 50, ability: FUR_COAT, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "enemy.start_hp - enemy.hp == result('huge_power_tackle_control')['enemy']['damage']"
+
+# --- Minimize: Stomp/Body Slam/Heavy Slam/Heat Crash double and never miss.
+- name: Body Slam control
+  id: body_slam_control
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BODY_SLAM]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Body Slam doubles against a minimized target and ignores its evasion
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BODY_SLAM]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], stages: {eva: 6}}
+  setup_wram: {wEnemyMinimized: 1}
+  rng: forced_high
+  assert:
+    - "abs((enemy.start_hp - enemy.hp) - 2 * result('body_slam_control')['enemy']['damage']) <= 2"
+- name: Thunderbolt doesn't double against a minimized target
+  id: tbolt_minimized
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDERBOLT]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wEnemyMinimized: 1}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+- name: Thunderbolt control (no Minimize)
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDERBOLT]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == result('tbolt_minimized')['enemy']['damage']"]
+- name: Stomp ignores a minimized target's evasion
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [STOMP]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], stages: {eva: 6}}
+  setup_wram: {wEnemyMinimized: 1}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+
+# --- Rapid Spin raises Speed (Gen VIII+); Sheer Force removes that and the
+# hazard clearing; Shield Dust doesn't block the user's own boost.
+- name: Rapid Spin raises the user's Speed
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [RAPID_SPIN]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[2] == 8", "enemy.hp < enemy.start_hp"]
+- name: Rapid Spin's Speed boost ignores the target's Shield Dust
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [RAPID_SPIN]}
+  enemy: {species: SNORLAX, level: 100, ability: SHIELD_DUST, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[2] == 8"]
+- name: Rapid Spin still raises Speed when it hits a Substitute
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [RAPID_SPIN]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemySubstituteHP: 200}
+  rng: forced_high
+  assert: ["player.stat_levels[2] == 8"]
+- name: Sheer Force removes Rapid Spin's Speed boost
+  player: {species: MEW, level: 50, ability: SHEER_FORCE, moves: [RAPID_SPIN]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[2] == 7"]
+- name: Rapid Spin misses a Ghost and raises nothing
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [RAPID_SPIN]}
+  enemy: {species: GENGAR, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[2] == 7"]
+
+# --- Gen VIII+: a Poison-type's Toxic can't miss (accuracy and semi-
+# invulnerability are both skipped).
+- name: Poison-type Toxic ignores +6 evasion
+  player: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [TOXIC]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], stages: {eva: 6}}
+  rng: forced_high
+  assert: ["(enemy.status & 8) != 0"]
+- name: Poison-type Toxic reaches a Flying target
+  player: {species: GENGAR, level: 30, ability: NO_ABILITY, moves: [TOXIC]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FLY, FLY, FLY, FLY]}
+  rng: forced_high
+  assert: ["(enemy.status & 8) != 0"]
+- name: Non-Poison Toxic still respects evasion
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TOXIC]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], stages: {eva: 6}}
+  rng: forced_high
+  assert: ["enemy.status == 0"]
+
+# --- Confusion self-hit is 1 in 3 (Gen VII+): a 0x60 roll no longer hits.
+- name: Confused mon acts on a 0x60 roll
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GROWL], substatus: [CONFUSED]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wPlayerConfuseCount: 3}
+  rng: forced
+  rng_value: 0x60
+  assert: ["enemy.stat_levels[0] == 6", "player.hp == player.start_hp"]
+
+# --- Spite removes exactly 4 PP (Gen IV+); Psywave deals 50-150% of level.
+- name: Psywave deals 50-150% of the user's level
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PSYWAVE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["25 <= enemy.start_hp - enemy.hp <= 75"]
+- name: Psywave at a high roll stays within 150% of level
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PSYWAVE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["25 <= enemy.start_hp - enemy.hp <= 75"]
