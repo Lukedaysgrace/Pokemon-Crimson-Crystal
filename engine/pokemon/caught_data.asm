@@ -193,6 +193,7 @@ SetBoxmonOrEggmonCaughtData:
 	inc a
 	rrca
 	rrca
+	and CAUGHT_TIME_MASK ; DUSK_F (3) wraps around to 0
 	ld b, a
 	ld a, [wCurPartyLevel]
 	; only 6 bits are stored: cap at 63 so higher levels don't spill into the

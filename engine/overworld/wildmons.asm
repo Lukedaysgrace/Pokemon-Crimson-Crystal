@@ -1,3 +1,12 @@
+GetTimeOfDayNotDusk:
+; Wild data only has morn/day/nite tables (and encounter rates), so dusk
+; reuses the night ones.
+	ld a, [wTimeOfDay]
+	cp DUSK_F
+	ret nz
+	ld a, NITE_F ; ld a, DAY_F to make dusk use day encounters
+	ret
+
 LoadWildMonData:
 	call _GrassWildmonLookup
 	jr c, .copy
@@ -281,7 +290,7 @@ GetMapEncounterRate:
 	call CheckOnWater
 	ld a, wWaterEncounterRate - wMornEncounterRate
 	jr z, .ok
-	ld a, [wTimeOfDay]
+	call GetTimeOfDayNotDusk
 .ok
 	ld c, a
 	ld b, 0
@@ -339,7 +348,7 @@ ChooseWildEncounter:
 	jr z, .watermon
 	inc hl
 	inc hl
-	ld a, [wTimeOfDay]
+	call GetTimeOfDayNotDusk
 	ld bc, NUM_GRASSMON * 3
 	call AddNTimes
 	ld de, GrassMonProbTable
@@ -1004,7 +1013,7 @@ GetCallerRouteWildGrassMons:
 .found
 	ld bc, 5 ; skip the map ID and encounter rates
 	add hl, bc
-	ld a, [wTimeOfDay]
+	call GetTimeOfDayNotDusk
 	ld bc, NUM_GRASSMON * 3
 	call AddNTimes
 	scf

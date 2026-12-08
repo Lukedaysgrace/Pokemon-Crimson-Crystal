@@ -52,7 +52,7 @@ CrimsonVSFlash::
 	call CrimsonVSWillPlay
 	ret nc
 	ld a, [wTimeOfDayPalset]
-	cp %11111111 ; dark caves never flash, as in the native transition
+	cp DARKNESS_PALSET ; dark caves never flash, as in the native transition
 	jr z, .done
 	ld c, 3
 .flash

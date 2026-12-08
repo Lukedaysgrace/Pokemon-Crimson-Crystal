@@ -11,7 +11,7 @@ SECTION "Evolutions and Attacks Pointers", ROMX
 ;    * dbbw EVOLVE_LEVEL_FEMALE, level, species
 ;    * dbbw EVOLVE_ITEM, used item, species
 ;    * dbbw EVOLVE_TRADE, held item (or -1 for none), species
-;    * dbbw EVOLVE_HAPPINESS, TR_* constant (ANYTIME, MORNDAY, NITE), species
+;    * dbbw EVOLVE_HAPPINESS, TR_* constant (ANYTIME, MORNDAY, DUSKNITE), species
 ;    * dbbbw EVOLVE_STAT, level, ATK_*_DEF constant (LT, GT, EQ), species
 ;    * dbbw EVOLVE_MOVE, move, species
 ;    * dbbbw EVOLVE_HOLDING, level, held item, species

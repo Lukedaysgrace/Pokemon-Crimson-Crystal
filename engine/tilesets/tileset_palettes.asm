@@ -1,4 +1,16 @@
 LoadSpecialMapPalette:
+; Flash darkness: maps marked IN_DARKNESS are pitch black until Flash is used.
+	call GetMapTimeOfDay
+	bit IN_DARKNESS_F, a
+	jr z, .not_dark
+	ld a, [wStatusFlags]
+	bit STATUSFLAGS_FLASH_F, a
+	jr nz, .not_dark
+	call LoadDarknessPalette
+	scf
+	ret
+
+.not_dark
 	ld a, [wMapTileset]
 	cp TILESET_POKECOM_CENTER
 	jp z, .pokecom_2f
@@ -436,3 +448,30 @@ INCLUDE "gfx/tilesets/kanto.pal"
 
 ViridianForestPalette:
 INCLUDE "maps/ViridianForest.pal"
+
+LoadDarknessPalette:
+	ld a, BANK(wBGPals1)
+	ld de, wBGPals1
+	ld hl, DarknessPalette
+	ld bc, 8 palettes
+	jp FarCopyWRAM
+
+DarknessPalette:
+INCLUDE "gfx/tilesets/darkness.pal"
+
+LoadSpecialNPCPalette:
+; Flash darkness: load the pitch-black NPC palettes (from LoadMapPals).
+	call GetMapTimeOfDay
+	bit IN_DARKNESS_F, a
+	ret z
+	ld a, [wStatusFlags]
+	bit STATUSFLAGS_FLASH_F, a
+	ret nz
+	ld a, BANK(wOBPals1)
+	ld de, wOBPals1
+	ld hl, NPCDarknessPalette
+	ld bc, 8 palettes
+	jp FarCopyWRAM
+
+NPCDarknessPalette:
+INCLUDE "gfx/overworld/npc_sprites_darkness.pal"

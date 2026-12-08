@@ -65,15 +65,28 @@ def generate_ability_tests(constants=None):
                 tests.append(test)
         # Use legal species so both entry abilities run before the snapshot.
         enemy_species = next((species for species, slots in con.species_abilities.items()
-                              if ability in slots and species in con.species), "SNORLAX")
+                              if ability in slots and species in con.species), None)
+        expected = 'TRACE' if flags[ability] & 2 else ability
         test = {"name": f"Ability sweep: Trace versus {ability}",
                 "player": {"species": "PORYGON", "level": 50,
                            "ability": "TRACE", "moves": ["SPLASH"]},
-                "enemy": {"species": enemy_species, "level": 100,
+                "enemy": {"species": enemy_species or "SNORLAX", "level": 100,
                           "ability": ability, "moves": ["SPLASH"]},
                 "rng": "forced_high", "turns": 0,
-                "assert": [f"player.ability == '{'TRACE' if flags[ability] & 2 else ability}'",
+                "assert": [f"player.ability == '{expected}'",
                            "wram('wInAbility') == 0"],
                 "_file": "<generated ability sweep>"}
+        if enemy_species is None:
+            # No species can legally have this ability (e.g. Klutz), so the
+            # harness applies it after the opening entry hooks - a leading
+            # Trace would copy the stand-in species' own ability. Switch
+            # Porygon in on turn 1 instead, once the override is in place.
+            test["player"] = {"species": "MEW", "level": 50,
+                              "ability": "NO_ABILITY", "moves": ["SPLASH"]}
+            test["player2"] = {"species": "PORYGON", "level": 50,
+                               "ability": "TRACE", "moves": ["SPLASH"]}
+            test["turns"] = 1
+            test["move_script"] = ["switch:2"]
+            test["assert"] = ["player.species == 'PORYGON'"] + test["assert"]
         tests.append(test)
     return tests

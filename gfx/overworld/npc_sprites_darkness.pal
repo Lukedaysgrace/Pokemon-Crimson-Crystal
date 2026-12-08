@@ -1,0 +1,8 @@
+	RGB 01,01,02, 31,19,10, 31,07,01, 00,00,00 ; red
+	RGB 01,01,02, 31,19,10, 10,09,31, 00,00,00 ; blue
+	RGB 01,01,02, 31,19,10, 07,23,03, 00,00,00 ; green
+	RGB 01,01,02, 31,19,10, 15,10,03, 00,00,00 ; brown
+	RGB 01,01,02, 31,19,10, 17,08,28, 00,00,00 ; purple
+	RGB 31,31,31, 31,31,31, 28,30,31, 00,00,00 ; silver (col1 white/col3 black keep emotes normal; col2 is snow-white and becomes rain blue in ApplyWeatherTint while it rains)
+	RGB 01,01,02, 00,00,00, 00,00,00, 00,00,00 ; tree
+	RGB 01,01,02, 00,00,00, 00,00,00, 00,00,00 ; rock

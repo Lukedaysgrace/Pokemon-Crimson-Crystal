@@ -301,7 +301,7 @@ OWFlash:
 	pop hl
 	jr c, .useflash
 	ld a, [wTimeOfDayPalset]
-	cp %11111111 ; 3, 3, 3, 3
+	cp DARKNESS_PALSET ; 3, 3, 3, 3
 	jr nz, .notadarkcave
 .useflash
 	ld hl, FLASH
@@ -2087,7 +2087,7 @@ TryFlashOW::
 	cp PLAYER_SURF_PIKA
 	jr z, .flash_quit
 	ld a, [wTimeOfDayPalset]
-	cp %11111111
+	cp DARKNESS_PALSET
 	jr nz, .flash_quit
 	ld hl, FLASH
 	call CheckFieldHMAllow

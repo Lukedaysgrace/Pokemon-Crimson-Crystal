@@ -1521,6 +1521,7 @@ LoadMapPals:
 	ld bc, 8 palettes
 	ld a, BANK(wOBPals1)
 	call FarCopyWRAM
+	farcall LoadSpecialNPCPalette ; Flash darkness
 	farcall LoadDanceTheatreObjectPalette
 	farcall LoadShucksObjectPalette
 	farcall LoadRoute4MewPalette
@@ -1530,49 +1531,7 @@ LoadMapPals:
 	farcall LoadBurnedTowerAshesPalette
 	farcall LoadRoute42ApricornTreeBackgroundPalette
 
-	ld a, [wEnvironment]
-	cp TOWN
-	jr z, .outside
-	cp ROUTE
-	ret nz
-.outside
-; Forest and cove map palettes own every slot, including the roof colors.
-	ld a, [wMapGroup]
-	cp GROUP_VIRIDIAN_FOREST
-	jr nz, .check_cove_roof
-	ld a, [wMapNumber]
-	cp MAP_VIRIDIAN_FOREST
-	ret z
-.check_cove_roof
-; The cove uses the roof slot for plants floating on water, so keep its
-; map palette instead of replacing those colors with Olivine's roof colors.
-	ld a, [wMapGroup]
-	cp GROUP_OLIVINE_FISHING_COVE
-	jr nz, .load_roof
-	ld a, [wMapNumber]
-	cp MAP_OLIVINE_FISHING_COVE
-	ret z
-.load_roof
-	ld a, [wMapGroup]
-	ld l, a
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	add hl, hl
-	ld de, RoofPals
-	add hl, de
-	ld a, [wTimeOfDayPal]
-	maskbits NUM_DAYTIMES
-	cp NITE_F
-	jr c, .morn_day
-rept 4
-	inc hl
-endr
-.morn_day
-	ld de, wBGPals1 palette PAL_BG_ROOF color 1
-	ld bc, 4
-	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
+	farcall LoadMapRoofPalette
 	ret
 
 INCLUDE "data/maps/environment_colors.asm"
@@ -1588,9 +1547,6 @@ INCLUDE "gfx/tilesets/bg_tiles.pal"
 
 MapObjectPals::
 INCLUDE "gfx/overworld/npc_sprites.pal"
-
-RoofPals:
-INCLUDE "gfx/tilesets/roofs.pal"
 
 DiplomaPalettes:
 INCLUDE "gfx/diploma/diploma.pal"

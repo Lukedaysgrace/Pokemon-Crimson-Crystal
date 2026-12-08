@@ -658,7 +658,7 @@ ShucksFridayCooltrainerF3Script:
 	jumptextfaceplayer ShucksFridayCooltrainerF3Text
 
 ShucksCheckFridayNight:
-; wScriptVar = TRUE during the Friday shift: Friday from 6 PM, through the
+; wScriptVar = TRUE during the Friday shift: Friday from NITE_HOUR (8 PM), through the
 ; early hours of Saturday until morning.
 	xor a
 	ld [wScriptVar], a

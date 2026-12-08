@@ -137,16 +137,16 @@ EvolveAfterBattle_MasterLoop:
 	cp TR_MORNDAY
 	jr z, .happiness_daylight
 
-; TR_NITE
+; TR_DUSKNITE
 	ld a, [wTimeOfDay]
 	cp NITE_F
-	jp nz, .skip_evolution_species
+	jp c, .skip_evolution_species ; MORN_F or DAY_F < NITE_F
 	jp .proceed
 
 .happiness_daylight
 	ld a, [wTimeOfDay]
 	cp NITE_F
-	jp z, .skip_evolution_species
+	jp nc, .skip_evolution_species ; NITE_F or DUSK_F >= NITE_F
 	jp .proceed
 
 .move
@@ -450,25 +450,25 @@ EvolveAfterBattle_MasterLoop:
 .level_ursaring
 	ld a, [wTimeOfDay]
 	cp NITE_F
-	jp z, .skip_evolution_species
+	jp nc, .skip_evolution_species ; NITE_F or DUSK_F
 	jr .proceed
 
 .level_ursaringbm
 	ld a, [wTimeOfDay]
 	cp NITE_F
-	jp nz, .skip_evolution_species
+	jp c, .skip_evolution_species ; MORN_F or DAY_F
 	jr .proceed
 
 .target_nite
 	ld a, [wTimeOfDay]
 	cp NITE_F
-	jp nz, .skip_evolution_species
+	jp c, .skip_evolution_species ; MORN_F or DAY_F
 	jr .proceed
 
 .target_day
 	ld a, [wTimeOfDay]
 	cp NITE_F
-	jp z, .skip_evolution_species
+	jp nc, .skip_evolution_species ; NITE_F or DUSK_F
 
 .proceed
 	ld a, [wTempMonLevel]

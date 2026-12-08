@@ -351,9 +351,8 @@ ApplyOceanPalette::
 ; ground exactly.
 	call IsOceanMap
 	ret nc
-	ld a, [wTimeOfDayPal]
-	maskbits NUM_DAYTIMES
-	cp DARKNESS_F
+	ld a, [wTimeOfDayPalset]
+	cp DARKNESS_PALSET
 	ret z
 	ldh a, [rSVBK]
 	push af
