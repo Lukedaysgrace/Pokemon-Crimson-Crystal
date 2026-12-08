@@ -55,6 +55,9 @@ DEF PAL_NPC_PURPLE EQU PAL_NPC_PINK
 DEF PAL_NPC_NAMI    EQU PAL_NPC_TREE
 DEF PAL_NPC_SCARLET EQU PAL_NPC_ROCK
 DEF PAL_NPC_ELEKTRA EQU PAL_NPC_PURPLE
+; Saffron Gym loads the female psychics' raspberry into the rock slot
+; (LoadSaffronGymObjectPalette).
+DEF PAL_NPC_PSYCHIC_F EQU PAL_NPC_ROCK
 
 ; Town Map reserves OBJ palette 7 for the selected playable character.
 DEF PAL_TOWN_MAP_PLAYER EQU 7

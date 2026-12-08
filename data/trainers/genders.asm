@@ -110,3 +110,4 @@ BTTrainerClassGenders:
 	db FEMALE ; HOSTESS
 	db FEMALE ; DUELIST
 	db MALE ; ENGINEER
+	db FEMALE ; PSYCHIC_F

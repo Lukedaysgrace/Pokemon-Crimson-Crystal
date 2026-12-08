@@ -135,6 +135,7 @@ INCBIN "gfx/trainers/slot_maniac.gbcpal", middle_colors ; SLOT_MANIAC
 INCBIN "gfx/trainers/hostess.gbcpal", middle_colors ; HOSTESS
 INCBIN "gfx/trainers/duelist.gbcpal", middle_colors ; DUELIST
 INCBIN "gfx/trainers/engineer.gbcpal", middle_colors ; ENGINEER
+INCBIN "gfx/trainers/psychic_f.gbcpal", middle_colors ; PSYCHIC_F
 
 KimonoGirlPalettes:
 ; The Dance Theatre's Kimono Girls, indexed by trainer ID (NAOKO1 = 1).

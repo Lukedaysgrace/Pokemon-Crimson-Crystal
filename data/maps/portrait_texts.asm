@@ -1693,13 +1693,9 @@ PortraitTexts:
 	dba SwimmermMathewSeenText
 	db 0
 ; SaffronGym
-	dba MediumDorisAfterBattleText
+	dba PsychicDorisAfterBattleText
 	db 0
-	dba MediumDorisSeenText
-	db 0
-	dba MediumRebeccaAfterBattleText
-	db 0
-	dba MediumRebeccaSeenText
+	dba PsychicDorisSeenText
 	db 0
 	dba PsychicFranklinAfterBattleText
 	db 0
@@ -1708,6 +1704,10 @@ PortraitTexts:
 	dba PsychicJaredAfterBattleText
 	db 0
 	dba PsychicJaredSeenText
+	db 0
+	dba PsychicRebeccaAfterBattleText
+	db 0
+	dba PsychicRebeccaSeenText
 	db 0
 	dba ReceivedMarshBadgeText
 	db 0

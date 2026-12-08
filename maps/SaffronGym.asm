@@ -1,8 +1,8 @@
 	object_const_def ; object_event constants
 	const SAFFRONGYM_SABRINA
-	const SAFFRONGYM_GRANNY1
+	const SAFFRONGYM_PSYCHIC_F1
 	const SAFFRONGYM_YOUNGSTER1
-	const SAFFRONGYM_GRANNY2
+	const SAFFRONGYM_PSYCHIC_F2
 	const SAFFRONGYM_YOUNGSTER2
 	const SAFFRONGYM_GYM_GUY
 
@@ -24,8 +24,8 @@ SaffronGymSabrinaScript:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_SABRINA
-	setevent EVENT_BEAT_MEDIUM_REBECCA
-	setevent EVENT_BEAT_MEDIUM_DORIS
+	setevent EVENT_BEAT_PSYCHIC_REBECCA
+	setevent EVENT_BEAT_PSYCHIC_DORIS
 	setevent EVENT_BEAT_PSYCHIC_FRANKLIN
 	setevent EVENT_BEAT_PSYCHIC_JARED
 	opentext
@@ -44,13 +44,13 @@ SaffronGymSabrinaScript:
 	closetext
 	end
 
-TrainerMediumRebecca:
-	trainer MEDIUM, REBECCA, EVENT_BEAT_MEDIUM_REBECCA, MediumRebeccaSeenText, MediumRebeccaBeatenText, 0, .Script
+TrainerPsychicRebecca:
+	trainer PSYCHIC_F, REBECCA, EVENT_BEAT_PSYCHIC_REBECCA, PsychicRebeccaSeenText, PsychicRebeccaBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext MediumRebeccaAfterBattleText
+	writetext PsychicRebeccaAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -66,13 +66,13 @@ TrainerPsychicFranklin:
 	closetext
 	end
 
-TrainerMediumDoris:
-	trainer MEDIUM, DORIS, EVENT_BEAT_MEDIUM_DORIS, MediumDorisSeenText, MediumDorisBeatenText, 0, .Script
+TrainerPsychicDoris:
+	trainer PSYCHIC_F, DORIS, EVENT_BEAT_PSYCHIC_DORIS, PsychicDorisSeenText, PsychicDorisBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext MediumDorisAfterBattleText
+	writetext PsychicDorisAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -189,18 +189,18 @@ SabrinaFightDoneText:
 	line "power…"
 	done
 
-MediumRebeccaSeenText:
+PsychicRebeccaSeenText:
 	text "The power of all"
 	line "those you defeated"
 	cont "comes to me!"
 	done
 
-MediumRebeccaBeatenText:
+PsychicRebeccaBeatenText:
 	text "Strong…"
 	line "Far too strong…"
 	done
 
-MediumRebeccaAfterBattleText:
+PsychicRebeccaAfterBattleText:
 	text "What is the source"
 	line "of your power?"
 	done
@@ -222,7 +222,7 @@ PsychicFranklinAfterBattleText:
 	cont "your abilities."
 	done
 
-MediumDorisSeenText:
+PsychicDorisSeenText:
 	text "Fufufufu…"
 	line "I see it clearly."
 
@@ -230,12 +230,12 @@ MediumDorisSeenText:
 	line "your soul!"
 	done
 
-MediumDorisBeatenText:
+PsychicDorisBeatenText:
 	text "Though I read you,"
 	line "I still lost…"
 	done
 
-MediumDorisAfterBattleText:
+PsychicDorisAfterBattleText:
 	text "Darn! I forgot"
 	line "that I predicted I"
 	cont "would lose to you."
@@ -330,8 +330,8 @@ SaffronGym_MapEvents:
 
 	db 6 ; object events
 	object_event  9,  8, SPRITE_SABRINA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronGymSabrinaScript, -1
-	object_event 17, 16, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerMediumRebecca, -1
+	object_event 17, 16, SPRITE_PSYCHIC_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_PSYCHIC_F, OBJECTTYPE_TRAINER, 3, TrainerPsychicRebecca, -1
 	object_event  3, 16, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicFranklin, -1
-	object_event  3,  4, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerMediumDoris, -1
+	object_event  3,  4, SPRITE_PSYCHIC_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_PSYCHIC_F, OBJECTTYPE_TRAINER, 2, TrainerPsychicDoris, -1
 	object_event 17,  4, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerPsychicJared, -1
 	object_event  9, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronGymGuyScript, -1

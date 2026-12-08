@@ -49,4 +49,5 @@ FemaleTrainers:
 	db SCHOOL_GIRL
 	db HOSTESS
 	db DUELIST
+	db PSYCHIC_F
 .End

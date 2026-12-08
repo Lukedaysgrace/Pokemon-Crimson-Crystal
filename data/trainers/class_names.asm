@@ -51,7 +51,7 @@ TrainerClassNames::
 	db "JUGGLER@"
 	db "BLACKBELT@"
 	db "ROCKET@"
-	db "PSYCHIC@"
+	db "PSYCHIC♂@"
 	db "PICNICKER@"
 	db "CAMPER@"
 	db "ROCKET@"
@@ -108,3 +108,4 @@ TrainerClassNames::
 	db "HOSTESS@"
 	db "DUELIST@"
 	db "ENGINEER@"
+	db "PSYCHIC♀@"

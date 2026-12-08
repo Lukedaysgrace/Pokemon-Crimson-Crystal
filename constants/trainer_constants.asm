@@ -602,8 +602,6 @@ LYRA EQU __enum__
 	const MARTHA
 	const GRACE
 	const BETHANY
-	const REBECCA
-	const DORIS
 
 	trainerclass BOARDER ; 3a
 	const RONALD
@@ -915,5 +913,10 @@ HOSTESS_TIERS EQU 7
 	trainerclass ENGINEER
 	const ENGINEER_GREGORY
 	const ENGINEER_HORTON
+
+	trainerclass PSYCHIC_F
+; Female psychics (Saffron Gym). PSYCHIC_T is the male class.
+	const REBECCA
+	const DORIS
 
 NUM_TRAINER_CLASSES EQU __enum__

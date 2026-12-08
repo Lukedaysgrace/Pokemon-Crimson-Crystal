@@ -52,7 +52,7 @@ TrainerClassDVs:
 	dn  9,  8,  8,  8 ; JUGGLER
 	dn  9,  8,  8,  8 ; BLACKBELT_T
 	dn 13,  8, 10,  8 ; EXECUTIVEM
-	dn  9,  8,  8,  8 ; PSYCHIC_T
+	dn 15, 15, 15, 15 ; PSYCHIC_T
 	dn  6, 10, 10,  8 ; PICNICKER
 	dn  9,  8,  8,  8 ; CAMPER
 	dn  7, 14, 10,  8 ; EXECUTIVEF
@@ -109,3 +109,4 @@ TrainerClassDVs:
 	dn 15, 15, 15, 15 ; HOSTESS
 	dn 15, 15, 15, 15 ; DUELIST
 	dn 10,  9, 10, 10 ; ENGINEER
+	dn 15, 15, 15, 15 ; PSYCHIC_F
