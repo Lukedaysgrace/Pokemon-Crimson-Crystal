@@ -62,3 +62,7 @@
 	tilecoll 04, 04, 04, 04 ; 3d
 	tilecoll 03, 03, 03, 03 ; 3e
 	tilecoll WARP_CARPET_DOWN, 04, 03, 03 ; 3f
+	tilecoll WALL, WALL, WALL, WALL ; 40
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 41
+	tilecoll WALL, WALL, FLOOR, FLOOR ; 42
+	tilecoll FLOOR, FLOOR, WALL, WALL ; 43

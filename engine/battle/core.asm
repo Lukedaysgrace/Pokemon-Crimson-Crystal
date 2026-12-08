@@ -7744,6 +7744,9 @@ GiveExperiencePoints:
 	predef CopyMonToTempMon
 	callfar PrintStatDifferences
 	call Call_LoadTempTileMapToTileMap
+	; The stat box's Textbox painted its area with the text palette; restoring
+	; the tilemap doesn't undo that, so rebuild the battle attribute map.
+	call RestoreBattleAttrMapAfterLevelUp
 	xor a ; PARTYMON
 	ld [wMonType], a
 	ld a, [wCurSpecies]
@@ -7766,6 +7769,9 @@ GiveExperiencePoints:
 	jr nz, .level_loop
 	pop af
 	ld [wCurPartyLevel], a
+	; Move-learning prompts (YES/NO box, forget-move list) leave text-palette
+	; attributes over the battle scene too.
+	call RestoreBattleAttrMapAfterLevelUp
 	ld hl, wEvolvableFlags
 	ld a, [wCurPartyMon]
 	ld c, a
@@ -7790,6 +7796,17 @@ GiveExperiencePoints:
 
 .done
 	jp ResetBattleParticipants
+
+RestoreBattleAttrMapAfterLevelUp:
+; Boxes drawn with Textbox (level-up stats, move-learning menus) recolor the
+; tiles under them with PAL_BATTLE_BG_TEXT. Without this, the player's mon
+; and HUD stay text-colored until something else rebuilds the layout - and
+; after a trainer's last mon, nothing does before the trainer slides back in.
+	ldh a, [hCGB]
+	and a
+	ret z
+	farcall FinishBattleScreenLayout
+	ret
 
 TrainerBoostExp:
 ; Normal trainer bonus is 1.5x. Hard Mode budgets a growing party (six by
