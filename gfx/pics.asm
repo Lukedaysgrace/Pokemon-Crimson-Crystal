@@ -1521,6 +1521,9 @@ DuelistPic: INCBIN "gfx/trainers/duelist.2bpp.lz"
 SECTION "Engineer Trainer Pic", ROMX
 EngineerPic: INCBIN "gfx/trainers/engineer.2bpp.lz"
 
+SECTION "Psychic F Trainer Pic", ROMX
+PsychicFPic: INCBIN "gfx/trainers/psychic_f.2bpp.lz"
+
 SECTION "Jirachi Pics", ROMX
 
 JirachiFrontpic: INCBIN "gfx/pokemon/jirachi/front.animated.2bpp.lz"

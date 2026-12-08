@@ -30,10 +30,10 @@ LoadKarensRoomObjectPalette:
 ; Karen's own palette: light blue hair (color 1), skin (color 2), black.
 	ld a, [wMapGroup]
 	cp GROUP_KARENS_ROOM
-	ret nz
+	jr nz, LoadSaffronGymObjectPalette
 	ld a, [wMapNumber]
 	cp MAP_KARENS_ROOM
-	ret nz
+	jr nz, LoadSaffronGymObjectPalette
 	ld hl, .KarenLightBlueHair
 	ld de, wOBPals1 palette PAL_OW_ROCK
 	ld bc, 1 palettes
@@ -42,3 +42,21 @@ LoadKarensRoomObjectPalette:
 
 .KarenLightBlueHair:
 	RGB 31,31,31, 23,24,31, 31,19,10, 00,00,00 ; light blue hair, skin
+
+LoadSaffronGymObjectPalette:
+; Saffron Gym has no rock-paletted objects, so its OBJ rock slot holds the
+; female psychics' colours from psychic_f.png: standard skin, raspberry.
+	ld a, [wMapGroup]
+	cp GROUP_SAFFRON_GYM
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_SAFFRON_GYM
+	ret nz
+	ld hl, .PsychicFRaspberry
+	ld de, wOBPals1 palette PAL_OW_ROCK
+	ld bc, 1 palettes
+	ld a, BANK(wOBPals1)
+	jp FarCopyWRAM
+
+.PsychicFRaspberry:
+	RGB 31,31,31, 31,19,10, 22,03,11, 00,00,00 ; skin, raspberry

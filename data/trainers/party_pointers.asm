@@ -110,3 +110,4 @@ TrainerGroups:
 	dba HostessGroup ; HOSTESS
 	dba DuelistGroup ; DUELIST
 	dba EngineerGroup ; ENGINEER
+	dba PsychicFGroup ; PSYCHIC_F

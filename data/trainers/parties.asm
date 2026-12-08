@@ -6097,32 +6097,6 @@ MediumGroup:
 	db ABILITY_3
 	db -1 ; end
 
-	next_list_item ; MEDIUM (4) REBECCA - Saffron Gym
-	db "REBECCA@", TRAINERTYPE_MOVES
-	db 61
-	dw SABLEYE
-	dw SHADOW_BALL, FOUL_PLAY, WILL_O_WISP, RECOVER
-	db 61
-	dw SLOWKING
-	dw SURF, PSYCHIC_M, ICE_BEAM, SLACK_OFF
-	db 61
-	dw ALAKAZAM
-	dw PSYCHIC_M, FOCUS_BLAST, SHADOW_BALL, CALM_MIND
-	db -1 ; end
-
-	next_list_item ; MEDIUM (5) DORIS - Saffron Gym
-	db "DORIS@", TRAINERTYPE_MOVES
-	db 60
-	dw SLOWBRO
-	dw SURF, PSYCHIC_M, FIRE_BLAST, AMNESIA
-	db 60
-	dw EXEGGUTOR
-	dw LEAF_STORM, PSYCHIC_M, SLUDGE_BOMB, SYNTHESIS
-	db 61
-	dw HYPNO
-	dw PSYCHIC_M, FIRE_PUNCH, SHADOW_BALL, NASTY_PLOT
-	db -1 ; end
-
 	end_list_items
 
 BoarderGroup:
@@ -9497,6 +9471,37 @@ EngineerGroup:
 	db 57
 	dw ELECTRODE_HISUIAN
 	dw THUNDERBOLT, LEAF_STORM, VOLT_SWITCH, REFLECT
+	db -1 ; end
+
+	end_list_items
+
+SECTION "Psychic F Trainer Parties", ROMX
+
+PsychicFGroup:
+	next_list_item ; PSYCHIC_F (1) REBECCA - Saffron Gym
+	db "REBECCA@", TRAINERTYPE_MOVES
+	db 61
+	dw SABLEYE
+	dw SHADOW_BALL, FOUL_PLAY, WILL_O_WISP, RECOVER
+	db 61
+	dw SLOWKING
+	dw SURF, PSYCHIC_M, ICE_BEAM, SLACK_OFF
+	db 61
+	dw ALAKAZAM
+	dw PSYCHIC_M, FOCUS_BLAST, SHADOW_BALL, CALM_MIND
+	db -1 ; end
+
+	next_list_item ; PSYCHIC_F (2) DORIS - Saffron Gym
+	db "DORIS@", TRAINERTYPE_MOVES
+	db 60
+	dw SLOWBRO
+	dw SURF, PSYCHIC_M, FIRE_BLAST, AMNESIA
+	db 60
+	dw EXEGGUTOR
+	dw LEAF_STORM, PSYCHIC_M, SLUDGE_BOMB, SYNTHESIS
+	db 61
+	dw HYPNO
+	dw PSYCHIC_M, FIRE_PUNCH, SHADOW_BALL, NASTY_PLOT
 	db -1 ; end
 
 	end_list_items

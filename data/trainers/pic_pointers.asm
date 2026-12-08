@@ -110,3 +110,4 @@ TrainerPicPointers::
 	dba HostessPic ; HOSTESS
 	dba DuelistPic ; DUELIST
 	dba EngineerPic ; ENGINEER
+	dba PsychicFPic ; PSYCHIC_F

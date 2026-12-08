@@ -81,6 +81,9 @@ TrainerStatExpMatchingPolicy:
 	db KIMONO_GIRL, 50
 	db KARATE_KING, 75
 
+; Saffron Gym's female psychics
+	db PSYCHIC_F, 50
+
 ; Legacy training point bonus for other special and retired classes
 	db CAL, 2
 	db EXECUTIVEM, 2

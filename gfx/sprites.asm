@@ -335,6 +335,11 @@ EngineerSpriteGFX:: INCBIN "gfx/sprites/engineer.2bpp"
 EngineerSpriteGFXEnd::
 assert EngineerSpriteGFXEnd - EngineerSpriteGFX == 24 * 16
 
+SECTION "Psychic F Walking Sprite", ROMX
+PsychicFSpriteGFX:: INCBIN "gfx/sprites/psychic_f.2bpp"
+PsychicFSpriteGFXEnd::
+assert PsychicFSpriteGFXEnd - PsychicFSpriteGFX == 24 * 16
+
 SECTION "Nurse Chansey Sprite", ROMX
 NurseChanseySpriteGFX:: INCBIN "gfx/sprites/nurse_chansey.2bpp"
 NurseChanseySpriteGFXEnd::

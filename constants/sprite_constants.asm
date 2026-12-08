@@ -163,6 +163,7 @@ SPRITE_FOSSIL EQU SPRITE_PAPER ; reuse the otherwise-unused paper sprite slot
 	const SPRITE_SEVIPER
 	const SPRITE_SHUCKLE_SIGN ; Goldenrod's neon Shuckle (SHUCKS bar)
 	const SPRITE_DUELIST
+	const SPRITE_PSYCHIC_F ; Saffron Gym's female psychics
 
 ; SpriteMons indexes (see data/sprites/sprite_mons.asm)
 ; (shifted up to make room for new NPC sprites; hex comments below are stale)
@@ -177,7 +178,7 @@ SPRITE_POKEMON EQU const_value
 	const SPRITE_ZUBAT ; 87
 	const SPRITE_MAGIKARP ; 88
 	const SPRITE_SQUIRTLE ; 89
-	const SPRITE_TOGEPI ; 8a
+; SPRITE_TOGEPI was never placed on a map; its slot went to SPRITE_PSYCHIC_F.
 	const SPRITE_BUTTERFREE ; 8b
 	const SPRITE_DIGLETT ; 8c
 	const SPRITE_POLIWAG ; 8d

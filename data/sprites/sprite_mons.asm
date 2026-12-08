@@ -9,7 +9,6 @@ SpriteMons:
 	dw ZUBAT
 	dw MAGIKARP
 	dw SQUIRTLE
-	dw TOGEPI
 	dw BUTTERFREE
 	dw DIGLETT
 	dw POLIWAG
