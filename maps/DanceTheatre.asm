@@ -16,7 +16,11 @@ DanceTheatre_MapScripts:
 	db 0 ; scene scripts
 
 	db 1 ; callbacks
-	callback MAPCALLBACK_NEWMAP, KimonoChallengeLeaveTheatre
+	callback MAPCALLBACK_NEWMAP, .LeaveTheatreCallback
+
+.LeaveTheatreCallback:
+	scall KimonoChallengeLeaveTheatre
+	return
 
 TrainerKimonoGirlNaoko2:
 	faceplayer
@@ -262,13 +266,17 @@ TrainerKimonoGirlYumi:
 ; and Continue use other setup paths and do not run MAPCALLBACK_NEWMAP.
 ; Ecruteak City's entry callback also calls this as soon as the player exits.
 KimonoChallengeLeaveTheatre:
+; Subroutine (scall/farscall) used by the Dance Theatre and Ecruteak City NEWMAP
+; callbacks. It must end with `end`, not `return`: inside a map callback
+; `return` stops the whole callback, so the caller's remaining commands never
+; ran (Ecruteak's fly point was never set) and its script-stack frame leaked.
 	checkevent EVENT_KIMONO_CHALLENGE_STARTED
 	iffalse .Done
 	checkevent EVENT_KIMONO_CHALLENGE_COMPLETE
 	iftrue .Done
 	setevent EVENT_KIMONO_CHALLENGE_FAILED
 .Done:
-	return
+	end
 
 KimonoChallengeIntroduction:
 	opentext

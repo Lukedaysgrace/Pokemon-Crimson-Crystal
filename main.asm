@@ -1081,3 +1081,4 @@ INCLUDE "engine/overworld/time_gated_objects.asm"
 SECTION "Map Roof Palettes", ROMX
 
 INCLUDE "engine/tilesets/map_roof_pals.asm"
+INCLUDE "engine/overworld/callback_script.asm"

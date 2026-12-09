@@ -53,4 +53,4 @@ BattleTowerElevator_MapEvents:
 	db 0 ; bg events
 
 	db 1 ; object events
-	object_event  1,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MovementData_BattleTowerElevatorReceptionistWalksIn, -1
+	object_event  1,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1 ; was MovementData_BattleTowerElevatorReceptionistWalksIn (movement data run as a script)

@@ -6828,6 +6828,10 @@ BattleCommand_TimeBasedHealContinue:
 	jr nz, .Weather
 
 	ld a, [wTimeOfDay]
+	cp DUSK_F ; dusk counts as night, as it does for evolution and wild data
+	jr nz, .got_time_of_day
+	ld a, NITE_F
+.got_time_of_day
 	cp b
 	jr z, .Weather
 	dec c ; double
