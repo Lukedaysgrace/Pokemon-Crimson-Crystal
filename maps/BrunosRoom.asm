@@ -1,13 +1,18 @@
 	object_const_def ; object_event constants
 	const BRUNOSROOM_BRUNO
+	const BRUNOSROOM_BOULDER1
+	const BRUNOSROOM_BOULDER2
+	const BRUNOSROOM_BOULDER3
+	const BRUNOSROOM_BOULDER4
 
 BrunosRoom_MapScripts:
 	db 2 ; scene scripts
 	scene_script .LockDoor ; SCENE_DEFAULT
 	scene_script .DummyScene ; SCENE_FINISHED
 
-	db 1 ; callbacks
+	db 2 ; callbacks
 	callback MAPCALLBACK_TILES, .BrunosRoomDoors
+	callback MAPCALLBACK_OBJECTS, .BrunosRoomBoulders
 
 .LockDoor:
 	prioritysjump .BrunosDoorLocksBehindYou
@@ -17,24 +22,48 @@ BrunosRoom_MapScripts:
 	end
 
 .BrunosRoomDoors:
-	checkevent EVENT_BRUNOS_ROOM_ENTRANCE_CLOSED
-	iffalse .KeepEntranceOpen
-	changeblock 4, 14, $2d ; boulder seals the tunnel
-.KeepEntranceOpen:
 	checkevent EVENT_BRUNOS_ROOM_EXIT_OPEN
 	iffalse .KeepExitClosed
 	changeblock 4, 2, $2c ; stone seal opens
 .KeepExitClosed:
 	return
 
+.BrunosRoomBoulders:
+; The two boulders that seal the tunnel only exist once they've dropped.
+	checkevent EVENT_BRUNOS_ROOM_ENTRANCE_CLOSED
+	iftrue .BouldersDown
+	setevent EVENT_BRUNOS_ROOM_BOULDER_1_HIDDEN
+	setevent EVENT_BRUNOS_ROOM_BOULDER_2_HIDDEN
+	setevent EVENT_BRUNOS_ROOM_BOULDER_3_HIDDEN
+	setevent EVENT_BRUNOS_ROOM_BOULDER_4_HIDDEN
+	return
+.BouldersDown:
+	clearevent EVENT_BRUNOS_ROOM_BOULDER_1_HIDDEN
+	clearevent EVENT_BRUNOS_ROOM_BOULDER_2_HIDDEN
+	clearevent EVENT_BRUNOS_ROOM_BOULDER_3_HIDDEN
+	clearevent EVENT_BRUNOS_ROOM_BOULDER_4_HIDDEN
+	return
+
 .BrunosDoorLocksBehindYou:
 	applymovement PLAYER, BrunosRoom_EnterMovement
-	refreshscreen $86
+; four boulders drop out of the overhang behind you: two to the floor, two more on top
+	moveobject BRUNOSROOM_BOULDER1, 4, 15
+	moveobject BRUNOSROOM_BOULDER2, 5, 15
+	moveobject BRUNOSROOM_BOULDER3, 4, 14
+	moveobject BRUNOSROOM_BOULDER4, 5, 14
+	appear BRUNOSROOM_BOULDER1
+	applymovement BRUNOSROOM_BOULDER1, BrunosRoom_BoulderDropMovement
+	playsound SFX_STRENGTH
+	appear BRUNOSROOM_BOULDER2
+	applymovement BRUNOSROOM_BOULDER2, BrunosRoom_BoulderDropMovement
+	playsound SFX_STRENGTH
+	appear BRUNOSROOM_BOULDER3
+	applymovement BRUNOSROOM_BOULDER3, BrunosRoom_BoulderDropMovement
+	playsound SFX_STRENGTH
+	appear BRUNOSROOM_BOULDER4
+	applymovement BRUNOSROOM_BOULDER4, BrunosRoom_BoulderDropMovement
 	playsound SFX_STRENGTH
 	earthquake 80
-	changeblock 4, 14, $2d ; boulder seals the tunnel
-	reloadmappart
-	closetext
 	setscene SCENE_FINISHED
 	setevent EVENT_BRUNOS_ROOM_ENTRANCE_CLOSED
 	waitsfx
@@ -82,6 +111,10 @@ BrunosRoom_EnterMovement:
 	step UP
 	step UP
 	step UP
+	step_end
+
+BrunosRoom_BoulderDropMovement:
+	fast_slide_step DOWN
 	step_end
 
 BrunoScript_BrunoBeforeText:
@@ -134,12 +167,16 @@ BrunosRoom_MapEvents:
 	db 4 ; warp events
 	warp_event  4, 17, KOGAS_ROOM, 3
 	warp_event  5, 17, KOGAS_ROOM, 4
-	warp_event  4,  2, KARENS_ROOM, 1
-	warp_event  5,  2, KARENS_ROOM, 2
+	warp_event  4,  3, KARENS_ROOM, 1
+	warp_event  5,  3, KARENS_ROOM, 2
 
 	db 0 ; coord events
 
 	db 0 ; bg events
 
-	db 1 ; object events
+	db 5 ; object events
 	object_event  5,  7, SPRITE_BRUNO, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BrunoScript_Battle, -1
+	object_event  4, 16, SPRITE_BOULDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BRUNOS_ROOM_BOULDER_1_HIDDEN
+	object_event  5, 16, SPRITE_BOULDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BRUNOS_ROOM_BOULDER_2_HIDDEN
+	object_event  4, 15, SPRITE_BOULDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BRUNOS_ROOM_BOULDER_3_HIDDEN
+	object_event  5, 15, SPRITE_BOULDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BRUNOS_ROOM_BOULDER_4_HIDDEN
