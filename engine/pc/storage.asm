@@ -1596,8 +1596,9 @@ CountFreeSlotsInReceivingBox::
 	ret
 
 GetStorageBoxMonID::
-; Cheap read of box b slot c's OT ID (de) and egg flag (a, nonzero = Egg)
-; without decoding. Returns z if the slot is empty. Preserves bc, hl.
+; Cheap read of box b slot c's OT ID (de, d = high byte) and egg flag (a, nonzero = Egg)
+; without decoding. Returns z if the slot is empty. A corrupt record reads as
+; the Bad Egg it decodes to (egg flag set, ID 0). Preserves bc, hl.
 	push hl
 	push bc
 	call GetStorageBoxPointer
@@ -1608,11 +1609,21 @@ GetStorageBoxMonID::
 	jr z, .empty
 	call OpenPokeDB
 	push hl
+	call VerifySavedMonChecksum
+	pop hl
+	jr nc, .valid
+	call CloseSRAM
+	ld de, 0
+	ld a, 1 << SAVEMON_IS_EGG_F
+	and a
+	jr .done
+.valid
+	push hl
 	ld bc, SAVEMON_ID
 	add hl, bc
-	ld a, [hli]
-	ld e, a
-	ld d, [hl]
+	ld a, [hli] ; the ID is stored big-endian, like the party struct
+	ld d, a
+	ld e, [hl]
 	pop hl
 	ld bc, SAVEMON_FLAGS
 	add hl, bc

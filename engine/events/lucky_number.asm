@@ -32,9 +32,9 @@ CheckForLuckyNumberWinners:
 	jr nz, .SkipBoxMon
 	; .CompareLuckyNumberToMonID wants a struct pointer to the ID
 	ld hl, wTempMonID
-	ld a, e
+	ld a, d
 	ld [hli], a
-	ld [hl], d
+	ld [hl], e
 	ld hl, wTempMonID
 	call .CompareLuckyNumberToMonID
 	jr nc, .SkipBoxMon

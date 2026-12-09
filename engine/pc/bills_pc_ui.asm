@@ -369,11 +369,13 @@ endr
 
 BillsPC_DMAFromScratch:
 ; Copies c tiles from wDecompressScratch to VRAM hl (current rVBK).
+	ld de, wDecompressScratch
+BillsPC_DMAFromScratchAt:
+; Copies c tiles from de (in wDecompressScratch's bank) to VRAM hl.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wDecompressScratch)
 	ldh [rSVBK], a
-	ld de, wDecompressScratch
 	call BillsPC_DMACopy
 	pop af
 	ldh [rSVBK], a
@@ -900,22 +902,95 @@ SetPartyIcons:
 	ld hl, wBillsPC_PartyList
 	call PCIconLoop
 	ld hl, vTiles4 tile (PCTILE_PARTY_MINIS - $80)
+	ld de, wDecompressScratch
 	ld c, PARTY_LENGTH * 4
-	jp BillsPC_DMAFromScratch
+	call BillsPC_DMAFromScratchAt
+	; party rows are staged by the HBlank code during the frame: publish
+	; their palettes now, right after the tiles arrived
+	lb bc, 0, 1
+	ld e, PARTY_LENGTH
+	jp BillsPC_CommitIconPals
 
 SetBoxIconsAndName:
 	call BillsPC_PrintBoxName
 	; fallthrough
 SetBoxIcons:
 ; Loads the current box's minis and species list. rVBK = 1.
+; Tiles and palettes change together, so no icon is ever shown with another
+; mon's colours. The HBlank code stages box rows 1-2 (slots 1-8) during the
+; previous frame (LY 120 and 136) and rows 3-5 during the frame itself.
 	ld a, [wCurBox]
 	inc a
 	ld b, a
 	ld hl, wBillsPC_BoxList
 	call PCIconLoop
+	; Rows 1-2: publish their palettes early in a frame, then copy their
+	; tiles at the end of that frame.
+	call DelayFrame
+	ld a, [wCurBox]
+	inc a
+	ld b, a
+	ld c, 1
+	ld e, 8
+	call BillsPC_CommitIconPals
 	ld hl, vTiles4 tile (PCTILE_BOX_MINIS - $80)
-	ld c, MONS_PER_BOX * 4
-	jp BillsPC_DMAFromScratch
+	ld de, wDecompressScratch
+	ld c, 8 * 4
+	call BillsPC_DMAFromScratchAt
+	; Rows 3-5: tiles first (one VBlank), palettes right after
+	ld hl, vTiles4 tile (PCTILE_BOX_MINIS - $80 + 8 * 4)
+	ld de, wDecompressScratch + 8 * 4 tiles
+	ld c, (MONS_PER_BOX - 8) * 4
+	call BillsPC_DMAFromScratchAt
+	ld a, [wCurBox]
+	inc a
+	ld b, a
+	ld c, 8 + 1
+	ld e, MONS_PER_BOX - 8
+	; fallthrough
+
+BillsPC_CommitIconPals:
+; Copies the staged palettes (wBillsPC_StagedPals) of e slots starting at
+; slot c of box b (0 = party) into the HBlank list.
+.loop
+	push bc
+	push de
+	ld a, c
+	dec a
+	add a
+	add a
+	add LOW(wBillsPC_StagedPals)
+	ld e, a
+	adc HIGH(wBillsPC_StagedPals)
+	sub e
+	ld d, a
+	push de
+	call BillsPC_GetMonPalAddr ; hl = live palette (4 bytes)
+	pop de
+rept 4
+	ld a, [de]
+	inc de
+	ld [hli], a
+endr
+	pop de
+	pop bc
+	inc c
+	dec e
+	jr nz, .loop
+	ret
+
+BillsPC_StagedPalAddr:
+; hl = wBillsPC_StagedPals entry of slot c. Clobbers a.
+	ld a, c
+	dec a
+	add a
+	add a
+	add LOW(wBillsPC_StagedPals)
+	ld l, a
+	adc HIGH(wBillsPC_StagedPals)
+	sub l
+	ld h, a
+	ret
 
 PCIconLoop:
 ; b = box (0 = party), hl = species list. Fills the list (2 bytes per slot:
@@ -966,9 +1041,7 @@ PCIconLoop:
 	ld a, d
 	or e
 	jr z, .no_pal
-	push de
-	call BillsPC_GetMonPalAddr ; hl = staged palette (4 bytes)
-	pop de
+	call BillsPC_StagedPalAddr ; published by the caller with the tiles
 	call BillsPC_WriteIconPalette
 .no_pal
 	pop bc
@@ -1058,8 +1131,9 @@ BillsPC_StageMask:
 	ret
 
 BillsPC_LoadIconForSlot:
-; Loads the mini tiles and stages the palette for slot bc showing encoded
-; species de (0 = blank). rVBK = 1. Clobbers everything.
+; Loads the mini tiles and the palette for slot bc showing encoded species de
+; (0 = blank), timed so the new tiles never show with the old colours (see
+; SetBoxIcons). rVBK = 1. Clobbers everything.
 	push bc
 	push de
 	ld hl, wDecompressScratch
@@ -1068,14 +1142,41 @@ BillsPC_LoadIconForSlot:
 	pop bc
 	push bc
 	push de
-	call BillsPC_GetMonPalAddr ; hl = staged palette (4 bytes)
-	pop de
-	push de
 	ld a, d
 	or e
-	call nz, BillsPC_WriteIconPalette
+	jr z, .staged ; blank tiles: the old palette is invisible
+	call BillsPC_StagedPalAddr
+	call BillsPC_WriteIconPalette
+.staged
 	pop de
 	pop bc
+	; box rows 1-2 (slots 1-8): palette first, early in a frame
+	ld a, b
+	and a
+	jr z, .tiles_first
+	ld a, c
+	cp 8 + 1
+	jr nc, .tiles_first
+	push bc
+	push de
+	call DelayFrame
+	call .Publish
+	pop de
+	pop bc
+	jr .DMA
+.tiles_first
+	push bc
+	push de
+	call .DMA
+	pop de
+	pop bc
+.Publish:
+	ld a, d
+	or e
+	ret z
+	ld e, 1
+	jp BillsPC_CommitIconPals
+.DMA:
 	call BillsPC_GetMonTileAddr ; hl = VRAM tiles
 	ld c, 4
 	jp BillsPC_DMAFromScratch
@@ -1532,17 +1633,34 @@ _GetCursorMon:
 
 	; Is the cursor hovering a mon?
 	call BillsPC_GetCursorSlot
-	jr c, .clear
+	jr c, .clear_and_push
 	ld a, c
 	inc a
 	or b
-	jr z, .clear
+	jr z, .clear_and_push
 
 	farcall GetStorageBoxMon
 	jr nz, .not_clear
 	ld a, -1
 	ld [wVirtualOAMSprite30], a
 	; fallthrough
+.clear_and_push
+	; Compose the cleared area with VBlank's tilemap pushes held, then show
+	; it in one frame (left to VBlank, it was erased a third at a time).
+	ldh a, [hBGMapMode]
+	push af
+	xor a
+	ldh [hBGMapMode], a
+	call .clear
+	push af
+	call BillsPC_CopyTilemapAtOnce
+	pop bc
+	pop af
+	ldh [hBGMapMode], a
+	push bc
+	pop af
+	ret
+
 .clear
 	; Clear nickname + species + icon. Leave the 3rd row (held item) alone.
 	hlcoord 7, 0
@@ -1648,8 +1766,8 @@ _GetCursorMon:
 	call BillsPC_SafeGet2bpp
 	xor a
 	ldh [rVBK], a
-	inc a
-	ldh [hBGMapMode], a ; VRAM bank 0 again: let VBlank push the tilemap
+	; hBGMapMode stays 0 while the new tilemap is composed: everything below
+	; (picture, text, palette, attributes) reaches the screen in one frame.
 
 	pop af ; item (flags)
 	pop af ; old frontpic bank flag
@@ -1660,50 +1778,6 @@ _GetCursorMon:
 	hlcoord 0, 0, wAttrMap
 	lb bc, 7, 7
 	call BillsPC_FillBoxWithByte
-
-	; Frontpic colors into the HBlank list (row 0, palette 2)
-	ld a, [wTempMonIsEgg]
-	and a
-	ld hl, EGG
-	jr nz, .got_pal_index
-	ld a, [wTempMonSpecies]
-	call GetPokemonIndexFromID
-	ld a, [wTempMonUnused]
-	call BillsPC_GetFormPaletteIndex
-.got_pal_index
-	ld d, h
-	ld e, l
-	ld a, [wTempMonUnused]
-	and MON_SHINY_FLAG
-	jr z, .not_shiny_pal
-	set 6, d
-.not_shiny_pal
-	res 7, d
-	ld a, [wTempMonIsEgg]
-	and a
-	jr z, .pal_ok
-	set 7, d
-.pal_ok
-	ld hl, wBillsPC_PokepicPal
-	call BillsPC_WriteSpeciesPalette
-
-	; Show or hide the item icon sprite
-	ld hl, wVirtualOAMSprite30
-	call GetMonItemUnlessCursor
-	ld [hl], -1
-	jr z, .item_icon_done
-	ld a, 3 * 8 + 16 ; y: row 3
-	ld [hli], a
-	ld a, 7 * 8 + 8 ; x: column 7
-	ld [hli], a
-	ld a, PCTILE_HOVER_ITEM
-	ld [hli], a
-	ld [hl], VRAM_BANK_1 | PAL_PC_PACK
-.item_icon_done
-
-	; Push the attribute map (frontpic bank) together with the palettes
-	call BillsPC_SetPals
-	call BillsPC_CopyTilemapAtOnce
 
 	; Clear text
 	call .clear
@@ -1722,7 +1796,7 @@ _GetCursorMon:
 	and a
 	jr z, .not_egg_text
 	call BillsPC_PlaceItemName
-	jr .ret_nz
+	jr .push
 .not_egg_text
 
 	; Species name
@@ -1771,8 +1845,56 @@ _GetCursorMon:
 .did_pokerus
 
 	call BillsPC_PlaceItemName
-.ret_nz
-	or 1
+
+.push
+	; Frontpic colors into the HBlank list (row 0, palette 2). Staged only
+	; now, right before the push, so the old picture never shows them.
+	ld a, [wTempMonIsEgg]
+	and a
+	ld hl, EGG
+	jr nz, .got_pal_index
+	ld a, [wTempMonSpecies]
+	call GetPokemonIndexFromID
+	ld a, [wTempMonUnused]
+	call BillsPC_GetFormPaletteIndex
+.got_pal_index
+	ld d, h
+	ld e, l
+	ld a, [wTempMonUnused]
+	and MON_SHINY_FLAG
+	jr z, .not_shiny_pal
+	set 6, d
+.not_shiny_pal
+	res 7, d
+	ld a, [wTempMonIsEgg]
+	and a
+	jr z, .pal_ok
+	set 7, d
+.pal_ok
+	ld hl, wBillsPC_PokepicPal
+	call BillsPC_WriteSpeciesPalette
+
+	; Show or hide the item icon sprite
+	ld hl, wVirtualOAMSprite30
+	call GetMonItemUnlessCursor
+	ld [hl], -1
+	jr z, .item_icon_done
+	ld a, 3 * 8 + 16 ; y: row 3
+	ld [hli], a
+	ld a, 7 * 8 + 8 ; x: column 7
+	ld [hli], a
+	ld a, PCTILE_HOVER_ITEM
+	ld [hli], a
+	ld [hl], VRAM_BANK_1 | PAL_PC_PACK
+.item_icon_done
+
+	; Push the tilemap and attribute map (frontpic bank) together with the
+	; palettes
+	call BillsPC_SetPals
+	call BillsPC_CopyTilemapAtOnce
+	ld a, 1
+	ldh [hBGMapMode], a
+	or 1 ; nz
 	ret
 
 BillsPC_PlaceItemName:
