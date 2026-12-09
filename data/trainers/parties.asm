@@ -1716,7 +1716,7 @@ BirdKeeperGroup:
 	dw SKARMORY
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (8) HANK - Route 4
+	next_list_item ; BIRD_KEEPER (8) HANK - unused legacy entry; replaced on Route 4 by AROMA_LADY LAVENDER
 	db "HANK@", TRAINERTYPE_MOVES
 	db 51
 	dw ARCHEOPS
@@ -4420,6 +4420,22 @@ GuitaristGroup:
 	dw DISCHARGE, HYPER_VOICE, DRAGON_PULSE, POWER_GEM
 	db -1 ; end
 
+	next_list_item ; GUITARIST (4) GUITARIST_AXEL - Route 10South
+	db "AXEL@", TRAINERTYPE_MOVES_ABILITY
+	db 55
+	dw MANECTRIC
+	db ABILITY_3 ; Intimidate
+	dw THUNDERBOLT, FLAMETHROWER, ICE_FANG, SNARL
+	db 56
+	dw GOROCHU
+	db ABILITY_3 ; Galvanize
+	dw EXTREMESPEED, WILD_CHARGE, CRUNCH, FIRE_PUNCH
+	db 57
+	dw AMPHAROS
+	db ABILITY_3 ; Galvanize
+	dw HYPER_VOICE, DRAGON_PULSE, FOCUS_BLAST, POWER_GEM
+	db -1 ; end
+
 	end_list_items
 
 HikerGroup:
@@ -4592,7 +4608,7 @@ HikerGroup:
 	dw EARTHQUAKE, ICICLE_CRASH, ICE_SHARD, ANCIENTPOWER
 	db -1 ; end
 
-	next_list_item ; HIKER (16) KENNY - Route 13
+	next_list_item ; HIKER (16) KENNY - unused legacy entry; replaced on Route 13 by BATTLE_GIRL_REI
 	db "KENNY@", TRAINERTYPE_MOVES
 	db 59
 	dw ARCANINE_HISUIAN
@@ -6271,7 +6287,7 @@ PokefanMGroup:
 	dw ELECTABUZZ
 	db -1 ; end
 
-	next_list_item ; POKEFANM (12) ALEX - Route 13
+	next_list_item ; POKEFANM (12) ALEX - unused legacy entry; now POKEFANF MILDRED
 	db "ALEX@", TRAINERTYPE_MOVES
 	db 59
 	dw NIDOKING
@@ -6545,6 +6561,19 @@ PokefanFGroup:
 	dw FLETCHINDER
 	db 25
 	dw MEOWTH
+	db -1 ; end
+
+	next_list_item ; POKEFANF (7) MILDRED - Route 13
+	db "MILDRED@", TRAINERTYPE_MOVES
+	db 59
+	dw NIDOKING
+	dw EARTHQUAKE, SLUDGE_BOMB, ICE_BEAM, THUNDERBOLT
+	db 59
+	dw SLOWKING
+	dw SURF, PSYCHIC_M, FUTURE_SIGHT, NASTY_PLOT
+	db 59
+	dw KINGAMBIT
+	dw SUCKER_PUNCH, IRON_HEAD, SWORDS_DANCE, LOW_KICK
 	db -1 ; end
 
 	end_list_items
@@ -7386,23 +7415,26 @@ BattleGirlGroup:
 	dw CLOSE_COMBAT, BRICK_BREAK, SUCKER_PUNCH, AGILITY
 	db -1 ; end
 
+	next_list_item ; BATTLE_GIRL (5) BATTLE_GIRL_REI - Route 13
+	db "REI@", TRAINERTYPE_MOVES_ABILITY
+	db 59
+	dw BRELOOM
+	db ABILITY_1 ; Technician
+	dw SPORE, MACH_PUNCH, BULLET_SEED, ROCK_SLIDE
+	db 60
+	dw MIENSHAO
+	db ABILITY_3 ; Reckless
+	dw FAKE_OUT, JUMP_KICK, PLAY_ROUGH, KNOCK_OFF
+	db 60
+	dw CONKELDURR
+	db ABILITY_3 ; Iron Fist
+	dw HAMMER_ARM, DRAIN_PUNCH, ICE_PUNCH, KNOCK_OFF
+	db -1 ; end
+
 	end_list_items
 
 TamerGroup:
-	next_list_item ; TAMER (1) TAMER1 - Route 18
-	db "COLE@", TRAINERTYPE_MOVES
-	db 60
-	dw TYRANITAR
-	dw FOUL_PLAY, STONE_EDGE, SUPERPOWER, DRAGON_DANCE
-	db 60
-	dw SNORLAX
-	dw CRUNCH, DOUBLE_EDGE, SUPERPOWER, SLACK_OFF
-	db 60
-	dw DRAGONITE
-	dw OUTRAGE, WING_ATTACK, EXTREMESPEED, DRAGON_DANCE
-	db -1 ; end
-
-	next_list_item ; TAMER (2) TAMER2 - Route 18
+	next_list_item ; TAMER (1) TAMER2 - Route 18
 	db "JAX@", TRAINERTYPE_MOVES
 	db 59
 	dw TAUROS
@@ -7415,7 +7447,7 @@ TamerGroup:
 	dw THUNDERBOLT, FLAMETHROWER, VOLT_SWITCH, HIDDEN_POWER
 	db -1 ; end
 
-	next_list_item ; TAMER (3) TAMER3 - Route 18
+	next_list_item ; TAMER (2) TAMER3 - Route 18
 	db "RIGBY@", TRAINERTYPE_MOVES
 	db 59
 	dw TAUROS
@@ -7428,7 +7460,7 @@ TamerGroup:
 	dw DOUBLE_EDGE, SLASH, PLAY_ROUGH, HONE_CLAWS
 	db -1 ; end
 
-	next_list_item ; TAMER (4) DEVIN - Victory Road
+	next_list_item ; TAMER (3) DEVIN - Victory Road
 	db "DEVIN@", TRAINERTYPE_MOVES_ABILITY
 	db 68
 	dw ARCANINE
@@ -7444,7 +7476,7 @@ TamerGroup:
 	dw WATERFALL, CRUNCH, ICE_FANG, DRAGON_DANCE
 	db -1 ; end
 
-	next_list_item ; TAMER (5) ROLF - Victory Road
+	next_list_item ; TAMER (4) ROLF - Victory Road
 	db "ROLF@", TRAINERTYPE_MOVES_ABILITY
 	db 68
 	dw RHYPERIOR
@@ -8617,6 +8649,18 @@ AromaLadyGroup:
 	dw WEEPINBELL
 	db -1 ; end
 
+	next_list_item ; AROMA_LADY (4) LAVENDER - Route 4
+	db "LAVENDER@", TRAINERTYPE_MOVES_ABILITY
+	db 51
+	dw VILEPLUME
+	db ABILITY_3 ; Effect Spore
+	dw GIGA_DRAIN, SLUDGE_BOMB, MOONBLAST, SLEEP_POWDER
+	db 51
+	dw MEGANIUM
+	db ABILITY_3 ; Triage
+	dw GIGA_DRAIN, MOONBLAST, LEECH_SEED, SYNTHESIS
+	db -1 ; end
+
 	end_list_items
 
 ; Banked trainer pointers let the expanded biker roster use a floating bank.
@@ -9473,6 +9517,26 @@ EngineerGroup:
 	dw THUNDERBOLT, LEAF_STORM, VOLT_SWITCH, REFLECT
 	db -1 ; end
 
+	next_list_item ; ENGINEER (3) ENGINEER_WATTS - Route 11
+	db "WATTS@", TRAINERTYPE_MOVES_ABILITY
+	db 58
+	dw GALVANTULA
+	db ABILITY_1 ; Compound Eyes
+	dw THUNDER, BUG_BUZZ, ENERGY_BALL, STICKY_WEB
+	db 59
+	dw GOLEM_ALOLAN
+	db ABILITY_3 ; Galvanize
+	dw DOUBLE_EDGE, STONE_EDGE, EARTHQUAKE, EXPLOSION
+	db 59
+	dw ELECTIVIRE
+	db ABILITY_3 ; Iron Fist
+	dw THUNDERPUNCH, ICE_PUNCH, FIRE_PUNCH, CLOSE_COMBAT
+	db 60
+	dw MAGNEZONE
+	db ABILITY_2 ; Analytic
+	dw THUNDERBOLT, FLASH_CANNON, TRI_ATTACK, THUNDER_WAVE
+	db -1 ; end
+
 	end_list_items
 
 SECTION "Psychic F Trainer Parties", ROMX
@@ -9502,6 +9566,22 @@ PsychicFGroup:
 	db 61
 	dw HYPNO
 	dw PSYCHIC_M, FIRE_PUNCH, SHADOW_BALL, NASTY_PLOT
+	db -1 ; end
+
+	next_list_item ; PSYCHIC_F (3) LOTUS - Route 6
+	db "LOTUS@", TRAINERTYPE_MOVES_ABILITY
+	db 56
+	dw ESPEON
+	db ABILITY_3 ; Magic Bounce
+	dw PSYCHIC_M, SHADOW_BALL, CALM_MIND, MORNING_SUN
+	db 57
+	dw MESMERIA
+	db ABILITY_3 ; Bad Dreams
+	dw HYPNOSIS, PSYSHOCK, FREEZE_DRY, FOCUS_BLAST
+	db 58
+	dw GARDEVOIR
+	db ABILITY_3 ; Pixilate
+	dw HYPER_VOICE, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
 	db -1 ; end
 
 	end_list_items

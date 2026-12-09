@@ -435,6 +435,8 @@ PortraitTexts:
 	db PORTRAIT_BLUE
 	dba CinnabarIslandBlueText
 	db PORTRAIT_BLUE
+	dba CinnabarIslandGymSignText
+	db 0
 	dba CinnabarIslandSignText
 	db 0
 ; DanceTheatre

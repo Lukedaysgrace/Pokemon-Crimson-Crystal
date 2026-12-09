@@ -80,24 +80,26 @@ TilesetKantoAnim:
 ; speed as Polished Coral's Sunset Bay water and shoreline: each frame shows
 ; for about a third of a second, a full swell in and out in about 2.8s.
 TilesetKantoOceanAnim::
+; Cinnabar's lava crater: eight slots of slow, tiny bubbles, each run twice
+; a cycle so no bubble frame gets skipped. Unused on the other open-sea maps.
 	dw OCEAN_ANIM_SEA, OceanWaterAnimTrampoline
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
+	dw vTiles2 tile $19, AnimateCinnabarLava0
+	dw vTiles2 tile $1c, AnimateCinnabarLava1
+	dw vTiles2 tile $1f, AnimateCinnabarLava2
+	dw vTiles2 tile $23, AnimateCinnabarLava3
 	dw NULL,  AnimateFlowerTile
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
+	dw vTiles2 tile $32, AnimateCinnabarLava4
+	dw vTiles2 tile $3c, AnimateCinnabarLava5
+	dw vTiles2 tile $5d, AnimateCinnabarLava6
+	dw vTiles2 tile $5e, AnimateCinnabarLava7
+	dw vTiles2 tile $19, AnimateCinnabarLava0
+	dw vTiles2 tile $1c, AnimateCinnabarLava1
+	dw vTiles2 tile $1f, AnimateCinnabarLava2
+	dw vTiles2 tile $23, AnimateCinnabarLava3
+	dw vTiles2 tile $32, AnimateCinnabarLava4
+	dw vTiles2 tile $3c, AnimateCinnabarLava5
+	dw vTiles2 tile $5d, AnimateCinnabarLava6
+	dw vTiles2 tile $5e, AnimateCinnabarLava7
 	dw NULL,  WaitTileAnimation
 	dw NULL,  StandingTileFrameOcean
 	dw NULL,  DoneTileAnimation
@@ -1147,6 +1149,86 @@ DragonLavaPatterns:
 	db 1, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 0 ; slot 5
 	db 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 2, 4, 4, 4, 4, 4 ; slot 6 (just a ripple)
 	db 4, 3, 0, 1, 2, 4, 4, 4, 4, 4, 4, 4, 3, 0, 1, 2 ; slot 7 (bubbles twice)
+
+AnimateCinnabarLava0:
+	xor a
+	jr AnimateCinnabarLava
+AnimateCinnabarLava1:
+	ld a, 1
+	jr AnimateCinnabarLava
+AnimateCinnabarLava2:
+	ld a, 2
+	jr AnimateCinnabarLava
+AnimateCinnabarLava3:
+	ld a, 3
+	jr AnimateCinnabarLava
+AnimateCinnabarLava4:
+	ld a, 4
+	jr AnimateCinnabarLava
+AnimateCinnabarLava5:
+	ld a, 5
+	jr AnimateCinnabarLava
+AnimateCinnabarLava6:
+	ld a, 6
+	jr AnimateCinnabarLava
+AnimateCinnabarLava7:
+	ld a, 7
+	; fallthrough
+
+AnimateCinnabarLava:
+; Cinnabar's crater lava, seen from far above: like AnimateDragonLava, but
+; with tiny bubbles (gfx/tilesets/lava/small*.png) that swell slowly, each
+; frame held for two steps of 16 VBlanks.
+	ld [wTileAnimBuffer + 2], a
+	ld a, e
+	ld [wTileAnimBuffer], a
+	ld a, d
+	ld [wTileAnimBuffer + 1], a
+	ld hl, sp+0
+	ld b, h
+	ld c, l
+	ldh a, [hVBlankCounter]
+	swap a
+	and $f ; step 0-15
+	ld e, a
+	ld a, [wTileAnimBuffer + 2]
+	swap a ; slot * 16
+	add e
+	ld e, a
+	ld d, 0
+	ld hl, CinnabarLavaPatterns
+	add hl, de
+	ld a, [hl]
+	swap a ; * 16 bytes per frame
+	ld e, a
+	ld d, 0
+	ld hl, CinnabarLavaFrames
+	add hl, de
+	ld sp, hl
+	ld a, [wTileAnimBuffer]
+	ld l, a
+	ld a, [wTileAnimBuffer + 1]
+	ld h, a
+	jp WriteTile
+
+CinnabarLavaPatterns:
+; CinnabarLavaFrames index per step: 0 still lava, 1 a speck, 2 a bead,
+; 3 the bubble at its biggest (3x3), 4 it pops.
+	db 0, 0, 1, 1, 2, 2, 3, 3, 4, 0, 0, 0, 0, 0, 0, 0 ; slot 0
+	db 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 0 ; slot 1
+	db 3, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2 ; slot 2
+	db 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 0, 0, 0, 0, 0 ; slot 3
+	db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 4, 0 ; slot 4 (never gets big)
+	db 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 0, 0, 0 ; slot 5
+	db 2, 2, 3, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1 ; slot 6
+	db 0, 0, 0, 1, 1, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0 ; slot 7 (never gets big)
+
+CinnabarLavaFrames:
+	INCBIN "gfx/tilesets/lava/calm.2bpp"
+	INCBIN "gfx/tilesets/lava/small1.2bpp"
+	INCBIN "gfx/tilesets/lava/small2.2bpp"
+	INCBIN "gfx/tilesets/lava/small3.2bpp"
+	INCBIN "gfx/tilesets/lava/small4.2bpp"
 
 AnimateTowerPillarTile:
 ; Read from struct at de:

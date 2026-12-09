@@ -76,6 +76,16 @@ LoadSpecialMapPalette:
 	ld hl, ViridianForestPalette
 	jr .copy_outdoor_palette
 .ordinary_kanto
+	ld a, [wMapGroup]
+	cp GROUP_CINNABAR_ISLAND
+	jr nz, .plain_kanto
+	ld a, [wMapNumber]
+	cp MAP_CINNABAR_ISLAND
+	jr nz, .plain_kanto
+	; Blaine's gym gray in the roof slot (maps/CinnabarIsland.pal)
+	ld hl, CinnabarIslandPalette
+	jr .load_outdoor_timeofday
+.plain_kanto
 	ld hl, KantoTilesetPalette
 .load_outdoor_timeofday
 ; Only override outdoor maps (TOWN / ROUTE); anything else uses the default.
@@ -448,6 +458,9 @@ INCLUDE "gfx/tilesets/kanto.pal"
 
 ViridianForestPalette:
 INCLUDE "maps/ViridianForest.pal"
+
+CinnabarIslandPalette:
+INCLUDE "maps/CinnabarIsland.pal"
 
 LoadDarknessPalette:
 	ld a, BANK(wBGPals1)

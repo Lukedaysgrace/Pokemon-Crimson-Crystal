@@ -1,5 +1,5 @@
 	object_const_def ; object_event constants
-	const ROUTE4_YOUNGSTER
+	const ROUTE4_AROMA_LADY
 	const ROUTE4_LASS1
 	const ROUTE4_LASS2
 	const ROUTE4_POKE_BALL
@@ -95,13 +95,13 @@ Route4CaveBarrierBrokenText:
 Route4CavePartyMewScript:
 	jumptext Route4CaveMewText
 
-TrainerBirdKeeperHank:
-	trainer BIRD_KEEPER, HANK, EVENT_BEAT_BIRD_KEEPER_HANK, BirdKeeperHankSeenText, BirdKeeperHankBeatenText, 0, .Script
+TrainerAromaLadyLavender:
+	trainer AROMA_LADY, LAVENDER, EVENT_BEAT_AROMA_LADY_LAVENDER, AromaLadyLavenderSeenText, AromaLadyLavenderBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext BirdKeeperHankAfterBattleText
+	writetext AromaLadyLavenderAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -159,29 +159,25 @@ Route4HPUp:
 Route4HiddenUltraBall:
 	hiddenitem ULTRA_BALL, EVENT_ROUTE_4_HIDDEN_ULTRA_BALL
 
-BirdKeeperHankSeenText:
-	text "I'm raising my"
-	line "#MON. Want to"
-	cont "battle with me?"
+AromaLadyLavenderSeenText:
+	text "Oh my! Your"
+	line "#MON could use"
+	cont "some aromatherapy!"
 	done
 
-BirdKeeperHankBeatenText:
-	text "Ack! I lost that"
-	line "one…"
+AromaLadyLavenderBeatenText:
+	text "Such a soothing"
+	line "defeat…"
 	done
 
-BirdKeeperHankAfterBattleText:
-	text "If you have a"
-	line "specific #MON"
+AromaLadyLavenderAfterBattleText:
+	text "A little floral"
+	line "scent calms the"
+	cont "nerves of any"
+	cont "#MON."
 
-	para "that you want to"
-	line "raise, put it out"
-
-	para "first, then switch"
-	line "it right away."
-
-	para "That's how to do"
-	line "it."
+	para "Even after a loss"
+	line "like that one!"
 	done
 
 SchoolGirlHopeSeenText:
@@ -284,7 +280,7 @@ Route4_MapEvents:
 	bg_event 10,  3, BGEVENT_ITEM, Route4HiddenUltraBall
 
 	db 7 ; object events
-	object_event 17,  9, SPRITE_BIRD_KEEPER_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperHank, -1
+	object_event 17, 14, SPRITE_AROMA_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerAromaLadyLavender, -1
 	object_event  9,  8, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolGirlHope, -1
 	object_event 21,  6, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolGirlSharon, -1
 	object_event 26,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route4HPUp, EVENT_ROUTE_4_HP_UP

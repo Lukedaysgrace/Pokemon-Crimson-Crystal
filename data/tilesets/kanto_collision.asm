@@ -180,29 +180,27 @@
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b3
 	tilecoll WALL, WALL, WALL, WALL ; b4
 	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; b5
-	tilecoll UP_WALL, UP_WALL, FLOOR, WALL ; b6
-	tilecoll UP_WALL, UP_WALL, FLOOR, FLOOR ; b7
-	tilecoll WALL, WALL, WALL, WALL ; b8
-	tilecoll WALL, FLOOR, WALL, WALL ; b9
-	tilecoll FLOOR, FLOOR, FLOOR, WALL ; ba
-	tilecoll WALL, WALL, WALL, CAVE ; bb
+	tilecoll WALL, UP_WALL, WALL, WALL ; b6
+	tilecoll UP_WALL, UP_WALL, WALL, WALL ; b7
+	tilecoll UP_WALL, UP_WALL, WALL, WALL ; b8
+	tilecoll UP_WALL, WALL, WALL, WALL ; b9
+	tilecoll WALL, WALL, WALL, WALL ; ba
+	tilecoll WALL, WALL, WALL, WALL ; bb
 	tilecoll WALL, WALL, WALL, WALL ; bc
-	tilecoll FLOOR, FLOOR, FLOOR, WALL ; bd
-	tilecoll FLOOR, FLOOR, FLOOR, WALL ; be
-	tilecoll WALL, WALL, FLOOR, FLOOR ; bf
-	tilecoll FLOOR, WALL, FLOOR, WALL ; c0
-	tilecoll FLOOR, FLOOR, FLOOR, WALL ; c1
-	tilecoll FLOOR, FLOOR, WALL, FLOOR ; c2
-	tilecoll FLOOR, FLOOR, WALL, WALL ; c3
-	tilecoll FLOOR, WALL, WALL, WALL ; c4
-	tilecoll FLOOR, FLOOR, WALL, FLOOR ; c5
-	tilecoll FLOOR, WALL, FLOOR, FLOOR ; c6
-	tilecoll FLOOR, FLOOR, FLOOR, WALL ; c7
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; c8
-	tilecoll UP_WALL, UP_WALL, FLOOR, FLOOR ; c9
-	tilecoll FLOOR, WALL, WALL, WALL ; ca
-	tilecoll FLOOR, WALL, FLOOR, WALL ; cb
-	tilecoll UP_WALL, UP_WALL, FLOOR, FLOOR ; cc
-	tilecoll FLOOR, FLOOR, WALL, WALL ; cd
-	tilecoll FLOOR, FLOOR, WALL, FLOOR ; ce
-	tilecoll WALL, FLOOR, WALL, FLOOR ; cf
+	tilecoll WALL, WALL, WALL, WALL ; bd
+	tilecoll WALL, WALL, WALL, WALL ; be
+	tilecoll WALL, WALL, WALL, WALL ; bf
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; c0
+	tilecoll WALL, WALL, WALL, WALL ; c1
+	tilecoll WALL, WALL, WALL, CAVE ; c2
+	tilecoll WALL, WALL, WALL, WALL ; c3
+	tilecoll WALL, WALL, WALL, WALL ; c4
+	tilecoll WALL, WALL, FLOOR, FLOOR ; c5
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; c6
+	tilecoll WALL, WALL, WALL, WALL ; c7
+	tilecoll WALL, WALL, WALL, WALL ; c8
+	tilecoll WALL, WALL, WALL, WALL ; c9
+	tilecoll WALL, WALL, FLOOR, WALL ; ca
+	tilecoll FLOOR, WALL, WALL, WALL ; cb
+	tilecoll WALL, WALL, WALL, WALL ; cc
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; cd

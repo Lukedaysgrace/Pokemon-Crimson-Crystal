@@ -46,12 +46,22 @@ LoadKarensRoomObjectPalette:
 LoadSaffronGymObjectPalette:
 ; Saffron Gym has no rock-paletted objects, so its OBJ rock slot holds the
 ; female psychics' colours from psychic_f.png: standard skin, raspberry.
+; Route 6 also has no other rock-paletted objects, so its meditating
+; psychic (Lotus) gets the same raspberry there.
 	ld a, [wMapGroup]
 	cp GROUP_SAFFRON_GYM
-	ret nz
+	jr nz, .check_route_6
 	ld a, [wMapNumber]
 	cp MAP_SAFFRON_GYM
+	jr z, .load
+.check_route_6
+	ld a, [wMapGroup]
+	cp GROUP_ROUTE_6
 	ret nz
+	ld a, [wMapNumber]
+	cp MAP_ROUTE_6
+	ret nz
+.load
 	ld hl, .PsychicFRaspberry
 	ld de, wOBPals1 palette PAL_OW_ROCK
 	ld bc, 1 palettes
