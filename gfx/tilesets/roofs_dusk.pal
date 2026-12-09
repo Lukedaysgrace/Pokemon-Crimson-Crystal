@@ -1,0 +1,80 @@
+; group 0 (unused)
+	RGB 18,16,16, 09,08,08 ; dusk
+
+; group 1 (Olivine)
+	RGB 12,13,23, 06,08,11 ; dusk
+
+; group 2 (Mahogany)
+	RGB 10,14,00, 05,08,00 ; dusk
+
+; group 3 (dungeons)
+	RGB 25,08,00, 15,04,00 ; dusk
+
+; group 4 (Ecruteak)
+	RGB 25,14,00, 22,08,03 ; dusk
+
+; group 5 (Blackthorn)
+	RGB 09,08,12, 04,04,05 ; dusk
+
+; group 6 (Cinnabar)
+	RGB 25,08,00, 15,04,00 ; dusk
+
+; group 7 (Cerulean)
+	RGB 14,21,23, 04,11,23 ; dusk
+
+; group 8 (Azalea)
+	RGB 19,15,08, 14,10,01 ; dusk
+
+; group 9 (Lake of Rage)
+	RGB 25,06,02, 08,07,06 ; dusk
+
+; group 10 (Violet)
+	RGB 21,10,23, 11,05,16 ; dusk
+
+; group 11 (Goldenrod)
+	RGB 21,19,00, 17,13,06 ; dusk
+
+; group 12 (Vermilion)
+	RGB 22,18,01, 20,08,00 ; dusk
+
+; group 13 (Pallet)
+	RGB 25,12,10, 21,08,06 ; dusk
+
+; group 14 (Pewter)
+	RGB 16,14,12, 08,09,11 ; dusk
+
+; group 15 (Mount Moon Square)
+	RGB 12,13,23, 06,08,11 ; dusk
+
+; group 16 (Indigo)
+	RGB 20,19,19, 11,10,10 ; dusk
+
+; group 17 (Fuchsia)
+	RGB 25,13,21, 14,10,15 ; dusk
+
+; group 18 (Lavender)
+	RGB 20,11,23, 13,03,23 ; dusk
+
+; group 19 (Silver Cave)
+	RGB 08,18,22, 08,10,19 ; dusk
+
+; group 20 (Cable Club)
+	RGB 20,19,19, 10,09,09 ; dusk
+
+; group 21 (Celadon)
+	RGB 11,19,02, 04,14,04 ; dusk
+
+; group 22 (Cianwood)
+	RGB 13,08,23, 06,03,11 ; dusk
+
+; group 23 (Viridian)
+	RGB 18,24,05, 11,19,02 ; dusk
+
+; group 24 (New Bark)
+	RGB 17,24,10, 09,18,03 ; dusk
+
+; group 25 (Saffron)
+	RGB 25,20,00, 25,11,00 ; dusk
+
+; group 26 (Cherrygrove)
+	RGB 25,10,20, 25,03,16 ; dusk

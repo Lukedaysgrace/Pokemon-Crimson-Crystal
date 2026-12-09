@@ -440,6 +440,7 @@ LYRA EQU __enum__
 	const CLYDE
 	const VINCENT
 	const GUITARIST_RIFF
+	const GUITARIST_AXEL
 
 	trainerclass HIKER ; 2c
 	const ANTHONY1
@@ -658,6 +659,7 @@ LYRA EQU __enum__
 	const BEVERLY3
 	const GEORGIA
 	const JAIME
+	const MILDRED
 
 	trainerclass RED ; 3f
 	const RED1
@@ -776,9 +778,9 @@ CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
 	const BATTLE_GIRL2
 	const KIRA
 	const MINA
+	const BATTLE_GIRL_REI
 
 	trainerclass TAMER ; 54
-	const TAMER1
 	const TAMER2
 	const TAMER3
 	const DEVIN
@@ -867,6 +869,7 @@ RIVAL3_TOTODILE EQU RIVAL2_2_TOTODILE
 	const ROSIE
 	const DAHLIA
 	const JUNIPER
+	const LAVENDER
 
 	trainerclass CUEBALL
 	const CHOPPER
@@ -913,10 +916,12 @@ HOSTESS_TIERS EQU 7
 	trainerclass ENGINEER
 	const ENGINEER_GREGORY
 	const ENGINEER_HORTON
+	const ENGINEER_WATTS
 
 	trainerclass PSYCHIC_F
 ; Female psychics (Saffron Gym). PSYCHIC_T is the male class.
 	const REBECCA
 	const DORIS
+	const LOTUS
 
 NUM_TRAINER_CLASSES EQU __enum__

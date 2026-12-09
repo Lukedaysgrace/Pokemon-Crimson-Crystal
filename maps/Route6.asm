@@ -2,6 +2,7 @@
 	const ROUTE6_POKEFAN_M1
 	const ROUTE6_POKEFAN_M2
 	const ROUTE6_POKEFAN_M3
+	const ROUTE6_PSYCHIC_F
 
 Route6_MapScripts:
 	db 0 ; scene scripts
@@ -26,6 +27,17 @@ TrainerPokefanmAllan:
 	endifjustbattled
 	opentext
 	writetext PokefanmAllanAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerPsychicLotus:
+	trainer PSYCHIC_F, LOTUS, EVENT_BEAT_PSYCHIC_LOTUS, PsychicLotusSeenText, PsychicLotusBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext PsychicLotusAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -95,6 +107,26 @@ PokefanmAllanAfterBattleText:
 	cont "it!"
 	done
 
+PsychicLotusSeenText:
+	text "Shhhhh. Can't you"
+	line "see I'm meditating?"
+	done
+
+PsychicLotusBeatenText:
+	text "My inner peace…"
+	line "Shattered…"
+	done
+
+PsychicLotusAfterBattleText:
+	text "A calm mind sees"
+	line "every move before"
+	cont "it is made."
+
+	para "Mine was clearly"
+	line "not calm enough."
+	cont "Now, please… shh."
+	done
+
 Route6_MapEvents:
 	db 0, 0 ; filler
 
@@ -107,7 +139,8 @@ Route6_MapEvents:
 	db 1 ; bg events
 	bg_event 19,  5, BGEVENT_READ, Route6UndergroundPathSign
 
-	db 3 ; object events
+	db 4 ; object events
 	object_event 17,  4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 2, Route6PokefanMScript, EVENT_ROUTE_5_6_POKEFAN_M_BLOCKS_UNDERGROUND_PATH
 	object_event  9, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokefanmRex, -1
 	object_event 10, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokefanmAllan, -1
+	object_event 16, 10, SPRITE_PSYCHIC_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_PSYCHIC_F, OBJECTTYPE_TRAINER, 3, TrainerPsychicLotus, -1

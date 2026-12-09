@@ -19,32 +19,45 @@ LoadMapRoofPalette:
 ; map palette instead of replacing those colors with Olivine's roof colors.
 	ld a, [wMapGroup]
 	cp GROUP_OLIVINE_FISHING_COVE
-	jr nz, .load_roof
+	jr nz, .check_cinnabar_roof
 	ld a, [wMapNumber]
 	cp MAP_OLIVINE_FISHING_COVE
 	ret z
+.check_cinnabar_roof
+; Cinnabar has no roofs in that slot: it holds the gray of Blaine's gym floor
+; (maps/CinnabarIsland.pal), which the roof colors would turn red.
+	ld a, [wMapGroup]
+	cp GROUP_CINNABAR_ISLAND
+	jr nz, .load_roof
+	ld a, [wMapNumber]
+	cp MAP_CINNABAR_ISLAND
+	ret z
 .load_roof
-; Each map group has 3 roof entries (morn/day, nite, dusk) of 4 bytes each.
+; roofs.pal keeps the standard 2 entries per map group (morn/day, nite) so
+; map editors like Polished Map read it correctly; dusk is in roofs_dusk.pal.
 	ld a, [wMapGroup]
 	add a
 	add a
 	ld e, a
-	ld d, 0
-	ld hl, RoofPals
-	add hl, de
-	add hl, de
-	add hl, de
+	ld d, 0 ; de = group * 4 (one entry)
 	ld a, [wTimeOfDayPal]
 	maskbits NUM_DAYTIMES
 	cp NITE_F
-	ld de, 4
 	jr z, .nite
 	jr c, .morn_day
 ; dusk
+	ld hl, RoofDuskPals
 	add hl, de
+	jr .copy
 .nite
-	add hl, de
+	ld hl, RoofPals + 4
+	jr .day_nite
 .morn_day
+	ld hl, RoofPals
+.day_nite
+	add hl, de
+	add hl, de
+.copy
 	ld de, wBGPals1 palette PAL_BG_ROOF color 1
 	ld bc, 4
 	ld a, BANK(wBGPals1)
@@ -52,5 +65,9 @@ LoadMapRoofPalette:
 	ret
 
 RoofPals:
-; 3 entries per map group: morn/day, nite, dusk
+; 2 entries per map group: morn/day, nite
 INCLUDE "gfx/tilesets/roofs.pal"
+
+RoofDuskPals:
+; 1 entry per map group: dusk
+INCLUDE "gfx/tilesets/roofs_dusk.pal"

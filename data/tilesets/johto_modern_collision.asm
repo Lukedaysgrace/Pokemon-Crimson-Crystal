@@ -174,7 +174,7 @@
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; ad
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; ae
 	tilecoll WALL, WALL, FLOOR, FLOOR ; af
-	tilecoll WALL, WALL, FLOOR, FLOOR ; b0, open Shucks trash can
-	tilecoll FLOOR, FLOOR, FLOOR, WALL ; b1, open Friend Ball trash can
-	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b2, open Hyper Potion trash can
-	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b3, open Moomoo Fudge trash can
+	tilecoll WALL, WALL, FLOOR, FLOOR ; b0
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; b1
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b2
+	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b3

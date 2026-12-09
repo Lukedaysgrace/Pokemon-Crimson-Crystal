@@ -1,9 +1,8 @@
 	object_const_def ; object_event constants
-	const ROUTE18_YOUNGSTER1
-	const ROUTE18_YOUNGSTER2
+	const ROUTE18_BIRD_KEEPER1
+	const ROUTE18_BIRD_KEEPER2
 	const ROUTE18_TAMER1
 	const ROUTE18_TAMER2
-	const ROUTE18_TAMER3
 
 Route18_MapScripts:
 	db 0 ; scene scripts
@@ -28,17 +27,6 @@ TrainerBirdKeeperBob:
 	endifjustbattled
 	opentext
 	writetext BirdKeeperBobAfterBattleText
-	waitbutton
-	closetext
-	end
-
-TrainerTamerCole:
-	trainer TAMER, TAMER1, EVENT_BEAT_TAMER_COLE, TamerColeSeenText, TamerColeBeatenText, 0, .Script
-
-.Script:
-	endifjustbattled
-	opentext
-	writetext TamerColeAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -104,22 +92,6 @@ BirdKeeperBobAfterBattleText:
 	line "the shortcut."
 	done
 
-TamerColeSeenText:
-	text "My #MON don't"
-	line "take orders. They"
-	cont "take dares."
-	done
-
-TamerColeBeatenText:
-	text "Down, boy! Down!"
-	done
-
-TamerColeAfterBattleText:
-	text "Raise them strong,"
-	line "and they'll test"
-	cont "you every day."
-	done
-
 TamerJaxSeenText:
 	text "You don't raise a"
 	line "TAUROS. You just"
@@ -175,10 +147,9 @@ Route18_MapEvents:
 	db 1 ; bg events
 	bg_event  9,  5, BGEVENT_READ, Route18Sign
 
-	db 5 ; object events
+	db 4 ; object events
 	object_event  7, 11, SPRITE_BIRD_KEEPER_NEW, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperBoris, -1
 	object_event 13,  6, SPRITE_BIRD_KEEPER_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperBob, -1
 ; Coordinates below are estimates - nudge in a map editor if any land on collision.
-	object_event  4,  6, SPRITE_TAMER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerTamerCole, -1
 	object_event 11,  9, SPRITE_TAMER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerTamerJax, -1
-	object_event  8,  7, SPRITE_TAMER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerTamerRigby, -1
+	object_event  7,  7, SPRITE_TAMER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerTamerRigby, -1

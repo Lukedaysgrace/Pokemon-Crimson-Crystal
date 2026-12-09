@@ -1,22 +1,22 @@
 	object_const_def ; object_event constants
-	const ROUTE13_YOUNGSTER1
-	const ROUTE13_YOUNGSTER2
-	const ROUTE13_POKEFAN_M1
-	const ROUTE13_POKEFAN_M2
-	const ROUTE13_POKEFAN_M3
+	const ROUTE13_BIRD_KEEPER1
+	const ROUTE13_BIRD_KEEPER2
+	const ROUTE13_POKEFAN_M
+	const ROUTE13_BATTLE_GIRL
+	const ROUTE13_POKEFAN_F
 
 Route13_MapScripts:
 	db 0 ; scene scripts
 
 	db 0 ; callbacks
 
-TrainerPokefanmAlex:
-	trainer POKEFANM, ALEX, EVENT_BEAT_POKEFANM_ALEX, PokefanmAlexSeenText, PokefanmAlexBeatenText, 0, .Script
+TrainerPokefanfMildred:
+	trainer POKEFANF, MILDRED, EVENT_BEAT_POKEFANF_MILDRED, PokefanfMildredSeenText, PokefanfMildredBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext PokefanmAlexAfterBattleText
+	writetext PokefanfMildredAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -54,13 +54,13 @@ TrainerBirdKeeperBret:
 	closetext
 	end
 
-TrainerHikerKenny:
-	trainer HIKER, KENNY, EVENT_BEAT_HIKER_KENNY, HikerKennySeenText, HikerKennyBeatenText, 0, .Script
+TrainerBattleGirlRei:
+	trainer BATTLE_GIRL, BATTLE_GIRL_REI, EVENT_BEAT_BATTLE_GIRL_REI, BattleGirlReiSeenText, BattleGirlReiBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext HikerKennyAfterBattleText
+	writetext BattleGirlReiAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -77,20 +77,20 @@ Route13DirectionsSign:
 Route13HiddenCalcium:
 	hiddenitem CALCIUM, EVENT_ROUTE_13_HIDDEN_CALCIUM
 
-PokefanmAlexSeenText:
+PokefanfMildredSeenText:
 	text "Bow down before my"
 	line "regal #MON!"
 	done
 
-PokefanmAlexBeatenText:
+PokefanfMildredBeatenText:
 	text "How… How dare you"
 	line "mock royalty!"
 	done
 
-PokefanmAlexAfterBattleText:
+PokefanfMildredAfterBattleText:
 	text "Doesn't everyone"
 	line "wish to someday be"
-	cont "a king?"
+	cont "a queen?"
 	done
 
 PokefanmJoshuaSeenText:
@@ -146,26 +146,29 @@ BirdKeeperBretAfterBattleText:
 	line "#MON get happy."
 	done
 
-HikerKennySeenText:
-	text "I should go to"
-	line "ROCK TUNNEL and"
-	cont "find an ONIX to"
-	cont "train with my"
-	cont "STEELIX."
+BattleGirlReiSeenText:
+	text "Hi-yah! I train"
+	line "with my #MON on"
+	cont "this route every"
+	cont "day!"
+
+	para "Show me what"
+	line "you've got!"
 	done
 
-HikerKennyBeatenText:
-	text "I lost…"
+BattleGirlReiBeatenText:
+	text "Hah… I need more"
+	line "training!"
 	done
 
-HikerKennyAfterBattleText:
-	text "Geological fea-"
-	line "tures don't appear"
-	cont "to change."
+BattleGirlReiAfterBattleText:
+	text "Strength isn't"
+	line "only in the fists."
 
-	para "But they actually"
-	line "change, little by"
-	cont "little."
+	para "Speed, balance,"
+	line "focus… A true"
+	cont "fighter trains"
+	cont "them all!"
 	done
 
 Route13TrainerTipsText:
@@ -208,5 +211,5 @@ Route13_MapEvents:
 	object_event 42,  6, SPRITE_BIRD_KEEPER_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperPerry, -1
 	object_event 43,  6, SPRITE_BIRD_KEEPER_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperBret, -1
 	object_event 32,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmJoshua, -1
-	object_event 14, 10, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerHikerKenny, -1
-	object_event 25,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanmAlex, -1
+	object_event 14, 10, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerBattleGirlRei, -1
+	object_event 25,  6, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanfMildred, -1

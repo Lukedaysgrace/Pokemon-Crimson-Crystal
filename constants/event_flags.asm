@@ -371,11 +371,11 @@
 	const EVENT_SEAFOAM_ISLANDS_B2F_HIDDEN_PEARL_2 ; reused unused EVENT_15E (Seafoam Islands)
 	const EVENT_SEAFOAM_ISLANDS_B3F_HIDDEN_MAX_REVIVE ; reused unused EVENT_15F (Seafoam Islands)
 	const EVENT_SEAFOAM_ISLANDS_B3F_HIDDEN_RARE_CANDY ; reused unused EVENT_160 (Seafoam Islands)
-	const EVENT_161
-	const EVENT_162
-	const EVENT_163
-	const EVENT_164
-	const EVENT_165
+	const EVENT_BEAT_PSYCHIC_LOTUS ; reused unused EVENT_161; preserve save layout
+	const EVENT_BEAT_ENGINEER_WATTS ; reused unused EVENT_162; preserve save layout
+	const EVENT_BEAT_AROMA_LADY_LAVENDER ; reused unused EVENT_163; preserve save layout
+	const EVENT_BEAT_GUITARIST_AXEL ; reused unused EVENT_164; preserve save layout
+	const EVENT_BEAT_BATTLE_GIRL_REI ; reused unused EVENT_165; preserve save layout
 	const EVENT_166
 	const EVENT_167
 	const EVENT_168
@@ -1295,7 +1295,7 @@
 	const EVENT_BEAT_POKEFANM_COLIN
 	const EVENT_BEAT_POKEFANM_DEREK2
 	const EVENT_BEAT_POKEFANM_DEREK3
-	const EVENT_BEAT_POKEFANM_ALEX
+	const EVENT_BEAT_POKEFANF_MILDRED ; was EVENT_BEAT_POKEFANM_ALEX; same Route 13 trainer, now Pokéfan♀ Mildred
 ; PokefanF
 	const EVENT_BEAT_POKEFANF_BEVERLY
 	const EVENT_BEAT_POKEFANF_RUTH
@@ -2127,7 +2127,7 @@
 	const EVENT_BEAT_COSPLAYER_NOELLE
 	const EVENT_BEAT_JUGGLER_SILAS
 	const EVENT_BEAT_SCHOOL_GIRL_NADIA
-	const EVENT_BEAT_TAMER_COLE
+	const EVENT_UNUSED_BEAT_TAMER_COLE ; Tamer Cole was removed from Route 18; reserved to preserve save layout
 	const EVENT_BEAT_TAMER_JAX
 	const EVENT_BEAT_TAMER_RIGBY
 	const EVENT_BEAT_BATTLE_GIRL_MIHO
