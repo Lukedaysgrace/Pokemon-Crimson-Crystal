@@ -1,4 +1,4 @@
-; Shared by the Grav Apple, the Gigaton Hammer mallet and the Heat Crash comet.
+; Shared by the Grav Apple and the Heat Crash comet.
 ; Param bits 0-6: hover height above the impact point (at most 88px).
 ; Param bit 7: streak straight in without the hover, and burst (vanish) on
 ; impact instead of resting on the target.

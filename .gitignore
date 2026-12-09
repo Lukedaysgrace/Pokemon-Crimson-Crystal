@@ -53,3 +53,6 @@ pokecrystal_debug.gbc
 pokecrystal_debug.sym
 pokecrystal_debug.map
 *_debug.o
+
+# Windows "downloaded from the internet" tags
+*:Zone.Identifier
