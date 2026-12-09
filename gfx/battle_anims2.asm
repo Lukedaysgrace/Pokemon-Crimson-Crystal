@@ -25,6 +25,7 @@ AnimObjShadowSneakGFXSourApple: INCBIN "gfx/battle_anims/shadow_sneak_sour_apple
 SECTION "Creative Move Graphics", ROMX
 AnimObjCreativeAppleGFX: INCBIN "gfx/battle_anims/creative_apple.2bpp.lz"
 AnimObjGigatonHammerGFX: INCBIN "gfx/battle_anims/gigaton_hammer.2bpp.lz"
+AnimObjGigatonHammerSwingGFX: INCBIN "gfx/battle_anims/gigaton_hammer_swing.2bpp.lz"
 AnimObjInfestationBugGFX: INCBIN "gfx/battle_anims/infestation_bug.2bpp.lz"
 AnimObjAcidBubbleGFX: INCBIN "gfx/battle_anims/acid_bubble.2bpp.lz"
 AnimObjSpikeShieldGFX: INCBIN "gfx/battle_anims/spikeshield.2bpp.lz"

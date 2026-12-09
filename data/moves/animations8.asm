@@ -154,35 +154,42 @@ BattleAnim_FoulPlay_Creative:
 	anim_ret
 
 BattleAnim_GigaHammer_Creative:
-; The user's body takes on a steel sheen, a giant mallet sinks into view over
-; the foe, winds up and slams down; dust and shards spray from the impact.
-	anim_4gfx ANIM_GFX_REFLECT, ANIM_GFX_GIGATON_HAMMER, ANIM_GFX_ROCKS, ANIM_GFX_SMOKE_PUFF
+; The user's body takes on a steel sheen and a giant steel-headed mallet rises
+; upright beside the foe. It leans back to wind up, swings over and smashes
+; down onto the foe, bouncing once as dust and shards spray from the impact.
+	anim_3gfx ANIM_GFX_GIGATON_HAMMER, ANIM_GFX_GIGATON_HAMMER_SWING, ANIM_GFX_REFLECT
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_METALLIC
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_GIGATON_STEEL
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_GIGATON_WOOD
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GRAY
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_HARDEN, 58, 84, $0
 	anim_wait 12
 	anim_sound 0, 1, SFX_SWORDS_DANCE
-	anim_obj ANIM_OBJ_GIGATON_HAMMER, 136, 56, $20
+	anim_obj ANIM_OBJ_GIGATON_HAMMER, 136, 56, $0
 	anim_wait 16
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
-	anim_wait 12
+	anim_wait 4
+; The shine is over and the hammer is holding still, so swap the shine's tiles
+; for the debris now; loading them at the impact would stall the smash.
+	anim_4gfx ANIM_GFX_GIGATON_HAMMER, ANIM_GFX_GIGATON_HAMMER_SWING, ANIM_GFX_ROCKS, ANIM_GFX_SMOKE_PUFF
+	anim_wait 4
 	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_wait 8
+	anim_wait 11
 	anim_sound 0, 1, SFX_EGG_BOMB
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $2, $2
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $28, $4, $0
-	anim_obj ANIM_OBJ_IMPACT_SMOKE, 116, 64, $28
-	anim_obj ANIM_OBJ_IMPACT_SMOKE, 156, 64, $38
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $28
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $e8
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $5c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $9c
+	anim_obj ANIM_OBJ_IMPACT_SMOKE, 116, 72, $28
+	anim_obj ANIM_OBJ_IMPACT_SMOKE, 156, 72, $38
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 68, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 68, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 68, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 68, $9c
 	anim_wait 6
 	anim_sound 0, 1, SFX_STRENGTH
-	anim_obj ANIM_OBJ_IMPACT_SMOKE, 120, 60, $2c
-	anim_obj ANIM_OBJ_IMPACT_SMOKE, 152, 60, $34
+	anim_obj ANIM_OBJ_IMPACT_SMOKE, 120, 68, $2c
+	anim_obj ANIM_OBJ_IMPACT_SMOKE, 152, 68, $34
 	anim_wait 30
 	anim_ret
 

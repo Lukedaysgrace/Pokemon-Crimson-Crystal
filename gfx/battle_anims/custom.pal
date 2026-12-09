@@ -348,3 +348,7 @@ INCLUDE "gfx/battle_anims/battle_anims.pal"
 	RGB 31,31,31, 27,20,31, 18,8,27, 0,0,0
 ; Poltergeist shadow and portal: solid black.
 	RGB 31,31,31, 0,0,0, 0,0,0, 0,0,0
+; Gigaton Hammer head: bright steel, blue-gray steel, near-black outline.
+	RGB 31,31,31, 26,27,29, 12,13,17, 1,1,3
+; Gigaton Hammer handle: tan wood, dark red-brown grain and grip, outline.
+	RGB 31,31,31, 28,20,10, 17,8,4, 1,1,3
