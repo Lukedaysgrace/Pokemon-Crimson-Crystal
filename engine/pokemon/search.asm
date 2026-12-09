@@ -109,9 +109,13 @@ CheckOwnMonAnywhere:
 .boxmon
 	push de
 	push bc
-	farcall GetStorageBoxSpecies ; hl = species index (0 if empty)
+	farcall GetStorageBoxSpecies ; hl = species index (0 if empty), a = flags
 	pop bc
 	pop de
+	; An Egg doesn't count as its species: the original game's box species
+	; list held EGG for them (Bad Eggs are reported as Eggs too).
+	bit SAVEMON_IS_EGG_F, a
+	jr nz, .loopboxmon
 	ld a, l
 	cp e
 	jr nz, .loopboxmon

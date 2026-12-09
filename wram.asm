@@ -1151,6 +1151,9 @@ wBillsPC_QuickFrames:: db
 
 wBillsPC_ApplyThemePals:: db ; nonzero: BillsPC_LoadPalettes also rewrites the mon pals
 wBillsPC_BGColor0:: dw ; theme background colour, for the LCD code (BG 3 colour 0)
+; Icon palettes built by PCIconLoop, published to the HBlank list only once
+; the matching tiles are in VRAM (BillsPC_CommitIconPals).
+wBillsPC_StagedPals:: ds MONS_PER_BOX * 2 * 2
 wBillsPCDataEnd::
 
 NEXTU ; c800
