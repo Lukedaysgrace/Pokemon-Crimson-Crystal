@@ -175,7 +175,7 @@ CeladonCityResetGlassesEncounter:
 	disappear CELADONCITY_CHOICE_SPECS
 	disappear CELADONCITY_OFFICER
 	moveobject CELADONCITY_CHOICE_SPECS, 34, 10
-	return
+	end ; subroutine: `return` would stop the OBJECTS callback that calls it
 
 CeladonBurglarApproachMovement:
 	big_step LEFT

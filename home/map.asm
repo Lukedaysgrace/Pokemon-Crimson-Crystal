@@ -999,19 +999,8 @@ RunMapCallback::
 
 ExecuteCallbackScript::
 ; Do map callback de and return to script bank b.
-	farcall CallCallback
-	ld a, [wScriptMode]
-	push af
-	ld hl, wScriptFlags
-	ld a, [hl]
-	push af
-	set 1, [hl]
-	farcall EnableScriptMode
-	farcall ScriptEvents
-	pop af
-	ld [wScriptFlags], a
-	pop af
-	ld [wScriptMode], a
+; (Body lives in a ROMX section; see engine/overworld/callback_script.asm.)
+	farcall _ExecuteCallbackScript
 	ret
 
 MapTextbox::

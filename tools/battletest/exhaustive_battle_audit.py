@@ -63,6 +63,10 @@ def mirror(test):
 def semantic_tests():
     tests = []
     for move in move_records():
+        # Retired IDs are 0-PP placeholders kept only for old saves (see
+        # move_sweep.py / interaction_sweep.py); they can't be selected.
+        if move['name'].startswith('RETIRED_'):
+            continue
         test = _configure(move['effect'], move['name'], move['power'])
         # A neutral Mew permits every attacking type to connect. Individual
         # effects above retain their explicitly prepared target species.

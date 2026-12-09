@@ -300,7 +300,8 @@ CeladonGameCornerPoster1Text:
 
 CeladonGameCornerSwitchText:
 	text "Hey! A switch"
-	line "behind the poster!?"
+	line "behind the"
+	cont "poster!?"
 
 	para "Let's push it!"
 	done
