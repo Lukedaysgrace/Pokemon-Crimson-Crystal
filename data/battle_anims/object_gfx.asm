@@ -114,7 +114,7 @@ AnimObjGFX:
 	anim_obj_gfx 24, AnimObjSwirlGFXSourApple
 
 	anim_obj_gfx 28, AnimObjCreativeAppleGFX
-	anim_obj_gfx 14, AnimObjGigatonHammerGFX
+	anim_obj_gfx 8, AnimObjGigatonHammerGFX
 	anim_obj_gfx 8, AnimObjInfestationBugGFX
 	anim_obj_gfx 10, AnimObjAcidBubbleGFX
 	anim_obj_gfx 12, AnimObjBerryGFX
@@ -127,4 +127,5 @@ AnimObjGFX:
 	anim_obj_gfx 4, AnimObjCoral_WIND_BG
 	anim_obj_gfx 6, AnimObjCoral_STARS
 	anim_obj_gfx 9, AnimObjCoral_HIT_2
-	anim_obj_gfx 36, AnimObjGigatonHammerSwingGFX
+	anim_obj_gfx 43, AnimObjGigatonHammerSwingGFX
+	anim_obj_gfx 4, AnimObjRocksGFX ; just the first rock, for the Gigaton Hammer debris
