@@ -221,6 +221,7 @@ Script_Cut:
 	callasm GetPartyNick
 	writetext Text_UsedCut
 	reloadmappart
+	farscall FollowerFieldMoveScript
 	callasm CutDownTreeOrGrass
 	closetext
 	end
@@ -444,6 +445,8 @@ UsedSurfScript:
 
 	callasm .empty_fn ; empty function
 
+	farscall FollowerSurfScript
+
 	readmem wBuffer2
 	writevar VAR_MOVEMENT
 
@@ -565,6 +568,7 @@ TrySurfOW::
 	bit BIKEFLAGS_ALWAYS_ON_BIKE_F, [hl]
 	jr nz, .quit
 
+	farcall FollowerChooseSurfUser
 	call GetSurfType
 	ld [wBuffer2], a
 	call GetPartyNick
@@ -684,6 +688,7 @@ FlyFunction:
 
 FlyWarpScript:
 	reloadmappart
+	farscall FollowerFlyDepartureScript
 	callasm HideSprites
 	special UpdateTimePals
 	callasm FlyFromAnim
@@ -695,6 +700,7 @@ FlyWarpScript:
 	callasm FlyToAnim
 	special WaitSFX
 	callasm .ReturnFromFly
+	farscall FollowerArrivalScript
 	end
 
 .ReturnFromFly:
@@ -775,6 +781,7 @@ Script_UsedWaterfall:
 	writetext .Text_UsedWaterfall
 	waitbutton
 	closetext
+	farscall FollowerFieldMoveScript
 	playsound SFX_BUBBLEBEAM
 .loop
 	applymovement PLAYER, .WaterfallStep
@@ -957,6 +964,7 @@ dig_incave:
 .UsedDigOrEscapeRopeScript:
 	waitbutton
 	closetext
+	farscall FollowerDigDepartureScript
 	playsound SFX_WARP_TO
 	applymovement PLAYER, .DigOut
 	farscall Script_AbortBugContest
@@ -965,6 +973,7 @@ dig_incave:
 	newloadmap MAPSETUP_DOOR
 	playsound SFX_WARP_FROM
 	applymovement PLAYER, .DigReturn
+	farscall FollowerArrivalScript
 	end
 
 .DigOut:
@@ -1044,6 +1053,7 @@ TeleportFunction:
 	pause 60
 	reloadmappart
 	closetext
+	farscall FollowerDigDepartureScript
 	playsound SFX_WARP_TO
 	applymovement PLAYER, .TeleportFrom
 	farscall Script_AbortBugContest
@@ -1052,6 +1062,7 @@ TeleportFunction:
 	newloadmap MAPSETUP_TELEPORT
 	playsound SFX_WARP_FROM
 	applymovement PLAYER, .TeleportTo
+	farscall FollowerArrivalScript
 	end
 
 .TeleportFrom:
@@ -1280,6 +1291,7 @@ Script_UsedWhirlpool:
 	callasm GetPartyNick
 	writetext Text_UsedWhirlpool
 	reloadmappart
+	farscall FollowerFieldMoveScript
 	callasm DisappearWhirlpool
 	closetext
 	end
@@ -1383,6 +1395,7 @@ HeadbuttScript:
 	writetext UnknownText_0xce9d
 
 	reloadmappart
+	farscall FollowerFieldMoveScript
 	callasm ShakeHeadbuttTree
 
 	callasm TreeMonEncounter
@@ -1480,6 +1493,7 @@ RockSmashScript:
 	callasm GetPartyNick
 	writetext UnknownText_0xcf58
 	closetext
+	farscall FollowerFieldMoveScript
 	special WaitSFX
 	playsound SFX_STRENGTH
 	earthquake 84
@@ -1859,12 +1873,14 @@ Script_GetOnBike:
 	writetext GotOnTheBikeText
 	waitbutton
 	closetext
+	farscall FollowerGetOnBikeScript
 	special ReplacePlayerSprite
 	end
 
 Script_GetOnBike_Register:
 	loadvar VAR_MOVEMENT, PLAYER_BIKE
 	closetext
+	farscall FollowerGetOnBikeScript
 	special ReplacePlayerSprite
 	end
 
@@ -1883,6 +1899,7 @@ FinishGettingOffBike:
 	closetext
 	special ReplacePlayerSprite
 	special PlayMapMusic
+	farscall FollowerGetOffBikeScript
 	end
 
 Script_GetOffBike_Register:

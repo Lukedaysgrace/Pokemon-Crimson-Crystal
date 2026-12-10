@@ -223,3 +223,34 @@ ENDM
 jump_in_place: MACRO
 	db movement_jump_in_place
 ENDM
+
+; party follower reactions (Crystal Clear movement bytes $66-$6B)
+	enum movement_follower_wobble ; $5b
+follower_wobble: MACRO
+	db movement_follower_wobble
+ENDM
+
+	enum movement_follower_hop_left ; $5c
+follower_hop_left: MACRO
+	db movement_follower_hop_left
+ENDM
+
+	enum movement_follower_hop_right ; $5d
+follower_hop_right: MACRO
+	db movement_follower_hop_right
+ENDM
+
+	enum movement_follower_hop ; $5e
+follower_hop: MACRO
+	db movement_follower_hop
+ENDM
+
+	enum movement_follower_look_around ; $5f
+follower_look_around: MACRO
+	db movement_follower_look_around
+ENDM
+
+	enum movement_follower_glance ; $60
+follower_glance: MACRO
+	db movement_follower_glance
+ENDM

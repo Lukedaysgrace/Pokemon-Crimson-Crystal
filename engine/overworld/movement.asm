@@ -91,6 +91,12 @@ MovementPointers:
 	dw Movement_return_dig            ; 58
 	dw Movement_skyfall_top           ; 59
 	dw Movement_jump_in_place         ; 5a
+	dw Movement_follower_wobble       ; 5b
+	dw Movement_follower_hop_left     ; 5c
+	dw Movement_follower_hop_right    ; 5d
+	dw Movement_follower_hop          ; 5e
+	dw Movement_follower_look_around  ; 5f
+	dw Movement_follower_glance       ; 60
 
 Movement_teleport_from:
 	ld hl, OBJECT_STEP_TYPE
@@ -783,6 +789,22 @@ JumpStep:
 	ld [hl], STEP_TYPE_PLAYER_JUMP
 	ret
 
+FollowerJumpStep::
+; Crystal Clear 01:6183 - a = speed << 2 | direction; jump two tiles with
+; STEP_TYPE_FOLLOWER_JUMP (party follower catching up over a ledge)
+	call InitStep
+	ld hl, OBJECT_1F
+	add hl, bc
+	ld [hl], $0
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	res OVERHEAD_F, [hl]
+	call SpawnShadow
+	ld hl, OBJECT_STEP_TYPE
+	add hl, bc
+	ld [hl], STEP_TYPE_FOLLOWER_JUMP
+	ret
+
 ; NPC-only stationary jump, adapted from Fellowship of the ROMs e805dedc.
 Movement_jump_in_place:
 	ld hl, OBJECT_FLAGS2
@@ -802,4 +824,31 @@ Movement_jump_in_place:
 	ld hl, OBJECT_STEP_TYPE
 	add hl, bc
 	ld [hl], STEP_TYPE_NPC_JUMP_IN_PLACE
+	ret
+
+; Party follower reactions (Crystal Clear 01:5E07-01:5E31).
+Movement_follower_wobble:
+	xor a ; FOLLOWER_REACTION_WOBBLE
+	jr Movement_follower_reaction
+
+Movement_follower_hop_left:
+	ld a, FOLLOWER_REACTION_HOP_LEFT
+	jr Movement_follower_reaction
+
+Movement_follower_hop_right:
+	ld a, FOLLOWER_REACTION_HOP_RIGHT
+	jr Movement_follower_reaction
+
+Movement_follower_hop:
+	ld a, FOLLOWER_REACTION_HOP
+	jr Movement_follower_reaction
+
+Movement_follower_look_around:
+	ld a, FOLLOWER_REACTION_LOOK_AROUND
+	jr Movement_follower_reaction
+
+Movement_follower_glance:
+	ld a, FOLLOWER_REACTION_GLANCE
+Movement_follower_reaction:
+	farcall_a FollowerStartReaction
 	ret

@@ -114,6 +114,7 @@ GetPlayerSprite:
 INCLUDE "data/sprites/player_sprites.asm"
 
 AddMapSprites:
+	farcall FollowerReserveSprite
 	; Select the saved contest roster before reserving space for its graphics.
 	farcall FishingContestSetMapSprites
 	ld a, [wMapGroup]
@@ -218,6 +219,8 @@ SafeGetSprite:
 	ret
 
 GetSprite:
+	cp SPRITE_FOLLOWER
+	jr z, .follower
 	call GetMonSprite
 	ret c
 	call GetIndigoPlayerSprite
@@ -243,6 +246,10 @@ GetSprite:
 	; load the sprite type into l
 	ld l, [hl]
 	ld h, a
+	ret
+
+.follower
+	farcall GetFollowerSprite
 	ret
 
 GetNPCSpriteData:

@@ -99,6 +99,10 @@ MapSetupCommands:
 	dba _SetCurrentWeather ; 2e
 	dba UpdateSavedMapObjects ; 2f
 	dba OceanMapBlocks ; 30
+	dba FollowerMapSetupPlace ; 31
+	dba FollowerMapSetupFinish ; 32
+	dba FollowerMapSetupContinue ; 33
+	dba FollowerMapSetupReload ; 34
 
 DontScrollText:
 	xor a

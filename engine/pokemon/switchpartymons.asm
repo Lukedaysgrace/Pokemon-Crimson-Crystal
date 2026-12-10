@@ -13,6 +13,11 @@ _SwitchPartyMons:
 	call .ClearSprite
 	ld a, [wBuffer2]
 	call .ClearSprite
+	ld a, [wBuffer3]
+	ld b, a
+	ld a, [wBuffer2]
+	ld c, a
+	farcall FollowerSwapPartyMons
 .skip
 	ret
 
