@@ -440,11 +440,14 @@ BattleAnimOAMData:
 	dbbw $00, 16, .OAMData_DIRE_CLAW_DRAW_7 ; BATTLEANIMOAMSET_DIRE_CLAW_DRAW_7
 	dbbw $00, 10, .OAMData_APPLE_SMALL ; BATTLEANIMOAMSET_APPLE_SMALL
 	dbbw $0a, 18, .OAMData_APPLE_LARGE ; BATTLEANIMOAMSET_APPLE_LARGE
-	dbbw $00, 19, .OAMData_GIGATON_HAMMER_UP ; BATTLEANIMOAMSET_GIGATON_HAMMER_UP
-	dbbw $00, 25, .OAMData_GIGATON_HAMMER_BACK ; BATTLEANIMOAMSET_GIGATON_HAMMER_BACK
-	dbbw $00, 25, .OAMData_GIGATON_HAMMER_SWING ; BATTLEANIMOAMSET_GIGATON_HAMMER_SWING
-	dbbw $00, 19, .OAMData_GIGATON_HAMMER_SMASH ; BATTLEANIMOAMSET_GIGATON_HAMMER_SMASH
-	dbbw $00, 19, .OAMData_GIGATON_HAMMER_SMASH_BOUNCE ; BATTLEANIMOAMSET_GIGATON_HAMMER_SMASH_BOUNCE
+	dbbw $00, 16, .OAMData_GIGATON_HAMMER_UP ; BATTLEANIMOAMSET_GIGATON_HAMMER_UP
+	dbbw $00, 20, .OAMData_GIGATON_HAMMER_BACK ; BATTLEANIMOAMSET_GIGATON_HAMMER_BACK
+	dbbw $00, 20, .OAMData_GIGATON_HAMMER_SWING ; BATTLEANIMOAMSET_GIGATON_HAMMER_SWING
+	dbbw $00, 16, .OAMData_GIGATON_HAMMER_SMASH ; BATTLEANIMOAMSET_GIGATON_HAMMER_SMASH
+	dbbw $00, 16, .OAMData_GIGATON_HAMMER_SMASH_BOUNCE ; BATTLEANIMOAMSET_GIGATON_HAMMER_SMASH_BOUNCE
+	dbbw $00, 19, .OAMData_GIGATON_HAMMER_S22 ; BATTLEANIMOAMSET_GIGATON_HAMMER_S22
+	dbbw $00, 19, .OAMData_GIGATON_HAMMER_BACK22 ; BATTLEANIMOAMSET_GIGATON_HAMMER_BACK22
+	dbbw $00, 16, .OAMData_GIGATON_HAMMER_SMASH_HIGH ; BATTLEANIMOAMSET_GIGATON_HAMMER_SMASH_HIGH
 	dbbw $00, 4, .OAMData_INFESTATION_BUG_1 ; BATTLEANIMOAMSET_INFESTATION_BUG_1
 	dbbw $04, 4, .OAMData_INFESTATION_BUG_2 ; BATTLEANIMOAMSET_INFESTATION_BUG_2
 	dbbw $00, 1, .OAMData_ACID_BUBBLE_1x1 ; BATTLEANIMOAMSET_ACID_BUBBLE_SMALL
@@ -3132,117 +3135,155 @@ BattleAnimOAMData:
 ; on the next palette (BATTLEANIM_OAM_NEXT_PAL). The smash pose only uses
 ; gigaton_hammer.png; the other poses also use gigaton_hammer_swing.png.
 .OAMData_GIGATON_HAMMER_UP:
-	dsprite 0, -36, 0, -64, $0e, $0
-	dsprite 0, -36, 0, -56, $0f, $0
-	dsprite 0, -36, 0, -48, $0f, $0
-	dsprite 0, -36, 0, -40, $10, $0
-	dsprite 0, -36, 0, -32, $11, $0
-	dsprite 0, -28, 0, -64, $12, $0
-	dsprite 0, -28, 0, -56, $13, $0
-	dsprite 0, -28, 0, -48, $0b, $0
-	dsprite 0, -28, 0, -40, $0b, $0
-	dsprite 0, -28, 0, -32, $12, X_FLIP
-	dsprite 0, -20, 0, -64, $14, $0
-	dsprite 0, -20, 0, -56, $15, $0
-	dsprite 0, -20, 0, -48, $16, $0
-	dsprite 0, -20, 0, -40, $16, $0
-	dsprite 0, -20, 0, -32, $14, X_FLIP
-	dsprite 0, -12, 0, -48, $17, $0
-	dsprite 0, -4, 0, -48, $18, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, 4, 0, -48, $19, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, 12, 0, -48, $1a, BATTLEANIM_OAM_NEXT_PAL
+	dsprite 0, -32, 0, -60, $08, $0
+	dsprite 0, -32, 0, -52, $09, $0
+	dsprite 0, -32, 0, -44, $09, $0
+	dsprite 0, -32, 0, -36, $08, X_FLIP
+	dsprite 0, -24, 0, -60, $0a, $0
+	dsprite 0, -24, 0, -52, $06, $0
+	dsprite 0, -24, 0, -44, $06, $0
+	dsprite 0, -24, 0, -36, $0a, X_FLIP
+	dsprite 0, -16, 0, -60, $0b, $0
+	dsprite 0, -16, 0, -52, $0c, $0
+	dsprite 0, -16, 0, -44, $0c, X_FLIP
+	dsprite 0, -16, 0, -36, $0b, X_FLIP
+	dsprite 0, -8, 0, -52, $0d, $0
+	dsprite 0, -8, 0, -44, $0d, X_FLIP
+	dsprite 0, 0, 0, -52, $0e, $0
+	dsprite 0, 0, 0, -44, $0e, X_FLIP
 .OAMData_GIGATON_HAMMER_BACK:
-	dsprite 0, -37, 0, -74, $1c, X_FLIP
-	dsprite 0, -37, 0, -66, $1b, X_FLIP
-	dsprite 0, -29, 0, -82, $20, X_FLIP
-	dsprite 0, -29, 0, -74, $1f, X_FLIP
-	dsprite 0, -29, 0, -66, $1e, X_FLIP
-	dsprite 0, -29, 0, -58, $1d, X_FLIP
-	dsprite 0, -21, 0, -98, $26, X_FLIP
-	dsprite 0, -21, 0, -90, $25, X_FLIP
-	dsprite 0, -21, 0, -82, $24, X_FLIP
-	dsprite 0, -21, 0, -74, $23, X_FLIP
-	dsprite 0, -21, 0, -66, $22, X_FLIP
-	dsprite 0, -21, 0, -58, $21, X_FLIP
-	dsprite 0, -13, 0, -98, $2a, X_FLIP
-	dsprite 0, -13, 0, -90, $29, X_FLIP
-	dsprite 0, -13, 0, -82, $0b, $0
-	dsprite 0, -13, 0, -74, $28, X_FLIP
-	dsprite 0, -13, 0, -66, $27, X_FLIP
-	dsprite 0, -5, 0, -90, $1b, Y_FLIP
-	dsprite 0, -5, 0, -82, $2f, X_FLIP
-	dsprite 0, -5, 0, -74, $2e, $0
-	dsprite 0, -5, 0, -66, $2c, X_FLIP
-	dsprite 0, -5, 0, -66, $2d, X_FLIP | BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, -5, 0, -58, $2b, X_FLIP | BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, 3, 0, -58, $31, X_FLIP | BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, 3, 0, -50, $30, X_FLIP | BATTLEANIM_OAM_NEXT_PAL
+	dsprite 0, -33, 0, -76, $11, X_FLIP
+	dsprite 0, -33, 0, -68, $10, X_FLIP
+	dsprite 0, -33, 0, -60, $0f, X_FLIP
+	dsprite 0, -25, 0, -84, $11, X_FLIP
+	dsprite 0, -25, 0, -76, $15, X_FLIP
+	dsprite 0, -25, 0, -68, $14, X_FLIP
+	dsprite 0, -25, 0, -60, $13, X_FLIP
+	dsprite 0, -25, 0, -52, $12, X_FLIP
+	dsprite 0, -17, 0, -84, $19, X_FLIP
+	dsprite 0, -17, 0, -76, $18, X_FLIP
+	dsprite 0, -17, 0, -68, $17, X_FLIP
+	dsprite 0, -17, 0, -60, $16, X_FLIP
+	dsprite 0, -9, 0, -84, $0f, Y_FLIP
+	dsprite 0, -9, 0, -76, $1d, X_FLIP
+	dsprite 0, -9, 0, -68, $1c, X_FLIP
+	dsprite 0, -9, 0, -60, $1b, X_FLIP
+	dsprite 0, -9, 0, -52, $1a, X_FLIP
+	dsprite 0, -1, 0, -76, $1f, X_FLIP
+	dsprite 0, -1, 0, -60, $1a, Y_FLIP
+	dsprite 0, -1, 0, -52, $1e, X_FLIP
 .OAMData_GIGATON_HAMMER_SWING:
-	dsprite 0, -39, 0, -30, $1b, $0
-	dsprite 0, -39, 0, -22, $1c, $0
-	dsprite 0, -31, 0, -38, $1d, $0
-	dsprite 0, -31, 0, -30, $1e, $0
-	dsprite 0, -31, 0, -22, $1f, $0
-	dsprite 0, -31, 0, -14, $20, $0
-	dsprite 0, -23, 0, -38, $21, $0
-	dsprite 0, -23, 0, -30, $22, $0
-	dsprite 0, -23, 0, -22, $23, $0
-	dsprite 0, -23, 0, -14, $24, $0
-	dsprite 0, -23, 0, -6, $25, $0
-	dsprite 0, -23, 0, 2, $26, $0
-	dsprite 0, -15, 0, -30, $27, $0
-	dsprite 0, -15, 0, -22, $28, $0
-	dsprite 0, -15, 0, -14, $0b, $0
-	dsprite 0, -15, 0, -6, $29, $0
-	dsprite 0, -15, 0, 2, $2a, $0
-	dsprite 0, -7, 0, -38, $2b, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, -7, 0, -30, $2c, $0
-	dsprite 0, -7, 0, -30, $2d, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, -7, 0, -22, $2e, $0
-	dsprite 0, -7, 0, -14, $2f, $0
-	dsprite 0, -7, 0, -6, $1b, X_FLIP | Y_FLIP
-	dsprite 0, 1, 0, -46, $30, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, 1, 0, -38, $31, BATTLEANIM_OAM_NEXT_PAL
+	dsprite 0, -35, 0, -36, $0f, $0
+	dsprite 0, -35, 0, -28, $10, $0
+	dsprite 0, -35, 0, -20, $11, $0
+	dsprite 0, -27, 0, -44, $12, $0
+	dsprite 0, -27, 0, -36, $13, $0
+	dsprite 0, -27, 0, -28, $14, $0
+	dsprite 0, -27, 0, -20, $15, $0
+	dsprite 0, -27, 0, -12, $11, $0
+	dsprite 0, -19, 0, -36, $16, $0
+	dsprite 0, -19, 0, -28, $17, $0
+	dsprite 0, -19, 0, -20, $18, $0
+	dsprite 0, -19, 0, -12, $19, $0
+	dsprite 0, -11, 0, -44, $1a, $0
+	dsprite 0, -11, 0, -36, $1b, $0
+	dsprite 0, -11, 0, -28, $1c, $0
+	dsprite 0, -11, 0, -20, $1d, $0
+	dsprite 0, -11, 0, -12, $0f, X_FLIP | Y_FLIP
+	dsprite 0, -3, 0, -44, $1e, $0
+	dsprite 0, -3, 0, -36, $1a, X_FLIP | Y_FLIP
+	dsprite 0, -3, 0, -20, $1f, $0
 .OAMData_GIGATON_HAMMER_SMASH:
-	dsprite 0, -25, 0, -12, $00, $0
-	dsprite 0, -25, 0, -4, $01, $0
-	dsprite 0, -25, 0, 4, $02, $0
-	dsprite 0, -17, 0, -12, $03, $0
-	dsprite 0, -17, 0, -4, $04, $0
-	dsprite 0, -17, 0, 4, $05, $0
-	dsprite 0, -9, 0, -44, $06, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, -9, 0, -36, $07, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, -9, 0, -28, $08, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, -9, 0, -20, $09, $0
-	dsprite 0, -9, 0, -12, $0a, $0
-	dsprite 0, -9, 0, -4, $0b, $0
-	dsprite 0, -9, 0, 4, $05, $0
-	dsprite 0, -1, 0, -12, $0a, $0
-	dsprite 0, -1, 0, -4, $0b, $0
-	dsprite 0, -1, 0, 4, $0c, $0
-	dsprite 0, 7, 0, -12, $00, Y_FLIP
-	dsprite 0, 7, 0, -4, $01, Y_FLIP
-	dsprite 0, 7, 0, 4, $0d, $0
+	dsprite 0, -18, 0, -18, $00, $0
+	dsprite 0, -18, 0, -10, $01, $0
+	dsprite 0, -18, 0, -2, $02, $0
+	dsprite 0, -10, 0, -34, $03, $0
+	dsprite 0, -10, 0, -26, $04, $0
+	dsprite 0, -10, 0, -18, $05, $0
+	dsprite 0, -10, 0, -10, $06, $0
+	dsprite 0, -10, 0, -2, $07, $0
+	dsprite 0, -2, 0, -34, $03, Y_FLIP
+	dsprite 0, -2, 0, -26, $04, Y_FLIP
+	dsprite 0, -2, 0, -18, $05, Y_FLIP
+	dsprite 0, -2, 0, -10, $06, $0
+	dsprite 0, -2, 0, -2, $07, $0
+	dsprite 0, 6, 0, -18, $00, Y_FLIP
+	dsprite 0, 6, 0, -10, $01, Y_FLIP
+	dsprite 0, 6, 0, -2, $02, Y_FLIP
 .OAMData_GIGATON_HAMMER_SMASH_BOUNCE:
-	dsprite 0, -27, 0, -12, $00, $0
-	dsprite 0, -27, 0, -4, $01, $0
-	dsprite 0, -27, 0, 4, $02, $0
-	dsprite 0, -19, 0, -12, $03, $0
-	dsprite 0, -19, 0, -4, $04, $0
-	dsprite 0, -19, 0, 4, $05, $0
-	dsprite 0, -11, 0, -44, $06, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, -11, 0, -36, $07, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, -11, 0, -28, $08, BATTLEANIM_OAM_NEXT_PAL
-	dsprite 0, -11, 0, -20, $09, $0
-	dsprite 0, -11, 0, -12, $0a, $0
-	dsprite 0, -11, 0, -4, $0b, $0
-	dsprite 0, -11, 0, 4, $05, $0
-	dsprite 0, -3, 0, -12, $0a, $0
-	dsprite 0, -3, 0, -4, $0b, $0
-	dsprite 0, -3, 0, 4, $0c, $0
-	dsprite 0, 5, 0, -12, $00, Y_FLIP
-	dsprite 0, 5, 0, -4, $01, Y_FLIP
-	dsprite 0, 5, 0, 4, $0d, $0
+	dsprite 0, -20, 0, -18, $00, $0
+	dsprite 0, -20, 0, -10, $01, $0
+	dsprite 0, -20, 0, -2, $02, $0
+	dsprite 0, -12, 0, -34, $03, $0
+	dsprite 0, -12, 0, -26, $04, $0
+	dsprite 0, -12, 0, -18, $05, $0
+	dsprite 0, -12, 0, -10, $06, $0
+	dsprite 0, -12, 0, -2, $07, $0
+	dsprite 0, -4, 0, -34, $03, Y_FLIP
+	dsprite 0, -4, 0, -26, $04, Y_FLIP
+	dsprite 0, -4, 0, -18, $05, Y_FLIP
+	dsprite 0, -4, 0, -10, $06, $0
+	dsprite 0, -4, 0, -2, $07, $0
+	dsprite 0, 4, 0, -18, $00, Y_FLIP
+	dsprite 0, 4, 0, -10, $01, Y_FLIP
+	dsprite 0, 4, 0, -2, $02, Y_FLIP
+.OAMData_GIGATON_HAMMER_S22:
+	dsprite 0, -37, 0, -50, $20, $0
+	dsprite 0, -37, 0, -42, $21, $0
+	dsprite 0, -37, 0, -34, $22, $0
+	dsprite 0, -29, 0, -50, $23, $0
+	dsprite 0, -29, 0, -42, $24, $0
+	dsprite 0, -29, 0, -34, $25, $0
+	dsprite 0, -29, 0, -26, $26, $0
+	dsprite 0, -29, 0, -18, $27, $0
+	dsprite 0, -21, 0, -50, $28, $0
+	dsprite 0, -21, 0, -42, $29, $0
+	dsprite 0, -21, 0, -34, $2a, $0
+	dsprite 0, -21, 0, -26, $2b, $0
+	dsprite 0, -21, 0, -18, $2c, $0
+	dsprite 0, -13, 0, -42, $2d, $0
+	dsprite 0, -13, 0, -34, $2e, $0
+	dsprite 0, -13, 0, -26, $2f, $0
+	dsprite 0, -5, 0, -50, $30, $0
+	dsprite 0, -5, 0, -42, $31, $0
+	dsprite 0, 3, 0, -42, $32, $0
+.OAMData_GIGATON_HAMMER_BACK22:
+	dsprite 0, -37, 0, -62, $22, X_FLIP
+	dsprite 0, -37, 0, -54, $21, X_FLIP
+	dsprite 0, -37, 0, -46, $20, X_FLIP
+	dsprite 0, -29, 0, -78, $27, X_FLIP
+	dsprite 0, -29, 0, -70, $26, X_FLIP
+	dsprite 0, -29, 0, -62, $25, X_FLIP
+	dsprite 0, -29, 0, -54, $24, X_FLIP
+	dsprite 0, -29, 0, -46, $23, X_FLIP
+	dsprite 0, -21, 0, -78, $2c, X_FLIP
+	dsprite 0, -21, 0, -70, $2b, X_FLIP
+	dsprite 0, -21, 0, -62, $2a, X_FLIP
+	dsprite 0, -21, 0, -54, $29, X_FLIP
+	dsprite 0, -21, 0, -46, $28, X_FLIP
+	dsprite 0, -13, 0, -70, $2f, X_FLIP
+	dsprite 0, -13, 0, -62, $2e, X_FLIP
+	dsprite 0, -13, 0, -54, $2d, X_FLIP
+	dsprite 0, -5, 0, -54, $31, X_FLIP
+	dsprite 0, -5, 0, -46, $30, X_FLIP
+	dsprite 0, 3, 0, -54, $32, X_FLIP
+.OAMData_GIGATON_HAMMER_SMASH_HIGH:
+	dsprite 0, -28, 0, -18, $00, $0
+	dsprite 0, -28, 0, -10, $01, $0
+	dsprite 0, -28, 0, -2, $02, $0
+	dsprite 0, -20, 0, -34, $03, $0
+	dsprite 0, -20, 0, -26, $04, $0
+	dsprite 0, -20, 0, -18, $05, $0
+	dsprite 0, -20, 0, -10, $06, $0
+	dsprite 0, -20, 0, -2, $07, $0
+	dsprite 0, -12, 0, -34, $03, Y_FLIP
+	dsprite 0, -12, 0, -26, $04, Y_FLIP
+	dsprite 0, -12, 0, -18, $05, Y_FLIP
+	dsprite 0, -12, 0, -10, $06, $0
+	dsprite 0, -12, 0, -2, $07, $0
+	dsprite 0, -4, 0, -18, $00, Y_FLIP
+	dsprite 0, -4, 0, -10, $01, Y_FLIP
+	dsprite 0, -4, 0, -2, $02, Y_FLIP
 .OAMData_INFESTATION_BUG_1:
 	dsprite 0, -8, 0, -8, $00, $0
 	dsprite 0, -8, 0, 0, $01, $0

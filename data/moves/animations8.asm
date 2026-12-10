@@ -154,10 +154,10 @@ BattleAnim_FoulPlay_Creative:
 	anim_ret
 
 BattleAnim_GigaHammer_Creative:
-; The user's body takes on a steel sheen and a giant steel-headed mallet rises
-; upright beside the foe. It leans back to wind up, swings over and smashes
-; down onto the foe, bouncing once as dust and shards spray from the impact.
-	anim_3gfx ANIM_GFX_GIGATON_HAMMER, ANIM_GFX_GIGATON_HAMMER_SWING, ANIM_GFX_REFLECT
+; The user's body takes on a steel sheen and a giant steel sledgehammer appears
+; high beside the foe. It hangs there for a second, leans back to wind up, then
+; swings over and smashes down onto the foe.
+	anim_1gfx ANIM_GFX_REFLECT
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_METALLIC
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_GIGATON_STEEL
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_GIGATON_WOOD
@@ -165,32 +165,41 @@ BattleAnim_GigaHammer_Creative:
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_HARDEN, 58, 84, $0
-	anim_wait 12
+	anim_wait 28
+; The shine is done. Every hammer pose together needs most of the tile space,
+; so the hammer's graphics are loaded on their own (debris comes at the impact).
+	anim_2gfx ANIM_GFX_GIGATON_HAMMER, ANIM_GFX_GIGATON_HAMMER_SWING
 	anim_sound 0, 1, SFX_SWORDS_DANCE
 	anim_obj ANIM_OBJ_GIGATON_HAMMER, 136, 56, $0
 	anim_wait 16
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
-	anim_wait 4
-; The shine is over and the hammer is holding still, so swap the shine's tiles
-; for the debris now; loading them at the impact would stall the smash.
-	anim_4gfx ANIM_GFX_GIGATON_HAMMER, ANIM_GFX_GIGATON_HAMMER_SWING, ANIM_GFX_ROCKS, ANIM_GFX_SMOKE_PUFF
-	anim_wait 4
+	anim_wait 62
 	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_wait 11
+	anim_wait 9
+; IMPACT: the boom starts as the hammer lands and is left to ring out.
 	anim_sound 0, 1, SFX_EGG_BOMB
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $2, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $28, $4, $0
-	anim_obj ANIM_OBJ_IMPACT_SMOKE, 116, 72, $28
-	anim_obj ANIM_OBJ_IMPACT_SMOKE, 156, 72, $38
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 68, $28
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 68, $e8
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 68, $5c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 68, $9c
+	anim_wait 1
+; Hit-stop: loading the impact star's graphics holds the frame for a moment
+; (the smash pose only uses the first hammer tiles, which stay put).
+	anim_4gfx ANIM_GFX_GIGATON_HAMMER, ANIM_GFX_GIGATON_ROCKS, ANIM_GFX_SMOKE_PUFF, ANIM_GFX_HIT
+	anim_obj ANIM_OBJ_GIGATON_IMPACT_STAR, 129, 66, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $14, $6, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $3, $0
 	anim_wait 6
-	anim_sound 0, 1, SFX_STRENGTH
-	anim_obj ANIM_OBJ_IMPACT_SMOKE, 120, 68, $2c
-	anim_obj ANIM_OBJ_IMPACT_SMOKE, 152, 68, $34
-	anim_wait 30
+; debris once the star is gone (keeps the sprite count down)
+	anim_obj ANIM_OBJ_GIGATON_ROCK_SMASH, 129, 70, $28
+	anim_obj ANIM_OBJ_GIGATON_ROCK_SMASH, 129, 70, $e8
+	anim_obj ANIM_OBJ_GIGATON_ROCK_SMASH, 129, 70, $5c
+	anim_obj ANIM_OBJ_GIGATON_ROCK_SMASH, 129, 70, $9c
+	anim_obj ANIM_OBJ_IMPACT_SMOKE, 107, 74, $28
+	anim_obj ANIM_OBJ_IMPACT_SMOKE, 153, 74, $38
+	anim_wait 14
+; aftershock: the ground keeps trembling while the boom rings out
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $2, $0
+	anim_obj ANIM_OBJ_IMPACT_SMOKE, 113, 70, $2c
+	anim_obj ANIM_OBJ_IMPACT_SMOKE, 147, 70, $34
+	anim_wait 34
 	anim_ret
 
 BattleAnim_GravApple_Creative:
