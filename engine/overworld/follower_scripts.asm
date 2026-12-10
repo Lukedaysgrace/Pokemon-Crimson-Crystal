@@ -56,6 +56,13 @@ FollowerAnimatedRecallScript::
 .done
 	end
 
+FollowerSceneRecallScript::
+; a cutscene is about to walk the player around (see FollowerSceneCheckMovement):
+; animated recall, or a plain one if the follower is hidden under the player
+	callasm FollowerVisibleToScriptVar
+	iftrue FollowerAnimatedRecallScript
+	sjump FollowerRecallScript
+
 FollowerMoveUnderPlayerScript::
 ; 7D:465A - the follower steps (or hops) onto the player's tile.
 ; Set wFollowerPartyIndex to 0 (slow), 1 (normal) or 2 (fast) first.

@@ -1,28 +1,22 @@
 LoadShucksObjectPalette::
-; Shucks' hostesses wear the hair and outfit colours of their battle pics.
-; Use the standard skin tone from gfx/overworld/npc_sprites.pal in all three.
-; The tree and rock slots hold Nami and Scarlet. Elektra uses the purple
+; Elektra wears the hair and outfit colours of her battle pic, with the
+; standard skin tone from gfx/overworld/npc_sprites.pal. She uses the purple
 ; slot, which the FAT_GUY dancer and a Friday COOLTRAINER_F also use.
+; Nami and Scarlet use the regular blue and red palettes, leaving the tree
+; and rock slots free for the party follower's colors.
 	ld a, [wMapGroup]
 	cp GROUP_SHUCKS
 	jr nz, LoadKarensRoomObjectPalette
 	ld a, [wMapNumber]
 	cp MAP_SHUCKS
 	jr nz, LoadKarensRoomObjectPalette
-	ld hl, ShucksHostessPalettes ; Nami, Scarlet
-	ld de, wOBPals1 palette PAL_OW_TREE
-	ld bc, 2 palettes
-	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
-	ld hl, ShucksHostessPalettes palette 2 ; Elektra
+	ld hl, ShucksElektraPalette
 	ld de, wOBPals1 palette PAL_OW_PURPLE
 	ld bc, 1 palettes
 	ld a, BANK(wOBPals1)
 	jp FarCopyWRAM
 
-ShucksHostessPalettes:
-	RGB 31,31,31, 31,19,10, 09,15,21, 00,00,00 ; Nami:    PAL_OW_TREE
-	RGB 31,31,31, 31,19,10, 22,08,08, 00,00,00 ; Scarlet: PAL_OW_ROCK
+ShucksElektraPalette:
 	RGB 31,31,31, 31,19,10, 20,01,19, 00,00,00 ; Elektra: PAL_OW_PURPLE
 
 LoadKarensRoomObjectPalette:

@@ -1531,7 +1531,7 @@ LoadMapPals:
 	farcall LoadBurnedTowerAshesPalette
 	farcall LoadRoute42ApricornTreeBackgroundPalette
 
-	farcall LoadMapRoofPalette
+	farcall FollowerLoadMapRoofPaletteAndColors ; also the follower's colors
 	ret
 
 INCLUDE "data/maps/environment_colors.asm"

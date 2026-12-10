@@ -3111,9 +3111,9 @@ wFollowerTalkLast::       db
 wFollowerTalkHappy::      db
 wFollowerStepParity::     db
 wFollowerMenuAllowed::    db
-wFollowerIdentity::       ds 5 ; species, OT ID and DVs of the follower
+wFollowerIdentity::       ds 5 ; species, fingerprint (3 bytes), party size (FollowerSnapshotParty)
 wFollowerIdentityScratch:: ds 2
-	ds 19 - 18
+wFollowerColorSlot::       db ; OBJ slot + 1 lent to the follower (0 = none), plus FOLLOWER_NO_*_F map flags
 
 ; Bug Catching Contest scoring.
 wContestBallsThisMon:: db ; Park Balls thrown at the mon you are battling now.
