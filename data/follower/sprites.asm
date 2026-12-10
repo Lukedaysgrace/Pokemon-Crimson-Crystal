@@ -1057,7 +1057,7 @@ FollowerPalettes:
 	assert @ - FollowerPalettes == NUM_POKEMON, "FollowerPalettes size"
 
 FollowerBallGFX:
-; the Poke Ball frame repeated for all six walking frames
-REPT 6
-	INCBIN "gfx/sprites/poke_ball.2bpp", 0, 4 * LEN_2BPP_TILE
-ENDR
+; Crystal Clear's recall ball (follower graphic $FC): down = ball opening with
+; light rays, up = rays closing in, left = closed ball (repeated for the
+; walking frames). The recall and release movements step through them.
+	INCBIN "gfx/sprites/follower_ball.2bpp"

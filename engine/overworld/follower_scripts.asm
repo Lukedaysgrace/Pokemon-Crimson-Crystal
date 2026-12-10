@@ -206,23 +206,25 @@ FollowerMovement_Show:
 	step_end
 
 FollowerMovement_SpinFromUp:
-; 7D:46BE
+; 7D:46BE - closed ball, rays, open ball (release)
+; 60fps: CC held each frame for one 30fps update plus the turn (4 frames)
 	turn_head LEFT
-	step_sleep 1
+	step_sleep 3
 	turn_head UP
-	step_sleep 1
+	step_sleep 3
 	turn_head DOWN
-	step_sleep 1
+	step_sleep 3
 	step_end
 
 FollowerMovement_SpinFromDown:
-; 7D:46C5
+; 7D:46C5 - open ball, rays closing, closed ball (recall)
+; 60fps: CC held each frame for one 30fps update plus the turn (4 frames)
 	turn_head DOWN
-	step_sleep 1
+	step_sleep 3
 	turn_head UP
-	step_sleep 1
+	step_sleep 3
 	turn_head LEFT
-	step_sleep 1
+	step_sleep 3
 	step_end
 
 FollowerMovement_FixFacing:
