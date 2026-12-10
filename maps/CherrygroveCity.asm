@@ -115,6 +115,10 @@ CherrygroveSilverSceneSouth:
 	moveobject CHERRYGROVECITY_SILVER, 39, 7
 CherrygroveSilverSceneNorth:
 	turnobject PLAYER, RIGHT
+	; with a party Pokemon following you, it senses him first, runs in front
+	; of you, and he kicks it out of his way before he talks
+	callasm FollowerGuardRight
+	iftrue .FollowerSensesRival
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special FadeOutMusic
 	pause 15
@@ -124,6 +128,27 @@ CherrygroveSilverSceneNorth:
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	opentext
 	writetext CherrygroveRivalText_Seen
+	sjump .RivalSpoke
+
+.FollowerSensesRival:
+	turnobject FOLLOWER, RIGHT
+	showemote EMOTE_SHOCK, FOLLOWER, 15
+	special FadeOutMusic
+	pause 15
+	applymovement FOLLOWER, wMovementBuffer
+	; he only shows up once your Pokemon is in place, already heading your way
+	appear CHERRYGROVECITY_SILVER
+	turnobject CHERRYGROVECITY_SILVER, LEFT
+	applymovement CHERRYGROVECITY_SILVER, CherrygroveCity_RivalWalksToYourMon
+	pause 10
+	playsound SFX_TACKLE
+	applymovement FOLLOWER, CherrygroveCity_RivalKicksYourMonAside
+	applymovement CHERRYGROVECITY_SILVER, CherrygroveCity_RivalStepsUpToYou
+	turnobject PLAYER, RIGHT
+	playmusic MUSIC_RIVAL_ENCOUNTER
+	opentext
+	writetext CherrygroveRivalText_SeenSo
+.RivalSpoke:
 	waitbutton
 	closetext
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
@@ -182,13 +207,22 @@ CherrygroveSilverSceneNorth:
 	closetext
 .FinishRival:
 	playsound SFX_TACKLE
+	; your follower stays put while you're shoved, then joins you out of his way
+	callasm FollowerHoldForScene
 	readvar VAR_YCOORD
 	ifequal 7, .ShoveUp
 	applymovement PLAYER, CherrygroveCity_RivalPushesYouOutOfTheWay
-	sjump .RivalLeaves
+	sjump .FollowerSteadies
 
 .ShoveUp:
 	applymovement PLAYER, CherrygroveCity_RivalShovesYouAside
+
+.FollowerSteadies:
+	callasm FollowerStepToPlayerRow
+	iffalse .ReleaseFollower
+	applymovement FOLLOWER, wMovementBuffer
+.ReleaseFollower:
+	loadmem wFollowerSuppress, 0
 
 .RivalLeaves:
 	turnobject PLAYER, LEFT
@@ -337,6 +371,24 @@ CherrygroveCity_RivalWalksToYou:
 	step LEFT
 	step_end
 
+CherrygroveCity_RivalWalksToYourMon:
+	step LEFT
+	step LEFT
+	step LEFT
+	step_end
+
+CherrygroveCity_RivalKicksYourMonAside:
+; like his shove outside ELM's LAB: knocked back over you, still facing him
+	turn_head RIGHT
+	fix_facing
+	jump_step LEFT
+	remove_fixed_facing
+	step_end
+
+CherrygroveCity_RivalStepsUpToYou:
+	step LEFT
+	step_end
+
 CherrygroveCity_RivalPushesYouOutOfTheWay:
 	big_step DOWN
 	turn_head UP
@@ -468,6 +520,28 @@ CherrygroveRivalText_Seen:
 
 	para "You got a #MON"
 	line "at the LAB."
+
+	para "What a waste."
+	line "A wimp like you."
+
+	para "<……> <……> <……>"
+
+	para "Don't you get what"
+	line "I'm saying?"
+
+	para "Well, I too, have"
+	line "a good #MON."
+
+	para "I'll show you"
+	line "what I mean!"
+	done
+
+CherrygroveRivalText_SeenSo:
+	text "<……> <……> <……>"
+
+	para "So you got a"
+	line "#MON at the"
+	cont "LAB."
 
 	para "What a waste."
 	line "A wimp like you."

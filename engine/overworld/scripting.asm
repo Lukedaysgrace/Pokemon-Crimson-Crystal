@@ -927,8 +927,8 @@ Script_applymovement:
 	ld c, a
 	ld e, 2 ; bytes of this command read so far
 ApplyMovement_CheckFollower:
-; the party follower goes in its ball first if this walks the player somewhere
-; or walks someone through the follower (see FollowerSceneCheckMovement)
+; the party follower trails the player, steps out of the way or goes in its
+; ball first (see FollowerSceneCheckMovement)
 	push bc
 	push de
 	ld a, [wScriptPos]
@@ -941,9 +941,9 @@ ApplyMovement_CheckFollower:
 	ld d, h
 	ld e, l
 	farcall FollowerSceneCheckMovement
-	pop de
+	pop hl ; l = bytes of this command read so far
 	pop bc
-	jr c, FollowerSceneRecallFirst
+	jr c, FollowerSceneRunFirst
 
 ApplyMovement:
 	push bc
@@ -977,20 +977,17 @@ SetFlagsForMovement_2:
 	farcall _SetFlagsForMovement_2
 	ret
 
-FollowerSceneRecallFirst:
-; e = bytes of the current command read so far: step back over them, so the
-; command runs again once the follower's recall script returns
+FollowerSceneRunFirst:
+; de = follower script, l = bytes of the current command read so far: step
+; back over them, so the command runs again once the script returns
 	ld a, [wScriptPos]
-	sub e
+	sub l
 	ld [wScriptPos], a
 	jr nc, .rewound
 	ld hl, wScriptPos + 1
 	dec [hl]
 .rewound
-	ld a, FOLLOWER_SUPPRESS_SCENE
-	ld [wFollowerSuppress], a
 	ld b, BANK(FollowerSceneRecallScript)
-	ld de, FollowerSceneRecallScript
 	jp ScriptCall
 
 Script_applymovementlasttalked:
@@ -1187,9 +1184,6 @@ Script_follow:
 	call GetScriptByte
 	call GetScriptObject
 	ld c, a
-	farcall FollowerSceneCheckFollow
-	ld e, 3 ; bytes of this command read so far
-	jp c, FollowerSceneRecallFirst
 	farcall StartFollow
 	ret
 
