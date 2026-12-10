@@ -31,6 +31,10 @@ DEF FOLLOWER_SURF_RESELECT     EQU $fc
 ; around (or walks another object through the follower): the follower waits
 ; in its ball and comes back out when the player gets control again
 DEF FOLLOWER_SUPPRESS_SCENE    EQU $80
+; set by a map script (FollowerHoldForScene) that moves the player and the
+; follower separately: the follower stops trailing the player until the script
+; writes 0 back
+DEF FOLLOWER_SUPPRESS_HOLD     EQU $40
 
 ; object_struct fields used by the follower (unused by other objects)
 DEF OBJECT_FOLLOWER_IDLE     EQU $22 ; frames since the leader last moved

@@ -1924,17 +1924,22 @@ FollowerPendingRelease:
 
 FollowerSceneCheckMovement::
 ; c = map object a script is about to move, b:de = its movement data.
-; Carry if the follower has to go back in its ball first: the movement walks
-; the player somewhere, or walks another object through the follower's tile.
+; Carry if something has to happen to the follower first: de = the follower
+; script to run before the movement. When the player is walked somewhere the
+; follower simply trails along (FollowerSceneKeepUp), unless the walk would
+; step back onto it, jump, or an NPC is trailing the player too: then it goes
+; in its ball until the scene is over. Nobody walks through the follower:
+; when another object's walk crosses its tile, it steps aside to a free tile
+; off that path (or, with none, waits in its ball).
 	call FollowerSceneCanRecall
 	ret nc
 	ld a, c
 	cp FOLLOWER_MAPOBJ
-	jr z, .no
+	jp z, .no
 	push bc
 	push de
 	call FollowerGetObjectStruct
-	jr c, .pop_no
+	jp c, .pop_no
 	ld hl, OBJECT_NEXT_MAP_X
 	add hl, bc
 	ld a, [hli]
@@ -1943,39 +1948,206 @@ FollowerSceneCheckMovement::
 	ld [wFollowerIdentityScratch + 1], a
 	pop hl ; movement data
 	pop bc ; b = bank, c = object
-	ld a, c
-	and a ; PLAYER
-	jr nz, .npc
-	ld a, -1 ; any step by the player counts
-	ld [wFollowerIdentityScratch], a
-	jr .scan
-.npc
 	push bc
 	push hl
 	ld a, c
 	call CheckObjectVisibility
-	jr c, .pop_no
+	jp c, .pop_no
+	ldh a, [hObjectStructIndexBuffer]
+	ld e, a
+	ld hl, OBJECT_NEXT_MAP_X
+	add hl, bc
+	ld a, [hli]
+	ld d, [hl]
+	ld h, e ; mover's object struct index
+	ld e, d
+	ld d, a ; (d, e) = mover's tile
+	ld a, h
+	pop hl
+	pop bc
+	and a ; the player's object struct
+	jp z, .player
+
+; another object: the leader the player is following can't reach the follower
+	ld b, a
+	ld a, [wObjectFollow_Follower]
+	and a
+	jr nz, .npc
+	ld a, [wObjectFollow_Leader]
+	cp b
+	jp z, .no
+.npc
+	ld a, [wScriptBank]
+	ld b, a
+	push de
+	push hl
+	call .PathHits
+	pop hl
+	pop de
+	jp nc, .no
+; try the four tiles around the follower
+	ld c, 0
+.try
+	push bc
+	push de
+	push hl
+	ld a, c
+	call .Candidate
+	jr c, .next
+	pop hl
+	pop de
+	pop bc
+	push bc
+	push de
+	push hl
+	call .PathHits
+	jr c, .next
+	pop hl
+	pop de
+	pop bc
+	ld a, c
+	add a
+	ld e, a
+	ld d, 0
+	ld hl, FollowerSidestepScripts
+	add hl, de
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	scf
+	ret
+.next
+	pop hl
+	pop de
+	pop bc
+	inc c
+	ld a, c
+	cp NUM_DIRECTIONS
+	jr nz, .try
+	jr .recall
+
+.player
+	ld a, [wScriptBank]
+	ld b, a
+	ld c, 64 ; give up on very long movements
+	ld a, [wObjectFollow_Leader]
+	and a ; not leading anyone
+	jr nz, .trail_loop
+	ld a, [wObjectFollow_Follower]
+	inc a ; an NPC trails the player: it would want the follower's tiles
+	jr nz, .any_step
+.trail_loop
+	call .GetStep
+	jr c, .no
+	jr z, .trail_loop
+	cp movement_slow_jump_step
+	jr nc, .recall ; the follower can't trail a scripted jump
+	push hl
+	ld h, d
+	ld l, e
+	call .Step
+	call .HitsFollower ; walking back onto the follower
+	jr c, .pop_recall
+	ld a, h ; the follower takes the tile the player left
+	ld [wFollowerIdentityScratch], a
+	ld a, l
+	ld [wFollowerIdentityScratch + 1], a
+	pop hl
+	jr .trail_loop
+
+.any_step
+	call .GetStep
+	jr c, .no
+	jr z, .any_step
+	jr .recall
+
+.pop_recall
+	pop hl
+.recall
+	ld a, FOLLOWER_SUPPRESS_SCENE
+	ld [wFollowerSuppress], a
+	ld de, FollowerSceneRecallScript
+	scf
+	ret
+
+.pop_no
+	pop de
+	pop bc
+.no
+	and a
+	ret
+
+.PathHits:
+; b:hl = movement of an object standing on (d, e): carry if it walks onto
+; the tile in wFollowerIdentityScratch
+	ld c, 64 ; give up on very long movements
+.path_loop
+	call .GetStep
+	ccf
+	ret nc ; end of the data
+	jr z, .path_loop
+	cp movement_slow_jump_step
+	jr c, .path_one
+	call .Step ; jumps cover two tiles
+	call .HitsFollower
+	ret c
+.path_one
+	call .Step
+	call .HitsFollower
+	ret c
+	jr .path_loop
+
+.Candidate:
+; a = direction: wFollowerIdentityScratch = the tile that way from the
+; follower. Carry if the follower can't stand there.
+	push af
+	call FollowerGetObjectStruct
+	jr c, .cand_pop_bad
 	ld hl, OBJECT_NEXT_MAP_X
 	add hl, bc
 	ld d, [hl]
 	inc hl
 	ld e, [hl]
-	pop hl
-	pop bc
-.scan
-	ld c, 64 ; give up on very long movements
-.loop
+	pop af
+	call .Step
+	ld a, d
+	ld [wFollowerIdentityScratch], a
+	ld a, e
+	ld [wFollowerIdentityScratch + 1], a
+	ldh a, [hObjectStructIndexBuffer] ; the follower itself doesn't count
+	ldh [hMapObjectIndexBuffer], a
+	push de
+	farcall IsNPCAtCoord
+	pop de
+	jr c, .cand_bad
+	call GetCoordTile
+	ld hl, FollowerPlacementCollisions
+	ld de, 1
+	call IsInArray
+	ccf
+	ret
+.cand_pop_bad
+	pop af
+.cand_bad
+	scf
+	ret
+
+.GetStep:
+; next movement byte at b:hl. Carry at the end of the data; otherwise z if it
+; doesn't move the object, nz with a = the byte if it steps or jumps.
+	dec c
+	jr z, .end
 	ld a, b
 	call GetFarByte
 	inc hl
 	cp movement_step_end
-	jr z, .no
+	jr z, .end
 	cp movement_remove_object
-	jr z, .no
+	jr z, .end
 	cp movement_step_loop
-	jr z, .no
+	jr z, .end
 	cp movement_step_4b
-	jr z, .no
+	jr z, .end
 	cp movement_step_sleep + 8
 	jr z, .skip_param
 	cp movement_step_48
@@ -1989,37 +2161,27 @@ FollowerSceneCheckMovement::
 	cp movement_return_dig
 	jr z, .skip_param
 	cp movement_slow_step
-	jr c, .next ; turns
+	jr c, .none ; turns
 	cp movement_turn_away
-	jr c, .one_tile ; steps and slides
+	jr c, .moves ; steps and slides
 	cp movement_slow_jump_step
-	jr c, .next
+	jr c, .none
 	cp movement_remove_sliding
-	jr nc, .next
-	call .Move ; jumps cover two tiles
-	ret c
-.one_tile
-	call .Move
-	ret c
-	jr .next
+	jr nc, .none
+.moves
+	or a ; nz, nc
+	ret
 .skip_param
 	inc hl
-.next
-	dec c
-	jr nz, .loop
-.no
-	and a
+.none
+	xor a ; z, nc
+	ret
+.end
+	scf
 	ret
 
-.pop_no
-	pop de
-	pop bc
-	and a
-	ret
-
-.Move:
-; a = movement byte: move (d, e) one tile its way; carry if that is the
-; follower's tile (always, for the player)
+.Step:
+; a = movement byte or direction: move (d, e) one tile its way (a is kept)
 	push af
 	and %11
 	jr z, .down
@@ -2038,15 +2200,18 @@ FollowerSceneCheckMovement::
 .left
 	dec d
 .moved
+	pop af
+	ret
+
+.HitsFollower:
+; carry if (d, e) is the tile in wFollowerIdentityScratch (a is kept)
+	push af
 	ld a, [wFollowerIdentityScratch]
-	cp -1
-	jr z, .hit
 	cp d
 	jr nz, .miss
 	ld a, [wFollowerIdentityScratch + 1]
 	cp e
 	jr nz, .miss
-.hit
 	pop af
 	scf
 	ret
@@ -2055,13 +2220,244 @@ FollowerSceneCheckMovement::
 	and a
 	ret
 
-FollowerSceneCheckFollow::
-; b = leader, c = object that will follow it (script command follow):
-; carry if that is the player and the follower has to go in its ball first
+FollowerSidestepScripts:
+; indexed by direction
+	dw FollowerSidestepDownScript
+	dw FollowerSidestepUpScript
+	dw FollowerSidestepLeftScript
+	dw FollowerSidestepRightScript
+
+FollowerSceneKeepUp::
+; c = map object a script is moving (SetFlagsForMovement_1 just froze
+; everyone else). If that is the player, or the leader the player is
+; following, let the follower keep walking behind the player.
+	ld a, [wFollowerSuppress]
+	and a ; a script is holding it where it is
+	ret nz
+	call FollowerIsOut
+	ret nc
 	ld a, c
 	and a ; PLAYER
-	ret nz ; carry is clear
-	jr FollowerSceneCanRecall
+	jr z, .unfreeze
+	ld a, [wObjectFollow_Follower]
+	and a ; the player's object struct
+	ret nz
+.unfreeze
+	call FollowerGetObjectStruct
+	ret c
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	res OBJ_FLAGS2_5, [hl]
+	ret
+
+FollowerHoldForScene::
+; a map script is about to move the player and the follower separately:
+; keep the follower from trailing the player until it writes 0 back to
+; wFollowerSuppress
+	call FollowerIsOut
+	ret nc
+	ld a, FOLLOWER_SUPPRESS_HOLD
+	ld [wFollowerSuppress], a
+	ret
+
+FollowerGuardRight::
+; Cherrygrove rival: the follower runs around to the tile right of the player,
+; between the player and the rival walking in from the right. wScriptVar =
+; TRUE with the movement in wMovementBuffer, or FALSE if there is no walking
+; follower, or it can't get there, or the tile left of the player (where the
+; rival kicks it) isn't free.
+	xor a
+	ld [wScriptVar], a
+	call FollowerIsOut
+	ret nc
+	call FollowerGetObjectStruct
+	ret c
+	ldh a, [hObjectStructIndexBuffer]
+	ldh [hMapObjectIndexBuffer], a
+	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_X]
+	ld d, a
+	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_Y]
+	ld e, a
+; where it lands when it is kicked
+	dec d
+	push de
+	farcall IsNPCAtCoord
+	pop de
+	ret c
+	push de
+	call GetCoordTile
+	ld hl, FollowerPlacementCollisions
+	ld de, 1
+	call IsInArray
+	pop de
+	ret nc
+; where it stands guard
+	inc d
+	inc d
+	push de
+	farcall IsNPCAtCoord
+	pop de
+	ret c
+	dec d ; (d, e) = player
+	call FollowerGetObjectStruct
+	ret c
+	ld hl, OBJECT_NEXT_MAP_X
+	add hl, bc
+	ld a, [hli]
+	sub d
+	ld d, a ; dx
+	ld a, [hl]
+	sub e
+	ld e, a ; dy
+	ld hl, wMovementBuffer
+	ld a, d
+	and a
+	jr z, .same_column
+	inc a
+	jr nz, .check_right
+; behind the player: run around it, along whichever side is clear
+	ld a, e
+	and a
+	ret nz
+	ld c, UP
+	call .SideClear
+	jr nc, .run_around
+	ld c, DOWN
+	call .SideClear
+	jr c, .leap
+.run_around
+	ld hl, wMovementBuffer
+	ld a, c
+	or movement_big_step
+	ld [hli], a
+	ld a, movement_big_step | RIGHT
+	ld [hli], a
+	ld [hli], a
+	ld a, c
+	xor 1 ; back the other way (DOWN = 0, UP = 1)
+	or movement_big_step
+	ld [hli], a
+	jr .face
+.leap
+; no room on either side: leap over the player
+	ld hl, wMovementBuffer
+	ld [hl], movement_jump_step | RIGHT
+	inc hl
+	jr .face
+.check_right
+	cp 2 ; dx = 1
+	ret nz
+	ld a, e
+	and a
+	ret nz
+	jr .face ; already there
+.same_column
+	ld a, e
+	and a
+	jr nz, .beside
+; hidden under the player (after a warp)
+	ld [hl], movement_show_object
+	inc hl
+	ld [hl], movement_big_step | RIGHT
+	inc hl
+	jr .face
+.beside
+	ld [hl], movement_big_step | RIGHT
+	inc hl
+	cp 1
+	ld a, movement_big_step | UP
+	jr z, .got_vertical
+	cp -1
+	ret nz
+	ld a, movement_big_step | DOWN
+.got_vertical
+	ld [hli], a
+.face
+	ld [hl], movement_turn_head | RIGHT
+	inc hl
+	ld [hl], movement_step_end
+	ld a, TRUE
+	ld [wScriptVar], a
+	ret
+
+.SideClear:
+; c = UP or DOWN: carry unless the three tiles on that side of the player
+; (behind it, beside it and in front of it) are free to run along
+	push bc
+	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_X]
+	dec a
+	ld d, a
+	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_Y]
+	ld e, a
+	ld a, c
+	and a ; DOWN
+	jr z, .side_down
+	dec e
+	jr .side_go
+.side_down
+	inc e
+.side_go
+	ld b, 3
+.side_loop
+	push bc
+	push de
+	call .TileFree
+	pop de
+	pop bc
+	jr c, .side_blocked
+	inc d
+	dec b
+	jr nz, .side_loop
+	pop bc
+	and a
+	ret
+.side_blocked
+	pop bc
+	scf
+	ret
+
+.TileFree:
+; carry if the follower can't stand on (d, e)
+	push de
+	call FollowerGetObjectStruct
+	pop de
+	ldh a, [hObjectStructIndexBuffer] ; the follower itself doesn't count
+	ldh [hMapObjectIndexBuffer], a
+	push de
+	farcall IsNPCAtCoord
+	pop de
+	ret c
+	call GetCoordTile
+	ld hl, FollowerPlacementCollisions
+	ld de, 1
+	call IsInArray
+	ccf
+	ret
+
+FollowerStepToPlayerRow::
+; the follower steps up or down into the player's row (wMovementBuffer).
+; wScriptVar = TRUE if it has to move.
+	xor a
+	ld [wScriptVar], a
+	call FollowerIsOut
+	ret nc
+	call FollowerGetObjectStruct
+	ret c
+	ld hl, OBJECT_NEXT_MAP_Y
+	add hl, bc
+	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_Y]
+	cp [hl]
+	ret z
+	ld a, movement_big_step | DOWN
+	jr nc, .got
+	ld a, movement_big_step | UP
+.got
+	ld hl, wMovementBuffer
+	ld [hli], a
+	ld [hl], movement_step_end
+	ld a, TRUE
+	ld [wScriptVar], a
+	ret
 
 FollowerSceneCanRecall:
 ; carry if the follower is walking and no script has it in its ball already

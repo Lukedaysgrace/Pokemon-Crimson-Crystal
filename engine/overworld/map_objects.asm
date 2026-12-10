@@ -2800,15 +2800,25 @@ ResetFollower:
 
 SetFlagsForMovement_1::
 	ld a, c
+	push af
 	call CheckObjectVisibility
-	ret c
+	jr c, .not_visible
 	push bc
 	call Function587a
 	pop bc
 	ld hl, OBJECT_FLAGS2
 	add hl, bc
 	res OBJ_FLAGS2_5, [hl]
+	; the party follower keeps walking behind the player
+	pop af
+	ld c, a
+	farcall FollowerSceneKeepUp
 	xor a
+	ret
+
+.not_visible
+	pop af
+	scf
 	ret
 
 Function586e:

@@ -63,6 +63,22 @@ FollowerSceneRecallScript::
 	iftrue FollowerAnimatedRecallScript
 	sjump FollowerRecallScript
 
+FollowerSidestepDownScript::
+	applymovement FOLLOWER, FollowerMovement_SidestepDown
+	end
+
+FollowerSidestepUpScript::
+	applymovement FOLLOWER, FollowerMovement_SidestepUp
+	end
+
+FollowerSidestepLeftScript::
+	applymovement FOLLOWER, FollowerMovement_SidestepLeft
+	end
+
+FollowerSidestepRightScript::
+	applymovement FOLLOWER, FollowerMovement_SidestepRight
+	end
+
 FollowerMoveUnderPlayerScript::
 ; 7D:465A - the follower steps (or hops) onto the player's tile.
 ; Set wFollowerPartyIndex to 0 (slow), 1 (normal) or 2 (fast) first.
@@ -259,3 +275,19 @@ FollowerMovement_BigStepRight:
 	step_end
 
 INCLUDE "engine/overworld/follower_talk.asm"
+
+FollowerMovement_SidestepDown:
+	big_step DOWN
+	step_end
+
+FollowerMovement_SidestepUp:
+	big_step UP
+	step_end
+
+FollowerMovement_SidestepLeft:
+	big_step LEFT
+	step_end
+
+FollowerMovement_SidestepRight:
+	big_step RIGHT
+	step_end
