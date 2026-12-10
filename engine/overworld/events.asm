@@ -522,6 +522,9 @@ OWPlayerInput:
 	farcall CheckStandingOnIce
 	jr c, .NoAction
 
+	; party follower: pending release after a movement mode change (CC 40:42F8)
+	farcall FollowerPendingUpdate
+
 	call CheckAPressOW
 	jr c, .Action
 
@@ -573,6 +576,8 @@ TryObjectEvent:
 	add hl, bc
 	ld a, [hl]
 	ldh [hLastTalked], a
+	cp FOLLOWER_MAPOBJ
+	jr z, .follower
 	ldh a, [hLastTalked]
 	call GetMapObject
 	ld hl, MAPOBJECT_COLOR
@@ -596,6 +601,11 @@ TryObjectEvent:
 .nope
 	xor a
 	ret
+
+.follower
+	ld a, BANK(FollowerTalkScript)
+	ld hl, FollowerTalkScript
+	jp CallScript
 
 .pointers
 	dbw OBJECTTYPE_SCRIPT, .script
@@ -913,6 +923,9 @@ CountStep:
 	farcall StepHappiness
 
 .skip_happiness
+	; A walking follower grows happier every other step (CC 7D:43F1).
+	farcall FollowerStepHappiness
+
 	; Advance every egg's hatch counter on the same short cycle. Happiness,
 	; poison, and Day-Care experience retain their own independent timings.
 	ld a, [wStepCount]

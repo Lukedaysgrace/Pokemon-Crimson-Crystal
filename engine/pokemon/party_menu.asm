@@ -71,6 +71,7 @@ WritePartyMenuTilemap:
 .end
 	; Caught balls are no longer shown here; the summary screen's
 	; orange page displays the caught ball instead.
+	farcall FollowerDrawPartyMarkers
 	pop af
 	ld [wOptions], a
 	ret
@@ -715,7 +716,7 @@ InitPartyMenuWithCancel:
 
 .done
 	ld [wMenuCursorY], a
-	ld a, A_BUTTON | B_BUTTON
+	ld a, A_BUTTON | B_BUTTON | SELECT ; Select: party follower
 	ld [wMenuJoypadFilter], a
 	ret
 
@@ -758,6 +759,16 @@ PartyMenuAttributes:
 PartyMenuSelect:
 ; sets carry if exitted menu.
 	call StaticMenuJoypad
+	ldh a, [hJoyLast]
+	bit SELECT_F, a
+	jr z, .not_select
+	; Select picks the party follower (only from the start menu)
+	ld a, [wFollowerMenuAllowed]
+	and a
+	jr z, PartyMenuSelect ; Select does nothing in other party menus
+	farcall FollowerPartyMenuSelect
+	jr PartyMenuSelect
+.not_select
 	call PlaceHollowCursor
 	ld a, [wPartyCount]
 	inc a
