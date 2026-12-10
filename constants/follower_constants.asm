@@ -27,6 +27,11 @@ DEF FOLLOWER_FACE_LEADER       EQU $ff
 DEF FOLLOWER_SURF_MODE_CHANGED EQU $fa
 DEF FOLLOWER_SURF_RESELECT     EQU $fc
 
+; wFollowerSuppress value set by the engine while a cutscene walks the player
+; around (or walks another object through the follower): the follower waits
+; in its ball and comes back out when the player gets control again
+DEF FOLLOWER_SUPPRESS_SCENE    EQU $80
+
 ; object_struct fields used by the follower (unused by other objects)
 DEF OBJECT_FOLLOWER_IDLE     EQU $22 ; frames since the leader last moved
 DEF OBJECT_FOLLOWER_JUMP     EQU $23 ; 1 while following a ledge jump
@@ -44,6 +49,14 @@ DEF FOLLOWER_REACT_FLOATED_ICE   EQU 9
 
 ; Release blocked by these statuses (sleep and freeze), and by zero HP.
 DEF FOLLOWER_BLOCKING_STATUS EQU SLP | (1 << FRZ)
+
+; wFollowerColorSlot: low nibble = OBJ palette slot + 1 holding the follower's
+; exact Crystal Clear colors (0 = none, use FollowerPalettes); high bits = map
+; flags set at map setup for slots this map can't lend
+DEF FOLLOWER_COLOR_SLOT_MASK EQU %1111
+DEF FOLLOWER_NO_TREE_F EQU 4 ; tall grass rustle, Cut leaves or a healing machine
+DEF FOLLOWER_NO_BLUE_F EQU 5 ; puddle splashes
+DEF FOLLOWER_NO_ROCK_F EQU 6 ; the Wishing Star event repaints it
 
 ; frames before an idle follower starts looking around
 DEF FOLLOWER_IDLE_FRAMES EQU $ff

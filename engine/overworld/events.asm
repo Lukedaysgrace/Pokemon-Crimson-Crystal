@@ -524,6 +524,7 @@ OWPlayerInput:
 
 	; party follower: pending release after a movement mode change (CC 40:42F8)
 	farcall FollowerPendingUpdate
+	jr c, .Action ; a cutscene ended: the follower's release script
 
 	call CheckAPressOW
 	jr c, .Action

@@ -1098,3 +1098,9 @@ INCLUDE "engine/battle_anims/pokeball_wobble.asm"
 SECTION "Knows Move", ROMX
 
 INCLUDE "engine/pokemon/knows_move.asm"
+
+INCLUDE "data/follower/sprite_gfx.asm"
+
+SECTION "Follower Colors", ROMX
+
+INCLUDE "data/follower/colors.asm"

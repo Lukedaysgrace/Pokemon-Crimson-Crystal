@@ -478,7 +478,8 @@ FollowerValidateSlot::
 
 FollowerSnapshotParty::
 ; 7D:4101 - remember which party record is the follower. CC copied the whole
-; record; this keeps its species, OT ID and DVs (saved with the game).
+; record; this keeps a fingerprint of it (saved with the game) plus the party
+; size, so a later change to the party can be told apart from an evolution.
 	ld a, [wFollowerState]
 	and a
 	jr z, .clear
@@ -494,7 +495,7 @@ FollowerSnapshotParty::
 	ld [hli], a
 	ld a, [wFollowerIdentityScratch]
 	ld [hli], a
-	ld a, [wFollowerIdentityScratch + 1]
+	ld a, [wPartyCount]
 	ld [hl], a
 	ret
 .clear
@@ -503,33 +504,72 @@ FollowerSnapshotParty::
 	ret
 
 FollowerGetIdentity:
-; a = party slot: b = species, de = OT ID, wFollowerIdentityScratch = DVs
+; a = party slot: b = species, d = OT ID ^ DVs ^ caught data, e = shiny and
+; gender flags, wFollowerIdentityScratch = personality (ball and ability).
+; Crimson gives every mon perfect DVs, so the DVs alone can't tell two of the
+; player's own mons apart; none of these change when a mon evolves.
 	push af
 	ld c, a
 	ld b, 0
 	ld hl, wPartySpecies
 	add hl, bc
-	ld b, [hl]
-	pop af
-	push af
-	push bc
-	ld hl, wPartyMon1ID
-	call GetPartyLocation
-	ld d, [hl]
-	inc hl
-	ld e, [hl]
-	pop bc
-	pop af
-	push de
-	push bc
-	ld hl, wPartyMon1DVs
-	call GetPartyLocation
-	ld a, [hli]
-	ld [wFollowerIdentityScratch], a
 	ld a, [hl]
 	ld [wFollowerIdentityScratch + 1], a
-	pop bc
-	pop de
+	pop af
+	ld hl, wPartyMon1
+	call GetPartyLocation
+	ld d, h
+	ld e, l
+	ld hl, MON_ID
+	add hl, de
+	ld a, [hli]
+	xor [hl]
+	ld hl, MON_DVS
+	add hl, de
+	xor [hl]
+	inc hl
+	xor [hl]
+	ld hl, MON_CAUGHTDATA
+	add hl, de
+	xor [hl]
+	inc hl
+	xor [hl]
+	ld c, a
+	ld hl, MON_PERSONALITY
+	add hl, de
+	ld a, [hl]
+	ld [wFollowerIdentityScratch], a
+	ld hl, MON_UNUSED
+	add hl, de
+	ld e, [hl]
+	ld d, c
+	ld a, [wFollowerIdentityScratch + 1]
+	ld b, a
+	ret
+
+FollowerMatchIdentity:
+; a = party slot, c = 0 to compare everything, nonzero to skip the species:
+; z if that party mon matches wFollowerIdentity
+	push bc
+	call FollowerGetIdentity
+	pop hl
+	ld a, l
+	and a
+	ld hl, wFollowerIdentity
+	jr nz, .skip_species
+	ld a, [hl]
+	cp b
+	ret nz
+.skip_species
+	inc hl
+	ld a, [hli]
+	cp d
+	ret nz
+	ld a, [hli]
+	cp e
+	ret nz
+	ld a, [wFollowerIdentityScratch]
+	cp [hl]
 	ret
 
 FollowerFindSnapshot:
@@ -538,41 +578,53 @@ FollowerFindSnapshot:
 .loop
 	dec a
 	cp -1
-	jr nz, .check
-	xor a
-	ret
-.check
+	jr z, .none
 	push af
-	call FollowerGetIdentity
-	ld hl, wFollowerIdentity
-	ld a, [hli]
-	cp b
-	jr nz, .next
-	ld a, [hli]
-	cp d
-	jr nz, .next
-	ld a, [hli]
-	cp e
-	jr nz, .next
-	ld a, [wFollowerIdentityScratch]
-	cp [hl]
-	jr nz, .next
-	inc hl
-	ld a, [wFollowerIdentityScratch + 1]
-	cp [hl]
-	jr nz, .next
+	ld c, 0
+	call FollowerMatchIdentity
+	jr z, .found
+	pop af
+	jr .loop
+.found
 	pop af
 	scf
 	ret
-.next
-	pop af
-	jr .loop
+.none
+	and a ; a = -1: clears carry
+	ret
+
+FollowerSlotStillValid:
+; carry if wFollowerPartyIndex is inside the party
+	ld a, [wPartyCount]
+	ld b, a
+	ld a, [wFollowerPartyIndex]
+	cp b
+	ret
 
 FollowerRestoreAfterPartyChange::
 ; 7D:416A + 7D:4148 - find the follower again after the party changed
+	ld a, [wFollowerState]
+	and a
+	ret z
+	call FollowerDecodeIndex
 	ld a, [wFollowerIdentity]
 	and a
 	jr z, .fallback
+; still in its slot? With the party size unchanged it may also have evolved
+; there (new species, everything else the same).
+	call FollowerSlotStillValid
+	jr nc, .search
+	ld c, 0
+	ld a, [wPartyCount]
+	ld hl, wFollowerIdentity + 4
+	cp [hl]
+	jr nz, .check_slot
+	inc c
+.check_slot
+	ld a, [wFollowerPartyIndex]
+	call FollowerMatchIdentity
+	jp z, FollowerSnapshotParty
+.search
 	call FollowerFindSnapshot
 	jr nc, .fallback
 	ld [wFollowerPartyIndex], a
@@ -586,23 +638,88 @@ FollowerRestoreAfterPartyChange::
 
 .fallback
 ; keep the slot number if it is still valid (7D:416E)
+	call FollowerSlotStillValid
+	jp c, FollowerSnapshotParty
+	xor a
+	ld [wFollowerState], a
+	ld [wFollowerIdentity], a
+	jp FollowerRemoveObject
+
+FollowerCheckPartyChanged:
+; Crimson's Bill's PC, trades, the Day-Care and evolution change the party
+; without going through the hooks above. Each time the player gets control
+; back, make sure the follower's slot still holds the snapshot (and the party
+; is the same size); if not, find the follower again and redraw it.
 	ld a, [wFollowerState]
 	and a
 	ret z
-	ld a, [wPartyCount]
-	ld b, a
-	and a
-	jr z, .clear
 	call FollowerDecodeIndex
+	ld a, [wFollowerIdentity]
+	and a
+	jr z, .changed ; no snapshot yet
+	ld a, [wPartyCount]
+	ld hl, wFollowerIdentity + 4
+	cp [hl]
+	jr nz, .changed
+	call FollowerSlotStillValid
+	jr nc, .changed
 	ld a, [wFollowerPartyIndex]
-	cp b
-	jr c, .ok
-.clear
-	xor a
-	ld [wFollowerState], a
-	jp FollowerRemoveObject
-.ok
-	jp FollowerSnapshotParty
+	ld c, 0
+	call FollowerMatchIdentity
+	ret z
+.changed
+	call FollowerIsOut
+	push af
+	call FollowerRestoreAfterPartyChange
+	pop af
+	ret nc ; it was in its ball: nothing on the map to redraw
+	ld a, [wFollowerState]
+	and a
+	ret z ; gone (FollowerRestoreAfterPartyChange removed the object)
+	call FollowerDecodeIndex
+	call FollowerCheckHealth
+	jp c, FollowerRemoveObject ; the mon now in the slot can't walk
+	call FollowerReloadGfx
+	jp FollowerCommitColors
+
+FollowerCommitColors:
+; FollowerApplyColors, then copy the slot's colors 1-3 straight to the
+; on-screen palettes (no map palette reload is coming to do it)
+	call FollowerApplyColors
+	ld a, [wFollowerColorSlot]
+	and FOLLOWER_COLOR_SLOT_MASK
+	ret z
+	dec a
+	add a
+	add a
+	add a
+	add 1 * PAL_COLOR_SIZE
+	ld e, a
+	ld d, 0
+	ld hl, wOBPals1
+	add hl, de
+	push hl
+	ld hl, wOBPals2
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wOBPals1)
+	ldh [rSVBK], a
+	ld c, 3 * PAL_COLOR_SIZE
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .copy
+	pop af
+	ldh [rSVBK], a
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
 
 FollowerSwapPartyMons::
 ; 7D:4206 + 7D:41E6 - party mons b and c (zero-based) were swapped
@@ -1243,9 +1360,29 @@ FollowerGetOWPalette::
 	jr z, .ball
 	push bc
 	push de
+	; exact Crystal Clear colors, when this map lends the follower a slot
+	ld a, [wFollowerColorSlot]
+	and FOLLOWER_COLOR_SLOT_MASK
+	jr z, .closest
+	push af
+	call FollowerGetColorsPointer
+	pop bc
+	jr c, .closest
+	ld a, b
+	dec a
+	pop de
+	pop bc
+	ret
+.closest
+	call FollowerIsShiny
+	push af
 	call FollowerGetSpeciesIndex
 	dec hl
+	pop af
 	ld de, FollowerPalettes
+	jr nc, .got_table
+	ld de, FollowerShinyPalettes
+.got_table
 	add hl, de
 	ld a, [hl]
 	pop de
@@ -1253,6 +1390,422 @@ FollowerGetOWPalette::
 	ret
 .ball
 	ld a, PAL_OW_RED
+	ret
+
+; ------------------------------------------------------------------
+; Exact Crystal Clear colors (CC 02:7A2B-02:7A58 keep OBJ palette 1 for the
+; follower). Crimson uses all eight OBJ palettes across the game, so each map
+; lends the follower one that nothing on it uses; otherwise the follower uses
+; its closest PAL_OW_* (FollowerPalettes).
+; ------------------------------------------------------------------
+
+FollowerLoadMapRoofPaletteAndColors::
+; the last step of LoadMapPals (bank 2 is full), after every map-specific
+; OBJ palette override has been applied to wOBPals1
+	farcall LoadMapRoofPalette
+	call FollowerChooseColorSlot
+	call FollowerApplyColors
+	jp FollowerRefreshPalette
+
+FollowerScanMapColorFlags:
+; at map setup: note which spare OBJ slots this map can't lend the follower
+	xor a
+	ld [wFollowerColorSlot], a
+	ld a, [wMapTileset]
+	cp TILESET_POKECENTER ; healing machine
+	call z, .NoTree
+	cp TILESET_POKECOM_CENTER ; Goldenrod's Pokemon Center
+	call z, .NoTree
+	ld hl, FollowerNoTreeMaps
+	call .InMapList
+	call c, .NoTree
+	ld hl, FollowerNoRockMaps
+	call .InMapList
+	jr nc, .scan
+	ld hl, wFollowerColorSlot
+	set FOLLOWER_NO_ROCK_F, [hl]
+.scan
+; look for tall grass, Cut trees and puddles anywhere on the map
+	ld a, [wMapWidth]
+	add 6
+	ld e, a
+	ld d, 0
+	ld hl, wOverworldMapBlocks + 3
+	add hl, de
+	add hl, de
+	add hl, de
+	ld a, [wMapHeight]
+	and a
+	ret z
+	ld b, a
+.row
+	push hl
+	ld a, [wMapWidth]
+	ld c, a
+.block
+	push bc
+	push hl
+	ld l, [hl]
+	ld h, 0
+	add hl, hl
+	add hl, hl
+	ld a, [wTilesetCollisionAddress]
+	ld c, a
+	ld a, [wTilesetCollisionAddress + 1]
+	ld b, a
+	add hl, bc
+	ld c, 4
+.collision
+	ld a, [wTilesetCollisionBank]
+	call GetFarByte
+	inc hl
+	cp COLL_PUDDLE
+	jr z, .puddle
+	cp COLL_TALL_GRASS
+	jr z, .tree
+	cp COLL_LONG_GRASS
+	jr z, .tree
+	cp COLL_TALL_GRASS_10
+	jr z, .tree
+	cp COLL_LONG_GRASS_1C
+	jr z, .tree
+	cp COLL_CUT_TREE
+	jr z, .tree
+	cp COLL_CUT_TREE_1A
+	jr nz, .next_collision
+.tree
+	call .NoTree
+	jr .next_collision
+.puddle
+	push hl
+	ld hl, wFollowerColorSlot
+	set FOLLOWER_NO_BLUE_F, [hl]
+	pop hl
+.next_collision
+	dec c
+	jr nz, .collision
+	pop hl
+	pop bc
+	inc hl
+	dec c
+	jr nz, .block
+	pop hl
+	add hl, de
+	dec b
+	jr nz, .row
+	ret
+
+.NoTree:
+	push hl
+	ld hl, wFollowerColorSlot
+	set FOLLOWER_NO_TREE_F, [hl]
+	pop hl
+	ret
+
+.InMapList:
+; carry if the current map is in the map_id list at hl (ends with -1)
+	ld a, [wMapGroup]
+	ld b, a
+	ld a, [wMapNumber]
+	ld c, a
+.list_loop
+	ld a, [hli]
+	cp -1
+	ret z
+	cp b
+	ld a, [hli]
+	jr nz, .list_loop
+	cp c
+	jr nz, .list_loop
+	scf
+	ret
+
+FollowerNoTreeMaps:
+; healing machines outside Pokemon Centers
+	map_id ELMS_LAB
+	map_id HALL_OF_FAME
+	db -1
+
+FollowerNoRockMaps:
+; the Wishing Star event repaints the rock slot
+	map_id ECRUTEAK_CITY
+	map_id MOUNT_MOON_SQUARE
+	db -1
+
+FollowerChooseColorSlot:
+; wFollowerColorSlot = an OBJ slot (+ 1) that nothing on this map uses, or 0
+	ld a, [wFollowerColorSlot]
+	ld e, a
+	and $ff ^ FOLLOWER_COLOR_SLOT_MASK
+	ld [wFollowerColorSlot], a
+	ld d, 1 << PAL_OW_SILVER ; shadows, emotes, boulder dust and weather
+	bit FOLLOWER_NO_TREE_F, e
+	jr z, .tree_ok
+	set PAL_OW_TREE, d
+.tree_ok
+	bit FOLLOWER_NO_BLUE_F, e
+	jr z, .blue_ok
+	set PAL_OW_BLUE, d
+.blue_ok
+	bit FOLLOWER_NO_ROCK_F, e
+	jr z, .rock_ok
+	set PAL_OW_ROCK, d
+.rock_ok
+	ldh a, [hCurWeather]
+	cp OW_WEATHER_CHERRY_BLOSSOMS
+	jr nz, .weather_ok
+	set PAL_OW_PINK, d
+.weather_ok
+; the player and every object on this map (shown or not)
+	ld a, [wPlayerSprite]
+	call GetSpritePalette
+	call .Mark
+	ld bc, wMapObjects + OBJECT_LENGTH
+	ld e, FOLLOWER_MAPOBJ - 1
+.object
+	ld hl, MAPOBJECT_SPRITE
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .next_object
+	ld hl, MAPOBJECT_COLOR
+	add hl, bc
+	ld a, [hl]
+	and $f0
+	jr z, .default_palette
+	swap a
+	jr .got_palette
+.default_palette
+	ld hl, MAPOBJECT_SPRITE
+	add hl, bc
+	ld a, [hl]
+	call GetSpritePalette
+.got_palette
+	call .Mark
+.next_object
+	ld hl, OBJECT_LENGTH
+	add hl, bc
+	ld b, h
+	ld c, l
+	dec e
+	jr nz, .object
+; slots this map repainted (Shucks, the Dance Theatre, dark trees and rocks, ...)
+	ld a, [wTimeOfDayPal]
+	maskbits NUM_DAYTIMES
+	ld hl, MapObjectPals
+	ld bc, 8 palettes
+	call AddNTimes
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wOBPals1)
+	ldh [rSVBK], a
+	ld c, 0
+.slot
+	push de
+	call .SlotRepainted
+	pop de
+	jr z, .next_slot
+	ld a, c
+	call .Bit
+	or d
+	ld d, a
+.next_slot
+	inc c
+	ld a, c
+	cp 8
+	jr c, .slot
+	pop af
+	ldh [rSVBK], a
+; pick the first free slot
+	ld hl, .Order
+.pick
+	ld a, [hli]
+	cp -1
+	ret z
+	ld e, a
+	call .Bit
+	and d
+	jr nz, .pick
+	ld a, e
+	inc a
+	ld hl, wFollowerColorSlot
+	or [hl]
+	ld [hl], a
+	ret
+
+.Order:
+	db PAL_OW_BROWN, PAL_OW_GREEN, PAL_OW_PURPLE, PAL_OW_BLUE, PAL_OW_RED
+	db PAL_OW_TREE, PAL_OW_ROCK, -1
+
+.Mark:
+	and PALETTE_MASK
+	call .Bit
+	or d
+	ld d, a
+	ret
+
+.Bit:
+; a = 1 << a
+	push bc
+	ld b, a
+	inc b
+	ld a, 1
+.bit_loop
+	dec b
+	jr z, .bit_done
+	add a
+	jr .bit_loop
+.bit_done
+	pop bc
+	ret
+
+.SlotRepainted:
+; nz if colors 1-3 of wOBPals1 slot c differ from this time of day's
+; MapObjectPals at hl (color 0 is transparent for sprites; Flash darkness
+; only changes that one in the people palettes)
+	push hl
+	ld a, c
+	add a
+	add a
+	add a
+	add 1 * PAL_COLOR_SIZE
+	ld e, a
+	ld d, 0
+	add hl, de
+	push hl
+	ld hl, wOBPals1
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
+	ld b, 1 palettes - 1 * PAL_COLOR_SIZE
+.compare
+	ld a, BANK(MapObjectPals)
+	call GetFarByte
+	inc hl
+	push hl
+	ld h, a
+	ld a, [de]
+	inc de
+	cp h
+	pop hl
+	jr nz, .repainted
+	dec b
+	jr nz, .compare
+	pop hl
+	xor a
+	ret
+.repainted
+	pop hl
+	or 1
+	ret
+
+FollowerApplyColors:
+; load the follower's exact colors into its slot in wOBPals1
+	ld a, [wFollowerState]
+	and a
+	ret z
+	ld a, [wFollowerColorSlot]
+	and FOLLOWER_COLOR_SLOT_MASK
+	ret z
+	dec a
+	push af
+	call FollowerGetColorsPointer
+	jr c, .no_colors
+	ld a, BANK(FollowerColors)
+	call GetFarByte
+	ld b, a
+	inc hl
+	ld a, BANK(FollowerColors)
+	call GetFarByte
+	ld c, a
+	inc hl
+	ld a, BANK(FollowerColors)
+	call GetFarByte
+	ld d, a
+	inc hl
+	ld a, BANK(FollowerColors)
+	call GetFarByte
+	ld e, a
+	pop af
+	push de
+	push bc
+	add a
+	add a
+	add a
+	add 1 * PAL_COLOR_SIZE
+	ld l, a
+	ld h, 0
+	ld bc, wOBPals1
+	add hl, bc
+	pop bc
+	pop de
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wOBPals1)
+	ldh [rSVBK], a
+	ld a, b
+	ld [hli], a
+	ld a, c
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	xor a ; color 3 is black
+	ld [hli], a
+	ld [hl], a
+	pop af
+	ldh [rSVBK], a
+	ret
+.no_colors
+	pop af
+	ret
+
+FollowerGetColorsPointer:
+; hl = the follower's two FollowerColors entries (shiny if it is shiny);
+; carry if its species has none
+	call FollowerIsShiny
+	push af
+	call FollowerGetSpeciesIndex
+	dec hl
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	ld de, FollowerColors
+	add hl, de
+	pop af
+	jr nc, .got
+	ld de, 2 * PAL_COLOR_SIZE
+	add hl, de
+.got
+	push hl
+	ld bc, 4 << 8
+.check
+	ld a, BANK(FollowerColors)
+	call GetFarByte
+	inc hl
+	or c
+	ld c, a
+	dec b
+	jr nz, .check
+	pop hl
+	ld a, c
+	and a
+	ret nz ; carry is clear
+	scf
+	ret
+
+FollowerIsShiny:
+; carry if the follower's party mon is shiny (CC picks its shiny palette)
+	call FollowerDecodeIndex
+	ld a, [wFollowerPartyIndex]
+	ld hl, wPartyMon1DVs
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld b, h
+	ld c, l
+	farcall CheckShininess
 	ret
 
 FollowerReloadGfx::
@@ -1266,13 +1819,13 @@ FollowerReloadGfx::
 	inc hl
 	dec c
 	jr nz, .loop
-	jr .palette
+	jr FollowerRefreshPalette
 .found
 	ldh [hUsedSpriteIndex], a
 	ld a, [hl]
 	ldh [hUsedSpriteTile], a
 	farcall GetUsedSprite
-.palette
+FollowerRefreshPalette:
 	call FollowerGetObjectStruct
 	ret c
 	call FollowerGetOWPalette
@@ -1304,7 +1857,16 @@ FollowerShowSpecies::
 ; ------------------------------------------------------------------
 
 FollowerPendingUpdate::
-; 7D:4511 - called from OWPlayerInput while the player is ready for input
+; 7D:4511 - called from OWPlayerInput while the player is ready for input.
+; Carry (a = PLAYEREVENT_MAPSCRIPT) if it queued a script to run.
+	call FollowerCheckPartyChanged
+	call FollowerSceneRelease
+	ret c
+	call .surf_land
+	and a
+	ret
+
+.surf_land
 	ld a, [wFollowerState]
 	and a
 	ret z
@@ -1352,6 +1914,191 @@ FollowerPendingRelease:
 	jp FollowerReloadGfx
 .fail
 	pop af
+	ret
+
+; ------------------------------------------------------------------
+; Cutscenes. CC's event scripts recall the follower before a scene walks the
+; player around (or someone walks through it) and send it out again after.
+; Crimson's scripts don't, so the script engine asks here first.
+; ------------------------------------------------------------------
+
+FollowerSceneCheckMovement::
+; c = map object a script is about to move, b:de = its movement data.
+; Carry if the follower has to go back in its ball first: the movement walks
+; the player somewhere, or walks another object through the follower's tile.
+	call FollowerSceneCanRecall
+	ret nc
+	ld a, c
+	cp FOLLOWER_MAPOBJ
+	jr z, .no
+	push bc
+	push de
+	call FollowerGetObjectStruct
+	jr c, .pop_no
+	ld hl, OBJECT_NEXT_MAP_X
+	add hl, bc
+	ld a, [hli]
+	ld [wFollowerIdentityScratch], a
+	ld a, [hl]
+	ld [wFollowerIdentityScratch + 1], a
+	pop hl ; movement data
+	pop bc ; b = bank, c = object
+	ld a, c
+	and a ; PLAYER
+	jr nz, .npc
+	ld a, -1 ; any step by the player counts
+	ld [wFollowerIdentityScratch], a
+	jr .scan
+.npc
+	push bc
+	push hl
+	ld a, c
+	call CheckObjectVisibility
+	jr c, .pop_no
+	ld hl, OBJECT_NEXT_MAP_X
+	add hl, bc
+	ld d, [hl]
+	inc hl
+	ld e, [hl]
+	pop hl
+	pop bc
+.scan
+	ld c, 64 ; give up on very long movements
+.loop
+	ld a, b
+	call GetFarByte
+	inc hl
+	cp movement_step_end
+	jr z, .no
+	cp movement_remove_object
+	jr z, .no
+	cp movement_step_loop
+	jr z, .no
+	cp movement_step_4b
+	jr z, .no
+	cp movement_step_sleep + 8
+	jr z, .skip_param
+	cp movement_step_48
+	jr z, .skip_param
+	cp movement_step_dig
+	jr z, .skip_param
+	cp movement_step_shake
+	jr z, .skip_param
+	cp movement_rock_smash
+	jr z, .skip_param
+	cp movement_return_dig
+	jr z, .skip_param
+	cp movement_slow_step
+	jr c, .next ; turns
+	cp movement_turn_away
+	jr c, .one_tile ; steps and slides
+	cp movement_slow_jump_step
+	jr c, .next
+	cp movement_remove_sliding
+	jr nc, .next
+	call .Move ; jumps cover two tiles
+	ret c
+.one_tile
+	call .Move
+	ret c
+	jr .next
+.skip_param
+	inc hl
+.next
+	dec c
+	jr nz, .loop
+.no
+	and a
+	ret
+
+.pop_no
+	pop de
+	pop bc
+	and a
+	ret
+
+.Move:
+; a = movement byte: move (d, e) one tile its way; carry if that is the
+; follower's tile (always, for the player)
+	push af
+	and %11
+	jr z, .down
+	dec a
+	jr z, .up
+	dec a
+	jr z, .left
+	inc d
+	jr .moved
+.down
+	inc e
+	jr .moved
+.up
+	dec e
+	jr .moved
+.left
+	dec d
+.moved
+	ld a, [wFollowerIdentityScratch]
+	cp -1
+	jr z, .hit
+	cp d
+	jr nz, .miss
+	ld a, [wFollowerIdentityScratch + 1]
+	cp e
+	jr nz, .miss
+.hit
+	pop af
+	scf
+	ret
+.miss
+	pop af
+	and a
+	ret
+
+FollowerSceneCheckFollow::
+; b = leader, c = object that will follow it (script command follow):
+; carry if that is the player and the follower has to go in its ball first
+	ld a, c
+	and a ; PLAYER
+	ret nz ; carry is clear
+	jr FollowerSceneCanRecall
+
+FollowerSceneCanRecall:
+; carry if the follower is walking and no script has it in its ball already
+	ld a, [wFollowerSuppress]
+	and a
+	ret nz ; carry is clear
+	jp FollowerIsOut
+
+FollowerSceneRelease:
+; the scene is over (the player has control): send the follower back out.
+; Carry with a = PLAYEREVENT_MAPSCRIPT if the release script was queued.
+	ld a, [wFollowerSuppress]
+	cp FOLLOWER_SUPPRESS_SCENE
+	jr nz, .no
+	xor a
+	ld [wFollowerSuppress], a
+	call FollowerIsInBall
+	jr nc, .no
+	ld a, BANK(FollowerReleaseWithPlacementScript)
+	ld hl, FollowerReleaseWithPlacementScript
+	jp CallScript
+.no
+	and a
+	ret
+
+FollowerVisibleToScriptVar::
+; wScriptVar = TRUE if the follower is on screen and not hidden
+	xor a
+	ld [wScriptVar], a
+	call FollowerGetObjectStruct
+	ret c
+	ld hl, OBJECT_FLAGS1
+	add hl, bc
+	bit INVISIBLE_F, [hl]
+	ret nz
+	ld a, TRUE
+	ld [wScriptVar], a
 	ret
 
 FollowerSetSurfUser::
@@ -1562,6 +2309,7 @@ FollowerCaptureSceneDirection::
 FollowerMapSetupPlace::
 ; before objects are loaded: put the follower on the player's tile, or one
 ; tile behind after a map connection (CC map setup commands $2E/$2F)
+	call FollowerCheckForcedRide
 	call FollowerWriteMapObject
 	call FollowerHasMapObject
 	ret nc
@@ -1572,8 +2320,28 @@ FollowerMapSetupPlace::
 	jp z, FollowerPlaceBehindPlayer
 	jp FollowerCopyPlayerCoords
 
+FollowerCheckForcedRide:
+; Cycling Road puts the player on the Bicycle as the map loads, with no
+; get-on script to recall the follower: send it to its ball here, and let the
+; get-off script (or FollowerPendingUpdate) bring it back like after a ride
+	call FollowerIsOut
+	ret nc
+	ld a, [wPlayerState]
+	and a ; PLAYER_NORMAL
+	jr nz, .ride
+	ld hl, wBikeFlags
+	bit BIKEFLAGS_ALWAYS_ON_BIKE_F, [hl]
+	ret z
+.ride
+	call FollowerDecodeIndex
+	call FollowerSetInBall
+	ld a, FOLLOWER_SURF_MODE_CHANGED
+	ld [wFollowerSurfSlot], a
+	ret
+
 FollowerMapSetupFinish::
 ; after objects are loaded (CC map setup commands $33/$31/$32/$34)
+	call FollowerScanMapColorFlags
 	call FollowerHasMapObject
 	ret nc
 	call FollowerSpawn
@@ -1591,6 +2359,7 @@ FollowerMapSetupFinish::
 
 FollowerMapSetupContinue::
 ; CC map setup command $38
+	call FollowerScanMapColorFlags
 	call FollowerValidateSlot
 	call FollowerSnapshotParty
 	jp FollowerRefreshAttributes

@@ -709,7 +709,7 @@ ShucksSetChallengeWon:
 	ret
 
 ShucksStageHostessAsScarlet:
-	ld a, PAL_NPC_SCARLET ; hostess_red.png colours (LoadShucksObjectPalette)
+	ld a, PAL_NPC_RED ; regular red (her slot is left free for the party follower)
 	jr ShucksSetStageHostessColor
 
 ShucksStageHostessAsElektra:
@@ -751,7 +751,7 @@ ShucksApplyFridayCast:
 
 ShucksFridayCast:
 	db SHUCKS_STAGE_HOSTESS
-	object_event 15,  2, SPRITE_HOSTESS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_NAMI, OBJECTTYPE_SCRIPT, 0, ShucksFridayHostessScript, EVENT_SHUCKS_STAGE_HOSTESS_GONE
+	object_event 15,  2, SPRITE_HOSTESS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShucksFridayHostessScript, EVENT_SHUCKS_STAGE_HOSTESS_GONE
 	db SHUCKS_BRAWLER
 	object_event 15,  3, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksBrawlerScript, EVENT_SHUCKS_BRAWLER_GONE
 	db SHUCKS_FRIDAY_ROCKER
@@ -1426,8 +1426,8 @@ Shucks_MapEvents:
 	bg_event 19,  3, BGEVENT_READ, ShucksSpeakerScript
 	db 17 ; object events
 	object_event  4,  2, SPRITE_SILPH_WORKER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShucksBartenderScript, -1
-	object_event 16,  3, SPRITE_HOSTESS_DANCE, SPRITEMOVEDATA_ANIMATED_DOWN, 0, 0, -1, -1, PAL_NPC_SCARLET, OBJECTTYPE_SCRIPT, 0, ShucksScarletStageDancerScript, EVENT_SHUCKS_WAITRESSES_OFF
-	object_event 14,  3, SPRITE_HOSTESS_DANCE, SPRITEMOVEDATA_ANIMATED_DOWN, 0, 0, -1, -1, PAL_NPC_NAMI, OBJECTTYPE_SCRIPT, 0, ShucksStageDancerScript, -1
+	object_event 16,  3, SPRITE_HOSTESS_DANCE, SPRITEMOVEDATA_ANIMATED_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ShucksScarletStageDancerScript, EVENT_SHUCKS_WAITRESSES_OFF
+	object_event 14,  3, SPRITE_HOSTESS_DANCE, SPRITEMOVEDATA_ANIMATED_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShucksStageDancerScript, -1
 	object_event  7,  9, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShucksPoolPlayerScript, -1
 	object_event  1,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShucksSailorScript, -1
 	object_event 10, 10, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ShucksPatronScript, -1
