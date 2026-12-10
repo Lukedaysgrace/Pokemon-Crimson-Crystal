@@ -223,7 +223,9 @@ PartyFollowerMovement::
 	ret
 
 .IdleCounter:
-; 01:4EF7 - after a while, step in place and sometimes look around
+; 01:4EF7 - Crimson: once the leader has been still for a while, the
+; follower stands and now and then turns to look in another direction
+; (Crystal Clear stepped in place the whole time)
 	ld hl, OBJECT_FOLLOWER_IDLE
 	add hl, bc
 	ld a, [hl]
@@ -234,9 +236,7 @@ PartyFollowerMovement::
 	ret
 .idle
 	ldh a, [hVBlankCounter]
-	and a
-	jr z, .look
-	cp $7f
+	and a ; about every four seconds
 	jr z, .look
 	call .IdleAction
 	scf
@@ -251,6 +251,11 @@ PartyFollowerMovement::
 	and %00001100
 	ld hl, OBJECT_FACING
 	add hl, bc
+	cp [hl]
+	jr nz, .new_facing
+	add 1 << 2 ; always turn to a different direction
+	and %00001100
+.new_facing
 	ld [hl], a
 	ld hl, OBJECT_FOLLOWER_REACTION
 	add hl, bc
@@ -259,28 +264,26 @@ PartyFollowerMovement::
 	ret
 
 .IdleAction:
-; 01:500A - step in place, except over buoys/water edges
+; 01:500A - Crimson: stand still (CC stepped in place). Carry over
+; buoys/water edges, where the follower does not look around.
+	ld hl, OBJECT_ACTION
+	add hl, bc
+	ld [hl], OBJECT_ACTION_STAND
 	ld hl, OBJECT_NEXT_TILE
 	add hl, bc
 	ld a, [hl]
 	and $f0
 	cp HI_NYBBLE_SIDE_BUOYS
-	jr z, .stand
+	jr z, .on_buoys
 	ld hl, OBJECT_STANDING_TILE
 	add hl, bc
 	ld a, [hl]
 	and $f0
 	cp HI_NYBBLE_SIDE_BUOYS
-	jr z, .stand
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_STEP
+	jr z, .on_buoys
 	xor a
 	ret
-.stand
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_STAND
+.on_buoys
 	scf
 	ret
 
@@ -515,7 +518,7 @@ FollowerReactLookAround:
 	call FollowerReactionInit
 	ld hl, OBJECT_ACTION
 	add hl, bc
-	ld [hl], OBJECT_ACTION_STEP
+	ld [hl], OBJECT_ACTION_STAND ; Crimson: no stepping in place
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld a, [hl]
@@ -581,7 +584,7 @@ FollowerReactGlance:
 	call FollowerReactionInit
 	ld hl, OBJECT_ACTION
 	add hl, bc
-	ld [hl], OBJECT_ACTION_STEP
+	ld [hl], OBJECT_ACTION_STAND ; Crimson: no stepping in place
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld a, [hl]
