@@ -125,7 +125,7 @@ FollowerFieldMoveScript::
 ; into the player, pops out toward the target and returns beside the player
 	callasm FollowerIsFieldMoveUser
 	iffalse .done
-	loadmem wFollowerPartyIndex, 0
+	loadmem wFollowerPartyIndex, 2 ; fast: transitions shouldn't keep the player waiting
 	scall FollowerMoveUnderPlayerScript
 	waitsfx
 	readvar VAR_FACING
@@ -174,7 +174,7 @@ FollowerSurfScript::
 	farscall FollowerAnimatedRecallScript
 	end
 .follower_surfs
-	loadmem wFollowerPartyIndex, 0
+	loadmem wFollowerPartyIndex, 2 ; fast: transitions shouldn't keep the player waiting
 	scall FollowerMoveUnderPlayerScript
 	scall FollowerJointTransitionScript
 	end
@@ -198,7 +198,7 @@ FollowerFlyDepartureScript::
 	farscall FollowerAnimatedRecallScript
 	end
 .flier
-	loadmem wFollowerPartyIndex, 1
+	loadmem wFollowerPartyIndex, 2 ; fast: transitions shouldn't keep the player waiting
 	scall FollowerMoveUnderPlayerScript
 	scall FollowerJointTransitionScript
 	end
@@ -207,7 +207,7 @@ FollowerDigDepartureScript::
 ; 03:5376 - Dig, Escape Rope and Teleport
 	callasm FollowerStateToScriptVar
 	ifnotequal 1, .done
-	loadmem wFollowerPartyIndex, 1
+	loadmem wFollowerPartyIndex, 2 ; fast: transitions shouldn't keep the player waiting
 	scall FollowerMoveUnderPlayerScript
 	scall FollowerJointTransitionScript
 .done
@@ -215,10 +215,20 @@ FollowerDigDepartureScript::
 
 FollowerArrivalScript::
 ; 03:51D4 / 03:53F6 - release the follower after Fly, Dig, Teleport
+	; it reappears on the player's tile and steps out from there (released
+	; beside the player instead, the reposition step would carry it a second
+	; tile away or back onto the player)
+	loadmem wFollowerPartyIndex, FOLLOWER_PENDING_SURF_LAND
 	scall FollowerReleaseAfterTransitionScript
 	callasm FollowerStateToScriptVar
 	ifnotequal 1, .done
+	; landed in a doorway or cave mouth: the player walks out of it next, so
+	; the follower waits hidden under the player, as after entering a door
+	callasm FollowerArrivalOnWarpTile
+	iftrue .done
 	scall FollowerRepositionScript
+	; no free tile to step out to: wait hidden under the player
+	callasm FollowerHideIfUnderPlayer
 .done
 	end
 

@@ -419,6 +419,11 @@ FollowerRelease::
 	pop af
 	cp FOLLOWER_PENDING_SURF_LAND
 	jr z, .placed
+	cp FOLLOWER_PENDING_LANDING
+	jr nz, .not_landing
+	call FollowerPlaceAfterLanding
+	jr .placed
+.not_landing
 	cp FOLLOWER_PENDING_SILENT
 	call z, .store_marker
 	call FollowerPlaceBesidePlayer
@@ -812,6 +817,21 @@ FollowerSwapPartyMons::
 ; ------------------------------------------------------------------
 ; Placement beside the player (7D:4C73 / 7D:4D27)
 ; ------------------------------------------------------------------
+
+FollowerPlaceAfterLanding:
+; the player just stepped out of the water. The Surf user appears in the water
+; behind the player (it carried the player ashore) and follows onto land; any
+; other follower comes out of its ball on land beside the player.
+; a = $f2 if no free tile was found (it then waits hidden under the player)
+	ld a, [wFollowerPartyIndex]
+	inc a
+	ld b, a
+	ld a, [wFollowerSurfSlot]
+	cp b
+	jr nz, FollowerPlaceBesidePlayer
+	call FollowerPlaceBehindPlayer
+	xor a
+	ret
 
 FollowerPlaceBesidePlayer:
 ; a = $f2 if no free tile was found
@@ -1894,7 +1914,22 @@ FollowerReloadGfx::
 	ldh [hUsedSpriteIndex], a
 	ld a, [hl]
 	ldh [hUsedSpriteTile], a
+	; copy the tiles with HDMA in one go: the default copy only moves eight
+	; tiles per frame and freezes the overworld while it waits
+	ld a, [wSpriteFlags]
+	push af
+	set SPRITEFLAGS_FAST_TRANSFER_F, a
+	ld [wSpriteFlags], a
 	farcall GetUsedSprite
+	pop af
+	ld b, a
+	ld a, [wSpriteFlags]
+	res SPRITEFLAGS_FAST_TRANSFER_F, a
+	bit SPRITEFLAGS_FAST_TRANSFER_F, b
+	jr z, .fast_done
+	set SPRITEFLAGS_FAST_TRANSFER_F, a
+.fast_done
+	ld [wSpriteFlags], a
 FollowerRefreshPalette:
 	call FollowerGetObjectStruct
 	ret c
@@ -1951,11 +1986,18 @@ FollowerPendingUpdate::
 	ld a, [wFollowerSurfSlot]
 	and a
 	ret z
+	; still surfing or riding: FollowerRelease would refuse, and the marker
+	; below would be left behind for the Bicycle's get-off release to misread
+	ld b, a
+	ld a, [wPlayerState]
+	and a ; PLAYER_NORMAL
+	ret nz
+	ld a, b
 	cp FOLLOWER_SURF_RESELECT
 	jr nz, .update
 	call FollowerRestoreAfterPartyChange
 .update
-	ld a, FOLLOWER_PENDING_SURF_LAND
+	ld a, FOLLOWER_PENDING_LANDING
 	ld [wFollowerPartyIndex], a
 FollowerPendingRelease:
 ; 7D:4527 - a = marker; release, then play the matching sound
@@ -1982,12 +2024,18 @@ FollowerPendingRelease:
 	ld de, SFX_UNKNOWN_63
 .got_sfx
 	pop af
+	push af
 	cp FOLLOWER_PENDING_SILENT
 	jr z, .silent
 	call PlaySFX
 .silent
 	xor a
 	ld [wFollowerSurfSlot], a
+	pop af
+	; after Surf it shows right away where FollowerRelease put it (its tiles
+	; are already loaded above, so only the palette needs refreshing)
+	cp FOLLOWER_PENDING_LANDING
+	jp z, FollowerRefreshPalette
 	call FollowerSetInvisible
 	jp FollowerReloadGfx
 .fail
@@ -2721,6 +2769,37 @@ FollowerStateToScriptVar::
 	ld [wScriptVar], a
 	ret
 
+FollowerArrivalOnWarpTile::
+; wScriptVar = TRUE (and the follower hidden) if the player arrived on a
+; door, cave or staircase tile, which the player then walks out of
+	xor a
+	ld [wScriptVar], a
+	ld a, [wPlayerStandingTile]
+	cp COLL_DOOR
+	jr z, .yes
+	cp COLL_NIGHT_DOOR
+	jr z, .yes
+	cp COLL_DOOR_79
+	jr z, .yes
+	cp COLL_STAIRCASE
+	jr z, .yes
+	cp COLL_CAVE
+	ret nz
+.yes
+	call FollowerSetInvisible
+	ld a, TRUE
+	ld [wScriptVar], a
+	ret
+
+FollowerHideIfUnderPlayer::
+; a transition left the follower standing on the player's tile: hide it there
+; until the player walks off (like after any other warp)
+	call FollowerIsUnderPlayer
+	ld a, [wScriptVar]
+	and a
+	ret z
+	jp FollowerSetInvisible
+
 FollowerIsUnderPlayer::
 ; 7D:4CFF - wScriptVar = TRUE if the follower stands on the player's tile
 	call FollowerGetObjectStruct
@@ -2820,7 +2899,7 @@ FollowerBuildReposition::
 	jr nc, .got
 	ld a, DOWN
 .got
-	add movement_step
+	add movement_big_step ; a quick hop out, so the player gets control back sooner
 	call AppendToMovementBuffer
 	ld a, TRUE
 	jr .end
@@ -2924,6 +3003,11 @@ FollowerMapSetupContinue::
 
 FollowerMapSetupReload::
 ; CC map setup command $30
+	; the Bug-Catching Contest hides the follower's slot until it ends (every
+	; battle reloads the map): looking for it now would forget the follower
+	ld a, [wFollowerSuppress]
+	cp FOLLOWER_SUPPRESS_CONTEST
+	ret z
 	call FollowerRestoreAfterPartyChange
 	jp FollowerRecheckAfterReload
 

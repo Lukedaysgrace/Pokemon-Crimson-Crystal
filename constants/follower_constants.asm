@@ -20,6 +20,7 @@ DEF FOLLOWER_IN_BALL EQU PARTY_LENGTH
 ; markers stored in wFollowerPartyIndex by the transition helpers
 DEF FOLLOWER_PENDING_SURF_LAND EQU $fa ; release after leaving water
 DEF FOLLOWER_PENDING_SILENT    EQU $fb ; release without the ball sound
+DEF FOLLOWER_PENDING_LANDING   EQU $f9 ; release right after the player leaves the water
 DEF FOLLOWER_BALL_GFX          EQU $fe ; draw the ball while recalling
 DEF FOLLOWER_FACE_LEADER       EQU $ff
 
