@@ -1,47 +1,92 @@
+DEF INTRO_PLAYER_PIC_X EQU 6
+DEF INTRO_PLAYER_PIC_Y EQU 4
+DEF INTRO_PLAYER_PIC_SIZE EQU 7 ; tiles
+DEF INTRO_PLAYER_PIC_RIGHT_X EQU INTRO_PLAYER_PIC_X + INTRO_PLAYER_PIC_SIZE
+DEF INTRO_PLAYER_SLIDE_STEP EQU 1 ; pixel per frame
+
 MovePlayerPicRight:
-	hlcoord 6, 4
-	ld de, 1
+	hlcoord INTRO_PLAYER_PIC_X, INTRO_PLAYER_PIC_Y
+	decoord INTRO_PLAYER_PIC_RIGHT_X, INTRO_PLAYER_PIC_Y
+	ld a, -INTRO_PLAYER_SLIDE_STEP
 	jr MovePlayerPic
 
 MovePlayerPicLeft:
-	hlcoord 13, 4
-	ld de, -1
+	hlcoord INTRO_PLAYER_PIC_RIGHT_X, INTRO_PLAYER_PIC_Y
+	decoord INTRO_PLAYER_PIC_X, INTRO_PLAYER_PIC_Y
+	ld a, INTRO_PLAYER_SLIDE_STEP
 	; fallthrough
 
 MovePlayerPic:
-; Move player pic at hl by de * 7 tiles.
-	ld c, $8
-.loop
-	push bc
+; Stage the final position in wTileMap. Keep the original picture in VRAM,
+; with blank tiles and attributes in the offscreen columns exposed by SCX.
+	push af
 	push hl
 	push de
+	farcall HDMATransferAttrMapAndTileMapToWRAMBank3
 	xor a
 	ldh [hBGMapMode], a
-	lb bc, 7, 7
-	predef PlaceGraphic
-	xor a
-	ldh [hBGMapThird], a
-	call WaitBGMap
-	call DelayFrame
 	pop de
 	pop hl
-	add hl, de
+	push de
+	lb bc, INTRO_PLAYER_PIC_SIZE, INTRO_PLAYER_PIC_SIZE
+	call ClearBox
+	pop hl
+	xor a
+	ld [wBoxAlignment], a
+	ldh [hGraphicStartTile], a
+	lb bc, INTRO_PLAYER_PIC_SIZE, INTRO_PLAYER_PIC_SIZE
+	predef PlaceGraphic
+	pop af
+	ld d, a
+	ld e, 0
+
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wLYOverrides)
+	ldh [rSVBK], a
+	xor a
+	ld hl, wLYOverrides
+	ld bc, SCREEN_HEIGHT_PX
+	call ByteFill
+	ld a, LOW(rSCX)
+	ldh [hLCDCPointer], a
+
+; The STAT handler sets SCX in HBlank for the following line. Only the
+; portrait rows scroll, so the dialogue stays fixed.
+	ld c, INTRO_PLAYER_PIC_SIZE * TILE_WIDTH / INTRO_PLAYER_SLIDE_STEP - 1
+.scroll
+	push bc
+	ld a, e
+	add d
+	ld e, a
+	ld hl, wLYOverrides + INTRO_PLAYER_PIC_Y * TILE_WIDTH - 1
+	ld bc, INTRO_PLAYER_PIC_SIZE * TILE_WIDTH
+	call ByteFill
 	pop bc
 	dec c
-	ret z
-	push hl
-	push bc
-	ld a, l
-	sub e
-	ld l, a
-	ld a, h
-	sbc d
-	ld h, a
-	lb bc, 7, 7
-	call ClearBox
-	pop bc
-	pop hl
-	jr .loop
+	jr z, .finish
+	call DelayFrame
+	jr .scroll
+
+.finish
+; Let the last scrolled portrait finish drawing before releasing its WRAM
+; bank. The next VBlank copies the destination tilemap for the final step.
+.wait_visible
+	ldh a, [rLY]
+	cp LY_VBLANK
+	jr nc, .wait_visible
+.wait_below_pic
+	ldh a, [rLY]
+	cp (INTRO_PLAYER_PIC_Y + INTRO_PLAYER_PIC_SIZE) * TILE_WIDTH
+	jr c, .wait_below_pic
+	xor a
+	ldh [hLCDCPointer], a
+	pop af
+	ldh [rSVBK], a
+	farcall HDMATransferTileMapToWRAMBank3
+	ld a, 1
+	ldh [hBGMapMode], a
+	ret
 
 ShowPlayerNamingChoices:
 	ld hl, GoldNameMenuHeader
@@ -207,7 +252,7 @@ HOF_LoadTrainerFrontpic:
 	ret
 
 DrawIntroPlayerPic:
-; Draw the player pic at (6,4).
+; Draw the player pic at its starting position.
 
 ; Get class
 	ld e, GOLD
@@ -243,14 +288,14 @@ DrawIntroPlayerPic:
 	ld de, LyraPic
 .GotPic:
 	ld hl, vTiles2
-	ld c, 7 * 7 ; dimensions
+	ld c, INTRO_PLAYER_PIC_SIZE * INTRO_PLAYER_PIC_SIZE
 	call Get2bpp
 
 ; Draw
 	xor a
 	ldh [hGraphicStartTile], a
-	hlcoord 6, 4
-	lb bc, 7, 7
+	hlcoord INTRO_PLAYER_PIC_X, INTRO_PLAYER_PIC_Y
+	lb bc, INTRO_PLAYER_PIC_SIZE, INTRO_PLAYER_PIC_SIZE
 	predef PlaceGraphic
 	ret
 
