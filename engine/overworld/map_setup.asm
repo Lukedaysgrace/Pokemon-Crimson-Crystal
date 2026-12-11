@@ -103,6 +103,7 @@ MapSetupCommands:
 	dba FollowerMapSetupFinish ; 32
 	dba FollowerMapSetupContinue ; 33
 	dba FollowerMapSetupReload ; 34
+	dba FollowerMapSetupKeepPalettes ; 35
 
 DontScrollText:
 	xor a

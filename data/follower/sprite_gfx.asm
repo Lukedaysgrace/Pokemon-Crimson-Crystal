@@ -580,3 +580,180 @@ UnownZFollowerGFX::
 	INCBIN "gfx/followers/unown_z.2bpp"
 SwinubWhirlwindFollowerGFX::
 	INCBIN "gfx/followers/swinub_whirlwind.2bpp"
+
+; Additional walking sheets from the supplied follower sprite batch.
+
+SECTION "Follower Sprites 8", ROMX
+
+HonchkrowFollowerGFX::
+	INCBIN "gfx/followers/261_honchkrow.2bpp"
+AmbipomFollowerGFX::
+	INCBIN "gfx/followers/262_ambipom.2bpp"
+BagonFollowerGFX::
+	INCBIN "gfx/followers/264_bagon.2bpp"
+ShelgonFollowerGFX::
+	INCBIN "gfx/followers/265_shelgon.2bpp"
+SalamenceFollowerGFX::
+	INCBIN "gfx/followers/266_salamence.2bpp"
+ElectivireFollowerGFX::
+	INCBIN "gfx/followers/268_electivire.2bpp"
+RaltsFollowerGFX::
+	INCBIN "gfx/followers/270_ralts.2bpp"
+KirliaFollowerGFX::
+	INCBIN "gfx/followers/271_kirlia.2bpp"
+GardevoirFollowerGFX::
+	INCBIN "gfx/followers/272_gardevoir.2bpp"
+GalladeFollowerGFX::
+	INCBIN "gfx/followers/273_gallade.2bpp"
+GlaceonFollowerGFX::
+	INCBIN "gfx/followers/274_glaceon.2bpp"
+LeafeonFollowerGFX::
+	INCBIN "gfx/followers/275_leafeon.2bpp"
+GliscorFollowerGFX::
+	INCBIN "gfx/followers/277_gliscor.2bpp"
+LickilickyFollowerGFX::
+	INCBIN "gfx/followers/278_lickilicky.2bpp"
+MagmortarFollowerGFX::
+	INCBIN "gfx/followers/279_magmortar.2bpp"
+MagnezoneFollowerGFX::
+	INCBIN "gfx/followers/280_magnezone.2bpp"
+MamoswineFollowerGFX::
+	INCBIN "gfx/followers/281_mamoswine.2bpp"
+MismagiusFollowerGFX::
+	INCBIN "gfx/followers/283_mismagius.2bpp"
+PorygonZFollowerGFX::
+	INCBIN "gfx/followers/284_porygon_z.2bpp"
+RhyperiorFollowerGFX::
+	INCBIN "gfx/followers/285_rhyperior.2bpp"
+TangrowthFollowerGFX::
+	INCBIN "gfx/followers/289_tangrowth.2bpp"
+TogekissFollowerGFX::
+	INCBIN "gfx/followers/290_togekiss.2bpp"
+WeavileFollowerGFX::
+	INCBIN "gfx/followers/292_weavile.2bpp"
+YanmegaFollowerGFX::
+	INCBIN "gfx/followers/294_yanmega.2bpp"
+LileepFollowerGFX::
+	INCBIN "gfx/followers/295_lileep.2bpp"
+CradilyFollowerGFX::
+	INCBIN "gfx/followers/296_cradily.2bpp"
+AnorithFollowerGFX::
+	INCBIN "gfx/followers/297_anorith.2bpp"
+ArmaldoFollowerGFX::
+	INCBIN "gfx/followers/298_armaldo.2bpp"
+
+SECTION "Follower Sprites 9", ROMX
+
+DuskullFollowerGFX::
+	INCBIN "gfx/followers/301_duskull.2bpp"
+DusclopsFollowerGFX::
+	INCBIN "gfx/followers/302_dusclops.2bpp"
+DusknoirFollowerGFX::
+	INCBIN "gfx/followers/303_dusknoir.2bpp"
+SnoverFollowerGFX::
+	INCBIN "gfx/followers/330_snover.2bpp"
+AbomasnowFollowerGFX::
+	INCBIN "gfx/followers/331_abomasnow.2bpp"
+SwabluFollowerGFX::
+	INCBIN "gfx/followers/332_swablu.2bpp"
+AltariaFollowerGFX::
+	INCBIN "gfx/followers/333_altaria.2bpp"
+ShroomishFollowerGFX::
+	INCBIN "gfx/followers/341_shroomish.2bpp"
+BreloomFollowerGFX::
+	INCBIN "gfx/followers/342_breloom.2bpp"
+BunearyFollowerGFX::
+	INCBIN "gfx/followers/343_buneary.2bpp"
+LopunnyFollowerGFX::
+	INCBIN "gfx/followers/344_lopunny.2bpp"
+NumelFollowerGFX::
+	INCBIN "gfx/followers/345_numel.2bpp"
+CameruptFollowerGFX::
+	INCBIN "gfx/followers/346_camerupt.2bpp"
+CroagunkFollowerGFX::
+	INCBIN "gfx/followers/352_croagunk.2bpp"
+ToxicroakFollowerGFX::
+	INCBIN "gfx/followers/353_toxicroak.2bpp"
+DrifloonFollowerGFX::
+	INCBIN "gfx/followers/354_drifloon.2bpp"
+DrifblimFollowerGFX::
+	INCBIN "gfx/followers/355_drifblim.2bpp"
+TrapinchFollowerGFX::
+	INCBIN "gfx/followers/364_trapinch.2bpp"
+VibravaFollowerGFX::
+	INCBIN "gfx/followers/365_vibrava.2bpp"
+FlygonFollowerGFX::
+	INCBIN "gfx/followers/366_flygon.2bpp"
+SnoruntFollowerGFX::
+	INCBIN "gfx/followers/367_snorunt.2bpp"
+FroslassFollowerGFX::
+	INCBIN "gfx/followers/368_froslass.2bpp"
+CranidosFollowerGFX::
+	INCBIN "gfx/followers/391_cranidos.2bpp"
+RampardosFollowerGFX::
+	INCBIN "gfx/followers/392_rampardos.2bpp"
+ShieldonFollowerGFX::
+	INCBIN "gfx/followers/393_shieldon.2bpp"
+BastiodonFollowerGFX::
+	INCBIN "gfx/followers/394_bastiodon.2bpp"
+FeebasFollowerGFX::
+	INCBIN "gfx/followers/397_feebas.2bpp"
+MiloticFollowerGFX::
+	INCBIN "gfx/followers/398_milotic.2bpp"
+
+SECTION "Follower Sprites 10", ROMX
+
+RioluFollowerGFX::
+	INCBIN "gfx/followers/404_riolu.2bpp"
+LucarioFollowerGFX::
+	INCBIN "gfx/followers/405_lucario.2bpp"
+MunchlaxFollowerGFX::
+	INCBIN "gfx/followers/410_munchlax.2bpp"
+TorkoalFollowerGFX::
+	INCBIN "gfx/followers/411_torkoal.2bpp"
+ElectrikeFollowerGFX::
+	INCBIN "gfx/followers/447_electrike.2bpp"
+ManectricFollowerGFX::
+	INCBIN "gfx/followers/448_manectric.2bpp"
+AronFollowerGFX::
+	INCBIN "gfx/followers/453_aron.2bpp"
+LaironFollowerGFX::
+	INCBIN "gfx/followers/454_lairon.2bpp"
+AggronFollowerGFX::
+	INCBIN "gfx/followers/455_aggron.2bpp"
+ZangooseFollowerGFX::
+	INCBIN "gfx/followers/461_zangoose.2bpp"
+SeviperFollowerGFX::
+	INCBIN "gfx/followers/462_seviper.2bpp"
+ShuppetFollowerGFX::
+	INCBIN "gfx/followers/463_shuppet.2bpp"
+BanetteFollowerGFX::
+	INCBIN "gfx/followers/464_banette.2bpp"
+MawileFollowerGFX::
+	INCBIN "gfx/followers/474_mawile.2bpp"
+SableyeFollowerGFX::
+	INCBIN "gfx/followers/479_sableye.2bpp"
+AzurillFollowerGFX::
+	INCBIN "gfx/followers/483_azurill.2bpp"
+WynautFollowerGFX::
+	INCBIN "gfx/followers/484_wynaut.2bpp"
+BonslyFollowerGFX::
+	INCBIN "gfx/followers/485_bonsly.2bpp"
+MimeJrFollowerGFX::
+	INCBIN "gfx/followers/486_mime_jr.2bpp"
+HappinyFollowerGFX::
+	INCBIN "gfx/followers/487_happiny.2bpp"
+MantykeFollowerGFX::
+	INCBIN "gfx/followers/488_mantyke.2bpp"
+StarlyFollowerGFX::
+	INCBIN "gfx/followers/489_starly.2bpp"
+StaraviaFollowerGFX::
+	INCBIN "gfx/followers/490_staravia.2bpp"
+StaraptorFollowerGFX::
+	INCBIN "gfx/followers/491_staraptor.2bpp"
+JirachiFollowerGFX::
+	INCBIN "gfx/followers/496_jirachi.2bpp"
+HippopotasFollowerGFX::
+	INCBIN "gfx/followers/501_hippopotas.2bpp"
+HippowdonFollowerGFX::
+	INCBIN "gfx/followers/502_hippowdon.2bpp"

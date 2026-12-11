@@ -2927,6 +2927,75 @@ FollowerMapSetupReload::
 	call FollowerRestoreAfterPartyChange
 	jp FollowerRecheckAfterReload
 
+FollowerMapSetupKeepPalettes::
+; map setup command $35: map_keep_palettes for a map connection.
+; _UpdateSprites keeps the old map's OAM through the connection, so the
+; follower stays drawn while its object struct is respawned (the new struct
+; has no facing until its first step, so OAM can't be redrawn from it yet).
+; The new map can lend the follower a different OBJ palette slot, though,
+; and the kept OAM still points at the old one. Repaint the follower's kept
+; entries and commit the new palettes, holding back the OAM transfer so both
+; reach the same VBlank.
+	ldh a, [hOAMUpdate]
+	push af
+	ld a, 1
+	ldh [hOAMUpdate], a
+	call FollowerRepaintKeptOAM
+	farcall _UpdateTimePals ; what map_keep_palettes does
+	pop af
+	ldh [hOAMUpdate], a
+	; Let that VBlank happen here. Once the setup returns, the overworld
+	; loop starts rebuilding OAM, and a VBlank landing mid-rebuild would
+	; skip the OAM transfer but still upload the new palettes.
+	jp DelayFrame
+
+DEF FOLLOWER_OAM_TILES EQU 12 ; walking sprite tiles (GetFollowerSprite)
+
+FollowerRepaintKeptOAM:
+; give the follower's entries in wVirtualOAM its object struct's palette
+	call FollowerIsOut
+	ret nc
+	call FollowerGetObjectStruct
+	ret c
+	ld hl, OBJECT_PALETTE
+	add hl, bc
+	ld a, [hl]
+	and PALETTE_MASK
+	ld e, a ; new palette
+	ld hl, OBJECT_SPRITE_TILE
+	add hl, bc
+	ld a, [hl]
+	ld d, 0 ; tile bit 7 set: VRAM bank 0 (see InitSprites)
+	bit 7, a
+	jr nz, .got_bank
+	ld d, VRAM_BANK_1
+.got_bank
+	and $7f
+	ld b, a ; first tile
+	ld hl, wVirtualOAM + SPRITEOAMSTRUCT_TILE_ID
+	ld c, NUM_SPRITE_OAM_STRUCTS
+.loop
+	ld a, [hli] ; tile (step frames add $80, see Facings)
+	and $7f
+	sub b
+	cp FOLLOWER_OAM_TILES
+	jr nc, .next
+	ld a, [hl] ; attributes
+	and VRAM_BANK_1
+	cp d
+	jr nz, .next
+	ld a, [hl]
+	and $ff ^ PALETTE_MASK
+	or e
+	ld [hl], a
+.next
+	inc hl
+	inc hl
+	inc hl
+	dec c
+	jr nz, .loop
+	ret
+
 ; ------------------------------------------------------------------
 ; Happiness from walking together (7D:43F1)
 ; ------------------------------------------------------------------

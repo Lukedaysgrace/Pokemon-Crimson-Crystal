@@ -1,7 +1,7 @@
-; Exact Crystal Clear follower colors (colors 1 and 2 of the follower's OBJ
+; Custom follower colors (colors 1 and 2 of the follower's OBJ
 ; palette; color 0 is transparent and color 3 is black), normal then shiny.
 ; Loaded into a sprite palette slot the current map leaves free (see
-; FollowerChooseColorSlot). Species without Crystal Clear colors use 0s and
+; FollowerChooseColorSlot). Species without custom colors use 0s and
 ; fall back to FollowerPalettes / FollowerShinyPalettes.
 
 FollowerColors::
@@ -256,5 +256,256 @@ FollowerColors::
 	RGB 25,17,28, 10, 0,31, 24,27,31, 31,15,20 ; LUGIA
 	RGB 27,31,27, 31, 7, 3, 27,31,27, 31,23, 0 ; HO_OH
 	RGB 27,31,27, 10,31, 0, 27,31,27, 31,16,21 ; CELEBI
-	ds (NUM_POKEMON - 251) * 4 * 2 ; no Crystal Clear colors yet
+	ds 4 * 2 ; CHARMANDER_CLONE
+	ds 4 * 2 ; CHARMELEON_CLONE
+	ds 4 * 2 ; CHARIZARD_CLONE
+	ds 4 * 2 ; SQUIRTLE_CLONE
+	ds 4 * 2 ; WARTORTLE_CLONE
+	ds 4 * 2 ; BLASTOISE_CLONE
+	ds 4 * 2 ; BULBASAUR_CLONE
+	ds 4 * 2 ; IVYSAUR_CLONE
+	ds 4 * 2 ; VENUSAUR_CLONE
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 18, 6,18 ; HONCHKROW
+	RGB 31,19,10, 18, 6,18, 31,19,10, 29, 2,20 ; AMBIPOM
+	ds 4 * 2 ; ANNIHILAPE
+	RGB 31,19,10, 10, 8,31, 31,19,10,  7,23, 2 ; BAGON
+	RGB 31,19,10,  6, 9, 9, 31,19,10,  7,23, 2 ; SHELGON
+	RGB 31,19,10, 10, 8,31, 31,19,10,  7,23, 2 ; SALAMENCE
+	ds 4 * 2 ; DUDUNSPARCE
+	RGB 31,19,10, 15,10, 3, 31,19,10, 31, 7, 1 ; ELECTIVIRE
+	ds 4 * 2 ; FARIGIRAF
+	RGB 31,19,10,  7,23, 2, 31,19,10, 10, 8,31 ; RALTS
+	RGB 31,19,10,  7,23, 2, 31,19,10, 10, 8,31 ; KIRLIA
+	RGB 31,19,10,  7,23, 2, 31,19,10, 10, 8,31 ; GARDEVOIR
+	RGB 31,19,10,  7,23, 2, 31,19,10, 10, 8,31 ; GALLADE
+	RGB 31,19,10, 10, 8,31, 31,19,10, 18, 6,18 ; GLACEON
+	RGB 31,19,10,  7,23, 2, 31,19,10, 15,10, 3 ; LEAFEON
+	ds 4 * 2 ; SYLVEON
+	RGB 31,19,10, 18, 6,18, 31,19,10, 10, 8,31 ; GLISCOR
+	RGB 31,19,10, 29, 2,20, 31,19,10, 15,10, 3 ; LICKILICKY
+	RGB 31,19,10, 31, 7, 1, 31,19,10, 29, 2,20 ; MAGMORTAR
+	RGB 31,19,10, 10, 8,31, 31,19,10,  6, 9, 9 ; MAGNEZONE
+	RGB 31,19,10, 15,10, 3, 31,19,10,  7,23, 2 ; MAMOSWINE
+	ds 4 * 2 ; MESMERIA
+	RGB 31,19,10, 18, 6,18, 31,19,10,  7,23, 2 ; MISMAGIUS
+	RGB 31,19,10, 29, 2,20, 31,19,10, 10, 8,31 ; PORYGON_Z
+	RGB 31,19,10, 31, 7, 1, 31,19,10,  7,23, 2 ; RHYPERIOR
+	ds 4 * 2 ; VENIPEDE
+	ds 4 * 2 ; WHIRLIPEDE
+	ds 4 * 2 ; SCOLIPEDE
+	RGB 31,19,10, 10, 8,31, 31,19,10,  7,23, 2 ; TANGROWTH
+	RGB 31,19,10, 31, 7, 1, 31,19,10, 10, 8,31 ; TOGEKISS
+	ds 4 * 2 ; URSALUNA
+	RGB 31,19,10,  7,23, 2, 31,19,10, 10, 8,31 ; WEAVILE
+	ds 4 * 2 ; WYRDEER
+	RGB 31,19,10,  7,23, 2, 31,19,10, 10, 8,31 ; YANMEGA
+	RGB 31,19,10, 18, 6,18, 31,19,10,  7,23, 2 ; LILEEP
+	RGB 31,19,10,  7,23, 2, 31,19,10, 29, 2,20 ; CRADILY
+	RGB 16,16,16, 27, 6, 6, 15,10, 3, 31,19,10 ; ANORITH
+	RGB 31,19,10, 10, 8,31, 31,19,10, 31, 7, 1 ; ARMALDO
+	ds 4 * 2 ; GOLETT
+	ds 4 * 2 ; GOLURK
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 31, 7, 1 ; DUSKULL
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 31, 7, 1 ; DUSCLOPS
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 10, 8,31 ; DUSKNOIR
+	ds 4 * 2 ; TIMBURR
+	ds 4 * 2 ; GURDURR
+	ds 4 * 2 ; CONKELDURR
+	ds 4 * 2 ; LARVESTA
+	ds 4 * 2 ; VOLCARONA
+	ds 4 * 2 ; DEINO
+	ds 4 * 2 ; ZWEILOUS
+	ds 4 * 2 ; HYDREIGON
+	ds 4 * 2 ; DREEPY
+	ds 4 * 2 ; DRAKLOAK
+	ds 4 * 2 ; DRAGAPULT
+	ds 4 * 2 ; IMPIDIMP
+	ds 4 * 2 ; MORGREM
+	ds 4 * 2 ; GRIMMSNARL
+	ds 4 * 2 ; TINKATINK
+	ds 4 * 2 ; TINKATUFF
+	ds 4 * 2 ; TINKATON
+	ds 4 * 2 ; FRIGIBAX
+	ds 4 * 2 ; ARCTIBAX
+	ds 4 * 2 ; BAXCALIBUR
+	ds 4 * 2 ; CHARCADET
+	ds 4 * 2 ; ARMAROUGE
+	ds 4 * 2 ; CERULEDGE
+	ds 4 * 2 ; ROOKIDEE
+	ds 4 * 2 ; CORVISQUIRE
+	ds 4 * 2 ; CORVIKNIGHT
+	RGB 31,19,10, 10, 8,31, 31,19,10, 18, 6,18 ; SNOVER
+	RGB 31,19,10,  7,23, 2, 31,19,10, 10, 8,31 ; ABOMASNOW
+	RGB 31,19,10, 10, 8,31, 31,19,10, 15,10, 3 ; SWABLU
+	RGB 31,19,10, 10, 8,31, 31,19,10, 15,10, 3 ; ALTARIA
+	ds 4 * 2 ; APPLIN
+	ds 4 * 2 ; DIPPLIN
+	ds 4 * 2 ; APPLETUN
+	ds 4 * 2 ; FLAPPLE
+	ds 4 * 2 ; HYDRAPPLE
+	ds 4 * 2 ; DURALUDON
+	ds 4 * 2 ; ARCHALUDON
+	RGB 31,19,10,  7,23, 2, 31,19,10, 31, 7, 1 ; SHROOMISH
+	RGB 31,19,10,  7,23, 2, 31,19,10, 31, 7, 1 ; BRELOOM
+	RGB 31,19,10, 15,10, 3, 31,19,10, 29, 2,20 ; BUNEARY
+	RGB 31,19,10, 15,10, 3, 31,19,10, 29, 2,20 ; LOPUNNY
+	RGB 31,19,10,  7,23, 2, 31,19,10, 10, 8,31 ; NUMEL
+	RGB 31,19,10, 31, 7, 1, 31,19,10,  6, 9, 9 ; CAMERUPT
+	ds 4 * 2 ; SIZZLIPEDE
+	ds 4 * 2 ; CENTISKORCH
+	ds 4 * 2 ; GRUBBIN
+	ds 4 * 2 ; CHARJABUG
+	ds 4 * 2 ; VIKAVOLT
+	RGB 31,19,10, 10, 8,31, 31,19,10, 29, 2,20 ; CROAGUNK
+	RGB 31,19,10, 10, 8,31, 31,19,10, 29, 2,20 ; TOXICROAK
+	RGB 31,19,10, 18, 6,18, 31,19,10, 10, 8,31 ; DRIFLOON
+	RGB 31,19,10, 18, 6,18, 31,19,10, 10, 8,31 ; DRIFBLIM
+	ds 4 * 2 ; DRILBUR
+	ds 4 * 2 ; EXCADRILL
+	ds 4 * 2 ; KOTORA
+	ds 4 * 2 ; RAITORA
+	ds 4 * 2 ; KAMITORA
+	ds 4 * 2 ; FLETCHLING
+	ds 4 * 2 ; FLETCHINDER
+	ds 4 * 2 ; TALONFLAME
+	RGB 31,19,10, 31, 7, 1, 31,19,10, 10, 8,31 ; TRAPINCH
+	RGB 31,19,10,  7,23, 2, 31,19,10, 31, 7, 1 ; VIBRAVA
+	RGB 31,19,10,  7,23, 2, 31,19,10, 10, 8,31 ; FLYGON
+	RGB 31,19,10, 31, 7, 1, 31,19,10, 10, 8,31 ; SNORUNT
+	RGB 31,19,10, 10, 8,31, 31,19,10, 18, 6,18 ; FROSLASS
+	ds 4 * 2 ; WIMPOD
+	ds 4 * 2 ; GOLISOPOD
+	ds 4 * 2 ; ZORUA
+	ds 4 * 2 ; ZOROARK
+	ds 4 * 2 ; PAWNIARD
+	ds 4 * 2 ; BISHARP
+	ds 4 * 2 ; KINGAMBIT
+	ds 4 * 2 ; WOLFAN
+	ds 4 * 2 ; RETIRED_NUZLEAF
+	ds 4 * 2 ; WARWOLF
+	ds 4 * 2 ; OVERQWIL
+	ds 4 * 2 ; SCRAGGY
+	ds 4 * 2 ; SCRAFTY
+	ds 4 * 2 ; HONEDGE
+	ds 4 * 2 ; DOUBLADE
+	ds 4 * 2 ; AEGISLASH
+	ds 4 * 2 ; TEDDIURSABM
+	ds 4 * 2 ; URSARINGBM
+	ds 4 * 2 ; URSALUNABM
+	ds 4 * 2 ; AXEW
+	ds 4 * 2 ; FRAXURE
+	ds 4 * 2 ; HAXORUS
+	RGB 31,19,10, 10, 8,31, 31,19,10, 31, 7, 1 ; CRANIDOS
+	RGB 31,19,10, 10, 8,31, 31,19,10, 31, 7, 1 ; RAMPARDOS
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 10, 8,31 ; SHIELDON
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 10, 8,31 ; BASTIODON
+	ds 4 * 2 ; CETODDLE
+	ds 4 * 2 ; CETITAN
+	RGB 31,19,10, 15,10, 3, 31,19,10, 18, 6,18 ; FEEBAS
+	RGB 31,19,10, 29, 2,20, 31,19,10, 10, 8,31 ; MILOTIC
+	ds 4 * 2 ; MIMIKYU
+	ds 4 * 2 ; CORSOLA_GALARIAN
+	ds 4 * 2 ; CURSOLA
+	ds 4 * 2 ; MR__RIME
+	ds 4 * 2 ; SIRFETCH_D
+	RGB 31,19,10, 10, 8,31, 31,19,10,  7,23, 2 ; RIOLU
+	RGB 31,19,10, 10, 8,31, 31,19,10,  7,23, 2 ; LUCARIO
+	ds 4 * 2 ; TYRUNT
+	ds 4 * 2 ; TYRANTRUM
+	ds 4 * 2 ; AMAURA
+	ds 4 * 2 ; AURORUS
+	RGB 31,19,10, 10, 8,31, 31,19,10,  6, 9, 9 ; MUNCHLAX
+	RGB 31,19,10, 31, 7, 1, 31,19,10, 15,10, 3 ; TORKOAL
+	ds 4 * 2 ; RATTATA_ALOLAN
+	ds 4 * 2 ; RATICATE_ALOLAN
+	ds 4 * 2 ; RAICHU_ALOLAN
+	ds 4 * 2 ; SANDSHREW_ALOLAN
+	ds 4 * 2 ; SANDSLASH_ALOLAN
+	ds 4 * 2 ; VULPIX_ALOLAN
+	ds 4 * 2 ; NINETALES_ALOLAN
+	ds 4 * 2 ; DIGLETT_ALOLAN
+	ds 4 * 2 ; DUGTRIO_ALOLAN
+	ds 4 * 2 ; MEOWTH_ALOLAN
+	ds 4 * 2 ; PERSIAN_ALOLAN
+	ds 4 * 2 ; GEODUDE_ALOLAN
+	ds 4 * 2 ; GRAVELER_ALOLAN
+	ds 4 * 2 ; GOLEM_ALOLAN
+	ds 4 * 2 ; GRIMER_ALOLAN
+	ds 4 * 2 ; MUK_ALOLAN
+	ds 4 * 2 ; EXEGGUTOR_ALOLAN
+	ds 4 * 2 ; MAROWAK_ALOLAN
+	ds 4 * 2 ; MEOWTH_GALARIAN
+	ds 4 * 2 ; PERRSERKER
+	ds 4 * 2 ; PONYTA_GALARIAN
+	ds 4 * 2 ; RAPIDASH_GALARIAN
+	ds 4 * 2 ; SLOWPOKE_GALARIAN
+	ds 4 * 2 ; SLOWBRO_GALARIAN
+	ds 4 * 2 ; SLOWKING_GALARIAN
+	ds 4 * 2 ; WEEZING_GALARIAN
+	ds 4 * 2 ; GROWLITHE_HISUIAN
+	ds 4 * 2 ; ARCANINE_HISUIAN
+	ds 4 * 2 ; VOLTORB_HISUIAN
+	ds 4 * 2 ; ELECTRODE_HISUIAN
+	ds 4 * 2 ; TYPHLOSION_HISUIAN
+	ds 4 * 2 ; SNEASEL_HISUIAN
+	ds 4 * 2 ; SNEASLER
+	ds 4 * 2 ; WOOPER_PALDEAN
+	ds 4 * 2 ; CLODSIRE
+	RGB 31,19,10,  7,23, 2, 31,19,10, 10, 8,31 ; ELECTRIKE
+	RGB 31,19,10, 10, 8,31, 31,19,10,  6, 9, 9 ; MANECTRIC
+	ds 4 * 2 ; WATU
+	ds 4 * 2 ; BOUNSWEET
+	ds 4 * 2 ; STEENEE
+	ds 4 * 2 ; TSAREENA
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 10, 8,31 ; ARON
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 10, 8,31 ; LAIRON
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 10, 8,31 ; AGGRON
+	ds 4 * 2 ; KLEAVOR
+	ds 4 * 2 ; GLIMMET
+	ds 4 * 2 ; GLIMMORA
+	ds 4 * 2 ; MAREANIE
+	ds 4 * 2 ; TOXAPEX
+	RGB 31,19,10, 31, 7, 1, 31,19,10, 10, 8,31 ; ZANGOOSE
+	RGB 31,19,10, 18, 6,18, 31,19,10, 29, 2,20 ; SEVIPER
+	RGB 31,19,10, 10, 8,31, 31,19,10,  7,23, 2 ; SHUPPET
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 10, 8,31 ; BANETTE
+	ds 4 * 2 ; ARCHEN
+	ds 4 * 2 ; ARCHEOPS
+	ds 4 * 2 ; TIRTOUGA
+	ds 4 * 2 ; CARRACOSTA
+	ds 4 * 2 ; LITWICK
+	ds 4 * 2 ; LAMPENT
+	ds 4 * 2 ; CHANDELURE
+	ds 4 * 2 ; JOLTIK
+	ds 4 * 2 ; GALVANTULA
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 18, 6,18 ; MAWILE
+	ds 4 * 2 ; NOIBAT
+	ds 4 * 2 ; NOIVERN
+	ds 4 * 2 ; SALANDIT
+	ds 4 * 2 ; SALAZZLE
+	RGB 31,19,10, 18, 6,18, 31,19,10, 15,10, 3 ; SABLEYE
+	ds 4 * 2 ; AEGISLASH_BLADE
+	ds 4 * 2 ; FINIZEN
+	ds 4 * 2 ; PALAFIN
+	RGB 31,19,10, 10, 8,31, 31,19,10,  7,23, 2 ; AZURILL
+	RGB 31,19,10, 10, 8,31, 31,19,10, 29, 2,20 ; WYNAUT
+	RGB 31,19,10, 15,10, 3, 31,19,10, 29, 2,20 ; BONSLY
+	RGB 31,19,10, 10, 8,31, 31,19,10,  7,23, 2 ; MIME_JR_
+	RGB 31,19,10, 29, 2,20, 31,19,10, 18, 6,18 ; HAPPINY
+	RGB 31,19,10, 29, 2,20, 31,19,10, 15,10, 3 ; MANTYKE
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 15,10, 3 ; STARLY
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 15,10, 3 ; STARAVIA
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 15,10, 3 ; STARAPTOR
+	ds 4 * 2 ; SANDILE
+	ds 4 * 2 ; KROKOROK
+	ds 4 * 2 ; KROOKODILE
+	ds 4 * 2 ; GOROCHU
+	RGB 31,19,10, 10, 8,31, 31,19,10, 31, 7, 1 ; JIRACHI
+	ds 4 * 2 ; PHANTUMP
+	ds 4 * 2 ; TREVENANT
+	ds 4 * 2 ; MIENFOO
+	ds 4 * 2 ; MIENSHAO
+	RGB 31,19,10, 15,10, 3, 31,19,10,  7,23, 2 ; HIPPOPOTAS
+	RGB 31,19,10,  6, 9, 9, 31,19,10, 15,10, 3 ; HIPPOWDON
+	ds 4 * 2 ; ZANGOOSE_SCARRED
 	assert @ - FollowerColors == NUM_POKEMON * 4 * 2, "FollowerColors size"

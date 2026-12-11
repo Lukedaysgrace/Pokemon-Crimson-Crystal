@@ -90,7 +90,7 @@ MapSetupScript_Connection:
 	db map_palettes
 	db map_weather
 	db map_stop_script
-	db map_keep_palettes
+	db map_follower_keep_palettes ; map_keep_palettes, plus the OAM kept since map_load_attributes
 	db map_wildmons
 	db map_update_roam
 	db map_animations_on
