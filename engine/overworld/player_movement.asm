@@ -628,6 +628,12 @@ ENDM
 	ld bc, wObjectStructs ; redundant
 	farcall IsNPCAtCoord
 	jr nc, .is_npc
+	; the party follower swaps places with the player (CC 20:4380)
+	ld hl, OBJECT_MOVEMENTTYPE
+	add hl, bc
+	ld a, [hl]
+	cp SPRITEMOVEDATA_PARTY_FOLLOWER
+	jr z, .is_npc
 	call .CheckStrengthBoulder
 	jr c, .no_bump
 

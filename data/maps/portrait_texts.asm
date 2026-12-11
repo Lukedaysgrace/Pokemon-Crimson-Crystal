@@ -1048,10 +1048,6 @@ PortraitTexts:
 	db 0
 	dba IlexForestSignpostText
 	db 0
-	dba IlexForestTickingFadesText
-	db 0
-	dba IlexForestTickingText
-	db 0
 	dba Text_CharcoalMasterIntro
 	db 0
 	dba Text_CharcoalMasterOutro

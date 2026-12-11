@@ -47,13 +47,13 @@ ShowPlayerNamingChoices:
 	ld hl, GoldNameMenuHeader
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .CheckIndigo
+	jr nz, .CheckMark
 	ld hl, MintNameMenuHeader
 	jr .GotGender
-.CheckIndigo
-	cp PLAYERGENDER_INDIGO
+.CheckMark
+	cp PLAYERGENDER_MARK
 	jr nz, .CheckFemale
-	ld hl, IndigoNameMenuHeader
+	ld hl, MarkNameMenuHeader
 	jr .GotGender
 .CheckFemale
 	bit PLAYERGENDER_FEMALE_F, a
@@ -79,15 +79,15 @@ GetPlayerIcon:
 
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .CheckIndigo
+	jr nz, .CheckMark
 	ld de, MintSpriteGFX
 	ld b, BANK(MintSpriteGFX)
 	jr .done
-.CheckIndigo
-	cp PLAYERGENDER_INDIGO
+.CheckMark
+	cp PLAYERGENDER_MARK
 	jr nz, .CheckFemale
-	ld de, IndigoSpriteGFX
-	ld b, BANK(IndigoSpriteGFX)
+	ld de, MarkSpriteGFX
+	ld b, BANK(MarkSpriteGFX)
 	jr .done
 .CheckFemale
 	bit PLAYERGENDER_FEMALE_F, a
@@ -105,15 +105,15 @@ GetCardPic:
 	ld b, BANK(GoldCardPic)
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .CheckIndigo
+	jr nz, .CheckMark
 	ld hl, MintCardPic
 	ld b, BANK(MintCardPic)
 	jr .GotClass
-.CheckIndigo
-	cp PLAYERGENDER_INDIGO
+.CheckMark
+	cp PLAYERGENDER_MARK
 	jr nz, .CheckFemale
-	ld hl, IndigoCardPic
-	ld b, BANK(IndigoCardPic)
+	ld hl, MarkCardPic
+	ld b, BANK(MarkCardPic)
 	jr .GotClass
 .CheckFemale
 	bit PLAYERGENDER_FEMALE_F, a
@@ -138,8 +138,8 @@ INCBIN "gfx/trainer_card/gold_card.2bpp"
 LyraCardPic:
 INCBIN "gfx/trainer_card/lyra_card.2bpp"
 
-IndigoCardPic:
-INCBIN "gfx/trainer_card/indigo_card.2bpp"
+MarkCardPic:
+INCBIN "gfx/trainer_card/mark_card.2bpp"
 
 CardGFX:
 INCBIN "gfx/trainer_card/trainer_card.2bpp"
@@ -148,8 +148,8 @@ GetPlayerBackpic:
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
 	jp z, GetMintBackpic
-	cp PLAYERGENDER_INDIGO
-	jp z, GetIndigoBackpic
+	cp PLAYERGENDER_MARK
+	jp z, GetMarkBackpic
 	bit PLAYERGENDER_FEMALE_F, a
 	jr z, GetGoldBackpic
 	jp GetLyraBackpic
@@ -170,7 +170,7 @@ HOF_LoadTrainerFrontpic:
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
 	jr z, .GotClass
-	cp PLAYERGENDER_INDIGO
+	cp PLAYERGENDER_MARK
 	jr z, .GotClass
 	bit PLAYERGENDER_FEMALE_F, a
 	jr z, .GotClass
@@ -183,14 +183,14 @@ HOF_LoadTrainerFrontpic:
 	ld b, BANK(GoldPic) ; aka BANK(LyraPic)
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .CheckIndigoPic
+	jr nz, .CheckMarkPic
 	ld de, MintPic
 	ld b, BANK(MintPic)
 	jr .GotPic
-.CheckIndigoPic
-	cp PLAYERGENDER_INDIGO
+.CheckMarkPic
+	cp PLAYERGENDER_MARK
 	jr nz, .CheckFemalePic
-	ld de, IndigoPic
+	ld de, MarkPic
 	jr .GotPic
 .CheckFemalePic
 	bit PLAYERGENDER_FEMALE_F, a
@@ -214,7 +214,7 @@ DrawIntroPlayerPic:
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
 	jr z, .GotClass
-	cp PLAYERGENDER_INDIGO
+	cp PLAYERGENDER_MARK
 	jr z, .GotClass
 	bit PLAYERGENDER_FEMALE_F, a
 	jr z, .GotClass
@@ -228,14 +228,14 @@ DrawIntroPlayerPic:
 	ld b, BANK(GoldPic) ; aka BANK(LyraPic)
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .CheckIndigoPic
+	jr nz, .CheckMarkPic
 	ld de, MintPic
 	ld b, BANK(MintPic)
 	jr .GotPic
-.CheckIndigoPic
-	cp PLAYERGENDER_INDIGO
+.CheckMarkPic
+	cp PLAYERGENDER_MARK
 	jr nz, .CheckFemalePic
-	ld de, IndigoPic
+	ld de, MarkPic
 	jr .GotPic
 .CheckFemalePic
 	bit PLAYERGENDER_FEMALE_F, a
@@ -260,8 +260,8 @@ INCBIN "gfx/player/gold.2bpp"
 LyraPic:
 INCBIN "gfx/player/lyra.2bpp"
 
-IndigoPic:
-INCBIN "gfx/player/indigo.2bpp"
+MarkPic:
+INCBIN "gfx/player/mark.2bpp"
 
 GetMintBackpic:
 ; Mint's backpic is uncompressed.
@@ -275,10 +275,10 @@ GetLyraBackpic:
 	lb bc, BANK(LyraBackpic), 7 * 7 ; dimensions
 	jr GetUncompressedPlayerBackpic
 
-GetIndigoBackpic:
-; Indigo's backpic is uncompressed.
-	ld de, IndigoBackpic
-	lb bc, BANK(IndigoBackpic), 7 * 7 ; dimensions
+GetMarkBackpic:
+; Mark's backpic is uncompressed.
+	ld de, MarkBackpic
+	lb bc, BANK(MarkBackpic), 7 * 7 ; dimensions
 
 GetUncompressedPlayerBackpic:
 	ld hl, vTiles2 tile $31

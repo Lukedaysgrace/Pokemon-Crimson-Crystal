@@ -403,15 +403,15 @@ CrimsonVSLoadPictures:
 	jr nz, .player
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .indigo
+	jr nz, .mark
 	ld hl, MintPic
 	ld b, BANK(MintPic)
 	jr .player
-.indigo
-	cp PLAYERGENDER_INDIGO
+.mark
+	cp PLAYERGENDER_MARK
 	jr nz, .lyra
-	ld hl, IndigoPic
-	ld b, BANK(IndigoPic)
+	ld hl, MarkPic
+	ld b, BANK(MarkPic)
 	jr .player
 .lyra
 	bit PLAYERGENDER_FEMALE_F, a

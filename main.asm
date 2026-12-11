@@ -52,8 +52,6 @@ INCLUDE "engine/items/consumable_qol.asm"
 INCLUDE "engine/items/exp_relay.asm"
 INCLUDE "engine/items/exp_relay_animation.asm"
 INCLUDE "engine/events/kimono_challenge.asm"
-INCLUDE "engine/battle_anims/pokeball_wobble.asm"
-INCLUDE "engine/pokemon/knows_move.asm"
 
 
 SECTION "bank4", ROMX
@@ -376,10 +374,10 @@ SECTION "Kurt Bulk Crafting", ROMX
 
 INCLUDE "engine/events/kurt_bulk.asm"
 
-SECTION "Indigo Player Backpic", ROMX
+SECTION "Mark Player Backpic", ROMX
 
-IndigoBackpic:
-INCBIN "gfx/player/indigo_back.2bpp"
+MarkBackpic:
+INCBIN "gfx/player/mark_back.2bpp"
 
 
 SECTION "Lyra Player Backpic", ROMX
@@ -1082,3 +1080,27 @@ SECTION "Map Roof Palettes", ROMX
 
 INCLUDE "engine/tilesets/map_roof_pals.asm"
 INCLUDE "engine/overworld/callback_script.asm"
+
+
+SECTION "Party Follower", ROMX
+
+INCLUDE "engine/overworld/follower.asm"
+; the pointer and palette tables are read with plain loads, so they must stay
+; in the same section as the follower code
+INCLUDE "data/follower/sprites.asm"
+
+; Moved out of bank3 to make room for the party follower hooks (reached only
+; through farcall/callfar; they call only home routines).
+SECTION "Poke Ball Wobble", ROMX
+
+INCLUDE "engine/battle_anims/pokeball_wobble.asm"
+
+SECTION "Knows Move", ROMX
+
+INCLUDE "engine/pokemon/knows_move.asm"
+
+INCLUDE "data/follower/sprite_gfx.asm"
+
+SECTION "Follower Colors", ROMX
+
+INCLUDE "data/follower/colors.asm"

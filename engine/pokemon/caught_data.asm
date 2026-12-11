@@ -223,7 +223,7 @@ SetBoxmonOrEggmonCaughtData:
 	call GetWorldMapLocation
 	ld b, a
 	ld a, [wPlayerGender]
-	; Indigo (2) and Mint (3) use bit 1 too: keep only the female bit, or it
+	; Mark (2) and Mint (3) use bit 1 too: keep only the female bit, or it
 	; would rotate into bit 0 and corrupt the location
 	and 1 << PLAYERGENDER_FEMALE_F
 	rrca ; shift bit 0 (PLAYERGENDER_FEMALE_F) to bit 7 (CAUGHT_GENDER_MASK)

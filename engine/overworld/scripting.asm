@@ -925,6 +925,25 @@ Script_applymovement:
 	call GetScriptByte
 	call GetScriptObject
 	ld c, a
+	ld e, 2 ; bytes of this command read so far
+ApplyMovement_CheckFollower:
+; the party follower trails the player, steps out of the way or goes in its
+; ball first (see FollowerSceneCheckMovement)
+	push bc
+	push de
+	ld a, [wScriptPos]
+	ld l, a
+	ld a, [wScriptPos + 1]
+	ld h, a
+	ld a, [wScriptBank]
+	ld b, a
+	call GetFarHalfword
+	ld d, h
+	ld e, l
+	farcall FollowerSceneCheckMovement
+	pop hl ; l = bytes of this command read so far
+	pop bc
+	jr c, FollowerSceneRunFirst
 
 ApplyMovement:
 	push bc
@@ -958,6 +977,19 @@ SetFlagsForMovement_2:
 	farcall _SetFlagsForMovement_2
 	ret
 
+FollowerSceneRunFirst:
+; de = follower script, l = bytes of the current command read so far: step
+; back over them, so the command runs again once the script returns
+	ld a, [wScriptPos]
+	sub l
+	ld [wScriptPos], a
+	jr nc, .rewound
+	ld hl, wScriptPos + 1
+	dec [hl]
+.rewound
+	ld b, BANK(FollowerSceneRecallScript)
+	jp ScriptCall
+
 Script_applymovementlasttalked:
 ; script command 0x6a
 ; parameters: data
@@ -965,7 +997,8 @@ Script_applymovementlasttalked:
 
 	ldh a, [hLastTalked]
 	ld c, a
-	jp ApplyMovement
+	ld e, 1 ; bytes of this command read so far
+	jp ApplyMovement_CheckFollower
 
 Script_faceplayer:
 ; script command 0x6b

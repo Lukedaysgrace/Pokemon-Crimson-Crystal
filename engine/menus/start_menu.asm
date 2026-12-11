@@ -553,7 +553,11 @@ StartMenu_Pokemon:
 	call WaitBGMap
 	farcall MenuFadeIn ; fade in from FadeToMenu's white
 	call DelayFrame
+	ld a, TRUE
+	ld [wFollowerMenuAllowed], a
 	farcall PartyMenuSelect
+	ld a, 0
+	ld [wFollowerMenuAllowed], a
 	jr c, .return ; if cancelled or pressed B
 
 	call PokemonActionSubmenu

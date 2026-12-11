@@ -263,7 +263,7 @@ _CGB_PokegearPals:
 	call AddNTimes
 	ld a, [wPlayerGender]
 	ld bc, PAL_OW_PURPLE palettes
-	cp PLAYERGENDER_INDIGO
+	cp PLAYERGENDER_MARK
 	jr z, .got_player_palette
 	ld bc, PAL_OW_BLUE palettes
 	cp PLAYERGENDER_MINT
@@ -646,13 +646,13 @@ _CGB_TrainerCard:
 	ld de, wBGPals1
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .check_indigo_palette
+	jr nz, .check_mark_palette
 	ld hl, MintPlayerPalette
 	jr .got_player_palette
-.check_indigo_palette
-	cp PLAYERGENDER_INDIGO
+.check_mark_palette
+	cp PLAYERGENDER_MARK
 	jr nz, .gold_palette
-	ld hl, IndigoPlayerPalette
+	ld hl, MarkPlayerPalette
 	jr .got_player_palette
 .gold_palette
 	xor a ; GOLD
@@ -706,13 +706,13 @@ _CGB_TrainerCard:
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
 	jr z, .pic_pal_player
-	cp PLAYERGENDER_INDIGO
+	cp PLAYERGENDER_MARK
 	jr z, .pic_pal_player
 	bit PLAYERGENDER_FEMALE_F, a
 	ld a, $1 ; lyra
 	jr nz, .got_pic_pal
 .pic_pal_player
-	xor a ; gold/indigo/mint
+	xor a ; gold/mark/mint
 .got_pic_pal
 	call FillBoxCGB
 	; top-right corner still uses the border's palette
@@ -778,13 +778,13 @@ _CGB_TrainerCardKanto:
 	ld de, wBGPals1
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .check_indigo_palette
+	jr nz, .check_mark_palette
 	ld hl, MintPlayerPalette
 	jr .got_player_palette
-.check_indigo_palette
-	cp PLAYERGENDER_INDIGO
+.check_mark_palette
+	cp PLAYERGENDER_MARK
 	jr nz, .gold_palette
-	ld hl, IndigoPlayerPalette
+	ld hl, MarkPlayerPalette
 	jr .got_player_palette
 .gold_palette
 	xor a ; GOLD
@@ -838,13 +838,13 @@ _CGB_TrainerCardKanto:
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
 	jr z, .pic_pal_player
-	cp PLAYERGENDER_INDIGO
+	cp PLAYERGENDER_MARK
 	jr z, .pic_pal_player
 	bit PLAYERGENDER_FEMALE_F, a
 	ld a, $1 ; lyra
 	jr nz, .got_pic_pal
 .pic_pal_player
-	xor a ; gold/indigo/mint
+	xor a ; gold/mark/mint
 .got_pic_pal
 	call FillBoxCGB
 	; Brock

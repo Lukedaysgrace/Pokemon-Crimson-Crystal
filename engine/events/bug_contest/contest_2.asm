@@ -90,6 +90,8 @@ ContestDropOffMons:
 	ld a, [hli]
 	or [hl]
 	jr z, .fainted
+; A party follower other than the lead sits the contest out in its ball.
+	farcall FollowerContestDropOff
 ; Mask the rest of your party by setting the count to 1...
 	ld hl, wPartyCount
 	ld a, 1
@@ -126,4 +128,6 @@ ContestReturnMons:
 .done
 	ld a, b
 	ld [wPartyCount], a
+; ... and send a follower that sat the contest out back out.
+	farcall FollowerContestReturn
 	ret

@@ -188,6 +188,11 @@ BeginGoldenrodStreetlightPalettes::
 
 GoldenrodStreetlightObjectPalette::
 ; a = the actor's original OAM palette, bc = object. On carry, a is lit.
+; Characters are no longer lit under the streetlights (the lamps and the light
+; on the street still are), so the party follower can keep a spare OBJ slot
+; for its own colors.
+	and a
+	ret
 	push af
 	ld a, [wTimeOfDayPal]
 	maskbits NUM_DAYTIMES

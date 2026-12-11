@@ -169,12 +169,12 @@ BlueCloakSpriteGFX::           INCBIN "gfx/sprites/blue_cloak.2bpp"
 GreenSpriteGFX::               INCBIN "gfx/sprites/green.2bpp"
 
 
-SECTION "Indigo Sprites", ROMX
+SECTION "Mark Sprites", ROMX
 
-IndigoSpriteGFX::              INCBIN "gfx/sprites/indigo.2bpp"
-IndigoBikeSpriteGFX::          INCBIN "gfx/sprites/indigo_bike.2bpp"
-IndigoSurfSpriteGFX::          INCBIN "gfx/sprites/indigo_surf.2bpp"
-IndigoSkateboardSpriteGFX::    INCBIN "gfx/sprites/indigo_skateboard.2bpp"
+MarkSpriteGFX::                INCBIN "gfx/sprites/mark.2bpp"
+MarkBikeSpriteGFX::            INCBIN "gfx/sprites/mark_bike.2bpp"
+MarkSurfSpriteGFX::            INCBIN "gfx/sprites/mark_surf.2bpp"
+MarkSkateboardSpriteGFX::      INCBIN "gfx/sprites/mark_skateboard.2bpp"
 
 
 SECTION "Mint Sprites", ROMX

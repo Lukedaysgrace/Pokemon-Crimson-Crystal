@@ -251,6 +251,8 @@ NUM_SPRITEMOVEDATA EQU const_value
 	const STEP_TYPE_18              ; 18
 	const STEP_TYPE_SKYFALL_TOP     ; 19
 	const STEP_TYPE_NPC_JUMP_IN_PLACE ; 1a
+	const STEP_TYPE_FOLLOWER_REACT ; 1b
+	const STEP_TYPE_FOLLOWER_JUMP  ; 1c
 
 ; ObjectActionPairPointers indexes (see engine/overworld/map_object_action.asm)
 	const_def
