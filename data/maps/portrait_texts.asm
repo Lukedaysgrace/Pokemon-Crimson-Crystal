@@ -285,6 +285,8 @@ PortraitTexts:
 	db 0
 	dba CherrygroveRivalText_Seen
 	db PORTRAIT_SILVER
+	dba CherrygroveRivalText_SeenSo
+	db PORTRAIT_SILVER
 	dba CherrygroveRivalText_YouLost
 	db PORTRAIT_SILVER
 	dba CherrygroveRivalText_YouWon
