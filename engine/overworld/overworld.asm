@@ -223,7 +223,7 @@ GetSprite:
 	jr z, .follower
 	call GetMonSprite
 	ret c
-	call GetIndigoPlayerSprite
+	call GetCustomPlayerSprite
 	ret c
 
 	call GetNPCSpriteData
@@ -268,13 +268,13 @@ GetNPCSpriteData:
 	ld a, NUM_SPRITEDATA_FIELDS
 	jp AddNTimes
 
-GetIndigoPlayerSprite:
+GetCustomPlayerSprite:
 	ld d, a
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
 	jp z, GetMintPlayerSprite
-	cp PLAYERGENDER_INDIGO
-	jr nz, .not_indigo
+	cp PLAYERGENDER_MARK
+	jr nz, .not_mark
 	ld a, d
 	cp SPRITE_GOLD
 	jr z, .normal
@@ -285,29 +285,29 @@ GetIndigoPlayerSprite:
 	cp SPRITE_GOLD_SKATEBOARD
 	jr z, .skateboard
 
-.not_indigo
+.not_mark
 	ld a, d
 	and a
 	ret
 
 .normal
-	ld de, IndigoSpriteGFX
-	ld b, BANK(IndigoSpriteGFX)
+	ld de, MarkSpriteGFX
+	ld b, BANK(MarkSpriteGFX)
 	jr .done
 
 .bike
-	ld de, IndigoBikeSpriteGFX
-	ld b, BANK(IndigoBikeSpriteGFX)
+	ld de, MarkBikeSpriteGFX
+	ld b, BANK(MarkBikeSpriteGFX)
 	jr .done
 
 .surf
-	ld de, IndigoSurfSpriteGFX
-	ld b, BANK(IndigoSurfSpriteGFX)
+	ld de, MarkSurfSpriteGFX
+	ld b, BANK(MarkSurfSpriteGFX)
 	jr .done
 
 .skateboard
-	ld de, IndigoSkateboardSpriteGFX
-	ld b, BANK(IndigoSkateboardSpriteGFX)
+	ld de, MarkSkateboardSpriteGFX
+	ld b, BANK(MarkSkateboardSpriteGFX)
 
 .done
 	ld c, 12
@@ -521,26 +521,26 @@ _GetSpritePalette::
 	jr c, .is_pokemon
 	; a now holds the RESOLVED sprite id (variable sprites like
 	; SPRITE_OLIVINE_RIVAL resolve to their real sprite, e.g. Silver).
-	; Keep it in b: the Indigo check below clobbers a, and c still holds
+	; Keep it in b: the player checks below clobber a, and c still holds
 	; the unresolved id - reloading that indexed OverworldSprites out of
 	; bounds and painted the Olivine Gym rival barf green.
 	ld b, a
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
 	jr z, .check_mint
-	cp PLAYERGENDER_INDIGO
-	jr nz, .not_indigo
+	cp PLAYERGENDER_MARK
+	jr nz, .npc_palette
 	ld a, c
 	cp SPRITE_GOLD
-	jr z, .indigo
+	jr z, .mark
 	cp SPRITE_GOLD_BIKE
-	jr z, .indigo
+	jr z, .mark
 	cp SPRITE_GOLD_SURF
-	jr z, .indigo
+	jr z, .mark
 	cp SPRITE_GOLD_SKATEBOARD
-	jr nz, .not_indigo
+	jr nz, .npc_palette
 
-.indigo
+.mark
 	ld c, PAL_OW_PURPLE
 	ret
 
@@ -553,13 +553,13 @@ _GetSpritePalette::
 	cp SPRITE_LYRA_SURF
 	jr z, .mint
 	cp SPRITE_LYRA_SKATEBOARD
-	jr nz, .not_indigo
+	jr nz, .npc_palette
 
 .mint
 	ld c, PAL_OW_BLUE
 	ret
 
-.not_indigo
+.npc_palette
 	ld a, b ; the resolved sprite id, NOT c (see above)
 
 	call GetNPCSpriteData

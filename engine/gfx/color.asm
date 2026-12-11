@@ -849,8 +849,8 @@ GetPlayerOrMonPalettePointer:
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
 	jr z, .mint
-	cp PLAYERGENDER_INDIGO
-	jr z, .indigo
+	cp PLAYERGENDER_MARK
+	jr z, .mark
 	and a
 	jr z, .male
 	; Lyra shares Gold's player palette.
@@ -861,8 +861,8 @@ GetPlayerOrMonPalettePointer:
 	ld hl, PlayerPalette
 	ret
 
-.indigo
-	ld hl, IndigoPlayerPalette
+.mark
+	ld hl, MarkPlayerPalette
 	ret
 
 .mint

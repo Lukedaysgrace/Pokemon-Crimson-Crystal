@@ -222,21 +222,21 @@ gfx/battle_anims/status.2bpp: tools/gfx += --remove-whitespace
 
 gfx/player/gold.2bpp: rgbgfx += -h
 gfx/player/gold_back.2bpp: rgbgfx += -h
-gfx/player/indigo.2bpp: rgbgfx += -h
-gfx/player/indigo_back.2bpp: rgbgfx += -h
+gfx/player/mark.2bpp: rgbgfx += -h
+gfx/player/mark_back.2bpp: rgbgfx += -h
 gfx/player/lyra.2bpp: rgbgfx += -h
 gfx/player/lyra_back.2bpp: rgbgfx += -h
 gfx/player/mint.2bpp: rgbgfx += -h
 gfx/player/mintb.2bpp: rgbgfx += -h
 
 gfx/trainer_card/gold_card.2bpp: rgbgfx += -h
-gfx/trainer_card/indigo_card.2bpp: rgbgfx += -h
+gfx/trainer_card/mark_card.2bpp: rgbgfx += -h
 gfx/trainer_card/lyra_card.2bpp: rgbgfx += -h
 gfx/trainer_card/mint_card.2bpp: rgbgfx += -h
 gfx/trainer_card/leaders.2bpp: tools/gfx += --trim-whitespace
 gfx/trainer_card/kanto_leaders.2bpp: tools/gfx += --trim-whitespace
 
-gfx/overworld/gold_fish.2bpp gfx/overworld/lyra_fish.2bpp gfx/overworld/indigo_fish.2bpp gfx/overworld/mint_fish.2bpp: tools/gfx += --trim-whitespace
+gfx/overworld/gold_fish.2bpp gfx/overworld/lyra_fish.2bpp gfx/overworld/mark_fish.2bpp gfx/overworld/mint_fish.2bpp: tools/gfx += --trim-whitespace
 
 # The overworld raindrop is edited as gfx/overworld/rain.png. If the PNG does
 # not exist yet, bootstrap it with the original streak art.
