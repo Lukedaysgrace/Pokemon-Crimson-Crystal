@@ -13,7 +13,18 @@ _ReplacePlayerSprite::
 	ldh [hUsedSpriteIndex], a
 	ld a, [wUsedSprites + 1]
 	ldh [hUsedSpriteTile], a
+	; Surf/Bicycle sprite swaps happen mid-step: copy the tiles with HDMA in
+	; one go instead of eight tiles a frame, which froze the overworld
+	ld hl, wSpriteFlags
+	bit SPRITEFLAGS_FAST_TRANSFER_F, [hl]
+	push af
+	set SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 	call GetUsedSprite
+	pop af
+	jr nz, .keep_fast
+	ld hl, wSpriteFlags
+	res SPRITEFLAGS_FAST_TRANSFER_F, [hl]
+.keep_fast
 	call UpdateSprites
 	ret
 
