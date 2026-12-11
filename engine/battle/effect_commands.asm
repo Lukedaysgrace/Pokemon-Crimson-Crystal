@@ -4172,7 +4172,8 @@ BattleCommand_BurnTarget:
 	ld a, [wTypeModifier]
 	and $7f
 	ret z
-	call CheckMoveTypeMatchesTarget ; Don't burn a Fire-type
+	ld a, FIRE
+	call CheckTargetType
 	ret z
 	call GetOpponentItem
 	ld a, b
@@ -4244,7 +4245,8 @@ BattleCommand_FreezeTarget:
 	ld a, [wBattleWeather]
 	cp WEATHER_SUN
 	ret z
-	call CheckMoveTypeMatchesTarget ; Don't freeze an Ice-type
+	ld a, ICE
+	call CheckTargetType
 	ret z
 	call GetOpponentItem
 	ld a, b
@@ -6271,25 +6273,17 @@ BattleCommand_Paralyze:
 	callfar BattleParalyze_Core
 	ret
 
-CheckMoveTypeMatchesTarget:
-; Compare move type to opponent type.
-; Return z if matching the opponent type,
-; unless the move is Normal (Tri Attack).
-
+CheckTargetType:
+; Return z if either of the opponent's types is a.
 	push hl
-
+	ld b, a
 	ld hl, wEnemyMonType1
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .ok
 	ld hl, wBattleMonType1
 .ok
-
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp NORMAL
-	jr z, .normal
-
+	ld a, b
 	cp [hl]
 	jr z, .return
 
@@ -6297,12 +6291,6 @@ CheckMoveTypeMatchesTarget:
 	cp [hl]
 
 .return
-	pop hl
-	ret
-
-.normal
-	ld a, 1
-	and a
 	pop hl
 	ret
 

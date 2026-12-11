@@ -1138,6 +1138,7 @@ AIElitePredictPlayerThreat:
 	db EFFECT_LOW_KICK
 	db EFFECT_HEAVY_SLAM
 	db EFFECT_GYRO_BALL
+	db EFFECT_ELECTRO_BALL
 	db -1
 
 .TryGuess:

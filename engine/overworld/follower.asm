@@ -112,6 +112,14 @@ FollowerCheckHealth:
 	scf
 	ret
 
+FollowerRecallIfUnhealthy::
+	call FollowerIsOut
+	ret nc
+	call FollowerDecodeIndex
+	call FollowerCheckHealth
+	ret nc
+	jp FollowerRemoveObject
+
 FollowerSlotIsEgg:
 ; a = party slot: z if it holds an Egg (clobbers bc and hl)
 	ld c, a

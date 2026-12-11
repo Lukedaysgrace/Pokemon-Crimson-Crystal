@@ -11,6 +11,12 @@ Blaine's platform.
 
 Writes gfx/tilesets/volcano_gym.{png,pal}, data/tilesets/volcano_gym_*,
 maps/CinnabarGym.ablk and a preview in _artifacts/volcano_gym/.
+The cavern wall round the bowl and the exit mat at the bottom are not
+generated: they are copied, pixel for pixel, from cavern_walls.png (a full
+render of the gym; only its '#' and 'E' steps are read, so keep the bowl's
+shape in step with it).  The mat's yellow uses colours 1-2 of the text
+palette, which only trainer portraits borrow, and Blaine's portrait is never
+on screen with the door.
 The lava lies mostly still; a few widely spaced tiles, picked at random and
 randomly flipped, bubble in the eight slots $41-$48 that TilesetVolcanoGymAnim
 (shared with Clair's gym) runs, each slot on its own slow pattern
@@ -21,6 +27,8 @@ import importlib.util
 import random
 import sys
 from pathlib import Path
+
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'triad_club'))
 from kit import (ROOT, Canvas, TileStore, TILE_SLOTS, encode_room,  # noqa: E402
@@ -51,11 +59,12 @@ PALETTES = [
     [(31, 29, 12), (31, 18, 3), (27, 8, 2), (9, 2, 1)],     # 4 lava
     [(17, 12, 9), (11, 8, 6), (7, 5, 3), (2, 1, 1)],        # 5 cavern wall
     [(20, 12, 10), (12, 7, 7), (7, 4, 4), (2, 1, 1)],       # 6 Blaine's basalt dais
-    [(31, 31, 16), (31, 31, 16), (14, 9, 0), (0, 0, 0)],    # 7 text
+    # 7 text: the font uses only c0 and c3, so c1/c2 colour the exit mat
+    [(31, 31, 16), (30, 30, 11), (17, 12, 9), (0, 0, 0)],
 ]
 
 # Step map: 26 x 24 steps = 13 x 12 blocks, generated ring by ring below.
-#  #  cavern wall (boulders)      T  cavern wall face        E  exit
+#  #  cavern wall (cavern_walls.png)  T  cavern wall face    E  exit mat (cavern_walls.png)
 #  1-4  ring floors               a-c  rim of rings 1-3 (boulders)
 #  A-C  cliff face below rings 1-3 (north side of the bowl)
 #  s/t/u  gaps in the rocks down out of rings 1/2/3
@@ -87,6 +96,42 @@ TRAINERS = [  # (x, y, facing) of the nook each ring's trainer stands in
     (15, 1, 'DOWN'), (2, 12, 'RIGHT'), (21, 12, 'LEFT'), (7, 12, 'RIGHT'),
 ]
 BLAINE = (13, 11)
+
+# Hand-drawn cavern wall and exit mat (see the module docstring).
+CAVERN_ART = Path(__file__).resolve().parent / 'cavern_walls.png'
+
+
+def load_cavern_art():
+    """The art as 5-bit colours, each 8x8 tile snapped to whichever gym
+    palette fits it best (the drawing mixes pure black into a few wall-ridge
+    tiles, which the wall palette shows as its near-black)."""
+    im = Image.open(CAVERN_ART).convert('RGB')
+    assert im.size == (W * 16, H * 16), f'{CAVERN_ART.name} must be {W * 16}x{H * 16}'
+    px = im.load()
+
+    def dist(a, b):
+        return sum((p - q) ** 2 for p, q in zip(a, b))
+
+    art = [[None] * im.width for _ in range(im.height)]
+    for ty in range(0, im.height, 8):
+        for tx in range(0, im.width, 8):
+            tile = [[tuple(round(v * 31 / 255) for v in px[tx + x, ty + y]) for x in range(8)]
+                    for y in range(8)]
+            best = None
+            for pal in PALETTES:
+                snapped = [[min(pal, key=lambda p: dist(p, c)) for c in row] for row in tile]
+                err = sum(dist(a, b) for r1, r2 in zip(tile, snapped) for a, b in zip(r1, r2))
+                if best is None or err < best[0]:
+                    best = (err, snapped)
+            for y in range(8):
+                art[ty + y][tx:tx + 8] = best[1][y]
+    return art
+
+
+CAVERN = load_cavern_art()
+# Block 0 (the map border) is open cavern: this 32x32 corner of the art is
+# plain wall fill that repeats every 8 pixels, so it tiles seamlessly.
+BORDER_ORIGIN = (0, 0)
 
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 N8 = N4 + ((1, 1), (1, -1), (-1, 1), (-1, -1))
@@ -206,6 +251,14 @@ class Gym:
             self.cv.hline(sx * 16, sy * 16 + 1, 16, pal[1])
         # dark foot where the face meets the ground below
         self.cv.hline(sx * 16, sy * 16 + 15, 16, pal[3])
+
+    def cavern(self, sx, sy, ox=None, oy=None):
+        """Copy one step of the hand-drawn wall (by default the same step)."""
+        ox = sx * 16 if ox is None else ox
+        oy = sy * 16 if oy is None else oy
+        for y in range(16):
+            for x in range(16):
+                self.cv.set(sx * 16 + x, sy * 16 + y, CAVERN[oy + y][ox + x])
 
     def stairs(self, sx, sy, pal):
         for ty in range(2):
@@ -329,11 +382,11 @@ class Gym:
                     self.floor(sx, sy, PALETTES[LEVEL[c]])
                     coll = FLOOR
                 elif c == '#':
-                    self.boulder(sx, sy, PALETTES[5])
+                    self.cavern(sx, sy)
                 elif c == 'T':
                     self.face(sx, sy, PALETTES[5], lip=False)
                 elif c == 'E':
-                    self.hole(sx, sy, PALETTES[5])
+                    self.cavern(sx, sy)
                     coll = WARP_DOWN
                 elif c == '~':
                     for ty in range(2):
@@ -350,13 +403,14 @@ def main():
     cv = gym.build()
     seeded = {slot: tuple(tuple(r) for r in t) for slot, t in zip(LAVA_SLOTS, LAVA_MARKERS)}
     store = TileStore(seeded, TILE_SLOTS)
-    # Block 0 is the map border: solid cavern wall.
+    # Block 0 is the map border: open cavern wall.
     border = Canvas(2, 2)
     bg = Gym(['##', '##'])
     bg.cv = border
+    bx, by = BORDER_ORIGIN
     for y in range(2):
         for x in range(2):
-            bg.boulder(x, y, PALETTES[5])
+            bg.cavern(x, y, bx + x * 16, by + y * 16)
             border.coll[y][x] = WALL
     store, blocks, _ = encode_room(border, PALETTES, {}, store)
     store, blocks, blk = encode_room(cv, PALETTES, {}, store, blocks)

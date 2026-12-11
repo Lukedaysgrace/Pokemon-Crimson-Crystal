@@ -96,36 +96,51 @@ AISabrinaReadAction:
 	ld l, a
 	ld a, MOVE_EFFECT
 	call GetMoveAttribute
+	cp EFFECT_FUTURE_SIGHT
+	jr z, .idle_saved
 	cp EFFECT_SOLARBEAM
 	jr z, .solarbeam
-	ld hl, .NoHitThisTurn
+	ld hl, .ChargeEffects
 	ld de, 1
 	call IsInArray
+	jr nc, .attack_saved
+	jr .check_herb
+.solarbeam
+	ld a, [wBattleWeather]
+	cp WEATHER_SUN
+	jr z, .attack_saved
+.check_herb
+	ldh a, [hBattleTurn]
+	push af
+	call SetPlayerTurn
+	farcall ModernPowerHerbCheck_Core
+	pop de
+	ld a, d
+	ldh [hBattleTurn], a
+	jr c, .attack_saved
+.idle_saved
+	ld a, SABRINA_READ_IDLE
+	jr .restore
+.attack_saved
+	ld a, SABRINA_READ_ATTACK
+.restore
 	pop bc
 	pop de
 	pop hl
-	jr c, .idle
+	ret
 .attack
 	ld a, SABRINA_READ_ATTACK
 	ret
-.solarbeam
-	pop bc
-	pop de
-	pop hl
-	ld a, [wBattleWeather]
-	cp WEATHER_SUN
-	jr z, .attack
 .idle
 	ld a, SABRINA_READ_IDLE
 	ret
 
-.NoHitThisTurn:
+.ChargeEffects:
 	db EFFECT_RAZOR_WIND
 	db EFFECT_SKY_ATTACK
 	db EFFECT_SKULL_BASH
 	db EFFECT_FLY
 	db EFFECT_BOUNCE
-	db EFFECT_FUTURE_SIGHT
 	db -1 ; end
 
 ; ==== Entry points from the battle engine =================================

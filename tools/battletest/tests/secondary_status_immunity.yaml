@@ -1,0 +1,31 @@
+- name: Scald can burn a Water-type target
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SCALD]}
+  enemy: {species: VAPOREON, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(enemy.status & 16) != 0"]
+
+- name: Scald cannot burn a Fire-type target
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SCALD]}
+  enemy: {species: CHARIZARD, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "(enemy.status & 16) == 0"]
+
+- name: Infernal Parade can burn a Ghost-type target
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [INFERNAL_PARADE]}
+  enemy: {species: GENGAR, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(enemy.status & 16) != 0"]
+
+- name: Tri Attack cannot apply frostbite to an Ice-type target
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TRI_ATTACK]}
+  enemy: {species: LAPRAS, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0x20
+  assert: ["enemy.hp < enemy.start_hp", "(enemy.status & 32) == 0"]
+
+- name: Tri Attack can apply frostbite to a Normal-type target
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TRI_ATTACK]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0x20
+  assert: ["(enemy.status & 32) != 0"]
