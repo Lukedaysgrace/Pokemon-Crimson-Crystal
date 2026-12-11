@@ -91,9 +91,12 @@ Route35OfficerScriptContest:
 	writetext Route35NationalParkGateOfficer1AskToParticipateText
 	yesorno
 	iffalse Route35NationalParkGate_DeclinedToParticipate
+	special CheckFirstMonIsEgg
+	iftrue Route35NationalParkGate_FirstMonIsEgg
 	readvar VAR_PARTYCOUNT
 	ifgreater 1, Route35NationalParkGate_LeaveTheRestBehind
 	special ContestDropOffMons
+	iftrue Route35NationalParkGate_FirstMonIsFainted
 	clearevent EVENT_LEFT_MONS_WITH_CONTEST_OFFICER
 Route35NationalParkGate_OkayToProceed:
 	setflag ENGINE_BUG_CONTEST_TIMER
@@ -132,8 +135,6 @@ Route35NationalParkGate_LeaveTheRestBehind:
 	ifequal 0, Route35NationalParkGate_NoRoomInBox
 
 Route35NationalParkGate_LessThanFullParty:
-	special CheckFirstMonIsEgg
-	ifequal TRUE, Route35NationalParkGate_FirstMonIsEgg
 	writetext Route35NationalParkGateOfficer1AskToUseFirstMonText
 	yesorno
 	iffalse Route35NationalParkGate_DeclinedToLeaveMonsBehind

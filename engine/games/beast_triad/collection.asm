@@ -113,38 +113,67 @@ BeastTriadWriteBlock:
 	ret
 
 BeastTriadLoadCollection::
-	ld hl, sBeastTriadCollection
-	ld de, sBeastTriadDeck
+	xor a ; prefer the primary copy
 	jr BeastTriadReadSave
 
 BeastTriadLoadBackup::
-	ld hl, sBackupBeastTriadCollection
-	ld de, sBackupBeastTriadDeck
+	ld a, 1 ; prefer the backup copy
 BeastTriadReadSave:
-	push hl
-	push de
+	push af
 	call BeastTriadClearCollection
-	pop de
-	pop hl
+	pop bc ; b = preferred copy
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBeastTriadCollection)
 	ldh [rSVBK], a
 	ld a, BANK(sBeastTriadCollection)
 	call GetSRAMBank
-	push de
+	ld a, b
+	push af
+	ld hl, .CollectionCopies
 	ld de, wBeastTriadCollection
 	ld bc, BT_COLLECTION_SIZE
-	call BeastTriadReadBlock
-	pop hl
+	call .ReadPair
+	pop af
+	ld hl, .DeckCopies
 	ld de, wBeastTriadDeck
 	ld bc, BT_DECK_SAVE_SIZE
-	call BeastTriadReadBlock
+	call .ReadPair
 	pop af
 	ldh [rSVBK], a
 	jp CloseSRAM
 
+.CollectionCopies:
+	dw sBeastTriadCollection, sBackupBeastTriadCollection
+.DeckCopies:
+	dw sBeastTriadDeck, sBackupBeastTriadDeck
+
+.ReadPair:
+; Each block has its own checksum. Keep good data from the chosen game save
+; and try the other copy only when that block fails validation.
+	push af
+	push hl
+	call .ReadCopy
+	jr c, .retry
+	pop hl
+	pop af
+	ret
+.retry:
+	pop hl
+	pop af
+	xor 1
+.ReadCopy:
+	and a
+	jr z, .selected
+	inc hl
+	inc hl
+.selected:
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	; fallthrough
 BeastTriadReadBlock:
+; Returns carry on a bad checksum. Preserves bc, de and hl on failure.
 	push bc
 	push de
 	push hl
@@ -163,6 +192,7 @@ BeastTriadReadBlock:
 	pop hl
 	pop de
 	pop bc
+	scf
 	ret
 
 BeastTriadChecksum:

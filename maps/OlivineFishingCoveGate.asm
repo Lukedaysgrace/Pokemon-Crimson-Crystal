@@ -72,6 +72,10 @@ OlivineFishingCoveGateOfficerScript:
 	iftrue .Egg
 	readvar VAR_PARTYCOUNT
 	ifless 2, .OneMon
+	ifless PARTY_LENGTH, .ChooseFirstMon
+	readvar VAR_BOXSPACE
+	iffalse .NoCatchSpace
+.ChooseFirstMon:
 	writetext OlivineFishingCoveGateFirstMonText
 	yesorno
 	iffalse .Declined
@@ -101,6 +105,9 @@ OlivineFishingCoveGateOfficerScript:
 	sjump .DeclineFinish
 .Fainted:
 	writetext OlivineFishingCoveGateFaintedText
+	sjump .DeclineFinish
+.NoCatchSpace:
+	writetext OlivineFishingCoveGateNoCatchSpaceText
 	sjump .DeclineFinish
 .Declined:
 	writetext OlivineFishingCoveGateDeclinedText
@@ -280,6 +287,12 @@ OlivineFishingCoveGateFaintedText:
 	text "Your first #MON"
 	line "has fainted. Heal"
 	cont "it before entry."
+	done
+OlivineFishingCoveGateNoCatchSpaceText:
+	text "You need room for"
+	line "your catch."
+	para "Make room in your"
+	line "party or PC first."
 	done
 OlivineFishingCoveGateOtherContestText:
 	text "Please finish your"

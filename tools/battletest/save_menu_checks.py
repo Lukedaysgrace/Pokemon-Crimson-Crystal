@@ -60,6 +60,12 @@ def main():
             m.write_bytes('wDebugPlayer1', request._side_bytes(mon))
             call(h, 'DebugBuildPartyMon', B=slot, D=address >> 8, E=address & 255)
         m.write('wPartyMon1PP', 17)
+        call(h, 'BeastTriadGiveStarterCards')
+        m.write('wBeastTriadCollection', 23)
+        collection_size = h.sym.addr('wBeastTriadCollectionEnd') - h.sym.addr('wBeastTriadCollection')
+        deck_size = h.sym.addr('wBeastTriadDeckEnd') - h.sym.addr('wBeastTriadDeck')
+        expected_collection = m.read_bytes('wBeastTriadCollection', collection_size)
+        expected_deck = m.read_bytes('wBeastTriadDeck', deck_size)
         for symbol in ('wDebugState', 'hDebugActive', 'hDebugRNGMode', 'wLinkMode', 'wInBattleTowerBattle'):
             m.write(symbol, 0)
         m.write('wDefaultSpawnpoint', 255)
@@ -96,6 +102,11 @@ def main():
         check(bool(saved), 'native Save menu reached SavedTheGame')
         check(m.read_bytes('wPokemonData', size) == expected, 'saving preserved exact Pokemon data')
         h.pb.screen.image.save(str(output / 'saved.png'))
+        # Each Triad block should recover independently. Leave the game save
+        # valid and place the two bad blocks in opposite snapshots.
+        for symbol in ('sBeastTriadCollection', 'sBackupBeastTriadDeck'):
+            bank, address = h.sym[symbol]
+            h.pb.memory[bank, address] ^= 1
         clean_rom = Path(h._rom_tempdir.name) / 'pokecrystal_debug.gbc'
         h.pb.stop(save=True)
         ram_files = list(Path(h._rom_tempdir.name).glob('*.ram'))
@@ -134,6 +145,10 @@ def main():
         if not continued:
             print(f'Continue input diagnostic: {h.where()}; {h.control_state()}', flush=True)
         check(m.read_bytes('wPokemonData', size) == expected, 'fresh Continue restored exact Pokemon data')
+        check(m.read_bytes('wBeastTriadCollection', collection_size) == expected_collection,
+              'fresh Continue recovered the Triad collection from backup')
+        check(m.read_bytes('wBeastTriadDeck', deck_size) == expected_deck,
+              'fresh Continue kept the valid primary Triad deck')
         for i, (hp, item, pp, personality) in enumerate(expected_party, 1):
             check(m.read_u16_be(f'wPartyMon{i}HP') == hp, f'party {i}: HP')
             check(m.read(f'wPartyMon{i}Item') == item, f'party {i}: item')

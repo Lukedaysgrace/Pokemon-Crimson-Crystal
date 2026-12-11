@@ -4987,6 +4987,11 @@ GetUserMaxHPFraction:
 PsywaveDamage_Core::
 ; b = user's level -> b = Psywave damage: floor(level * (50..150) / 100),
 ; at least 1 (Showdown: random(50, 151)).
+	; Estimate the 100% roll without advancing battle RNG.
+	ld a, [wAIDamagePrediction]
+	and a
+	ret nz
+
 	ld c, b
 	ld a, 101
 	call BattleRandomRange
@@ -5736,7 +5741,7 @@ TryBurnOpponent:
 	ret nz ; Safeguard blocks ability-inflicted status too (audit 2026-08-28 #10)
 	call OpponentIsFireType
 	ret z ; Fire-types can't be burned (move burns already ensure this
-	      ; via CheckMoveTypeMatchesTarget; this covers the ability paths)
+	      ; via CheckTargetType; this covers the ability paths)
 	call AbilityPreventsBurn
 	ret c
 	call ShowAbilityBannerBrief

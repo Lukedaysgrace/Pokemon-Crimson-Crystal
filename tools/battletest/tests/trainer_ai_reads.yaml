@@ -1,0 +1,64 @@
+- name: Sabrina reads Electro Ball's Speed-based damage and uses Mirror Coat
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ELECTRO_BALL]}
+  enemy: {species: SLOWBRO, level: 75, ability: NO_ABILITY, moves: [TACKLE, MIRROR_COAT]}
+  enemy2: {species: SLOWBRO, level: 75, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: SABRINA
+  rng: forced_high
+  assert:
+    - "wram16('wAIElitePlayerDmg') > 0"
+    - "enemy_move() == 'MIRROR_COAT'"
+
+- name: Sabrina counters Solar Beam when an effective Power Herb skips the charge
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: POWER_HERB, moves: [SOLARBEAM]}
+  enemy: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [TACKLE, MIRROR_COAT]}
+  enemy2: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: SABRINA
+  rng: forced_high
+  assert:
+    - "enemy.hp < enemy.start_hp"
+    - "player.item == 'NO_ITEM'"
+    - "enemy_move() == 'MIRROR_COAT'"
+
+- name: Sabrina sees a charge turn when Klutz blocks Power Herb
+  player: {species: MEW, level: 50, ability: KLUTZ, item: POWER_HERB, moves: [SOLARBEAM]}
+  enemy: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [TACKLE, MIRROR_COAT]}
+  enemy2: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: SABRINA
+  rng: forced_high
+  assert:
+    - "enemy.hp == enemy.start_hp"
+    - "player.item == 'POWER_HERB'"
+    - "enemy_move() == 'TACKLE'"
+
+- name: Sabrina treats Future Sight as delayed while the player holds Power Herb
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: POWER_HERB, moves: [FUTURE_SIGHT]}
+  enemy: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [TACKLE, MIRROR_COAT]}
+  enemy2: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: SABRINA
+  rng: forced_high
+  assert:
+    - "enemy.hp == enemy.start_hp"
+    - "player.item == 'POWER_HERB'"
+    - "enemy_move() == 'TACKLE'"
+
+- name: Psywave prediction uses typical damage while the real move rolls low
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PSYWAVE]}
+  enemy: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy2: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: SABRINA
+  rng: forced
+  rng_value: 25
+  assert:
+    - "wram16('wAIElitePlayerDmg') == 50"
+    - "enemy.start_hp - enemy.hp == 37"
+
+- name: Psywave prediction stays the same while the real move rolls high
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PSYWAVE]}
+  enemy: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy2: {species: SNORLAX, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: SABRINA
+  rng: forced
+  rng_value: 99
+  assert:
+    - "wram16('wAIElitePlayerDmg') == 50"
+    - "enemy.start_hp - enemy.hp == 74"

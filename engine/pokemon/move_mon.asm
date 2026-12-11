@@ -987,6 +987,7 @@ SendMonIntoBox:
 	ret
 
 GiveEgg::
+; Returns carry if the Egg was added, clear if the party was full.
 	ld a, [wCurPartySpecies]
 	push af
 	callfar GetLowestEvolutionStage
@@ -1003,6 +1004,7 @@ GiveEgg::
 	push bc
 
 	call TryAddMonToParty
+	jr nc, .party_full
 
 ; The pushes above were caught-first, then seen, so the first value popped is
 ; the *seen* flag and the second is the *caught* flag. Vanilla mislabels these
@@ -1085,6 +1087,14 @@ GiveEgg::
 	xor a
 	ld [hli], a
 	ld [hl], a
+	scf
+	ret
+
+.party_full
+	pop bc ; seen flag
+	pop bc ; caught flag
+	pop af
+	ld [wCurPartySpecies], a
 	and a
 	ret
 
@@ -1490,6 +1500,10 @@ GivePoke::
 	ld a, [wCurPartySpecies]
 	ld [wTempEnemyMonSpecies], a
 	callfar LoadEnemyMon
+	; A gift uses the scripted item, including NO_ITEM. LoadEnemyMon can
+	; otherwise leave the previous opponent's held item in this field.
+	ld a, [wCurItem]
+	ld [wEnemyMonItem], a
 	call SendMonIntoBox
 	jp nc, .FailedToGiveMon
 	ld a, TEMPMON
@@ -1503,11 +1517,6 @@ GivePoke::
 	push bc
 	push de
 	push af
-	ld a, [wCurItem]
-	and a
-	jr z, .done
-	ld a, [wCurItem]
-	ld [wTempMonItem], a
 
 .done
 	ld a, [wCurPartySpecies]

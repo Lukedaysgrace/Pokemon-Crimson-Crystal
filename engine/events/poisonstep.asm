@@ -46,6 +46,7 @@ DoPoisonStep::
 	ret
 
 .someone_has_fainted
+	farcall FollowerRecallIfUnhealthy
 	ld a, BANK(.Script_MonFaintedToPoison)
 	ld hl, .Script_MonFaintedToPoison
 	call CallScript

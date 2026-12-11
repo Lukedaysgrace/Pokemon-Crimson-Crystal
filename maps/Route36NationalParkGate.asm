@@ -152,9 +152,12 @@ Route36OfficerScriptContest:
 	writetext Route36NationalParkGateOfficer1AskToParticipateText
 	yesorno
 	iffalse .DecidedNotToJoinContest
+	special CheckFirstMonIsEgg
+	iftrue .FirstMonIsEgg
 	readvar VAR_PARTYCOUNT
 	ifgreater 1, .LeaveMonsWithOfficer
 	special ContestDropOffMons
+	iftrue .FirstMonIsFainted
 	clearevent EVENT_LEFT_MONS_WITH_CONTEST_OFFICER
 .ResumeStartingContest:
 	setflag ENGINE_BUG_CONTEST_TIMER
@@ -184,8 +187,6 @@ Route36OfficerScriptContest:
 	readvar VAR_BOXSPACE
 	ifequal 0, .BoxFull
 .ContinueLeavingMons:
-	special CheckFirstMonIsEgg
-	ifequal TRUE, .FirstMonIsEgg
 	writetext Route36NationalParkGateOfficer1AskToUseFirstMonText
 	yesorno
 	iffalse .RefusedToLeaveMons
