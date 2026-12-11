@@ -175,7 +175,7 @@ PartyFollowerMovement::
 	cp STEP_TYPE_HALF_STEP
 	ret z
 	cp STEP_TYPE_PLAYER_JUMP
-	jr z, .jump_over
+	jr z, .player_in_air
 	ld hl, OBJECT_FOLLOWER_JUMP
 	add hl, bc
 	ld [hl], 0
@@ -199,6 +199,32 @@ PartyFollowerMovement::
 	or e
 	farcall_a FollowerJumpStep
 	jr .hop_sfx
+
+.player_in_air
+; still the hop that started from the follower's own tile (it was hidden under
+; the player, or its step ended before the player landed): the player lands at
+; most two tiles away, so wait behind the ledge like Gen 1 and hop once the
+; player walks on. Any farther means the player is taking a second ledge, so
+; follow over the first one now.
+	ld hl, OBJECT_NEXT_MAP_X
+	add hl, bc
+	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_X]
+	sub [hl]
+	jr nc, .got_dx
+	cpl
+	inc a
+.got_dx
+	ld e, a
+	inc hl
+	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_Y]
+	sub [hl]
+	jr nc, .got_dy
+	cpl
+	inc a
+.got_dy
+	add e
+	cp 3
+	ret c
 .jump_over
 	ld hl, OBJECT_FACING
 	add hl, bc

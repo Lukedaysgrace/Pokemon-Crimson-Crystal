@@ -35,6 +35,11 @@ DEF FOLLOWER_SUPPRESS_SCENE    EQU $80
 ; follower separately: the follower stops trailing the player until the script
 ; writes 0 back
 DEF FOLLOWER_SUPPRESS_HOLD     EQU $40
+; set while the Bug-Catching or fishing contest hides every party mon but the
+; first (ContestDropOffMons): a follower further down the party sits it out in
+; its ball, and ContestReturnMons turns this into FOLLOWER_SUPPRESS_SCENE so it
+; comes back out once the player has control
+DEF FOLLOWER_SUPPRESS_CONTEST  EQU $20
 
 ; object_struct fields used by the follower (unused by other objects)
 DEF OBJECT_FOLLOWER_IDLE     EQU $22 ; frames since the leader last moved
