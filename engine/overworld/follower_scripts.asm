@@ -63,6 +63,13 @@ FollowerSceneRecallScript::
 	iftrue FollowerAnimatedRecallScript
 	sjump FollowerRecallScript
 
+FollowerRegroupScript::
+; the follower got separated from the player (a cutscene made it step out of
+; someone's way): back into its ball, then out again beside the player
+	scall FollowerAnimatedRecallScript
+	scall FollowerReleaseWithPlacementScript
+	end
+
 FollowerSidestepDownScript::
 	applymovement FOLLOWER, FollowerMovement_SidestepDown
 	end

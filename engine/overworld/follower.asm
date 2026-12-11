@@ -87,7 +87,11 @@ FollowerCheckCanRelease:
 	ret
 
 FollowerCheckHealth:
-; 7D:42CA + 13:5C85 - carry (and in-ball state) on zero HP, sleep or freeze
+; 7D:42CA + 13:5C85 - carry (and in-ball state) on zero HP, sleep or freeze,
+; or an Egg (Eggs taken out of the PC have HP in this hack)
+	ld a, [wFollowerPartyIndex]
+	call FollowerSlotIsEgg
+	jr z, .blocked
 	ld a, [wFollowerPartyIndex]
 	ld hl, wPartyMon1HP
 	call GetPartyLocation
@@ -106,6 +110,16 @@ FollowerCheckHealth:
 	call FollowerSetActive
 	call FollowerSetInBall
 	scf
+	ret
+
+FollowerSlotIsEgg:
+; a = party slot: z if it holds an Egg (clobbers bc and hl)
+	ld c, a
+	ld b, 0
+	ld hl, wPartySpecies
+	add hl, bc
+	ld a, [hl]
+	cp EGG
 	ret
 
 FollowerGetSpeciesID::
@@ -316,6 +330,13 @@ FollowerSpawn:
 
 FollowerPartyMenuSelect::
 ; 7D:40A2 - Select in the party menu picks or dismisses the follower
+	ld a, [wFollowerSuppress]
+	cp FOLLOWER_SUPPRESS_CONTEST
+	jr nz, .not_contest
+	; the follower is sitting out a contest: keep it until the party is back
+	ld de, SFX_WRONG
+	jp PlaySFX
+.not_contest
 	ld hl, wMenuCursorY
 	ld a, [wPartyCount]
 	cp [hl]
@@ -329,6 +350,14 @@ FollowerPartyMenuSelect::
 	cp [hl]
 	jr z, .clear ; the same mon again dismisses it
 .select
+	; an Egg can't walk with the player
+	ld a, [wMenuCursorY]
+	dec a
+	call FollowerSlotIsEgg
+	jr nz, .not_egg
+	ld de, SFX_WRONG
+	jp PlaySFX
+.not_egg
 	ld a, [wMenuCursorY]
 	dec a
 	ld [wFollowerPartyIndex], a
@@ -653,6 +682,9 @@ FollowerCheckPartyChanged:
 	ld a, [wFollowerState]
 	and a
 	ret z
+	ld a, [wFollowerSuppress]
+	cp FOLLOWER_SUPPRESS_CONTEST
+	ret z ; its slot is only hidden until the contest gives the party back
 	call FollowerDecodeIndex
 	ld a, [wFollowerIdentity]
 	and a
@@ -681,6 +713,35 @@ FollowerCheckPartyChanged:
 	jp c, FollowerRemoveObject ; the mon now in the slot can't walk
 	call FollowerReloadGfx
 	jp FollowerCommitColors
+
+FollowerContestDropOff::
+; ContestDropOffMons is about to hide every party mon but the first for the
+; Bug-Catching or fishing contest. A follower further down the party sits the
+; contest out in its ball instead of being forgotten, and FollowerContestReturn
+; sends it back out afterwards. The lead takes part, so it keeps following.
+	ld a, [wFollowerState]
+	and a
+	ret z
+	call FollowerDecodeIndex
+	ld a, [wFollowerPartyIndex]
+	and a
+	ret z
+	call FollowerSnapshotParty
+	call FollowerRemoveObject
+	call FollowerSetInBall
+	ld a, FOLLOWER_SUPPRESS_CONTEST
+	ld [wFollowerSuppress], a
+	ret
+
+FollowerContestReturn::
+; ContestReturnMons gave the party back: FollowerSceneRelease sends the
+; follower out again once the player has control
+	ld a, [wFollowerSuppress]
+	cp FOLLOWER_SUPPRESS_CONTEST
+	ret nz
+	ld a, FOLLOWER_SUPPRESS_SCENE
+	ld [wFollowerSuppress], a
+	ret
 
 FollowerCommitColors:
 ; FollowerApplyColors, then copy the slot's colors 1-3 straight to the
@@ -1044,17 +1105,18 @@ FollowerCheckSwinubWhirlwind:
 	ld a, l
 	cp LOW(SWINUB)
 	jr nz, .no
-	ld d, WHIRLWIND
-	jp FollowerKnowsMove
+	ld de, WHIRLWIND
+	call FollowerKnowsMove
+	ccf ; FollowerKnowsMove sets carry when the move is missing
+	ret
 .no
 	and a
 	ret
 
-FollowerKnowsSurf::
-; 7D:44DF - carry if the follower does NOT know Surf
-	ld d, SURF
 FollowerKnowsMove:
-; 7D:44E1 - nc if the follower knows move d, carry otherwise
+; 7D:44E1 - de = 16-bit move index: nc if the follower knows that move,
+; carry otherwise. Party moves hold 8-bit table IDs, so each one is turned
+; back into its 16-bit index before comparing.
 	ld a, [wFollowerPartyIndex]
 	push af
 	call FollowerDecodeIndex
@@ -1064,7 +1126,15 @@ FollowerKnowsMove:
 	ld b, NUM_MOVES
 .loop
 	ld a, [hli]
+	push hl
+	call GetMoveIndexFromID ; preserves bc and de
+	ld a, h
 	cp d
+	jr nz, .compared
+	ld a, l
+	cp e
+.compared
+	pop hl
 	jr z, .found
 	dec b
 	jr nz, .loop
@@ -1862,6 +1932,14 @@ FollowerPendingUpdate::
 	call FollowerCheckPartyChanged
 	call FollowerSceneRelease
 	ret c
+	; a cutscene left it standing away from the player (it stepped out of
+	; someone's way): it can't trail the player from there, so regroup
+	call FollowerIsStray
+	jr nc, .not_stray
+	ld a, BANK(FollowerRegroupScript)
+	ld hl, FollowerRegroupScript
+	jp CallScript
+.not_stray
 	call .surf_land
 	and a
 	ret
@@ -2027,6 +2105,13 @@ FollowerSceneCheckMovement::
 	jr .recall
 
 .player
+	; it can only trail the player from right behind them
+	push de
+	push hl
+	call FollowerIsStray
+	pop hl
+	pop de
+	jr c, .recall
 	ld a, [wScriptBank]
 	ld b, a
 	ld c, 64 ; give up on very long movements
@@ -2452,11 +2537,71 @@ FollowerStepToPlayerRow::
 	jr nc, .got
 	ld a, movement_big_step | UP
 .got
+	; stay put if someone stands there (Cherrygrove's Guide Gent, if the
+	; player skipped his tour) or the follower can't stand on that tile
+	push af
+	and %11 ; direction
+	call FollowerSceneCheckMovement.Candidate
+	jr c, .blocked
+	pop af
 	ld hl, wMovementBuffer
 	ld [hli], a
 	ld [hl], movement_step_end
 	ld a, TRUE
 	ld [wScriptVar], a
+	ret
+
+.blocked
+	pop af
+	ret
+
+FollowerIsStray:
+; carry if the walking follower stands still more than one tile away from the
+; player. It only ever steps toward the tile the player just left, so from
+; there it would walk alongside the player (through walls) instead of behind.
+	call FollowerIsOut
+	ret nc
+	ld a, [wFollowerSuppress]
+	and a
+	jr nz, .no
+	call FollowerGetObjectStruct
+	jr c, .no
+	ld hl, OBJECT_FLAGS1
+	add hl, bc
+	bit INVISIBLE_F, [hl]
+	jr nz, .no ; hidden under the player
+	ld hl, OBJECT_STEP_TYPE
+	add hl, bc
+	ld a, [hl]
+	cp STEP_TYPE_SLEEP
+	jr nz, .no ; still moving
+	ld hl, OBJECT_FOLLOWER_JUMP
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr nz, .no ; about to jump a ledge after the player
+	ld hl, OBJECT_NEXT_MAP_X
+	add hl, bc
+	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_X]
+	sub [hl]
+	jr nc, .got_dx
+	cpl
+	inc a
+.got_dx
+	ld d, a
+	inc hl
+	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_Y]
+	sub [hl]
+	jr nc, .got_dy
+	cpl
+	inc a
+.got_dy
+	add d
+	cp 2
+	ccf ; carry if two or more tiles away
+	ret
+.no
+	and a
 	ret
 
 FollowerSceneCanRecall:
@@ -2505,15 +2650,32 @@ FollowerSetSurfUser::
 	ret
 
 FollowerChooseSurfUser::
-; 03:502C - if the follower knows Surf, it carries the player
+; 03:502C - if the follower can Surf, it carries the player. Crimson lets any
+; party mon that can learn an HM use it (CheckFieldHMAllow picks the first
+; one), so the walking follower is picked instead whenever it can learn Surf.
 	ld a, [wFollowerState]
 	and a
 	ret z
 	cp FOLLOWER_IN_BALL + 1
 	ret nc
-	call FollowerKnowsSurf
-	ret c
 	call FollowerDecodeIndex
+	ld a, [wFollowerPartyIndex]
+	call FollowerSlotIsEgg ; a = species
+	ret z
+	ld b, a
+	ld a, [wCurPartySpecies]
+	push af
+	ld a, b
+	ld [wCurPartySpecies], a
+	ld hl, SURF
+	call GetMoveIDFromIndex
+	ld [wPutativeTMHMMove], a
+	predef CanLearnTMHMMove
+	pop af
+	ld [wCurPartySpecies], a
+	ld a, c
+	and a
+	ret z
 	ld a, [wFollowerPartyIndex]
 	ld [wCurPartyMon], a
 	ret
@@ -2779,6 +2941,9 @@ FollowerStepHappiness::
 	call FollowerIsOut
 	ret nc
 	call FollowerDecodeIndex
+	ld a, [wFollowerPartyIndex]
+	call FollowerSlotIsEgg
+	ret z ; an Egg's happiness byte is its hatch counter
 	ld a, [wFollowerPartyIndex]
 	ld hl, wPartyMon1Happiness
 	call GetPartyLocation
