@@ -6,7 +6,7 @@ GoldNameMenuHeader:
 	db 0 ; default option
 
 .MaleNames:
-	db STATICMENU_CURSOR | STATICMENU_PLACE_TITLE | STATICMENU_DISABLE_B ; flags
+	db STATICMENU_CURSOR | STATICMENU_DISABLE_B ; flags
 	db 5 ; items
 	db "NEW NAME@"
 MalePlayerNameArray:
@@ -14,27 +14,23 @@ MalePlayerNameArray:
 	db "MAT@"
 	db "ALLAN@"
 	db "JON@"
-	db 2 ; displacement
-	db " NAME @" ; title
 
-IndigoNameMenuHeader:
+MarkNameMenuHeader:
 	db MENU_BACKUP_TILES ; flags
 	menu_coords 0, 0, 10, TEXTBOX_Y - 1
-	dw .IndigoNames
+	dw .MarkNames
 	db 1 ; ????
 	db 0 ; default option
 
-.IndigoNames:
-	db STATICMENU_CURSOR | STATICMENU_PLACE_TITLE | STATICMENU_DISABLE_B ; flags
+.MarkNames:
+	db STATICMENU_CURSOR | STATICMENU_DISABLE_B ; flags
 	db 5 ; items
 	db "NEW NAME@"
-IndigoPlayerNameArray:
-	db "INDIGO@"
-	db "VIOLET@"
-	db "IRIS@"
+MarkPlayerNameArray:
+	db "MARK@"
 	db "ROY@"
-	db 2 ; displacement
-	db " NAME @" ; title
+	db "LEON@"
+	db "RUDY@"
 
 MintNameMenuHeader:
 	db MENU_BACKUP_TILES ; flags
@@ -44,7 +40,7 @@ MintNameMenuHeader:
 	db 0 ; default option
 
 .MintNames:
-	db STATICMENU_CURSOR | STATICMENU_PLACE_TITLE | STATICMENU_DISABLE_B ; flags
+	db STATICMENU_CURSOR | STATICMENU_DISABLE_B ; flags
 	db 5 ; items
 	db "NEW NAME@"
 MintPlayerNameArray:
@@ -52,8 +48,6 @@ MintPlayerNameArray:
 	db "SAGE@"
 	db "IVY@"
 	db "JADE@"
-	db 2 ; displacement
-	db " NAME @" ; title
 
 LyraNameMenuHeader:
 	db MENU_BACKUP_TILES ; flags
@@ -63,7 +57,7 @@ LyraNameMenuHeader:
 	db 0 ; default option
 
 .FemaleNames:
-	db STATICMENU_CURSOR | STATICMENU_PLACE_TITLE | STATICMENU_DISABLE_B ; flags
+	db STATICMENU_CURSOR | STATICMENU_DISABLE_B ; flags
 	db 5 ; items
 	db "NEW NAME@"
 FemalePlayerNameArray:
@@ -71,5 +65,3 @@ FemalePlayerNameArray:
 	db "AMANDA@"
 	db "JUANA@"
 	db "JODI@"
-	db 2 ; displacement
-	db " NAME @" ; title

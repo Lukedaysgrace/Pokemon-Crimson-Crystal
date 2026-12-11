@@ -49,9 +49,9 @@ DEF PAL_NPC_APRICORN EQU PAL_NPC_ROCK
 DEF PAL_OW_PURPLE EQU PAL_OW_PINK
 DEF PAL_NPC_PURPLE EQU PAL_NPC_PINK
 
-; Shucks repaints these OBJ slots with its hostesses' battle-pic colours
-; (LoadShucksObjectPalette). The bar has no tree or rock objects, and its
-; purple slot becomes Elektra's purple.
+; Shucks repaints its purple slot with Elektra's battle-pic colours
+; (LoadShucksObjectPalette). Nami and Scarlet now use the regular blue and
+; red, so these two names are no longer used by any map.
 DEF PAL_NPC_NAMI    EQU PAL_NPC_TREE
 DEF PAL_NPC_SCARLET EQU PAL_NPC_ROCK
 DEF PAL_NPC_ELEKTRA EQU PAL_NPC_PURPLE

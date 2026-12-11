@@ -67,6 +67,11 @@
 	const map_weather             ; 2e
 	const map_update_saved_objects ; 2f
 	const map_ocean_blocks        ; 30
+	const map_follower_place      ; 31
+	const map_follower_finish     ; 32
+	const map_follower_continue   ; 33
+	const map_follower_reload     ; 34
+	const map_follower_keep_palettes ; 35
 map_end EQU -1
 
 ; callback types

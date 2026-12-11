@@ -399,6 +399,12 @@ StepVectors:
 	db  0, -2,  8, 2
 	db -2,  0,  8, 2
 	db  2,  0,  8, 2
+	; fourth tier (Crystal Clear 01:4BCA, 8px x 2 at 30fps), used by the
+	; party follower's ledge jump while the player is on the Bicycle
+	db  0,  4,  4, 4
+	db  0, -4,  4, 4
+	db -4,  0,  4, 4
+	db  4,  0,  4, 4
 
 GetStepVectorSign:
 	add a
@@ -746,65 +752,9 @@ MapObjectMovementPattern:
 	ret
 
 .FollowNotExact:
-	ld hl, OBJECT_NEXT_MAP_X
-	add hl, bc
-	ld d, [hl]
-	ld hl, OBJECT_NEXT_MAP_Y
-	add hl, bc
-	ld e, [hl]
-	ld hl, OBJECT_RANGE
-	add hl, bc
-	ld a, [hl]
-	push bc
-	call GetObjectStruct
-	ld hl, OBJECT_DIRECTION_WALKING
-	add hl, bc
-	ld a, [hl]
-	cp STANDING
-	jr z, .standing
-	ld hl, OBJECT_MAP_X
-	add hl, bc
-	ld a, [hl]
-	cp d
-	jr z, .equal
-	jr c, .less
-	ld a, 3
-	jr .done
-
-.less
-	ld a, 2
-	jr .done
-
-.equal
-	ld hl, OBJECT_MAP_Y
-	add hl, bc
-	ld a, [hl]
-	cp e
-	jr z, .standing
-	jr c, .less2
-	ld a, 0
-	jr .done
-
-.less2
-	ld a, 1
-.done
-	ld d, a
-	ld hl, OBJECT_DIRECTION_WALKING
-	add hl, bc
-	ld a, [hl]
-	and %00001100
-	or d
-	pop bc
-	jp NormalStep
-
-.standing
-	pop bc
-	ld hl, OBJECT_DIRECTION_WALKING
-	add hl, bc
-	ld [hl], STANDING
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_STAND
+; Repurposed for the party follower, as in Crystal Clear
+; (see engine/overworld/follower_movement.asm).
+	farcall PartyFollowerMovement
 	ret
 
 .MovementBigStanding:
@@ -1233,6 +1183,47 @@ StepTypesJumptable:
 	dw StepType18 ; 18
 	dw SkyfallTop ; 19
 	dw NPCJumpInPlace ; 1a
+	dw StepTypeFollowerReact ; 1b
+	dw StepTypeFollowerJump ; 1c
+
+StepTypeFollowerReact:
+	farcall FollowerReactionStep
+	ret
+
+StepTypeFollowerJump:
+; Crystal Clear step type $1A (01:5363): NPCJump with a lower arc, used by
+; the party follower to jump a ledge after the player has landed
+	call Field1cAnonymousJumptable
+; anonymous dw
+	dw .Jump
+	dw .Land
+
+.Jump:
+	call AddStepVector
+	call UpdateFollowerJumpPosition
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	dec [hl]
+	ret nz
+	call CopyNextCoordsTileToStandingCoordsTile
+	call GetNextTile
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	res OVERHEAD_F, [hl]
+	jp IncrementObjectStructField1c
+
+.Land:
+	call AddStepVector
+	call UpdateFollowerJumpPosition
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	dec [hl]
+	ret nz
+	call CopyNextCoordsTileToStandingCoordsTile
+	ld hl, OBJECT_STEP_TYPE
+	add hl, bc
+	ld [hl], STEP_TYPE_SLEEP
+	ret
 
 WaitStep_InPlace:
 	ld hl, OBJECT_STEP_DURATION
@@ -2008,6 +1999,35 @@ UpdateJumpPositionInPlace:
 	db  -4,  -6,  -8, -10, -11, -12, -12, -12
 	db -11, -10,  -9,  -8,  -6,  -4,   0,   0
 
+UpdateFollowerJumpPosition:
+; UpdateJumpPosition with Crystal Clear's lower follower arc (01:5BB4)
+	call GetStepVector
+	push af
+	ld a, h
+	ld hl, OBJECT_1F
+	add hl, bc
+	ld e, [hl]
+	add e
+	ld [hl], a
+	pop af
+	cp 32 ; slow-tier jump? (its arc counter ticks 2x per pixel)
+	jr nz, .not_slow
+	srl e
+.not_slow
+	srl e
+	ld d, 0
+	ld hl, .y
+	add hl, de
+	ld a, [hl]
+	ld hl, OBJECT_SPRITE_Y_OFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+.y
+	db  -1,  -2,  -3,  -4,  -5,  -5,  -4,  -3
+	db  -2,  -1,   0,   0,   0,   0,   0,   0
+
 Function5000: ; unscripted?
 ; copy [wPlayerNextMovement] to [wPlayerMovement]
 	ld a, [wPlayerNextMovement]
@@ -2628,6 +2648,8 @@ Function56cd:
 HandleNPCStep::
 	call .ResetStepVector
 	call .DoStepsForAllObjects
+	; party follower: hover bobbing (CC 40:4168)
+	farcall FollowerFrameUpdate
 	ret
 
 .ResetStepVector:
@@ -2778,15 +2800,25 @@ ResetFollower:
 
 SetFlagsForMovement_1::
 	ld a, c
+	push af
 	call CheckObjectVisibility
-	ret c
+	jr c, .not_visible
 	push bc
 	call Function587a
 	pop bc
 	ld hl, OBJECT_FLAGS2
 	add hl, bc
 	res OBJ_FLAGS2_5, [hl]
+	; the party follower keeps walking behind the player
+	pop af
+	ld c, a
+	farcall FollowerSceneKeepUp
 	xor a
+	ret
+
+.not_visible
+	pop af
+	scf
 	ret
 
 Function586e:
@@ -2917,6 +2949,16 @@ Function5903:
 _UpdateSprites::
 	ld a, [wVramState]
 	bit 0, a
+	ret z
+	; A map connection clears every NPC object struct (the follower's too)
+	; when it loads the new map's objects, and FollowerMapSetupFinish only
+	; respawns the follower afterwards. Anything that rebuilt OAM in between,
+	; like a disappear in the new map's MAPCALLBACK_OBJECTS script, dropped
+	; the follower for several frames while the player stayed drawn. The
+	; screen does not scroll during the setup, so keep the last frame's OAM
+	; until it ends (see also FollowerMapSetupKeepPalettes).
+	ldh a, [hMapEntryMethod]
+	cp MAPSETUP_CONNECTION
 	ret z
 	xor a
 	ldh [hUsedSpriteIndex], a

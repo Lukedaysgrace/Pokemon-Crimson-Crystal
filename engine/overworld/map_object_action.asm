@@ -82,8 +82,8 @@ SetFacingStepAction:
 	ld d, a
 
 	call GetSpriteDirection
-	or FACING_STEP_DOWN_0 ; useless
 	or d
+	farcall_a FollowerFlipFrame
 	ld hl, OBJECT_FACING_STEP
 	add hl, bc
 	ld [hl], a

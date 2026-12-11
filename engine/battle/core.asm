@@ -4355,8 +4355,8 @@ SendOutPlayerMon:
 	xor a
 	ld [wNumHits], a
 	ld [wBattleAnimParam], a
-	ld de, ANIM_SEND_OUT_MON
-	call Call_PlayBattleAnim
+	; the walking party follower slides in instead (CC 0F:5C63)
+	farcall FollowerBattleSendOut
 	call BattleCheckPlayerShininess
 	jr nc, .not_shiny
 	ld a, 1
@@ -4599,8 +4599,8 @@ RecallPlayerMon:
 	xor a
 	ldh [hBattleTurn], a
 	ld [wNumHits], a
-	ld de, ANIM_RETURN_MON
-	call Call_PlayBattleAnim
+	; the walking party follower slides out instead (CC 0F:5E08)
+	farcall FollowerBattleRecall
 	pop af
 	ldh [hBattleTurn], a
 	ret
@@ -9339,8 +9339,8 @@ GetTrainerBackpic:
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
 	jr z, .Mint
-	cp PLAYERGENDER_INDIGO
-	jr z, .Indigo
+	cp PLAYERGENDER_MARK
+	jr z, .Mark
 	bit PLAYERGENDER_FEMALE_F, a
 	jr z, .Gold
 
@@ -9348,8 +9348,8 @@ GetTrainerBackpic:
 	farcall GetLyraBackpic
 	ret
 
-.Indigo:
-	farcall GetIndigoBackpic
+.Mark:
+	farcall GetMarkBackpic
 	ret
 
 .Mint:

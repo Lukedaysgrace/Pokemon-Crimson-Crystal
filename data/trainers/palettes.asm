@@ -1,6 +1,6 @@
-IndigoPlayerPalette:
-	RGB 25, 18, 12
-	RGB 15, 07, 26
+MarkPlayerPalette:
+	RGB 28, 24, 18 ; skin
+	RGB 21, 04, 01 ; red
 
 MintPlayerPalette:
 	RGB 30, 20, 17 ; skin
@@ -8,13 +8,13 @@ MintPlayerPalette:
 
 HostessScarletPalette:
 ; Shucks' Scarlet: the HOSTESS pic in the colours of hostess_red.png.
-; Keep in sync with ShucksHostessPalettes (engine/events/shucks_palette.asm).
+; (Her overworld sprite now uses the regular red OBJ palette.)
 	RGB 30, 21, 18 ; skin
 	RGB 22, 08, 08 ; red
 
 HostessElektraPalette:
 ; Shucks' Elektra: the HOSTESS pic in the colours of hostess_purple.png.
-; Keep in sync with ShucksHostessPalettes (engine/events/shucks_palette.asm).
+; Keep in sync with ShucksElektraPalette (engine/events/shucks_palette.asm).
 	RGB 30, 21, 18 ; skin
 	RGB 20, 01, 19 ; purple
 

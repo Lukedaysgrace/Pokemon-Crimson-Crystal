@@ -7,13 +7,13 @@ LoadFishingGFX:
 	ld de, FishingGFX
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .check_indigo
+	jr nz, .check_mark
 	ld de, MintFishingGFX
 	jr .got_gender
-.check_indigo
-	cp PLAYERGENDER_INDIGO
+.check_mark
+	cp PLAYERGENDER_MARK
 	jr nz, .check_female
-	ld de, IndigoFishingGFX
+	ld de, MarkFishingGFX
 	jr .got_gender
 .check_female
 	bit PLAYERGENDER_FEMALE_F, a
@@ -51,8 +51,8 @@ INCBIN "gfx/overworld/gold_fish.2bpp"
 LyraFishingGFX:
 INCBIN "gfx/overworld/lyra_fish.2bpp"
 
-IndigoFishingGFX:
-INCBIN "gfx/overworld/indigo_fish.2bpp"
+MarkFishingGFX:
+INCBIN "gfx/overworld/mark_fish.2bpp"
 
 MintFishingGFX:
 INCBIN "gfx/overworld/mint_fish.2bpp"

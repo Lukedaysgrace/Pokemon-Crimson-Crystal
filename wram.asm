@@ -3098,7 +3098,22 @@ wSafariTimeRemaining:: dw ; dc7a
 
 wPhoneList:: ds CONTACT_LIST_SIZE ; dc7c
 ; dc86
-	ds 19
+; party follower (engine/overworld/follower.asm); uses former padding so the
+; rest of the save data keeps its addresses
+wFollowerState::          db ; 0, party slot (1-6), or slot + 6 while in its ball
+wFollowerPartyIndex::     db ; scratch: decoded slot or a FOLLOWER_* marker
+wFollowerSurfSlot::       db ; Surf user slot, or a mode-change marker
+wFollowerSuppress::       db ; nonzero: scripts keep the follower in its ball
+wFollowerFlipException::  db
+wFollowerSpriteOverride:: db ; species id drawn instead of the follower's own
+wFollowerSceneDirection:: db
+wFollowerTalkLast::       db
+wFollowerTalkHappy::      db
+wFollowerStepParity::     db
+wFollowerMenuAllowed::    db
+wFollowerIdentity::       ds 5 ; species, fingerprint (3 bytes), party size (FollowerSnapshotParty)
+wFollowerIdentityScratch:: ds 2
+wFollowerColorSlot::       db ; OBJ slot + 1 lent to the follower (0 = none), plus FOLLOWER_NO_*_F map flags
 
 ; Bug Catching Contest scoring.
 wContestBallsThisMon:: db ; Park Balls thrown at the mon you are battling now.
