@@ -2950,6 +2950,16 @@ _UpdateSprites::
 	ld a, [wVramState]
 	bit 0, a
 	ret z
+	; A map connection clears every NPC object struct (the follower's too)
+	; when it loads the new map's objects, and FollowerMapSetupFinish only
+	; respawns the follower afterwards. Anything that rebuilt OAM in between,
+	; like a disappear in the new map's MAPCALLBACK_OBJECTS script, dropped
+	; the follower for several frames while the player stayed drawn. The
+	; screen does not scroll during the setup, so keep the last frame's OAM
+	; until it ends (see also FollowerMapSetupKeepPalettes).
+	ldh a, [hMapEntryMethod]
+	cp MAPSETUP_CONNECTION
+	ret z
 	xor a
 	ldh [hUsedSpriteIndex], a
 	ldh a, [hOAMUpdate]
