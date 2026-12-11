@@ -468,7 +468,7 @@ CharSelect_LightenColors:
 
 CharSelectOrderLookup:
 ; Maps a choice index to its wPlayerGender value and back again: swapping
-; Indigo and Lyra is its own inverse, so one table serves both directions.
+; Mark and Lyra is its own inverse, so one table serves both directions.
 	push hl
 	push de
 	ld l, a
@@ -511,13 +511,13 @@ CharSelectPicLookup:
 
 CharSelectOrder:
 	db 0                          ; Gold
-	db PLAYERGENDER_INDIGO        ; Indigo
+	db PLAYERGENDER_MARK          ; Mark
 	db 1 << PLAYERGENDER_FEMALE_F ; Lyra
 	db PLAYERGENDER_MINT          ; Mint
 
 CharSelectPalettes:
 	dw PlayerPalette       ; Gold
-	dw IndigoPlayerPalette ; Indigo
+	dw MarkPlayerPalette   ; Mark
 	dw PlayerPalette       ; Lyra, who shares Gold's colors everywhere else
 	dw MintPlayerPalette   ; Mint
 
@@ -526,8 +526,8 @@ CharSelectPicPointers:
 	dw GoldPic tile CHARSELECT_PIC_LEFT_COLUMN
 	db BANK(GoldPic)
 	db 0
-	dw IndigoPic tile CHARSELECT_PIC_LEFT_COLUMN
-	db BANK(IndigoPic)
+	dw MarkPic tile CHARSELECT_PIC_LEFT_COLUMN
+	db BANK(MarkPic)
 	db 0
 	dw LyraPic tile CHARSELECT_PIC_LEFT_COLUMN
 	db BANK(LyraPic)

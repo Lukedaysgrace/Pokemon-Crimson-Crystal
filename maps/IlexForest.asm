@@ -491,6 +491,7 @@ IlexForestHiddenSuperPotion:
 IlexForestHiddenFullHeal:
 	hiddenitem FULL_HEAL, EVENT_ILEX_FOREST_HIDDEN_FULL_HEAL
 
+; The pickup at (9, 22) and the ticking events at (8, 24) and (4, 24) are disabled.
 IlexForestHiddenRelicClock:
 ; Once the clock has been taken the tile stops responding entirely,
 ; so it doesn't keep making the "talk" sound with nothing there.
@@ -1160,18 +1161,15 @@ IlexForest_MapEvents:
 	warp_event  3, 42, ILEX_FOREST_AZALEA_GATE, 1
 	warp_event  3, 43, ILEX_FOREST_AZALEA_GATE, 2
 
-	db 3 ; coord events
+	db 1 ; coord events
 	coord_event 15, 10, -1, IlexForestCrystalScene
-	coord_event  8, 24, -1, IlexForestTickingScript
-	coord_event  4, 24, -1, IlexForestTickingFadesScript
 
-	db 6 ; bg events
+	db 5 ; bg events
 	bg_event  3, 17, BGEVENT_READ, IlexForestSignpost
 	bg_event 11,  7, BGEVENT_ITEM, IlexForestHiddenEther
 	bg_event 22, 14, BGEVENT_ITEM, IlexForestHiddenSuperPotion
 	bg_event  1, 17, BGEVENT_ITEM, IlexForestHiddenFullHeal
 	bg_event  8, 22, BGEVENT_UP, IlexForestShrineScript
-	bg_event  9, 22, BGEVENT_IFNOTSET, IlexForestHiddenRelicClock
 
 	db 15 ; object events
 	object_event 14, 31, SPRITE_FARFETCH_D_NPC, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, IlexForestFarfetchdScript, EVENT_ILEX_FOREST_FARFETCHD

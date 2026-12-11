@@ -374,10 +374,10 @@ SECTION "Kurt Bulk Crafting", ROMX
 
 INCLUDE "engine/events/kurt_bulk.asm"
 
-SECTION "Indigo Player Backpic", ROMX
+SECTION "Mark Player Backpic", ROMX
 
-IndigoBackpic:
-INCBIN "gfx/player/indigo_back.2bpp"
+MarkBackpic:
+INCBIN "gfx/player/mark_back.2bpp"
 
 
 SECTION "Lyra Player Backpic", ROMX

@@ -9339,8 +9339,8 @@ GetTrainerBackpic:
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
 	jr z, .Mint
-	cp PLAYERGENDER_INDIGO
-	jr z, .Indigo
+	cp PLAYERGENDER_MARK
+	jr z, .Mark
 	bit PLAYERGENDER_FEMALE_F, a
 	jr z, .Gold
 
@@ -9348,8 +9348,8 @@ GetTrainerBackpic:
 	farcall GetLyraBackpic
 	ret
 
-.Indigo:
-	farcall GetIndigoBackpic
+.Mark:
+	farcall GetMarkBackpic
 	ret
 
 .Mint:

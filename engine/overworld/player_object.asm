@@ -32,11 +32,11 @@ SpawnPlayer:
 	ln e, PAL_NPC_RED, OBJECTTYPE_SCRIPT
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .check_indigo
+	jr nz, .check_mark
 	ln e, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT
 	jr .ok
-.check_indigo
-	cp PLAYERGENDER_INDIGO
+.check_mark
+	cp PLAYERGENDER_MARK
 	jr nz, .check_female
 	ln e, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT
 	jr .ok

@@ -820,13 +820,13 @@ NamePlayer:
 	ld de, .Gold
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .CheckIndigo
+	jr nz, .CheckMark
 	ld de, .Mint
 	jr .Male
-.CheckIndigo
-	cp PLAYERGENDER_INDIGO
+.CheckMark
+	cp PLAYERGENDER_MARK
 	jr nz, .CheckFemale
-	ld de, .Indigo
+	ld de, .Mark
 	jr .Male
 .CheckFemale
 	bit PLAYERGENDER_FEMALE_F, a
@@ -840,8 +840,8 @@ NamePlayer:
 	db "GOLD@@@@@@@"
 .Lyra:
 	db "LYRA@@@@@@@"
-.Indigo:
-	db "INDIGO@@@@@"
+.Mark:
+	db "MARK@@@@@@@"
 .Mint:
 	db "MINT@@@@@@@"
 
@@ -999,11 +999,11 @@ Intro_PlacePlayerSprite:
 	ld b, PAL_OW_RED
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
-	jr nz, .CheckIndigo
+	jr nz, .CheckMark
 	ld b, PAL_OW_BLUE
 	jr .male
-.CheckIndigo
-	cp PLAYERGENDER_INDIGO
+.CheckMark
+	cp PLAYERGENDER_MARK
 	jr nz, .CheckFemale
 	ld b, PAL_OW_PURPLE
 	jr .male

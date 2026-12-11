@@ -1,6 +1,6 @@
-IndigoPlayerPalette:
-	RGB 25, 18, 12
-	RGB 15, 07, 26
+MarkPlayerPalette:
+	RGB 28, 24, 18 ; skin
+	RGB 21, 04, 01 ; red
 
 MintPlayerPalette:
 	RGB 30, 20, 17 ; skin
