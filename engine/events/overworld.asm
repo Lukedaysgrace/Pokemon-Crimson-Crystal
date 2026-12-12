@@ -1700,12 +1700,17 @@ Script_GotABite:
 	startbattle
 	reloadmapafterbattle
 	checkflag ENGINE_FISHING_CONTEST
-	iffalse .done
+	iffalse .CheckSafariBalls
 	readmem wParkBallsRemaining
 	iftrue .done
 	farsjump FishingContestOutOfBallsScript
+.CheckSafariBalls:
+	checkflag ENGINE_SAFARI_ZONE
+	iftrue .SafariZone
 .done
 	end
+.SafariZone:
+	farsjump SafariZoneCheckBallsScript
 
 .Movement_NotFacingUp:
 	fish_got_bite

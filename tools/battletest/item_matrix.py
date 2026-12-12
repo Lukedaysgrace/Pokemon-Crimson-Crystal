@@ -14,9 +14,9 @@ def generate_item_matrix():
         # YAML suite. Here we compare ordinary hit/item activation outcomes.
         control_id = f"items_klutz_{move['name']}"
         control = base(move)
-        if move["name"] == "ACROBATICS":
-            # An inactive held item remains held; Klutz does not grant the
-            # empty-item Acrobatics bonus. Compare with an inert held item.
+        if move["effect"] == "EFFECT_ACROBATICS":
+            # Klutz does not grant the empty-item bonus to moves using this
+            # effect. Compare with an inert held item.
             control["player"]["item"] = "FLOWER_MAIL"
         if move["effect"] == "EFFECT_SNORE":
             control["player"]["status_byte"] = 3

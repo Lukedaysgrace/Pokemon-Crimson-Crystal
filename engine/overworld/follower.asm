@@ -214,12 +214,11 @@ FollowerTemplateSprite:
 FollowerHasMapObject:
 ; carry if this map has the follower slot (writing the template if a saved
 ; game from before the follower existed is missing it)
+	call FollowerMapSlotAvailable
+	ret nc
 	ld a, [wMapObjects + FOLLOWER_MAPOBJ * OBJECT_LENGTH + MAPOBJECT_MOVEMENT]
 	cp SPRITEMOVEDATA_PARTY_FOLLOWER
 	jr z, .yes
-	ld a, [wCurMapObjectEventCount]
-	cp FOLLOWER_MAPOBJ
-	jr nc, .no
 	push hl
 	push de
 	push bc
@@ -230,8 +229,10 @@ FollowerHasMapObject:
 .yes
 	scf
 	ret
-.no
-	and a
+
+FollowerMapSlotAvailable:
+	ld a, [wCurMapObjectEventCount]
+	cp FOLLOWER_MAPOBJ
 	ret
 
 FollowerGetMapObjectColor:
@@ -258,6 +259,9 @@ FollowerRemoveObject::
 
 FollowerGetObjectStruct::
 ; bc = follower object struct; carry if it is not on screen
+	call FollowerMapSlotAvailable
+	ccf
+	ret c
 	ld a, FOLLOWER_MAPOBJ
 	jp CheckObjectVisibility
 
@@ -484,7 +488,7 @@ FollowerRecheckAfterReload::
 	ld b, a
 	ld a, [wFollowerState]
 	cp b
-	ret z ; already walking
+	jp z, FollowerRefreshAttributes ; already walking, but may have evolved
 	call FollowerSetActive
 	ld a, FOLLOWER_PENDING_SILENT
 	jp FollowerPendingRelease
@@ -724,6 +728,7 @@ FollowerCheckPartyChanged:
 	call FollowerDecodeIndex
 	call FollowerCheckHealth
 	jp c, FollowerRemoveObject ; the mon now in the slot can't walk
+	call FollowerRefreshAttributes
 	call FollowerReloadGfx
 	jp FollowerCommitColors
 
@@ -797,6 +802,11 @@ FollowerCommitColors:
 
 FollowerSwapPartyMons::
 ; 7D:4206 + 7D:41E6 - party mons b and c (zero-based) were swapped
+	ld a, [wFollowerSurfSlot]
+	dec a ; stored as a one-based slot (or a marker outside the party)
+	call .swapped_slot
+	inc a
+	ld [wFollowerSurfSlot], a
 	ld a, [wFollowerState]
 	and a
 	ret z
@@ -804,15 +814,8 @@ FollowerSwapPartyMons::
 	call FollowerDecodeIndex
 	pop bc
 	ld a, [wFollowerPartyIndex]
-	cp b
-	jr z, .to_c
-	cp c
-	ret nz
-	ld a, b
-	jr .set
-.to_c
-	ld a, c
-.set
+	call .swapped_slot
+	ret nc
 	ld [wFollowerPartyIndex], a
 	ld a, [wFollowerState]
 	cp FOLLOWER_IN_BALL + 1
@@ -821,6 +824,23 @@ FollowerSwapPartyMons::
 	pop af
 	call nc, FollowerSetInBall
 	jp FollowerSnapshotParty
+
+.swapped_slot
+; Carry if a was one of the swapped slots, with a = its new slot.
+	cp b
+	jr z, .to_c
+	cp c
+	jr z, .to_b
+	and a
+	ret
+.to_b
+	ld a, b
+	scf
+	ret
+.to_c
+	ld a, c
+	scf
+	ret
 
 ; ------------------------------------------------------------------
 ; Placement beside the player (7D:4C73 / 7D:4D27)
@@ -836,6 +856,20 @@ FollowerPlaceAfterLanding:
 	ld b, a
 	ld a, [wFollowerSurfSlot]
 	cp b
+	jr nz, FollowerPlaceBesidePlayer
+	; Only when the tile behind the player is the water just left. After a
+	; whiteout (or any warp) the Surf user is still remembered, and the tile
+	; behind the player may be a wall, a counter or an NPC.
+	ld a, [wPlayerStepDirection]
+	xor 1 ; behind the player
+	and %11
+	ld c, a
+	ld b, 0
+	ld hl, wTileDown ; wTileDown, wTileUp, wTileLeft, wTileRight
+	add hl, bc
+	ld a, [hl]
+	call GetTileCollision
+	cp WATERTILE
 	jr nz, FollowerPlaceBesidePlayer
 	call FollowerPlaceBehindPlayer
 	xor a
@@ -1341,6 +1375,8 @@ FollowerFlipFrame::
 FollowerReserveSprite::
 ; Called from AddMapSprites: keep a walking-sprite VRAM slot for the
 ; follower whenever one is selected (CC always reserved used-sprite slot 1).
+	call FollowerMapSlotAvailable
+	ret nc
 	ld a, [wFollowerState]
 	and a
 	ret z
@@ -1983,30 +2019,56 @@ FollowerPendingUpdate::
 	ld hl, FollowerRegroupScript
 	jp CallScript
 .not_stray
-	call .surf_land
+	ld a, [wFollowerSurfSlot]
+	and a
+	jr nz, .try_landing
+	; Medicine and the Pokemon Center can heal a follower without reloading
+	; the map. Send it back out once the player has control again.
+	call FollowerIsInBall
+	ret nc
+	call FollowerMapSlotAvailable
+	jr nc, .no_release
+	call FollowerDecodeIndex
+	call FollowerCheckCanRelease
+	jp nc, FollowerQueuePlacementRelease
+.no_release
 	and a
 	ret
 
+.try_landing
+	call .surf_land
+	jr .no_release
+
 .surf_land
-	ld a, [wFollowerState]
-	and a
-	ret z
-	ld a, [wFollowerSurfSlot]
-	and a
-	ret z
 	; still surfing or riding: FollowerRelease would refuse, and the marker
 	; below would be left behind for the Bicycle's get-off release to misread
-	ld b, a
 	ld a, [wPlayerState]
 	and a ; PLAYER_NORMAL
 	ret nz
-	ld a, b
+	; Nobody to bring back, or a Fly/Dig/Teleport arrival already released it
+	; (those keep the marker): forget the marker. Releasing a walking follower
+	; again would replay the ball sound, and a stale Surf user could later be
+	; placed "behind" the player as if it had just carried them ashore.
+	ld a, [wFollowerState]
+	and a
+	jr z, .forget_surf_slot
+	call FollowerIsOut
+	jr c, .forget_surf_slot
+	ld a, [wFollowerSurfSlot]
 	cp FOLLOWER_SURF_RESELECT
 	jr nz, .update
 	call FollowerRestoreAfterPartyChange
 .update
 	ld a, FOLLOWER_PENDING_LANDING
 	ld [wFollowerPartyIndex], a
+	call FollowerPendingRelease
+	; If the follower is still unable to walk, a later recovery should use
+	; normal placement and leave the earlier Surf user out of the decision.
+.forget_surf_slot
+	xor a
+	ld [wFollowerSurfSlot], a
+	ret
+
 FollowerPendingRelease:
 ; 7D:4527 - a = marker; release, then play the matching sound
 	push af
@@ -2676,13 +2738,15 @@ FollowerSceneRelease:
 	xor a
 	ld [wFollowerSuppress], a
 	call FollowerIsInBall
-	jr nc, .no
-	ld a, BANK(FollowerReleaseWithPlacementScript)
-	ld hl, FollowerReleaseWithPlacementScript
-	jp CallScript
+	jr c, FollowerQueuePlacementRelease
 .no
 	and a
 	ret
+
+FollowerQueuePlacementRelease:
+	ld a, BANK(FollowerReleaseWithPlacementScript)
+	ld hl, FollowerReleaseWithPlacementScript
+	jp CallScript
 
 FollowerVisibleToScriptVar::
 ; wScriptVar = TRUE if the follower is on screen and not hidden
@@ -2739,6 +2803,8 @@ FollowerChooseSurfUser::
 FollowerIsFieldMoveUser::
 ; 7D:443A - wScriptVar = TRUE if the follower is walking and is the party
 ; member using the field move (wCurPartyMon)
+	call FollowerMapSlotAvailable
+	jr nc, .no
 	ld a, [wFollowerState]
 	and a
 	jr z, .no
@@ -2766,6 +2832,9 @@ FollowerMarkModeChange::
 
 FollowerStateToScriptVar::
 ; readmem replacement: wScriptVar = 0 none, 1 walking, 2 in ball
+	call FollowerMapSlotAvailable
+	ld a, 0
+	jr nc, .set
 	ld a, [wFollowerState]
 	and a
 	jr z, .set
@@ -2994,20 +3063,36 @@ FollowerMapSetupFinish::
 	ret nc
 	ldh a, [hMapEntryMethod]
 	cp MAPSETUP_CONNECTION
-	jr z, .connection
+	jr nz, FollowerHideOnMapEntry
+	call FollowerInitHoverOffset
+	jp FollowerClearInitCoords
+
+FollowerHideOnMapEntry:
 	call FollowerSetInvisible
 	call FollowerInitHoverOffset
 	jp FollowerFaceLikePlayer
-.connection
-	call FollowerInitHoverOffset
-	jp FollowerClearInitCoords
 
 FollowerMapSetupContinue::
 ; CC map setup command $38
 	call FollowerScanMapColorFlags
 	call FollowerValidateSlot
 	call FollowerSnapshotParty
-	jp FollowerRefreshAttributes
+	call FollowerIsOut
+	ret nc
+	call FollowerMapSlotAvailable
+	ret nc
+	ld a, [wMapObjects + FOLLOWER_MAPOBJ * OBJECT_LENGTH + MAPOBJECT_SPRITE]
+	cp SPRITE_FOLLOWER
+	jr nz, .restore
+	call FollowerGetObjectStruct
+	jp nc, FollowerRefreshAttributes
+.restore
+	; Continue can rebuild the map's objects (for example, in Goldenrod).
+	; Recreate the follower if its saved object was cleared by that reload.
+	call FollowerWriteMapObject
+	call FollowerCopyPlayerCoords
+	call FollowerSpawn
+	jp FollowerHideOnMapEntry
 
 FollowerMapSetupReload::
 ; CC map setup command $30
@@ -3121,6 +3206,9 @@ FollowerStepHappiness::
 
 FollowerIsBattleMon::
 ; 7D:4E59 - carry if the walking follower is wCurBattleMon
+	call FollowerMapSlotAvailable
+	ccf
+	jr c, .no
 	call FollowerIsOut
 	ret nc
 	call FollowerDecodeIndex

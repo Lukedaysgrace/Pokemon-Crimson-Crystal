@@ -91,7 +91,7 @@ LancesRoomLanceScript:
 	changeblock 4, 0, $39 ; the dragon's jaws open
 	reloadmappart
 	closetext
-	setevent EVENT_LANCES_ROOM_ENTRANCE_CLOSED
+	setevent EVENT_LANCES_ROOM_EXIT_OPEN
 	musicfadeout MUSIC_BEAUTY_ENCOUNTER, 16
 	pause 30
 	showemote EMOTE_SHOCK, LANCESROOM_LANCE, 15
