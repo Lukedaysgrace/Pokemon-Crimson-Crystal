@@ -87,8 +87,8 @@ MapSetupScript_Connection:
 	db map_load_objects
 	db map_follower_finish
 	db map_fade_music
+	db map_weather ; reserve weather palettes for the destination map
 	db map_palettes
-	db map_weather
 	db map_stop_script
 	db map_follower_keep_palettes ; map_keep_palettes, plus the OAM kept since map_load_attributes
 	db map_wildmons

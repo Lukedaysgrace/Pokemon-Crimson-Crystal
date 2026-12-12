@@ -122,6 +122,13 @@ FollowerDayText:
 	line "enjoying the day."
 	done
 
+FollowerEveningText:
+	text_ram wStringBuffer1
+	text " is"
+	line "watching the"
+	cont "sunset."
+	done
+
 FollowerNightText:
 	text_ram wStringBuffer1
 	text " is"
@@ -219,6 +226,13 @@ FollowerBurnedText:
 	text_ram wStringBuffer1
 	text "'s burn"
 	line "looks painful."
+	done
+
+FollowerFrostbiteText:
+	text_ram wStringBuffer1
+	text " is"
+	line "numb from the"
+	cont "frostbite."
 	done
 
 FollowerParalyzedText:

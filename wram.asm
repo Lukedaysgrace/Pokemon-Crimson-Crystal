@@ -3109,7 +3109,7 @@ wFollowerSpriteOverride:: db ; species id drawn instead of the follower's own
 wFollowerSceneDirection:: db
 wFollowerTalkLast::       db
 wFollowerTalkHappy::      db
-wFollowerStepParity::     db
+wFollowerHappinessSteps:: db ; every 4th step walked together; +1 happiness when it wraps (1024 steps)
 wFollowerMenuAllowed::    db
 wFollowerIdentity::       ds 5 ; species, fingerprint (3 bytes), party size (FollowerSnapshotParty)
 wFollowerIdentityScratch:: ds 2

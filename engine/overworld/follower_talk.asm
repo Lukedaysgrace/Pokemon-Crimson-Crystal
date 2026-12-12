@@ -36,7 +36,7 @@ FollowerTalkScript::
 	sjump FollowerTalkLookAroundAndSpeak
 
 .status
-; 7F:4E97 - poisoned, burned or paralyzed: shake and cry weakly
+; 7F:4E97 - poisoned, burned, frostbitten or paralyzed: shake and cry weakly
 	applymovement FOLLOWER, FollowerMovement_Wobble
 	callasm FollowerCry
 	sjump FollowerTalkSpeak
@@ -177,7 +177,7 @@ FollowerPickFromList:
 	jr FollowerSetText
 
 FollowerTalkStatus:
-; 7F:4F37 - wScriptVar = 1 for poison/burn/paralysis/Pokerus with a line set
+; 7F:4F37 - wScriptVar = 1 for poison/burn/frostbite/paralysis with a line set
 	xor a
 	ld [wScriptVar], a
 	call FollowerDecodeIndex
@@ -190,6 +190,9 @@ FollowerTalkStatus:
 	jr nz, .set
 	ld hl, FollowerBurnedText
 	bit BRN, a
+	jr nz, .set
+	ld hl, FollowerFrostbiteText
+	bit FRZ, a ; frostbite
 	jr nz, .set
 	ld hl, FollowerParalyzedText
 	bit PAR, a
@@ -321,9 +324,12 @@ FollowerTalkTimeText:
 	and a ; MORN_F
 	jr z, .set
 	ld hl, FollowerDayText
-	dec a
+	dec a ; DAY_F
 	jr z, .set
 	ld hl, FollowerNightText
+	dec a ; NITE_F
+	jr z, .set
+	ld hl, FollowerEveningText ; DUSK_F
 .set
 	jp FollowerSetText
 
@@ -398,11 +404,21 @@ FollowerTalkTileText:
 	ld hl, FollowerIceText
 	cp COLL_ICE
 	jr z, .set
-	ld a, [wPlayerStruct + OBJECT_STANDING_TILE]
+	; water beside the player, who stands next to the follower to talk to
+	; it (the player's own tile is never water while the follower is out,
+	; and HI_NYBBLE_WATER would also match ice there)
 	ld hl, FollowerWaterText
-	and $f0
-	cp HI_NYBBLE_WATER
-	ret nz
+	ld de, wTileDown ; wTileDown, wTileUp, wTileLeft, wTileRight
+	ld c, NUM_DIRECTIONS
+.water
+	ld a, [de]
+	inc de
+	call GetTileCollision ; preserves bc, de and hl
+	cp WATERTILE
+	jr z, .set
+	dec c
+	jr nz, .water
+	ret
 .set
 	jp FollowerSetText
 

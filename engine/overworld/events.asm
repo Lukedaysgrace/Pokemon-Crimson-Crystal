@@ -928,7 +928,7 @@ CountStep:
 	farcall StepHappiness
 
 .skip_happiness
-	; A walking follower grows happier every other step (CC 7D:43F1).
+	; A walking follower gets a small bonus on top (+1 per 1024 steps).
 	farcall FollowerStepHappiness
 
 	; Advance every egg's hatch counter on the same short cycle. Happiness,

@@ -342,11 +342,16 @@ PartyFollowerMovement::
 	ret
 
 .CheckTransitionTile:
-; 01:4DCC - doors, staircases and caves hide the follower
+; 01:4DCC - doors, staircases and caves hide the follower (the same
+; entrance tiles CheckStandingOnEntrance walks the player out of)
 	ld hl, OBJECT_NEXT_TILE
 	add hl, bc
 	ld a, [hl]
 	cp COLL_DOOR
+	jr z, .transition
+	cp COLL_NIGHT_DOOR
+	jr z, .transition
+	cp COLL_DOOR_79
 	jr z, .transition
 	cp COLL_CAVE
 	jr z, .transition

@@ -4652,6 +4652,7 @@ GetBattleEffectiveSpeeds::
 	ld a, [wBattleMonStatus]
 	ld b, a
 	ld hl, wBattleMonSpeed
+	ld e, 0
 	call .GetEffectiveSpeed
 	ld b, 0
 	ld d, h
@@ -4673,6 +4674,7 @@ GetBattleEffectiveSpeeds::
 	ld a, [wEnemyMonStatus]
 	ld b, a
 	ld hl, wEnemyMonSpeed
+	ld e, 1
 	call .GetEffectiveSpeed
 	ld b, 1
 	ld d, h
@@ -4694,13 +4696,10 @@ GetBattleEffectiveSpeeds::
 	ret
 
 .GetEffectiveSpeed:
-; hl = speed stat ptr, c = ability, b = status. Returns speed in hl.
+; hl = stored Speed, c = ability, b = status, e = side. Returns Speed in hl.
 	ld a, [hli]
-	ld d, a
-	ld e, [hl]
-	; hl := de
-	ld h, d
-	ld l, e
+	ld l, [hl]
+	ld h, a
 	ld a, c
 	cp QUICK_FEET
 	jr z, .quick_feet
@@ -4772,16 +4771,23 @@ GetBattleEffectiveSpeeds::
 	ret
 
 .quick_feet
-	; x1.5 while statused. Paralysis permanently halves the stored Speed
-	; (ApplyPrzEffectOnSpeed), so undo that reduction first: Quick Feet
-	; ignores paralysis's Speed penalty.
+	; Quick Feet uses 1.5 times staged Speed when statused. Recalculate
+	; an exact staged Speed when paralysis has already halved the stored one.
 	ld a, b
 	and a
 	ret z
 	bit PAR, b
 	jr z, .quick_feet_boost
-	add hl, hl
-	jr c, .speed_cap
+	ld a, e
+	and a
+	ld de, wPlayerSpeed
+	ld a, [wPlayerSpdLevel]
+	jr z, .quick_feet_calc
+	ld de, wEnemySpeed
+	ld a, [wEnemySpdLevel]
+.quick_feet_calc
+	ld c, a
+	farcall CalcStagedBattleStat
 .quick_feet_boost
 	ld d, h
 	ld e, l
@@ -4789,7 +4795,6 @@ GetBattleEffectiveSpeeds::
 	rr e
 	add hl, de
 	ret nc
-.speed_cap
 	ld hl, $ffff
 	ret
 
@@ -4993,8 +4998,24 @@ PsywaveDamage_Core::
 	ret nz
 
 	ld c, b
-	ld a, 101
-	call BattleRandomRange
+.roll
+	call BattleRandom
+	; Two complete sets of 101 values give every multiplier equal weight.
+	cp 202
+	jr c, .accepted
+IF DEF(DEBUG_BATTLE)
+	ldh a, [hDebugRNGMode]
+	dec a
+	jr nz, .roll
+	ld a, 201 ; a fixed test roll can't be rerolled
+ELSE
+	jr .roll
+ENDC
+.accepted
+	push bc
+	ld c, 101
+	call SimpleDivide
+	pop bc
 	add 50
 	ldh [hMultiplier], a
 	xor a
@@ -5842,15 +5863,14 @@ EffectSporeAbility:
 	call GetBattleVar
 	and a
 	ret nz
-	; One 0-99 roll gives the main-series 30% total distribution:
-	; 0-8 poison (9%), 9-18 paralysis (10%), 19-29 sleep (11%).
-	ld a, 100
-	call BattleRandomRange
-	cp 9
+	; Cumulative thresholds give poison (9%), paralysis (10%), or sleep
+	; (11%) from one byte. Reducing the byte modulo 100 biases all three.
+	call BattleRandom
+	cp 9 percent + 1
 	jp c, TryPoisonOpponentContact
-	cp 19
+	cp 19 percent + 1
 	jp c, TryParalyzeOpponent
-	cp 30
+	cp 30 percent + 1
 	ret nc
 	; fallthrough for sleep
 TrySleepOpponent:

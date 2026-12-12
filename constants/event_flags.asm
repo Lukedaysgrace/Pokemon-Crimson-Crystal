@@ -374,7 +374,7 @@
 	const EVENT_BEAT_PSYCHIC_LOTUS ; reused unused EVENT_161; preserve save layout
 	const EVENT_BEAT_ENGINEER_WATTS ; reused unused EVENT_162; preserve save layout
 	const EVENT_BEAT_AROMA_LADY_LAVENDER ; reused unused EVENT_163; preserve save layout
-	const EVENT_BEAT_GUITARIST_AXEL ; reused unused EVENT_164; preserve save layout
+	const EVENT_BEAT_ROCKER_AXEL ; reused unused EVENT_164; preserve save layout
 	const EVENT_BEAT_BATTLE_GIRL_REI ; reused unused EVENT_165; preserve save layout
 	const EVENT_166
 	const EVENT_167
@@ -1217,9 +1217,9 @@
 	const EVENT_BEAT_SCHOOL_GIRL_TANYA
 	const EVENT_BEAT_PICNICKER_TIFFANY
 	const EVENT_BEAT_PICNICKER_ERIN3
-; Guitarist
-	const EVENT_BEAT_GUITARIST_CLYDE
-	const EVENT_BEAT_GUITARIST_VINCENT
+; Rocker
+	const EVENT_BEAT_ROCKER_CLYDE
+	const EVENT_BEAT_ROCKER_VINCENT
 ; Juggler
 	const EVENT_BEAT_JUGGLER_IRWIN
 	const EVENT_BEAT_JUGGLER_FRITZ
@@ -1230,7 +1230,7 @@
 	const EVENT_BEAT_GENTLEMAN_PRESTON
 	const EVENT_BEAT_GENTLEMAN_EDWARD
 	const EVENT_BEAT_ENGINEER_GREGORY ; preserve the former Gentleman's defeat flag
-	const EVENT_BEAT_GUITARIST_RIFF ; reuses the unused Gentleman Virgil slot
+	const EVENT_BEAT_ROCKER_RIFF ; reuses the unused Gentleman Virgil slot
 	const EVENT_BEAT_GENTLEMAN_ALFRED
 ; Scientist
 	const EVENT_BEAT_SCIENTIST_ROSS

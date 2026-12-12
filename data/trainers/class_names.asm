@@ -42,7 +42,7 @@ TrainerClassNames::
 	db "SAILOR@"
 	db "SUPER NERD@"
 	db "RIVAL@"
-	db "GUITARIST@"
+	db "ROCKER@"
 	db "HIKER@"
 	db "BIKER@"
 	db "LEADER@"

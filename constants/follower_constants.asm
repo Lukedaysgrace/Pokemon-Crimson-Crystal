@@ -57,8 +57,9 @@ DEF FOLLOWER_REACT_SLID_ON_ICE   EQU 7
 DEF FOLLOWER_REACT_WALKED_ICE    EQU 8
 DEF FOLLOWER_REACT_FLOATED_ICE   EQU 9
 
-; Release blocked by these statuses (sleep and freeze), and by zero HP.
-DEF FOLLOWER_BLOCKING_STATUS EQU SLP | (1 << FRZ)
+; Release blocked by these statuses, and by zero HP. FRZ is frostbite in
+; Crimson: like a burn, it doesn't stop the mon walking with the player.
+DEF FOLLOWER_BLOCKING_STATUS EQU SLP
 
 ; wFollowerColorSlot: low nibble = OBJ palette slot + 1 holding the follower's
 ; exact Crystal Clear colors (0 = none, use FollowerPalettes); high bits = map

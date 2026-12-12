@@ -3,22 +3,29 @@
 FollowerReleaseWithPlacementScript::
 ; 7D:458A - send the follower out of its ball beside the player
 	callasm FollowerStateToScriptVar
-	ifequal 0, .done
+	ifnotequal 2, .done
 	callasm FollowerRelease
 	iffalse .done
+	callasm FollowerVisibleToScriptVar
+	iffalse .hidden
 	loadmem wFollowerPartyIndex, FOLLOWER_BALL_GFX
 	callasm FollowerShowBall
 	playsound SFX_BALL_POOF
 	applymovement FOLLOWER, FollowerMovement_SpinFromUp
 	applymovement FOLLOWER, FollowerMovement_Hide
 	callasm FollowerShowSpecies
-	loadmem wFollowerSurfSlot, 0
 	loadmem wFollowerPartyIndex, 0
 	callasm FollowerInitHoverOffset
 	callasm FollowerFacePlayer
 	applymovement FOLLOWER, FollowerMovement_Show
+.finish
+	loadmem wFollowerSurfSlot, 0
 .done
 	end
+.hidden
+	; There was no room to place it. Keep the sprite hidden under the player.
+	callasm FollowerReloadGfx
+	sjump .finish
 
 FollowerReleaseScript::
 ; 7D:45D0 - put the follower back without an animation

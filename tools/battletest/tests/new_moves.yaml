@@ -40,3 +40,8 @@
   snapshot: true
   assert:
     - "enemy.hp < enemy.start_hp"
+- name: Poltergeist makes no contact (Iron Barbs doesn't trigger)
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [POLTERGEIST]}
+  enemy: {species: MEW, level: 100, ability: IRON_BARBS, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp", "player.hp == player.start_hp"]

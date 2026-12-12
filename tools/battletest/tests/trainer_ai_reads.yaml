@@ -62,3 +62,27 @@
   assert:
     - "wram16('wAIElitePlayerDmg') == 50"
     - "enemy.start_hp - enemy.hp == 74"
+
+- name: Falkner knows its own Damp blocks Explosion
+  player: {species: MEW, level: 20, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: QUAGSIRE, level: 75, hp: 20, ability: DAMP, moves: [EXPLOSION, SPLASH]}
+  enemy2: {species: MAGIKARP, level: 5, moves: [SPLASH]}
+  enemy_class: FALKNER
+  setup_wram: {wOTPartyMon2HP: [0, 0]}
+  rng: forced_low
+  assert:
+    - "enemy_move() == 'SPLASH'"
+    - "player.hp == player.start_hp"
+
+- name: Falkner can use Explosion when Neutralizing Gas suppresses its own Damp
+  player: {species: MEW, level: 20, ability: NEUTRALIZING_GAS, moves: [SPLASH]}
+  enemy: {species: QUAGSIRE, level: 75, hp: 20, ability: DAMP, moves: [EXPLOSION, SPLASH]}
+  enemy2: {species: MAGIKARP, level: 5, moves: [SPLASH]}
+  enemy_class: FALKNER
+  setup_wram: {wOTPartyMon2HP: [0, 0]}
+  rng: forced_low
+  before_action:
+    - side: enemy
+      assert: ["enemy_move() == 'EXPLOSION'"]
+  assert:
+    - "player.hp < player.start_hp"
