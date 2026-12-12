@@ -51,6 +51,7 @@ SpritePortraits:
 	db SPRITE_LANCE,       PORTRAIT_LANCE
 	db SPRITE_LORELEI,     PORTRAIT_LORELEI
 	db SPRITE_MISTY,       PORTRAIT_MISTY
+	db SPRITE_MOM,         PORTRAIT_MOM
 	db SPRITE_MORTY,       PORTRAIT_MORTY
 	db SPRITE_OAK,         PORTRAIT_OAK
 	db SPRITE_PETREL,      PORTRAIT_PETREL
@@ -104,6 +105,7 @@ TrainerPortraitPointers:
 	dba TrainerPortraitProtonGFX
 	dba TrainerPortraitProtonMadGFX
 	dba TrainerPortraitPetrelGFX
+	dba TrainerPortraitMomGFX
 	assert (@ - TrainerPortraitPointers) / 3 == NUM_TRAINER_PORTRAITS
 
 TrainerPortrait_SetUpTextbox::
@@ -607,6 +609,8 @@ TrainerPortrait_ClipOAM::
 	pop bc
 	ret
 
+TrainerPortrait_HideForMenu::
+; Also farcalled before a menu that would cover it (Mom's bank amount box).
 TrainerPortrait_HideForMovement::
 ; Farcalled by ApplyMovement. NPC walking frames may be sitting under the
 ; portrait's tiles, so take it down (putting the map back under it) before
@@ -760,3 +764,4 @@ SECTION "Trainer Portrait Graphics 3", ROMX
 TrainerPortraitProtonGFX:    INCBIN "gfx/trainer_portraits/proton.portrait"
 TrainerPortraitProtonMadGFX: INCBIN "gfx/trainer_portraits/proton_mad.portrait"
 TrainerPortraitPetrelGFX:    INCBIN "gfx/trainer_portraits/petrel.portrait"
+TrainerPortraitMomGFX:       INCBIN "gfx/trainer_portraits/mom.portrait"
