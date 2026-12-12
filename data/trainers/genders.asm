@@ -44,7 +44,7 @@ BTTrainerClassGenders:
 	db MALE   ; SAILOR
 	db MALE   ; SUPER_NERD
 	db MALE   ; RIVAL2
-	db MALE   ; GUITARIST
+	db MALE   ; ROCKER
 	db MALE   ; HIKER
 	db MALE   ; BIKER
 	db MALE   ; BLAINE

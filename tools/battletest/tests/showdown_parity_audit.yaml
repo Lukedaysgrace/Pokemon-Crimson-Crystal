@@ -321,3 +321,59 @@
   enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
   rng: forced_high
   assert: ["25 <= enemy.start_hp - enemy.hp <= 75"]
+- name: Psywave handles an out-of-range fixed debug roll
+  player: {species: MEW, level: 100, ability: NO_ABILITY, moves: [PSYWAVE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0xcc
+  assert: ["enemy.start_hp - enemy.hp == 150"]
+
+# --- Taunt and Encore include the target's pending action in their duration.
+- name: Taunt goes first and expires after blocking three turns
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TAUNT, SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: [1, 2, 2]
+  rng: forced_low
+  turns: 3
+  turn_assert:
+    - "wram('wEnemyTauntCount') == 3 - turns_done"
+    - "enemy.pp[0] == enemy.start_pp[0]"
+- name: Taunt goes last and blocks the next three turns
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [TAUNT, SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: [1, 2, 2, 2]
+  rng: forced_low
+  turns: 4
+  turn_assert:
+    - "wram('wEnemyTauntCount') == 4 - turns_done"
+    - "enemy.pp[0] == enemy.start_pp[0] - 1"
+- name: Reflected Taunt counts three subsequent turns after the original move
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [TAUNT]}
+  enemy: {species: ESPEON, level: 50, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  rng: forced_low
+  assert:
+    - "ability_seen('MAGIC_BOUNCE')"
+    - "wram('wPlayerTauntCount') == 3"
+- name: Taunt on a mon that switched in this turn counts the entry turn
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TAUNT]}
+  move_script: ['switch:2']
+  rng: forced_low
+  assert:
+    - "player.species == 'SNORLAX'"
+    - "wram('wPlayerTauntCount') == 2"
+- name: Taunt on a mon that already moved this turn adds the extra turn
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [TAUNT]}
+  rng: forced_low
+  assert:
+    - "wram('wPlayerTauntCount') == 3"
+- name: Encore goes last and forces the next three turns
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [ENCORE, SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  move_script: [1, 2, 2, 2]
+  rng: forced_low
+  turns: 4
+  turn_assert:
+    - "wram('wEnemyEncoreCount') == 4 - turns_done"

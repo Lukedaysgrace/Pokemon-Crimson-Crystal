@@ -890,8 +890,9 @@ FollowerPlaceBesidePlayer:
 	ret
 
 FollowerFindFreeNeighbor:
-; d, e = a walkable tile next to the player, trying the tile behind the
-; player first. Carry if none of the four neighbors is free.
+; d, e = a walkable tile next to the player: behind first, then either side,
+; and in front only as a last resort (the player's next step would walk
+; straight through it). Carry if none of the four neighbors is free.
 	ld a, [wFollowerSceneDirection]
 	and a
 	jr z, .from_facing
@@ -907,18 +908,18 @@ FollowerFindFreeNeighbor:
 	rrca
 	and %11
 .got_dir
-; start with the tile opposite the given direction
-	xor 1
 	ld b, a
 	ld c, 0
 .try
-	ld a, b
+; direction xor 1 (opposite), 2 and 3 (the two sides), then 0 (the same way)
+	ld a, c
+	inc a
 	and %11
+	xor b
 	push bc
 	call .TryDirection
 	pop bc
 	ret nc
-	inc b
 	inc c
 	ld a, c
 	cp NUM_DIRECTIONS
@@ -1636,6 +1637,8 @@ FollowerChooseColorSlot:
 	ld e, a
 	and $ff ^ FOLLOWER_COLOR_SLOT_MASK
 	ld [wFollowerColorSlot], a
+	call FollowerMapSlotAvailable
+	ret nc
 	ld d, 1 << PAL_OW_SILVER ; shadows, emotes, boulder dust and weather
 	bit FOLLOWER_NO_TREE_F, e
 	jr z, .tree_ok
@@ -3138,18 +3141,23 @@ FollowerRepaintKeptOAM:
 	ret
 
 ; ------------------------------------------------------------------
-; Happiness from walking together (7D:43F1)
+; Happiness from walking together
 ; ------------------------------------------------------------------
 
 FollowerStepHappiness::
-	ld hl, wFollowerStepParity
-	ld a, [hl]
-	inc a
-	and 1
-	ld [hl], a
+; On top of the party's normal +1 per 512 steps (StepHappiness), the
+; follower gets +1 per 1024 steps it actually walks with the player: 1.5x
+; the normal rate. Every 4th step is counted, so one byte covers 1024.
+	ld a, [wStepCount]
+	and %11
 	ret nz
 	call FollowerIsOut
 	ret nc
+	call FollowerGetObjectStruct
+	ret c
+	ld hl, wFollowerHappinessSteps
+	inc [hl]
+	ret nz
 	call FollowerDecodeIndex
 	ld a, [wFollowerPartyIndex]
 	call FollowerSlotIsEgg
@@ -3158,9 +3166,8 @@ FollowerStepHappiness::
 	ld hl, wPartyMon1Happiness
 	call GetPartyLocation
 	ld a, [hl]
-	cp -1
-	ret z
 	inc a
+	ret z ; already at 255
 	ld [hl], a
 	ret
 

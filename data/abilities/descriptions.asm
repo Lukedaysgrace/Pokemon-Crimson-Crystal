@@ -597,11 +597,7 @@ SnowWarningDescription:
 
 HoneyGatherDescription:
 	text "The #MON may"
-if DEF(FAITHFUL)
-	next "gather HONEY."
-else
-	next "find SWEET HONEY."
-endc
+	next "find a GOLD BERRY."
 	done
 
 FriskDescription:

@@ -1902,14 +1902,6 @@ PortraitTexts:
 	db 0
 	dba EngineerHortonSeenText
 	db 0
-	dba GuitaristRiffAfterBattleText
-	db 0
-	dba GuitaristRiffSeenText
-	db 0
-	dba GuitaristVincentAfterBattleText
-	db 0
-	dba GuitaristVincentSeenText
-	db 0
 	dba LtSurgeFightDoneText
 	db PORTRAIT_SURGE
 	dba LtSurgeIntroText
@@ -1917,6 +1909,14 @@ PortraitTexts:
 	dba LtSurgeThunderBadgeText
 	db PORTRAIT_SURGE
 	dba ReceivedThunderBadgeText
+	db 0
+	dba RockerRiffAfterBattleText
+	db 0
+	dba RockerRiffSeenText
+	db 0
+	dba RockerVincentAfterBattleText
+	db 0
+	dba RockerVincentSeenText
 	db 0
 	dba VermilionGymFirstSwitchText
 	db 0

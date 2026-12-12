@@ -4012,7 +4012,7 @@ AI_Abilities:
 ;   blocks the damage, so breaking it stays worthwhile). The prediction
 ;   reuses the real damage formula, so Mold Breaker and Neutralizing Gas
 ;   are respected automatically.
-; - Dismiss self-KO moves that the player's Damp would block.
+; - Dismiss self-KO moves that either side's Damp would block.
 ; - Dismiss Roar/Whirlwind into Suction Cups.
 ; - Dismiss moves the player's ability or typing stops outright: absorbed
 ;   status moves, Soundproof/Overcoat/Wind Rider, powder into Grass, our
@@ -4119,12 +4119,13 @@ AI_Abilities:
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	cp EFFECT_SELFDESTRUCT
 	jr nz, .no_boom
-	ld a, [wEnemyAbility]
-	cp MOLD_BREAKER
-	jr z, .no_boom
-	call AIGetPlayerAbilityEffective
+	call AIGetEnemyAbility
+	cp DAMP
+	jr z, .damp_blocks
+	call AIGetPlayerAbility
 	cp DAMP
 	jr nz, .no_boom
+.damp_blocks
 	ld a, [hl]
 	add 30
 	jr nc, .no_wrap_5

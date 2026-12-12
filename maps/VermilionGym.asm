@@ -63,9 +63,9 @@ VermilionGymSurgeScript::
 	reloadmapafterbattle
 	setevent EVENT_BEAT_LTSURGE
 	setevent EVENT_BEAT_ENGINEER_GREGORY
-	setevent EVENT_BEAT_GUITARIST_VINCENT
+	setevent EVENT_BEAT_ROCKER_VINCENT
 	setevent EVENT_BEAT_ENGINEER_HORTON
-	setevent EVENT_BEAT_GUITARIST_RIFF
+	setevent EVENT_BEAT_ROCKER_RIFF
 	opentext
 	writetext ReceivedThunderBadgeText
 	playsound SFX_GET_BADGE
@@ -97,13 +97,13 @@ TrainerEngineerGregory:
 	closetext
 	end
 
-TrainerGuitaristVincent:
-	trainer GUITARIST, VINCENT, EVENT_BEAT_GUITARIST_VINCENT, GuitaristVincentSeenText, GuitaristVincentBeatenText, 0, .Script
+TrainerRockerVincent:
+	trainer ROCKER, VINCENT, EVENT_BEAT_ROCKER_VINCENT, RockerVincentSeenText, RockerVincentBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext GuitaristVincentAfterBattleText
+	writetext RockerVincentAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -119,13 +119,13 @@ TrainerEngineerHorton:
 	closetext
 	end
 
-TrainerGuitaristRiff:
-	trainer GUITARIST, GUITARIST_RIFF, EVENT_BEAT_GUITARIST_RIFF, GuitaristRiffSeenText, GuitaristRiffBeatenText, 0, .Script
+TrainerRockerRiff:
+	trainer ROCKER, ROCKER_RIFF, EVENT_BEAT_ROCKER_RIFF, RockerRiffSeenText, RockerRiffBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext GuitaristRiffAfterBattleText
+	writetext RockerRiffAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -359,7 +359,7 @@ EngineerGregoryAfterBattleText:
 	line "a steady current."
 	done
 
-GuitaristVincentSeenText:
+RockerVincentSeenText:
 	text "LT.SURGE recog-"
 	line "nized my potential"
 
@@ -370,11 +370,11 @@ GuitaristVincentSeenText:
 	line "me?"
 	done
 
-GuitaristVincentBeatenText:
+RockerVincentBeatenText:
 	text "Ooh, how shocking!"
 	done
 
-GuitaristVincentAfterBattleText:
+RockerVincentAfterBattleText:
 	text "I know how to work"
 	line "an amp, but those"
 
@@ -403,7 +403,7 @@ EngineerHortonAfterBattleText:
 	line "wiring down there."
 	done
 
-GuitaristRiffSeenText:
+RockerRiffSeenText:
 	text "My amp's plugged"
 	line "in and ready!"
 
@@ -411,12 +411,12 @@ GuitaristRiffSeenText:
 	line "noise!"
 	done
 
-GuitaristRiffBeatenText:
+RockerRiffBeatenText:
 	text "Hey! Who pulled"
 	line "the plug?"
 	done
 
-GuitaristRiffAfterBattleText:
+RockerRiffAfterBattleText:
 	text "AMPHAROS sings"
 	line "over my amp."
 
@@ -507,7 +507,7 @@ VermilionGym_MapEvents:
 	db 6 ; object events
 	object_event  5,  2, SPRITE_SURGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, VermilionGymSurgeScript, -1
 	object_event  8,  8, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerEngineerGregory, -1
-	object_event  4,  7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 3, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerGuitaristVincent, -1
+	object_event  4,  7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 3, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerRockerVincent, -1
 	object_event  0, 10, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerEngineerHorton, -1
 	object_event  7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, VermilionGymGuyScript, -1
-	object_event  8, 13, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerGuitaristRiff, -1
+	object_event  8, 13, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerRockerRiff, -1

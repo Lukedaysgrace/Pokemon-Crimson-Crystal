@@ -436,11 +436,11 @@ LYRA EQU __enum__
 	const RIVAL2_2_CYNDAQUIL
 	const RIVAL2_2_TOTODILE
 
-	trainerclass GUITARIST ; 2b
+	trainerclass ROCKER ; 2b
 	const CLYDE
 	const VINCENT
-	const GUITARIST_RIFF
-	const GUITARIST_AXEL
+	const ROCKER_RIFF
+	const ROCKER_AXEL
 
 	trainerclass HIKER ; 2c
 	const ANTHONY1

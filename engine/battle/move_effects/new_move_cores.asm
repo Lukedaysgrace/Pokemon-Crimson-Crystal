@@ -1343,8 +1343,8 @@ BattleTorment_Core:
 	jp StdBattleTextbox
 
 BattleTaunt_Core:
-; Target can't use status moves for 3 turns (counter 4: decremented at the
-; end of the Taunt turn and then once per taunted turn, like Encore).
+; Target can't use status moves for three turns, including its pending
+; action this turn when Taunt lands before it moves.
 	ld a, [wAttackMissed]
 	and a
 	jr nz, .failed
@@ -1353,11 +1353,27 @@ BattleTaunt_Core:
 	ld a, b
 	cp OBLIVIOUS
 	jr z, .failed
+	farcall GetMoveRestrictionDuration
+	; Showdown only adds the extra turn to a target that has been in for a
+	; turn (target.activeTurns): one that entered this turn and has no action
+	; left counts its entry turn as one of the three. Its First Impression
+	; window is still open exactly then.
+	ld hl, wEnemyFirstImpressionFresh
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_freshness
+	ld hl, wPlayerFirstImpressionFresh
+.got_freshness
+	ld a, [hl]
+	and a
+	jr z, .got_duration
+	ld b, 3
+.got_duration
 	call GetOppTauntCountAddr
 	ld a, [hl]
 	and a
 	jr nz, .failed
-	ld [hl], 4
+	ld [hl], b
 	callfar AnimateCurrentMove
 	call SwitchTurnForOppText
 	ld hl, BattleText_UserFellForTaunt

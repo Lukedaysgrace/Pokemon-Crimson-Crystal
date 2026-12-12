@@ -2026,12 +2026,14 @@ Script_GetOnSkateboard:
 	writetext GotOnTheBikeText
 	waitbutton
 	closetext
+	farscall FollowerGetOnBikeScript
 	special ReplacePlayerSprite
 	end
 
 Script_GetOnSkateboard_Register:
 	loadvar VAR_MOVEMENT, PLAYER_SKATEBOARD
 	closetext
+	farscall FollowerGetOnBikeScript
 	special ReplacePlayerSprite
 	end
 

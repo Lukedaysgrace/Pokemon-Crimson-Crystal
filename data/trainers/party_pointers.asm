@@ -44,7 +44,7 @@ TrainerGroups:
 	dba SailorGroup
 	dba SuperNerdGroup
 	dba Rival2Group
-	dba GuitaristGroup
+	dba RockerGroup
 	dba HikerGroup
 	dba BikerGroup
 	dba BlaineGroup

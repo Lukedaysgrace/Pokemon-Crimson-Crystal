@@ -4377,8 +4377,8 @@ SuperNerdGroup:
 
 	end_list_items
 
-GuitaristGroup:
-	next_list_item ; GUITARIST (1) CLYDE - Fast Ship Cabins_SW_SSW_NW
+RockerGroup:
+	next_list_item ; ROCKER (1) CLYDE - Fast Ship Cabins_SW_SSW_NW
 	db "CLYDE@", TRAINERTYPE_MOVES
 	db 55
 	dw KAMITORA
@@ -4391,7 +4391,7 @@ GuitaristGroup:
 	dw HYPER_VOICE, MOONBLAST, FIRE_BLAST, THUNDERBOLT
 	db -1 ; end
 
-	next_list_item ; GUITARIST (2) VINCENT - Vermilion Gym
+	next_list_item ; ROCKER (2) VINCENT - Vermilion Gym
 	db "VINCENT@", TRAINERTYPE_MOVES
 	db 57
 	dw ELECTABUZZ
@@ -4407,7 +4407,7 @@ GuitaristGroup:
 	dw THUNDERBOLT, BUG_BUZZ, SIGNAL_BEAM, AGILITY
 	db -1 ; end
 
-	next_list_item ; GUITARIST (3) GUITARIST_RIFF - Vermilion Gym
+	next_list_item ; ROCKER (3) ROCKER_RIFF - Vermilion Gym
 	db "RIFF@", TRAINERTYPE_MOVES
 	db 55
 	dw JOLTEON
@@ -4420,7 +4420,7 @@ GuitaristGroup:
 	dw DISCHARGE, HYPER_VOICE, DRAGON_PULSE, POWER_GEM
 	db -1 ; end
 
-	next_list_item ; GUITARIST (4) GUITARIST_AXEL - Route 10South
+	next_list_item ; ROCKER (4) ROCKER_AXEL - Route 10South
 	db "AXEL@", TRAINERTYPE_MOVES_ABILITY
 	db 55
 	dw MANECTRIC

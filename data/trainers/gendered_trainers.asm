@@ -12,7 +12,7 @@ MaleTrainers:
 	db SWIMMERM
 	db SAILOR
 	db SUPER_NERD
-	db GUITARIST
+	db ROCKER
 	db HIKER
 	db FIREBREATHER
 	db BLACKBELT_T

@@ -42,11 +42,9 @@ BattleCommand_Encore:
 	bit SUBSTATUS_ENCORED, [hl]
 	jp nz, .failed
 	set SUBSTATUS_ENCORED, [hl]
-; Modern Encore: fixed 3 turns (counter 4: HandleEncore decrements at the
-; end of the turn Encore is used, then once per encored turn).
-	ld a, 4
+	call GetMoveRestrictionDuration
+	ld a, b
 	ld [de], a
-	call CheckOpponentWentFirst
 	jr nz, .finish_move
 	ldh a, [hBattleTurn]
 	and a

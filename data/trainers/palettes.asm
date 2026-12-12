@@ -69,7 +69,7 @@ INCBIN "gfx/trainers/swimmer_f.gbcpal", middle_colors
 INCBIN "gfx/trainers/sailor.gbcpal", middle_colors
 INCBIN "gfx/trainers/super_nerd.gbcpal", middle_colors
 INCBIN "gfx/trainers/rival2.gbcpal", middle_colors
-INCBIN "gfx/trainers/guitarist.gbcpal", middle_colors
+INCBIN "gfx/trainers/rocker.gbcpal", middle_colors
 INCBIN "gfx/trainers/hiker.gbcpal", middle_colors
 INCBIN "gfx/trainers/biker.gbcpal", middle_colors
 INCBIN "gfx/trainers/blaine.gbcpal", middle_colors

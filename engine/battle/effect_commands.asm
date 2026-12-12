@@ -5242,6 +5242,23 @@ CalcBattleStats:
 	push bc
 
 	ld c, a
+	call CalcStagedBattleStat
+
+	pop bc
+	ld a, h
+	ld [bc], a
+	inc bc
+	ld a, l
+	ld [bc], a
+	inc bc
+	pop hl
+	pop af
+	dec a
+	jr nz, .loop
+	ret
+
+CalcStagedBattleStat::
+; c = stage, de = base stat. Return the staged stat in hl, advancing de.
 	dec c
 	ld b, 0
 	ld hl, StatLevelMultipliers
@@ -5267,40 +5284,21 @@ CalcBattleStats:
 	call Divide
 
 	ldh a, [hQuotient + 2]
-	ld b, a
+	ld h, a
 	ldh a, [hQuotient + 3]
-	or b
+	ld l, a
+	or h
 	jr nz, .check_maxed_out
-
-	ld a, 1
-	ldh [hQuotient + 3], a
-	jr .not_maxed_out
+	inc l
+	ret
 
 .check_maxed_out
-	ldh a, [hQuotient + 3]
+	ld a, l
 	cp LOW(MAX_STAT_VALUE)
-	ld a, b
+	ld a, h
 	sbc HIGH(MAX_STAT_VALUE)
-	jr c, .not_maxed_out
-
-	ld a, LOW(MAX_STAT_VALUE)
-	ldh [hQuotient + 3], a
-	ld a, HIGH(MAX_STAT_VALUE)
-	ldh [hQuotient + 2], a
-
-.not_maxed_out
-	pop bc
-	ldh a, [hQuotient + 2]
-	ld [bc], a
-	inc bc
-	ldh a, [hQuotient + 3]
-	ld [bc], a
-	inc bc
-	pop hl
-	pop af
-	dec a
-	jr nz, .loop
-
+	ret c
+	ld hl, MAX_STAT_VALUE
 	ret
 
 INCLUDE "engine/battle/move_effects/bide.asm"
@@ -5805,6 +5803,20 @@ CheckOpponentWentFirst:
 	ldh a, [hBattleTurn] ; 0 if it's the player's turn
 	xor b ; 1 if opponent went first
 	pop bc
+	ret
+
+GetMoveRestrictionDuration:
+; b = initial Taunt or Encore counter. An action that is already underway
+; (including the original move during Magic Bounce) cannot be restricted.
+; Return z if the opponent still has an action to take this turn.
+	ld b, 4
+	ld a, [wDisguiseBusted + 1]
+	bit 6, a
+	ret nz
+	call CheckOpponentWentFirst
+	ret nz
+	dec b
+	xor a
 	ret
 
 BattleCommand_HeldFlinch:

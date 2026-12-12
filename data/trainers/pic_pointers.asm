@@ -44,7 +44,7 @@ TrainerPicPointers::
 	dba SailorPic
 	dba SuperNerdPic
 	dba Rival2Pic
-	dba GuitaristPic
+	dba RockerPic
 	dba HikerPic
 	dba BikerPic
 	dba BlainePic

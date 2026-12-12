@@ -264,7 +264,7 @@ def generate_battle_depth_tests():
             t['assert_'].append('enemy.pp[0] == 0')
         if turns == 1 and first_pp:
             t['assert_'] += [f'enemy.pp[0] == {first_pp - 1}', 'enemy.pp[1] == 7',
-                             "wram('wCurEnemyMoveNum') == 0", "wram('wEnemyEncoreCount') == 3"]
+                             "wram('wCurEnemyMoveNum') == 0", "wram('wEnemyEncoreCount') == 2"]
         if turns == 5:
             t['assert_'].append('(enemy.substatus[4] & 16) == 0')
         add(t, 'encore', f'queued duplicate firstPP={first_pp} turns={turns}', both=False)
@@ -288,11 +288,11 @@ def generate_battle_depth_tests():
         # cannot reapply it immediately after expiry. No execution is replaced.
         t['turn_setup_wram'] = {1: {'wEnemyMonMoves': {'move': 'SPLASH'}}}
         t['turns'], t['move_script'] = turns, [2] + [3] * (turns - 1)
-        spent_first = min(first_pp, turns, 4) if first_pp else 0
+        spent_first = min(first_pp, turns, 3) if first_pp else 0
         t['assert_'] += [f'player.pp[0] == {first_pp - spent_first}',
                          f'player.pp[1] == {7 if first_pp else 6}']
         if turns == 1 and first_pp:
-            t['assert_'] += ["wram('wCurMoveNum') == 0", "wram('wPlayerEncoreCount') == 3"]
+            t['assert_'] += ["wram('wCurMoveNum') == 0", "wram('wPlayerEncoreCount') == 2"]
         if turns == 5:
             t['assert_'].append('(player.substatus[4] & 16) == 0')
         add(t, 'encore-player-target', f'queued and multi-turn firstPP={first_pp} turns={turns}', both=False)

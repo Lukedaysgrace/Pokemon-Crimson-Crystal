@@ -42,22 +42,22 @@ TrainerBeautyCassie:
 	closetext
 	end
 
-TrainerGuitaristClyde:
-	trainer GUITARIST, CLYDE, EVENT_BEAT_GUITARIST_CLYDE, GuitaristClydeSeenText, GuitaristClydeBeatenText, 0, .Script
+TrainerRockerClyde:
+	trainer ROCKER, CLYDE, EVENT_BEAT_ROCKER_CLYDE, RockerClydeSeenText, RockerClydeBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	special Mobile_DummyReturnFalse
 	iftrue .mobile
 	opentext
-	writetext GuitaristClydeAfterBattleText
+	writetext RockerClydeAfterBattleText
 	waitbutton
 	closetext
 	end
 
 .mobile
 	opentext
-	writetext GuitaristClydeAfterBattleMobileText
+	writetext RockerClydeAfterBattleMobileText
 	waitbutton
 	closetext
 	end
@@ -167,7 +167,7 @@ BeautyCassieAfterBattleText:
 	cont "for grieving."
 	done
 
-GuitaristClydeSeenText:
+RockerClydeSeenText:
 	text "I'm going to audi-"
 	line "tion my songs at"
 
@@ -175,12 +175,12 @@ GuitaristClydeSeenText:
 	line "STATION."
 	done
 
-GuitaristClydeBeatenText:
+RockerClydeBeatenText:
 	text "Yowza!"
 	line "Total distortion!"
 	done
 
-GuitaristClydeAfterBattleMobileText:
+RockerClydeAfterBattleMobileText:
 	text "I was going to"
 	line "make my debut at"
 	cont "the BATTLE TOWER…"
@@ -190,7 +190,7 @@ GuitaristClydeAfterBattleMobileText:
 	cont "redo my training…"
 	done
 
-GuitaristClydeAfterBattleText:
+RockerClydeAfterBattleText:
 	text "Speaking of the"
 	line "RADIO STATION,"
 
@@ -241,4 +241,4 @@ FastShipCabins_SW_SSW_NW_MapEvents:
 	object_event  1, 15, SPRITE_FIREBREATHER_NEW, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerFirebreatherLyle, EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP
 	object_event  6, 15, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerBugCatcherKen, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
 	object_event  1, 26, SPRITE_BUENA, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBeautyCassie, EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
-	object_event  3, 28, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerGuitaristClyde, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
+	object_event  3, 28, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerRockerClyde, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND

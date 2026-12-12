@@ -178,6 +178,25 @@
   enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
   rng: forced_high
   assert: ["player.hp - player.start_hp == player.maxhp // 8"]
+- name: Quick Feet preserves the odd point of staged Speed under paralysis
+  player: {species: MEW, level: 50, ability: QUICK_FEET, moves: [SPLASH], status_byte: 64, stages: {spd: 1}}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  # Staged Speed = 105, stored paralyzed Speed = 52, effective Speed = 157.
+  setup_wram: {wPlayerSpeed: [0, 70], wBattleMonSpeed: [0, 52], wEnemyMonSpeed: [0, 156], hSerialConnectionStatus: 0}
+  rng: forced_high
+  assert: ["wram('wEnemyGoesFirst') == 0", "player.stats['speed'] == 52"]
+- name: Quick Feet restores exact Speed for a paralyzed opponent
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: QUICK_FEET, moves: [SPLASH], status_byte: 64, stages: {spd: 1}}
+  setup_wram: {wEnemySpeed: [0, 70], wEnemyMonSpeed: [0, 52], wBattleMonSpeed: [0, 156], hSerialConnectionStatus: 0}
+  rng: forced_low
+  assert: ["wram('wEnemyGoesFirst') == 1", "enemy.stats['speed'] == 52"]
+- name: Quick Feet suppressed by Neutralizing Gas uses regular paralysis Speed
+  player: {species: MEW, level: 50, ability: QUICK_FEET, moves: [SPLASH], status_byte: 64, stages: {spd: 1}}
+  enemy: {species: SNORLAX, level: 100, ability: NEUTRALIZING_GAS, moves: [SPLASH]}
+  setup_wram: {wPlayerSpeed: [0, 70], wBattleMonSpeed: [0, 52], wEnemyMonSpeed: [0, 156], hSerialConnectionStatus: 0}
+  rng: forced_high
+  assert: ["wram('wEnemyGoesFirst') == 1", "player.stats['speed'] == 52"]
 - name: Sand Veil makes a 0xD4 roll miss in sandstorm (80% accuracy)
   player: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
   enemy: {species: SNORLAX, level: 100, ability: SAND_VEIL, moves: [SPLASH]}
@@ -197,6 +216,33 @@
   rng: forced_high
   assert:
     - "abs((enemy.start_hp - enemy.hp) * 3 - result('s2_rain_water_gun')['enemy']['damage'] * 2) <= 3"
+
+# ---------- contact abilities ----------
+# Fixed RNG also selects the wild foe's move slot, so populate all four.
+- name: Effect Spore poisons on the last roll in its poison range
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: EFFECT_SPORE, moves: [SPLASH, HARDEN, DEFENSE_CURL, AMNESIA]}
+  rng: forced
+  rng_value: 22
+  assert: ["player.status == 8"]
+- name: Effect Spore paralyzes on the first roll in its paralysis range
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: EFFECT_SPORE, moves: [SPLASH, HARDEN, DEFENSE_CURL, AMNESIA]}
+  rng: forced
+  rng_value: 23
+  assert: ["player.status == 64"]
+- name: Effect Spore causes sleep on the first roll in its sleep range
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: EFFECT_SPORE, moves: [SPLASH, HARDEN, DEFENSE_CURL, AMNESIA]}
+  rng: forced
+  rng_value: 49
+  assert: ["0 < player.status < 8"]
+- name: Effect Spore does not wrap a high RNG byte back into its proc range
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: EFFECT_SPORE, moves: [SPLASH, HARDEN, DEFENSE_CURL, AMNESIA]}
+  rng: forced
+  rng_value: 100
+  assert: ["player.status == 0"]
 
 # ---------- accuracy modifiers ----------
 - name: Hustle lowers physical accuracy to 80% (0xD4 roll misses)

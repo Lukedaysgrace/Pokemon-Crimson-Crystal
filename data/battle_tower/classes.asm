@@ -4,7 +4,7 @@ BattleTowerTrainers:
 ; See BattleTowerText in engine/events/battle_tower/trainer_text.asm.
 	db "HANSON@@@@", FISHER
 	db "SAWYER@@@@", POKEMANIAC
-	db "MASUDA@@@@", GUITARIST
+	db "MASUDA@@@@", ROCKER
 	db "NICKEL@@@@", SCIENTIST
 	db "OLSON@@@@@", POKEFANM
 	db "ZABOROWSKI", LASS
@@ -64,7 +64,7 @@ BattleTowerTrainers:
 	db "WALKER@@@@", SCHOOLBOY
 	db "MEYER@@@@@", SWIMMERF
 	db "JOHNSON@@@", YOUNGSTER
-	db "ADAMS@@@@@", GUITARIST
+	db "ADAMS@@@@@", ROCKER
 	db "SMITH@@@@@", BUG_CATCHER
 	db "TAJIRI@@@@", BUG_CATCHER
 	db "BAKER@@@@@", POKEMANIAC

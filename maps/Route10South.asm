@@ -30,13 +30,13 @@ TrainerPokefanmRobert:
 	closetext
 	end
 
-TrainerGuitaristAxel:
-	trainer GUITARIST, GUITARIST_AXEL, EVENT_BEAT_GUITARIST_AXEL, GuitaristAxelSeenText, GuitaristAxelBeatenText, 0, .Script
+TrainerRockerAxel:
+	trainer ROCKER, ROCKER_AXEL, EVENT_BEAT_ROCKER_AXEL, RockerAxelSeenText, RockerAxelBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext GuitaristAxelAfterBattleText
+	writetext RockerAxelAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -78,7 +78,7 @@ PokefanmRobertAfterBattleText:
 	line "this…"
 	done
 
-GuitaristAxelSeenText:
+RockerAxelSeenText:
 	text "I come here to"
 	line "practice. I love"
 	cont "hearing my music"
@@ -86,13 +86,13 @@ GuitaristAxelSeenText:
 	cont "mountains!"
 	done
 
-GuitaristAxelBeatenText:
+RockerAxelBeatenText:
 	text "Whoa! You hit a"
 	line "sour note on my"
 	cont "whole set!"
 	done
 
-GuitaristAxelAfterBattleText:
+RockerAxelAfterBattleText:
 	text "Listen… Can you"
 	line "hear that? The"
 	cont "mountains are"
@@ -121,4 +121,4 @@ Route10South_MapEvents:
 	db 3 ; object events
 	object_event 17,  3, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerJim, -1
 	object_event  8, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmRobert, -1
-	object_event  4,  5, SPRITE_ROCKER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerGuitaristAxel, -1
+	object_event  4,  5, SPRITE_ROCKER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerRockerAxel, -1

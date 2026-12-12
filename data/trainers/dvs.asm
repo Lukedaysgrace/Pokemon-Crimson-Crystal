@@ -43,7 +43,7 @@ TrainerClassDVs:
 	dn  9,  8,  8,  8 ; SAILOR
 	dn  9,  8,  8,  8 ; SUPER_NERD
 	dn 15, 15, 15, 15 ; RIVAL2
-	dn  9,  8,  8,  8 ; GUITARIST
+	dn  9,  8,  8,  8 ; ROCKER
 	dn 10,  8,  8,  8 ; HIKER
 	dn  9,  8,  8,  8 ; BIKER
 	dn 15, 15, 15, 15 ; BLAINE
