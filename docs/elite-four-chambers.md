@@ -6,13 +6,17 @@ ambient animation. The gyms and shops that share the old
 
 | Room | Tileset | Theme | Ambient animation |
 | --- | --- | --- | --- |
-| Koga | `TILESET_KOGAS_ROOM` | Shadow Dojo: shoji walls, purple noren over the exit, ninja guardian statues on stone shrines, red lacquered stage, tatami battlefield with the painted crest, poison moats with lantern posts, raked-gravel stone lanterns | poison moats that bubble like the lava in Blaine's gym (the game's own `gfx/tilesets/lava` frames, recoloured purple and always upright; eight independently timed bubble tiles scattered at random, so neighbouring tiles bubble at different moments) |
-| Bruno | `TILESET_BRUNOS_ROOM` | Mountain Temple: boulder cliff, twin waterfalls into pools, cracked granite pillars, sandstone dais with stone weights, shimenawa rope over a sealed stone door, circular ringed arena, boulders, training post, fire bowls | falling water (Polished Crystal frame tile), churning splash and spreading ripples at the base, flickering fire bowls |
-| Karen | `TILESET_KARENS_ROOM` | Midnight Manor: damask walls, stained-glass windows with bat and cat silhouettes (the moon and the cat in the left window only), grand pointed archway with a five-candle gilt chandelier, violet harlequin dais, starlit dark marble hall with a full-moon medallion and moon-phase ring, gothic columns, gargoyle niches, candelabras, iron portcullis | two bats fly across the left window, then the right window, then back (never in both at once; a 17-second loop), flickering candelabra and chandelier flames, black fire in the niche braziers |
-| Lorelei | `TILESET_LORELEIS_ROOM` | Frozen Palace: slate ice-brick wall with crystal bays, snowflake arch over an ice door, giant crystal clusters, grey stone-tile dais with a violet runner framed by crystals, Ice Path style ice floor with a thick outlined snowflake medallion, deep-blue frozen pools with icicles and ice pillars, ice wall gate, snow antechamber with crystal lamps | none: the frozen palace is still |
+| Koga | `TILESET_KOGAS_ROOM` | Shadow Dojo (Gen 2 style): paper screens, purple noren over the exit, wooden stage with garden stones, purple-edged tatami with a shuriken crest, poison moats down both sides, stone lanterns at the entrance | the poison moats bubble (eight independently timed tiles, `$01-$08`) |
+| Bruno | `TILESET_BRUNOS_ROOM` | Mountain Temple (Gen 2 style): brick temple walls, the twin waterfalls and pools (kept from the previous art), stone seal door, flagstone dais with boulders, dirt arena with a rope ring | falling water, splash and ripples |
+| Karen | `TILESET_KARENS_ROOM` | Midnight Hall (Gen 2 style): dark riveted walls, violet door windows, marble walkways over a starry void, crimson runner, Poke Ball statues on plinths, crescent moon crest, iron portcullis | none |
+| Lorelei | `TILESET_LORELEIS_ROOM` | Frozen Hall (Gen 2 style): the League's riveted slabs and door, ice rock side walls, flagstone dais with a royal blue runner, four ice Poke Ball statues, Mahogany-style ice arena with a snowflake crest, ice wall seal | none |
 | Lance | `TILESET_LANCES_ROOM` | Dragon's Sanctum: crimson banners (corner crests show Dragonair's head traced from its front sprite in cream and gold; the long wall banners carry a gold Dragonair winding down to its tail gems), golden Dragonite reliefs flanking the great lacquered doors, gold braziers, golden Dragonite statues standing on grey stone pedestals on the flagstones, shrine alcoves with Dragonites on gold plinths, grand staircase, battlefield with a gold Dragonite inlay, stone pillars, crimson walkway, dragon gate | brazier fire (half the speed of Bruno's: slower tile frames and `LEAGUE_PAL_FLICKER_SLOW`) |
 
 ## Art style
+
+Lorelei, Koga, Bruno and Karen were rebuilt in a plainer Gen 2 style; the
+notes below describe the earlier art, which Lance's room still uses.
+
 
 The rooms follow the Gen 2 indoor conventions of the original game: every
 palette's lightest shade is the GSC warm white (30,28,26) and its darkest is
@@ -75,6 +79,13 @@ changed, because the blocks are new.
   never loaded (left blank), tiles 128+ load to VRAM bank 1.
 
 ## Editing the art
+
+The generator for the four regular chambers was removed; their tilesets,
+metatiles and maps are now edited directly. Keep Bruno's waterfall tiles in
+slots `$08-$0c` and Koga's bubble tiles in `$01-$08` (their animations write
+there), keep the BG priority bit on the entrance lintel tiles, and update the
+`changeblock` IDs in the map scripts if the door blocks move.
+
 
 The art is authored as code in `tools/e4_rooms/` (one script per room plus
 the shared `e4kit.py`). Each script paints the full room at native

@@ -24,7 +24,7 @@ BrunosRoom_MapScripts:
 .BrunosRoomDoors:
 	checkevent EVENT_BRUNOS_ROOM_EXIT_OPEN
 	iffalse .KeepExitClosed
-	changeblock 4, 2, $2c ; stone seal opens
+	changeblock 4, 2, $1f ; stone seal opens
 .KeepExitClosed:
 	return
 
@@ -93,7 +93,7 @@ BrunoScript_Battle:
 	waitbutton
 	closetext
 	playsound SFX_ENTER_DOOR
-	changeblock 4, 2, $2c ; stone seal opens
+	changeblock 4, 2, $1f ; stone seal opens
 	reloadmappart
 	closetext
 	setevent EVENT_BRUNOS_ROOM_EXIT_OPEN
