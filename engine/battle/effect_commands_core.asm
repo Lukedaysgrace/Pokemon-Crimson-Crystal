@@ -447,35 +447,32 @@ StealthRockEntryDamage:
 	ld de, CheckTypeMatchupFar
 	call FarCall_de
 
-	callfar GetEighthMaxHP
+	; Apply the complete fraction to max HP and round down once. Starting
+	; with an already-rounded eighth undercounts damage against weak types.
+	callfar GetMaxHP
 	ld a, [wTypeMatchup]
-	cp 10
-	jr z, .apply
-	cp 20
-	jr nz, .not_double
-	sla c
-	rl b
-	jr .apply
-.not_double
 	cp 40
-	jr nz, .not_quadruple
-	sla c
-	rl b
-	sla c
-	rl b
-	jr .apply
-.not_quadruple
+	jr z, .half
+	cp 20
+	jr z, .quarter
+	cp 10
+	jr z, .eighth
 	cp 5
-	jr nz, .quarter
+	jr z, .sixteenth
 	srl b
 	rr c
-	jr .min_one
+.sixteenth
+	srl b
+	rr c
+.eighth
+	srl b
+	rr c
 .quarter
 	srl b
 	rr c
+.half
 	srl b
 	rr c
-.min_one
 	ld a, b
 	or c
 	jr nz, .apply

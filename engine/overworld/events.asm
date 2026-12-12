@@ -578,7 +578,11 @@ TryObjectEvent:
 	ld a, [hl]
 	ldh [hLastTalked], a
 	cp FOLLOWER_MAPOBJ
-	jr z, .follower
+	jr nz, .map_object
+	ld a, [wCurMapObjectEventCount]
+	cp FOLLOWER_MAPOBJ
+	jr c, .follower
+.map_object
 	ldh a, [hLastTalked]
 	call GetMapObject
 	ld hl, MAPOBJECT_COLOR

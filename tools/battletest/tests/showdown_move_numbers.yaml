@@ -22,6 +22,22 @@
   weather: sandstorm
   rng: forced_high
   assert: ["player.start_hp - player.hp == player.maxhp // 16", "enemy.hp == enemy.start_hp"]
+- name: Stealth Rock removes half of a double-weak switch-in's max HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: BUTTERFREE, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  player_screens: 128
+  move_script: ['switch:2']
+  rng: forced_high
+  assert: ["player.species == 'BUTTERFREE'", "player.maxhp - player.hp == player.maxhp // 2"]
+- name: Stealth Rock removes a quarter of a single-weak switch-in's max HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: ARCANINE, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  player_screens: 128
+  move_script: ['switch:2']
+  rng: forced_high
+  assert: ["player.species == 'ARCANINE'", "player.maxhp - player.hp == player.maxhp // 4"]
 - name: Leech Seed drains 1/8 to the user
   player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [LEECH_SEED], hp: 50}
   enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}

@@ -28,11 +28,17 @@ SaveAfterLinkTrade:
 	farcall BackupMysteryGift
 	call SavePokemonData
 	call SaveIndexTables
+	; Use the normal recovery path if power is lost after the traded party
+	; becomes valid but before its backup and mail are committed.
+	ld a, 1
+	call SetSavePhase
 	call SaveChecksum
 	call SaveBackupPokemonData
 	call SaveBackupIndexTables
-	call SaveBackupChecksum
 	farcall BackupPartyMonMail
+	call SaveBackupChecksum
+	xor a
+	call SetSavePhase
 	farcall SaveRTC
 	call ResumeGameLogic
 	ret

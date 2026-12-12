@@ -118,6 +118,7 @@ SafariZoneBattleScript::
 	randomwildmon
 	startbattle
 	reloadmapafterbattle
+SafariZoneCheckBallsScript::
 	readmem wSafariBallsRemaining
 	iffalse SafariZoneOutOfBallsScript
 	end
