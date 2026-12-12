@@ -1488,6 +1488,43 @@ PortraitTexts:
 	db 0
 	dba ReceivedBoulderBadgeText
 	db 0
+; PlayersHouse1F
+	dba ComeHomeForDSTText
+	db PORTRAIT_MOM
+	dba DontKnowTheInstructionsText
+	db PORTRAIT_MOM
+	dba ElmsLookingForYouText
+	db PORTRAIT_MOM
+	dba FridgeText
+	db 0
+	dba HurryUpElmIsWaitingText
+	db PORTRAIT_MOM
+	dba ImBehindYouText
+	db PORTRAIT_MOM
+	dba InstructionsNextText
+	db PORTRAIT_MOM
+	dba IsItDSTText
+	db PORTRAIT_MOM
+	dba KnowTheInstructionsText
+	db PORTRAIT_MOM
+	dba MomGivesPokegearText
+	db PORTRAIT_MOM
+	dba NeighborDayIntroText
+	db 0
+	dba NeighborMornIntroText
+	db 0
+	dba NeighborNiteIntroText
+	db 0
+	dba NeighborText
+	db 0
+	dba SinkText
+	db 0
+	dba SoWhatWasProfElmsErrandText
+	db PORTRAIT_MOM
+	dba StoveText
+	db 0
+	dba TVText
+	db 0
 ; RadioTower4F
 	dba Executivem2AfterBattleText
 	db PORTRAIT_PROTON_MAD
@@ -2109,6 +2146,38 @@ PortraitTexts:
 	db PORTRAIT_CRYSTAL
 	dba Route25CrystalTryAgainText
 	db PORTRAIT_CRYSTAL
+	dba UnknownText_0x16649
+	db PORTRAIT_MOM
+	dba UnknownText_0x1664e
+	db PORTRAIT_MOM
+	dba UnknownText_0x16653
+	db PORTRAIT_MOM
+	dba UnknownText_0x16658
+	db PORTRAIT_MOM
+	dba UnknownText_0x1665d
+	db PORTRAIT_MOM
+	dba UnknownText_0x16662
+	db PORTRAIT_MOM
+	dba UnknownText_0x16667
+	db PORTRAIT_MOM
+	dba UnknownText_0x1666c
+	db PORTRAIT_MOM
+	dba UnknownText_0x16671
+	db PORTRAIT_MOM
+	dba UnknownText_0x16676
+	db PORTRAIT_MOM
+	dba UnknownText_0x1667b
+	db PORTRAIT_MOM
+	dba UnknownText_0x16680
+	db PORTRAIT_MOM
+	dba UnknownText_0x16685
+	db PORTRAIT_MOM
+	dba UnknownText_0x1668a
+	db PORTRAIT_MOM
+	dba UnknownText_0x1668f
+	db PORTRAIT_MOM
+	dba UnknownText_0x16694
+	db PORTRAIT_MOM
 	dba WhitneyRematchWinText
 	db PORTRAIT_WHITNEY_CRYING
 	dba WhitneyShouldntBeSoSeriousText

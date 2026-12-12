@@ -107,7 +107,7 @@ NAME_ALIASES = {
 SHARED_SPEAKERS = {f'OakRating{i:02}': 'OAK' for i in range(1, 20)}
 
 # Crystal's in-person Cape dialogue is in a separate bank, reached through
-# farwritetext. Her phone texts are deliberately not portrait speakers.
+# farwritetext. Phone calls are deliberately not portrait speakers.
 SHARED_SPEAKERS.update({label: 'CRYSTAL' for label in (
 	'Route25CrystalBeforeText',
 	'Route25CrystalAfterText',
@@ -136,6 +136,20 @@ SHARED_SPEAKERS.update({label: 'PETREL' for label in (
 	'ExecutiveM4BeatenText',
 	'FakeDirectorWinText',
 )})
+
+# Mom's in-person bank (special BankOfMom) prints her lines with PrintText.
+# The labels must be exported (::), since this table is assembled in another
+# object.
+BANK_OF_MOM = 'engine/events/mom.asm'
+
+
+def load_script_speakers():
+	lines = [strip(l).strip() for l in read_lines(os.path.join(ROOT, BANK_OF_MOM))]
+	for a, b in zip(lines, lines[1:]):
+		m = re.match(r'ld hl, (\w+)$', a)
+		if m and b == 'call PrintText':
+			SHARED_SPEAKERS[m.group(1)] = 'MOM'
+
 
 SPEAKER_FIRST = {
 	'applymovement', 'setlasttalked', 'appear', 'follow', 'follownotexact',
@@ -473,6 +487,7 @@ def decide(mf, label, speaker, portrait_names):
 def main():
 	report = '--report' in sys.argv
 	load_variable_sprites()
+	load_script_speakers()
 	sprite_portraits, portrait_names = load_portraits()
 	maps = [MapFile(p, sprite_portraits) for p in sorted(glob.glob(os.path.join(ROOT, 'maps/*.asm')))]
 

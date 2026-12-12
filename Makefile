@@ -273,7 +273,7 @@ gfx/trainer_portraits/%.portrait: gfx/trainer_portraits/%.png tools/trainer_port
 	python3 tools/trainer_portrait.py $< $@
 
 # Who says each map text (see the script for how it is worked out).
-data/maps/portrait_texts.asm: tools/trainer_portrait_texts.py $(wildcard maps/*.asm) engine/events/trainer_portraits.asm engine/events/std_scripts.asm constants/gfx_constants.asm constants/sprite_constants.asm
+data/maps/portrait_texts.asm: tools/trainer_portrait_texts.py $(wildcard maps/*.asm) engine/events/trainer_portraits.asm engine/events/std_scripts.asm constants/gfx_constants.asm constants/sprite_constants.asm engine/events/mom.asm
 	python3 tools/trainer_portrait_texts.py $@
 
 # The Karate King sheet has slight export noise around its four gray shades.
