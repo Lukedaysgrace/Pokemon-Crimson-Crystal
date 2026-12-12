@@ -578,8 +578,6 @@ UnownYFollowerGFX::
 	INCBIN "gfx/followers/unown_y.2bpp"
 UnownZFollowerGFX::
 	INCBIN "gfx/followers/unown_z.2bpp"
-SwinubWhirlwindFollowerGFX::
-	INCBIN "gfx/followers/swinub_whirlwind.2bpp"
 
 ; Additional walking sheets from the supplied follower sprite batch.
 

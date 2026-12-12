@@ -1115,14 +1115,9 @@ FollowerCheckFlipException:
 
 FollowerCheckHover:
 ; 7D:493D - carry if the follower hovers
-	call FollowerCheckSwinubWhirlwind
-	jr c, .no
 	call FollowerGetSpeciesIndex
 	ld de, FollowerHoverSpecies
 	jr FollowerSpeciesInList
-.no
-	xor a
-	ret
 
 FollowerSpeciesInList:
 ; carry if hl is in the -1-terminated dw list at de
@@ -1156,23 +1151,6 @@ FollowerHoverSpeciesSpecial::
 	inc a
 .set
 	ld [wScriptVar], a
-	ret
-
-FollowerCheckSwinubWhirlwind:
-; 7D:497E - carry if the follower is a Swinub that knows Whirlwind
-	call FollowerGetSpeciesIndex
-	ld a, h
-	cp HIGH(SWINUB)
-	jr nz, .no
-	ld a, l
-	cp LOW(SWINUB)
-	jr nz, .no
-	ld de, WHIRLWIND
-	call FollowerKnowsMove
-	ccf ; FollowerKnowsMove sets carry when the move is missing
-	ret
-.no
-	and a
 	ret
 
 FollowerKnowsMove:
@@ -1212,8 +1190,6 @@ FollowerKnowsMove:
 
 FollowerInitHoverOffset::
 ; 7D:4908
-	call FollowerCheckSwinubWhirlwind
-	jr c, FollowerClearYOffset
 	call FollowerCheckHover
 	jr nc, FollowerClearYOffset
 	call FollowerGetObjectStruct
@@ -1243,8 +1219,6 @@ FollowerClearHoverIfUnderPlayer::
 	ret nc
 	call FollowerIsBelowPlayer
 	ret nc
-	call FollowerCheckSwinubWhirlwind
-	ret c
 	call FollowerCheckHover
 	ret nc
 	jr FollowerClearYOffset
@@ -1266,8 +1240,6 @@ FollowerFrameUpdate::
 	ld a, [wFollowerPartyIndex]
 	cp FOLLOWER_BALL_GFX
 	ret z
-	call FollowerCheckSwinubWhirlwind
-	ret c
 	call FollowerCheckHover
 	ret nc
 	call FollowerGetObjectStruct
@@ -1441,11 +1413,6 @@ FollowerGetGfxPointer:
 	cp LOW(UNOWN)
 	jr z, .unown
 .not_unown
-	; Swinub that knows Whirlwind uses its alternate sprite
-	push hl
-	call FollowerCheckSwinubWhirlwind
-	pop hl
-	jr c, .swinub
 .species
 	dec hl
 	ld b, h
@@ -1462,9 +1429,6 @@ FollowerGetGfxPointer:
 	jr .species
 .ball
 	ld hl, FollowerBallSpritePointer
-	ret
-.swinub
-	ld hl, FollowerSwinubWhirlwindSpritePointer
 	ret
 .unown
 	call FollowerDecodeIndex

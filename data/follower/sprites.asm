@@ -546,10 +546,6 @@ FollowerUnownSpritePointers:
 	dba UnownYFollowerGFX ; UNOWN_Y
 	dba UnownZFollowerGFX ; UNOWN_Z
 
-FollowerSwinubWhirlwindSpritePointer:
-; Swinub that knows Whirlwind (CC graphics entry $FD)
-	dba SwinubWhirlwindFollowerGFX
-
 FollowerBallSpritePointer:
 ; shown while the follower is recalled (CC graphics entry $FC)
 	dba FollowerBallGFX
