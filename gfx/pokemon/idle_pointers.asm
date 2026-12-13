@@ -498,6 +498,9 @@ AnimationIdlePointers:
 	dba HippopotasAnimationIdle
 	dba HippowdonAnimationIdle
 	dba ZangooseAnimationIdle
+	dba SphealAnimationIdle
+	dba SealeoAnimationIdle
+	dba WalreinAnimationIdle
 ; Gender appearance forms (graphics-only rows past the last species)
 ButterfreeFemaleAnimationIdlePointer:
 	assert ButterfreeFemaleAnimationIdlePointer == AnimationIdlePointers + (BUTTERFREE_FEMALE_FORM - 1) * 3

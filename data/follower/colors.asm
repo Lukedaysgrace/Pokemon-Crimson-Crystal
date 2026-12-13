@@ -504,4 +504,7 @@ FollowerColors::
 	RGB 31,19,10, 15,10, 3, 31,19,10,  7,23, 2 ; HIPPOPOTAS
 	RGB 31,19,10,  6, 9, 9, 31,19,10, 15,10, 3 ; HIPPOWDON
 	ds 4 * 2 ; ZANGOOSE_SCARRED
+	ds 4 * 2 ; SPHEAL
+	ds 4 * 2 ; SEALEO
+	ds 4 * 2 ; WALREIN
 	assert @ - FollowerColors == NUM_POKEMON * 4 * 2, "FollowerColors size"

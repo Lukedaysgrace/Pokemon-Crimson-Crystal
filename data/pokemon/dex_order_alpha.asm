@@ -375,6 +375,7 @@ AlphabeticalPokedexOrder:
 	dw SCYTHER
 	dw SEADRA
 	dw SEAKING
+	dw SEALEO
 	dw SEEL
 	dw SENTRET
 	dw SEVIPER
@@ -405,6 +406,7 @@ AlphabeticalPokedexOrder:
 	dw SNOVER
 	dw SNUBBULL
 	dw SPEAROW
+	dw SPHEAL
 	dw SPINARAK
 	dw SQUIRTLE
 	dw SQUIRTLE_CLONE
@@ -471,6 +473,7 @@ AlphabeticalPokedexOrder:
 	dw VOLTORB_HISUIAN
 	dw VULPIX
 	dw VULPIX_ALOLAN
+	dw WALREIN
 	dw WARTORTLE
 	dw WARTORTLE_CLONE
 	dw WARWOLF

@@ -502,3 +502,6 @@ PokemonNames::
 	db "HIPPOPOTAS"
 	db "HIPPOWDON@"
 	db "ZANGOOSE@@"
+	db "SPHEAL@@@@"
+	db "SEALEO@@@@"
+	db "WALREIN@@@"

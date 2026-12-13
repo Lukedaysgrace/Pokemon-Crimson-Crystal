@@ -1028,6 +1028,12 @@ INCBIN "gfx/pokemon/hippowdon/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/hippowdon/shiny.pal"
 INCBIN "gfx/pokemon/zangoose/front.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/zangoose/shiny.pal"
+INCBIN "gfx/pokemon/spheal/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/spheal/shiny.pal"
+INCBIN "gfx/pokemon/sealeo/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/sealeo/shiny.pal"
+INCBIN "gfx/pokemon/walrein/front.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/walrein/shiny.pal"
 
 ; Gender appearance forms (rows past the last species; see constants)
 ButterfreeFemalePalette:

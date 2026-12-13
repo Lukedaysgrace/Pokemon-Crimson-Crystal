@@ -498,6 +498,9 @@ FramesPointers:
 	dba HippopotasFrames
 	dba HippowdonFrames
 	dba ZangooseFrames
+	dba SphealFrames
+	dba SealeoFrames
+	dba WalreinFrames
 ; Gender appearance forms (graphics-only rows past the last species)
 ButterfreeFemaleFramesPointer:
 	assert ButterfreeFemaleFramesPointer == FramesPointers + (BUTTERFREE_FEMALE_FORM - 1) * 3

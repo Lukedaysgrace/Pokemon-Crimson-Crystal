@@ -501,3 +501,6 @@ MenuIconPointers:
 	dba HippopotasMenuIcon
 	dba HippowdonMenuIcon
 	dba ZangooseMenuIcon
+	dba SphealMenuIcon
+	dba SealeoMenuIcon
+	dba WalreinMenuIcon

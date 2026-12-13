@@ -1553,6 +1553,21 @@ SECTION "Hippowdon Pics", ROMX
 HippowdonFrontpic: INCBIN "gfx/pokemon/hippowdon/front.animated.2bpp.lz"
 HippowdonBackpic: INCBIN "gfx/pokemon/hippowdon/back.2bpp.lz"
 
+SECTION "Spheal Pics", ROMX
+
+SphealFrontpic: INCBIN "gfx/pokemon/spheal/front.animated.2bpp.lz"
+SphealBackpic: INCBIN "gfx/pokemon/spheal/back.2bpp.lz"
+
+SECTION "Sealeo Pics", ROMX
+
+SealeoFrontpic: INCBIN "gfx/pokemon/sealeo/front.animated.2bpp.lz"
+SealeoBackpic: INCBIN "gfx/pokemon/sealeo/back.2bpp.lz"
+
+SECTION "Walrein Pics", ROMX
+
+WalreinFrontpic: INCBIN "gfx/pokemon/walrein/front.animated.2bpp.lz"
+WalreinBackpic: INCBIN "gfx/pokemon/walrein/back.2bpp.lz"
+
 ; Female Butterfree is a gender appearance form of BUTTERFREE, not a species.
 SECTION "Butterfree Female Pics", ROMX
 

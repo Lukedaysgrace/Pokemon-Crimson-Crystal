@@ -501,6 +501,9 @@ TechnicalTutorPointers::
 	dba TechnicalTutor_HIPPOPOTAS ; HIPPOPOTAS
 	dba TechnicalTutor_HIPPOWDON ; HIPPOWDON
 	dba TechnicalTutor_ZANGOOSE ; ZANGOOSE_SCARRED
+	dba TechnicalTutor_SPHEAL ; SPHEAL
+	dba TechnicalTutor_SEALEO ; SEALEO
+	dba TechnicalTutor_WALREIN ; WALREIN
 assert (@ - TechnicalTutorPointers) == NUM_POKEMON * 3
 
 SECTION "Blackthorn Tutor Moves 1", ROMX
@@ -12264,4 +12267,49 @@ TechnicalTutor_HIPPOWDON:
 	dw SNORE
 	dw STONE_EDGE
 	dw WATER_PULSE
+	dw 0
+
+TechnicalTutor_SPHEAL:
+	dw BULLDOZE
+	dw CHARM
+	dw DOUBLE_EDGE
+	dw DOUBLE_TEAM
+	dw ENDURE
+	dw FRUSTRATION
+	dw ICY_WIND
+	dw IRON_TAIL
+	dw LIQUIDATION
+	dw MIMIC
+	dw SUPER_FANG
+	dw 0
+
+TechnicalTutor_SEALEO:
+	dw BULLDOZE
+	dw CHARM
+	dw DOUBLE_EDGE
+	dw DOUBLE_TEAM
+	dw ENDURE
+	dw FRUSTRATION
+	dw ICICLE_SPEAR
+	dw ICY_WIND
+	dw IRON_TAIL
+	dw LIQUIDATION
+	dw MIMIC
+	dw SUPER_FANG
+	dw 0
+
+TechnicalTutor_WALREIN:
+	dw BULLDOZE
+	dw CHARM
+	dw DOUBLE_EDGE
+	dw DOUBLE_TEAM
+	dw ENDURE
+	dw FRUSTRATION
+	dw HEAVY_SLAM
+	dw ICICLE_SPEAR
+	dw ICY_WIND
+	dw IRON_TAIL
+	dw MIMIC
+	dw SUPER_FANG
+	dw SWORDS_DANCE
 	dw 0

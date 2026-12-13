@@ -686,7 +686,7 @@ JohtoGrassWildMons:
 	dbw 27, WOLFAN
 	dbw 28, SNOVER
 	dbw 28, SMOOCHUM
-	dbw 29, SNORUNT
+	dbw 29, SPHEAL
 	dbw 29, CETODDLE
 	dbw 30, SWINUB
 	; day
@@ -701,7 +701,7 @@ JohtoGrassWildMons:
 	dbw 27, WOLFAN
 	dbw 28, SNOVER
 	dbw 28, SNEASEL
-	dbw 29, DELIBIRD
+	dbw 29, SPHEAL
 	dbw 29, SNORUNT
 	dbw 30, CETODDLE
 	dbw 31, FRIGIBAX
@@ -722,7 +722,7 @@ JohtoGrassWildMons:
 	dbw 40, WEAVILE
 	dbw 41, FROSLASS
 	dbw 41, JYNX
-	dbw 41, WOLFAN
+	dbw 41, SEALEO
 	dbw 41, FRIGIBAX
 	; nite
 	dbw 38, DELIBIRD
@@ -785,7 +785,7 @@ JohtoGrassWildMons:
 	dbw 41, FROSLASS
 	dbw 41, JYNX
 	dbw 38, SNEASEL
-	dbw 40, SMOOCHUM
+	dbw 40, SEALEO
 
 	map_id ICE_PATH_B2F_BLACKTHORN_SIDE
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
@@ -941,7 +941,7 @@ JohtoGrassWildMons:
 	dbw 37, KRABBY
 	dbw 38, ZUBAT
 	dbw 37, SLOWPOKE
-	dbw 39, SEEL
+	dbw 39, SPHEAL
 	dbw 40, KINGLER
 	dbw 39, GOLBAT
 	dbw 39, SLOWBRO
@@ -993,7 +993,7 @@ JohtoGrassWildMons:
 	dbw 38, KRABBY
 	dbw 39, ZUBAT
 	dbw 38, SLOWPOKE
-	dbw 40, SEEL
+	dbw 40, SPHEAL
 	dbw 41, GOLBAT
 	dbw 40, DOUBLADE
 	dbw 40, CROBAT
@@ -1021,7 +1021,7 @@ JohtoGrassWildMons:
 	dbw 38, SLOWPOKE
 	dbw 40, KINGLER
 	dbw 41, SLOWBRO
-	dbw 40, SEEL
+	dbw 40, SEALEO
 	dbw 40, CROBAT
 	map_id WHIRL_ISLAND_LUGIA_CHAMBER
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite

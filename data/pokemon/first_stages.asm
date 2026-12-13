@@ -499,3 +499,6 @@ FirstEvoStages::
 	dw HIPPOPOTAS ; HIPPOPOTAS
 	dw HIPPOPOTAS ; HIPPOWDON
 	dw ZANGOOSE ; ZANGOOSE_SCARRED offspring are ordinary Zangoose
+	dw SPHEAL ; SPHEAL
+	dw SPHEAL ; SEALEO
+	dw SPHEAL ; WALREIN

@@ -507,3 +507,6 @@ MonMenuIconPals:
 	icon_pals BROWN, GREEN ; HIPPOPOTAS
 	icon_pals BROWN, GREEN ; HIPPOWDON
 	icon_pals GRAY, RED ; ZANGOOSE_SCARRED
+	icon_pals BLUE  , GRAY   ; SPHEAL
+	icon_pals BLUE  , GRAY   ; SEALEO
+	icon_pals BLUE  , GRAY   ; WALREIN

@@ -500,3 +500,6 @@ IconPointers:
 	dba HippopotasIcon
 	dba HippowdonIcon
 	dba ZangooseIcon
+	dba SphealIcon
+	dba SealeoIcon
+	dba WalreinIcon

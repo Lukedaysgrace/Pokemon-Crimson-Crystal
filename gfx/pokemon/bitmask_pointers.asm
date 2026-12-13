@@ -498,6 +498,9 @@ BitmasksPointers:
 	dw HippopotasBitmasks
 	dw HippowdonBitmasks
 	dw ZangooseBitmasks
+	dw SphealBitmasks
+	dw SealeoBitmasks
+	dw WalreinBitmasks
 BitmasksPointersEnd:
 ; Gender appearance forms (graphics-only rows past the last species)
 	assert BUTTERFREE_FEMALE_FORM == NUM_POKEMON + 1
