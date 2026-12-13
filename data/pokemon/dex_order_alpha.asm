@@ -428,7 +428,6 @@ AlphabeticalPokedexOrder:
 	dw TANGROWTH
 	dw TAUROS
 	dw TEDDIURSA
-	dw TEDDIURSABM
 	dw TENTACOOL
 	dw TENTACRUEL
 	dw TIMBURR
@@ -457,7 +456,6 @@ AlphabeticalPokedexOrder:
 	dw URSALUNA
 	dw URSALUNABM
 	dw URSARING
-	dw URSARINGBM
 	dw VAPOREON
 	dw VENIPEDE
 	dw VENOMOTH

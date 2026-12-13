@@ -374,8 +374,6 @@ VibravaIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/vibrava.png
 VikavoltIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/vikavolt.png
 AegislashIcon: INCBIN "gfx/menu_icons/aegislash.2bpp"
 WimpodIcon: INCBIN "gfx/icons/wimpod.2bpp" ; TODO: gfx/icons/wimpod.png
-TeddiursabmIcon: INCBIN "gfx/icons/teddiursa.2bpp"
-UrsaringbmIcon: INCBIN "gfx/icons/ursaring.2bpp"
 
 ; These legacy class icons contain one 16x16 frame (four tiles). Followers
 ; always load two frames, so repeat the frame instead of reading through into

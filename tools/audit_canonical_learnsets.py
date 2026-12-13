@@ -24,7 +24,6 @@ ALIASES = {
     'AEGISLASH_BLADE': 'aegislash',
     # This game's sole Zorua family uses the Hisuian forms at these stable slots.
     'ZORUA': 'zoruahisui', 'ZOROARK': 'zoroarkhisui',
-    'TEDDIURSABM': 'teddiursa', 'URSARINGBM': 'ursaring',
     'URSALUNABM': 'ursalunabloodmoon',
 }
 norm = lambda s: re.sub('[^a-z0-9]', '', s.lower())
@@ -310,7 +309,7 @@ def apply(data, canonical, mapping, changes, unsupported):
                     selected.setdefault(s['source'][1], s['species'] + ':' + s['source'])
                 provenance.setdefault(c, {})[move] = list(selected.values())
     receipt = {'source': source, 'custom_entries': sorted(CUSTOM),
-               'proxy_forms': {'TEDDIURSABM': 'Teddiursa', 'URSARINGBM': 'Ursaring'},
+               'proxy_forms': {},
                'policy': 'Union historical acquisition sources through SV DLC, filtered to ROM moves. Preserve project additions. Add real family egg moves and machine compatibility; natural gaps retain canonical levels; unsupported machines/tutors/gifts use Goldenrod teaching. Proxy pre-evolutions follow their base species. Individual historical moves, not simultaneous cartridge transfer legality.',
                'changes': changes, 'provenance': provenance, 'expected': expected,
                'unimplemented_moves': unsupported}

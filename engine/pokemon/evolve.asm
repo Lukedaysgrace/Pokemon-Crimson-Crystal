@@ -349,6 +349,7 @@ EvolveAfterBattle_MasterLoop:
 
 ; Time-of-day gated level evolutions based on target species:
 ; Charcadet -> Ceruledge at night, Charcadet -> Armarouge by day.
+; Ursaring -> Bloodmoon Ursaluna at night, Ursaring -> Ursaluna by day.
 	push hl
 	ldh a, [hTemp]
 	call GetFarHalfword
@@ -364,9 +365,23 @@ EvolveAfterBattle_MasterLoop:
 .check_armarouge_target
 	ld a, d
 	cp HIGH(ARMAROUGE)
-	jr nz, .check_typhlosion_hisuian
+	jr nz, .check_ursalunabm_target
 	ld a, e
 	cp LOW(ARMAROUGE)
+	jp z, .target_day
+.check_ursalunabm_target
+	ld a, d
+	cp HIGH(URSALUNABM)
+	jr nz, .check_ursaluna_target
+	ld a, e
+	cp LOW(URSALUNABM)
+	jp z, .target_nite
+.check_ursaluna_target
+	ld a, d
+	cp HIGH(URSALUNA)
+	jr nz, .check_typhlosion_hisuian
+	ld a, e
+	cp LOW(URSALUNA)
 	jp z, .target_day
 
 ; Quilava -> Hisuian Typhlosion only inside the Burned Tower.
@@ -402,10 +417,10 @@ EvolveAfterBattle_MasterLoop:
 .check_weezing_galarian
 	ld a, d
 	cp HIGH(WEEZING_GALARIAN)
-	jr nz, .check_ursaring
+	jr nz, .proceed
 	ld a, e
 	cp LOW(WEEZING_GALARIAN)
-	jr nz, .check_ursaring
+	jr nz, .proceed
 	push hl
 	ld hl, STRANGESTEAM
 	call GetMoveIDFromIndex
@@ -423,41 +438,6 @@ EvolveAfterBattle_MasterLoop:
 .knows_strange_steam
 	pop hl
 	jp .proceed
-
-.check_ursaring
-	push hl
-	ld a, [wEvolutionOldSpecies]
-	call GetPokemonIndexFromID
-	ld d, h
-	ld e, l
-	pop hl
-	ld a, d
-	cp HIGH(URSARING)
-	jr nz, .check_ursaringbm
-	ld a, e
-	cp LOW(URSARING)
-	jr z, .level_ursaring
-
-.check_ursaringbm
-	ld a, d
-	cp HIGH(URSARINGBM)
-	jr nz, .proceed
-	ld a, e
-	cp LOW(URSARINGBM)
-	jr z, .level_ursaringbm
-	jr .proceed
-
-.level_ursaring
-	ld a, [wTimeOfDay]
-	cp NITE_F
-	jp nc, .skip_evolution_species ; NITE_F or DUSK_F
-	jr .proceed
-
-.level_ursaringbm
-	ld a, [wTimeOfDay]
-	cp NITE_F
-	jp c, .skip_evolution_species ; MORN_F or DAY_F
-	jr .proceed
 
 .target_nite
 	ld a, [wTimeOfDay]

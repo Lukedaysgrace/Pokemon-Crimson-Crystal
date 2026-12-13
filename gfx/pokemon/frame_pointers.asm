@@ -382,8 +382,6 @@ FramesPointers:
 	dba HonedgeFrames
 	dba DoubladeFrames
 	dba AegislashFrames
-	dba TeddiursabmFrames
-	dba UrsaringbmFrames
 	dba UrsalunabmFrames
 	dba AxewFrames
 	dba FraxureFrames

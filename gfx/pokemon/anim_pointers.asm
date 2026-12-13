@@ -382,8 +382,6 @@ AnimationPointers:
 	dba HonedgeAnimation
 	dba DoubladeAnimation
 	dba AegislashAnimation
-	dba TeddiursabmAnimation
-	dba UrsaringbmAnimation
 	dba UrsalunabmAnimation
 	dba AxewAnimation
 	dba FraxureAnimation

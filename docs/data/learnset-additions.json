@@ -8352,24 +8352,6 @@
       "breeding_fallbacks": {}
     },
     {
-      "species": "TEDDIURSABM",
-      "name": "Teddiursa (Bloodmoon)",
-      "newly_available": [
-        "TACKLE"
-      ],
-      "removed_moves": [
-        "CRUSH_CLAW",
-        "DRAIN_PUNCH"
-      ],
-      "new_tutor_routes": [
-        "BELLY_DRUM",
-        "COUNTER",
-        "SEISMIC_TOSS",
-        "TACKLE"
-      ],
-      "breeding_fallbacks": {}
-    },
-    {
       "species": "TENTACOOL",
       "name": "Tentacool",
       "newly_available": [],
@@ -8831,30 +8813,6 @@
       ],
       "removed_moves": [],
       "new_tutor_routes": [
-        "STEALTH_ROCK",
-        "TACKLE"
-      ],
-      "breeding_fallbacks": {}
-    },
-    {
-      "species": "URSARINGBM",
-      "name": "Ursaring (Bloodmoon)",
-      "newly_available": [
-        "MUD_SHOT",
-        "STEALTH_ROCK",
-        "TACKLE"
-      ],
-      "removed_moves": [
-        "CALM_MIND",
-        "CRUSH_CLAW",
-        "DRAIN_PUNCH",
-        "EARTH_POWER",
-        "SANDSTORM"
-      ],
-      "new_tutor_routes": [
-        "BELLY_DRUM",
-        "COUNTER",
-        "SEISMIC_TOSS",
         "STEALTH_ROCK",
         "TACKLE"
       ],

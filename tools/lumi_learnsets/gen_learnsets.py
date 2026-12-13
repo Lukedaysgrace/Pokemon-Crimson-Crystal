@@ -338,8 +338,6 @@ SPECIAL_FORM_LABEL = {
     "zorua": "zorua-hisui",
     "zoroark": "zoroark-hisui",
     "ursalunabm": "ursaluna-bloodmoon",
-    "teddiursabm": "teddiursa",
-    "ursaringbm": "ursaring",
 }
 
 # Fakemon manual learnsets: normalized label -> [(level, "MOVE_CONST"), ...]

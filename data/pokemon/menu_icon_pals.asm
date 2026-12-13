@@ -391,8 +391,6 @@ MonMenuIconPals:
 	icon_pals BROWN , RED    ; HONEDGE
 	icon_pals PINK  , RED    ; DOUBLADE
 	icon_pals BROWN , RED    ; AEGISLASH
-	icon_pals BROWN,  GREEN  ; TEDDIURSABM
-	icon_pals BROWN,  GREEN  ; URSARINGBM
 	icon_pals BROWN , RED    ; URSALUNABM
 	icon_pals GREEN,  GRAY   ; AXEW
 	icon_pals GREEN,  GRAY   ; FRAXURE

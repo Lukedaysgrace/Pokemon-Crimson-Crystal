@@ -98,4 +98,4 @@ PCANIM_QUICKFRAMES EQU  9
 	const PAL_PC_SHADOW
 
 ; Save file format
-SAVE_FORMAT_VERSION EQU 6 ; 6: follower, Goldenrod trash and removed rule-toggle WRAM; version 4 upgrades automatically, 5 is a clean break
+SAVE_FORMAT_VERSION EQU 7 ; 7: Bloodmoon Teddiursa/Ursaring removed, species IDs after Aegislash shifted; clean break (older versions, including the old v3/v4 upgrade path, are rejected)

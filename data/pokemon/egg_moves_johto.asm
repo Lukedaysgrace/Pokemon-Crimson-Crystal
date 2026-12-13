@@ -233,8 +233,6 @@ EggMovePointers2::
 	dw HonedgeEggMoves ; HONEDGE
 	dw NoEggMoves2 ; DOUBLADE
 	dw NoEggMoves2 ; AEGISLASH
-	dw CanonicalTEDDIURSABMEggMoves ; TEDDIURSABM
-	dw NoEggMoves2 ; URSARINGBM
 	dw NoEggMoves2 ; URSALUNABM
 	dw CanonicalAXEWEggMoves ; AXEW
 	dw NoEggMoves2 ; FRAXURE
@@ -1009,14 +1007,6 @@ ScraggyEggMoves:
 	dw FEINT_ATTACK
 	dw COUNTER
 	dw DRAGON_TAIL
-	dw -1 ; end
-
-TeddiursabmEggMoves:
-	dw CRUNCH
-	dw TAKE_DOWN
-	dw SEISMIC_TOSS
-	dw FOCUS_ENERGY
-	dw METAL_CLAW
 	dw -1 ; end
 
 AxewEggMoves:
@@ -2513,21 +2503,6 @@ CanonicalSCRAGGYEggMoves:
 	dw ICE_PUNCH
 	dw THUNDERPUNCH
 	dw ZEN_HEADBUTT
-	dw -1 ; end
-
-
-CanonicalTEDDIURSABMEggMoves:
-	dw CRUNCH
-	dw TAKE_DOWN
-	dw FOCUS_ENERGY
-	dw METAL_CLAW
-	dw CLOSE_COMBAT
-	dw CROSS_CHOP
-	dw DOUBLE_EDGE
-	dw NIGHT_SLASH
-	dw PLAY_ROUGH
-	dw SLEEP_TALK
-	dw YAWN
 	dw -1 ; end
 
 CanonicalAXEWEggMoves:

@@ -402,8 +402,6 @@ JOHTO_POKEMON EQU const_value
 	const HONEDGE     ;
 	const DOUBLADE     ;
 	const AEGISLASH    ;
-	const TEDDIURSABM ;
-	const URSARINGBM ;
 	const URSALUNABM ;
 	const AXEW       ;
 	const FRAXURE    ;

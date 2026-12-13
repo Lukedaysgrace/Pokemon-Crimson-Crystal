@@ -386,8 +386,6 @@ PokemonNames::
 	db "HONEDGE@@@"
 	db "DOUBLADE@@"
 	db "AEGISLASH@"
-	db "TEDDIURSA@"
-	db "URSARING@@"
 	db "URSALUNA@@"
 	db "AXEW@@@@@@"
 	db "FRAXURE@@@"

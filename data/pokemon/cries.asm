@@ -389,8 +389,6 @@ PokemonCries::
 	mon_cry CRY_MIENSHAO,    $0f0,  $0e0 ; HONEDGE
 	mon_cry CRY_MIENFOO,     $0f0,  $0c0 ; DOUBLADE
 	mon_cry CRY_KRABBY,     -$120,  $140 ; AEGISLASH
-	mon_cry CRY_TEDDIURSA,   $7a2,  $06e ; TEDDIURSABM
-	mon_cry CRY_TEDDIURSA,   $640,  $0d8 ; URSARINGBM
 	mon_cry CRY_ODDISH,      $020,  $1c0 ; URSALUNABM
 	mon_cry CRY_MUK,         $0f0,  $0e0 ; AXEW
 	mon_cry CRY_ENTEI,      -$120,  $280 ; FRAXURE

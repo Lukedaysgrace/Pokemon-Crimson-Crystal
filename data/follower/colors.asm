@@ -388,8 +388,6 @@ FollowerColors::
 	ds 4 * 2 ; HONEDGE
 	ds 4 * 2 ; DOUBLADE
 	ds 4 * 2 ; AEGISLASH
-	ds 4 * 2 ; TEDDIURSABM
-	ds 4 * 2 ; URSARINGBM
 	ds 4 * 2 ; URSALUNABM
 	ds 4 * 2 ; AXEW
 	ds 4 * 2 ; FRAXURE

@@ -719,7 +719,6 @@ TryLoadSaveData:
 INCLUDE "data/default_options.asm"
 
 CheckPrimarySaveFile:
-	farcall UpgradeItemSave
 	ld a, BANK(sCheckValue1) ; aka BANK(sCheckValue2), BANK(sSaveVersion)
 	call GetSRAMBank
 	ld a, [sSaveVersion]
@@ -744,7 +743,6 @@ CheckPrimarySaveFile:
 	ret
 
 CheckBackupSaveFile:
-	farcall UpgradeItemSave
 	ld a, BANK(sSaveVersion)
 	call GetSRAMBank
 	ld a, [sSaveVersion]

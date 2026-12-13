@@ -663,7 +663,7 @@ BeastTriadCatalog:
 	db 1, 5, 8, 3, "PILOSWINE "
 	db BANK(BeastTriadArt2)
 	dw BeastTriadArt2 + 9600
-	db 5, 1, 7, 7, "CORSOLA   "
+	db 3, 1, 5, 6, "CORSOLA   "
 	db BANK(BeastTriadArt2)
 	dw BeastTriadArt2 + 9792
 	db 6, 4, 1, 1, "REMORAID  "
@@ -823,7 +823,7 @@ BeastTriadCardTypes:
 	db BUG, WATER, WATER, PSYCHIC, DARK, DARK, WATER, GHOST
 	db PSYCHIC, PSYCHIC, NORMAL, BUG, BUG, NORMAL, GROUND, STEEL
 	db FAIRY, FAIRY, WATER, BUG, BUG, BUG, DARK, NORMAL
-	db GROUND, FIRE, FIRE, ICE, ICE, WATER, WATER, WATER
+	db NORMAL, FIRE, FIRE, ICE, ICE, WATER, WATER, WATER
 	db ICE, WATER, STEEL, DARK, DARK, WATER, GROUND, GROUND
 	db NORMAL, NORMAL, NORMAL, FIGHTING, FIGHTING, ICE, ELECTRIC, FIRE
 	db NORMAL, NORMAL, ELECTRIC, FIRE, WATER, ROCK, ROCK, ROCK
@@ -843,7 +843,7 @@ BeastTriadCardIcons:
 	db 0, 0, 0, 9, 12, 12, 12, 12, 6, 3, 3, 7, 17, 0, 17, 17
 	db 9, 9, 7, 7, 7, 5, 3, 3, 10, 3, 5, 5, 5, 0, 5, 5
 	db 12, 3, 3, 9, 15, 15, 3, 14, 9, 9, 0, 12, 12, 0, 8, 16
-	db 17, 17, 3, 12, 12, 12, 15, 0, 8, 1, 1, 11, 11, 3, 3, 3
+	db 17, 17, 3, 12, 12, 12, 15, 0, 0, 1, 1, 11, 11, 3, 3, 3
 	db 11, 3, 16, 15, 15, 3, 8, 8, 0, 0, 0, 2, 2, 11, 7, 1
 	db 0, 0, 7, 1, 3, 10, 10, 10, 9, 1, 9, 16, -1, -1, -1, -1
 	db -1, -1, -1, -1, -1, -1, -1
