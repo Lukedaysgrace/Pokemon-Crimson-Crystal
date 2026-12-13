@@ -13,62 +13,78 @@ BattleCommand_Teleport:
 	cp BATTLETYPE_SUICUNE
 	jr z, .failed
 
+; This version of Teleport escapes wild battles only.
+	ld a, [wBattleMode]
+	dec a
+	jr nz, .failed
+
+; Match the ordinary escape checks. Ghosts and Run Away ignore traps.
+	farcall GetTrueUserAbility_b
+	ld a, b
+	cp RUN_AWAY
+	jr z, .run_away
+	ld hl, wBattleMonType1
+	ld de, wPlayerWrapCount
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .check_traps
+	ld hl, wEnemyMonType1
+	ld de, wEnemyWrapCount
+.check_traps
+	ld a, [hli]
+	cp GHOST
+	jr z, .run_away
+	ld a, [hl]
+	cp GHOST
+	jr z, .run_away
+	ld a, [de]
+	and a
+	jr nz, .failed
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
 	call GetBattleVar
 	bit SUBSTATUS_CANT_RUN, a
 	jr nz, .failed
-; Only need to check these next things if it's your turn
+	call GetUserItem
+	ld a, b
+	cp HELD_ESCAPE
+	jr z, .run_away
+
 	ldh a, [hBattleTurn]
 	and a
 	jr nz, .enemy_turn
-; Can't teleport from a trainer battle
-	ld a, [wBattleMode]
-	dec a
-	jr nz, .failed
-; If your level is greater than the opponent's, you run without fail.
-	ld a, [wCurPartyLevel]
+	farcall CheckOpponentTrapAbility
+	jr c, .failed
+	ld a, [wEnemyMonLevel]
 	ld b, a
 	ld a, [wBattleMonLevel]
-	cp b
-	jr nc, .run_away
-; Generate a number between 0 and (YourLevel + TheirLevel).
-	add b
-	ld c, a
-	inc c
-.loop_player
-	call BattleRandom
-	cp c
-	jr nc, .loop_player
-; If that number is greater than 4 times your level, run away.
-	srl b
-	srl b
-	cp b
-	jr nc, .run_away
+	jr .check_level
 
 .failed
 	call AnimateFailedMove
 	jp PrintButItFailed
 
 .enemy_turn
-	ld a, [wBattleMode]
-	dec a
-	jr nz, .failed
+	farcall CheckPlayerTrapsEnemy
+	jr c, .failed
 	ld a, [wBattleMonLevel]
 	ld b, a
-	ld a, [wCurPartyLevel]
+	ld a, [wEnemyMonLevel]
+.check_level
+; Lower-level users retain the normal Teleport escape roll.
 	cp b
 	jr nc, .run_away
 	add b
 	ld c, a
 	inc c
-.loop_enemy
+.roll
 	call BattleRandom
 	cp c
-	jr nc, .loop_enemy
+	jr nc, .roll
 	srl b
 	srl b
 	cp b
 	jr c, .failed
+
 .run_away
 	call UpdateBattleMonInParty
 	xor a

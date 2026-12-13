@@ -1,0 +1,43 @@
+# At level 50 with equal Attack and Defense, a maximum roll gives 28 damage
+# at 60 power, 42 with Technician, or 56 when the move itself doubles.
+- name: Technician boosts Barb Barrage against a healthy target
+  player: {species: MEW, level: 50, ability: TECHNICIAN, moves: [BARB_BARRAGE]}
+  enemy: {species: MEW, level: 50, ability: MAGIC_GUARD, moves: [SPLASH]}
+  setup_wram: {wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 42"]
+
+- name: Technician skips doubled Barb Barrage against a poisoned target
+  player: {species: MEW, level: 50, ability: TECHNICIAN, moves: [BARB_BARRAGE]}
+  enemy: {species: MEW, level: 50, ability: MAGIC_GUARD, moves: [SPLASH], status_byte: 8}
+  setup_wram: {wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 56"]
+
+- name: Technician boosts Barb Barrage against a burned target
+  player: {species: MEW, level: 50, ability: MAGIC_GUARD, moves: [SPLASH], status_byte: 16}
+  enemy: {species: MEW, level: 50, ability: TECHNICIAN, moves: [BARB_BARRAGE]}
+  setup_wram: {wEnemyMonAttack: [0, 100], wBattleMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == 42"]
+
+- name: Technician boosts Avalanche after the opponent uses a status move
+  player: {species: MEW, level: 50, ability: TECHNICIAN, moves: [AVALANCHE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["wram('wEnemyGoesFirst') == 1", "enemy.start_hp - enemy.hp == 42"]
+
+- name: Technician boosts Avalanche when the attack hits a Substitute
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: MEW, level: 50, ability: TECHNICIAN, moves: [AVALANCHE], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemyMonAttack: [0, 100], wBattleMonDefense: [0, 100], wEnemySubstituteHP: 100}
+  rng: forced_high
+  assert: ["enemy.hp == enemy.start_hp", "wram('wEnemySubstituteHP') < 100", "player.start_hp - player.hp == 42"]
+
+- name: Technician skips doubled Avalanche after the user loses HP to a hit
+  player: {species: MEW, level: 50, ability: TECHNICIAN, moves: [AVALANCHE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  setup_wram: {wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["player.hp < player.start_hp", "enemy.start_hp - enemy.hp == 56"]

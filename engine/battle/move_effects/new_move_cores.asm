@@ -75,16 +75,8 @@ WeatherBallIsCurrentMove:
 WeatherBallGetWeather:
 ; Return the weather Weather Ball should use in a (WEATHER_* value, 0 when no
 ; weather applies) and the type it becomes in c. z is set when there is none.
-; Mega Sol's other hooks (Solar Beam, recovery and damage) treat the user's
-; moves as if harsh sun is active without changing field weather. Weather Ball
-; follows the same rule, unless Neutralizing Gas suppresses it.
-	farcall GetTrueUserAbility_b
+	farcall GetUserMoveWeather_b
 	ld a, b
-	cp MEGA_SOL
-	ld a, WEATHER_SUN
-	jr z, .check_weather
-	ld a, [wBattleWeather]
-.check_weather
 	cp WEATHER_RAIN
 	ld c, WATER
 	jr z, .got_weather
@@ -308,26 +300,8 @@ BattleConditionalBoost_Core:
 	jr .double
 
 .avalanche
-	; Opponent must have gone first this turn...
-	callfar CheckOpponentWentFirst
+	call AvalancheShouldDouble_Core
 	ret z
-	; ...and actually dealt direct HP damage to the user this round.
-	; LastCounterMove also records status moves and misses. Read only the
-	; hit category: LoadCounterHit_Core would overwrite the damage we are
-	; about to double with the incoming hit's damage.
-	push hl
-	ld hl, wPlayerCounterHitCategory
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .avalanche_hit
-	ld hl, wEnemyCounterHitCategory
-.avalanche_hit
-	ld a, BANK(wPlayerCounterHitCategory)
-	call GetFarWRAMByte
-	pop hl
-	and a
-	ret z
-	; fallthrough
 .double
 	push hl
 	ld hl, wCurDamage + 1
@@ -339,6 +313,26 @@ BattleConditionalBoost_Core:
 	ld a, $ff
 	ld [wCurDamage], a
 	ld [wCurDamage + 1], a
+	ret
+
+AvalancheShouldDouble_Core::
+; Damage and Technician need the same test. Return nz for boosted power.
+	; Opponent must have gone first this turn...
+	callfar CheckOpponentWentFirst
+	ret z
+	; ...and actually dealt direct HP damage to the user this round.
+	; LastCounterMove also records status moves and misses. Read only the
+	; hit category: LoadCounterHit_Core would overwrite the damage we are
+	; about to double with the incoming hit's damage.
+	ld hl, wPlayerCounterHitCategory
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .avalanche_hit
+	ld hl, wEnemyCounterHitCategory
+.avalanche_hit
+	ld a, BANK(wPlayerCounterHitCategory)
+	call GetFarWRAMByte
+	and a
 	ret
 
 BattleGyroBall_Core:

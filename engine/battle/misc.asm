@@ -50,9 +50,8 @@ GetPlayerBackpicCoords:
 	ret
 
 DoWeatherModifiers:
+	farcall GetUserMoveWeather_b
 	ld de, WeatherTypeModifiers
-	ld a, [wBattleWeather]
-	ld b, a
 	ld a, [wCurType]
 	ld c, a
 

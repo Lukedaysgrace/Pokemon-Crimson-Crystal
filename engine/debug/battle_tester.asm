@@ -1070,28 +1070,11 @@ DebugPickPartyMon::
 ; slot that is fit to fight and not already out, without any UI. Covers
 ; the post-faint forced switch, Baton Pass and U-turn. Returns nc
 ; ("a choice was made"; the interactive menu's cancel path is carry).
-	ld a, [wPartyCount]
-	ld c, a
-	ld b, 0 ; slot under consideration
-.loop
-	ld a, [wCurBattleMon]
-	cp b
-	jr z, .next ; already out (or just fainted in this slot)
-	push bc
-	ld a, b
-	ld hl, wPartyMon1HP
-	call GetPartyLocation
-	ld a, [hli]
-	or [hl]
-	pop bc
+	farcall CheckAnyOtherAlivePartyMons
 	jr nz, .found
-.next
-	inc b
-	dec c
-	jr nz, .loop
-	ld b, 0 ; no fit mon (callers should have checked); fall back to 0
+	ld c, 0 ; no fit mon (callers should have checked); fall back to 0
 .found
-	ld a, b
+	ld a, c
 	ld [wCurPartyMon], a
 	and a
 	ret

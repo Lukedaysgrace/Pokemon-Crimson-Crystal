@@ -1032,18 +1032,20 @@ SpecialDefenseDownDoubleHit:
 	endmove
 
 PoisonMultiHit:
+; Roll and resolve poison separately for each sting, including the hit
+; after a Substitute breaks or a Berry cures the first poisoning.
 	checkobedience
 	usedmovetext
 	doturn
 	startloop
 	lowersub
 	checkhit
-	effectchance
 	critical
 	damagestats
 	damagecalc
 	stab
 	damagevariation
+	effectchance
 	clearmissdamage
 	moveanimnosub
 	failuretext
@@ -1053,10 +1055,10 @@ PoisonMultiHit:
 	supereffectivelooptext
 	checkfaint
 	buildopponentrage
+	poisontarget
 	endloop
 	raisesub
 	kingsrock
-	poisontarget
 	endmove
 
 FlinchHit:

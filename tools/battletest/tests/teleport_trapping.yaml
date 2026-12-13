@@ -1,0 +1,57 @@
+# The harness pauses at DEBUGSTATE_WAIT (4) after a blocked escape and
+# reaches DEBUGSTATE_DONE (5) when Teleport ends the battle.
+- name: Shadow Tag stops a wild opponent from using Teleport
+  player: {species: MEW, level: 50, ability: SHADOW_TAG, moves: [SPLASH]}
+  enemy: {species: ABRA, level: 50, ability: NO_ABILITY, moves: [TELEPORT]}
+  rng: forced_low
+  assert: ["wram('wDebugState') == 4", "enemy.pp[0] == enemy.start_pp[0] - 1"]
+
+- name: Arena Trap stops a grounded player's Teleport
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TELEPORT]}
+  enemy: {species: DIGLETT, level: 50, ability: ARENA_TRAP, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["wram('wDebugState') == 4", "player.pp[0] == player.start_pp[0] - 1"]
+
+- name: Levitate lets Teleport escape Arena Trap
+  player: {species: MEW, level: 50, ability: LEVITATE, moves: [TELEPORT]}
+  enemy: {species: DIGLETT, level: 50, ability: ARENA_TRAP, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["wram('wDebugState') == 5"]
+
+- name: A bound wild opponent cannot Teleport away
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [WRAP]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [TELEPORT]}
+  rng: forced_low
+  assert: ["wram('wDebugState') == 4", "wram('wEnemyWrapCount') > 0"]
+
+- name: Run Away allows Teleport through Mean Look
+  player: {species: SNORLAX, level: 50, ability: RUN_AWAY, moves: [TELEPORT]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [MEAN_LOOK]}
+  rng: forced_low
+  assert: ["wram('wDebugState') == 5"]
+
+- name: Ghosts can Teleport out of Shadow Tag
+  player: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [TELEPORT]}
+  enemy: {species: MEW, level: 50, ability: SHADOW_TAG, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["wram('wDebugState') == 5"]
+
+- name: Klutz prevents Smoke Ball from bypassing Shadow Tag on Teleport
+  player: {species: MEW, level: 50, ability: KLUTZ, item: SMOKE_BALL, moves: [TELEPORT]}
+  enemy: {species: SNORLAX, level: 50, ability: SHADOW_TAG, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["wram('wDebugState') == 4"]
+
+- name: Smoke Ball bypasses Shadow Tag on Teleport
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: SMOKE_BALL, moves: [TELEPORT]}
+  enemy: {species: SNORLAX, level: 50, ability: SHADOW_TAG, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["wram('wDebugState') == 5"]
+
+- name: Run Away cannot turn Teleport into a trainer escape
+  player: {species: MEW, level: 50, ability: RUN_AWAY, moves: [TELEPORT]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced_low
+  assert: ["wram('wDebugState') == 4"]
