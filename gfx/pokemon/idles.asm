@@ -424,7 +424,6 @@ SlowpokeGalarianAnimationIdle:  INCLUDE "gfx/pokemon/slowpoke_galarian/anim_idle
 SlowbroGalarianAnimationIdle:  INCLUDE "gfx/pokemon/slowbro_galarian/anim_idle.asm"
 WeezingGalarianAnimationIdle:  INCLUDE "gfx/pokemon/weezing_galarian/anim_idle.asm"
 SlowkingGalarianAnimationIdle:  INCLUDE "gfx/pokemon/slowking_galarian/anim_idle.asm"
-CorsolaGalarianAnimationIdle:  INCLUDE "gfx/pokemon/corsola_galarian/anim_idle.asm"
 GrowlitheHisuianAnimationIdle:  INCLUDE "gfx/pokemon/growlithe_hisuian/anim_idle.asm"
 ArcanineHisuianAnimationIdle:  INCLUDE "gfx/pokemon/arcanine_hisuian/anim_idle.asm"
 VoltorbHisuianAnimationIdle:  INCLUDE "gfx/pokemon/voltorb_hisuian/anim_idle.asm"

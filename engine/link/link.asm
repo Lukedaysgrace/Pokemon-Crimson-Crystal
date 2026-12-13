@@ -763,7 +763,7 @@ Link_PrepPartyData_Gen1:
 .skip_steel
 	ld b, h
 	ld c, l
-	farcall GetGameplayTypesByIndex
+	farcall GetBaseTypesByIndex
 	ld a, l
 	ld [de], a
 	inc de

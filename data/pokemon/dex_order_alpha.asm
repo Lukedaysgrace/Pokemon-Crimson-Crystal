@@ -78,7 +78,6 @@ AlphabeticalPokedexOrder:
 	dw CLOYSTER
 	dw CONKELDURR
 	dw CORSOLA
-	dw CORSOLA_GALARIAN
 	dw CORVISQUIRE
 	dw CORVIKNIGHT
 	dw CRADILY

@@ -341,16 +341,6 @@ Continue:
 	farcall TryLoadSaveFile
 	jp c, .FailToLoad
 	farcall _LoadData
-	; Typing, stats and abilities are always the enhanced versions now;
-	; clear the old per-save choices (Original typing/stats, abilities off).
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wGameplayRules)
-	ldh [rSVBK], a
-	xor a
-	ld [wGameplayRules], a
-	pop af
-	ldh [rSVBK], a
 	; Remove the old Pokégear contact from existing saves.
 	ld c, PHONE_CRYSTAL
 	farcall DelCellNum

@@ -375,7 +375,6 @@ AnimationPointers:
 	dba BisharpAnimation
 	dba KingambitAnimation
 	dba WolfanAnimation
-	dba WolfanAnimation
 	dba WarwolfAnimation
 	dba OverqwilAnimation
 	dba ScraggyAnimation
@@ -398,7 +397,6 @@ AnimationPointers:
 	dba FeebasAnimation
 	dba MiloticAnimation
 	dba MimikyuAnimation
-	dba CorsolaGalarianAnimation
 	dba CursolaAnimation
 	dba MrRimeAnimation
 	dba SirfetchDAnimation

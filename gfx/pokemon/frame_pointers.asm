@@ -375,7 +375,6 @@ FramesPointers:
 	dba BisharpFrames
 	dba KingambitFrames
 	dba WolfanFrames
-	dba WolfanFrames
 	dba WarwolfFrames
 	dba OverqwilFrames
 	dba ScraggyFrames
@@ -398,7 +397,6 @@ FramesPointers:
 	dba FeebasFrames
 	dba MiloticFrames
 	dba MimikyuFrames
-	dba CorsolaGalarianFrames
 	dba CursolaFrames
 	dba MrRimeFrames
 	dba SirfetchDFrames

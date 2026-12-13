@@ -1913,6 +1913,7 @@ PiloswineEvosAttacks:
 	db 0 ; no more level-up moves
 
 CorsolaEvosAttacks:
+	dbbw EVOLVE_LEVEL, 38, CURSOLA
 	db 0 ; no more evolutions
 	dbw 1, HARDEN
 	dbw 1, TACKLE
@@ -4142,7 +4143,6 @@ EvosAttacksPointers2E::
 	dw BisharpEvosAttacks
 	dw KingambitEvosAttacks
 	dw WolfanEvosAttacks
-	dw RetiredNuzleafEvosAttacks
 	dw WarwolfEvosAttacks
 	dw OverqwilEvosAttacks
 	dw ScraggyEvosAttacks
@@ -4165,7 +4165,6 @@ EvosAttacksPointers2E::
 	dw FeebasEvosAttacks
 	dw MiloticEvosAttacks
 	dw MimikyuEvosAttacks
-	dw CorsolaGalarianEvosAttacks
 	dw CursolaEvosAttacks
 	dw MrRimeEvosAttacks
 	dw SirfetchDEvosAttacks
@@ -6615,10 +6614,6 @@ KingambitEvosAttacks:
 	dbw 66, GUILLOTINE
 	db 0 ; no more level-up moves
 
-RetiredNuzleafEvosAttacks:
-	db 0 ; no more evolutions
-	db 0 ; no more level-up moves
-
 LopunnyEvosAttacks:
 	db 0 ; no more evolutions
 	dbw 1, DEFENSE_CURL
@@ -8649,34 +8644,6 @@ SlowkingGalarianEvosAttacks:
 	dbw 48, EERIE_SPELL
 	dbw 51, TRICK_ROOM
 	dbw 55, SLACK_OFF
-	db 0 ; no more level-up moves
-
-CorsolaGalarianEvosAttacks:
-	dbbw EVOLVE_LEVEL, 38, CURSOLA
-	db 0 ; no more evolutions
-	dbw 1, HARDEN
-	dbw 1, TACKLE
-	dbw 5, ASTONISH
-	dbw 7, RECOVER
-	dbw 10, DISABLE
-	dbw 13, ANCIENTPOWER
-	dbw 15, SPITE
-	dbw 16, HEX
-	dbw 20, ROCK_TOMB
-	dbw 22, SPIKE_CANNON
-	dbw 25, CURSE
-	dbw 28, AMNESIA
-	dbw 30, CALM_MIND
-	dbw 31, POWER_GEM
-	dbw 34, EARTH_POWER
-	dbw 35, SHADOW_BALL
-	dbw 37, ENDURE
-	dbw 43, WHIRLPOOL
-	dbw 45, NIGHT_SHADE
-	dbw 46, MIRROR_COAT
-	dbw 49, FLAIL
-	dbw 52, WILL_O_WISP
-	dbw 56, DESTINY_BOND
 	db 0 ; no more level-up moves
 
 GrowlitheHisuianEvosAttacks:

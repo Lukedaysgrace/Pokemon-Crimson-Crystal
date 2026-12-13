@@ -849,7 +849,7 @@ JohtoGrassWildMons:
 	dbw 37, SEEL
 	dbw 39, WIMPOD
 	dbw 40, GOLBAT
-	dbw 39, CORSOLA_GALARIAN
+	dbw 39, CORSOLA
 	dbw 39, GOLISOPOD
 	; day
 	dbw 37, KRABBY
@@ -864,7 +864,7 @@ JohtoGrassWildMons:
 	dbw 38, ZUBAT
 	dbw 37, SLOWPOKE
 	dbw 39, WIMPOD
-	dbw 40, CORSOLA_GALARIAN
+	dbw 40, CORSOLA
 	dbw 39, GOLBAT
 	dbw 39, CROBAT
 	map_id WHIRL_ISLAND_NE
@@ -882,7 +882,7 @@ JohtoGrassWildMons:
 	dbw 38, ZUBAT
 	dbw 37, SEEL
 	dbw 39, WIMPOD
-	dbw 40, CORSOLA_GALARIAN
+	dbw 40, CORSOLA
 	dbw 39, PSYDUCK
 	dbw 39, AZUMARILL
 	; nite
@@ -927,7 +927,7 @@ JohtoGrassWildMons:
 	dbw 37, SEEL
 	dbw 39, WIMPOD
 	dbw 40, GOLBAT
-	dbw 39, CORSOLA_GALARIAN
+	dbw 39, CORSOLA
 	dbw 39, MARILL
 	; day
 	dbw 37, KRABBY
@@ -960,7 +960,7 @@ JohtoGrassWildMons:
 	dbw 38, ZUBAT
 	dbw 37, SEEL
 	dbw 39, STARYU
-	dbw 40, CORSOLA_GALARIAN
+	dbw 40, CORSOLA
 	dbw 39, PSYDUCK
 	dbw 39, MARILL
 	; nite
@@ -969,7 +969,7 @@ JohtoGrassWildMons:
 	dbw 37, SLOWPOKE
 	dbw 39, MAREANIE
 	dbw 40, KINGLER
-	dbw 39, CORSOLA_GALARIAN
+	dbw 39, CORSOLA
 	dbw 39, CROBAT
 	map_id WHIRL_ISLAND_B1F
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
@@ -979,7 +979,7 @@ JohtoGrassWildMons:
 	dbw 38, SEEL
 	dbw 40, WIMPOD
 	dbw 41, GOLBAT
-	dbw 40, CORSOLA_GALARIAN
+	dbw 40, CORSOLA
 	dbw 40, GOLISOPOD
 	; day
 	dbw 38, KRABBY
@@ -1004,7 +1004,7 @@ JohtoGrassWildMons:
 	dbw 39, GOLBAT
 	dbw 38, SEEL
 	dbw 40, KINGLER
-	dbw 41, CORSOLA_GALARIAN
+	dbw 41, CORSOLA
 	dbw 40, MARILL
 	dbw 40, WIMPOD
 	; day

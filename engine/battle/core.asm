@@ -3564,7 +3564,7 @@ IsThePlayerMonTypesEffectiveAgainstOTMon:
 	ld b, 0
 	add hl, bc
 	ld a, [hl]
-	farcall_a SetEnemyGameplayTypesBySpecies ; a = species
+	farcall_a SetEnemyTypesBySpecies ; a = species
 	ld a, [wBattleMonType1]
 	ld [wPlayerMoveStruct + MOVE_TYPE], a
 	call SetPlayerTurn

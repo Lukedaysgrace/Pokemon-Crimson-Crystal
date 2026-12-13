@@ -3,7 +3,7 @@
 	db  85, 115, 100,  30,  55,  90
 	;   hp  atk  def  spd  sat  sdf
 
-	db BUG, GRASS ; type
+	db BUG, GHOST ; type
 	db 75 ; catch rate
 	db 142 ; base exp
 	db NO_ITEM, STARDUST ; items

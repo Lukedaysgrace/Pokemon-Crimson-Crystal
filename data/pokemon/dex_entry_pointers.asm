@@ -376,7 +376,6 @@ PokedexDataPointerTable:
 	dba BisharpPokedexEntry
 	dba KingambitPokedexEntry
 	dba WolfanPokedexEntry
-	dba WolfanPokedexEntry
 	dba WarwolfPokedexEntry
 	dba OverqwilPokedexEntry
 	dba ScraggyPokedexEntry
@@ -399,7 +398,6 @@ PokedexDataPointerTable:
 	dba FeebasPokedexEntry
 	dba MiloticPokedexEntry
 	dba MimikyuPokedexEntry
-	dba CorsolaGalarianPokedexEntry
 	dba CursolaPokedexEntry
 	dba MrRimePokedexEntry
 	dba SirfetchDPokedexEntry

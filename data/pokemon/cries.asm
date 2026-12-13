@@ -382,7 +382,6 @@ PokemonCries::
 	mon_cry CRY_BLASTOISE,  -$1c0,  $200 ; KINGAMBIT
 	; Wolfrunt and Warwolf settings from just-late/pokelavender.
 	mon_cry CRY_GIRAFARIG,   $09b,  $06a ; WOLFAN
-	mon_cry CRY_GIRAFARIG,   $09b,  $06a ; RETIRED_NUZLEAF
 	mon_cry CRY_TEDDIURSA,  -$115,  $10f ; WARWOLF
 	mon_cry CRY_SLOWKING,    $000,  $100 ; OVERQWIL
 	mon_cry CRY_SCRAGGY,     $0df,  $0c0 ; SCRAGGY
@@ -405,7 +404,6 @@ PokemonCries::
 	mon_cry CRY_GRIMER,       $04d,  $0f0 ; FEEBAS (CryEd)
 	mon_cry CRY_SQUIRTLE,     $084,  $23c ; MILOTIC (CryEd)
 	mon_cry CRY_SCRAGGY,     $090,  $140 ; MIMIKYU
-	mon_cry CRY_MAGCARGO,    $0a1,  $0e8 ; CORSOLA_GALARIAN
 	mon_cry CRY_MAGCARGO,   -$044,  $1c0 ; CURSOLA
 	mon_cry CRY_KRABBY,      $008,  $0c0 ; MR__RIME
 	mon_cry CRY_SPEAROW,     $088,  $0a0 ; SIRFETCH_D

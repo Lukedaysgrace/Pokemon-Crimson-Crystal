@@ -1144,7 +1144,6 @@ StatsScreen_BluePage:
 	ld a, [wTempMonSpecies]
 	ld c, a
 	call GetAbility
-	farcall ZeroAbilityIfDisabled
 	push bc
 	farcall GetAbilityName
 	ld de, wStringBuffer1

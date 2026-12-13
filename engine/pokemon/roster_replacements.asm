@@ -1,6 +1,5 @@
 ; Reuse retired roster indexes without shifting any unrelated save indexes.
-; Espathra's old slot now holds battle-only Blade data. Nuzleaf's old slot
-; is reserved, and older saves carry that species forward as Wolfan.
+; Espathra's old slot now holds battle-only Blade data.
 
 PUSHS
 SECTION "Saved Species Conversion", ROM0
@@ -23,20 +22,11 @@ NormalizeRetiredRosterIndexDE::
 ; Preserves bc; de is the canonical saved species index.
 	ld a, d
 	cp HIGH(AEGISLASH_BLADE)
-	jr nz, .check_nuzleaf
+	ret nz
 	ld a, e
 	cp LOW(AEGISLASH_BLADE)
-	jr nz, .check_nuzleaf
+	ret nz
 	ld de, SABLEYE
-	ret
-.check_nuzleaf
-	ld a, d
-	cp HIGH(RETIRED_NUZLEAF)
-	ret nz
-	ld a, e
-	cp LOW(RETIRED_NUZLEAF)
-	ret nz
-	ld de, WOLFAN
 	ret
 
 NormalizeLoadedRoster::
@@ -69,14 +59,6 @@ NormalizeLoadedRoster::
 	ld hl, wPokedexCaught
 	ld de, AEGISLASH_BLADE - 1
 	ld bc, SABLEYE - 1
-	call TransferRetiredDexFlag
-	ld hl, wPokedexSeen
-	ld de, RETIRED_NUZLEAF - 1
-	ld bc, WOLFAN - 1
-	call TransferRetiredDexFlag
-	ld hl, wPokedexCaught
-	ld de, RETIRED_NUZLEAF - 1
-	ld bc, WOLFAN - 1
 	call TransferRetiredDexFlag
 	call NormalizeLoadedReplacementNames
 	call RecalculateReplacementPartyStats

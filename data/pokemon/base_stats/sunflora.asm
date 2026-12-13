@@ -3,7 +3,7 @@
 	db  85,  55,  85,  30, 125,  95
 	;   hp  atk  def  spd  sat  sdf
 
-	db GRASS, GRASS ; type
+	db GRASS, FIRE ; type
 	db 120 ; catch rate
 	db 149 ; base exp
 	db NO_ITEM, NO_ITEM ; items
