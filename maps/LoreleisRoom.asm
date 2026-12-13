@@ -19,7 +19,7 @@ LoreleisRoom_MapScripts:
 .LoreleisRoomDoors:
 	checkevent EVENT_LORELEIS_ROOM_ENTRANCE_CLOSED
 	iffalse .KeepEntranceOpen
-	changeblock 4, 14, $1c ; ice wall seals the way
+	changeblock 4, 14, $1c ; the wall closes behind you
 .KeepEntranceOpen:
 	checkevent EVENT_LORELEIS_ROOM_EXIT_OPEN
 	iffalse .KeepExitClosed
@@ -32,7 +32,7 @@ LoreleisRoom_MapScripts:
 	refreshscreen $86
 	playsound SFX_STRENGTH
 	earthquake 80
-	changeblock 4, 14, $1c ; ice wall seals the way
+	changeblock 4, 14, $1c ; the wall closes behind you
 	reloadmappart
 	closetext
 	setscene SCENE_FINISHED

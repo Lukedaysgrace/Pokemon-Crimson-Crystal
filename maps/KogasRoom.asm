@@ -19,11 +19,11 @@ KogasRoom_MapScripts:
 .KogasRoomDoors:
 	checkevent EVENT_KOGAS_ROOM_ENTRANCE_CLOSED
 	iffalse .KeepEntranceOpen
-	changeblock 4, 14, $1c ; sliding doors slam shut
+	changeblock 4, 14, $23 ; the wall closes behind you
 .KeepEntranceOpen:
 	checkevent EVENT_KOGAS_ROOM_EXIT_OPEN
 	iffalse .KeepExitClosed
-	changeblock 4, 2, $1b ; doors slide open
+	changeblock 4, 2, $22 ; doorway opens
 .KeepExitClosed:
 	return
 
@@ -32,7 +32,7 @@ KogasRoom_MapScripts:
 	refreshscreen $86
 	playsound SFX_STRENGTH
 	earthquake 80
-	changeblock 4, 14, $1c ; sliding doors slam shut
+	changeblock 4, 14, $23 ; the wall closes behind you
 	reloadmappart
 	closetext
 	setscene SCENE_FINISHED
@@ -64,7 +64,7 @@ KogaScript_Battle:
 	waitbutton
 	closetext
 	playsound SFX_ENTER_DOOR
-	changeblock 4, 2, $1b ; doors slide open
+	changeblock 4, 2, $22 ; doorway opens
 	reloadmappart
 	closetext
 	setevent EVENT_KOGAS_ROOM_EXIT_OPEN
