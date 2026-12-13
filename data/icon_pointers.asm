@@ -377,7 +377,6 @@ IconPointers:
 	dba BisharpIcon
 	dba KingambitIcon
 	dba WolfanIcon
-	dba WolfanIcon
 	dba WarwolfIcon
 	dba OverqwilIcon
 	dba ScraggyIcon
@@ -400,7 +399,6 @@ IconPointers:
 	dba MagikarpIcon
 	dba GyaradosIcon
 	dba MimikyuIcon
-	dba CorsolaGalarianIcon
 	dba CursolaIcon
 	dba MrRimeIcon
 	dba SirfetchDIcon

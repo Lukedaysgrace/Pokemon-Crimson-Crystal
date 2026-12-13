@@ -41,9 +41,7 @@ GetAbility::
 	ld b, a
 	pop af
 	rst Bankswitch
-	; Apply the save rule centrally, including AI and debug setup lookups.
-	; This returns a = b and preserves the saved de/hl and c.
-	farcall ZeroAbilityIfDisabled
+	ld a, b
 	pop de
 	pop hl
 	ret

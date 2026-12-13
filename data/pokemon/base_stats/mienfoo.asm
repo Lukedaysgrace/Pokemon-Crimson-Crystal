@@ -3,7 +3,7 @@
 	db 45, 85, 50, 65, 55, 50
 	;  hp  atk  def  spd  sat  sdf
 
-	db FIGHTING, FAIRY ; type (Enhanced; Original is pure Fighting)
+	db FIGHTING, FIGHTING ; type
 	db 180 ; catch rate
 	db 70 ; base exp
 	db NO_ITEM, NO_ITEM ; items

@@ -381,7 +381,6 @@ FollowerColors::
 	ds 4 * 2 ; BISHARP
 	ds 4 * 2 ; KINGAMBIT
 	ds 4 * 2 ; WOLFAN
-	ds 4 * 2 ; RETIRED_NUZLEAF
 	ds 4 * 2 ; WARWOLF
 	ds 4 * 2 ; OVERQWIL
 	ds 4 * 2 ; SCRAGGY
@@ -404,7 +403,6 @@ FollowerColors::
 	RGB 31,19,10, 15,10, 3, 31,19,10, 18, 6,18 ; FEEBAS
 	RGB 31,19,10, 29, 2,20, 31,19,10, 10, 8,31 ; MILOTIC
 	ds 4 * 2 ; MIMIKYU
-	ds 4 * 2 ; CORSOLA_GALARIAN
 	ds 4 * 2 ; CURSOLA
 	ds 4 * 2 ; MR__RIME
 	ds 4 * 2 ; SIRFETCH_D

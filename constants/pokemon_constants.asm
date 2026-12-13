@@ -395,7 +395,6 @@ JOHTO_POKEMON EQU const_value
 	const BISHARP    ;
 	const KINGAMBIT  ;
 	const WOLFAN   ; formerly Seedot
-	const RETIRED_NUZLEAF ; reserved for loading older saves
 	const WARWOLF   ; formerly Shiftry
 	const OVERQWIL   ;
 	const SCRAGGY    ;
@@ -418,7 +417,6 @@ JOHTO_POKEMON EQU const_value
 	const FEEBAS     ;
 	const MILOTIC    ;
 	const MIMIKYU    ;
-	const CORSOLA_GALARIAN  ;
 	const CURSOLA    ;
 	const MR__RIME   ;
 	const SIRFETCH_D ;
@@ -523,7 +521,7 @@ JOHTO_POKEMON EQU const_value
 	const HIPPOWDON         ; 502
 	const ZANGOOSE_SCARRED  ; 503; one-time Viridian Forest form, shares Zangoose's Dex entry
 NUM_POKEMON EQU const_value + -1
-NUM_POKEDEX_ENTRIES EQU NUM_POKEMON - 3 ; Excludes the two internal forms and the retired roster slot
+NUM_POKEDEX_ENTRIES EQU NUM_POKEMON - 2 ; Excludes the two internal forms
 
 ; Gender appearance forms are not species. A female BUTTERFREE keeps the
 ; BUTTERFREE index everywhere (party, PC, Dex, saves, evolution, breeding);

@@ -378,7 +378,6 @@ MenuIconPointers:
 	dba BisharpMenuIcon
 	dba KingambitMenuIcon
 	dba WolfanMenuIcon
-	dba WolfanMenuIcon
 	dba WarwolfMenuIcon
 	dba OverqwilMenuIcon
 	dba ScraggyMenuIcon
@@ -401,7 +400,6 @@ MenuIconPointers:
 	dba FeebasMenuIcon
 	dba MiloticMenuIcon
 	dba MimikyuMenuIcon
-	dba CorsolaGalarianMenuIcon
 	dba CursolaMenuIcon
 	dba MrRimeMenuIcon
 	dba SirfetchDMenuIcon

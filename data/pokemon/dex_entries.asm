@@ -445,7 +445,6 @@ SlowpokeGalarianPokedexEntry::  INCLUDE "data/pokemon/dex_entries/slowpoke_galar
 SlowbroGalarianPokedexEntry::  INCLUDE "data/pokemon/dex_entries/slowbro_galarian.asm"
 WeezingGalarianPokedexEntry::  INCLUDE "data/pokemon/dex_entries/weezing_galarian.asm"
 SlowkingGalarianPokedexEntry::  INCLUDE "data/pokemon/dex_entries/slowking_galarian.asm"
-CorsolaGalarianPokedexEntry::  INCLUDE "data/pokemon/dex_entries/corsola_galarian.asm"
 GrowlitheHisuianPokedexEntry::  INCLUDE "data/pokemon/dex_entries/growlithe_hisuian.asm"
 ArcanineHisuianPokedexEntry::  INCLUDE "data/pokemon/dex_entries/arcanine_hisuian.asm"
 VoltorbHisuianPokedexEntry::  INCLUDE "data/pokemon/dex_entries/voltorb_hisuian.asm"

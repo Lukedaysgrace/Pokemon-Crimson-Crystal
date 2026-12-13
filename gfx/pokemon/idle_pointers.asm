@@ -375,7 +375,6 @@ AnimationIdlePointers:
 	dba BisharpAnimationIdle
 	dba KingambitAnimationIdle
 	dba WolfanAnimationIdle
-	dba WolfanAnimationIdle
 	dba WarwolfAnimationIdle
 	dba OverqwilAnimationIdle
 	dba ScraggyAnimationIdle
@@ -398,7 +397,6 @@ AnimationIdlePointers:
 	dba FeebasAnimationIdle
 	dba MiloticAnimationIdle
 	dba MimikyuAnimationIdle
-	dba CorsolaGalarianAnimationIdle
 	dba CursolaAnimationIdle
 	dba MrRimeAnimationIdle
 	dba SirfetchDAnimationIdle

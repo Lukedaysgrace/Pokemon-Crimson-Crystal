@@ -765,8 +765,6 @@ PokemonPicPointers::
 	dba KingambitBackpic
 	dba WolfanFrontpic
 	dba WolfanBackpic
-	dba WolfanFrontpic
-	dba WolfanBackpic
 	dba WarwolfFrontpic
 	dba WarwolfBackpic
 	dba OverqwilFrontpic
@@ -811,8 +809,6 @@ PokemonPicPointers::
 	dba MiloticBackpic
 	dba MimikyuFrontpic
 	dba MimikyuBackpic
-	dba CorsolaGalarianFrontpic
-	dba CorsolaGalarianBackpic
 	dba CursolaFrontpic
 	dba CursolaBackpic
 	dba MrRimeFrontpic

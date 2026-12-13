@@ -1,5 +1,4 @@
-; New game mode select: just Normal or Hard mode. Typing, stats and abilities
-; are always the enhanced versions (wGameplayRules = 0); there is no option.
+; New game mode select: just Normal or Hard mode.
 ; The screen fades in from white and back out, like the other menus.
 ; wJumptableIndex = highlighted mode (0 = Normal, 1 = Hard).
 InitNewGameOptions:
@@ -11,7 +10,6 @@ InitNewGameOptions:
 	call CharSelect_FillBackground
 	xor a
 	ld [wJumptableIndex], a
-	ld [wGameplayRules], a
 	hlcoord 0, 0
 	lb bc, 7, 18
 	call Textbox

@@ -79,8 +79,7 @@ def main():
                 continue
             eggs += mon.egg
             check(1 <= mine['species'] <= con.num_pokemon, f'{label}: species index {mine["species"]} in range')
-            check(mon.species == mine['species'] or mine['species'] in (con.species.get('AEGISLASH_BLADE'),
-                                                                        con.species.get('RETIRED_NUZLEAF')),
+            check(mon.species == mine['species'] or mine['species'] == con.species.get('AEGISLASH_BLADE'),
                   f'{label}: ROM species {mon.species:#x} == stored {mine["species"]:#x}')
             check(mon.item == mine['item'] or mine['item'] in range(0x111, 0x118) or mine['item'] >= 0x120,
                   f'{label}: ROM item {mon.item:#x} == stored {mine["item"]:#x}')

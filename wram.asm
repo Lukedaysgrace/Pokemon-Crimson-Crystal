@@ -3070,10 +3070,7 @@ wStarterShinyFlags:: db
 ; when looking at a ball matches the mon you actually receive.
 ; bit 7: set once the rolls have been made
 ; bits 0-5: shiny flag per starter (see ElmStarterShinyTable)
-wGameplayRules:: db
-; bit 0: use original Pokemon typings instead of the enhanced typings
-; bit 1: use original base stats instead of the enhanced base stats
-; bit 2: Pokemon abilities are turned off (GetAbility returns NO_ABILITY)
+	ds 1 ; unused (formerly per-save gameplay rules; kept so the save layout does not move)
 ; Bulk Kurt batches use two saved padding bytes. The marker distinguishes
 ; new 16-bit counts from legacy one-byte batches without shifting save data.
 wKurtBatchMarker:: db

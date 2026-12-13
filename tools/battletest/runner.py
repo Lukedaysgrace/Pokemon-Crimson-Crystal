@@ -225,16 +225,14 @@ class Harness:
     def bootstrap(self):
         """Fresh boot -> new game -> overworld -> START -> DEBUG (state $01).
 
-        Select the gameplay rules explicitly so engine timing improvements
-        cannot make timed button mashing choose Abilities Off by accident.
+        Select Normal mode explicitly so timed button mashing cannot pick
+        Hard mode by accident.
         The DEBUG start-menu entry is found by reading wMenuSelection and
         stepping until it equals STARTMENUITEM_DEBUG (9)."""
         log = print if self.verbose else (lambda *a: None)
         from gameplay_rules_checks import new_game
-        log("bootstrap: New Game with enhanced types/stats and abilities on")
-        new_game(self, 0)
-        if self.battle.mem.read('wGameplayRules') != 0:
-            raise RuntimeError('battle fixture selected incorrect gameplay rules')
+        log("bootstrap: New Game in Normal mode")
+        new_game(self)
         log("bootstrap: opening DEBUG")
         deadline = time.monotonic() + 180
         while self.state() != STATE_MENU:

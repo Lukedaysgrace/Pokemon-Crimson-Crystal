@@ -378,7 +378,6 @@ TechnicalTutorPointers::
 	dba TechnicalTutor_BISHARP ; BISHARP
 	dba TechnicalTutor_KINGAMBIT ; KINGAMBIT
 	dba TechnicalTutor_WOLFAN ; WOLFAN
-	dba TechnicalTutor_None ; RETIRED_NUZLEAF
 	dba TechnicalTutor_WARWOLF ; WARWOLF
 	dba TechnicalTutor_OVERQWIL ; OVERQWIL
 	dba TechnicalTutor_SCRAGGY ; SCRAGGY
@@ -401,7 +400,6 @@ TechnicalTutorPointers::
 	dba TechnicalTutor_FEEBAS ; FEEBAS
 	dba TechnicalTutor_MILOTIC ; MILOTIC
 	dba TechnicalTutor_MIMIKYU ; MIMIKYU
-	dba TechnicalTutor_CORSOLA_GALARIAN ; CORSOLA_GALARIAN
 	dba TechnicalTutor_CURSOLA ; CURSOLA
 	dba TechnicalTutor_MR__RIME ; MR__RIME
 	dba TechnicalTutor_SIRFETCH_D ; SIRFETCH_D
@@ -9987,37 +9985,6 @@ TechnicalTutor_MIMIKYU:
 	dw TAKE_DOWN
 	dw TAUNT
 	dw X_SCISSOR
-	dw 0
-
-TechnicalTutor_CORSOLA_GALARIAN:
-	dw BODY_SLAM
-	dw BULLDOZE
-	dw DOUBLE_TEAM
-	dw EXPLOSION
-	dw FRUSTRATION
-	dw GIGA_DRAIN
-	dw HAIL
-	dw HEAL_BELL
-	dw HYDRO_PUMP
-	dw ICICLE_SPEAR
-	dw ICY_WIND
-	dw IRON_DEFENSE
-	dw LIQUIDATION
-	dw MUD_SLAP
-	dw OMINOUS_WIND
-	dw PAIN_SPLIT
-	dw ROCK_BLAST
-	dw ROCK_POLISH
-	dw ROCK_SLIDE
-	dw ROCK_SMASH
-	dw ROLLOUT
-	dw SAFEGUARD
-	dw SCALD
-	dw SCREECH
-	dw SELFDESTRUCT
-	dw SNORE
-	dw STONE_EDGE
-	dw STRENGTH
 	dw 0
 
 TechnicalTutor_CURSOLA:

@@ -379,7 +379,6 @@ PokemonNames::
 	db "BISHARP@@@"
 	db "KINGAMBIT@"
 	db "WOLFAN@@@@"
-	db "WOLFAN@@@@" ; retired save index
 	db "WARWOLF@@@"
 	db "OVERQWIL@@"
 	db "SCRAGGY@@@"
@@ -402,7 +401,6 @@ PokemonNames::
 	db "FEEBAS@@@@"
 	db "MILOTIC@@@"
 	db "MIMIKYU@@@"
-	db "CORSOLA@@@"
 	db "CURSOLA@@@"
 	db "MR.RIME@@@"
 	db "SIRFETCH'D"

@@ -99,8 +99,8 @@ are saved under `.tmpbuild/engine-optimizations-ui/` and `.tmpbuild/engine-opt-p
 This is focused engine integration coverage, not a full campaign playthrough.
 
 The faster timing exposed an old test-fixture issue: button mashing could
-select Abilities Off in the intro. The battle harness now chooses its rules
-explicitly and versions its fixture cache. The storage-save test's old expected
+select an unwanted New Game option in the intro. The battle harness now chooses
+Normal mode explicitly and versions its fixture cache. The storage-save test's old expected
 version 3 was also updated to the game's already-existing version 4; the save
 format itself is unchanged.
 

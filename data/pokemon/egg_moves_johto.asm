@@ -226,7 +226,6 @@ EggMovePointers2::
 	dw NoEggMoves2 ; BISHARP
 	dw NoEggMoves2 ; KINGAMBIT
 	dw WolfanEggMoves ; WOLFAN
-	dw NoEggMoves2 ; RETIRED_NUZLEAF
 	dw NoEggMoves2 ; WARWOLF
 	dw NoEggMoves2 ; OVERQWIL
 	dw CanonicalSCRAGGYEggMoves ; SCRAGGY
@@ -249,7 +248,6 @@ EggMovePointers2::
 	dw CanonicalFEEBASEggMoves ; FEEBAS
 	dw NoEggMoves2 ; MILOTIC
 	dw CanonicalMIMIKYUEggMoves ; MIMIKYU
-	dw CanonicalCORSOLA_GALARIANEggMoves ; CORSOLA_GALARIAN
 	dw NoEggMoves2 ; CURSOLA
 	dw NoEggMoves2 ; MR__RIME
 	dw NoEggMoves2 ; SIRFETCH_D
@@ -1068,15 +1066,6 @@ MimikyuEggMoves:
 	dw SPITE
 	dw CONFUSE_RAY
 	dw SUCKER_PUNCH
-	dw -1 ; end
-
-CorsolaGalarianEggMoves:
-	dw HAZE
-	dw MIST
-	dw CONFUSE_RAY
-	dw HEAD_SMASH
-	dw BARRIER
-	dw STEALTH_ROCK
 	dw -1 ; end
 
 RioluEggMoves:
@@ -2612,16 +2601,6 @@ CanonicalMIMIKYUEggMoves:
 	dw SUCKER_PUNCH
 	dw CURSE
 	dw NIGHTMARE
-	dw -1 ; end
-
-CanonicalCORSOLA_GALARIANEggMoves:
-	dw HAZE
-	dw MIST
-	dw CONFUSE_RAY
-	dw HEAD_SMASH
-	dw STEALTH_ROCK
-	dw DESTINY_BOND
-	dw WATER_PULSE
 	dw -1 ; end
 
 CanonicalRIOLUEggMoves:

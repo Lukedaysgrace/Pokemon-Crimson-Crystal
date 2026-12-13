@@ -375,7 +375,6 @@ BitmasksPointers:
 	dw BisharpBitmasks
 	dw KingambitBitmasks
 	dw WolfanBitmasks
-	dw WolfanBitmasks
 	dw WarwolfBitmasks
 	dw OverqwilBitmasks
 	dw ScraggyBitmasks
@@ -398,7 +397,6 @@ BitmasksPointers:
 	dw FeebasBitmasks
 	dw MiloticBitmasks
 	dw MimikyuBitmasks
-	dw CorsolaGalarianBitmasks
 	dw CursolaBitmasks
 	dw MrRimeBitmasks
 	dw SirfetchDBitmasks

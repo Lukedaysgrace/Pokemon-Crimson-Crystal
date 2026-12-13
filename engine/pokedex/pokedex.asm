@@ -1847,16 +1847,9 @@ Pokedex_OrderMonsByMode:
 .visible_species
 	ld a, b
 	cp HIGH(ZANGOOSE_SCARRED)
-	jr nz, .check_retired
-	ld a, c
-	cp LOW(ZANGOOSE_SCARRED)
-	jr z, .old_mode_next
-.check_retired
-	ld a, b
-	cp HIGH(RETIRED_NUZLEAF)
 	jr nz, .add_visible_species
 	ld a, c
-	cp LOW(RETIRED_NUZLEAF)
+	cp LOW(ZANGOOSE_SCARRED)
 	jr z, .old_mode_next
 .add_visible_species
 	ld a, c
@@ -2272,8 +2265,8 @@ Pokedex_SearchForMons:
 	pop de
 	pop bc
 	jr z, .next_mon
-	; Use the per-save typing rules without converting this index back to an ID.
-	farcall GetGameplayTypesByIndex
+	; Read base typing straight from the index, without converting it back to an ID.
+	farcall GetBaseTypesByIndex
 	ld a, [wDexConvertedMonType]
 	cp h
 	jr z, .match_found

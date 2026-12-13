@@ -10,11 +10,9 @@ morning, day and night. **Mienshao appears at level 50 in Mt. Mortar 2F Inside**
 in the 1% daytime slot. Mienfoo evolves at **level 50**; Everstone and cancelling
 the evolution work normally.
 
-Both are **Fighting/Fairy in Crimson's Enhanced typing**, and pure Fighting
-with Original typing. Their ability slots are **Serene Grace / Regenerator /
-Reckless**. Mienshao has **115 Speed and 85 Special Attack** with Enhanced stats;
-Original stats retain **105 Speed and 95 Special Attack**. Its base-stat total
-remains 510. Mienfoo's stats remain canonical. Catch rates, experience yields,
+Both are **pure Fighting**. Their ability slots are **Serene Grace / Regenerator /
+Reckless**. Mienshao has **115 Speed and 85 Special Attack** (main series:
+105 Speed, 95 Special Attack). Its base-stat total remains 510. Mienfoo's stats remain canonical. Catch rates, experience yields,
 Medium Slow growth, equal gender ratio, 25 hatch cycles and **Field / Human-Like**
 egg groups follow the main series.
 The Pokédex includes custom two-page descriptions based on their mountain

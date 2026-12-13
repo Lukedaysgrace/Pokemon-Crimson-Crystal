@@ -377,7 +377,6 @@ FirstEvoStages::
 	dw PAWNIARD
 	dw WOLFAN
 	dw WOLFAN
-	dw WOLFAN
 	dw QWILFISH
 	dw SCRAGGY
 	dw SCRAGGY
@@ -399,8 +398,7 @@ FirstEvoStages::
 	dw FEEBAS
 	dw FEEBAS
 	dw MIMIKYU
-	dw CORSOLA_GALARIAN
-	dw CORSOLA_GALARIAN
+	dw CORSOLA
 	dw MIME_JR_
 	dw FARFETCH_D
 	dw RIOLU

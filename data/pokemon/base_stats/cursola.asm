@@ -3,7 +3,7 @@
 	db  60,  60,  85,  30, 145, 130
 	;  hp  atk  def  spd  sat  sdf
 
-	db GHOST, GHOST ; type
+	db GHOST, WATER ; type
 	db 30 ; catch rate
 	db 179 ; base exp
 	db NO_ITEM, NO_ITEM ; items

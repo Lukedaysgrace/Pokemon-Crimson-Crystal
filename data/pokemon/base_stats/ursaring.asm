@@ -3,7 +3,7 @@
 	db  90, 130,  75,  55,  75,  75
 	;   hp  atk  def  spd  sat  sdf
 
-	db GROUND, NORMAL ; type
+	db NORMAL, NORMAL ; type
 	db 60 ; catch rate
 	db 175 ; base exp
 	db NO_ITEM, NO_ITEM ; items

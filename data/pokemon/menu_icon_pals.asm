@@ -384,7 +384,6 @@ MonMenuIconPals:
 	icon_pals RED,    GRAY   ; BISHARP
 	icon_pals GRAY  , RED    ; KINGAMBIT
 	icon_pals GRAY, BROWN ; WOLFAN
-	icon_pals GRAY, BROWN ; RETIRED_NUZLEAF
 	icon_pals GRAY, BROWN ; WARWOLF
 	icon_pals PURPLE, GRAY   ; OVERQWIL
 	icon_pals BROWN, RED    ; SCRAGGY
@@ -407,7 +406,6 @@ MonMenuIconPals:
 	icon_pals BROWN,  BLUE   ; FEEBAS
 	icon_pals BLUE,   PINK   ; MILOTIC
 	icon_pals BROWN,  GRAY   ; MIMIKYU
-	icon_pals GRAY  , GRAY   ; CORSOLA_GALARIAN
 	icon_pals GRAY,   PINK   ; CURSOLA
 	icon_pals BLUE,   PINK   ; MR__RIME
 	icon_pals BROWN,  GREEN  ; SIRFETCH_D
