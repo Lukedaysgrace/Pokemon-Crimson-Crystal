@@ -511,6 +511,9 @@ FollowerSpritePointers:
 	dba HippopotasFollowerGFX ; HIPPOPOTAS
 	dba HippowdonFollowerGFX ; HIPPOWDON
 	dba FOLLOWER_PLACEHOLDER_GFX ; ZANGOOSE_SCARRED
+	dba FOLLOWER_PLACEHOLDER_GFX ; SPHEAL
+	dba FOLLOWER_PLACEHOLDER_GFX ; SEALEO
+	dba FOLLOWER_PLACEHOLDER_GFX ; WALREIN
 	assert @ - FollowerSpritePointers == NUM_POKEMON * 3, "FollowerSpritePointers size"
 
 FollowerUnownSpritePointers:
@@ -1047,6 +1050,9 @@ FollowerPalettes:
 	db PAL_OW_BROWN ; HIPPOPOTAS
 	db PAL_OW_BROWN ; HIPPOWDON
 	db FOLLOWER_PLACEHOLDER_PAL ; ZANGOOSE_SCARRED
+	db FOLLOWER_PLACEHOLDER_PAL ; SPHEAL
+	db FOLLOWER_PLACEHOLDER_PAL ; SEALEO
+	db FOLLOWER_PLACEHOLDER_PAL ; WALREIN
 	assert @ - FollowerPalettes == NUM_POKEMON, "FollowerPalettes size"
 
 FollowerShinyPalettes:
@@ -1550,6 +1556,9 @@ FollowerShinyPalettes:
 	db PAL_OW_GREEN ; HIPPOPOTAS
 	db PAL_OW_BROWN ; HIPPOWDON
 	db FOLLOWER_PLACEHOLDER_PAL ; ZANGOOSE_SCARRED
+	db FOLLOWER_PLACEHOLDER_PAL ; SPHEAL
+	db FOLLOWER_PLACEHOLDER_PAL ; SEALEO
+	db FOLLOWER_PLACEHOLDER_PAL ; WALREIN
 	assert @ - FollowerShinyPalettes == NUM_POKEMON, "FollowerShinyPalettes size"
 
 FollowerBallGFX:

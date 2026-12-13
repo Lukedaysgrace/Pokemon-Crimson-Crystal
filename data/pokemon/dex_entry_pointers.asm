@@ -499,3 +499,6 @@ PokedexDataPointerTable:
 	dba HippopotasPokedexEntry
 	dba HippowdonPokedexEntry
 	dba ZangoosePokedexEntry
+	dba SphealPokedexEntry
+	dba SealeoPokedexEntry
+	dba WalreinPokedexEntry

@@ -3016,6 +3016,86 @@ EvosAttacksPointers2C::
 	dw HippopotasEvosAttacks
 	dw HippowdonEvosAttacks
 	dw ZangooseScarredEvosAttacks
+	dw SphealEvosAttacks
+	dw SealeoEvosAttacks
+	dw WalreinEvosAttacks
+
+; Spheal line restored from the pre-swap learnsets.
+SphealEvosAttacks:
+	dbbw EVOLVE_LEVEL, 32, SEALEO
+	db 0 ; no more evolutions
+	dbw 1, DEFENSE_CURL
+	dbw 1, GROWL
+	dbw 1, POWDER_SNOW
+	dbw 1, WATER_GUN
+	dbw 7, ROLLOUT
+	dbw 10, ENCORE
+	dbw 16, WATER_PULSE
+	dbw 19, AURORA_BEAM
+	dbw 22, BODY_SLAM
+	dbw 25, REST
+	dbw 25, SNORE
+	dbw 28, HAIL
+	dbw 31, ICE_BEAM
+	dbw 34, AQUA_TAIL
+	dbw 34, FREEZE_DRY
+	dbw 37, BELLY_DRUM
+	dbw 40, BLIZZARD
+	dbw 40, SURF
+	db 0 ; no more level-up moves
+
+SealeoEvosAttacks:
+	dbbw EVOLVE_LEVEL, 38, WALREIN
+	db 0 ; no more evolutions
+	dbw 1, DEFENSE_CURL
+	dbw 1, GROWL
+	dbw 1, POWDER_SNOW
+	dbw 1, WATER_GUN
+	dbw 7, ROLLOUT
+	dbw 10, ENCORE
+	dbw 16, WATER_PULSE
+	dbw 19, AURORA_BEAM
+	dbw 22, BODY_SLAM
+	dbw 24, SWAGGER
+	dbw 26, REST
+	dbw 26, SNORE
+	dbw 30, HAIL
+	dbw 34, ICE_BEAM
+	dbw 38, AQUA_TAIL
+	dbw 38, FREEZE_DRY
+	dbw 42, BELLY_DRUM
+	dbw 46, BLIZZARD
+	dbw 46, SURF
+	db 0 ; no more level-up moves
+
+WalreinEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, DEFENSE_CURL
+	dbw 1, GROWL
+	dbw 1, ICE_FANG
+	dbw 1, POWDER_SNOW
+	dbw 1, WATER_GUN
+	dbw 7, ROLLOUT
+	dbw 10, ENCORE
+	dbw 16, WATER_PULSE
+	dbw 18, AVALANCHE
+	dbw 19, AURORA_BEAM
+	dbw 22, BODY_SLAM
+	dbw 24, SWAGGER
+	dbw 26, REST
+	dbw 26, SNORE
+	dbw 30, HAIL
+	dbw 32, BODY_PRESS
+	dbw 34, ICE_BEAM
+	dbw 38, AQUA_TAIL
+	dbw 40, CRUNCH
+	dbw 44, BELLY_DRUM
+	dbw 45, SLACK_OFF
+	dbw 46, LIQUIDATION
+	dbw 48, SURF
+	dbw 50, BLIZZARD
+	dbw 56, HYDRO_PUMP
+	db 0 ; no more level-up moves
 
 ZangooseScarredEvosAttacks:
 	db 0 ; no more evolutions

@@ -501,5 +501,8 @@ UtilityTutorCompatibility:
 	db %00000011 ; HIPPOPOTAS
 	db %00000011 ; HIPPOWDON
 	db %00010011 ; ZANGOOSE_SCARRED
+	db %00000011 ; SPHEAL
+	db %00000011 ; SEALEO
+	db %00000011 ; WALREIN
 UtilityTutorCompatibilityEnd:
 	assert UtilityTutorCompatibilityEnd - UtilityTutorCompatibility == NUM_POKEMON

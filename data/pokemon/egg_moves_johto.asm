@@ -349,6 +349,21 @@ EggMovePointers2::
 	dw HippopotasEggMoves ; HIPPOPOTAS
 	dw NoEggMoves2 ; HIPPOWDON
 	dw NoEggMoves2 ; ZANGOOSE_SCARRED
+	dw CanonicalSPHEALEggMoves ; SPHEAL
+	dw NoEggMoves2 ; SEALEO
+	dw NoEggMoves2 ; WALREIN
+
+CanonicalSPHEALEggMoves:
+	dw FISSURE
+	dw ROCK_SLIDE
+	dw SIGNAL_BEAM
+	dw SLEEP_TALK
+	dw YAWN
+	dw BELLY_DRUM
+	dw CURSE
+	dw ROLLOUT
+	dw WATER_PULSE
+	dw -1 ; end
 
 ChikoritaEggMoves:
 	dw VINE_WHIP

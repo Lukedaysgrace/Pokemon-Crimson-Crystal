@@ -212,6 +212,9 @@ NewPokedexOrder:
 	dw LANTURN
 	dw SEEL
 	dw DEWGONG
+	dw SPHEAL
+	dw SEALEO
+	dw WALREIN
 	dw LICKITUNG
 	dw LICKILICKY
 	dw TANGELA

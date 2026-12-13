@@ -500,4 +500,7 @@ PreEvolutionSpecies::
 	dw 0 ; HIPPOPOTAS
 	dw HIPPOPOTAS ; HIPPOWDON
 	dw 0 ; ZANGOOSE_SCARRED
+	dw 0 ; SPHEAL
+	dw SPHEAL ; SEALEO
+	dw SEALEO ; WALREIN
 assert (@ - PreEvolutionSpecies) == NUM_POKEMON * 2

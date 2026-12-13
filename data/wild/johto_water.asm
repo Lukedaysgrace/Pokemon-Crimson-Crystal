@@ -85,7 +85,7 @@ JohtoWaterWildMons:
 	map_id SILVER_CAVE_ROOM_2
 	db 2 percent ; encounter rate
 	dbw 80, SLOWKING
-	dbw 84, DEWGONG
+	dbw 84, WALREIN
 	dbw 84, TOXAPEX
 
 	map_id DARK_CAVE_VIOLET_ENTRANCE

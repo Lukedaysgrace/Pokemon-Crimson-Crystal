@@ -518,6 +518,9 @@ JOHTO_POKEMON EQU const_value
 	const HIPPOPOTAS        ; 501
 	const HIPPOWDON         ; 502
 	const ZANGOOSE_SCARRED  ; 503; one-time Viridian Forest form, shares Zangoose's Dex entry
+	const SPHEAL            ; restored after the internal forms; regional Dex order is separate
+	const SEALEO            ;
+	const WALREIN           ;
 NUM_POKEMON EQU const_value + -1
 NUM_POKEDEX_ENTRIES EQU NUM_POKEMON - 2 ; Excludes the two internal forms
 

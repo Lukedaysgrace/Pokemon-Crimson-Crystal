@@ -505,3 +505,6 @@ PokemonCries::
 	mon_cry CRY_FROSLASS,   -$0e0,  $140 ; HIPPOPOTAS
 	mon_cry CRY_FROSLASS,   -$140,  $0c0 ; HIPPOWDON
 	mon_cry CRY_ZANGOOSE,    $000,  $100 ; ZANGOOSE_SCARRED
+	mon_cry CRY_SEEL,        $0aa,  $0ff ; SPHEAL
+	mon_cry CRY_SEEL,        $039,  $140 ; SEALEO
+	mon_cry CRY_SEEL,       -$02c,  $200 ; WALREIN
