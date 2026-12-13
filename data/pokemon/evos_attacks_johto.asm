@@ -1786,7 +1786,8 @@ TeddiursaEvosAttacks:
 	db 0 ; no more level-up moves
 
 UrsaringEvosAttacks:
-	dbbw EVOLVE_LEVEL, 42, URSALUNA
+	dbbw EVOLVE_LEVEL, 42, URSALUNA ; by day (engine/pokemon/evolve.asm)
+	dbbw EVOLVE_LEVEL, 42, URSALUNABM ; at night
 	db 0 ; no more evolutions
 	dbw 1, CHARM
 	dbw 1, LEER
@@ -4150,8 +4151,6 @@ EvosAttacksPointers2E::
 	dw HonedgeEvosAttacks
 	dw DoubladeEvosAttacks
 	dw AegislashEvosAttacks
-	dw TeddiursabmEvosAttacks
-	dw UrsaringbmEvosAttacks
 	dw UrsalunabmEvosAttacks
 	dw AxewEvosAttacks
 	dw FraxureEvosAttacks
@@ -7196,46 +7195,6 @@ WimpodEvosAttacks:
 	dbw 15, AQUA_JET
 	dbw 42, LEECH_LIFE
 	db 0 ; no more level-up moves
-
-TeddiursabmEvosAttacks:
-	dbbw EVOLVE_LEVEL, 30, URSARINGBM
-	db 0 ; no more evolutions
-	dbw 1, LICK
-	dbw 1, SCRATCH
-	dbw 1, LEER
-	dbw 8, FURY_SWIPES
-	dbw 15, FEINT_ATTACK
-	dbw 17, SWEET_SCENT
-	dbw 22, SLASH
-	dbw 26, WORK_UP
-	dbw 29, PLAY_ROUGH
-	dbw 30, SWORDS_DANCE
-	dbw 33, CHARM
-	dbw 37, REST
-	dbw 37, SNORE
-	dbw 41, THRASH
-	dbw 42, BODY_SLAM
-	db 0 ; no more level-up moves
-
-UrsaringbmEvosAttacks:
-	dbbw EVOLVE_LEVEL, 42, URSALUNABM
-	db 0 ; no more evolutions
-	dbw 1, LEER
-	dbw 1, LICK
-	dbw 1, SCRATCH
-	dbw 8, FURY_SWIPES
-	dbw 15, FEINT_ATTACK
-	dbw 17, SWEET_SCENT
-	dbw 22, SLASH
-	dbw 30, WORK_UP
-	dbw 33, MUD_SHOT
-	dbw 35, SCARY_FACE
-	dbw 36, HYPER_VOICE
-	dbw 39, BODY_SLAM
-	dbw 41, REST
-	dbw 41, SNORE
-	db 0 ; no more level-up moves
-
 
 AxewEvosAttacks:
 	dbbw EVOLVE_LEVEL, 24, FRAXURE

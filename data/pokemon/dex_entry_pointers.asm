@@ -383,8 +383,6 @@ PokedexDataPointerTable:
 	dba HonedgePokedexEntry
 	dba DoubladePokedexEntry
 	dba AegislashPokedexEntry
-	dba TeddiursabmPokedexEntry
-	dba UrsaringbmPokedexEntry
 	dba UrsalunabmPokedexEntry
 	dba AxewPokedexEntry
 	dba FraxurePokedexEntry

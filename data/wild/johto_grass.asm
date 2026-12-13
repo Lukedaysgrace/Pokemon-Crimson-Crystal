@@ -1138,7 +1138,7 @@ JohtoGrassWildMons:
 	dbw 74, URSALUNABM
 	dbw 72, GLISCOR
 	dbw 72, FORRETRESS
-	dbw 74, URSARINGBM
+	dbw 74, URSALUNA
 	dbw 76, GLIMMORA
 	; day
 	dbw 72, MAGNEZONE
@@ -1170,7 +1170,7 @@ JohtoGrassWildMons:
 	; day
 	dbw 5, GEODUDE
 	dbw 4, ZUBAT
-	dbw 4, TEDDIURSABM
+	dbw 4, TEDDIURSA
 	dbw 6, DIGLETT
 	dbw 4, TEDDIURSA
 	dbw 6, PHANPY

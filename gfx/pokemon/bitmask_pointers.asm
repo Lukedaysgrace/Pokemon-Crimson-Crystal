@@ -382,8 +382,6 @@ BitmasksPointers:
 	dw HonedgeBitmasks
 	dw DoubladeBitmasks
 	dw AegislashBitmasks
-	dw TeddiursabmBitmasks
-	dw UrsaringbmBitmasks
 	dw UrsalunabmBitmasks
 	dw AxewBitmasks
 	dw FraxureBitmasks

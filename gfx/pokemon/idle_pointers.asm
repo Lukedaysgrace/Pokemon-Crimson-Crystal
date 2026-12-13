@@ -382,8 +382,6 @@ AnimationIdlePointers:
 	dba HonedgeAnimationIdle
 	dba DoubladeAnimationIdle
 	dba AegislashAnimationIdle
-	dba TeddiursabmAnimationIdle
-	dba UrsaringbmAnimationIdle
 	dba UrsalunabmAnimationIdle
 	dba AxewAnimationIdle
 	dba FraxureAnimationIdle

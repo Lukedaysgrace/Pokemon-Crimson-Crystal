@@ -385,8 +385,6 @@ MenuIconPointers:
 	dba HonedgeMenuIcon
 	dba DoubladeMenuIcon
 	dba AegislashMenuIcon
-	dba TeddiursabmMenuIcon
-	dba UrsaringbmMenuIcon
 	dba UrsalunabmMenuIcon
 	dba AxewMenuIcon
 	dba FraxureMenuIcon

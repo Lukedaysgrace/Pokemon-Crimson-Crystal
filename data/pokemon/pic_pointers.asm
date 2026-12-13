@@ -779,10 +779,6 @@ PokemonPicPointers::
 	dba DoubladeBackpic
 	dba AegislashFrontpic
 	dba AegislashBackpic
-	dba TeddiursabmFrontpic
-	dba TeddiursabmBackpic
-	dba UrsaringbmFrontpic
-	dba UrsaringbmBackpic
 	dba UrsalunabmFrontpic
 	dba UrsalunabmBackpic
 	dba AxewFrontpic

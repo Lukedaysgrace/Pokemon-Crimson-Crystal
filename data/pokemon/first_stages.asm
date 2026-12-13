@@ -383,9 +383,7 @@ FirstEvoStages::
 	dw HONEDGE
 	dw HONEDGE
 	dw HONEDGE
-	dw TEDDIURSABM
-	dw TEDDIURSABM
-	dw TEDDIURSABM
+	dw TEDDIURSA
 	dw AXEW
 	dw AXEW
 	dw AXEW

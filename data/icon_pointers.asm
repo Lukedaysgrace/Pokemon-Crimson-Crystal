@@ -384,8 +384,6 @@ IconPointers:
 	dba HonedgeIcon
 	dba DoubladeIcon
 	dba AegislashIcon
-	dba TeddiursabmIcon
-	dba UrsaringbmIcon
 	dba UrsalunabmIcon
 	dba AxewIcon
 	dba FraxureIcon

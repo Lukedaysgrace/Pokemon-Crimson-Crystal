@@ -397,8 +397,6 @@ VibravaMenuIcon:     INCBIN "gfx/menu_icons/vibrava.2bpp"
 VikavoltMenuIcon:    INCBIN "gfx/menu_icons/vikavolt.2bpp"
 AegislashMenuIcon:     INCBIN "gfx/menu_icons/aegislash.2bpp"
 WimpodMenuIcon:      INCBIN "gfx/menu_icons/wimpod.2bpp"
-TeddiursabmMenuIcon: INCBIN "gfx/menu_icons/teddiursa.2bpp"
-UrsaringbmMenuIcon:  INCBIN "gfx/menu_icons/ursaring.2bpp"
 
 SECTION "Menu Icons 6", ROMX
 
