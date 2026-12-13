@@ -1,6 +1,6 @@
 # Hippopotas and Hippowdon
 
-Hippopotas and Hippowdon are regional Pokédex **#235–236**, following Donphan.
+Hippopotas and Hippowdon are regional Pokédex **#236–237**, following Donphan.
 Hippopotas evolves at **level 34**.
 
 On **Route 45**, Hippopotas occupies the 10% morning/day slot at levels 28/30.
