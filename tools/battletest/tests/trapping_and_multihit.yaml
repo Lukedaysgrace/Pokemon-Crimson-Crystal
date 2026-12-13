@@ -1,0 +1,97 @@
+# Exercise the real switch check on turn two, including reflected traps.
+- name: Mean Look stops the target from switching
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: UMBREON, level: 50, ability: NO_ABILITY, moves: [MEAN_LOOK]}
+  rng: forced_low
+  move_script: [1, 'switch:2']
+  turns: 2
+  assert: ["wram('wDebugSwitchBlocked') == 1", "player.species == 'MEW'"]
+
+- name: The Mean Look user can switch out and leave the target free
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [MEAN_LOOK]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: UMBREON, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  move_script: [1, 'switch:2']
+  turns: 2
+  assert: ["player.species == 'SNORLAX'", "(player.substatus[4] | enemy.substatus[4]) & 128 == 0"]
+
+- name: Magic Bounce reflects Mean Look back onto its original user
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [MEAN_LOOK]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: ESPEON, level: 50, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  rng: forced_low
+  move_script: [1, 'switch:2']
+  turns: 2
+  assert: ["ability_seen('MAGIC_BOUNCE')", "wram('wDebugSwitchBlocked') == 1", "player.species == 'MEW'"]
+
+- name: A Substitute blocks Mean Look
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [MEAN_LOOK]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemySubstituteHP: 20}
+  rng: forced_low
+  assert: ["(player.substatus[4] | enemy.substatus[4]) & 128 == 0"]
+
+- name: Infiltrator can use Mean Look through a Substitute
+  player: {species: MEW, level: 50, ability: INFILTRATOR, moves: [MEAN_LOOK]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemySubstituteHP: 20}
+  rng: forced_low
+  assert: ["player.substatus[4] & 128", "not (enemy.substatus[4] & 128)"]
+
+- name: Mean Look cannot trap a Ghost
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [MEAN_LOOK]}
+  enemy: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["(player.substatus[4] | enemy.substatus[4]) & 128 == 0"]
+
+# Seed the battle RNG after entry. First byte picks Splash, followed by
+# accuracy, critical hit and damage variation for each kick. A roll of
+# 255 misses either attack, unless the accuracy check is skipped.
+- name: Triple Kick stops after one hit without consuming Blunder Policy
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: BLUNDER_POLICY, moves: [TRIPLE_KICK, SPLASH]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: seeded
+  setup_wram: {wLinkBattleRNCount: 0, wLinkBattleRNs: [20, 20, 20, 255, 255, 255, 255, 255, 255, 255]}
+  move_script: [1, 2]
+  turns: 2
+  assert:
+    - "wram('wEnemyRageFistHits') == 1 and enemy.hp < enemy.start_hp"
+    - "player.item == 'BLUNDER_POLICY' and player.stat_levels[2] == 7"
+    - "player.pp[1] == player.start_pp[1] - 1"
+
+- name: Triple Axel can miss its third hit
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TRIPLE_AXEL]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: seeded
+  setup_wram: {wLinkBattleRNCount: 0, wLinkBattleRNs: [20, 20, 20, 255, 20, 20, 255, 255, 255, 255]}
+  assert: ["wram('wEnemyRageFistHits') == 2", "(player.substatus[2] & 4) == 0"]
+
+- name: Skill Link makes Triple Kick roll only once
+  player: {species: MEW, level: 50, ability: SKILL_LINK, moves: [TRIPLE_KICK]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: seeded
+  setup_wram: {wLinkBattleRNCount: 0, wLinkBattleRNs: [20, 20, 20, 255, 255, 255, 255, 255, 255, 255]}
+  assert: ["wram('wEnemyRageFistHits') == 3"]
+
+- name: Loaded Dice makes Triple Axel roll only once
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: LOADED_DICE, moves: [TRIPLE_AXEL]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: seeded
+  setup_wram: {wLinkBattleRNCount: 0, wLinkBattleRNs: [20, 20, 20, 255, 255, 255, 255, 255, 255, 255]}
+  assert: ["wram('wEnemyRageFistHits') == 3"]
+
+- name: Klutz disables Loaded Dice on Triple Axel
+  player: {species: MEW, level: 50, ability: KLUTZ, item: LOADED_DICE, moves: [TRIPLE_AXEL]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: seeded
+  setup_wram: {wLinkBattleRNCount: 0, wLinkBattleRNs: [20, 20, 20, 255, 255, 255, 255, 255, 255, 255]}
+  assert: ["wram('wEnemyRageFistHits') == 1"]
+
+- name: Triple Axel applies the accuracy drop once per kick
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TRIPLE_AXEL], stages: {acc: -1}}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: seeded
+  setup_wram: {wLinkBattleRNCount: 0, wLinkBattleRNs: [20, 130, 20, 255, 130, 20, 255, 130, 20, 255]}
+  assert: ["wram('wEnemyRageFistHits') == 3"]

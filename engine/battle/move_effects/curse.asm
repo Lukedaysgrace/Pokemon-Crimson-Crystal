@@ -89,12 +89,9 @@ BattleCommand_Curse:
 
 .ghost
 
-; Cut HP in half and put a curse on the opponent.
+; Ghost Curse reaches the opponent behind a Substitute.
 
 	call CheckHiddenOpponent
-	jr nz, .failed
-
-	call CheckSubstituteOpp
 	jr nz, .failed
 
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP

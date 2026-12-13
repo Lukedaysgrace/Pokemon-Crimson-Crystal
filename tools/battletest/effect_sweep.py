@@ -136,7 +136,7 @@ def _configure(effect, move, power):
         "EFFECT_LEECH_SEED": ["(enemy.substatus[3] & 128) != 0"],
         "EFFECT_LIGHT_SCREEN": ["(player.screens & 8) != 0"],
         "EFFECT_LOCK_ON": ["(enemy.substatus[4] & 32) != 0"],
-        "EFFECT_MEAN_LOOK": ["(enemy.substatus[4] & 128) != 0"],
+        "EFFECT_MEAN_LOOK": ["(player.substatus[4] & 128) != 0", "(enemy.substatus[4] & 128) == 0"],
         "EFFECT_MIST": ["(player.substatus[3] & 2) != 0"],
         "EFFECT_PERISH_SONG": ["wram('wPlayerPerishCount') != 0", "wram('wEnemyPerishCount') != 0"],
         "EFFECT_RAIN_DANCE": ["weather == 1"],

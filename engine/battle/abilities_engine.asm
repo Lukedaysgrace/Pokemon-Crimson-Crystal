@@ -3100,15 +3100,17 @@ RunDamageModifiers:
 	jp DamageX1_25
 
 .fluffy
-	; halves contact damage, but doubles Fire damage taken (both can apply)
-	call CheckContactMove
-	jp nc, .fluffy_fire
-	call HalveDamage
-.fluffy_fire
+	; Contact Fire hits cancel both modifiers before any rounding.
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar
 	cp FIRE
-	ret nz
+	jr z, .fluffy_fire
+	call CheckContactMove
+	ret nc
+	jp HalveDamage
+.fluffy_fire
+	call CheckContactMove
+	ret c
 	jp DoubleDamage
 
 .strong_jaw
@@ -4120,15 +4122,19 @@ TargetEvadesTryHitAbilities:
 ; Carry if the opponent's Protect or semi-invulnerability stops the current
 ; move before its TryHit-stage ability reactions (absorbs, Levitate,
 ; Soundproof-style blocks, Disguise, Air Balloon). checkhit reports the
-; miss itself. Mirrors checkhit's Protect bypasses (status Roar/Whirlwind,
-; Phantom Force) and Lock-On rule without consuming Lock-On. Side-effect
-; free; preserves bc and de.
+; miss itself. Mirrors checkhit's Protect bypasses and Lock-On rule
+; without consuming Lock-On. Side-effect free; preserves bc and de.
 	push bc
 	push de
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVar
 	bit SUBSTATUS_PROTECT, a
 	jr z, .reachability
+	; King's Shield lets status moves reach the target's abilities.
+	farcall KingsShieldAllowsStatus
+	ld a, b
+	and a
+	jr nz, .reachability
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_FORCE_SWITCH
@@ -4339,6 +4345,11 @@ AbilityPreExecutionTargetBlock::
 
 AbilityAccuracyMods::
 ; b = hit chance (0-255, -1 = never miss). Modify per abilities.
+	; Apply accuracy boosts after reductions. Otherwise capping a 100%
+	; move at $ff discards Wide Lens and Compound Eyes before evasion.
+	call .abilities
+	jp ApplyWideLensAccuracy_Core
+.abilities
 	; Priority immunities and status Soundproof/Wind Rider are handled by
 	; AbilityPreHitTargetBlock before checkhit's unconditional-hit exits.
 	; True always-hit effects, Lock-On, X Accuracy, and weather guarantees
@@ -4443,9 +4454,9 @@ AbilityAccuracyMods::
 	ret
 
 .compound_eyes
+	call .defender
 	ld a, 130
-	call AccuracyPercent
-	jp .defender ; jp: the status-class block pushed .defender out of jr range
+	jp AccuracyPercent
 
 .hustle
 	; physical moves only: x0.8
@@ -4543,8 +4554,7 @@ AccuracyPercent:
 	ret
 
 ApplyWideLensAccuracy_Core::
-; b = stage-adjusted hit chance. Wide Lens multiplies it by 1.1 before
-; defender items/abilities. GetUserItem_Core honours Klutz on either side.
+; b = adjusted hit chance. GetUserItem_Core honours Klutz on either side.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_OHKO
@@ -4555,7 +4565,6 @@ ApplyWideLensAccuracy_Core::
 	pop bc
 	cp HELD_WIDE_LENS
 	ret nz
-	; Reaching $ff (100%+) is fine: defender modifiers still run after this.
 	ld a, 110
 	jp AccuracyPercent
 
@@ -9549,11 +9558,18 @@ EarlyBirdEnemySleep::
 CheckSubstituteOpp_Core::
 ; Relocated body of CheckSubstituteOpp. nz = a Substitute is in the way.
 ; The attacker's Infiltrator ignores it.
+	; An ability-driven stat drop has no move. A previous sound move
+	; (even one used by a switched-out battler) cannot pierce the sub
+	; for Intimidate, and a previous hit cannot keep a broken sub alive.
+	ld a, [wAbilityStatDropFlag]
+	and a
+	jr nz, .check_sub
 	ld a, [wHitSubstitute]
 	and a
 	ret nz ; the just-completed hit struck even a now-broken Substitute
 	call UserMoveBypassesSubstitute_Core
 	jr c, .pierce
+.check_sub
 	ld a, BATTLE_VARS_SUBSTATUS4_OPP
 	call GetBattleVar
 	bit SUBSTATUS_SUBSTITUTE, a

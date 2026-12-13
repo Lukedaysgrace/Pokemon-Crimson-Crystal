@@ -1929,7 +1929,6 @@ HandleNewEndTurnEffects_Core:
 ; hBattleTurn holder = the awake side; its opponent falls asleep.
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
-	ld a, [hl]
 	and a
 	ret nz ; got a status in the meantime
 	push hl
@@ -1956,10 +1955,12 @@ HandleNewEndTurnEffects_Core:
 	ld de, ANIM_SLP
 	farcall AbilityStatusAnim
 	call RefreshBattleHuds
-	call SwitchTurnForOppText
+	; FellAsleepText already names <TARGET>. As with SleepTarget, let
+	; the target eat its Berry immediately, before Bad Dreams can act.
 	ld hl, FellAsleepText
 	call StdBattleTextbox
-	jp SwitchTurnForOppText
+	farcall UseHeldStatusHealingItem
+	ret
 
 CheckTauntTormentCantMove_Core:
 ; Called from CheckTurn (turn holder = the acting mon). Carry + hl = text

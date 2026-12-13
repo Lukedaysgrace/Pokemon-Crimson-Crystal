@@ -26,7 +26,10 @@ BattleCommand_BeatUp:
 	ld [wd002], a
 
 .got_mon
-	ld a, [wd002]
+	ld hl, wPartySpecies
+	call .check_egg
+	jp z, .beatup_fail
+	ld a, c
 	ld hl, wPartyMonNicknames
 	call GetNick
 	ld a, MON_HP
@@ -81,6 +84,9 @@ BattleCommand_BeatUp:
 	dec a
 	jr z, .wild
 
+	ld hl, wOTPartySpecies
+	call .check_egg
+	jp z, .beatup_fail
 	ld a, [wLinkMode]
 	and a
 	jr nz, .link_or_tower
@@ -89,11 +95,6 @@ BattleCommand_BeatUp:
 	and a
 	jr nz, .link_or_tower
 
-	ld a, [wd002]
-	ld c, a
-	ld b, 0
-	ld hl, wOTPartySpecies
-	add hl, bc
 	ld a, [hl]
 	ld [wNamedObjectIndexBuffer], a
 	call GetPokemonName
@@ -178,6 +179,17 @@ BattleCommand_BeatUp:
 .beatup_fail
 	ld b, buildopponentrage_command
 	jp SkipToBattleCommand
+
+.check_egg
+	; Withdrawn Eggs can have HP. Only the party species list marks
+	; them as Eggs. Return the slot in c and its species address in hl.
+	ld a, [wd002]
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	cp EGG
+	ret
 
 BattleCommand_BeatUpFailText:
 ; beatupfailtext

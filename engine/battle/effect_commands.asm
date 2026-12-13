@@ -1946,17 +1946,6 @@ BattleCommand_CheckHit:
 	farcall WonderSkinBaseAccuracy_Core
 	call .StatModifiers
 
-	ld a, [wPlayerMoveStruct + MOVE_ACC]
-	ld b, a
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .WideLens
-	ld a, [wEnemyMoveStruct + MOVE_ACC]
-	ld b, a
-
-.WideLens:
-	farcall ApplyWideLensAccuracy_Core
-
 .BrightPowder:
 	push bc
 	call GetOpponentItem
@@ -2149,6 +2138,8 @@ BattleCommand_CheckHit:
 	ret
 
 .StatModifiers:
+	; Return the adjusted accuracy in b. Keep the base accuracy intact
+	; so later kicks don't multiply the same stat stages a second time.
 	ldh a, [hBattleTurn]
 	and a
 
@@ -2200,7 +2191,9 @@ BattleCommand_CheckHit:
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVar
 	bit SUBSTATUS_IDENTIFIED, a
-	ret nz
+	jr z, .skip_foresight_check
+	ld b, [hl]
+	ret
 
 .skip_foresight_check
 	; subtract evasion from 14
@@ -2260,7 +2253,7 @@ BattleCommand_CheckHit:
 
 .finish_accuracy
 	pop hl
-	ld [hl], a
+	ld b, a
 	ret
 
 INCLUDE "data/battle/accuracy_multipliers.asm"
@@ -2768,6 +2761,7 @@ BattleCommand_StartLoop:
 .ok
 	xor a
 	ld [hl], a
+	ld [wKickCounter], a
 	ret
 
 BattleCommand_SuperEffectiveLoopText:
@@ -5741,6 +5735,27 @@ BattleCommand_EndLoop:
 	ret
 
 .loop_back_to_critical
+	; Triple Kick and Triple Axel roll accuracy for each strike. The
+	; ordinary hit check handles Skill Link, Loaded Dice and No Guard.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_TRIPLE_KICK
+	jr nz, .repeat_hit
+	push bc
+	call BattleCommand_CheckHit
+	pop bc
+	ld a, [wAttackMissed]
+	and a
+	jr z, .repeat_hit
+	; A later miss ends a successful attack. Report the landed hits and
+	; finish the loop normally, including Substitute and King's Rock.
+	xor a
+	ld [wAttackMissed], a
+	ld a, [wKickCounter]
+	ld [bc], a
+	jr .done_loop
+
+.repeat_hit
 	ld a, [wBattleScriptBufferAddress + 1]
 	ld h, a
 	ld a, [wBattleScriptBufferAddress]
@@ -6669,14 +6684,17 @@ BattleCommand_Thief:
 BattleCommand_ArenaTrap:
 ; arenatrap
 
-; Doesn't work on an absent opponent.
-
 	call CheckHiddenOpponent
 	jr nz, .failed
+	call CheckSubstituteOpp
+	jr nz, .failed
+	ld a, GHOST
+	call CheckTargetType
+	jr z, .failed
 
-; Don't trap if the opponent is already trapped.
-
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
+	; Switching, fleeing and Teleport all check the opposing trapper's
+	; flag. Store it on the user, including when Magic Bounce reflects it.
+	ld a, BATTLE_VARS_SUBSTATUS5
 	call GetBattleVarAddr
 	bit SUBSTATUS_CANT_RUN, [hl]
 	jr nz, .failed

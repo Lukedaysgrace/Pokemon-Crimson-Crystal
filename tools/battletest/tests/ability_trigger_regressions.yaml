@@ -1,0 +1,93 @@
+# King's Shield lets status moves through, so the target's own
+# immunities still get a chance to react. Protect stops them earlier.
+- name: Lightning Rod absorbs Thunder Wave through King's Shield
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: MEW, level: 50, ability: LIGHTNING_ROD, moves: [KINGS_SHIELD]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "enemy.stat_levels[3] == 8"]
+
+- name: Protect stops Thunder Wave before Lightning Rod
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER_WAVE]}
+  enemy: {species: MEW, level: 50, ability: LIGHTNING_ROD, moves: [PROTECT]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "enemy.stat_levels[3] == 7"]
+
+- name: Sap Sipper blocks Sleep Powder through the player's King's Shield
+  player: {species: MEW, level: 50, ability: SAP_SIPPER, moves: [KINGS_SHIELD]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SLEEP_POWDER]}
+  rng: forced_low
+  assert: ["player.status == 0", "player.stat_levels[0] == 8"]
+
+- name: Soundproof blocks Growl through King's Shield
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GROWL]}
+  enemy: {species: MEW, level: 50, ability: SOUNDPROOF, moves: [KINGS_SHIELD]}
+  rng: forced_low
+  assert: ["enemy.stat_levels[0] == 7", "ability_seen('SOUNDPROOF')"]
+
+- name: King's Shield stops a damaging Grass move before Sap Sipper
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ABSORB]}
+  enemy: {species: MEW, level: 50, ability: SAP_SIPPER, moves: [KINGS_SHIELD]}
+  rng: forced_low
+  assert: ["enemy.hp == enemy.start_hp", "enemy.stat_levels[0] == 7"]
+
+# Growl reaches through Substitute. A separate ability-driven stat
+# change cannot reuse Growl's bypass, even during the same turn.
+- name: Roared-in Intimidate cannot reuse the previous battler's Growl
+  player: {species: MEW, level: 50, ability: RATTLED, moves: [ROAR]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GROWL]}
+  enemy2: {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy_class: FALKNER
+  setup_wram: {wPlayerSubStatus4: 16, wPlayerSubstituteHP: 40}
+  rng: forced
+  rng_value: 1
+  assert:
+    - "enemy.species == 'GYARADOS'"
+    - "player.stat_levels[0] == 6"
+    - "player.stat_levels[2] == 7"
+    - "wram('wPlayerSubstituteHP') == 40"
+
+- name: Tangling Hair cannot reuse the holder's Growl to bypass Substitute
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: MEW, level: 50, ability: TANGLING_HAIR, moves: [GROWL]}
+  setup_wram: {wPlayerSubStatus4: 16, wPlayerSubstituteHP: 40, wBattleMonSpeed: [0, 50], wEnemyMonSpeed: [0, 100]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "player.stat_levels[0] == 6", "player.stat_levels[2] == 7"]
+
+# Equal offensive and defensive stats give an odd 35 damage before
+# Fluffy. Applying the contact reduction first used to truncate it to 34.
+- name: Fluffy cancels both modifiers for a contact Fire Punch
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FIRE_PUNCH]}
+  enemy: {species: MEW, level: 50, ability: FLUFFY, moves: [SPLASH]}
+  setup_wram: {wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 35"]
+
+- name: Punching Glove keeps Fluffy's Fire weakness while removing contact
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: PUNCHING_GLOVE, moves: [FIRE_PUNCH]}
+  enemy: {species: MEW, level: 50, ability: FLUFFY, moves: [SPLASH]}
+  setup_wram: {wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 76"]
+
+# The 0xd4 roll misses at 80%, hits at 88%, and hits at 100% or higher.
+- name: Compound Eyes overcomes Sand Veil on a 100% move
+  player: {species: MEW, level: 50, ability: COMPOUND_EYES, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: SAND_VEIL, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced
+  rng_value: 0xd4
+  assert: ["enemy.hp < enemy.start_hp"]
+
+- name: Wide Lens offsets part of Hustle's accuracy penalty
+  player: {species: MEW, level: 50, ability: HUSTLE, item: WIDE_LENS, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0xd4
+  assert: ["enemy.hp < enemy.start_hp"]
+
+- name: Wide Lens with Hustle still misses above 88% accuracy
+  player: {species: MEW, level: 50, ability: HUSTLE, item: WIDE_LENS, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced
+  rng_value: 0xe4
+  assert: ["enemy.hp == enemy.start_hp"]

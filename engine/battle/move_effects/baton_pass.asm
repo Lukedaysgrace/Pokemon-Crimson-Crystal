@@ -43,11 +43,10 @@ BattleCommand_BatonPass:
 	farcall CheckMobileBattleError
 	jp c, EndMoveEffect
 
-	ld hl, PassedBattleMonEntrance
-	call CallBattleCore
-
+	call SetPlayerTurn
 	call ResetBatonPassStatus
-	ret
+	ld hl, PassedBattleMonEntrance
+	jp CallBattleCore
 
 .Enemy:
 ; Wildmons don't have anything to switch to
@@ -68,6 +67,8 @@ BattleCommand_BatonPass:
 	jp c, EndMoveEffect
 
 ; Passed enemy PartyMon entrance
+	call SetEnemyTurn
+	call ResetBatonPassStatus
 	xor a
 	ld [wEnemySwitchMonIndex], a
 	ld hl, EnemySwitch_SetMode
@@ -90,9 +91,7 @@ BattleCommand_BatonPass:
 	; Trace, ...) - the player path already does this via
 	; PassedBattleMonEntrance -> SpikesDamageAndEntryAbilities.
 	ld hl, SpikesDamageAndEntryAbilities
-	call CallBattleCore
-
-	jr ResetBatonPassStatus
+	jp CallBattleCore
 
 BatonPass_LinkPlayerSwitch:
 	ld a, [wLinkMode]
@@ -141,58 +140,50 @@ FailedBatonPass:
 	jp PrintButItFailed
 
 ResetBatonPassStatus:
-; Reset status changes that aren't passed by Baton Pass.
-
-	; Nightmare isn't passed.
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVar
-	and SLP
-	jr nz, .ok
-
+; Clear the passer's state before loading the replacement. In particular,
+; Imposter must enter untransformed and keep its own transformation flag
+; so copied moves never use PP from the replacement's party moves.
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
 	res SUBSTATUS_NIGHTMARE, [hl]
-.ok
-
-	; Disable isn't passed.
+	res SUBSTATUS_IDENTIFIED, [hl]
+	ld a, BATTLE_VARS_SUBSTATUS2
+	call GetBattleVarAddr
+	res SUBSTATUS_CURLED, [hl]
+	res SUBSTATUS_TORMENTED, [hl]
 	call ResetActorDisable
 
-	; Attraction isn't passed.
+	; Attraction, Mean Look and Lock-On end when either battler leaves.
 	ld hl, wPlayerSubStatus1
 	res SUBSTATUS_IN_LOVE, [hl]
 	ld hl, wEnemySubStatus1
 	res SUBSTATUS_IN_LOVE, [hl]
-	ld hl, wPlayerSubStatus5
-
+	ld a, BATTLE_VARS_SUBSTATUS5_OPP
+	call GetBattleVarAddr
+	res SUBSTATUS_CANT_RUN, [hl]
+	res SUBSTATUS_LOCK_ON, [hl]
 	ld a, BATTLE_VARS_SUBSTATUS5
 	call GetBattleVarAddr
+	res SUBSTATUS_CANT_RUN, [hl]
+	res SUBSTATUS_LOCK_ON, [hl]
 	res SUBSTATUS_TRANSFORMED, [hl]
 	res SUBSTATUS_ENCORED, [hl]
-	; Bad poison belongs to the individual, not the pass. Entry has already
-	; restored the replacement's own poison history, so clearing the passer's
-	; flag must be followed by restoring that incoming slot again.
+	; Both entrance paths restore the new slot's own toxic and Rage Fist
+	; history after the active flags and counters are cleared here.
 	res SUBSTATUS_TOXIC, [hl]
-	ldh a, [hBattleTurn]
-	and a
-	jr nz, .enemy_toxic
-	farcall ToxicRestorePlayer_Core
-	jr .toxic_done
-.enemy_toxic
-	farcall ToxicRestoreEnemy_Core
-.toxic_done
 
-	; New mon hasn't used a move yet.
-	ld a, BATTLE_VARS_LAST_MOVE
-	call GetBattleVarAddr
-	ld [hl], 0
-
-	; Per-mon state that is NOT passed: Glaive Rush's vulnerability window,
-	; the Rage Fist hit tally, and First Impression's entry-freshness
-	; (mirrors NewBattleMonStatus / NewEnemyMonStatus).
+	; As on a normal switch, the AI starts observing a fresh move history.
 	ldh a, [hBattleTurn]
 	and a
 	jr nz, .enemy_vars
 	xor a
+	ld hl, wPlayerUsedMoves
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	ld [wPlayerTurnsTaken], a
+	ld [wPlayerMinimized], a
 	ld [wPlayerGlaiveRush], a
 	ld [wPlayerRageFistHits], a
 	ld a, 1
@@ -200,15 +191,13 @@ ResetBatonPassStatus:
 	jr .new_vars_done
 .enemy_vars
 	xor a
+	ld [wEnemyTurnsTaken], a
+	ld [wEnemyMinimized], a
 	ld [wEnemyGlaiveRush], a
 	ld [wEnemyRageFistHits], a
 	ld a, 1
 	ld [wEnemyFirstImpressionFresh], a
 .new_vars_done
-	; Entry abilities already restored the incoming mon's own history.
-	; The reset above must discard only the outgoing mon's active tally.
-	farcall LoadUserRageFistHistory_Core
-
 	xor a
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a

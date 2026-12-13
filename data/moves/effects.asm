@@ -1570,8 +1570,8 @@ TripleKick:
 	checkobedience
 	usedmovetext
 	doturn
-	startloop
 	lowersub
+	startloop ; reset the kick counter after Substitute uses the animation byte
 	checkhit
 	critical
 	damagestats

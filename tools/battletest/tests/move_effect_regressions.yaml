@@ -1,0 +1,120 @@
+# Yawn resolves before the late end-of-turn abilities.
+- name: Mint Berry cures Yawn before Bad Dreams can damage the target
+  player: {species: MEW, level: 50, ability: BAD_DREAMS, moves: [YAWN, SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, item: MINT_BERRY, moves: [SPLASH]}
+  rng: forced_low
+  turns: 2
+  move_script: [1, 2]
+  assert: ["enemy.item == 'NO_ITEM'", "enemy.status == 0", "enemy.hp == enemy.start_hp"]
+
+- name: Enemy Bad Dreams also waits for a Yawn target's MiracleBerry
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: MIRACLEBERRY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: BAD_DREAMS, moves: [YAWN]}
+  rng: forced_low
+  turns: 2
+  assert: ["player.item == 'NO_ITEM'", "player.status == 0", "player.hp == player.start_hp"]
+
+- name: Yawn still triggers Bad Dreams when the target stays asleep
+  player: {species: MEW, level: 50, ability: BAD_DREAMS, moves: [YAWN, SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  turns: 2
+  move_script: [1, 2]
+  assert: ["enemy.status & 7", "enemy.start_hp - enemy.hp == enemy.maxhp // 8"]
+
+- name: Baton Pass preserves the new Imposter's transformation and real PP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BATON_PASS]}
+  player2: {species: DITTO, level: 50, ability: IMPOSTER, moves: [TRANSFORM]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  turns: 2
+  move_script: [1, 1]
+  assert:
+    - "player.species == 'SNORLAX' and player.moves[0] == 'SPLASH'"
+    - "player.substatus[4] & 8"
+    - "player.pp[0] == 4"
+    - "wram('wPartyMon2PP') == 10"
+
+- name: Baton Pass keeps boosts and Substitute but drops individual restrictions and move history
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BATON_PASS], stages: {def: 1, eva: 2}, substatus: [IDENTIFIED, SUBSTITUTE]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  # Defense Curl, Torment, Minimize, Mean Look and Lock-On.
+  setup_wram: {wPlayerSubStatus2: 3, wPlayerSubstituteHP: 20, wPlayerMinimized: 1, wPlayerSubStatus5: 160, wEnemySubStatus5: 160}
+  assert:
+    - "player.species == 'SNORLAX'"
+    - "player.stat_levels[1] == 8 and player.stat_levels[6] == 9"
+    - "player.substatus[3] & 16 and wram('wPlayerSubstituteHP') == 20"
+    - "(player.substatus[0] & 8) == 0 and (player.substatus[1] & 3) == 0"
+    - "(player.substatus[4] | enemy.substatus[4]) & 160 == 0"
+    - "wram('wPlayerMinimized') == 0"
+    - "wram('wPlayerTurnsTaken') == 0 and wram('wPlayerUsedMoves') == 0"
+    - "wram('wLastPlayerMove') == 0 and wram('wLastPlayerCounterMove') == 0"
+
+- name: Enemy Baton Pass clears the passer's state without removing the opponent's Torment
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [BATON_PASS], stages: {atk: 2}}
+  enemy2: {species: GYARADOS, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced_low
+  setup_wram: {wPlayerSubStatus2: 2, wEnemySubStatus2: 3, wEnemyMinimized: 1}
+  assert:
+    - "enemy.species == 'GYARADOS' and enemy.stat_levels[0] == 9"
+    - "(enemy.substatus[1] & 3) == 0 and player.substatus[1] & 2"
+    - "wram('wEnemyMinimized') == 0 and wram('wEnemyTurnsTaken') == 0"
+    - "wram('wLastEnemyMove') == 0 and wram('wLastEnemyCounterMove') == 0"
+
+- name: Baton Pass restores the incoming slot's own toxic and Rage Fist history
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BATON_PASS]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], status_byte: 8}
+  enemy: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  setup_wram: {wPlayerToxicSlots: 2, wPlayerRageFistHits: 5, wPlayerRageFistHistory: [5, 2]}
+  assert:
+    - "player.species == 'SNORLAX' and player.substatus[4] & 1"
+    - "wram('wPlayerToxicCount') == 1 and wram('wPlayerRageFistHits') == 2"
+
+# Stamina counts the actual hits without relying on a particular damage roll.
+- name: Beat Up skips an Egg whose underlying party data has HP
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BEAT_UP]}
+  player2: {species: MACHOP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: STAMINA, moves: [SPLASH]}
+  setup_wram: {wPartySpecies: [1, 0xFD]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "enemy.stat_levels[1] == 8"]
+
+- name: Beat Up includes a healthy second party member
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BEAT_UP]}
+  player2: {species: MACHOP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: STAMINA, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "enemy.stat_levels[1] == 9"]
+
+- name: Trainer Beat Up includes both healthy party members
+  player: {species: SNORLAX, level: 100, ability: STAMINA, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BEAT_UP]}
+  enemy2: {species: MACHOP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy_class: FALKNER
+  rng: forced_low
+  assert: ["player.hp < player.start_hp", "player.stat_levels[1] == 9"]
+
+- name: Ghost Curse bypasses Substitute without damaging the doll
+  player: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [CURSE]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemySubstituteHP: 20}
+  rng: forced_low
+  assert:
+    - "player.start_hp - player.hp == player.maxhp // 2"
+    - "enemy.substatus[0] & 2 and wram('wEnemySubstituteHP') == 20"
+    - "enemy.start_hp - enemy.hp == enemy.maxhp // 4"
+
+- name: Magic Guard still prevents Ghost Curse damage behind Substitute
+  player: {species: SNORLAX, level: 50, ability: MAGIC_GUARD, moves: [SPLASH], substatus: [SUBSTITUTE]}
+  enemy: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [CURSE]}
+  setup_wram: {wPlayerSubstituteHP: 20}
+  rng: forced_low
+  assert:
+    - "enemy.start_hp - enemy.hp == enemy.maxhp // 2"
+    - "player.substatus[0] & 2 and wram('wPlayerSubstituteHP') == 20"
+    - "player.hp == player.start_hp"
