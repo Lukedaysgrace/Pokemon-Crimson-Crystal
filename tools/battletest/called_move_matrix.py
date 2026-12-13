@@ -31,7 +31,8 @@ def generate_called_move_tests():
                     test['assert'] += [f"wram('wPlayerPerishCount') == {0 if blocked else 3}",
                                        f"wram('wEnemyPerishCount') == {0 if blocked else 3}"]
                 elif called == 'MEAN_LOOK':
-                    test['assert'].append(f'(enemy.substatus[4] & 128) {"==" if blocked else "!="} 0')
+                    test['assert'].append(f'(player.substatus[4] & 128) {"==" if blocked else "!="} 0')
+                    test['assert'].append('(enemy.substatus[4] & 128) == 0')
                 elif called == 'NIGHTMARE':
                     test['enemy']['status_byte'] = 3
                     test['assert'].append(f'(enemy.substatus[0] & 1) {"==" if blocked else "!="} 0')

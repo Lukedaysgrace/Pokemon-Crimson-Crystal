@@ -87,7 +87,7 @@ FollowerCheckCanRelease:
 	ret
 
 FollowerCheckHealth:
-; 7D:42CA + 13:5C85 - carry (and in-ball state) on zero HP, sleep or freeze,
+; 7D:42CA + 13:5C85 - carry (and in-ball state) on zero HP, sleep,
 ; or an Egg (Eggs taken out of the PC have HP in this hack)
 	ld a, [wFollowerPartyIndex]
 	call FollowerSlotIsEgg
@@ -513,10 +513,9 @@ FollowerValidateSlot::
 	ld [wFollowerState], a
 	jp FollowerRemoveObject
 .ok
-	ld a, [wFollowerState]
-	cp FOLLOWER_IN_BALL + 1
-	ret nc
-	jp FollowerCheckHealth
+	; Continue normally keeps the saved object structs. Remove the sprite
+	; too if the saved walking follower can no longer walk.
+	jp FollowerRecallIfUnhealthy
 
 ; ------------------------------------------------------------------
 ; Party changes (deposit, release, trades, reordering)
@@ -861,8 +860,9 @@ FollowerPlaceAfterLanding:
 	; whiteout (or any warp) the Surf user is still remembered, and the tile
 	; behind the player may be a wall, a counter or an NPC.
 	ld a, [wPlayerStepDirection]
+	cp NUM_DIRECTIONS
+	jr nc, FollowerPlaceBesidePlayer ; STANDING has no tile behind the step
 	xor 1 ; behind the player
-	and %11
 	ld c, a
 	ld b, 0
 	ld hl, wTileDown ; wTileDown, wTileUp, wTileLeft, wTileRight
@@ -1241,10 +1241,15 @@ FollowerFrameUpdate::
 	ld a, [wFollowerPartyIndex]
 	cp FOLLOWER_BALL_GFX
 	ret z
-	call FollowerCheckHover
-	ret nc
 	call FollowerGetObjectStruct
 	ret c
+	; FollowerRefreshAttributes already classified the species. A nonzero
+	; value also covers the frames spent rising away from a water edge.
+	ld hl, OBJECT_FOLLOWER_HOVER
+	add hl, bc
+	ld a, [hl]
+	and a
+	ret z
 ; bob between 0 and 2 pixels on a slow sine wave
 	ldh a, [hVBlankCounter]
 	rrca ; 60fps: half speed
@@ -2027,7 +2032,6 @@ FollowerPendingUpdate::
 	call FollowerRestoreAfterPartyChange
 .update
 	ld a, FOLLOWER_PENDING_LANDING
-	ld [wFollowerPartyIndex], a
 	call FollowerPendingRelease
 	; If the follower is still unable to walk, a later recovery should use
 	; normal placement and leave the earlier Surf user out of the decision.
@@ -2038,6 +2042,7 @@ FollowerPendingUpdate::
 
 FollowerPendingRelease:
 ; 7D:4527 - a = marker; release, then play the matching sound
+	ld [wFollowerPartyIndex], a ; FollowerRelease also uses this for placement
 	push af
 	call FollowerRelease
 	ld a, [wScriptVar]
@@ -2331,11 +2336,8 @@ FollowerSceneCheckMovement::
 	cp movement_return_dig
 	jr z, .skip_param
 	cp movement_slow_step
-	jr c, .none ; turns
-	cp movement_turn_away
-	jr c, .moves ; steps and slides
-	cp movement_slow_jump_step
-	jr c, .none
+	jr c, .none ; turn_head and turn_step stay in place
+	; turn_away, turn_in and turn_waterfall all advance one tile.
 	cp movement_remove_sliding
 	jr nc, .none
 .moves
@@ -2537,6 +2539,7 @@ FollowerGuardRight::
 	cp 1
 	ld a, movement_big_step | UP
 	jr z, .got_vertical
+	ld a, e ; restore dy before checking the tile above the player
 	cp -1
 	ret nz
 	ld a, movement_big_step | DOWN
@@ -2842,6 +2845,15 @@ FollowerHideIfUnderPlayer::
 	ld a, [wScriptVar]
 	and a
 	ret z
+	; A field move can put an already walking follower back under the
+	; player. Re-enable PartyFollowerMovement.HideUnderPlayer until they
+	; separate, just as for a freshly spawned follower.
+	ld hl, OBJECT_INIT_X
+	add hl, bc
+	ld a, [wPlayerStandingMapX]
+	ld [hli], a
+	ld a, [wPlayerStandingMapY]
+	ld [hl], a
 	jp FollowerSetInvisible
 
 FollowerIsUnderPlayer::
@@ -2948,6 +2960,7 @@ FollowerBuildReposition::
 	ld a, TRUE
 	jr .end
 .none
+	call FollowerHideIfUnderPlayer
 	xor a
 .end
 	ld [wScriptVar], a

@@ -135,6 +135,9 @@ FollowerFieldMoveScript::
 	loadmem wFollowerPartyIndex, 2 ; fast: transitions shouldn't keep the player waiting
 	scall FollowerMoveUnderPlayerScript
 	waitsfx
+	; The player may have used the move immediately after a warp, before
+	; the follower had a chance to step out from under them.
+	applymovement FOLLOWER, FollowerMovement_Show
 	readvar VAR_FACING
 	ifequal UP, .up
 	ifequal DOWN, .down
@@ -234,8 +237,6 @@ FollowerArrivalScript::
 	callasm FollowerArrivalOnWarpTile
 	iftrue .done
 	scall FollowerRepositionScript
-	; no free tile to step out to: wait hidden under the player
-	callasm FollowerHideIfUnderPlayer
 .done
 	end
 
