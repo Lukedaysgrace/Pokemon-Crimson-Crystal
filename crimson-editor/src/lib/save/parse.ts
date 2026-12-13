@@ -2,7 +2,7 @@ import type { GameData } from '../gamedata/model';
 import type { SaveModel } from './model';
 import { semantic } from './model';
 import { container } from './container';
-import { selectCopy, wramOffset } from './copies';
+import { hasGameplayRules, selectCopy, wramOffset } from './copies';
 import { be16, be24 } from './bytes';
 import { decode } from './text';
 import { parseMon } from './mon';
@@ -161,7 +161,7 @@ export function parse(input: Uint8Array, data: GameData): SaveModel {
     bag,
     tms: Array.from(b.slice(o('wTMsHMs'), o('wTMsHMsEnd'))),
     dex: { caught: bitArray('wPokedexCaught'), seen: bitArray('wPokedexSeen') },
-    rules: b[o('wGameplayRules')],
+    rules: hasGameplayRules(l) ? b[o('wGameplayRules')] : 0,
     badges: be16(b, o('wJohtoBadges')),
     hardMode: !!(b[o('wStatusFlags2')] & 8),
     flags,

@@ -4,7 +4,7 @@
     "tms": 54,
     "hms": 7,
     "held_items": 70,
-    "acquisition_rows": 1627,
+    "acquisition_rows": 1628,
     "no_sources": [
       "BIG_ROOT",
       "CLEAR_AMULET",
@@ -13607,6 +13607,30 @@
         }
       ],
       "description": "Restores Pok\u00e9mon HP by 100.",
+      "availability": "World sources",
+      "notes": ""
+    },
+    {
+      "const": "MOOMOO_FUDGE",
+      "name": "Moomoo Fudge",
+      "category": "Medicine / training",
+      "sources": [
+        {
+          "location": "Route 39 Farmhouse",
+          "method": "Shop",
+          "details": "Repeatable purchase from the farmer. Cost: \u20bd400.",
+          "source": "maps/Route39Farmhouse.asm",
+          "line": 67
+        },
+        {
+          "location": "Goldenrod City",
+          "method": "Search trash can",
+          "details": "Search the trash can during the morning or day; one-time pickup. Tile (36, 26). Having it wakes the Munchlax that sleeps there at night.",
+          "source": "maps/GoldenrodCity.asm",
+          "line": 247
+        }
+      ],
+      "description": "Restores Pok\u00e9mon HP by 80.",
       "availability": "World sources",
       "notes": ""
     },

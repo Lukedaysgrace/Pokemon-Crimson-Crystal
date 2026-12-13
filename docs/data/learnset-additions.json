@@ -3334,42 +3334,6 @@
       "breeding_fallbacks": {}
     },
     {
-      "species": "CORSOLA_GALARIAN",
-      "name": "Galarian Corsola",
-      "newly_available": [
-        "DOUBLE_TEAM",
-        "EXPLOSION",
-        "FRUSTRATION",
-        "HEAL_BELL",
-        "MUD_SLAP",
-        "PAIN_SPLIT",
-        "ROCK_POLISH",
-        "ROCK_SMASH",
-        "ROLLOUT",
-        "STRENGTH"
-      ],
-      "removed_moves": [
-        "BARRIER",
-        "ENERGY_BALL",
-        "HEADBUTT",
-        "PHANTOMFORCE",
-        "WATERFALL"
-      ],
-      "new_tutor_routes": [
-        "DOUBLE_TEAM",
-        "EXPLOSION",
-        "FRUSTRATION",
-        "HEAL_BELL",
-        "MUD_SLAP",
-        "PAIN_SPLIT",
-        "ROCK_POLISH",
-        "ROCK_SMASH",
-        "ROLLOUT",
-        "STRENGTH"
-      ],
-      "breeding_fallbacks": {}
-    },
-    {
       "species": "MEOWTH_GALARIAN",
       "name": "Galarian Meowth",
       "newly_available": [

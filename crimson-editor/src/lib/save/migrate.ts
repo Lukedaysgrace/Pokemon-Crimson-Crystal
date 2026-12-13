@@ -2,6 +2,7 @@ import type { SaveModel } from './model';
 import { template } from './mon';
 import { write } from './write';
 import { parse } from './parse';
+import { hasGameplayRules } from './copies';
 /** Migrate into a real target save, retaining its map, events and other build-specific state. */
 export function migrate(
   source: SaveModel,
@@ -41,7 +42,10 @@ export function migrate(
     return copy;
   }
   result.player = { ...source.player };
-  result.rules = source.rules;
+  // Builds without rule toggles always use Crimson typing, stats and abilities.
+  result.rules = hasGameplayRules(target.data.layout) ? source.rules : 0;
+  if (source.rules && !result.rules)
+    report.push('Dropped Original typing/stats and abilities-off rules: this build has no toggles.');
   result.hardMode = source.hardMode;
   result.badges = source.badges;
   result.party = source.party.map((m) => copyMon(m, false));

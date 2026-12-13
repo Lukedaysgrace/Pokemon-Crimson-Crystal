@@ -1,5 +1,5 @@
 import type { SaveModel, Diagnostic, Mon } from './model';
-import { wramOffset } from './copies';
+import { hasGameplayRules, wramOffset } from './copies';
 import { le16 } from './bytes';
 import { encode } from './text';
 import { maxPP, stats, expAtLevel } from './mechanics';
@@ -279,7 +279,8 @@ export function validate(m: SaveModel): Diagnostic[] {
   range(m.player.coins, 0, c.MAX_COINS, 'Coins', o('wCoins'));
   range(m.player.id, 0, 65535, 'Player ID', o('wPlayerID'));
   range(m.player.blueCard, 0, 255, 'Blue Card', o('wBlueCardBalance'));
-  range(m.rules, 0, 7, 'Gameplay rules', o('wGameplayRules'));
+  if (hasGameplayRules(l)) range(m.rules, 0, 7, 'Gameplay rules', o('wGameplayRules'));
+  else if (m.rules) add('ERROR', 'This build has no gameplay rule toggles.', 'wGameplayRules', 0);
   range(m.badges, 0, 65535, 'Badges', o('wJohtoBadges'));
   if (!m.data.characters.some((ch) => ch.index === m.player.character))
     add('ERROR', 'Unknown player character.', 'sCrystalData', l.sram.sCrystalData);

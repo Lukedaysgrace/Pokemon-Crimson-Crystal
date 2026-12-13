@@ -9,6 +9,7 @@
   import { template } from '$lib/save/mon';
   import { stats, maxPP } from '$lib/save/mechanics';
   import { migrate } from '$lib/save/migrate';
+  import { hasGameplayRules } from '$lib/save/copies';
   import MonEditor from '$lib/components/MonEditor.svelte';
   import '../style.css';
   type Profile = { id: string; build: string; date: string; layoutHash: string };
@@ -297,11 +298,12 @@
           >{#each profiles as p}<option value={p.id}>{p.id} · {p.date.slice(0, 10)}</option
             >{/each}</select
         ></label
-      ><span class="badge">Game loads: {model.copies.source || 'neither copy'}</span><span
-        class="badge">{model.rules & 1 ? 'Original' : 'Enhanced'} types</span
-      ><span class="badge">{model.rules & 2 ? 'Original' : 'Enhanced'} stats</span><span
-        class="badge">{model.rules & 4 ? 'Abilities off' : 'Abilities on'}</span
-      >{#if model.hardMode}<span class="badge">Hard Mode</span>{/if}<button
+      ><span class="badge">Game loads: {model.copies.source || 'neither copy'}</span
+      >{#if hasGameplayRules(model.data.layout)}<span class="badge"
+          >{model.rules & 1 ? 'Original' : 'Crimson'} types</span
+        ><span class="badge">{model.rules & 2 ? 'Original' : 'Crimson'} stats</span><span
+          class="badge">{model.rules & 4 ? 'Abilities off' : 'Abilities on'}</span
+        >{/if}{#if model.hardMode}<span class="badge">Hard Mode</span>{/if}<button
         class="primary"
         disabled={errors.length > 0 || !model.copies.source}
         onclick={save}>Download save</button
@@ -629,12 +631,14 @@
               >
             </div>{/each}
         </div>
-      {:else if tab === 'Flags'}<h2>Flags & gameplay rules</h2>
-        <p class="muted">
-          Changing gameplay rules changes types, stats and abilities throughout the game.
-        </p>
+      {:else if tab === 'Flags'}<h2>
+          {hasGameplayRules(model.data.layout) ? 'Flags & gameplay rules' : 'Flags & mode'}
+        </h2>
+        {#if hasGameplayRules(model.data.layout)}<p class="muted">
+            Changing gameplay rules changes types, stats and abilities throughout the game.
+          </p>{/if}
         <div class="checks">
-          {#each ['Original types', 'Original stats', 'Disable abilities'] as rule, i}<label
+          {#each hasGameplayRules(model.data.layout) ? ['Original types', 'Original stats', 'Disable abilities'] : [] as rule, i}<label
               ><input
                 type="checkbox"
                 checked={!!(model.rules & (1 << i))}

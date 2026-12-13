@@ -122,8 +122,8 @@ test('website editor exports Phantump, Trevenant, Horn Leech and Harvest in the 
   const download = await pending;
   const bytes = new Uint8Array(readFileSync((await download.path())!));
   const saved = parse(bytes, game);
-  expect(saved.party[0].species).toBe(498);
-  expect(saved.party[0].moves[0]).toBe(440);
+  expect(saved.party[0].species).toBe(game.species.find((entry) => entry.const === 'TREVENANT')!.index);
+  expect(saved.party[0].moves[0]).toBe(horn.index);
   expect((saved.party[0].personality >>> 5) & 3).toBe(3);
   expect(bytes[game.layout.sram.sSaveVersion]).toBe(game.layout.constants.SAVE_FORMAT_VERSION);
   expect(saved.diagnostics.filter((diagnostic) => diagnostic.severity === 'ERROR')).toEqual([]);

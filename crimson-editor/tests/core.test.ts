@@ -157,7 +157,8 @@ describe('save read/write transactions', () => {
   it('round trips Phantump, Trevenant, Horn Leech, ability slots and expanded Dex flags', () => {
     expect(game.layout.constants.SAVE_FORMAT_VERSION).toBeGreaterThanOrEqual(4);
     // Later builds append moves (441 Grass Knot, 442 Heavy Slam); indices never shift.
-    expect(game.moves).toHaveLength(game.layout.constants.NUM_ATTACKS);
+    // Retired move slots stay reserved for older saves but are not offered.
+    expect(game.moves).toHaveLength(game.layout.constants.NUM_ATTACKS - (game.retiredMoves?.length ?? 0));
     expect(game.moves.length).toBeGreaterThanOrEqual(440);
     const horn = game.moves.find((move) => move.const === 'HORN_LEECH')!;
     const reference = JSON.parse(readFileSync(new URL('../../tools/testdata/phantump_trevenant.json', import.meta.url), 'utf8'));
@@ -165,7 +166,7 @@ describe('save read/write transactions', () => {
     for (const constant of ['PHANTUMP', 'TREVENANT']) {
       const species = game.species.find((entry) => entry.const === constant)!;
       if (constant === 'PHANTUMP') expect(species.evolutions).toEqual([
-        expect.objectContaining({ args: [32], target: 498 }),
+        expect.objectContaining({ args: [32], target: game.species.find((s) => s.const === 'TREVENANT')!.index }),
       ]);
       expect(species.levelMoves).toContainEqual({ level: 28, move: horn.index });
       expect(species.abilities.map((id) => game.abilities.find((a) => a.index === id)?.const))
@@ -217,7 +218,8 @@ describe('save read/write transactions', () => {
   });
   it('round trips Jirachi and every October move in party and boxed records', () => {
     const jirachi = game.species.find((s) => s.const === 'JIRACHI')!;
-    expect(jirachi.index).toBe(496);
+    // Removing the retired Nuzleaf and Galarian Corsola slots moved Jirachi from 496 to 494.
+    expect(jirachi.index).toBe(494);
     const additions = game.moves.filter((m) => m.index > 421 && m.index <= 439);
     expect(additions).toHaveLength(18);
     expect(game.moves.find((m) => m.const === 'DOOM_DESIRE')).toMatchObject({ power: 160, accuracy: 100 });
@@ -229,7 +231,7 @@ describe('save read/write transactions', () => {
       mon.species = jirachi.index;
       mon.moves = moves;
       mon.ups = [0, 1, 2, 3];
-      mon.pp = moves.map((id, slot) => id ? maxPP(game.moves[id - 1].pp, mon.ups[slot]) : 0);
+      mon.pp = moves.map((id, slot) => id ? maxPP(game.moves.find((m) => m.index === id)!.pp, mon.ups[slot]) : 0);
       const boxed = template(game, model.player, true, 0);
       boxed.species = jirachi.index;
       boxed.moves = [...moves];
@@ -338,9 +340,10 @@ describe('save read/write transactions', () => {
       mon.egg = !!rand(2);
       mon.hpType = game.types[rand(game.types.length)].index;
       mon.personality = ((1 + rand(3)) << 5) | rand(game.balls.length);
-      mon.moves = Array.from({ length: 4 }, () => 1 + rand(game.moves.length));
+      const picks = Array.from({ length: 4 }, () => game.moves[rand(game.moves.length)]);
+      mon.moves = picks.map((move) => move.index);
       mon.ups = [0, 1, 2, 3];
-      mon.pp = mon.moves.map((n, j) => maxPP(game.moves[n - 1].pp, mon.ups[j]));
+      mon.pp = picks.map((move, j) => maxPP(move.pp, mon.ups[j]));
       const boxed = template(game, m.player, true, 0);
       boxed.species = s.index;
       boxed.moves = [...mon.moves];
@@ -457,7 +460,7 @@ describe('developer tools', () => {
     const result = migrate(source, parse(emptySave(), game));
     const reread = parse(result.bytes, game);
     expect(errors(reread)).toEqual([]);
-    expect(reread.party[0].species).toBe(496);
+    expect(reread.party[0].species).toBe(game.species.find((s) => s.const === 'JIRACHI')!.index);
     expect(reread.party[0].moves).toEqual(source.party[0].moves);
     expect(result.bytes[game.layout.sram.sSaveVersion]).toBe(game.layout.constants.SAVE_FORMAT_VERSION);
   });
@@ -491,12 +494,14 @@ describe('developer tools', () => {
   it('engine badge and gameplay-rule flags persist alongside structured controls', () => {
     const m = parse(fixture(), game),
       badge = game.flags.find((f) => f.symbol === 'wJohtoBadges')!,
-      rule = game.flags.find((f) => f.symbol === 'wGameplayRules')!;
+      rule = game.flags.find((f) => f.symbol === 'wGameplayRules');
     m.flags[badge.const] = true;
-    m.flags[rule.const] = true;
+    if (rule) m.flags[rule.const] = true;
     const read = parse(write(m), game);
     expect(read.flags[badge.const]).toBe(true);
-    expect(read.rules & rule.mask).toBe(rule.mask);
+    if (rule) expect(read.rules & rule.mask).toBe(rule.mask);
+    // Current builds have no rule toggles: typing, stats and abilities are always Crimson.
+    else expect(read.rules).toBe(0);
   });
   it('box moves preserve the record and both snapshot pointer maps', () => {
     const m = parse(fixture(), game),

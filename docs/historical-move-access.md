@@ -18,7 +18,7 @@ Sources: [Team Lumi’s Pokédex](https://luminescent.team/pokedex), [pinned Lum
 
 The project restores 129 level-up entries at their previous levels, 53 machine flags, 28 family egg entries and 4 Blackthorn lessons from before `de9c06cf`. These are deliberate design choices, recorded separately from official and Lumi source evidence.
 
-Crobat regains Poison Jab. Duskull does not regain Shadow Punch; Chandelure, Cursola and Galarian Corsola do not regain Phantom Force; Mankey does not regain Rage Fist; Victreebel and Tangrowth do not regain Wood Hammer; Altaria does not regain Scale Shot. All four Slowbro/Slowking forms retain Slack Off instead of Recover. Normal pre-evolution inheritance and shared family egg lists still apply.
+Crobat regains Poison Jab. Duskull does not regain Shadow Punch; Chandelure and Cursola do not regain Phantom Force; Mankey does not regain Rage Fist; Victreebel and Tangrowth do not regain Wood Hammer; Altaria does not regain Scale Shot. All four Slowbro/Slowking forms retain Slack Off instead of Recover. Normal pre-evolution inheritance and shared family egg lists still apply.
 
 Exact restored routes and the requested and excluded pairs are in `tools/testdata/authored_move_restorations.json`.
 
@@ -1585,16 +1585,6 @@ make test-learnsets BATTLE_TEST_PYTHON=.venv/bin/python
 - **Removed machine flags:** Drain Punch, Iron Head, Rock Tomb.
 - **Added Blackthorn lessons:** Dizzy Punch.
 
-### Galarian Corsola
-
-**Added:** Double Team, Explosion, Frustration, Heal Bell, Mud-Slap, Pain Split, Rock Polish, Rock Smash, Rollout, Strength.
-
-**Removed:** Barrier, Energy Ball, Headbutt, Phantom Force, Waterfall.
-
-- **Removed natural entries:** Phantom Force.
-- **Removed machine flags:** Energy Ball, Headbutt, Waterfall.
-- **Removed family egg entries:** Barrier.
-- **Added Blackthorn lessons:** Double Team, Explosion, Frustration, Heal Bell, Mud-Slap, Pain Split, Rock Polish, Rock Smash, Rollout, Strength.
 
 ### Galarian Meowth
 
