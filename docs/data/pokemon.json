@@ -90591,9 +90591,478 @@
     ]
   },
   {
+    "const": "CURSOLA",
+    "name": "Cursola",
+    "number": 202,
+    "stats": {
+      "HP": 60,
+      "Attack": 60,
+      "Defense": 85,
+      "Speed": 30,
+      "Sp. Atk": 145,
+      "Sp. Def": 130
+    },
+    "types": [
+      "Ghost",
+      "Water"
+    ],
+    "abilities": [
+      "Weak Armor",
+      "Regenerator",
+      "Perish Body"
+    ],
+    "ability_slots": [
+      {
+        "name": "Weak Armor",
+        "slot": 1
+      },
+      {
+        "name": "Regenerator",
+        "slot": 2
+      },
+      {
+        "name": "Perish Body",
+        "slot": 3
+      }
+    ],
+    "learnset": [
+      {
+        "level": 1,
+        "const": "HARDEN",
+        "move": "Harden"
+      },
+      {
+        "level": 1,
+        "const": "PERISH_SONG",
+        "move": "Perish Song"
+      },
+      {
+        "level": 1,
+        "const": "TACKLE",
+        "move": "Tackle"
+      },
+      {
+        "level": 5,
+        "const": "ASTONISH",
+        "move": "Astonish"
+      },
+      {
+        "level": 7,
+        "const": "RECOVER",
+        "move": "Recover"
+      },
+      {
+        "level": 10,
+        "const": "DISABLE",
+        "move": "Disable"
+      },
+      {
+        "level": 13,
+        "const": "ANCIENTPOWER",
+        "move": "Ancient Power"
+      },
+      {
+        "level": 15,
+        "const": "SPITE",
+        "move": "Spite"
+      },
+      {
+        "level": 16,
+        "const": "HEX",
+        "move": "Hex"
+      },
+      {
+        "level": 22,
+        "const": "ROCK_TOMB",
+        "move": "Rock Tomb"
+      },
+      {
+        "level": 25,
+        "const": "CURSE",
+        "move": "Curse"
+      },
+      {
+        "level": 28,
+        "const": "AMNESIA",
+        "move": "Amnesia"
+      },
+      {
+        "level": 30,
+        "const": "CALM_MIND",
+        "move": "Calm Mind"
+      },
+      {
+        "level": 31,
+        "const": "POWER_GEM",
+        "move": "Power Gem"
+      },
+      {
+        "level": 34,
+        "const": "EARTH_POWER",
+        "move": "Earth Power"
+      },
+      {
+        "level": 35,
+        "const": "SHADOW_BALL",
+        "move": "Shadow Ball"
+      },
+      {
+        "level": 37,
+        "const": "ENDURE",
+        "move": "Endure"
+      },
+      {
+        "level": 44,
+        "const": "WHIRLPOOL",
+        "move": "Whirlpool"
+      },
+      {
+        "level": 45,
+        "const": "NIGHT_SHADE",
+        "move": "Night Shade"
+      },
+      {
+        "level": 47,
+        "const": "MIRROR_COAT",
+        "move": "Mirror Coat"
+      },
+      {
+        "level": 51,
+        "const": "FLAIL",
+        "move": "Flail"
+      },
+      {
+        "level": 53,
+        "const": "WILL_O_WISP",
+        "move": "Will-O-Wisp"
+      },
+      {
+        "level": 60,
+        "const": "DESTINY_BOND",
+        "move": "Destiny Bond"
+      }
+    ],
+    "evolutions": [],
+    "egg_moves": [
+      "ROCK_SLIDE",
+      "SAFEGUARD",
+      "SCREECH",
+      "MIST",
+      "AMNESIA",
+      "BARRIER",
+      "BIDE",
+      "CONFUSE_RAY",
+      "CURSE",
+      "HEAD_SMASH",
+      "ICICLE_SPEAR",
+      "LIQUIDATION",
+      "WATER_PULSE"
+    ],
+    "tmhm": [
+      "CURSE",
+      "ROCK_TOMB",
+      "TOXIC",
+      "ROCK_SMASH",
+      "HIDDEN_POWER",
+      "SUNNY_DAY",
+      "BLIZZARD",
+      "HYPER_BEAM",
+      "PROTECT",
+      "RAIN_DANCE",
+      "WILL_O_WISP",
+      "FACADE",
+      "EARTHQUAKE",
+      "RETURN",
+      "DIG",
+      "PSYCHIC_M",
+      "SHADOW_BALL",
+      "MUD_SLAP",
+      "SWAGGER",
+      "SANDSTORM",
+      "REST",
+      "ATTRACT",
+      "POWER_GEM",
+      "SURF",
+      "STRENGTH",
+      "WHIRLPOOL",
+      "ICE_BEAM"
+    ],
+    "info": {
+      "catch_rate": 30,
+      "base_exp": 179,
+      "items": [
+        "NO_ITEM",
+        "NO_ITEM"
+      ],
+      "gender": "25% male, 75% female",
+      "egg_cycles": 20,
+      "growth": "Fast",
+      "egg_groups": [
+        "Water 1",
+        "Water 3"
+      ]
+    },
+    "sprite": "assets/pokemon/cursola.png",
+    "tutor_moves": [
+      "SUBSTITUTE",
+      "SLEEP_TALK",
+      "REFLECT",
+      "LIGHT_SCREEN"
+    ],
+    "blackthorn_tutor_moves": [
+      "BODY_SLAM",
+      "BULLDOZE",
+      "DOUBLE_TEAM",
+      "EXPLOSION",
+      "FRUSTRATION",
+      "GIGA_DRAIN",
+      "HAIL",
+      "HEAL_BELL",
+      "HYDRO_PUMP",
+      "ICICLE_SPEAR",
+      "ICY_WIND",
+      "IRON_DEFENSE",
+      "LEECH_LIFE",
+      "LIQUIDATION",
+      "OMINOUS_WIND",
+      "PAIN_SPLIT",
+      "PIN_MISSILE",
+      "ROCK_BLAST",
+      "ROCK_POLISH",
+      "ROCK_SLIDE",
+      "ROLLOUT",
+      "SAFEGUARD",
+      "SCALD",
+      "SCREECH",
+      "SELFDESTRUCT",
+      "SNORE",
+      "STONE_EDGE"
+    ],
+    "evolves_from": {
+      "const": "CORSOLA",
+      "name": "Corsola",
+      "slug": "corsola",
+      "text": "Level 38"
+    },
+    "original_types": [
+      "Ghost"
+    ],
+    "updated_types": [
+      "Ghost",
+      "Water"
+    ],
+    "updated_stats": {
+      "HP": 60,
+      "Attack": 60,
+      "Defense": 85,
+      "Speed": 30,
+      "Sp. Atk": 145,
+      "Sp. Def": 130
+    },
+    "original_stats": {
+      "HP": 60,
+      "Attack": 95,
+      "Defense": 50,
+      "Speed": 30,
+      "Sp. Atk": 145,
+      "Sp. Def": 130
+    },
+    "original_stats_source": "modern main games",
+    "sprite_size": 56,
+    "back": "assets/pokemon/cursola.back.png",
+    "back_size": 48,
+    "anim": {
+      "sheet": "assets/pokemon/cursola.sheet.png",
+      "size": 56,
+      "frames": 6,
+      "main": [
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          3,
+          12
+        ]
+      ],
+      "idle": [
+        [
+          5,
+          8
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "gap": 18
+    },
+    "tmhm_labeled": [
+      {
+        "tm": "TM03",
+        "const": "CURSE",
+        "move": "Curse"
+      },
+      {
+        "tm": "TM04",
+        "const": "ROCK_TOMB",
+        "move": "Rock Tomb"
+      },
+      {
+        "tm": "TM06",
+        "const": "TOXIC",
+        "move": "Toxic"
+      },
+      {
+        "tm": "TM08",
+        "const": "ROCK_SMASH",
+        "move": "Rock Smash"
+      },
+      {
+        "tm": "TM10",
+        "const": "HIDDEN_POWER",
+        "move": "Hidden Power"
+      },
+      {
+        "tm": "TM11",
+        "const": "SUNNY_DAY",
+        "move": "Sunny Day"
+      },
+      {
+        "tm": "TM14",
+        "const": "BLIZZARD",
+        "move": "Blizzard"
+      },
+      {
+        "tm": "TM15",
+        "const": "HYPER_BEAM",
+        "move": "Hyper Beam"
+      },
+      {
+        "tm": "TM17",
+        "const": "PROTECT",
+        "move": "Protect"
+      },
+      {
+        "tm": "TM18",
+        "const": "RAIN_DANCE",
+        "move": "Rain Dance"
+      },
+      {
+        "tm": "TM20",
+        "const": "WILL_O_WISP",
+        "move": "Will-O-Wisp"
+      },
+      {
+        "tm": "TM21",
+        "const": "FACADE",
+        "move": "Facade"
+      },
+      {
+        "tm": "TM26",
+        "const": "EARTHQUAKE",
+        "move": "Earthquake"
+      },
+      {
+        "tm": "TM27",
+        "const": "RETURN",
+        "move": "Return"
+      },
+      {
+        "tm": "TM28",
+        "const": "DIG",
+        "move": "Dig"
+      },
+      {
+        "tm": "TM29",
+        "const": "PSYCHIC_M",
+        "move": "Psychic"
+      },
+      {
+        "tm": "TM30",
+        "const": "SHADOW_BALL",
+        "move": "Shadow Ball"
+      },
+      {
+        "tm": "TM31",
+        "const": "MUD_SLAP",
+        "move": "Mud-Slap"
+      },
+      {
+        "tm": "TM32",
+        "const": "SWAGGER",
+        "move": "Swagger"
+      },
+      {
+        "tm": "TM37",
+        "const": "SANDSTORM",
+        "move": "Sandstorm"
+      },
+      {
+        "tm": "TM44",
+        "const": "REST",
+        "move": "Rest"
+      },
+      {
+        "tm": "TM45",
+        "const": "ATTRACT",
+        "move": "Attract"
+      },
+      {
+        "tm": "TM53",
+        "const": "POWER_GEM",
+        "move": "Power Gem"
+      },
+      {
+        "tm": "HM03",
+        "const": "SURF",
+        "move": "Surf"
+      },
+      {
+        "tm": "HM04",
+        "const": "STRENGTH",
+        "move": "Strength"
+      },
+      {
+        "tm": "HM06",
+        "const": "WHIRLPOOL",
+        "move": "Whirlpool"
+      },
+      {
+        "tm": "Tutor",
+        "const": "ICE_BEAM",
+        "move": "Ice Beam"
+      }
+    ]
+  },
+  {
     "const": "REMORAID",
     "name": "Remoraid",
-    "number": 202,
+    "number": 203,
     "stats": {
       "HP": 35,
       "Attack": 65,
@@ -90996,7 +91465,7 @@
   {
     "const": "OCTILLERY",
     "name": "Octillery",
-    "number": 203,
+    "number": 204,
     "stats": {
       "HP": 85,
       "Attack": 110,
@@ -91482,7 +91951,7 @@
   {
     "const": "CHINCHOU",
     "name": "Chinchou",
-    "number": 204,
+    "number": 205,
     "stats": {
       "HP": 75,
       "Attack": 38,
@@ -91908,7 +92377,7 @@
   {
     "const": "LANTURN",
     "name": "Lanturn",
-    "number": 205,
+    "number": 206,
     "stats": {
       "HP": 125,
       "Attack": 58,
@@ -92309,7 +92778,7 @@
   {
     "const": "SEEL",
     "name": "Seel",
-    "number": 206,
+    "number": 207,
     "stats": {
       "HP": 65,
       "Attack": 45,
@@ -92710,7 +93179,7 @@
   {
     "const": "DEWGONG",
     "name": "Dewgong",
-    "number": 207,
+    "number": 208,
     "stats": {
       "HP": 110,
       "Attack": 80,
@@ -93166,7 +93635,7 @@
   {
     "const": "LICKITUNG",
     "name": "Lickitung",
-    "number": 208,
+    "number": 209,
     "stats": {
       "HP": 90,
       "Attack": 55,
@@ -93685,7 +94154,7 @@
   {
     "const": "LICKILICKY",
     "name": "Lickilicky",
-    "number": 209,
+    "number": 210,
     "stats": {
       "HP": 110,
       "Attack": 100,
@@ -94239,7 +94708,7 @@
   {
     "const": "TANGELA",
     "name": "Tangela",
-    "number": 210,
+    "number": 211,
     "stats": {
       "HP": 65,
       "Attack": 55,
@@ -94600,7 +95069,7 @@
   {
     "const": "TANGROWTH",
     "name": "Tangrowth",
-    "number": 211,
+    "number": 212,
     "stats": {
       "HP": 100,
       "Attack": 100,
@@ -95059,7 +95528,7 @@
   {
     "const": "EEVEE",
     "name": "Eevee",
-    "number": 212,
+    "number": 213,
     "stats": {
       "HP": 55,
       "Attack": 55,
@@ -95511,7 +95980,7 @@
   {
     "const": "VAPOREON",
     "name": "Vaporeon",
-    "number": 213,
+    "number": 214,
     "stats": {
       "HP": 130,
       "Attack": 65,
@@ -95975,7 +96444,7 @@
   {
     "const": "JOLTEON",
     "name": "Jolteon",
-    "number": 214,
+    "number": 215,
     "stats": {
       "HP": 65,
       "Attack": 65,
@@ -96439,7 +96908,7 @@
   {
     "const": "FLAREON",
     "name": "Flareon",
-    "number": 215,
+    "number": 216,
     "stats": {
       "HP": 110,
       "Attack": 130,
@@ -96891,7 +97360,7 @@
   {
     "const": "ESPEON",
     "name": "Espeon",
-    "number": 216,
+    "number": 217,
     "stats": {
       "HP": 65,
       "Attack": 65,
@@ -97370,7 +97839,7 @@
   {
     "const": "UMBREON",
     "name": "Umbreon",
-    "number": 217,
+    "number": 218,
     "stats": {
       "HP": 95,
       "Attack": 65,
@@ -97841,7 +98310,7 @@
   {
     "const": "GLACEON",
     "name": "Glaceon",
-    "number": 218,
+    "number": 219,
     "stats": {
       "HP": 65,
       "Attack": 60,
@@ -98322,7 +98791,7 @@
   {
     "const": "LEAFEON",
     "name": "Leafeon",
-    "number": 219,
+    "number": 220,
     "stats": {
       "HP": 65,
       "Attack": 110,
@@ -98806,7 +99275,7 @@
   {
     "const": "SYLVEON",
     "name": "Sylveon",
-    "number": 220,
+    "number": 221,
     "stats": {
       "HP": 95,
       "Attack": 65,
@@ -99236,7 +99705,7 @@
   {
     "const": "HORSEA",
     "name": "Horsea",
-    "number": 221,
+    "number": 222,
     "stats": {
       "HP": 30,
       "Attack": 40,
@@ -99655,7 +100124,7 @@
   {
     "const": "SEADRA",
     "name": "Seadra",
-    "number": 222,
+    "number": 223,
     "stats": {
       "HP": 55,
       "Attack": 65,
@@ -100073,7 +100542,7 @@
   {
     "const": "KINGDRA",
     "name": "Kingdra",
-    "number": 223,
+    "number": 224,
     "stats": {
       "HP": 75,
       "Attack": 95,
@@ -100532,7 +101001,7 @@
   {
     "const": "GLIGAR",
     "name": "Gligar",
-    "number": 224,
+    "number": 225,
     "stats": {
       "HP": 65,
       "Attack": 75,
@@ -101076,7 +101545,7 @@
   {
     "const": "GLISCOR",
     "name": "Gliscor",
-    "number": 225,
+    "number": 226,
     "stats": {
       "HP": 75,
       "Attack": 95,
@@ -101604,7 +102073,7 @@
   {
     "const": "DELIBIRD",
     "name": "Delibird",
-    "number": 226,
+    "number": 227,
     "stats": {
       "HP": 60,
       "Attack": 85,
@@ -102083,7 +102552,7 @@
   {
     "const": "SWINUB",
     "name": "Swinub",
-    "number": 227,
+    "number": 228,
     "stats": {
       "HP": 50,
       "Attack": 50,
@@ -102478,7 +102947,7 @@
   {
     "const": "PILOSWINE",
     "name": "Piloswine",
-    "number": 228,
+    "number": 229,
     "stats": {
       "HP": 100,
       "Attack": 100,
@@ -102906,7 +103375,7 @@
   {
     "const": "MAMOSWINE",
     "name": "Mamoswine",
-    "number": 229,
+    "number": 230,
     "stats": {
       "HP": 110,
       "Attack": 130,
@@ -103387,7 +103856,7 @@
   {
     "const": "TEDDIURSA",
     "name": "Teddiursa",
-    "number": 230,
+    "number": 231,
     "stats": {
       "HP": 60,
       "Attack": 80,
@@ -103895,7 +104364,7 @@
   {
     "const": "URSARING",
     "name": "Ursaring",
-    "number": 231,
+    "number": 232,
     "stats": {
       "HP": 90,
       "Attack": 130,
@@ -104471,7 +104940,7 @@
   {
     "const": "URSALUNA",
     "name": "Ursaluna",
-    "number": 232,
+    "number": 233,
     "stats": {
       "HP": 130,
       "Attack": 140,
@@ -105041,7 +105510,7 @@
   {
     "const": "PHANPY",
     "name": "Phanpy",
-    "number": 233,
+    "number": 234,
     "stats": {
       "HP": 90,
       "Attack": 60,
@@ -105448,7 +105917,7 @@
   {
     "const": "DONPHAN",
     "name": "Donphan",
-    "number": 234,
+    "number": 235,
     "stats": {
       "HP": 90,
       "Attack": 120,
@@ -105907,7 +106376,7 @@
   {
     "const": "HIPPOPOTAS",
     "name": "Hippopotas",
-    "number": 235,
+    "number": 236,
     "stats": {
       "HP": 68,
       "Attack": 72,
@@ -106249,7 +106718,7 @@
   {
     "const": "HIPPOWDON",
     "name": "Hippowdon",
-    "number": 236,
+    "number": 237,
     "stats": {
       "HP": 108,
       "Attack": 112,
@@ -106717,7 +107186,7 @@
   {
     "const": "MANTYKE",
     "name": "Mantyke",
-    "number": 237,
+    "number": 238,
     "stats": {
       "HP": 45,
       "Attack": 20,
@@ -107108,7 +107577,7 @@
   {
     "const": "MANTINE",
     "name": "Mantine",
-    "number": 238,
+    "number": 239,
     "stats": {
       "HP": 85,
       "Attack": 40,
@@ -107535,7 +108004,7 @@
   {
     "const": "SKARMORY",
     "name": "Skarmory",
-    "number": 239,
+    "number": 240,
     "stats": {
       "HP": 85,
       "Attack": 90,
@@ -107993,7 +108462,7 @@
   {
     "const": "DODUO",
     "name": "Doduo",
-    "number": 240,
+    "number": 241,
     "stats": {
       "HP": 35,
       "Attack": 85,
@@ -108402,7 +108871,7 @@
   {
     "const": "DODRIO",
     "name": "Dodrio",
-    "number": 241,
+    "number": 242,
     "stats": {
       "HP": 70,
       "Attack": 110,
@@ -108856,7 +109325,7 @@
   {
     "const": "PONYTA",
     "name": "Ponyta",
-    "number": 242,
+    "number": 243,
     "stats": {
       "HP": 50,
       "Attack": 85,
@@ -109239,7 +109708,7 @@
   {
     "const": "RAPIDASH",
     "name": "Rapidash",
-    "number": 243,
+    "number": 244,
     "stats": {
       "HP": 65,
       "Attack": 105,
@@ -109707,7 +110176,7 @@
   {
     "const": "CUBONE",
     "name": "Cubone",
-    "number": 244,
+    "number": 245,
     "stats": {
       "HP": 50,
       "Attack": 50,
@@ -110204,7 +110673,7 @@
   {
     "const": "MAROWAK",
     "name": "Marowak",
-    "number": 245,
+    "number": 246,
     "stats": {
       "HP": 60,
       "Attack": 80,
@@ -110693,7 +111162,7 @@
   {
     "const": "KANGASKHAN",
     "name": "Kangaskhan",
-    "number": 246,
+    "number": 247,
     "stats": {
       "HP": 105,
       "Attack": 95,
@@ -111274,7 +111743,7 @@
   {
     "const": "RHYHORN",
     "name": "Rhyhorn",
-    "number": 247,
+    "number": 248,
     "stats": {
       "HP": 80,
       "Attack": 85,
@@ -111755,7 +112224,7 @@
   {
     "const": "RHYDON",
     "name": "Rhydon",
-    "number": 248,
+    "number": 249,
     "stats": {
       "HP": 105,
       "Attack": 130,
@@ -112457,7 +112926,7 @@
   {
     "const": "RHYPERIOR",
     "name": "Rhyperior",
-    "number": 249,
+    "number": 250,
     "stats": {
       "HP": 115,
       "Attack": 140,
@@ -113090,7 +113559,7 @@
   {
     "const": "MURKROW",
     "name": "Murkrow",
-    "number": 250,
+    "number": 251,
     "stats": {
       "HP": 60,
       "Attack": 85,
@@ -113537,7 +114006,7 @@
   {
     "const": "HONCHKROW",
     "name": "Honchkrow",
-    "number": 251,
+    "number": 252,
     "stats": {
       "HP": 100,
       "Attack": 125,
@@ -113974,7 +114443,7 @@
   {
     "const": "BAGON",
     "name": "Bagon",
-    "number": 252,
+    "number": 253,
     "stats": {
       "HP": 45,
       "Attack": 75,
@@ -114392,7 +114861,7 @@
   {
     "const": "SHELGON",
     "name": "Shelgon",
-    "number": 253,
+    "number": 254,
     "stats": {
       "HP": 65,
       "Attack": 95,
@@ -114821,7 +115290,7 @@
   {
     "const": "SALAMENCE",
     "name": "Salamence",
-    "number": 254,
+    "number": 255,
     "stats": {
       "HP": 95,
       "Attack": 135,
@@ -115360,7 +115829,7 @@
   {
     "const": "AXEW",
     "name": "Axew",
-    "number": 255,
+    "number": 256,
     "stats": {
       "HP": 46,
       "Attack": 87,
@@ -115835,7 +116304,7 @@
   {
     "const": "FRAXURE",
     "name": "Fraxure",
-    "number": 256,
+    "number": 257,
     "stats": {
       "HP": 66,
       "Attack": 117,
@@ -116288,7 +116757,7 @@
   {
     "const": "HAXORUS",
     "name": "Haxorus",
-    "number": 257,
+    "number": 258,
     "stats": {
       "HP": 76,
       "Attack": 147,
@@ -116753,7 +117222,7 @@
   {
     "const": "RALTS",
     "name": "Ralts",
-    "number": 258,
+    "number": 259,
     "stats": {
       "HP": 28,
       "Attack": 25,
@@ -117180,7 +117649,7 @@
   {
     "const": "KIRLIA",
     "name": "Kirlia",
-    "number": 259,
+    "number": 260,
     "stats": {
       "HP": 38,
       "Attack": 35,
@@ -117630,7 +118099,7 @@
   {
     "const": "GARDEVOIR",
     "name": "Gardevoir",
-    "number": 260,
+    "number": 261,
     "stats": {
       "HP": 68,
       "Attack": 40,
@@ -118123,7 +118592,7 @@
   {
     "const": "GALLADE",
     "name": "Gallade",
-    "number": 261,
+    "number": 262,
     "stats": {
       "HP": 68,
       "Attack": 125,
@@ -118708,7 +119177,7 @@
   {
     "const": "RIOLU",
     "name": "Riolu",
-    "number": 262,
+    "number": 263,
     "stats": {
       "HP": 40,
       "Attack": 70,
@@ -119191,7 +119660,7 @@
   {
     "const": "LUCARIO",
     "name": "Lucario",
-    "number": 263,
+    "number": 264,
     "stats": {
       "HP": 70,
       "Attack": 110,
@@ -119802,7 +120271,7 @@
   {
     "const": "MIENFOO",
     "name": "Mienfoo",
-    "number": 264,
+    "number": 265,
     "stats": {
       "HP": 45,
       "Attack": 85,
@@ -120210,7 +120679,7 @@
   {
     "const": "MIENSHAO",
     "name": "Mienshao",
-    "number": 265,
+    "number": 266,
     "stats": {
       "HP": 65,
       "Attack": 125,
@@ -120618,7 +121087,7 @@
   {
     "const": "MISDREAVUS",
     "name": "Misdreavus",
-    "number": 266,
+    "number": 267,
     "stats": {
       "HP": 60,
       "Attack": 60,
@@ -121101,7 +121570,7 @@
   {
     "const": "MISMAGIUS",
     "name": "Mismagius",
-    "number": 267,
+    "number": 268,
     "stats": {
       "HP": 60,
       "Attack": 60,
@@ -121603,7 +122072,7 @@
   {
     "const": "MIMIKYU",
     "name": "Mimikyu",
-    "number": 268,
+    "number": 269,
     "stats": {
       "HP": 55,
       "Attack": 100,
@@ -122000,7 +122469,7 @@
   {
     "const": "PORYGON",
     "name": "Porygon",
-    "number": 269,
+    "number": 270,
     "stats": {
       "HP": 65,
       "Attack": 60,
@@ -122430,7 +122899,7 @@
   {
     "const": "PORYGON2",
     "name": "Porygon2",
-    "number": 270,
+    "number": 271,
     "stats": {
       "HP": 85,
       "Attack": 80,
@@ -122838,7 +123307,7 @@
   {
     "const": "PORYGON_Z",
     "name": "Porygon-Z",
-    "number": 271,
+    "number": 272,
     "stats": {
       "HP": 85,
       "Attack": 76,
@@ -123271,7 +123740,7 @@
   {
     "const": "VENIPEDE",
     "name": "Venipede",
-    "number": 272,
+    "number": 273,
     "stats": {
       "HP": 30,
       "Attack": 45,
@@ -123600,7 +124069,7 @@
   {
     "const": "WHIRLIPEDE",
     "name": "Whirlipede",
-    "number": 273,
+    "number": 274,
     "stats": {
       "HP": 40,
       "Attack": 55,
@@ -123959,7 +124428,7 @@
   {
     "const": "SCOLIPEDE",
     "name": "Scolipede",
-    "number": 274,
+    "number": 275,
     "stats": {
       "HP": 60,
       "Attack": 110,
@@ -124438,7 +124907,7 @@
   {
     "const": "SNEASEL",
     "name": "Sneasel",
-    "number": 275,
+    "number": 276,
     "stats": {
       "HP": 55,
       "Attack": 95,
@@ -124902,7 +125371,7 @@
   {
     "const": "WEAVILE",
     "name": "Weavile",
-    "number": 276,
+    "number": 277,
     "stats": {
       "HP": 70,
       "Attack": 120,
@@ -125388,7 +125857,7 @@
   {
     "const": "LILEEP",
     "name": "Lileep",
-    "number": 277,
+    "number": 278,
     "stats": {
       "HP": 66,
       "Attack": 41,
@@ -125777,7 +126246,7 @@
   {
     "const": "CRADILY",
     "name": "Cradily",
-    "number": 278,
+    "number": 279,
     "stats": {
       "HP": 86,
       "Attack": 81,
@@ -126220,7 +126689,7 @@
   {
     "const": "ANORITH",
     "name": "Anorith",
-    "number": 279,
+    "number": 280,
     "stats": {
       "HP": 45,
       "Attack": 95,
@@ -126632,7 +127101,7 @@
   {
     "const": "ARMALDO",
     "name": "Armaldo",
-    "number": 280,
+    "number": 281,
     "stats": {
       "HP": 75,
       "Attack": 125,
@@ -127132,7 +127601,7 @@
   {
     "const": "CRANIDOS",
     "name": "Cranidos",
-    "number": 281,
+    "number": 282,
     "stats": {
       "HP": 67,
       "Attack": 125,
@@ -127655,7 +128124,7 @@
   {
     "const": "RAMPARDOS",
     "name": "Rampardos",
-    "number": 282,
+    "number": 283,
     "stats": {
       "HP": 97,
       "Attack": 155,
@@ -128221,7 +128690,7 @@
   {
     "const": "SHIELDON",
     "name": "Shieldon",
-    "number": 283,
+    "number": 284,
     "stats": {
       "HP": 30,
       "Attack": 22,
@@ -128664,7 +129133,7 @@
   {
     "const": "BASTIODON",
     "name": "Bastiodon",
-    "number": 284,
+    "number": 285,
     "stats": {
       "HP": 75,
       "Attack": 27,
@@ -129133,7 +129602,7 @@
   {
     "const": "TYRUNT",
     "name": "Tyrunt",
-    "number": 285,
+    "number": 286,
     "stats": {
       "HP": 58,
       "Attack": 89,
@@ -129565,7 +130034,7 @@
   {
     "const": "TYRANTRUM",
     "name": "Tyrantrum",
-    "number": 286,
+    "number": 287,
     "stats": {
       "HP": 82,
       "Attack": 121,
@@ -130039,7 +130508,7 @@
   {
     "const": "AMAURA",
     "name": "Amaura",
-    "number": 287,
+    "number": 288,
     "stats": {
       "HP": 77,
       "Attack": 59,
@@ -130556,7 +131025,7 @@
   {
     "const": "AURORUS",
     "name": "Aurorus",
-    "number": 288,
+    "number": 289,
     "stats": {
       "HP": 123,
       "Attack": 77,
@@ -131098,7 +131567,7 @@
   {
     "const": "GOLETT",
     "name": "Golett",
-    "number": 289,
+    "number": 290,
     "stats": {
       "HP": 59,
       "Attack": 74,
@@ -131565,7 +132034,7 @@
   {
     "const": "GOLURK",
     "name": "Golurk",
-    "number": 290,
+    "number": 291,
     "stats": {
       "HP": 94,
       "Attack": 124,
@@ -132104,7 +132573,7 @@
   {
     "const": "PHANTUMP",
     "name": "Phantump",
-    "number": 291,
+    "number": 292,
     "stats": {
       "HP": 43,
       "Attack": 70,
@@ -132498,7 +132967,7 @@
   {
     "const": "TREVENANT",
     "name": "Trevenant",
-    "number": 292,
+    "number": 293,
     "stats": {
       "HP": 90,
       "Attack": 110,
@@ -132894,7 +133363,7 @@
   {
     "const": "DUSKULL",
     "name": "Duskull",
-    "number": 293,
+    "number": 294,
     "stats": {
       "HP": 20,
       "Attack": 40,
@@ -133285,7 +133754,7 @@
   {
     "const": "DUSCLOPS",
     "name": "Dusclops",
-    "number": 294,
+    "number": 295,
     "stats": {
       "HP": 40,
       "Attack": 70,
@@ -133793,7 +134262,7 @@
   {
     "const": "DUSKNOIR",
     "name": "Dusknoir",
-    "number": 295,
+    "number": 296,
     "stats": {
       "HP": 60,
       "Attack": 100,
@@ -134365,7 +134834,7 @@
   {
     "const": "TIMBURR",
     "name": "Timburr",
-    "number": 296,
+    "number": 297,
     "stats": {
       "HP": 75,
       "Attack": 80,
@@ -134817,7 +135286,7 @@
   {
     "const": "GURDURR",
     "name": "Gurdurr",
-    "number": 297,
+    "number": 298,
     "stats": {
       "HP": 85,
       "Attack": 105,
@@ -135319,7 +135788,7 @@
   {
     "const": "CONKELDURR",
     "name": "Conkeldurr",
-    "number": 298,
+    "number": 299,
     "stats": {
       "HP": 105,
       "Attack": 140,
@@ -135764,7 +136233,7 @@
   {
     "const": "LARVESTA",
     "name": "Larvesta",
-    "number": 299,
+    "number": 300,
     "stats": {
       "HP": 55,
       "Attack": 85,
@@ -136106,7 +136575,7 @@
   {
     "const": "VOLCARONA",
     "name": "Volcarona",
-    "number": 300,
+    "number": 301,
     "stats": {
       "HP": 85,
       "Attack": 60,
@@ -136559,7 +137028,7 @@
   {
     "const": "DEINO",
     "name": "Deino",
-    "number": 301,
+    "number": 302,
     "stats": {
       "HP": 52,
       "Attack": 65,
@@ -136942,7 +137411,7 @@
   {
     "const": "ZWEILOUS",
     "name": "Zweilous",
-    "number": 302,
+    "number": 303,
     "stats": {
       "HP": 72,
       "Attack": 85,
@@ -137337,7 +137806,7 @@
   {
     "const": "HYDREIGON",
     "name": "Hydreigon",
-    "number": 303,
+    "number": 304,
     "stats": {
       "HP": 92,
       "Attack": 105,
@@ -137838,7 +138307,7 @@
   {
     "const": "DREEPY",
     "name": "Dreepy",
-    "number": 304,
+    "number": 305,
     "stats": {
       "HP": 28,
       "Attack": 60,
@@ -138095,7 +138564,7 @@
   {
     "const": "DRAKLOAK",
     "name": "Drakloak",
-    "number": 305,
+    "number": 306,
     "stats": {
       "HP": 68,
       "Attack": 80,
@@ -138519,7 +138988,7 @@
   {
     "const": "DRAGAPULT",
     "name": "Dragapult",
-    "number": 306,
+    "number": 307,
     "stats": {
       "HP": 88,
       "Attack": 120,
@@ -138957,7 +139426,7 @@
   {
     "const": "IMPIDIMP",
     "name": "Impidimp",
-    "number": 307,
+    "number": 308,
     "stats": {
       "HP": 45,
       "Attack": 55,
@@ -139322,7 +139791,7 @@
   {
     "const": "MORGREM",
     "name": "Morgrem",
-    "number": 308,
+    "number": 309,
     "stats": {
       "HP": 65,
       "Attack": 75,
@@ -139663,7 +140132,7 @@
   {
     "const": "GRIMMSNARL",
     "name": "Grimmsnarl",
-    "number": 309,
+    "number": 310,
     "stats": {
       "HP": 95,
       "Attack": 120,
@@ -140048,7 +140517,7 @@
   {
     "const": "TINKATINK",
     "name": "Tinkatink",
-    "number": 310,
+    "number": 311,
     "stats": {
       "HP": 50,
       "Attack": 45,
@@ -140393,7 +140862,7 @@
   {
     "const": "TINKATUFF",
     "name": "Tinkatuff",
-    "number": 311,
+    "number": 312,
     "stats": {
       "HP": 65,
       "Attack": 55,
@@ -140744,7 +141213,7 @@
   {
     "const": "TINKATON",
     "name": "Tinkaton",
-    "number": 312,
+    "number": 313,
     "stats": {
       "HP": 85,
       "Attack": 75,
@@ -141090,7 +141559,7 @@
   {
     "const": "FRIGIBAX",
     "name": "Frigibax",
-    "number": 313,
+    "number": 314,
     "stats": {
       "HP": 65,
       "Attack": 75,
@@ -141442,7 +141911,7 @@
   {
     "const": "ARCTIBAX",
     "name": "Arctibax",
-    "number": 314,
+    "number": 315,
     "stats": {
       "HP": 90,
       "Attack": 95,
@@ -141773,7 +142242,7 @@
   {
     "const": "BAXCALIBUR",
     "name": "Baxcalibur",
-    "number": 315,
+    "number": 316,
     "stats": {
       "HP": 115,
       "Attack": 145,
@@ -142146,7 +142615,7 @@
   {
     "const": "CHARCADET",
     "name": "Charcadet",
-    "number": 316,
+    "number": 317,
     "stats": {
       "HP": 40,
       "Attack": 50,
@@ -142454,7 +142923,7 @@
   {
     "const": "ARMAROUGE",
     "name": "Armarouge",
-    "number": 317,
+    "number": 318,
     "stats": {
       "HP": 85,
       "Attack": 60,
@@ -142841,7 +143310,7 @@
   {
     "const": "CERULEDGE",
     "name": "Ceruledge",
-    "number": 318,
+    "number": 319,
     "stats": {
       "HP": 75,
       "Attack": 125,
@@ -143329,7 +143798,7 @@
   {
     "const": "ROOKIDEE",
     "name": "Rookidee",
-    "number": 319,
+    "number": 320,
     "stats": {
       "HP": 38,
       "Attack": 47,
@@ -143692,7 +144161,7 @@
   {
     "const": "CORVISQUIRE",
     "name": "Corvisquire",
-    "number": 320,
+    "number": 321,
     "stats": {
       "HP": 68,
       "Attack": 67,
@@ -144077,7 +144546,7 @@
   {
     "const": "CORVIKNIGHT",
     "name": "Corviknight",
-    "number": 321,
+    "number": 322,
     "stats": {
       "HP": 98,
       "Attack": 87,
@@ -144513,7 +144982,7 @@
   {
     "const": "HOUNDOUR",
     "name": "Houndour",
-    "number": 322,
+    "number": 323,
     "stats": {
       "HP": 45,
       "Attack": 60,
@@ -144988,7 +145457,7 @@
   {
     "const": "HOUNDOOM",
     "name": "Houndoom",
-    "number": 323,
+    "number": 324,
     "stats": {
       "HP": 75,
       "Attack": 100,
@@ -145486,7 +145955,7 @@
   {
     "const": "SLUGMA",
     "name": "Slugma",
-    "number": 324,
+    "number": 325,
     "stats": {
       "HP": 50,
       "Attack": 50,
@@ -145875,7 +146344,7 @@
   {
     "const": "MAGCARGO",
     "name": "Magcargo",
-    "number": 325,
+    "number": 326,
     "stats": {
       "HP": 75,
       "Attack": 50,
@@ -146309,7 +146778,7 @@
   {
     "const": "HAPPINY",
     "name": "Happiny",
-    "number": 326,
+    "number": 327,
     "stats": {
       "HP": 100,
       "Attack": 5,
@@ -146685,7 +147154,7 @@
   {
     "const": "CHANSEY",
     "name": "Chansey",
-    "number": 327,
+    "number": 328,
     "stats": {
       "HP": 250,
       "Attack": 5,
@@ -147215,7 +147684,7 @@
   {
     "const": "BLISSEY",
     "name": "Blissey",
-    "number": 328,
+    "number": 329,
     "stats": {
       "HP": 255,
       "Attack": 10,
@@ -147728,7 +148197,7 @@
   {
     "const": "LAPRAS",
     "name": "Lapras",
-    "number": 329,
+    "number": 330,
     "stats": {
       "HP": 130,
       "Attack": 85,
@@ -148220,7 +148689,7 @@
   {
     "const": "OMANYTE",
     "name": "Omanyte",
-    "number": 330,
+    "number": 331,
     "stats": {
       "HP": 35,
       "Attack": 40,
@@ -148642,7 +149111,7 @@
   {
     "const": "OMASTAR",
     "name": "Omastar",
-    "number": 331,
+    "number": 332,
     "stats": {
       "HP": 70,
       "Attack": 60,
@@ -149085,7 +149554,7 @@
   {
     "const": "KABUTO",
     "name": "Kabuto",
-    "number": 332,
+    "number": 333,
     "stats": {
       "HP": 30,
       "Attack": 80,
@@ -149524,7 +149993,7 @@
   {
     "const": "KABUTOPS",
     "name": "Kabutops",
-    "number": 333,
+    "number": 334,
     "stats": {
       "HP": 60,
       "Attack": 115,
@@ -150016,7 +150485,7 @@
   {
     "const": "AERODACTYL",
     "name": "Aerodactyl",
-    "number": 334,
+    "number": 335,
     "stats": {
       "HP": 80,
       "Attack": 105,
@@ -150540,7 +151009,7 @@
   {
     "const": "MUNCHLAX",
     "name": "Munchlax",
-    "number": 335,
+    "number": 336,
     "stats": {
       "HP": 135,
       "Attack": 85,
@@ -151045,7 +151514,7 @@
   {
     "const": "SNORLAX",
     "name": "Snorlax",
-    "number": 336,
+    "number": 337,
     "stats": {
       "HP": 160,
       "Attack": 110,
@@ -151613,7 +152082,7 @@
   {
     "const": "BULBASAUR",
     "name": "Bulbasaur",
-    "number": 337,
+    "number": 338,
     "stats": {
       "HP": 45,
       "Attack": 49,
@@ -152047,7 +152516,7 @@
       "normal": {
         "const": "BULBASAUR",
         "name": "Bulbasaur",
-        "number": 337,
+        "number": 338,
         "stats": {
           "HP": 45,
           "Attack": 49,
@@ -152481,7 +152950,7 @@
       "clone": {
         "const": "BULBASAUR_CLONE",
         "name": "Bulbasaur",
-        "number": 369,
+        "number": 370,
         "stats": {
           "HP": 45,
           "Attack": 49,
@@ -152917,7 +153386,7 @@
   {
     "const": "IVYSAUR",
     "name": "Ivysaur",
-    "number": 338,
+    "number": 339,
     "stats": {
       "HP": 60,
       "Attack": 62,
@@ -153361,7 +153830,7 @@
       "normal": {
         "const": "IVYSAUR",
         "name": "Ivysaur",
-        "number": 338,
+        "number": 339,
         "stats": {
           "HP": 60,
           "Attack": 62,
@@ -153805,7 +154274,7 @@
       "clone": {
         "const": "IVYSAUR_CLONE",
         "name": "Ivysaur",
-        "number": 370,
+        "number": 371,
         "stats": {
           "HP": 60,
           "Attack": 62,
@@ -154243,7 +154712,7 @@
   {
     "const": "VENUSAUR",
     "name": "Venusaur",
-    "number": 339,
+    "number": 340,
     "stats": {
       "HP": 80,
       "Attack": 82,
@@ -154729,7 +155198,7 @@
       "normal": {
         "const": "VENUSAUR",
         "name": "Venusaur",
-        "number": 339,
+        "number": 340,
         "stats": {
           "HP": 80,
           "Attack": 82,
@@ -155216,7 +155685,7 @@
       "clone": {
         "const": "VENUSAUR_CLONE",
         "name": "Venusaur",
-        "number": 371,
+        "number": 372,
         "stats": {
           "HP": 80,
           "Attack": 82,
@@ -155704,7 +156173,7 @@
   {
     "const": "CHARMANDER",
     "name": "Charmander",
-    "number": 340,
+    "number": 341,
     "stats": {
       "HP": 39,
       "Attack": 52,
@@ -156198,7 +156667,7 @@
       "normal": {
         "const": "CHARMANDER",
         "name": "Charmander",
-        "number": 340,
+        "number": 341,
         "stats": {
           "HP": 39,
           "Attack": 52,
@@ -156692,7 +157161,7 @@
       "clone": {
         "const": "CHARMANDER_CLONE",
         "name": "Charmander",
-        "number": 363,
+        "number": 364,
         "stats": {
           "HP": 39,
           "Attack": 52,
@@ -157236,7 +157705,7 @@
   {
     "const": "CHARMELEON",
     "name": "Charmeleon",
-    "number": 341,
+    "number": 342,
     "stats": {
       "HP": 58,
       "Attack": 64,
@@ -157743,7 +158212,7 @@
       "normal": {
         "const": "CHARMELEON",
         "name": "Charmeleon",
-        "number": 341,
+        "number": 342,
         "stats": {
           "HP": 58,
           "Attack": 64,
@@ -158250,7 +158719,7 @@
       "clone": {
         "const": "CHARMELEON_CLONE",
         "name": "Charmeleon",
-        "number": 364,
+        "number": 365,
         "stats": {
           "HP": 58,
           "Attack": 64,
@@ -158811,7 +159280,7 @@
   {
     "const": "CHARIZARD",
     "name": "Charizard",
-    "number": 342,
+    "number": 343,
     "stats": {
       "HP": 78,
       "Attack": 84,
@@ -159407,7 +159876,7 @@
       "normal": {
         "const": "CHARIZARD",
         "name": "Charizard",
-        "number": 342,
+        "number": 343,
         "stats": {
           "HP": 78,
           "Attack": 84,
@@ -160004,7 +160473,7 @@
       "clone": {
         "const": "CHARIZARD_CLONE",
         "name": "Charizard",
-        "number": 365,
+        "number": 366,
         "stats": {
           "HP": 78,
           "Attack": 84,
@@ -160586,7 +161055,7 @@
   {
     "const": "SQUIRTLE",
     "name": "Squirtle",
-    "number": 343,
+    "number": 344,
     "stats": {
       "HP": 44,
       "Attack": 48,
@@ -161043,7 +161512,7 @@
       "normal": {
         "const": "SQUIRTLE",
         "name": "Squirtle",
-        "number": 343,
+        "number": 344,
         "stats": {
           "HP": 44,
           "Attack": 48,
@@ -161500,7 +161969,7 @@
       "clone": {
         "const": "SQUIRTLE_CLONE",
         "name": "Squirtle",
-        "number": 366,
+        "number": 367,
         "stats": {
           "HP": 44,
           "Attack": 48,
@@ -162039,7 +162508,7 @@
   {
     "const": "WARTORTLE",
     "name": "Wartortle",
-    "number": 344,
+    "number": 345,
     "stats": {
       "HP": 59,
       "Attack": 63,
@@ -162501,7 +162970,7 @@
       "normal": {
         "const": "WARTORTLE",
         "name": "Wartortle",
-        "number": 344,
+        "number": 345,
         "stats": {
           "HP": 59,
           "Attack": 63,
@@ -162963,7 +163432,7 @@
       "clone": {
         "const": "WARTORTLE_CLONE",
         "name": "Wartortle",
-        "number": 367,
+        "number": 368,
         "stats": {
           "HP": 59,
           "Attack": 63,
@@ -163427,7 +163896,7 @@
   {
     "const": "BLASTOISE",
     "name": "Blastoise",
-    "number": 345,
+    "number": 346,
     "stats": {
       "HP": 79,
       "Attack": 83,
@@ -163925,7 +164394,7 @@
       "normal": {
         "const": "BLASTOISE",
         "name": "Blastoise",
-        "number": 345,
+        "number": 346,
         "stats": {
           "HP": 79,
           "Attack": 83,
@@ -164424,7 +164893,7 @@
       "clone": {
         "const": "BLASTOISE_CLONE",
         "name": "Blastoise",
-        "number": 368,
+        "number": 369,
         "stats": {
           "HP": 79,
           "Attack": 83,
@@ -164924,7 +165393,7 @@
   {
     "const": "ARTICUNO",
     "name": "Articuno",
-    "number": 346,
+    "number": 347,
     "stats": {
       "HP": 90,
       "Attack": 75,
@@ -165360,7 +165829,7 @@
   {
     "const": "ZAPDOS",
     "name": "Zapdos",
-    "number": 347,
+    "number": 348,
     "stats": {
       "HP": 90,
       "Attack": 90,
@@ -165783,7 +166252,7 @@
   {
     "const": "MOLTRES",
     "name": "Moltres",
-    "number": 348,
+    "number": 349,
     "stats": {
       "HP": 90,
       "Attack": 100,
@@ -166313,7 +166782,7 @@
   {
     "const": "RAIKOU",
     "name": "Raikou",
-    "number": 349,
+    "number": 350,
     "stats": {
       "HP": 90,
       "Attack": 85,
@@ -166767,7 +167236,7 @@
   {
     "const": "ENTEI",
     "name": "Entei",
-    "number": 350,
+    "number": 351,
     "stats": {
       "HP": 115,
       "Attack": 115,
@@ -167216,7 +167685,7 @@
   {
     "const": "SUICUNE",
     "name": "Suicune",
-    "number": 351,
+    "number": 352,
     "stats": {
       "HP": 100,
       "Attack": 75,
@@ -167682,7 +168151,7 @@
   {
     "const": "DRATINI",
     "name": "Dratini",
-    "number": 352,
+    "number": 353,
     "stats": {
       "HP": 41,
       "Attack": 64,
@@ -168133,7 +168602,7 @@
   {
     "const": "DRAGONAIR",
     "name": "Dragonair",
-    "number": 353,
+    "number": 354,
     "stats": {
       "HP": 61,
       "Attack": 84,
@@ -168625,7 +169094,7 @@
   {
     "const": "DRAGONITE",
     "name": "Dragonite",
-    "number": 354,
+    "number": 355,
     "stats": {
       "HP": 91,
       "Attack": 134,
@@ -169295,7 +169764,7 @@
   {
     "const": "LARVITAR",
     "name": "Larvitar",
-    "number": 355,
+    "number": 356,
     "stats": {
       "HP": 50,
       "Attack": 64,
@@ -169706,7 +170175,7 @@
   {
     "const": "PUPITAR",
     "name": "Pupitar",
-    "number": 356,
+    "number": 357,
     "stats": {
       "HP": 70,
       "Attack": 84,
@@ -170143,7 +170612,7 @@
   {
     "const": "TYRANITAR",
     "name": "Tyranitar",
-    "number": 357,
+    "number": 358,
     "stats": {
       "HP": 100,
       "Attack": 134,
@@ -170751,7 +171220,7 @@
   {
     "const": "LUGIA",
     "name": "Lugia",
-    "number": 358,
+    "number": 359,
     "stats": {
       "HP": 106,
       "Attack": 90,
@@ -171282,7 +171751,7 @@
   {
     "const": "HO_OH",
     "name": "Ho-Oh",
-    "number": 359,
+    "number": 360,
     "stats": {
       "HP": 106,
       "Attack": 130,
@@ -171817,7 +172286,7 @@
   {
     "const": "MEWTWO",
     "name": "Mewtwo",
-    "number": 360,
+    "number": 361,
     "stats": {
       "HP": 106,
       "Attack": 110,
@@ -172460,7 +172929,7 @@
   {
     "const": "MEW",
     "name": "Mew",
-    "number": 361,
+    "number": 362,
     "stats": {
       "HP": 100,
       "Attack": 100,
@@ -173313,7 +173782,7 @@
   {
     "const": "CELEBI",
     "name": "Celebi",
-    "number": 362,
+    "number": 363,
     "stats": {
       "HP": 100,
       "Attack": 100,
@@ -173781,7 +174250,7 @@
   {
     "const": "SNOVER",
     "name": "Snover",
-    "number": 372,
+    "number": 373,
     "stats": {
       "HP": 60,
       "Attack": 62,
@@ -174166,7 +174635,7 @@
   {
     "const": "ABOMASNOW",
     "name": "Abomasnow",
-    "number": 373,
+    "number": 374,
     "stats": {
       "HP": 90,
       "Attack": 92,
@@ -174589,7 +175058,7 @@
   {
     "const": "SWABLU",
     "name": "Swablu",
-    "number": 374,
+    "number": 375,
     "stats": {
       "HP": 45,
       "Attack": 60,
@@ -175005,7 +175474,7 @@
   {
     "const": "ALTARIA",
     "name": "Altaria",
-    "number": 375,
+    "number": 376,
     "stats": {
       "HP": 75,
       "Attack": 90,
@@ -175494,7 +175963,7 @@
   {
     "const": "APPLIN",
     "name": "Applin",
-    "number": 376,
+    "number": 377,
     "stats": {
       "HP": 40,
       "Attack": 40,
@@ -175702,7 +176171,7 @@
   {
     "const": "DIPPLIN",
     "name": "Dipplin",
-    "number": 377,
+    "number": 378,
     "stats": {
       "HP": 80,
       "Attack": 80,
@@ -176062,7 +176531,7 @@
   {
     "const": "APPLETUN",
     "name": "Appletun",
-    "number": 378,
+    "number": 379,
     "stats": {
       "HP": 110,
       "Attack": 85,
@@ -176491,7 +176960,7 @@
   {
     "const": "FLAPPLE",
     "name": "Flapple",
-    "number": 379,
+    "number": 380,
     "stats": {
       "HP": 70,
       "Attack": 135,
@@ -176878,7 +177347,7 @@
   {
     "const": "HYDRAPPLE",
     "name": "Hydrapple",
-    "number": 380,
+    "number": 381,
     "stats": {
       "HP": 106,
       "Attack": 70,
@@ -177269,7 +177738,7 @@
   {
     "const": "DURALUDON",
     "name": "Duraludon",
-    "number": 381,
+    "number": 382,
     "stats": {
       "HP": 70,
       "Attack": 95,
@@ -177639,7 +178108,7 @@
   {
     "const": "ARCHALUDON",
     "name": "Archaludon",
-    "number": 382,
+    "number": 383,
     "stats": {
       "HP": 90,
       "Attack": 105,
@@ -178013,7 +178482,7 @@
   {
     "const": "SHROOMISH",
     "name": "Shroomish",
-    "number": 383,
+    "number": 384,
     "stats": {
       "HP": 60,
       "Attack": 40,
@@ -178365,7 +178834,7 @@
   {
     "const": "BRELOOM",
     "name": "Breloom",
-    "number": 384,
+    "number": 385,
     "stats": {
       "HP": 60,
       "Attack": 130,
@@ -178845,7 +179314,7 @@
   {
     "const": "BUNEARY",
     "name": "Buneary",
-    "number": 385,
+    "number": 386,
     "stats": {
       "HP": 55,
       "Attack": 66,
@@ -179266,7 +179735,7 @@
   {
     "const": "LOPUNNY",
     "name": "Lopunny",
-    "number": 386,
+    "number": 387,
     "stats": {
       "HP": 65,
       "Attack": 106,
@@ -179788,7 +180257,7 @@
   {
     "const": "NUMEL",
     "name": "Numel",
-    "number": 387,
+    "number": 388,
     "stats": {
       "HP": 60,
       "Attack": 60,
@@ -180237,7 +180706,7 @@
   {
     "const": "CAMERUPT",
     "name": "Camerupt",
-    "number": 388,
+    "number": 389,
     "stats": {
       "HP": 90,
       "Attack": 100,
@@ -180705,7 +181174,7 @@
   {
     "const": "SIZZLIPEDE",
     "name": "Sizzlipede",
-    "number": 389,
+    "number": 390,
     "stats": {
       "HP": 50,
       "Attack": 65,
@@ -181010,7 +181479,7 @@
   {
     "const": "CENTISKORCH",
     "name": "Centiskorch",
-    "number": 390,
+    "number": 391,
     "stats": {
       "HP": 100,
       "Attack": 115,
@@ -181377,7 +181846,7 @@
   {
     "const": "GRUBBIN",
     "name": "Grubbin",
-    "number": 391,
+    "number": 392,
     "stats": {
       "HP": 47,
       "Attack": 62,
@@ -181697,7 +182166,7 @@
   {
     "const": "CHARJABUG",
     "name": "Charjabug",
-    "number": 392,
+    "number": 393,
     "stats": {
       "HP": 57,
       "Attack": 82,
@@ -182051,7 +182520,7 @@
   {
     "const": "VIKAVOLT",
     "name": "Vikavolt",
-    "number": 393,
+    "number": 394,
     "stats": {
       "HP": 77,
       "Attack": 70,
@@ -182482,7 +182951,7 @@
   {
     "const": "CROAGUNK",
     "name": "Croagunk",
-    "number": 394,
+    "number": 395,
     "stats": {
       "HP": 48,
       "Attack": 61,
@@ -182952,7 +183421,7 @@
   {
     "const": "TOXICROAK",
     "name": "Toxicroak",
-    "number": 395,
+    "number": 396,
     "stats": {
       "HP": 83,
       "Attack": 106,
@@ -183465,7 +183934,7 @@
   {
     "const": "DRIFLOON",
     "name": "Drifloon",
-    "number": 396,
+    "number": 397,
     "stats": {
       "HP": 90,
       "Attack": 50,
@@ -183914,7 +184383,7 @@
   {
     "const": "DRIFBLIM",
     "name": "Drifblim",
-    "number": 397,
+    "number": 398,
     "stats": {
       "HP": 150,
       "Attack": 80,
@@ -184364,7 +184833,7 @@
   {
     "const": "DRILBUR",
     "name": "Drilbur",
-    "number": 398,
+    "number": 399,
     "stats": {
       "HP": 60,
       "Attack": 85,
@@ -184761,7 +185230,7 @@
   {
     "const": "EXCADRILL",
     "name": "Excadrill",
-    "number": 399,
+    "number": 400,
     "stats": {
       "HP": 110,
       "Attack": 135,
@@ -185202,7 +185671,7 @@
   {
     "const": "KOTORA",
     "name": "Kotora",
-    "number": 400,
+    "number": 401,
     "stats": {
       "HP": 80,
       "Attack": 55,
@@ -185667,7 +186136,7 @@
   {
     "const": "RAITORA",
     "name": "Raitora",
-    "number": 401,
+    "number": 402,
     "stats": {
       "HP": 85,
       "Attack": 75,
@@ -186118,7 +186587,7 @@
   {
     "const": "KAMITORA",
     "name": "Kamitora",
-    "number": 402,
+    "number": 403,
     "stats": {
       "HP": 110,
       "Attack": 90,
@@ -186608,7 +187077,7 @@
   {
     "const": "FLETCHLING",
     "name": "Fletchling",
-    "number": 403,
+    "number": 404,
     "stats": {
       "HP": 45,
       "Attack": 50,
@@ -187022,7 +187491,7 @@
   {
     "const": "FLETCHINDER",
     "name": "Fletchinder",
-    "number": 404,
+    "number": 405,
     "stats": {
       "HP": 62,
       "Attack": 73,
@@ -187492,7 +187961,7 @@
   {
     "const": "TALONFLAME",
     "name": "Talonflame",
-    "number": 405,
+    "number": 406,
     "stats": {
       "HP": 78,
       "Attack": 81,
@@ -187922,7 +188391,7 @@
   {
     "const": "TRAPINCH",
     "name": "Trapinch",
-    "number": 406,
+    "number": 407,
     "stats": {
       "HP": 55,
       "Attack": 100,
@@ -188307,7 +188776,7 @@
   {
     "const": "VIBRAVA",
     "name": "Vibrava",
-    "number": 407,
+    "number": 408,
     "stats": {
       "HP": 60,
       "Attack": 85,
@@ -188817,7 +189286,7 @@
   {
     "const": "FLYGON",
     "name": "Flygon",
-    "number": 408,
+    "number": 409,
     "stats": {
       "HP": 80,
       "Attack": 115,
@@ -189391,7 +189860,7 @@
   {
     "const": "SNORUNT",
     "name": "Snorunt",
-    "number": 409,
+    "number": 410,
     "stats": {
       "HP": 50,
       "Attack": 50,
@@ -189771,7 +190240,7 @@
   {
     "const": "FROSLASS",
     "name": "Froslass",
-    "number": 410,
+    "number": 411,
     "stats": {
       "HP": 70,
       "Attack": 70,
@@ -190260,7 +190729,7 @@
   {
     "const": "WIMPOD",
     "name": "Wimpod",
-    "number": 411,
+    "number": 412,
     "stats": {
       "HP": 25,
       "Attack": 35,
@@ -190546,7 +191015,7 @@
   {
     "const": "GOLISOPOD",
     "name": "Golisopod",
-    "number": 412,
+    "number": 413,
     "stats": {
       "HP": 75,
       "Attack": 125,
@@ -191006,7 +191475,7 @@
   {
     "const": "ZORUA",
     "name": "Hisuian Zorua",
-    "number": 413,
+    "number": 414,
     "stats": {
       "HP": 35,
       "Attack": 60,
@@ -191372,7 +191841,7 @@
   {
     "const": "ZOROARK",
     "name": "Hisuian Zoroark",
-    "number": 414,
+    "number": 415,
     "stats": {
       "HP": 55,
       "Attack": 100,
@@ -191692,7 +192161,7 @@
   {
     "const": "PAWNIARD",
     "name": "Pawniard",
-    "number": 415,
+    "number": 416,
     "stats": {
       "HP": 45,
       "Attack": 85,
@@ -192116,7 +192585,7 @@
   {
     "const": "BISHARP",
     "name": "Bisharp",
-    "number": 416,
+    "number": 417,
     "stats": {
       "HP": 65,
       "Attack": 125,
@@ -192535,7 +193004,7 @@
   {
     "const": "KINGAMBIT",
     "name": "Kingambit",
-    "number": 417,
+    "number": 418,
     "stats": {
       "HP": 100,
       "Attack": 135,
@@ -192999,7 +193468,7 @@
   {
     "const": "WOLFAN",
     "name": "Wolfan",
-    "number": 418,
+    "number": 419,
     "stats": {
       "HP": 55,
       "Attack": 70,
@@ -193276,7 +193745,7 @@
   {
     "const": "WARWOLF",
     "name": "Warwolf",
-    "number": 419,
+    "number": 420,
     "stats": {
       "HP": 80,
       "Attack": 115,
@@ -193677,7 +194146,7 @@
   {
     "const": "SCRAGGY",
     "name": "Scraggy",
-    "number": 420,
+    "number": 421,
     "stats": {
       "HP": 50,
       "Attack": 75,
@@ -194160,7 +194629,7 @@
   {
     "const": "SCRAFTY",
     "name": "Scrafty",
-    "number": 421,
+    "number": 422,
     "stats": {
       "HP": 77,
       "Attack": 90,
@@ -194661,7 +195130,7 @@
   {
     "const": "HONEDGE",
     "name": "Honedge",
-    "number": 422,
+    "number": 423,
     "stats": {
       "HP": 45,
       "Attack": 80,
@@ -194984,7 +195453,7 @@
   {
     "const": "DOUBLADE",
     "name": "Doublade",
-    "number": 423,
+    "number": 424,
     "stats": {
       "HP": 59,
       "Attack": 110,
@@ -195326,7 +195795,7 @@
   {
     "const": "AEGISLASH",
     "name": "Aegislash",
-    "number": 424,
+    "number": 425,
     "stats": {
       "HP": 60,
       "Attack": 50,
@@ -195695,7 +196164,7 @@
   {
     "const": "TEDDIURSABM",
     "name": "Teddiursa",
-    "number": 425,
+    "number": 426,
     "stats": {
       "HP": 60,
       "Attack": 80,
@@ -196173,7 +196642,7 @@
   {
     "const": "URSARINGBM",
     "name": "Ursaring",
-    "number": 426,
+    "number": 427,
     "stats": {
       "HP": 90,
       "Attack": 75,
@@ -196647,7 +197116,7 @@
   {
     "const": "URSALUNABM",
     "name": "Ursaluna",
-    "number": 427,
+    "number": 428,
     "stats": {
       "HP": 113,
       "Attack": 70,
@@ -197047,7 +197516,7 @@
   {
     "const": "CETODDLE",
     "name": "Cetoddle",
-    "number": 428,
+    "number": 429,
     "stats": {
       "HP": 108,
       "Attack": 68,
@@ -197410,7 +197879,7 @@
   {
     "const": "CETITAN",
     "name": "Cetitan",
-    "number": 429,
+    "number": 430,
     "stats": {
       "HP": 170,
       "Attack": 113,
@@ -197747,475 +198216,6 @@
         "tm": "TM44",
         "const": "REST",
         "move": "Rest"
-      },
-      {
-        "tm": "Tutor",
-        "const": "ICE_BEAM",
-        "move": "Ice Beam"
-      }
-    ]
-  },
-  {
-    "const": "CURSOLA",
-    "name": "Cursola",
-    "number": 430,
-    "stats": {
-      "HP": 60,
-      "Attack": 60,
-      "Defense": 85,
-      "Speed": 30,
-      "Sp. Atk": 145,
-      "Sp. Def": 130
-    },
-    "types": [
-      "Ghost",
-      "Water"
-    ],
-    "abilities": [
-      "Weak Armor",
-      "Regenerator",
-      "Perish Body"
-    ],
-    "ability_slots": [
-      {
-        "name": "Weak Armor",
-        "slot": 1
-      },
-      {
-        "name": "Regenerator",
-        "slot": 2
-      },
-      {
-        "name": "Perish Body",
-        "slot": 3
-      }
-    ],
-    "learnset": [
-      {
-        "level": 1,
-        "const": "HARDEN",
-        "move": "Harden"
-      },
-      {
-        "level": 1,
-        "const": "PERISH_SONG",
-        "move": "Perish Song"
-      },
-      {
-        "level": 1,
-        "const": "TACKLE",
-        "move": "Tackle"
-      },
-      {
-        "level": 5,
-        "const": "ASTONISH",
-        "move": "Astonish"
-      },
-      {
-        "level": 7,
-        "const": "RECOVER",
-        "move": "Recover"
-      },
-      {
-        "level": 10,
-        "const": "DISABLE",
-        "move": "Disable"
-      },
-      {
-        "level": 13,
-        "const": "ANCIENTPOWER",
-        "move": "Ancient Power"
-      },
-      {
-        "level": 15,
-        "const": "SPITE",
-        "move": "Spite"
-      },
-      {
-        "level": 16,
-        "const": "HEX",
-        "move": "Hex"
-      },
-      {
-        "level": 22,
-        "const": "ROCK_TOMB",
-        "move": "Rock Tomb"
-      },
-      {
-        "level": 25,
-        "const": "CURSE",
-        "move": "Curse"
-      },
-      {
-        "level": 28,
-        "const": "AMNESIA",
-        "move": "Amnesia"
-      },
-      {
-        "level": 30,
-        "const": "CALM_MIND",
-        "move": "Calm Mind"
-      },
-      {
-        "level": 31,
-        "const": "POWER_GEM",
-        "move": "Power Gem"
-      },
-      {
-        "level": 34,
-        "const": "EARTH_POWER",
-        "move": "Earth Power"
-      },
-      {
-        "level": 35,
-        "const": "SHADOW_BALL",
-        "move": "Shadow Ball"
-      },
-      {
-        "level": 37,
-        "const": "ENDURE",
-        "move": "Endure"
-      },
-      {
-        "level": 44,
-        "const": "WHIRLPOOL",
-        "move": "Whirlpool"
-      },
-      {
-        "level": 45,
-        "const": "NIGHT_SHADE",
-        "move": "Night Shade"
-      },
-      {
-        "level": 47,
-        "const": "MIRROR_COAT",
-        "move": "Mirror Coat"
-      },
-      {
-        "level": 51,
-        "const": "FLAIL",
-        "move": "Flail"
-      },
-      {
-        "level": 53,
-        "const": "WILL_O_WISP",
-        "move": "Will-O-Wisp"
-      },
-      {
-        "level": 60,
-        "const": "DESTINY_BOND",
-        "move": "Destiny Bond"
-      }
-    ],
-    "evolutions": [],
-    "egg_moves": [
-      "ROCK_SLIDE",
-      "SAFEGUARD",
-      "SCREECH",
-      "MIST",
-      "AMNESIA",
-      "BARRIER",
-      "BIDE",
-      "CONFUSE_RAY",
-      "CURSE",
-      "HEAD_SMASH",
-      "ICICLE_SPEAR",
-      "LIQUIDATION",
-      "WATER_PULSE"
-    ],
-    "tmhm": [
-      "CURSE",
-      "ROCK_TOMB",
-      "TOXIC",
-      "ROCK_SMASH",
-      "HIDDEN_POWER",
-      "SUNNY_DAY",
-      "BLIZZARD",
-      "HYPER_BEAM",
-      "PROTECT",
-      "RAIN_DANCE",
-      "WILL_O_WISP",
-      "FACADE",
-      "EARTHQUAKE",
-      "RETURN",
-      "DIG",
-      "PSYCHIC_M",
-      "SHADOW_BALL",
-      "MUD_SLAP",
-      "SWAGGER",
-      "SANDSTORM",
-      "REST",
-      "ATTRACT",
-      "POWER_GEM",
-      "SURF",
-      "STRENGTH",
-      "WHIRLPOOL",
-      "ICE_BEAM"
-    ],
-    "info": {
-      "catch_rate": 30,
-      "base_exp": 179,
-      "items": [
-        "NO_ITEM",
-        "NO_ITEM"
-      ],
-      "gender": "25% male, 75% female",
-      "egg_cycles": 20,
-      "growth": "Fast",
-      "egg_groups": [
-        "Water 1",
-        "Water 3"
-      ]
-    },
-    "sprite": "assets/pokemon/cursola.png",
-    "tutor_moves": [
-      "SUBSTITUTE",
-      "SLEEP_TALK",
-      "REFLECT",
-      "LIGHT_SCREEN"
-    ],
-    "blackthorn_tutor_moves": [
-      "BODY_SLAM",
-      "BULLDOZE",
-      "DOUBLE_TEAM",
-      "EXPLOSION",
-      "FRUSTRATION",
-      "GIGA_DRAIN",
-      "HAIL",
-      "HEAL_BELL",
-      "HYDRO_PUMP",
-      "ICICLE_SPEAR",
-      "ICY_WIND",
-      "IRON_DEFENSE",
-      "LEECH_LIFE",
-      "LIQUIDATION",
-      "OMINOUS_WIND",
-      "PAIN_SPLIT",
-      "PIN_MISSILE",
-      "ROCK_BLAST",
-      "ROCK_POLISH",
-      "ROCK_SLIDE",
-      "ROLLOUT",
-      "SAFEGUARD",
-      "SCALD",
-      "SCREECH",
-      "SELFDESTRUCT",
-      "SNORE",
-      "STONE_EDGE"
-    ],
-    "evolves_from": {
-      "const": "CORSOLA",
-      "name": "Corsola",
-      "slug": "corsola",
-      "text": "Level 38"
-    },
-    "original_types": [
-      "Ghost"
-    ],
-    "updated_types": [
-      "Ghost",
-      "Water"
-    ],
-    "updated_stats": {
-      "HP": 60,
-      "Attack": 60,
-      "Defense": 85,
-      "Speed": 30,
-      "Sp. Atk": 145,
-      "Sp. Def": 130
-    },
-    "original_stats": {
-      "HP": 60,
-      "Attack": 95,
-      "Defense": 50,
-      "Speed": 30,
-      "Sp. Atk": 145,
-      "Sp. Def": 130
-    },
-    "original_stats_source": "modern main games",
-    "sprite_size": 56,
-    "back": "assets/pokemon/cursola.back.png",
-    "back_size": 48,
-    "anim": {
-      "sheet": "assets/pokemon/cursola.sheet.png",
-      "size": 56,
-      "frames": 6,
-      "main": [
-        [
-          1,
-          12
-        ],
-        [
-          2,
-          22
-        ],
-        [
-          1,
-          12
-        ],
-        [
-          0,
-          10
-        ],
-        [
-          3,
-          12
-        ],
-        [
-          4,
-          16
-        ],
-        [
-          3,
-          12
-        ]
-      ],
-      "idle": [
-        [
-          5,
-          8
-        ],
-        [
-          0,
-          8
-        ],
-        [
-          5,
-          8
-        ]
-      ],
-      "gap": 18
-    },
-    "tmhm_labeled": [
-      {
-        "tm": "TM03",
-        "const": "CURSE",
-        "move": "Curse"
-      },
-      {
-        "tm": "TM04",
-        "const": "ROCK_TOMB",
-        "move": "Rock Tomb"
-      },
-      {
-        "tm": "TM06",
-        "const": "TOXIC",
-        "move": "Toxic"
-      },
-      {
-        "tm": "TM08",
-        "const": "ROCK_SMASH",
-        "move": "Rock Smash"
-      },
-      {
-        "tm": "TM10",
-        "const": "HIDDEN_POWER",
-        "move": "Hidden Power"
-      },
-      {
-        "tm": "TM11",
-        "const": "SUNNY_DAY",
-        "move": "Sunny Day"
-      },
-      {
-        "tm": "TM14",
-        "const": "BLIZZARD",
-        "move": "Blizzard"
-      },
-      {
-        "tm": "TM15",
-        "const": "HYPER_BEAM",
-        "move": "Hyper Beam"
-      },
-      {
-        "tm": "TM17",
-        "const": "PROTECT",
-        "move": "Protect"
-      },
-      {
-        "tm": "TM18",
-        "const": "RAIN_DANCE",
-        "move": "Rain Dance"
-      },
-      {
-        "tm": "TM20",
-        "const": "WILL_O_WISP",
-        "move": "Will-O-Wisp"
-      },
-      {
-        "tm": "TM21",
-        "const": "FACADE",
-        "move": "Facade"
-      },
-      {
-        "tm": "TM26",
-        "const": "EARTHQUAKE",
-        "move": "Earthquake"
-      },
-      {
-        "tm": "TM27",
-        "const": "RETURN",
-        "move": "Return"
-      },
-      {
-        "tm": "TM28",
-        "const": "DIG",
-        "move": "Dig"
-      },
-      {
-        "tm": "TM29",
-        "const": "PSYCHIC_M",
-        "move": "Psychic"
-      },
-      {
-        "tm": "TM30",
-        "const": "SHADOW_BALL",
-        "move": "Shadow Ball"
-      },
-      {
-        "tm": "TM31",
-        "const": "MUD_SLAP",
-        "move": "Mud-Slap"
-      },
-      {
-        "tm": "TM32",
-        "const": "SWAGGER",
-        "move": "Swagger"
-      },
-      {
-        "tm": "TM37",
-        "const": "SANDSTORM",
-        "move": "Sandstorm"
-      },
-      {
-        "tm": "TM44",
-        "const": "REST",
-        "move": "Rest"
-      },
-      {
-        "tm": "TM45",
-        "const": "ATTRACT",
-        "move": "Attract"
-      },
-      {
-        "tm": "TM53",
-        "const": "POWER_GEM",
-        "move": "Power Gem"
-      },
-      {
-        "tm": "HM03",
-        "const": "SURF",
-        "move": "Surf"
-      },
-      {
-        "tm": "HM04",
-        "const": "STRENGTH",
-        "move": "Strength"
-      },
-      {
-        "tm": "HM06",
-        "const": "WHIRLPOOL",
-        "move": "Whirlpool"
       },
       {
         "tm": "Tutor",
