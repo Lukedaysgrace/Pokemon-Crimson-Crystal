@@ -6370,6 +6370,10 @@ BattleCommand_ElectroBallPower:
 	callfar BattleElectroBallPower_Core
 	ret
 
+BattleCommand_JawLock:
+	callfar BattleJawLock_Core
+	ret
+
 BattleCommand_Heal:
 ; heal
 

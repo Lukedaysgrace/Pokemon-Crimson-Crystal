@@ -23,4 +23,4 @@ ContactMoves::
 	; TORMENT..STICKY_WEB make no contact
 	db $00, $0c, $70
 	db $87 ; HORN_LEECH (440), GRASS_KNOT (441), HEAVY_SLAM (442), PSYCHIC_FANGS (447) make contact; POLTERGEIST (446) does not
-	db $01 ; JET_PUNCH (448) makes contact
+	db $21 ; JET_PUNCH (448) and JAW_LOCK (453) make contact

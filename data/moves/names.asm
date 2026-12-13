@@ -451,3 +451,4 @@ MoveNames::
 	db "ELECTRO BALL@"
 	db "ROCK WRECKER@"
 	db "SHOCK WAVE@"
+	db "JAW LOCK@"

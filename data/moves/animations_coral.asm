@@ -211,3 +211,33 @@ BattleAnim_TargetObj_1Row_Coral:
 	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
 	anim_wait 6
 	anim_ret
+
+BattleAnim_JawLock_Coral:
+; Every set of jaws (top, bottom and both sides) snaps shut on the target at
+; once, twice, with Crunch's crunch. The second bite clamps down and holds,
+; then the jaws vanish and Block's X sign drops onto the target with the
+; "wrong" buzzer: neither Pokemon is getting away now.
+	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_HIT
+	anim_bgp $1b
+	anim_obp0 $c0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+	anim_obj ANIM_OBJ_JAW_LOCK_TOP, 136, 56, $a8
+	anim_obj ANIM_OBJ_JAW_LOCK_BOTTOM, 136, 56, $28
+	anim_obj ANIM_OBJ_JAW_LOCK_LEFT, 136, 56, $e0
+	anim_obj ANIM_OBJ_JAW_LOCK_RIGHT, 136, 56, $60
+	anim_wait 8
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $18
+	anim_wait 20
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 64, $18
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	anim_bgp $e4
+	anim_1gfx ANIM_GFX_X_SIGN
+	anim_obj ANIM_OBJ_JAW_LOCK_X, 136, 48, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_WRONG
+	anim_wait 112
+	anim_ret

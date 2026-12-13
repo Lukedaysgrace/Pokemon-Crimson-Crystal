@@ -2107,3 +2107,82 @@ BattleClearSmogReset_Core:
 	ldh [hBattleTurn], a
 	ld hl, FoeStatChangesResetText
 	jp StdBattleTextbox
+
+BattleJawLock_Core:
+; Jaw Lock (Showdown onHit): the user and the target both gain the "trapped"
+; volatile, so neither can switch out or flee while the other stays in.
+; A battler's own SUBSTATUS_CANT_RUN means "my opponent cannot escape", and
+; both flags are cleared as soon as either battler leaves the field.
+; Ghost types are immune to trapping (Gen 6+), so a Ghost on either side is
+; not locked in, and a battler that is already trapped gets no new message.
+	ld a, [wAttackMissed]
+	and a
+	ret nz
+	ld a, [wHitSubstitute]
+	and a
+	ret nz
+	; A fainted target (or user) has nothing to trap.
+	ld hl, wEnemyMonHP
+	ld de, wBattleMonHP
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_hp
+	ld hl, wBattleMonHP
+	ld de, wEnemyMonHP
+.got_hp
+	ld a, [hli]
+	or [hl]
+	ret z
+	ld a, [de]
+	inc de
+	ld b, a
+	ld a, [de]
+	or b
+	ret z
+
+; Trap the target: set the user's flag.
+	call .TargetIsGhost
+	jr z, .trap_user
+	ld a, BATTLE_VARS_SUBSTATUS5
+	call GetBattleVarAddr
+	bit SUBSTATUS_CANT_RUN, [hl]
+	jr nz, .trap_user
+	set SUBSTATUS_CANT_RUN, [hl]
+	ld hl, JawLockTargetTrappedText
+	call StdBattleTextbox
+
+.trap_user
+; Trap the user: set the target's flag.
+	call .UserIsGhost
+	ret z
+	ld a, BATTLE_VARS_SUBSTATUS5_OPP
+	call GetBattleVarAddr
+	bit SUBSTATUS_CANT_RUN, [hl]
+	ret nz
+	set SUBSTATUS_CANT_RUN, [hl]
+	ld hl, JawLockUserTrappedText
+	jp StdBattleTextbox
+
+.TargetIsGhost:
+; z if the target is part Ghost.
+	ld hl, wEnemyMonType1
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .check_types
+	ld hl, wBattleMonType1
+	jr .check_types
+
+.UserIsGhost:
+; z if the user is part Ghost.
+	ld hl, wBattleMonType1
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .check_types
+	ld hl, wEnemyMonType1
+.check_types
+	ld a, [hli]
+	cp GHOST
+	ret z
+	ld a, [hl]
+	cp GHOST
+	ret

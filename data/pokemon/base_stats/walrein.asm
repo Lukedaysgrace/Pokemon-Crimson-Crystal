@@ -1,6 +1,6 @@
 	db 0 ; species ID placeholder
 
-	db 110,  80,  90,  65,  95,  90
+	db 110,  95,  90,  65,  80,  90
 	;  hp  atk  def  spd  sat  sdf
 
 	db ICE, WATER ; type
@@ -12,7 +12,7 @@
 	db 20 ; step cycles to hatch
 	db 5 ; unknown 2
 	INCBIN "gfx/pokemon/walrein/front.dimensions"
-	abilities_for WALREIN, THICK_FAT, ICE_BODY, SLUSH_RUSH
+	abilities_for WALREIN, THICK_FAT, STRONG_JAW, SLUSH_RUSH
 	db 0 ; padding
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_WATER_1, EGG_GROUND ; egg groups

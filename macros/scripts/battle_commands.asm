@@ -226,6 +226,7 @@ ENDM
 	command heavyslampower           ; da
 	command resetfoestats            ; db
 	command electroballpower         ; dc
+	command jawlock                  ; dd
 
 	enum_start $fe
 	command endturn                 ; fe

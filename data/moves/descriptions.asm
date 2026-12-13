@@ -457,6 +457,7 @@ MoveDescriptions1:
 	dw ElectroBallDescription
 	dw RockWreckerDescription
 	dw ShockWaveDescription
+	dw JawLockDescription
 
 InvalidMoveDescription:
 	db "?@"
@@ -2219,3 +2220,7 @@ RockWreckerDescription:
 ShockWaveDescription:
 	db   "A jolt that"
 	next "never misses.@"
+
+JawLockDescription:
+	db   "A bite that stops"
+	next "both escaping.@"

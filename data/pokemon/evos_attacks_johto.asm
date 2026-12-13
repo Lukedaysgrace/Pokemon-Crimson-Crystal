@@ -333,6 +333,7 @@ FeraligatrEvosAttacks:
 	dbw 28, CRUNCH
 	dbw 29, AQUA_TAIL
 	dbw 30, AGILITY
+	dbw 32, JAW_LOCK
 	dbw 34, NIGHT_SLASH
 	dbw 34, SLASH
 	dbw 36, SPITE
@@ -1612,6 +1613,7 @@ GranbullEvosAttacks:
 	dbw 30, CRUNCH
 	dbw 34, SUPER_FANG
 	dbw 35, RAGE
+	dbw 37, JAW_LOCK
 	dbw 42, CLOSE_COMBAT
 	dbw 43, TAKE_DOWN
 	dbw 46, HEAL_BELL
@@ -2119,6 +2121,7 @@ HoundoomEvosAttacks:
 	dbw 34, FLAMETHROWER
 	dbw 35, SUCKER_PUNCH
 	dbw 35, TORMENT
+	dbw 36, JAW_LOCK
 	dbw 38, DARK_PULSE
 	dbw 40, FOUL_PLAY
 	dbw 41, FLAME_CHARGE
@@ -3030,12 +3033,16 @@ SphealEvosAttacks:
 	dbw 1, WATER_GUN
 	dbw 7, ROLLOUT
 	dbw 10, ENCORE
+	dbw 12, BITE
 	dbw 16, WATER_PULSE
+	dbw 18, ICE_FANG
 	dbw 19, AURORA_BEAM
 	dbw 22, BODY_SLAM
+	dbw 24, HYPER_FANG
 	dbw 25, REST
 	dbw 25, SNORE
 	dbw 28, HAIL
+	dbw 30, CRUNCH
 	dbw 31, ICE_BEAM
 	dbw 34, AQUA_TAIL
 	dbw 34, FREEZE_DRY
@@ -3053,13 +3060,17 @@ SealeoEvosAttacks:
 	dbw 1, WATER_GUN
 	dbw 7, ROLLOUT
 	dbw 10, ENCORE
+	dbw 12, BITE
 	dbw 16, WATER_PULSE
+	dbw 18, ICE_FANG
 	dbw 19, AURORA_BEAM
 	dbw 22, BODY_SLAM
 	dbw 24, SWAGGER
+	dbw 24, HYPER_FANG
 	dbw 26, REST
 	dbw 26, SNORE
 	dbw 30, HAIL
+	dbw 32, CRUNCH
 	dbw 34, ICE_BEAM
 	dbw 38, AQUA_TAIL
 	dbw 38, FREEZE_DRY
@@ -3072,23 +3083,26 @@ WalreinEvosAttacks:
 	db 0 ; no more evolutions
 	dbw 1, DEFENSE_CURL
 	dbw 1, GROWL
-	dbw 1, ICE_FANG
 	dbw 1, POWDER_SNOW
 	dbw 1, WATER_GUN
 	dbw 7, ROLLOUT
 	dbw 10, ENCORE
+	dbw 12, BITE
 	dbw 16, WATER_PULSE
 	dbw 18, AVALANCHE
+	dbw 18, ICE_FANG
 	dbw 19, AURORA_BEAM
 	dbw 22, BODY_SLAM
 	dbw 24, SWAGGER
+	dbw 24, HYPER_FANG
 	dbw 26, REST
 	dbw 26, SNORE
 	dbw 30, HAIL
 	dbw 32, BODY_PRESS
+	dbw 32, CRUNCH
 	dbw 34, ICE_BEAM
 	dbw 38, AQUA_TAIL
-	dbw 40, CRUNCH
+	dbw 38, JAW_LOCK
 	dbw 44, BELLY_DRUM
 	dbw 45, SLACK_OFF
 	dbw 46, LIQUIDATION
@@ -3316,6 +3330,7 @@ HippowdonEvosAttacks:
 	dbw 27, CRUNCH
 	dbw 31, BODY_SLAM
 	dbw 32, ROAR
+	dbw 34, JAW_LOCK
 	dbw 36, SLACK_OFF
 	dbw 38, REST
 	dbw 41, EARTHQUAKE
@@ -3485,6 +3500,7 @@ CarracostaEvosAttacks:
 	dbw 36, AQUA_TAIL
 	dbw 36, ROCK_POLISH
 	dbw 36, STEALTH_ROCK
+	dbw 37, JAW_LOCK
 	dbw 38, IRON_DEFENSE
 	dbw 40, SUPERPOWER
 	dbw 41, RAIN_DANCE
@@ -3642,6 +3658,7 @@ MawileEvosAttacks:
 	dbw 31, IRON_HEAD
 	dbw 32, IRON_DEFENSE
 	dbw 36, CRUNCH
+	dbw 41, JAW_LOCK
 	dbw 46, PLAY_ROUGH
 	dbw 51, SWORDS_DANCE
 	db 0 ; no more level-up moves
@@ -4097,6 +4114,7 @@ KrookodileEvosAttacks:
 	dbw 32, SANDSTORM
 	dbw 35, FOUL_PLAY
 	dbw 40, STONE_EDGE
+	dbw 40, JAW_LOCK
 	dbw 44, EARTHQUAKE
 	dbw 51, THRASH
 	dbw 58, OUTRAGE
@@ -5591,6 +5609,7 @@ HydreigonEvosAttacks:
 	dbw 44, BODY_SLAM
 	dbw 44, SCALE_SHOT
 	dbw 45, DARK_PULSE
+	dbw 45, JAW_LOCK
 	dbw 46, DRAGON_TAIL
 	dbw 46, FOUL_PLAY
 	dbw 48, HYPER_VOICE
@@ -7165,6 +7184,7 @@ TrapinchEvosAttacks:
 	dbw 19, DIG
 	dbw 19, ROCK_SLIDE
 	dbw 23, CRUNCH
+	dbw 24, JAW_LOCK
 	dbw 34, STEALTH_ROCK
 	dbw 35, SANDSTORM
 	dbw 39, EARTHQUAKE
@@ -7836,6 +7856,7 @@ TyrantrumEvosAttacks:
 	dbw 36, DRAGON_CLAW
 	dbw 36, STEALTH_ROCK
 	dbw 38, ROCK_BLAST
+	dbw 39, JAW_LOCK
 	dbw 40, SCALE_SHOT
 	dbw 40, CLOSE_COMBAT
 	dbw 42, DRAGON_TAIL
@@ -8000,6 +8021,7 @@ RaticateAlolanEvosAttacks:
 	dbw 22, SUPER_FANG
 	dbw 25, CRUNCH
 	dbw 26, WORK_UP
+	dbw 28, JAW_LOCK
 	dbw 29, SUCKER_PUNCH
 	dbw 30, U_TURN
 	dbw 32, FLAME_WHEEL

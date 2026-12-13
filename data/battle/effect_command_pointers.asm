@@ -224,3 +224,4 @@ BattleCommandPointers:
 	dw BattleCommand_HeavySlamPower
 	dw BattleCommand_ResetFoeStats
 	dw BattleCommand_ElectroBallPower
+	dw BattleCommand_JawLock

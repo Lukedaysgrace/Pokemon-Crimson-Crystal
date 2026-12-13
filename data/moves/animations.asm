@@ -491,6 +491,7 @@ BattleAnimations::
 	banim BattleAnim_ElectroBall_Coral ; ELECTRO_BALL
 	banim BattleAnim_RockWrecker_Coral ; ROCK_WRECKER
 	banim BattleAnim_ShockWave_Coral ; SHOCK_WAVE
+	banim BattleAnim_JawLock_Coral ; JAW_LOCK
 	banim BattleAnim_SweetScent2
 	banim BattleAnim_StatUp
 	banim BattleAnim_StatDown
