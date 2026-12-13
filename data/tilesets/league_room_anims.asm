@@ -15,7 +15,7 @@ LeagueAnim_KogasRoom_Poison0Frames:
 	db $00, $ff, $80, $7f, $19, $e7, $24, $c3, $18, $e7, $42, $ff, $3d, $fe, $72, $ff
 	db $40, $bf, $08, $f7, $32, $fd, $fc, $7f, $7e, $fb, $fa, $af, $2c, $ff, $00, $ff
 	db $00, $ff, $01, $fe, $80, $7f, $12, $ed, $2c, $ff, $08, $ff, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $08, $f7, $42, $ff, $1c, $ff, $00, $ff
+	db $00, $ff, $20, $df, $01, $ff, $00, $ff, $44, $fb, $00, $ff, $08, $ff, $80, $7f
 
 LeagueAnim_KogasRoom_Poison1:
 	db LEAGUE_ANIM_TILE
@@ -31,7 +31,7 @@ LeagueAnim_KogasRoom_Poison1Frames:
 	db $00, $ff, $80, $7f, $19, $e7, $24, $c3, $18, $e7, $42, $ff, $3d, $fe, $72, $ff
 	db $40, $bf, $08, $f7, $32, $fd, $fc, $7f, $7e, $fb, $fa, $af, $2c, $ff, $00, $ff
 	db $00, $ff, $01, $fe, $80, $7f, $12, $ed, $2c, $ff, $08, $ff, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $08, $f7, $42, $ff, $1c, $ff, $00, $ff
+	db $00, $ff, $20, $df, $01, $ff, $00, $ff, $44, $fb, $00, $ff, $08, $ff, $80, $7f
 
 LeagueAnim_KogasRoom_Poison2:
 	db LEAGUE_ANIM_TILE
@@ -47,7 +47,7 @@ LeagueAnim_KogasRoom_Poison2Frames:
 	db $00, $ff, $80, $7f, $19, $e7, $24, $c3, $18, $e7, $42, $ff, $3d, $fe, $72, $ff
 	db $40, $bf, $08, $f7, $32, $fd, $fc, $7f, $7e, $fb, $fa, $af, $2c, $ff, $00, $ff
 	db $00, $ff, $01, $fe, $80, $7f, $12, $ed, $2c, $ff, $08, $ff, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $08, $f7, $42, $ff, $1c, $ff, $00, $ff
+	db $00, $ff, $20, $df, $01, $ff, $00, $ff, $44, $fb, $00, $ff, $08, $ff, $80, $7f
 
 LeagueAnim_KogasRoom_Poison3:
 	db LEAGUE_ANIM_TILE
@@ -63,7 +63,7 @@ LeagueAnim_KogasRoom_Poison3Frames:
 	db $00, $ff, $80, $7f, $19, $e7, $24, $c3, $18, $e7, $42, $ff, $3d, $fe, $72, $ff
 	db $40, $bf, $08, $f7, $32, $fd, $fc, $7f, $7e, $fb, $fa, $af, $2c, $ff, $00, $ff
 	db $00, $ff, $01, $fe, $80, $7f, $12, $ed, $2c, $ff, $08, $ff, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $08, $f7, $42, $ff, $1c, $ff, $00, $ff
+	db $00, $ff, $20, $df, $01, $ff, $00, $ff, $44, $fb, $00, $ff, $08, $ff, $80, $7f
 
 LeagueAnim_KogasRoom_Poison4:
 	db LEAGUE_ANIM_TILE
@@ -79,7 +79,7 @@ LeagueAnim_KogasRoom_Poison4Frames:
 	db $00, $ff, $80, $7f, $19, $e7, $24, $c3, $18, $e7, $42, $ff, $3d, $fe, $72, $ff
 	db $40, $bf, $08, $f7, $32, $fd, $fc, $7f, $7e, $fb, $fa, $af, $2c, $ff, $00, $ff
 	db $00, $ff, $01, $fe, $80, $7f, $12, $ed, $2c, $ff, $08, $ff, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $08, $f7, $42, $ff, $1c, $ff, $00, $ff
+	db $00, $ff, $20, $df, $01, $ff, $00, $ff, $44, $fb, $00, $ff, $08, $ff, $80, $7f
 
 LeagueAnim_KogasRoom_Poison5:
 	db LEAGUE_ANIM_TILE
@@ -95,7 +95,7 @@ LeagueAnim_KogasRoom_Poison5Frames:
 	db $00, $ff, $80, $7f, $19, $e7, $24, $c3, $18, $e7, $42, $ff, $3d, $fe, $72, $ff
 	db $40, $bf, $08, $f7, $32, $fd, $fc, $7f, $7e, $fb, $fa, $af, $2c, $ff, $00, $ff
 	db $00, $ff, $01, $fe, $80, $7f, $12, $ed, $2c, $ff, $08, $ff, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $08, $f7, $42, $ff, $1c, $ff, $00, $ff
+	db $00, $ff, $20, $df, $01, $ff, $00, $ff, $44, $fb, $00, $ff, $08, $ff, $80, $7f
 
 LeagueAnim_KogasRoom_Poison6:
 	db LEAGUE_ANIM_TILE
@@ -111,7 +111,7 @@ LeagueAnim_KogasRoom_Poison6Frames:
 	db $00, $ff, $80, $7f, $19, $e7, $24, $c3, $18, $e7, $42, $ff, $3d, $fe, $72, $ff
 	db $40, $bf, $08, $f7, $32, $fd, $fc, $7f, $7e, $fb, $fa, $af, $2c, $ff, $00, $ff
 	db $00, $ff, $01, $fe, $80, $7f, $12, $ed, $2c, $ff, $08, $ff, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $08, $f7, $42, $ff, $1c, $ff, $00, $ff
+	db $00, $ff, $20, $df, $01, $ff, $00, $ff, $44, $fb, $00, $ff, $08, $ff, $80, $7f
 
 LeagueAnim_KogasRoom_Poison7:
 	db LEAGUE_ANIM_TILE
@@ -127,7 +127,7 @@ LeagueAnim_KogasRoom_Poison7Frames:
 	db $00, $ff, $80, $7f, $19, $e7, $24, $c3, $18, $e7, $42, $ff, $3d, $fe, $72, $ff
 	db $40, $bf, $08, $f7, $32, $fd, $fc, $7f, $7e, $fb, $fa, $af, $2c, $ff, $00, $ff
 	db $00, $ff, $01, $fe, $80, $7f, $12, $ed, $2c, $ff, $08, $ff, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $08, $f7, $42, $ff, $1c, $ff, $00, $ff
+	db $00, $ff, $20, $df, $01, $ff, $00, $ff, $44, $fb, $00, $ff, $08, $ff, $80, $7f
 
 LeagueAnim_BrunosRoom_Waterfall:
 	db LEAGUE_ANIM_TILE
@@ -141,58 +141,6 @@ LeagueAnim_BrunosRoom_WaterfallFrames:
 	db $24, $db, $00, $ff, $00, $7e, $00, $bd, $00, $bd, $81, $5a, $00, $c3, $42, $a5
 	db $00, $c3, $42, $a5, $24, $db, $00, $ff, $00, $ff, $00, $7e, $00, $bd, $81, $5a
 	db $00, $bd, $81, $5a, $00, $c3, $42, $a5, $24, $db, $00, $ff, $00, $7e, $00, $bd
-
-LeagueAnim_BrunosRoom_SplashL:
-	db LEAGUE_ANIM_TILE
-	dw vTiles2 tile $09
-	db 3, 3
-	dw LeagueAnim_BrunosRoom_SplashLFrames, LeagueAnim_BrunosRoom_SplashLSeq
-LeagueAnim_BrunosRoom_SplashLSeq:
-	db 0, 1, 2, 3
-LeagueAnim_BrunosRoom_SplashLFrames:
-	db $92, $00, $24, $00, $4d, $00, $9e, $00, $bf, $00, $ef, $00, $ff, $00, $ff, $00
-	db $24, $00, $59, $00, $9a, $00, $7d, $00, $fb, $00, $ef, $00, $bf, $00, $fb, $00
-	db $49, $00, $b3, $00, $65, $00, $ef, $00, $ff, $00, $ed, $00, $ff, $00, $ff, $00
-	db $92, $00, $26, $00, $cb, $00, $df, $00, $ff, $00, $a7, $00, $ff, $00, $ff, $00
-
-LeagueAnim_BrunosRoom_SplashR:
-	db LEAGUE_ANIM_TILE
-	dw vTiles2 tile $0a
-	db 3, 3
-	dw LeagueAnim_BrunosRoom_SplashRFrames, LeagueAnim_BrunosRoom_SplashRSeq
-LeagueAnim_BrunosRoom_SplashRSeq:
-	db 0, 1, 2, 3
-LeagueAnim_BrunosRoom_SplashRFrames:
-	db $49, $00, $b2, $00, $35, $00, $49, $30, $ff, $00, $fe, $00, $ff, $00, $bf, $00
-	db $92, $00, $66, $00, $89, $42, $d7, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00
-	db $24, $00, $4d, $00, $96, $00, $aa, $04, $ff, $00, $fd, $00, $fd, $00, $ff, $00
-	db $49, $00, $9a, $00, $3c, $00, $41, $18, $ff, $00, $ff, $00, $bf, $00, $ff, $00
-
-LeagueAnim_BrunosRoom_RippleL:
-	db LEAGUE_ANIM_TILE
-	dw vTiles2 tile $0b
-	db 3, 3
-	dw LeagueAnim_BrunosRoom_RippleLFrames, LeagueAnim_BrunosRoom_RippleLSeq
-LeagueAnim_BrunosRoom_RippleLSeq:
-	db 0, 1, 2, 3
-LeagueAnim_BrunosRoom_RippleLFrames:
-	db $fb, $00, $fe, $00, $bd, $42, $43, $bc, $1f, $e0, $c7, $38, $f0, $0f, $ff, $00
-	db $bf, $00, $df, $00, $ad, $42, $c1, $30, $ff, $00, $ff, $00, $ff, $00, $ff, $00
-	db $fb, $00, $fe, $00, $bd, $42, $43, $bc, $1f, $e0, $c7, $38, $f0, $0f, $ff, $00
-	db $bf, $00, $df, $00, $ad, $42, $c1, $30, $ff, $00, $ff, $00, $ff, $00, $ff, $00
-
-LeagueAnim_BrunosRoom_RippleR:
-	db LEAGUE_ANIM_TILE
-	dw vTiles2 tile $0c
-	db 3, 3
-	dw LeagueAnim_BrunosRoom_RippleRFrames, LeagueAnim_BrunosRoom_RippleRSeq
-LeagueAnim_BrunosRoom_RippleRSeq:
-	db 0, 1, 2, 3
-LeagueAnim_BrunosRoom_RippleRFrames:
-	db $df, $00, $7f, $00, $ff, $00, $fe, $01, $f8, $07, $c3, $1c, $0f, $f0, $ff, $00
-	db $fd, $00, $fb, $00, $f7, $00, $8f, $00, $ff, $00, $df, $00, $ff, $00, $ff, $00
-	db $df, $00, $7f, $00, $ff, $00, $fe, $01, $f8, $07, $c3, $1c, $0f, $f0, $ff, $00
-	db $fd, $00, $fb, $00, $f7, $00, $8f, $00, $ff, $00, $df, $00, $ff, $00, $ff, $00
 
 LeagueAnim_LancesRoom_Fire0:
 	db LEAGUE_ANIM_TILE

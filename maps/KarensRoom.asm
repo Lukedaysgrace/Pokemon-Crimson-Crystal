@@ -19,11 +19,11 @@ KarensRoom_MapScripts:
 .KarensRoomDoors:
 	checkevent EVENT_KARENS_ROOM_ENTRANCE_CLOSED
 	iffalse .KeepEntranceOpen
-	changeblock 4, 14, $1d ; iron gate closes
+	changeblock 4, 14, $21 ; the wall closes behind you
 .KeepEntranceOpen:
 	checkevent EVENT_KARENS_ROOM_EXIT_OPEN
 	iffalse .KeepExitClosed
-	changeblock 4, 2, $1c ; archway doors open
+	changeblock 4, 2, $20 ; doorway opens
 .KeepExitClosed:
 	return
 
@@ -32,7 +32,7 @@ KarensRoom_MapScripts:
 	refreshscreen $86
 	playsound SFX_STRENGTH
 	earthquake 80
-	changeblock 4, 14, $1d ; iron gate closes
+	changeblock 4, 14, $21 ; the wall closes behind you
 	reloadmappart
 	closetext
 	setscene SCENE_FINISHED
@@ -64,7 +64,7 @@ KarenScript_Battle:
 	waitbutton
 	closetext
 	playsound SFX_ENTER_DOOR
-	changeblock 4, 2, $1c ; archway doors open
+	changeblock 4, 2, $20 ; doorway opens
 	reloadmappart
 	closetext
 	setevent EVENT_KARENS_ROOM_EXIT_OPEN

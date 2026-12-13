@@ -6,15 +6,18 @@ ambient animation. The gyms and shops that share the old
 
 | Room | Tileset | Theme | Ambient animation |
 | --- | --- | --- | --- |
-| Koga | `TILESET_KOGAS_ROOM` | Shadow Dojo (Gen 2 style): paper screens, purple noren over the exit, wooden stage with garden stones, purple-edged tatami with a shuriken crest, poison moats down both sides, stone lanterns at the entrance | the poison moats bubble (eight independently timed tiles, `$01-$08`) |
-| Bruno | `TILESET_BRUNOS_ROOM` | Mountain Temple (Gen 2 style): brick temple walls, the twin waterfalls and pools (kept from the previous art), stone seal door, flagstone dais with boulders, dirt arena with a rope ring | falling water, splash and ripples |
-| Karen | `TILESET_KARENS_ROOM` | Midnight Hall (Gen 2 style): dark riveted walls, violet door windows, marble walkways over a starry void, crimson runner, Poke Ball statues on plinths, crescent moon crest, iron portcullis | none |
+| Koga | `TILESET_KOGAS_ROOM` | Shadow Dojo (Gen 2 style, laid out like Lorelei's hall): plum riveted slabs, purple Poke Ball statues and door panes, purple runner, purple lava moats down both sides (Blaine's lava texture), tatami arena with a shuriken in a lighter shade of the mats | the lava moats bubble (eight independently timed tiles, `$01-$08`, settling back to calm lava) |
+| Bruno | `TILESET_BRUNOS_ROOM` | Mountain Temple (Gen 2 style, laid out like Lorelei's hall): brown riveted slabs, twin waterfalls feeding water channels down both sides, grey flagstone runner, sand arena with a raised fist in a lighter shade of the sand | falling water (`$08`) |
+| Karen | `TILESET_KARENS_ROOM` | Midnight Hall (Gen 2 style, laid out like Lorelei's hall): dark riveted slabs, Poke Ball statues, crimson runner over a starry void, violet floor squares with a crescent moon and stars in a lighter shade | none |
 | Lorelei | `TILESET_LORELEIS_ROOM` | Frozen Hall (Gen 2 style): the League's riveted slabs and door, ice rock side walls, flagstone dais with a royal blue runner, four ice Poke Ball statues, Mahogany-style ice arena with a snowflake crest, ice wall seal | none |
-| Lance | `TILESET_LANCES_ROOM` | Dragon's Sanctum: crimson banners (corner crests show Dragonair's head traced from its front sprite in cream and gold; the long wall banners carry a gold Dragonair winding down to its tail gems), golden Dragonite reliefs flanking the great lacquered doors, gold braziers, golden Dragonite statues standing on grey stone pedestals on the flagstones, shrine alcoves with Dragonites on gold plinths, grand staircase, battlefield with a gold Dragonite inlay, stone pillars, crimson walkway, dragon gate | brazier fire (half the speed of Bruno's: slower tile frames and `LEAGUE_PAL_FLICKER_SLOW`) |
+| Lance | `TILESET_LANCES_ROOM` | Dragon's Sanctum: crimson banners (corner crests show Dragonair's head; the long wall banners carry a gold Dragonair and hang on brick), gold Pokemon statues (the classic GSC statue, in the gold Dragonites' palette 2) in the top alcoves and on the dais, red Poke Ball statues on cream-and-gold pedestals by the entrance like the other Elite Four rooms, gold braziers by the stairs and the gate, grand staircase, battlefield with a gold Dragonite inlay, crimson walkway, dragon gate | brazier fire (half the speed of Bruno's: slower tile frames and `LEAGUE_PAL_FLICKER_SLOW`) |
 
 ## Art style
 
-Lorelei, Koga, Bruno and Karen were rebuilt in a plainer Gen 2 style; the
+Lorelei, Koga, Bruno and Karen were rebuilt in a plainer Gen 2 style; Koga, Bruno and Karen
+share Lorelei's layout, and each floor carries a crest (Lorelei's snowflake in darker ice squares; Koga's shuriken,
+Bruno's fist and Karen's moon and stars are the floor texture shifted one shade, cut to a
+pixel-level outline, with no linework); the
 notes below describe the earlier art, which Lance's room still uses.
 
 
@@ -32,7 +35,9 @@ and Lorelei at 5,7; Lance at 5,3), Lance's two approach triggers at 4,5 and
 5,5 (row 5 is still only walkable in those two columns), the Oak/Mary
 ending paths, scene scripts, event flags and battle scripts. Only the
 `changeblock` block IDs for the sealing entrance and the opening exit
-changed, because the blocks are new.
+changed, because the blocks are new. In Lorelei's, Koga's, Bruno's and Karen's rooms the
+entrance now closes the same way: the lintel row stays and the wall beside the doorway
+continues across it (Bruno's dropping boulders were replaced by this).
 
 ## How it works
 
@@ -81,8 +86,8 @@ changed, because the blocks are new.
 ## Editing the art
 
 The generator for the four regular chambers was removed; their tilesets,
-metatiles and maps are now edited directly. Keep Bruno's waterfall tiles in
-slots `$08-$0c` and Koga's bubble tiles in `$01-$08` (their animations write
+metatiles and maps are now edited directly. Keep Bruno's waterfall tile in
+slot `$08` and Koga's bubble tiles in `$01-$08` (their animations write
 there), keep the BG priority bit on the entrance lintel tiles, and update the
 `changeblock` IDs in the map scripts if the door blocks move.
 
