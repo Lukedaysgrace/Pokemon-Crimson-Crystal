@@ -98,4 +98,4 @@ PCANIM_QUICKFRAMES EQU  9
 	const PAL_PC_SHADOW
 
 ; Save file format
-SAVE_FORMAT_VERSION EQU 5 ; word bag/PC item indices; versions 3/4 upgrade automatically
+SAVE_FORMAT_VERSION EQU 6 ; 6: follower, Goldenrod trash and removed rule-toggle WRAM; version 4 upgrades automatically, 5 is a clean break

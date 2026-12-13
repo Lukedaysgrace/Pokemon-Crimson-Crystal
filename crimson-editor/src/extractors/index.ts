@@ -115,6 +115,9 @@ function oracle(name: string, actual: number[], expected: number[]) {
     throw new Error(`ROM oracle mismatch ${name}: source=${actual}, ROM=${expected}`);
 }
 function overrides(label: string, count: number): Map<number, number[]> {
+  // Rule-variant tables were removed from the game; without one, every
+  // species simply uses its base data.
+  if (!symbols[label]) return new Map();
   let p = at(label);
   const result = new Map<number, number[]>();
   while (le(p)) {
@@ -138,6 +141,7 @@ for (const [label, file, count] of [
   ['OriginalPokemonTypes', 'engine/pokemon/gameplay_rules.asm', 2],
   ['RevampedPokemonTypes', 'engine/pokemon/gameplay_rules.asm', 2],
 ] as const) {
+  if (!symbols[label]) continue;
   const body = read(file)
     .split(`${label}:`)[1]
     ?.split(/\n\s*dw 0\b/)[0];

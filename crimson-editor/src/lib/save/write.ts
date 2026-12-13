@@ -2,7 +2,7 @@ import type { SaveModel } from './model';
 import { semantic } from './model';
 import { validate } from './validate';
 import { parse } from './parse';
-import { fixChecksums, wramOffset } from './copies';
+import { fixChecksums, hasGameplayRules, wramOffset } from './copies';
 import { encodeMon } from './mon';
 import { recordOffset } from './boxes';
 import { encode } from './text';
@@ -68,11 +68,12 @@ export function write(m: SaveModel): Uint8Array {
       const p = o(flag.symbol) + flag.offset;
       b[p] = (b[p] & ~flag.mask) | (m.flags[flag.const] ? flag.mask : 0);
     }
-  if (m.rules !== old.rules) b[o('wGameplayRules')] = m.rules;
+  const rulesByte = hasGameplayRules(l);
+  if (rulesByte && m.rules !== old.rules) b[o('wGameplayRules')] = m.rules;
   if (m.badges !== old.badges) setBE16(b, o('wJohtoBadges'), m.badges);
   if (m.hardMode !== old.hardMode)
     b[o('wStatusFlags2')] = (b[o('wStatusFlags2')] & ~8) | (m.hardMode ? 8 : 0);
-  const effectiveRules = b[o('wGameplayRules')];
+  const effectiveRules = rulesByte ? b[o('wGameplayRules')] : 0;
   b[o('wPartyCount')] = m.party.length;
   m.party.forEach((mon, i) => {
     const before = old.party[i];

@@ -52,6 +52,8 @@ export function fixChecksums(b: Uint8Array, l: Layout) {
     }
   }
 }
+/** Builds before the rule toggles were removed store them in wGameplayRules. */
+export const hasGameplayRules = (l: Layout) => l.wram.wGameplayRules !== undefined;
 export function wramOffset(l: Layout, r: Region, name: string) {
   const a = l.wram[name];
   if (a === undefined) throw new Error(`Missing symbol ${name}`);

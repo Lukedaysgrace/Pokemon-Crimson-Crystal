@@ -603,7 +603,7 @@
     "const": "ACID",
     "name": "Acid",
     "rom_name": "ACID",
-    "description": "An attack that may lower Defense.",
+    "description": "An attack that may lower Sp. Def.",
     "power": 40,
     "type": "Poison",
     "category": "Special",
@@ -1599,12 +1599,12 @@
     "const": "KINESIS",
     "name": "Kinesis",
     "rom_name": "KINESIS",
-    "description": "Reduces the foe's accuracy.",
-    "power": 0,
+    "description": "Strikes the foe's weaker defense.",
+    "power": 90,
     "type": "Psychic",
-    "category": "Status",
-    "accuracy": 80,
-    "pp": 15,
+    "category": "Special",
+    "accuracy": 100,
+    "pp": 10,
     "chance": 0
   },
   {
@@ -2745,7 +2745,7 @@
     "category": "Physical",
     "accuracy": 100,
     "pp": 40,
-    "chance": 0
+    "chance": 100
   },
   {
     "const": "SWEET_SCENT",
@@ -2895,7 +2895,7 @@
     "const": "CRUNCH",
     "name": "Crunch",
     "rom_name": "CRUNCH",
-    "description": "An attack that may lower Sp. Def.",
+    "description": "An attack that may lower Defense.",
     "power": 80,
     "type": "Dark",
     "category": "Physical",
@@ -5260,7 +5260,7 @@
     "name": "Twin Beam",
     "rom_name": "TWIN BEAM",
     "description": "Hits twice. Each may cut Sp. Def.",
-    "power": 45,
+    "power": 40,
     "type": "Psychic",
     "category": "Special",
     "accuracy": 100,
@@ -5280,6 +5280,18 @@
     "chance": 0
   },
   {
+    "const": "POLTERGEIST",
+    "name": "Poltergeist",
+    "rom_name": "POLTERGEIST",
+    "description": "Twice the power if the user has no item.",
+    "power": 55,
+    "type": "Ghost",
+    "category": "Physical",
+    "accuracy": 100,
+    "pp": 15,
+    "chance": 0
+  },
+  {
     "const": "PSYCHIC_FANGS",
     "name": "Psychic Fangs",
     "rom_name": "PSYCHIC FANGS",
@@ -5289,6 +5301,18 @@
     "category": "Physical",
     "accuracy": 100,
     "pp": 10,
+    "chance": 0
+  },
+  {
+    "const": "JET_PUNCH",
+    "name": "Jet Punch",
+    "rom_name": "JET PUNCH",
+    "description": "A torrent punch that always goes first.",
+    "power": 60,
+    "type": "Water",
+    "category": "Physical",
+    "accuracy": 100,
+    "pp": 15,
     "chance": 0
   },
   {
