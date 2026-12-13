@@ -45,6 +45,29 @@ ClearSmog:
 	kingsrock
 	endmove
 
+JawLock:
+	checkobedience
+	usedmovetext
+	doturn
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	checkhit
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	; Showdown: Jaw Lock's onHit trap lands before the target's DamagingHit
+	; reactions (Rocky Helmet, Rough Skin, ...), which run from checkfaint.
+	jawlock
+	checkfaint
+	buildopponentrage
+	kingsrock
+	endmove
+
 ElectroBall:
 	checkobedience
 	usedmovetext

@@ -237,3 +237,4 @@ MoveEffectsPointers:
 	dw ClearSmog
 	dw ElectroBall
 	dw NormalHit ; EFFECT_KINESIS (defense choice: MoveHitsDefense)
+	dw JawLock ; EFFECT_JAW_LOCK

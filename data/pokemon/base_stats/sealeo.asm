@@ -1,6 +1,6 @@
 	db 0 ; species ID placeholder
 
-	db  90,  60,  70,  45,  75,  70
+	db  90,  75,  70,  45,  60,  70
 	;  hp  atk  def  spd  sat  sdf
 
 	db ICE, WATER ; type
@@ -12,7 +12,7 @@
 	db 20 ; step cycles to hatch
 	db 5 ; unknown 2
 	INCBIN "gfx/pokemon/sealeo/front.dimensions"
-	abilities_for SEALEO, THICK_FAT, ICE_BODY, SLUSH_RUSH
+	abilities_for SEALEO, THICK_FAT, STRONG_JAW, SLUSH_RUSH
 	db 0 ; padding
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_WATER_1, EGG_GROUND ; egg groups

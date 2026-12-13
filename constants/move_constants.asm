@@ -458,6 +458,7 @@
 	const ELECTRO_BALL
 	const ROCK_WRECKER
 	const SHOCK_WAVE
+	const JAW_LOCK
 NUM_ATTACKS EQU const_value + -1
 
 	if NUM_ATTACKS > $3fff

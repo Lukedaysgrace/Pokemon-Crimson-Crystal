@@ -1,0 +1,67 @@
+# Jaw Lock (Showdown): after the hit, the user and the target are both
+# trapped until either one leaves the field. Ghosts are immune to trapping.
+- name: Jaw Lock traps both the user and the target
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["player.substatus[4] & 128", "enemy.substatus[4] & 128", "enemy.hp < enemy.maxhp"]
+
+- name: The Jaw Lock user cannot switch out either
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  move_script: [1, 'switch:2']
+  turns: 2
+  assert: ["wram('wDebugSwitchBlocked') == 1", "player.species == 'MEW'"]
+
+- name: A Jaw Locked target cannot switch out
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK]}
+  rng: forced_low
+  move_script: [1, 'switch:2']
+  turns: 2
+  assert: ["wram('wDebugSwitchBlocked') == 1", "player.species == 'MEW'"]
+
+- name: Jaw Lock cannot trap a Ghost, but the user is still locked in
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK]}
+  enemy: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["not (player.substatus[4] & 128)", "enemy.substatus[4] & 128"]
+
+- name: A Ghost using Jaw Lock is not trapped itself
+  player: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["player.substatus[4] & 128", "not (enemy.substatus[4] & 128)"]
+
+- name: A Substitute stops Jaw Lock from trapping
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemySubstituteHP: 200}
+  rng: forced_low
+  assert: ["(player.substatus[4] | enemy.substatus[4]) & 128 == 0"]
+
+- name: Jaw Lock makes contact
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK]}
+  enemy: {species: SNORLAX, level: 50, ability: IRON_BARBS, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["ability_seen('IRON_BARBS')", "player.hp < player.maxhp"]
+
+- name: Switching out the Jaw Lock user frees both battlers
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK, U_TURN]}
+  player2: {species: SNORLAX, level: 50, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  move_script: [1, 2]
+  turns: 2
+  assert: ["player.species == 'SNORLAX'", "(player.substatus[4] | enemy.substatus[4]) & 128 == 0"]
+
+# Same roll as the first case (51 damage without an ability): Strong Jaw's
+# 1.5x biting boost applies to Jaw Lock.
+- name: Strong Jaw boosts Jaw Lock
+  player: {species: MEW, level: 50, ability: STRONG_JAW, moves: [JAW_LOCK]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.maxhp - enemy.hp >= 74", "player.substatus[4] & 128", "enemy.substatus[4] & 128"]

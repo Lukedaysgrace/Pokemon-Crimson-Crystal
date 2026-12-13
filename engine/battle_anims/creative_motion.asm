@@ -274,3 +274,182 @@ BattleAnimFunction_GhostRise:
 	add hl, bc
 	ld [hl], a
 	ret
+
+BattleAnimFunction_JawLockBite:
+; Jaw Lock's jaws. Param: bit 7 = this jaw sits on the negative side (top or
+; left), bit 6 = it moves horizontally, bits 0-5 = how far open it starts.
+; Every jaw snaps shut on frame 8, opens again on its own side (it never
+; passes through to the far side like Bite's jaws), snaps shut a second time
+; on frame 28 and then stays clamped together until the script clears it.
+	ld hl, BATTLEANIMSTRUCT_10
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .move
+	inc a
+	jr z, .closed ; $ff: clamped shut for good
+	dec [hl] ; short pause, shut, after the first chomp
+.closed
+	xor a
+	jr .store
+
+.move
+	ld hl, BATTLEANIMSTRUCT_0F
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	inc [hl]
+	push af
+	add $10 ; sin($10) = 1: start fully open
+	ld e, a
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	and $3f
+	ld d, a
+	ld a, e
+	call BattleAnim_Sine
+	bit 7, a
+	jr z, .open_amount
+	cpl
+	inc a
+.open_amount
+	ld e, a
+	pop af
+	add 2
+	cp $10
+	jr nz, .not_first_chomp
+	ld a, 4
+	jr .set_pause
+.not_first_chomp
+	cp $30
+	jr nz, .got_offset
+	ld a, $ff
+.set_pause
+	ld hl, BATTLEANIMSTRUCT_10
+	add hl, bc
+	ld [hl], a
+.got_offset
+	ld a, e
+.store
+; a = how far this jaw is from the bite point
+	ld e, a
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	bit 7, a
+	jr z, .got_side
+	ld a, e
+	cpl
+	inc a
+	ld e, a
+	ld a, [hl]
+.got_side
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	bit 6, a
+	jr z, .got_axis
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+.got_axis
+	add hl, bc
+	ld [hl], e
+	ret
+
+BattleAnimFunction_BlockX:
+; Block's X sign, timed like Gen 3's: it drops onto the target at 10px a
+; frame, bounces twice, rests, then blinks out over six 9-frame steps.
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .fall
+	dw .bounce1
+	dw .bounce2
+	dw .rest
+	dw .blink
+
+.init
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], LOW(-112)
+	ld hl, BATTLEANIMSTRUCT_0F
+	add hl, bc
+	xor a
+	ld [hli], a
+	ld [hl], a
+	ret
+
+.fall
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld a, [hl]
+	add 10
+	ld [hl], a
+	bit 7, a
+	ret nz
+	ld [hl], 0
+	jp BattleAnim_IncAnonJumptableIndex
+
+.bounce1
+	lb de, 24, 1 ; height, speed
+	jr .bounce
+
+.bounce2
+	lb de, 12, 2
+.bounce
+	ld hl, BATTLEANIMSTRUCT_0F
+	add hl, bc
+	ld a, [hl]
+	add e
+	ld [hl], a
+	cp $20
+	jr nc, .landed
+	call BattleAnim_Sine
+	cpl
+	inc a
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+.landed
+	xor a
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_10
+	add hl, bc
+	ld [hl], 8 ; rest after the bounces
+	jp BattleAnim_IncAnonJumptableIndex
+
+.rest
+	ld hl, BATTLEANIMSTRUCT_10
+	add hl, bc
+	dec [hl]
+	ret nz
+	jp BattleAnim_IncAnonJumptableIndex
+
+.blink
+	ld hl, BATTLEANIMSTRUCT_0F
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	cp 6 * 9
+	jp nc, DeinitBattleAnimation
+	ld e, 0
+.divide
+	sub 9
+	jr c, .got_step
+	inc e
+	jr .divide
+.got_step
+	; hidden on even steps, by pushing the whole sign below the screen
+	bit 0, e
+	ld a, 0
+	jr nz, .got_blink
+	ld a, LOW(-116)
+.got_blink
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ret

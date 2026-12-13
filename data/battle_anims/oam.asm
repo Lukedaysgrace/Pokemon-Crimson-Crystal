@@ -473,6 +473,7 @@ BattleAnimOAMData:
 	dbbw $00, 16, .OAMData_Coral_1c ; BATTLEANIMOAMSET_CORAL_A3
 	dbbw $05, 12, .OAMData_Coral_1c ; BATTLEANIMOAMSET_CORAL_1C
 	dbbw $00,  4, .OAMData_Coral_59 ; BATTLEANIMOAMSET_CORAL_AC
+	dbbw $00, 36, .OAMData_XSign ; BATTLEANIMOAMSET_X_SIGN
 
 
 .OAMData_lumina_crash:
@@ -3385,3 +3386,43 @@ BattleAnimOAMData:
 	dbsprite  -1, -1,  0,  4, $01, $0
 	dbsprite   0, -1,  0,  4, $01, $0 | X_FLIP
 	dbsprite   1, -1,  0,  4, $00, $0 | X_FLIP
+
+.OAMData_XSign:
+; Block's X sign: tiles $00-$08 hold the top-left quarter; the other
+; three quarters are the same tiles flipped.
+	dsprite  -3, 0,  -3, 0, $00, $0
+	dsprite  -3, 0,  -2, 0, $01, $0
+	dsprite  -3, 0,  -1, 0, $02, $0
+	dsprite  -2, 0,  -3, 0, $03, $0
+	dsprite  -2, 0,  -2, 0, $04, $0
+	dsprite  -2, 0,  -1, 0, $05, $0
+	dsprite  -1, 0,  -3, 0, $06, $0
+	dsprite  -1, 0,  -2, 0, $07, $0
+	dsprite  -1, 0,  -1, 0, $08, $0
+	dsprite  -3, 0,   0, 0, $02, X_FLIP
+	dsprite  -3, 0,   1, 0, $01, X_FLIP
+	dsprite  -3, 0,   2, 0, $00, X_FLIP
+	dsprite  -2, 0,   0, 0, $05, X_FLIP
+	dsprite  -2, 0,   1, 0, $04, X_FLIP
+	dsprite  -2, 0,   2, 0, $03, X_FLIP
+	dsprite  -1, 0,   0, 0, $08, X_FLIP
+	dsprite  -1, 0,   1, 0, $07, X_FLIP
+	dsprite  -1, 0,   2, 0, $06, X_FLIP
+	dsprite   0, 0,  -3, 0, $06, Y_FLIP
+	dsprite   0, 0,  -2, 0, $07, Y_FLIP
+	dsprite   0, 0,  -1, 0, $08, Y_FLIP
+	dsprite   1, 0,  -3, 0, $03, Y_FLIP
+	dsprite   1, 0,  -2, 0, $04, Y_FLIP
+	dsprite   1, 0,  -1, 0, $05, Y_FLIP
+	dsprite   2, 0,  -3, 0, $00, Y_FLIP
+	dsprite   2, 0,  -2, 0, $01, Y_FLIP
+	dsprite   2, 0,  -1, 0, $02, Y_FLIP
+	dsprite   0, 0,   0, 0, $08, X_FLIP | Y_FLIP
+	dsprite   0, 0,   1, 0, $07, X_FLIP | Y_FLIP
+	dsprite   0, 0,   2, 0, $06, X_FLIP | Y_FLIP
+	dsprite   1, 0,   0, 0, $05, X_FLIP | Y_FLIP
+	dsprite   1, 0,   1, 0, $04, X_FLIP | Y_FLIP
+	dsprite   1, 0,   2, 0, $03, X_FLIP | Y_FLIP
+	dsprite   2, 0,   0, 0, $02, X_FLIP | Y_FLIP
+	dsprite   2, 0,   1, 0, $01, X_FLIP | Y_FLIP
+	dsprite   2, 0,   2, 0, $00, X_FLIP | Y_FLIP

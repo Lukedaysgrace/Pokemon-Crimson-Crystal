@@ -8265,6 +8265,7 @@ BiteMoves:
 	dw THUNDER_FANG
 	dw POISON_FANG
 	dw PSYCHIC_FANGS
+	dw JAW_LOCK
 	dw -1
 
 TryEnemyFlee_Core::

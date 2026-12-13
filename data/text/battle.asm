@@ -946,6 +946,16 @@ EliminatedStatsText:
 	line "were eliminated!"
 	prompt
 
+JawLockTargetTrappedText:
+	text "<TARGET>"
+	line "was trapped!"
+	prompt
+
+JawLockUserTrappedText:
+	text "<USER>"
+	line "was trapped!"
+	prompt
+
 FoeStatChangesResetText:
 	text "The target's stat"
 	line "changes vanished!"

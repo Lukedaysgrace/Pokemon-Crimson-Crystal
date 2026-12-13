@@ -1,6 +1,6 @@
 	db 0 ; species ID placeholder
 
-	db  70,  40,  50,  25,  55,  50
+	db  70,  55,  50,  25,  40,  50
 	;  hp  atk  def  spd  sat  sdf
 
 	db ICE, WATER ; type
@@ -12,7 +12,7 @@
 	db 20 ; step cycles to hatch
 	db 5 ; unknown 2
 	INCBIN "gfx/pokemon/spheal/front.dimensions"
-	abilities_for SPHEAL, THICK_FAT, ICE_BODY, SLUSH_RUSH
+	abilities_for SPHEAL, THICK_FAT, STRONG_JAW, SLUSH_RUSH
 	db 0 ; padding
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_WATER_1, EGG_GROUND ; egg groups
