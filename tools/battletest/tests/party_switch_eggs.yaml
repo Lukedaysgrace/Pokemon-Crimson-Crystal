@@ -1,0 +1,49 @@
+# Withdrawing an Egg restores its underlying HP. Only the species list
+# identifies it as an Egg (0xfd). Leave the bench mon's HP intact here.
+- name: Baton Pass cannot send out an Egg or activate Regenerator
+  player: {species: MEW, level: 50, ability: REGENERATOR, moves: [BATON_PASS], hp: 50}
+  player2: {species: MACHOP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wPartySpecies: [1, 0xFD]}
+  rng: forced_low
+  assert:
+    - "wram('wCurBattleMon') == 0 and player.species == 'MEW'"
+    - "wram16('wPartyMon1HP') == player.start_hp"
+
+- name: U-turn still deals damage when the only reserve is an Egg
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [U_TURN]}
+  player2: {species: MACHOP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wPartySpecies: [1, 0xFD]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "player.species == 'MEW'"]
+
+- name: Roar cannot drag a player's Egg into battle
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: MACHOP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [ROAR]}
+  enemy2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  setup_wram: {wPartySpecies: [1, 0xFD]}
+  rng: forced
+  rng_value: 1
+  assert: ["player.species == 'MEW' and wram('wCurBattleMon') == 0"]
+
+- name: Roar cannot drag an opponent's Egg into battle
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [ROAR]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2: {species: MACHOP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy_class: FALKNER
+  setup_wram: {wOTPartySpecies: [1, 0xFD]}
+  rng: forced
+  rng_value: 1
+  assert: ["enemy.species == 'SNORLAX' and wram('wCurOTMon') == 0"]
+
+- name: Battle ends when the last non-Egg party member faints
+  player: {species: MAGIKARP, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: MACHOP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SEISMIC_TOSS]}
+  setup_wram: {wPartySpecies: [1, 0xFD]}
+  rng: forced_low
+  # The tester reaches DEBUGSTATE_DONE instead of waiting for another turn.
+  assert: ["wram('wDebugState') == 5"]

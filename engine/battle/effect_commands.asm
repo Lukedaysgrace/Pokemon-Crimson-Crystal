@@ -2116,7 +2116,8 @@ BattleCommand_CheckHit:
 	cp EFFECT_HURRICANE
 	ret nz
 .rain_check
-	ld a, [wBattleWeather]
+	farcall GetUserMoveWeather_b
+	ld a, b
 	cp WEATHER_RAIN
 	ret
 
@@ -2127,7 +2128,8 @@ BattleCommand_CheckHit:
 	cp EFFECT_BLIZZARD
 	ret nz
 
-	ld a, [wBattleWeather]
+	farcall GetUserMoveWeather_b
+	ld a, b
 	cp WEATHER_HAIL
 	ret
 
@@ -2504,6 +2506,10 @@ BattleCommand_FailureText:
 	cp EFFECT_POISON_MULTI_HIT
 	jr z, .multihit
 	cp EFFECT_TRIPLE_KICK
+	jr z, .multihit
+	cp EFFECT_BEAT_UP
+	jr z, .multihit
+	cp EFFECT_SCALE_SHOT
 	jr z, .multihit
 	jp EndMoveEffect
 
@@ -3424,46 +3430,44 @@ BattleCommand_ConstantDamage:
 	jr z, .reversal_got_hp
 	ld hl, wEnemyMonHP
 .reversal_got_hp
+	; Compute floor(current HP * 48 / max HP) without rounding down
+	; a three-digit maximum to fit the one-byte divisor. The quotient
+	; is bounded by the HP bar length, so at most 48 subtractions.
 	xor a
-	ldh [hDividend], a
 	ldh [hMultiplicand + 0], a
 	ld a, [hli]
 	ldh [hMultiplicand + 1], a
 	ld a, [hli]
 	ldh [hMultiplicand + 2], a
-	ld a, 48
+	ld a, HP_BAR_LENGTH_PX
 	ldh [hMultiplier], a
 	call Multiply
 	ld a, [hli]
-	ld b, a
-	ld a, [hl]
-	ldh [hDivisor], a
-	ld a, b
-	and a
-	jr z, .skip_to_divide
-
-	ldh a, [hProduct + 4]
-	srl b
-	rr a
-	srl b
-	rr a
-	ldh [hDivisor], a
+	ld d, a
+	ld e, [hl]
+	ldh a, [hProduct + 1]
+	ld c, a
 	ldh a, [hProduct + 2]
-	ld b, a
-	srl b
+	ld h, a
 	ldh a, [hProduct + 3]
-	rr a
-	srl b
-	rr a
-	ldh [hDividend + 3], a
+	ld l, a
+	ld b, 0
+.divide_hp
+	ld a, l
+	sub e
+	ld l, a
+	ld a, h
+	sbc d
+	ld h, a
+	ld a, c
+	sbc 0
+	jr c, .got_ratio
+	ld c, a
+	inc b
 	ld a, b
-	ldh [hDividend + 2], a
-
-.skip_to_divide
-	ld b, 4
-	call Divide
-	ldh a, [hQuotient + 3]
-	ld b, a
+	cp HP_BAR_LENGTH_PX
+	jr c, .divide_hp
+.got_ratio
 	ld hl, FlailReversalPower
 
 .reversal_loop
@@ -5382,9 +5386,8 @@ BattleCommand_ForceSwitch:
 	jp .succeed
 
 .trainer
-; FindAliveEnemyMons lives in the "Enemy Trainers" bank (engine/battle/ai/switch.asm)
-	farcall FindAliveEnemyMons
-	jp c, .fail
+	call CheckAnyOtherAliveEnemyMons
+	jp z, .fail
 	; Gen V+: phazing works even when its user acts first. The replacement
 	; then loses the action its predecessor had queued (see below).
 	call UpdateEnemyMonInParty
@@ -5410,16 +5413,13 @@ BattleCommand_ForceSwitch:
 	jr nc, .random_loop_trainer
 	cp c
 	jr z, .random_loop_trainer
-	push af
 	push bc
-	ld hl, wOTPartyMon1HP
-	call GetPartyLocation
-	ld a, [hli]
-	or [hl]
+	ld c, a
+	ld hl, wOTPartySpecies
+	call CheckPartySlotForBattle
+	ld a, c
 	pop bc
-	pop de
 	jr z, .random_loop_trainer
-	ld a, d
 	inc a
 	ld [wEnemySwitchMonIndex], a
 	; Forced switches still count as leaving battle for Natural Cure and
@@ -5492,8 +5492,8 @@ BattleCommand_ForceSwitch:
 	jp .succeed
 
 .vs_trainer
-	call CheckPlayerHasMonToSwitchTo
-	jp c, .fail
+	call CheckAnyOtherAlivePartyMons
+	jp z, .fail
 
 	call UpdateBattleMonInParty
 	ld a, $1
@@ -5519,17 +5519,13 @@ BattleCommand_ForceSwitch:
 	cp c
 	jr z, .random_loop_trainer_playeristarget
 
-	push af
 	push bc
-	ld hl, wPartyMon1HP
-	call GetPartyLocation
-	ld a, [hli]
-	or [hl]
+	ld c, a
+	call CheckPlayerPartySlotForBattle
+	ld a, c
 	pop bc
-	pop de
 	jr z, .random_loop_trainer_playeristarget
 
-	ld a, d
 	ld [wCurPartyMon], a
 	; SwitchPlayerMon records wLastPlayerMon itself, but an ability lookup
 	; after it runs would see the incoming mon. Run the outgoing ability first.
@@ -5581,35 +5577,6 @@ BattleCommand_ForceSwitch:
 	ld hl, BlownAwayText
 .do_text
 	jp StdBattleTextbox
-
-CheckPlayerHasMonToSwitchTo:
-	ld a, [wPartyCount]
-	ld d, a
-	ld e, 0
-	ld bc, PARTYMON_STRUCT_LENGTH
-.loop
-	ld a, [wCurBattleMon]
-	cp e
-	jr z, .next
-
-	ld a, e
-	ld hl, wPartyMon1HP
-	call AddNTimes
-	ld a, [hli]
-	or [hl]
-	jr nz, .not_fainted
-
-.next
-	inc e
-	dec d
-	jr nz, .loop
-
-	scf
-	ret
-
-.not_fainted
-	and a
-	ret
 
 BattleCommand_EndLoop:
 ; endloop
@@ -6483,6 +6450,12 @@ BattleCommand_Heal:
 .restore_full_hp
 	ld hl, GetMaxHP
 	call CallBattleCore
+	call .finish
+	; Rest inflicted sleep on the user. Resolve its Berry before the
+	; opponent's next action or Bad Dreams, honoring Unnerve and Klutz.
+	call BattleCommand_SwitchTurn
+	farcall UseHeldStatusHealingItem
+	jp BattleCommand_SwitchTurn
 .finish
 	call AnimateCurrentMove
 	call BattleCommand_SwitchTurn
@@ -6855,13 +6828,8 @@ BattleCommand_TimeBasedHealContinue:
 	dec c ; double
 
 .Weather:
-	; Mega Sol: the user's heal acts as if the sun were shining
-	farcall GetTrueUserAbility_b
+	farcall GetUserMoveWeather_b
 	ld a, b
-	cp MEGA_SOL
-	jr z, .sun_boost
-
-	ld a, [wBattleWeather]
 	bit WEATHER_SUPPRESSED_F, a
 	jr nz, .Heal
 	and WEATHER_TYPE_MASK
@@ -6874,10 +6842,6 @@ BattleCommand_TimeBasedHealContinue:
 	jr z, .Heal
 	dec c
 	dec c
-	jr .Heal
-
-.sun_boost
-	inc c
 
 .Heal:
 	ld b, 0

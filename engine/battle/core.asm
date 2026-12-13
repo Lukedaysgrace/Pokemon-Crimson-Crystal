@@ -3921,49 +3921,28 @@ ResetEnemyStatLevels:
 	ret
 
 CheckPlayerPartyForFitMon:
-; Has the player any mon in his Party that can fight?
-	ld a, [wPartyCount]
-	ld e, a
-	xor a
-	ld hl, wPartyMon1HP
-	ld bc, PARTYMON_STRUCT_LENGTH - 1
-.loop
-	or [hl]
-	inc hl ; + 1
-	or [hl]
-	add hl, bc
-	dec e
-	jr nz, .loop
-	ld d, a
+; Include the current mon when deciding whether the player has lost.
+	ld e, $ff
+	farcall CheckPlayerPartyExceptE
+	ld d, 0
+	ret z
+	inc d
 	ret
 
 CheckIfCurPartyMonIsFitToFight:
 	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1HP
-	call GetPartyLocation
-	ld a, [hli]
-	or [hl]
+	ld c, a
+	farcall CheckPlayerPartySlotForBattle
 	ret nz
 
-	ld a, [wBattleHasJustStarted]
-	and a
-	jr nz, .finish_fail
-	ld hl, wPartySpecies
-	ld a, [wCurPartyMon]
-	ld c, a
-	ld b, 0
-	add hl, bc
-	ld a, [hl]
 	cp EGG
 	ld hl, BattleText_AnEGGCantBattle
-	jr z, .print_textbox
-
+	jr z, .failed
 	ld hl, BattleText_TheresNoWillToBattle
-
-.print_textbox
-	call StdBattleTextbox
-
-.finish_fail
+.failed
+	ld a, [wBattleHasJustStarted]
+	and a
+	call z, StdBattleTextbox
 	xor a
 	ret
 
@@ -4724,6 +4703,10 @@ ItemRecoveryAnim:
 	push hl
 	push de
 	push bc
+	; A Berry can activate between strikes. The interrupted move still
+	; needs its animation parameter (also Triple Kick/Axel's hit index).
+	ld a, [wBattleAnimParam]
+	push af
 	call EmptyBattleTextbox
 	call SwitchTurnCore
 	xor a
@@ -4747,6 +4730,8 @@ ItemRecoveryAnim:
 	ld [wFXAnimID], a
 	predef PlayBattleAnim
 	call SwitchTurnCore
+	pop af
+	ld [wBattleAnimParam], a
 	pop bc
 	pop de
 	pop hl

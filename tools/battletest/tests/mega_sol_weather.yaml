@@ -1,0 +1,121 @@
+# Mega Sol only changes the weather seen by its holder's moves.
+- name: Mega Sol Solar Beam fires at full power in rain
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [SOLARBEAM]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonSpclAtk: [0, 100], wEnemyMonSpclDef: [0, 100]}
+  weather: rain
+  rng: forced_high
+  assert: ["weather == 1", "enemy.start_hp - enemy.hp == 54"]
+
+- name: Mega Sol Solar Blade ignores hail's damage penalty
+  player: {species: MEW, level: 50, ability: MAGIC_GUARD, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: MEGA_SOL, moves: [SOLAR_BLADE]}
+  setup_wram: {wEnemyMonAttack: [0, 100], wBattleMonDefense: [0, 100]}
+  weather: hail
+  rng: forced_high
+  assert: ["weather == 4", "player.start_hp - player.hp == 57", "enemy.start_hp - enemy.hp == enemy.maxhp // 16"]
+
+- name: Neutralizing Gas keeps Mega Sol Solar Beam charging in rain
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [SOLARBEAM]}
+  enemy: {species: MEW, level: 50, ability: NEUTRALIZING_GAS, moves: [SPLASH]}
+  weather: rain
+  rng: forced_high
+  assert: ["enemy.hp == enemy.start_hp", "player.pp[0] == player.start_pp[0] - 1"]
+
+# At equal stats the base rolls are 43 for Flamethrower and 30 for BubbleBeam.
+- name: Mega Sol applies sun once and keeps rain for the other battler
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [FLAMETHROWER]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BUBBLEBEAM]}
+  setup_wram: {wBattleMonSpclAtk: [0, 100], wEnemyMonSpclDef: [0, 100], wEnemyMonSpclAtk: [0, 100], wBattleMonSpclDef: [0, 100]}
+  weather: rain
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 64", "player.start_hp - player.hp == 45", "weather == 1"]
+
+- name: Mega Sol halves Water damage in rain without a second rounding
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [BUBBLEBEAM]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonSpclAtk: [0, 100], wEnemyMonSpclDef: [0, 100]}
+  weather: rain
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 15"]
+
+# A 0x98 roll lands at 70% but misses at sun's 50%.
+- name: Mega Sol Thunder uses sun accuracy even in rain
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [THUNDER]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDER]}
+  weather: rain
+  rng: forced
+  rng_value: 0x98
+  assert: ["enemy.hp == enemy.start_hp", "player.hp < player.start_hp"]
+
+- name: Mega Sol Hurricane uses sun accuracy in clear weather
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: MEGA_SOL, moves: [HURRICANE]}
+  weather: none
+  rng: forced
+  rng_value: 0x98
+  assert: ["player.hp == player.start_hp"]
+
+- name: Mega Sol Blizzard has no hail accuracy guarantee
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [BLIZZARD]}
+  enemy: {species: MEW, level: 50, ability: MAGIC_GUARD, moves: [SPLASH]}
+  weather: hail
+  rng: forced_high
+  assert: ["enemy.hp == enemy.start_hp"]
+
+# Mega Sol's moves see sun, so they also skip the weather-based defensive
+# boosts (Bulbapedia): Rock Sp. Def in sandstorm, Ice Defense in hail, and
+# Sand Veil / Snow Cloak evasion. Golem and Jynx ignore the weather chip.
+- name: Mega Sol special hit on a Rock-type in clear weather
+  id: mega_sol_rock_clear
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [PSYCHIC_M]}
+  enemy: {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: none
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+
+- name: Sandstorm still boosts a Rock-type's Sp. Def against other attackers
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PSYCHIC_M]}
+  enemy: {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp < result('mega_sol_rock_clear')['enemy']['damage']"]
+
+- name: Mega Sol ignores the sandstorm Sp. Def boost
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [PSYCHIC_M]}
+  enemy: {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == result('mega_sol_rock_clear')['enemy']['damage']"]
+
+- name: Mega Sol physical hit on an Ice-type in clear weather
+  id: mega_sol_ice_clear
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [TACKLE]}
+  enemy: {species: JYNX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: none
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+
+- name: Mega Sol ignores the hail Defense boost
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [TACKLE]}
+  enemy: {species: JYNX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: hail
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == result('mega_sol_ice_clear')['enemy']['damage']"]
+
+# A 0xE0 roll hits a 100% move but misses after Sand Veil's x0.8.
+- name: Sand Veil makes a 100% move miss on a 0xE0 roll
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: GOLEM, level: 50, ability: SAND_VEIL, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced
+  rng_value: 0xE0
+  assert: ["enemy.hp == enemy.start_hp"]
+
+- name: Mega Sol ignores Sand Veil
+  player: {species: MEW, level: 50, ability: MEGA_SOL, moves: [TACKLE]}
+  enemy: {species: GOLEM, level: 50, ability: SAND_VEIL, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced
+  rng_value: 0xE0
+  assert: ["enemy.hp < enemy.start_hp"]

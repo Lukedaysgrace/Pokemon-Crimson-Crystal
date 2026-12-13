@@ -494,11 +494,22 @@ FindAliveEnemyMons:
 	cp e
 	jr z, .next
 
+	; A withdrawn Egg can have HP; only the species list marks it.
 	push bc
+	push hl
+	ld hl, wOTPartySpecies
+	ld c, e
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	pop hl
+	cp EGG
+	jr z, .not_alive
 	ld b, [hl]
 	inc hl
 	ld a, [hld]
 	or b
+.not_alive
 	pop bc
 	jr z, .next
 

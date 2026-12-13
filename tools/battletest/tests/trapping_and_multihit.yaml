@@ -49,8 +49,9 @@
 # Seed the battle RNG after entry. First byte picks Splash, followed by
 # accuracy, critical hit and damage variation for each kick. A roll of
 # 255 misses either attack, unless the accuracy check is skipped.
-- name: Triple Kick stops after one hit without consuming Blunder Policy
-  player: {species: MEW, level: 50, ability: NO_ABILITY, item: BLUNDER_POLICY, moves: [TRIPLE_KICK, SPLASH]}
+# (Blunder Policy is a retired item, so this no longer holds one.)
+- name: Triple Kick stops after one hit when a later kick misses
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TRIPLE_KICK, SPLASH]}
   enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
   rng: seeded
   setup_wram: {wLinkBattleRNCount: 0, wLinkBattleRNs: [20, 20, 20, 255, 255, 255, 255, 255, 255, 255]}
@@ -58,7 +59,7 @@
   turns: 2
   assert:
     - "wram('wEnemyRageFistHits') == 1 and enemy.hp < enemy.start_hp"
-    - "player.item == 'BLUNDER_POLICY' and player.stat_levels[2] == 7"
+    - "player.stat_levels[2] == 7"
     - "player.pp[1] == player.start_pp[1] - 1"
 
 - name: Triple Axel can miss its third hit

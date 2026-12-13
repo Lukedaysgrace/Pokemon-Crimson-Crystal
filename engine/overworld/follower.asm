@@ -871,14 +871,16 @@ FollowerPlaceAfterLanding:
 	call GetTileCollision
 	cp WATERTILE
 	jr nz, FollowerPlaceBesidePlayer
-	call FollowerPlaceBehindPlayer
-	xor a
-	ret
+	; A swimmer can start moving into the vacated tile on the frame the
+	; player lands. Apply the same occupancy and edge checks as on land.
+	call FollowerFindFreeNeighbor.CheckDirection
+	jr nc, FollowerPlaceBesidePlayer.place
 
 FollowerPlaceBesidePlayer:
 ; a = $f2 if no free tile was found
 	call FollowerFindFreeNeighbor
 	jr c, .fail
+.place
 	ld hl, wMapObjects + FOLLOWER_MAPOBJ * OBJECT_LENGTH + MAPOBJECT_Y_COORD
 	ld [hl], e
 	inc hl
@@ -940,6 +942,8 @@ FollowerFindFreeNeighbor:
 	call IsInArray
 	pop bc
 	jr nc, .bad
+.CheckDirection:
+; bc = direction of a tile with suitable terrain
 	ld a, [wPlayerStandingMapX]
 	ld d, a
 	ld a, [wPlayerStandingMapY]
@@ -1662,10 +1666,17 @@ FollowerChooseColorSlot:
 	jr nz, .weather_ok
 	set PAL_OW_PINK, d
 .weather_ok
-; the player and every object on this map (shown or not)
-	ld a, [wPlayerSprite]
+; Protect the walking player's colors even when Surfing Pikachu is on
+; screen. Dismounting changes sprites without reloading the map palettes.
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	ld a, SPRITE_GOLD
+	jr z, .player
+	ld a, SPRITE_LYRA
+.player
 	call GetSpritePalette
 	call .Mark
+; every object on this map (shown or not)
 	ld bc, wMapObjects + OBJECT_LENGTH
 	ld e, FOLLOWER_MAPOBJ - 1
 .object
@@ -1740,7 +1751,8 @@ FollowerChooseColorSlot:
 	ret
 
 .Order:
-	db PAL_OW_BROWN, PAL_OW_GREEN, PAL_OW_PURPLE, PAL_OW_BLUE, PAL_OW_RED
+	; The recall ball and Surfing Pikachu always need PAL_OW_RED.
+	db PAL_OW_BROWN, PAL_OW_GREEN, PAL_OW_PURPLE, PAL_OW_BLUE
 	db PAL_OW_TREE, PAL_OW_ROCK, -1
 
 .Mark:

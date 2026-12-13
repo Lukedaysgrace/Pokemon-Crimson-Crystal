@@ -1,0 +1,75 @@
+# A Berry animation uses the same scratch byte as Triple Kick's hit index.
+- name: Triple Kick damage without a Berry
+  id: kick_damage_control
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TRIPLE_KICK]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], hp: 51}
+  rng: forced_low
+  assert: ["wram('wEnemyRageFistHits') == 3", "0 < enemy.hp < enemy.start_hp"]
+
+- name: A Berry eaten after kick one heals 10 HP without changing later kicks
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TRIPLE_KICK]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], hp: 51, item: BERRY}
+  rng: forced_low
+  assert:
+    - "wram('wEnemyRageFistHits') == 3 and enemy.item == 'NO_ITEM'"
+    - "enemy.hp == result('kick_damage_control')['enemy']['hp'] + 10"
+
+- name: Twineedle can poison on the second hit after breaking Substitute
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TWINEEDLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemySubstituteHP: 1}
+  rng: forced_low
+  assert: ["wram('wEnemyRageFistHits') == 1", "enemy.status & 8"]
+
+- name: A PSNCureBerry cures the first Twineedle sting before the second can poison again
+  player: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], item: PSNCUREBERRY}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TWINEEDLE]}
+  rng: forced_low
+  assert: ["wram('wPlayerRageFistHits') == 2", "player.item == 'NO_ITEM'", "player.status & 8"]
+
+- name: Sheer Force suppresses poison on both Twineedle hits
+  player: {species: MEW, level: 50, ability: SHEER_FORCE, moves: [TWINEEDLE]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH], item: PSNCUREBERRY}
+  rng: forced_low
+  assert: ["wram('wEnemyRageFistHits') == 2", "enemy.item == 'PSNCUREBERRY'", "enemy.status == 0"]
+
+- name: Mint Berry wakes the Rest user before Bad Dreams
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [REST], hp: 40, item: MINT_BERRY}
+  enemy: {species: SNORLAX, level: 50, ability: BAD_DREAMS, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["player.item == 'NO_ITEM' and player.status == 0", "player.hp == player.maxhp"]
+
+- name: An enemy Rest user can eat its MiracleBerry before the slower Dream Eater
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [DREAM_EATER]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [REST], hp: 40, item: MIRACLEBERRY}
+  rng: forced_low
+  assert: ["wram('wEnemyGoesFirst') == 1", "enemy.item == 'NO_ITEM' and enemy.status == 0", "enemy.hp == enemy.maxhp"]
+
+- name: Unnerve stops a Rest user from immediately eating its Mint Berry
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [REST], hp: 40, item: MINT_BERRY}
+  enemy: {species: SNORLAX, level: 50, ability: UNNERVE, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["player.item == 'MINT_BERRY' and player.status & 7", "player.hp == player.maxhp"]
+
+# With 315 max HP, rounding the denominator down to 312 changes all
+# three of these power brackets. Splash leaves the recorded power intact.
+- name: Reversal at 13 of 315 HP uses the strongest power bracket
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [REVERSAL]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonHP: [0, 13], wBattleMonMaxHP: [1, 59]}
+  rng: forced_high
+  assert: ["wram('wDamageCalcBasePower') == 200"]
+
+- name: Flail at 65 of 315 HP still has 100 power
+  player: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FLAIL]}
+  setup_wram: {wEnemyMonHP: [0, 65], wEnemyMonMaxHP: [1, 59]}
+  rng: forced_high
+  assert: ["wram('wDamageCalcBasePower') == 100"]
+
+- name: Technician does not boost Flail at 111 of 315 HP
+  player: {species: MEW, level: 50, ability: TECHNICIAN, moves: [FLAIL]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonHP: [0, 111], wBattleMonMaxHP: [1, 59], wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["wram('wDamageCalcBasePower') == 80", "enemy.start_hp - enemy.hp == 37"]

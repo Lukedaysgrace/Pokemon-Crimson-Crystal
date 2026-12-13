@@ -90,15 +90,10 @@ BattleRechargeNextTurn_Core:
 	ret
 
 BattleSkipSunCharge_Core:
-	ld a, [wBattleWeather]
-	cp WEATHER_SUN
-	jr z, .skip_charge
-	; Mega Sol: the user's Solar Beam acts as if the sun were shining
-	farcall GetTrueUserAbility_b
+	farcall GetUserMoveWeather_b
 	ld a, b
-	cp MEGA_SOL
+	cp WEATHER_SUN
 	ret nz
-.skip_charge
 	ld b, charge_command
 	callfar SkipToBattleCommand
 	ret
@@ -1405,8 +1400,12 @@ WeatherDefenseBoost_Core:
 ; if its type benefits from the current weather:
 ; - Ice-types get 1.5x Defense against physical moves in hail.
 ; - Rock-types get 1.5x Sp.Def against special moves in a sandstorm.
+; A Mega Sol attacker's moves see sun, so they ignore both boosts.
 	push de
-	ld a, [wBattleWeather]
+	push bc
+	farcall GetUserMoveWeather_b
+	ld a, b
+	pop bc
 	cp WEATHER_HAIL
 	jr z, .hail
 	cp WEATHER_SANDSTORM

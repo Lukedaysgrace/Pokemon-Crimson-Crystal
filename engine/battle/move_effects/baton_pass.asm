@@ -204,54 +204,55 @@ ResetBatonPassStatus:
 	ret
 
 CheckAnyOtherAlivePartyMons:
-	ld hl, wPartyMon1HP
-	ld a, [wPartyCount]
-	ld d, a
 	ld a, [wCurBattleMon]
 	ld e, a
+CheckPlayerPartyExceptE:
+	ld hl, wPartyCount
 	jr CheckAnyOtherAliveMons
 
 CheckAnyOtherAliveEnemyMons:
-	ld hl, wOTPartyMon1HP
-	ld a, [wOTPartyCount]
-	ld d, a
 	ld a, [wCurOTMon]
 	ld e, a
-
-	; fallthrough
+	ld hl, wOTPartyCount
 
 CheckAnyOtherAliveMons:
-; Check for nonzero HP starting from partymon
-; HP at hl for d partymons, besides current mon e.
-
-; Return nz if any are alive.
-
-	xor a
-	ld b, a
-	ld c, a
+; Return nz and the first usable slot in c, skipping slot e ($ff for none).
+	ld d, [hl]
+	inc hl ; species list follows the party count
+	ld c, 0
 .loop
 	ld a, c
 	cp d
-	jr z, .done
+	ret z
 	cp e
 	jr z, .next
-
-	ld a, [hli]
-	or b
-	ld b, a
-	ld a, [hld]
-	or b
-	ld b, a
-
+	push hl
+	call CheckPartySlotForBattle
+	pop hl
+	ret nz
 .next
-	push bc
-	ld bc, PARTYMON_STRUCT_LENGTH
-	add hl, bc
-	pop bc
 	inc c
 	jr .loop
 
-.done
-	ld a, b
-	and a
+CheckPlayerPartySlotForBattle:
+	ld hl, wPartySpecies
+CheckPartySlotForBattle:
+; hl = party species list, c = slot. A withdrawn Egg may have HP.
+; Return nz if usable, otherwise z with a = EGG or 0. Preserve c, de.
+	push hl
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	pop hl
+	cp EGG
+	ret z
+	assert wPartyMon1HP - wPartySpecies == wOTPartyMon1HP - wOTPartySpecies
+	push bc
+	ld a, c
+	ld bc, wPartyMon1HP - wPartySpecies
+	add hl, bc
+	call GetPartyLocation
+	pop bc
+	ld a, [hli]
+	or [hl]
 	ret

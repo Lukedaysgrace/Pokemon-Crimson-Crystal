@@ -2906,8 +2906,6 @@ RunDamageModifiers:
 	jp z, .steely_spirit
 	cp MEGA_LAUNCHER
 	jp z, .mega_launcher
-	cp MEGA_SOL
-	jp z, .mega_sol
 	cp SAND_FORCE
 	jp z, .sand_force
 	cp HUGE_POWER
@@ -3317,41 +3315,6 @@ RunDamageModifiers:
 .sand_force_boost
 	ld a, 130
 	call DamagePercent
-	jp .defender
-
-.mega_sol
-	; the user's moves act as if Sunny Day were active:
-	; Fire x1.5, Water x0.5 (compensating if rain is really up)
-	ld a, [wBattleWeather]
-	cp WEATHER_SUN
-	jp z, .defender ; real sun already applied
-	cp WEATHER_RAIN
-	jp z, .mega_sol_rain
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp FIRE
-	jp z, .mega_sol_fire
-	cp WATER
-	jp nz, .defender
-	call HalveDamage
-	jp .defender
-.mega_sol_fire
-	call DamageX1_5
-	jp .defender
-.mega_sol_rain
-	; rain already halved Fire / boosted Water - convert to sun's numbers
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp FIRE
-	jp z, .mega_sol_rain_fire
-	cp WATER
-	jp nz, .defender
-	ld a, 33 ; x1.5 rain boost -> x0.5 net
-	call DamagePercent
-	jp .defender
-.mega_sol_rain_fire
-	call DoubleDamage
-	call DamageX1_5 ; x0.5 rain cut -> x1.5 net
 	jp .defender
 
 CurrentMoveIsBodyPress:
@@ -4466,12 +4429,13 @@ AbilityAccuracyMods::
 	jr ReduceAccuracyQuarter_Defender
 
 .sand_veil
-	ld a, [wBattleWeather]
+	; A Mega Sol attacker's moves see sun, so the evasion boost is lost.
+	call GetUserMoveWeather
 	cp WEATHER_SANDSTORM
 	ret nz
 	jr ReduceAccuracyQuarter
 .snow_cloak
-	ld a, [wBattleWeather]
+	call GetUserMoveWeather
 	cp WEATHER_HAIL
 	ret nz
 	jr ReduceAccuracyQuarter
@@ -7164,6 +7128,23 @@ GetTrueUserAbility_b::
 	ld b, a
 	ret
 
+GetUserMoveWeather_b::
+; Only the user's moves see Mega Sol's sun. Apply it at the weather step
+; so Solar Beam keeps full power and Fire/Water only get rounded once.
+	call GetUserMoveWeather
+	ld b, a
+	ret
+
+GetUserMoveWeather:
+; a = the weather the user's moves see. Preserves bc, de and hl.
+; Cloud Nine doesn't stop Mega Sol: it changes no real weather.
+	call GetTrueUserAbility
+	cp MEGA_SOL
+	ld a, WEATHER_SUN
+	ret z
+	ld a, [wBattleWeather]
+	ret
+
 FoeUnnerveCheck_b::
 ; b = TRUE if the turn holder (a held-item holder) can't eat Berries because
 ; its opponent has Unnerve.
@@ -7310,8 +7291,8 @@ TechnicianBoostsCurrentHit:
 ; it after every base-power change. damagecalc records the variable-power
 ; moves' computed power (Return, Frustration, Present, Magnitude, Flail,
 ; Reversal, Gyro Ball, Rage Fist; Weather Ball's struct power). Fury Cutter,
-; Rollout, Acrobatics, Avalanche, Hex/Infernal Parade and Pursuit instead
-; double their damage after stab, so count those doublings here; they are
+; Rollout, Acrobatics, Avalanche, Hex/Infernal Parade, Barb Barrage and
+; Pursuit double damage after stab, so count those doublings here. They are
 ; base-power multipliers in the modern games, which Technician sees.
 ; (Gust/Twister/Stomp/Magnitude-style doubling against a semi-invulnerable
 ; or minimized target is a damage modifier, so it doesn't count.)
@@ -7359,6 +7340,8 @@ TechnicianBoostsCurrentHit:
 	jr z, .avalanche
 	cp EFFECT_HEX
 	jr z, .hex
+	cp EFFECT_BARB_BARRAGE
+	jr z, .barb_barrage
 	cp EFFECT_PURSUIT
 	ret nz
 	; Pursuit: doubled against a target that is switching out
@@ -7389,15 +7372,20 @@ TechnicianBoostsCurrentHit:
 	ret
 
 .avalanche
-	; doubled when the target moved first and hit the user this turn
-	ld a, [wEnemyGoesFirst]
-	ld e, a
-	ldh a, [hBattleTurn]
-	xor e
-	ret z
-	ld a, BATTLE_VARS_LAST_COUNTER_MOVE_OPP
-	call GetBattleVar
+	; AI prediction uses ordinary power before this turn's attacks.
+	ld a, [wAIDamagePrediction]
 	and a
+	ret nz
+	farcall AvalancheShouldDouble_Core
+	ret z
+	inc c
+	ret
+
+.barb_barrage
+	; The venoshockdouble command only checks poison.
+	ld a, BATTLE_VARS_STATUS_OPP
+	call GetBattleVar
+	and 1 << PSN
 	ret z
 	inc c
 	ret
