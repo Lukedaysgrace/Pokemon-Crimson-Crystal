@@ -118,3 +118,53 @@
     - "enemy.start_hp - enemy.hp == enemy.maxhp // 2"
     - "player.substatus[0] & 2 and wram('wPlayerSubstituteHP') == 20"
     - "player.hp == player.start_hp"
+
+# Stamina counts hits. Torment blocks a new selection, but the remaining
+# turns of a locked move still belong to its first use.
+- name: Torment blocks a second Tackle
+  player: {species: MEW, level: 20, ability: NO_ABILITY, moves: [TACKLE, SPLASH]}
+  enemy: {species: MEW, level: 100, ability: STAMINA, moves: [TORMENT]}
+  rng: forced_low
+  turns: 2
+  move_script: [1, 1]
+  assert: ["enemy.stat_levels[1] == 8", "player.pp[0] == player.start_pp[0] - 1"]
+
+- name: Torment lets Solar Blade finish charging
+  player: {species: MEW, level: 20, ability: NO_ABILITY, moves: [SOLAR_BLADE, SPLASH]}
+  enemy: {species: MEW, level: 100, ability: STAMINA, moves: [TORMENT]}
+  rng: forced_low
+  turns: 2
+  move_script: [1, 1]
+  assert: ["enemy.stat_levels[1] == 8", "player.pp[0] == player.start_pp[0] - 1"]
+
+- name: Torment lets an enemy using Fly land its attack
+  enemy: {species: MEW, level: 20, ability: NO_ABILITY, moves: [FLY]}
+  player: {species: MEW, level: 100, ability: STAMINA, moves: [TORMENT]}
+  rng: forced_low
+  turns: 2
+  move_script: [1, 1]
+  assert: ["player.stat_levels[1] == 8", "enemy.pp[0] == enemy.start_pp[0] - 1"]
+
+- name: Torment allows the second hit of Rollout
+  player: {species: MEW, level: 20, ability: NO_ABILITY, moves: [ROLLOUT, SPLASH]}
+  enemy: {species: MEW, level: 100, ability: STAMINA, moves: [TORMENT]}
+  rng: forced_low
+  turns: 2
+  move_script: [1, 1]
+  assert: ["enemy.stat_levels[1] == 9"]
+
+- name: Torment allows the second hit of Thrash
+  player: {species: MEW, level: 20, ability: NO_ABILITY, moves: [THRASH, SPLASH]}
+  enemy: {species: MEW, level: 100, ability: STAMINA, moves: [TORMENT]}
+  rng: forced_low
+  turns: 2
+  move_script: [1, 1]
+  assert: ["enemy.stat_levels[1] == 9", "player.pp[0] == player.start_pp[0] - 1"]
+
+- name: Torment lets Bide release stored damage on turn three
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [BIDE, SPLASH], substatus: [TORMENTED]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  rng: forced_low
+  turns: 3
+  move_script: [1, 1, 1]
+  assert: ["enemy.hp < enemy.start_hp", "player.pp[0] == player.start_pp[0] - 1"]

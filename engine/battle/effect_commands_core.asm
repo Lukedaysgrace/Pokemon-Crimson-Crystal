@@ -774,20 +774,14 @@ BattleShellSideArm_Core:
 
 BattleEerieSpell_Core:
 ; Sap 3 PP from the target's last used move (silent when impossible).
-; It is a guaranteed additional effect: Sheer Force boosts the hit and
-; suppresses this PP loss. Keep the direct gate so Eerie Spell retains its
-; intentional ability to affect a target behind Substitute.
-	farcall GetTrueUserAbility_b
-	ld a, b
-	cp SHEER_FORCE
-	jr nz, .apply
-	farcall CurrentMoveHasSheerForceEffect
-	ret c
-.apply
 	ld a, [wAttackMissed]
 	and a
 	ret nz
-	ld bc, PARTYMON_STRUCT_LENGTH
+	; Check secondary-effect immunities without a Substitute check.
+	; Eerie Spell is a sound move and its PP drain is guaranteed.
+	ld b, $ff
+	farcall AbilityEffectChanceMods
+	ret c
 	ld hl, wEnemyMonMoves
 	ldh a, [hBattleTurn]
 	and a

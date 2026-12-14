@@ -4140,6 +4140,8 @@ TargetEvadesTryHitAbilities:
 	ret
 
 GrassBlocksCurrentPowder:
+; Grass typing and Safety Goggles block powders after Sap Sipper has
+; a chance to absorb Grass moves, unless Mold Breaker bypasses it.
 	push bc
 	push hl
 	call SwitchTurn
@@ -4147,23 +4149,15 @@ GrassBlocksCurrentPowder:
 	call SwitchTurn
 	pop hl
 	pop bc
-	jr nz, .grass_check
-	push hl
-	push bc
-	ld hl, PowderMoves
-	call CurrentMoveInList
-	pop bc
-	pop hl
-	ret c
-.grass_check
-; Carry if the target's Grass typing blocks this powder/spore move.
-; Sap Sipper absorbs a Grass-type powder before that (Showdown runs TryHit
-; abilities before the powder immunity step), unless Mold Breaker ignores it.
+	jr z, .check_powder
 	call OpponentIsGrassType
 	jr nz, .not_blocked
+.check_powder
 	push bc
+	push hl
 	ld hl, PowderMoves
 	call CurrentMoveInList
+	pop hl
 	pop bc
 	ret nc
 	call GetOpponentIgnorableAbility
@@ -4184,8 +4178,6 @@ AbilityPreHitTargetBlock::
 ; Carry if an opponent-targeted move is blocked before accuracy handling.
 ; This must run at the very start of checkhit so Lock-On, X Accuracy,
 ; always-hit effects and weather accuracy shortcuts cannot bypass it.
-	; Grass typing blocks powders (a Grass-type Sap Sipper holder absorbs
-	; Grass powders later, in AbilityAccuracyMods).
 	call GrassBlocksCurrentPowder
 	ret c
 	; The delayed strike is an end-of-turn event, not this turn's selected
@@ -4194,6 +4186,10 @@ AbilityPreHitTargetBlock::
 	call GetBattleVar
 	cp EFFECT_FUTURE_SIGHT
 	ret z ; cp equality also clears carry
+	; Give Sap Sipper and Wind Rider the same chance to absorb a status
+	; move as the earlier stab hook gives them for moves like Stun Spore.
+	call AbilityAccuracyMods.status_class_block
+	ret c
 	; Since Gen VII, Dark-type opponents are immune to status moves whose
 	; priority was raised by Prankster. This hook only receives moves that
 	; actually target the opposing Pokemon, so self/side moves remain valid.
@@ -4210,9 +4206,7 @@ AbilityPreHitTargetBlock::
 .not_prankster
 	; Armor Tail / Queenly Majesty fail increased-priority moves outright.
 	; "Priority" is EFFECTIVE priority, counting Prankster/Gale Wings/Triage.
-	call AbilityPriorityTargetBlock
-	ret c
-	jp AbilityAccuracyMods.status_class_block
+	jp AbilityPriorityTargetBlock
 
 AbilityPriorityTargetBlock::
 ; Priority shields also block global Perish Song. Keep this check separate

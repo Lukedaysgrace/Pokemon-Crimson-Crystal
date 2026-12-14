@@ -259,8 +259,8 @@ PastelVeilDescription:
 	done
 
 FlashFireDescription:
-	text "Absorbs FIRE moves"
-	next "to power up FIRE."
+	text "Absorbs FIRE. Ups"
+	next "higher ATK stat."
 	done
 
 OwnTempoDescription:
@@ -565,8 +565,8 @@ SuperLuckDescription:
 	done
 
 AftermathDescription:
-	text "Damages the foe on"
-	next "fainting."
+	text "Hurts the foe if"
+	next "contact KOs it."
 	done
 
 TintedLensDescription:
@@ -791,8 +791,8 @@ NeutralizingGasDescription:
 	done
 
 WindRiderDescription:
-	text "Gives immunity to"
-	next "wind-based moves."
+	text "Blocks wind moves"
+	next "and raises ATTACK."
 	done
 
 SteelySpiritDescription:
@@ -902,7 +902,7 @@ PoisonPuppeteerDescription:
 
 ToxicDebrisDescription:
 	text "Lays TOXIC SPIKES"
-	next "when hit."
+	next "on physical hits."
 	done
 
 QueenlyMajestyDescription:

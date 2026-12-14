@@ -91,3 +91,72 @@
   rng: forced
   rng_value: 0xe4
   assert: ["enemy.hp == enemy.start_hp"]
+
+# Growl spends one PP before Eerie Spell hits. Only an unblocked
+# secondary effect should take the additional three PP.
+- name: Shield Dust prevents Eerie Spell's PP drain
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [EERIE_SPELL]}
+  enemy: {species: MEW, level: 50, ability: SHIELD_DUST, moves: [GROWL]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "enemy.pp[0] == enemy.start_pp[0] - 1"]
+
+- name: Mold Breaker lets Eerie Spell drain PP through Shield Dust
+  player: {species: SNORLAX, level: 50, ability: MOLD_BREAKER, moves: [EERIE_SPELL]}
+  enemy: {species: MEW, level: 50, ability: SHIELD_DUST, moves: [GROWL]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "enemy.pp[0] == enemy.start_pp[0] - 4"]
+
+- name: Covert Cloak stops an enemy's Eerie Spell PP drain even with Mold Breaker
+  enemy: {species: SNORLAX, level: 50, ability: MOLD_BREAKER, moves: [EERIE_SPELL]}
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: COVERT_CLOAK, moves: [GROWL]}
+  rng: forced_low
+  assert: ["player.hp < player.start_hp", "player.pp[0] == player.start_pp[0] - 1"]
+
+- name: Stout Charm prevents Eerie Spell's PP drain
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [EERIE_SPELL]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, item: STOUT_CHARM, moves: [GROWL]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "enemy.pp[0] == enemy.start_pp[0] - 1"]
+
+- name: Sheer Force removes Eerie Spell's PP drain
+  player: {species: SNORLAX, level: 50, ability: SHEER_FORCE, moves: [EERIE_SPELL]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GROWL]}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "enemy.pp[0] == enemy.start_pp[0] - 1"]
+
+- name: Eerie Spell still drains PP through Substitute
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [EERIE_SPELL]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [GROWL], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemySubstituteHP: 20}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "enemy.pp[0] == enemy.start_pp[0] - 4", "wram('wEnemySubstituteHP') == 20"]
+
+- name: Sap Sipper absorbs Spore before a Dark type's Prankster immunity
+  player: {species: MEW, level: 50, ability: PRANKSTER, moves: [SPORE]}
+  enemy: {species: UMBREON, level: 50, ability: SAP_SIPPER, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "enemy.stat_levels[0] == 8"]
+
+- name: Wind Rider absorbs Prankster Whirlwind on a Dark type
+  player: {species: UMBREON, level: 50, ability: WIND_RIDER, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: PRANKSTER, moves: [WHIRLWIND]}
+  rng: forced_low
+  assert: ["player.stat_levels[0] == 8"]
+
+- name: Sap Sipper absorbs Stun Spore exactly once before Safety Goggles
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [STUN_SPORE]}
+  enemy: {species: MEW, level: 50, ability: SAP_SIPPER, item: SAFETY_GOGGLES, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "enemy.stat_levels[0] == 8"]
+
+- name: Safety Goggles still block Spore when Mold Breaker bypasses Sap Sipper
+  player: {species: MEW, level: 50, ability: MOLD_BREAKER, moves: [SPORE]}
+  enemy: {species: MEW, level: 50, ability: SAP_SIPPER, item: SAFETY_GOGGLES, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "enemy.stat_levels[0] == 7"]
+
+- name: Protect stops Prankster Spore before Sap Sipper
+  player: {species: MEW, level: 50, ability: PRANKSTER, moves: [SPORE]}
+  enemy: {species: UMBREON, level: 50, ability: SAP_SIPPER, moves: [PROTECT]}
+  rng: forced_low
+  assert: ["enemy.status == 0", "enemy.stat_levels[0] == 7"]
