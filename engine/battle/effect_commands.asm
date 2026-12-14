@@ -5870,6 +5870,7 @@ BattleCommand_Charge:
 .move_messages
 	dw RAZOR_WIND, .RazorWind
 	dw SOLARBEAM,  .Solarbeam
+	dw SOLAR_BLADE, .Solarbeam
 	dw SKULL_BASH, .SkullBash
 	dw SKY_ATTACK, .SkyAttack
 	dw FLY,        .Fly

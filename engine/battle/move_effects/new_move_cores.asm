@@ -1996,16 +1996,21 @@ CheckTauntTormentCantMove_Core:
 	call GetBattleVar
 	bit SUBSTATUS_TORMENTED, a
 	jr z, .allowed
-	ld hl, wLastPlayerMove
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .got_last
-	ld hl, wLastEnemyMove
-.got_last
-	ld a, [hl]
+	ld a, BATTLE_VARS_LAST_MOVE
+	call GetBattleVar
 	and a
 	jr z, .allowed
 	cp b
+	jr nz, .allowed
+	; Continuing a locked move is still the first use. Match the
+	; charge, rampage, Bide and Rollout locks that skip move selection.
+	ld a, BATTLE_VARS_SUBSTATUS3
+	call GetBattleVar
+	and 1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_BIDE
+	jr nz, .allowed
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVar
+	bit SUBSTATUS_ROLLOUT, a
 	jr nz, .allowed
 	ld hl, BattleText_MoveCantBeUsedTwice
 	scf

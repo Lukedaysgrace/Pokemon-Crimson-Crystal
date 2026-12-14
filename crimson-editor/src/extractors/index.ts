@@ -374,6 +374,7 @@ function romText(offset: number): string {
     if (
       [
         charmap['<NEXT>'],
+        charmap['<LF>'],
         charmap['<LINE>'],
         charmap['<PARA>'],
         charmap['¯'],

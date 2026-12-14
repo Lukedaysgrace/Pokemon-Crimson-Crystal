@@ -171,7 +171,7 @@ class Constants:
 
 
 def parse_substatus_bits(root=None):
-    """SUBSTATUS_* -> (byte_index 0-4, bit). Parsed from the enum blocks in
+    """SUBSTATUS_* -> (byte_index 0-4, bit). Parsed from enum and EQU blocks in
     constants/battle_constants.asm; the comment above each block names the
     wram byte ("wPlayerSubStatus3 or ..."). enum_start 7, -1 counts down."""
     root = Path(root or ROOT)
@@ -182,6 +182,7 @@ def parse_substatus_bits(root=None):
     hdr = re.compile(r"^; wPlayerSubStatus(\d)")
     start = re.compile(r"^\tenum_start\s+(-?\d+)(?:,\s*(-?\d+))?")
     entry = re.compile(r"^\tenum (SUBSTATUS_\w+)")
+    explicit = re.compile(r"^SUBSTATUS_(\w+)\s+EQU\s+(\d+)\b")
     for line in (root / "constants" / "battle_constants.asm").open():
         m = hdr.match(line)
         if m:
@@ -189,6 +190,10 @@ def parse_substatus_bits(root=None):
             value = None
             continue
         if byte_idx is not None:
+            m = explicit.match(line)
+            if m:
+                out[m.group(1)] = (byte_idx, int(m.group(2)))
+                continue
             m = start.match(line)
             if m:
                 value = int(m.group(1))

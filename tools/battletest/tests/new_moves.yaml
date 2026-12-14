@@ -40,6 +40,11 @@
   snapshot: true
   assert:
     - "enemy.hp < enemy.start_hp"
+- name: ExtremeSpeed beats a faster Jet Punch user
+  player: {species: JOLTEON, level: 50, ability: NO_ABILITY, hp: 1, moves: [JET_PUNCH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [EXTREMESPEED]}
+  rng: forced_low
+  assert: ["player.hp == 0", "enemy.hp == enemy.start_hp"]
 - name: Poltergeist makes no contact (Iron Barbs doesn't trigger)
   player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [POLTERGEIST]}
   enemy: {species: MEW, level: 100, ability: IRON_BARBS, moves: [SPLASH]}

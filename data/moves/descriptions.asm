@@ -1055,7 +1055,7 @@ FocusEnergyDescription:
 	next "cal hit ratio.@"
 
 BideDescription:
-	db   "Waits 2-3 turns &"
+	db   "Waits 2 turns and"
 	next "hits back double.@"
 
 MetronomeDescription:
@@ -1359,8 +1359,8 @@ ZapCannonDescription:
 	next "always paralyzes.@"
 
 ForesightDescription:
-	db   "Negates accuracy"
-	next "reduction moves.@"
+	db   "Foils evasion and"
+	next "GHOST immunity.@"
 
 DestinyBondDescription:
 	db   "The foe faints if"
@@ -1495,16 +1495,16 @@ BatonPassDescription:
 	next "keeping effects.@"
 
 EncoreDescription:
-	db   "Makes the foe re-"
-	next "peat 2-6 times.@"
+	db   "Foe repeats its"
+	next "move for 3 turns.@"
 
 PursuitDescription:
 	db   "Heavily strikes"
 	next "switching #MON.@"
 
 RapidSpinDescription:
-	db   "A high-speed"
-	next "spinning attack.@"
+	db   "Clears hazards and"
+	next "raises SPEED.@"
 
 SweetScentDescription:
 	db   "Reduces the foe's"
@@ -1535,8 +1535,8 @@ MoonlightDescription:
 	next "(varies by time).@"
 
 HiddenPowerDescription:
-	db   "The power varies"
-	next "with the #MON.@"
+	db   "Type varies. Uses"
+	next "higher ATK stat.@"
 
 CrossChopDescription:
 	db   "Has a high criti-"
@@ -1827,8 +1827,8 @@ FacadeDescription:
 	next "PSN, BRN, or PAR.@"
 
 FlameChargeDescription:
-	db   "An attack that may"
-	next "up user's SPEED.@"
+	db   "A fiery charge"
+	next "that raises SPEED.@"
 
 GunkShotDescription:
 	db   "An attack that may"
@@ -1879,8 +1879,8 @@ PowerWhipDescription:
 	next "attack.@"
 
 PsystrikeDescription:
-	db   "A wave that does"
-	next "physical damage.@"
+	db   "Special hit uses"
+	next "the foe's DEFENSE.@"
 
 RockBlastDescription:
 	db   "Hurls boulders to"
@@ -2058,8 +2058,8 @@ CircleThrowDescription:
 	next "to force a switch.@"
 
 FreezeDryDescription:
-	db   "Freezes even WATER"
-	next "types. May freeze.@"
+	db   "Strong vs. WATER."
+	next "May freeze foe.@"
 
 BounceDescription:
 	db   "Bounces up, hits"
@@ -2198,8 +2198,9 @@ PsychicFangsDescription:
 	next "breaks barriers.@"
 
 JetPunchDescription:
-	db   "A torrent punch."
-	next "Always goes first.@"
+	db "A torrential"
+	db "<LF>punch, it usually"
+	db "<LF>goes first.@"
 
 FairyWindDescription:
 	db   "A sparkling wind"
@@ -2214,8 +2215,8 @@ ElectroBallDescription:
 	next "user is faster.@"
 
 RockWreckerDescription:
-	db   "Hurls a boulder."
-	next "Needs recharge.@"
+	db   "Must recharge"
+	next "unless foe faints.@"
 
 ShockWaveDescription:
 	db   "A jolt that"
