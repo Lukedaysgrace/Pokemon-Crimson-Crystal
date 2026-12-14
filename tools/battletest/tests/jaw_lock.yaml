@@ -43,6 +43,29 @@
   rng: forced_low
   assert: ["(player.substatus[4] | enemy.substatus[4]) & 128 == 0"]
 
+- name: Breaking a Substitute with Jaw Lock still leaves both sides free
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemySubstituteHP: 1}
+  rng: forced_low
+  assert: ["not (enemy.substatus[3] & 16)", "enemy.hp == enemy.start_hp", "(player.substatus[4] | enemy.substatus[4]) & 128 == 0"]
+
+- name: Infiltrator traps both sides through the target's Substitute
+  player: {species: MEW, level: 50, ability: INFILTRATOR, moves: [JAW_LOCK]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], substatus: [SUBSTITUTE]}
+  setup_wram: {wEnemySubstituteHP: 20}
+  rng: forced_low
+  assert: ["wram('wEnemySubstituteHP') == 20", "enemy.hp < enemy.start_hp", "player.substatus[4] & 128", "enemy.substatus[4] & 128"]
+
+- name: Run Away still lets the Jaw Lock target Teleport from a wild battle
+  player: {species: SNORLAX, level: 50, ability: RUN_AWAY, moves: [TELEPORT]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK]}
+  rng: forced_low
+  before_action:
+    - side: player
+      assert: ["player.substatus[4] & 128", "enemy.substatus[4] & 128"]
+  assert: ["wram('wDebugState') == 5"]
+
 - name: Jaw Lock makes contact
   player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [JAW_LOCK]}
   enemy: {species: SNORLAX, level: 50, ability: IRON_BARBS, moves: [SPLASH]}

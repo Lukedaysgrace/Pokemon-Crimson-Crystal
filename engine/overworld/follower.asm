@@ -483,15 +483,17 @@ FollowerRecheckAfterReload::
 	call FollowerDecodeIndex
 	call FollowerCheckCanRelease
 	jp c, FollowerRemoveObject
-	ld a, [wFollowerPartyIndex]
-	inc a
-	ld b, a
-	ld a, [wFollowerState]
-	cp b
-	jp z, FollowerRefreshAttributes ; already walking, but may have evolved
-	call FollowerSetActive
+	call FollowerIsOut
+	jp c, FollowerRefreshAttributes ; already walking, but may have evolved
+	; Scripts such as the Battle Tower check the battle result after reloadmap.
+	; FollowerRelease uses wScriptVar for its own placement result.
+	ld a, [wScriptVar]
+	push af
 	ld a, FOLLOWER_PENDING_SILENT
-	jp FollowerPendingRelease
+	call FollowerPendingRelease
+	pop af
+	ld [wScriptVar], a
+	ret
 
 FollowerValidateSlot::
 ; 7D:41A0 - after loading a save, make sure the slot is still in the party
@@ -1666,6 +1668,18 @@ FollowerChooseColorSlot:
 	jr nz, .weather_ok
 	set PAL_OW_PINK, d
 .weather_ok
+	; The Battle Tower loads a new opponent after the map palettes are set.
+	; Keep the trainer colors available throughout the streak.
+	ld a, [wMapGroup]
+	cp GROUP_BATTLE_TOWER_BATTLE_ROOM
+	jr nz, .player_color
+	ld a, [wMapNumber]
+	cp MAP_BATTLE_TOWER_BATTLE_ROOM
+	jr nz, .player_color
+	ld a, d
+	or (1 << PAL_OW_BLUE) | (1 << PAL_OW_GREEN) | (1 << PAL_OW_BROWN) | (1 << PAL_OW_PURPLE)
+	ld d, a
+.player_color
 ; Protect the walking player's colors even when Surfing Pikachu is on
 ; screen. Dismounting changes sprites without reloading the map palettes.
 	ld a, [wPlayerGender]
@@ -2060,38 +2074,20 @@ FollowerPendingRelease:
 	ld a, [wScriptVar]
 	and a
 	jr z, .fail
-	call FollowerDecodeIndex
-	ld a, [wFollowerPartyIndex]
-	inc a
-	ld b, a
-	ld a, [wFollowerSurfSlot]
-	cp b
-	jr z, .surfer
-	ld a, -1
-	ld [wFollowerSurfSlot], a
-.surfer
-	call FollowerReloadGfx
-	ld a, [wFollowerSurfSlot]
+	call FollowerReloadGfx ; refreshes both tiles and palette
+	pop af
+	cp FOLLOWER_PENDING_SILENT
+	jp z, FollowerSetInvisible
+	; Now walking, wFollowerState is the one-based party slot. The landing
+	; caller clears wFollowerSurfSlot whether or not the release succeeded.
+	ld a, [wFollowerState]
+	ld hl, wFollowerSurfSlot
+	cp [hl]
 	ld de, SFX_BALL_POOF
-	cp -1
-	jr z, .got_sfx
+	jr nz, .got_sfx
 	ld de, SFX_UNKNOWN_63
 .got_sfx
-	pop af
-	push af
-	cp FOLLOWER_PENDING_SILENT
-	jr z, .silent
-	call PlaySFX
-.silent
-	xor a
-	ld [wFollowerSurfSlot], a
-	pop af
-	; after Surf it shows right away where FollowerRelease put it (its tiles
-	; are already loaded above, so only the palette needs refreshing)
-	cp FOLLOWER_PENDING_LANDING
-	jp z, FollowerRefreshPalette
-	call FollowerSetInvisible
-	jp FollowerReloadGfx
+	jp PlaySFX
 .fail
 	pop af
 	ret

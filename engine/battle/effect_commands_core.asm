@@ -2741,11 +2741,26 @@ ReadOffensiveStat_Core:
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_BODY_PRESS
-	jr z, .body_press
+	jr z, .read_other_stat
 	cp EFFECT_FOUL_PLAY
 	jr z, .foul_play
+	; Facade and Guts ignore burn. Recover Attack at its selected stage
+	; before damage rounding, without changing the stored battle stat.
+	ld b, a
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	bit BRN, a
+	jr z, .ordinary
+	ld a, b
 	cp EFFECT_FACADE
-	jr z, .facade
+	jr z, .unburned
+	call .has_guts
+	jr nz, .ordinary
+.unburned
+	; Raw Attack and special attack pointers pass through unchanged.
+	call RebuildUnburnedAttack_Core
+	jr .done
+.ordinary
 	; A staged attack already contains its own status penalty. Raw stats
 	; need that penalty applied explicitly after critical/Unaware selection.
 	ld a, h
@@ -2782,44 +2797,26 @@ ReadOffensiveStat_Core:
 	bit FRZ, a
 	jr z, .done
 	jr .halve
-.body_press
-	call ReadStatValue_Core
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVar
-	bit BRN, a
-	jr z, .done
-	; Guts ignores the burn cut (though its x1.5 can't boost Defense).
-	push hl
-	farcall GetTrueUserAbility_b
-	pop hl
-	ld a, b
-	cp GUTS
-	jr z, .done
-	jr .halve
 .foul_play
 	; Recalculate the borrowed Attack from raw stats + its selected stage
 	; instead of doubling the target's rounded, burn-halved stored stat.
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
 	bit BRN, a
-	jr z, .read_foul_play
+	jr z, .read_other_stat
 	call RebuildUnburnedAttack_Core
-	jr .foul_play_user_burn
-.read_foul_play
+	jr .user_burn
+.read_other_stat
 	call ReadStatValue_Core
-.foul_play_user_burn
+.user_burn
+	; Neither the target's Attack nor the user's Defense includes the
+	; user's burn. Guts exempts both, but only boosts Attack.
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVar
 	bit BRN, a
 	jr z, .done
-	jr .halve
-.facade
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVar
-	bit BRN, a
-	jr z, .read_selected
-	call RebuildUnburnedAttack_Core
-	jr .done
+	call .has_guts
+	jr z, .done
 .halve
 	srl h
 	rr l
@@ -2830,6 +2827,13 @@ ReadOffensiveStat_Core:
 .done
 	pop de
 	pop bc
+	ret
+.has_guts
+	push hl
+	farcall GetTrueUserAbility_b
+	pop hl
+	ld a, b
+	cp GUTS
 	ret
 
 ReadStatValue_Core:

@@ -406,7 +406,7 @@ ShowPotentialAbilityActivation::
 ; ==== Entry abilities =====================================================
 
 RunEntryAbilities::
-; Check the incoming mon's low-HP item after entry effects and Gas
+; Check the incoming mon's healing item after entry effects and Gas
 ; reactivation, so Trace/Ripen and item suppression use its active ability.
 	; The foe may still be awaiting its own initial entry effects.
 	call RunEntryAbilitiesInner
@@ -418,9 +418,9 @@ RunEntryAbilities::
 	; On initial entry the foe may still be awaiting Trace and entry effects.
 	ld a, [wBattleHasJustStarted]
 	and a
-	jp z, RunHPItemUpdatesBoth
+	jp z, RunHealingItemUpdatesBoth
 	call SwitchTurn
-	farcall HandleHPHealingItem
+	farcall HandleOpponentHealingItems
 	jp SwitchTurn
 
 RunEntryAbilitiesInner::
@@ -514,7 +514,7 @@ RunDelayedEntryAbilities::
 	ld hl, TargetedEntryAbilities
 	call GetTrueUserAbility
 	call BattleJumptable
-	jp RunHPItemUpdatesBoth
+	jp RunHealingItemUpdatesBoth
 
 TargetedEntryAbilities:
 	dbw TRACE, TraceAbility
@@ -1153,9 +1153,9 @@ RunPostActionAbilityUpdates::
 	call RunFaintAbilities
 	jp RunStatusHealAbilitiesBoth
 
-RunHPItemUpdatesBoth::
+RunHealingItemUpdatesBoth::
 ; Resolve live holders in effective Speed order, preserving perspective.
-; HandleHPHealingItem expects the holder to be the current opponent.
+; Each healing item handler expects the holder to be the current opponent.
 	farcall HandleBerserkGene
 	; Only roll a Speed tie when both holders can actually consume an item.
 	; Empty update events must not advance the battle/link RNG stream.
@@ -1184,10 +1184,10 @@ RunHPItemUpdatesBoth::
 	call GetResidualFirstSide
 	xor 1
 	ldh [hBattleTurn], a
-	farcall HandleHPHealingItem
+	farcall HandleOpponentHealingItems
 	call SwitchTurn
 .one_item
-	farcall HandleHPHealingItem
+	farcall HandleOpponentHealingItems
 .restore_turn
 	pop af
 	ldh [hBattleTurn], a
@@ -1199,6 +1199,16 @@ RunHPItemUpdatesBoth::
 	ld a, b
 	cp HELD_BERRY
 	jr z, .legacy_hp_item
+	cp HELD_HEAL_POISON
+	jr c, .modern
+	cp HELD_HEAL_CONFUSION + 1
+	jr nc, .modern
+	; A switch or ability change may have lifted Unnerve or Klutz.
+	farcall BerryHolderIsUnnerved
+	jr nz, .no
+	call StackCallOpponentTurn
+	jp StatusBerryWouldHeal
+.modern
 	farcall ModernHPItemEligibleOpp_Core
 	ret
 .legacy_hp_item
@@ -2863,6 +2873,15 @@ EnemyMoveMeetsRestrictions:
 	and a
 	ret
 
+ApplySameTypeAttackBonus::
+; Called only for a real type match, before the type chart. Adaptability
+; replaces the 1.5x multiplier here so it never boosts typeless Struggle.
+; Preserve de (defending types) for BattleCommand_Stab.
+	call GetTrueUserAbility
+	cp ADAPTABILITY
+	jp z, DoubleDamage
+	jp DamageX1_5
+
 RunDamageModifiers:
 ; Apply ability-based damage modifiers to wCurDamage.
 ; Attacker = current turn holder. Physical/special moves only.
@@ -2897,8 +2916,6 @@ RunDamageModifiers:
 	jp z, .sharpness
 	cp RECKLESS
 	jp z, .reckless
-	cp ADAPTABILITY
-	jp z, .adaptability
 	cp STEELY_SPIRIT
 	jp z, .steely_spirit
 	cp MEGA_LAUNCHER
@@ -2964,17 +2981,7 @@ RunDamageModifiers:
 	call GetBattleVar
 	and a
 	jp z, .defender
-	; Guts ignores the burn attack cut: an extra x2 when burned makes
-	; the net effect x1.5 of unburned damage
-	bit BRN, a
-	jp z, .guts_boost
-	; Facade's damage-stat loader already restores its unburned Attack.
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_FACADE
-	jp z, .guts_boost
-	call DoubleDamage
-.guts_boost
+	; ReadOffensiveStat_Core already ignored the user's burn penalty.
 	call DamageX1_5
 	jp .defender
 
@@ -3242,30 +3249,6 @@ RunDamageModifiers:
 	jp nz, .defender
 .reckless_boost
 	call DamageX1_2
-	jp .defender
-
-.adaptability
-	; STAB becomes x2 (an extra x1.33 on top of the normal x1.5)
-	push hl
-	ld hl, wBattleMonType1
-	ldh a, [hBattleTurn]
-	and a
-	jp z, .adapt_got_types
-	ld hl, wEnemyMonType1
-.adapt_got_types
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp [hl]
-	inc hl
-	jp z, .adapt_boost
-	cp [hl]
-	jp z, .adapt_boost
-	pop hl
-	jp .defender
-.adapt_boost
-	pop hl
-	ld a, 133
-	call DamagePercent
 	jp .defender
 
 .fur_coat_body_press
@@ -5610,8 +5593,7 @@ CheckContactMove::
 
 CheckContactMoveID::
 ; carry if the move whose 8-bit ID is in c makes contact.
-; Used by the AI (farcalled from AI_Abilities), which scores moves that
-; are not the currently executing one. For Shell Side Arm, the turn holder's
+; This is the base flag before held items. For Shell Side Arm, the turn holder's
 ; move struct must contain its resolved category (live or AI-predicted).
 ; Preserves hl, de, bc.
 	push hl
@@ -6346,7 +6328,7 @@ RunFaintAbilities::
 	; hBattleTurn identifies the fainted side, so establish that perspective.
 	ld a, [wNeutralizingGasActive]
 	and a
-	jp z, RunHPItemUpdatesBoth
+	jp z, RunHealingItemUpdatesBoth
 	ldh a, [hBattleTurn]
 	push af
 	call SetPlayerTurn
@@ -6367,7 +6349,7 @@ RunFaintAbilities::
 .restore_turn
 	pop af
 	ldh [hBattleTurn], a
-	jp RunHPItemUpdatesBoth
+	jp RunHealingItemUpdatesBoth
 
 RunMoveKOAbilities:
 ; Called only after a completed damaging move, after recoil and reactive
@@ -7191,7 +7173,7 @@ TransformedAbilityStart::
 ; As in Gen V onward, an ability Transform/Imposter just copied starts as
 ; if it had entered: Intimidate, weather, Download, Trace, Frisk, ... It is
 ; not re-run when the user already had that ability, nor for Imposter
-; itself (a switch-in-only trigger). After the move, live holders' HP
+; itself (a switch-in-only trigger). After the move, live holders' healing
 ; items update (Klutz/Unnerve/Ripen may have come or gone); Imposter's
 ; own entry processing already does that.
 	; A Neutralizing Gas holder that just transformed no longer has Gas.
@@ -7222,7 +7204,7 @@ TransformedAbilityStart::
 	ld a, [wTempByteValue]
 	inc a ; $ff = Imposter
 	ret z
-	jp RunHPItemUpdatesBoth
+	jp RunHealingItemUpdatesBoth
 
 RecordDamageCalcPower_Core::
 ; d = the base power damagecalc is about to use. Preserves bc, de.
@@ -9299,10 +9281,19 @@ CudChewAbility:
 ; b = the Berry's held effect. Carry if eating it now would do something.
 	ld a, b
 	cp HELD_RESTORE_PP
-	jr z, .restore_pp_move
+	jr nz, StatusBerryWouldHeal
+	; Replay Eat, not the automatic Berry trigger: PP need not be zero.
+	push bc
+	farcall CudChewFindPPMove_Core
+	pop bc
+	ret
+
+StatusBerryWouldHeal:
+; b = held effect. Carry if the current holder has a matching condition.
+	ld a, b
 	cp HELD_HEAL_CONFUSION
 	jr z, .confused
-	ld hl, CudChewStatusMasks
+	ld hl, StatusBerryMasks
 .find
 	ld a, [hli]
 	cp -1
@@ -9329,14 +9320,8 @@ CudChewAbility:
 .yes
 	scf
 	ret
-.restore_pp_move
-	; Replay Eat, not the automatic Berry trigger: PP need not be zero.
-	push bc
-	farcall CudChewFindPPMove_Core
-	pop bc
-	ret
 
-CudChewStatusMasks:
+StatusBerryMasks:
 ; Mirrors HeldStatusHealingEffects (data/battle/held_heal_status.asm).
 	db HELD_HEAL_POISON,   1 << PSN
 	db HELD_HEAL_FREEZE,   1 << FRZ

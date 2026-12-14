@@ -110,6 +110,17 @@ def main():
         m.write('wPlayerStandingMapX', x)
         m.write('wPlayerWalking', 255)
 
+        # A happy follower should come back down before the reaction ends.
+        registers = dict(B=addr >> 8, C=addr & 255)
+        m.write(obj + 'SpriteYOffset', 0)
+        call(h, 'FollowerStartReaction', A=3, **registers)  # follower_hop
+        heights = []
+        for _ in range(16):
+            call(h, 'FollowerReactionStep', **registers)
+            heights.append(-m.read(obj + 'SpriteYOffset') & 255)
+        check(heights[::2] == [1, 2, 3, 4, 3, 2, 1, 0] and heights[-1] == 0,
+              'happy follower hop rises and falls without snapping back')
+
         species = call(h, 'GetPokemonIDFromIndex', HL=h.con.species['CHARIZARD'])
         m.write('wPartyMon1Species', species)
         m.write('wPartySpecies', species)
@@ -133,7 +144,9 @@ def main():
         m.write('wPlayerDirection', 4)  # facing up, normally places follower below
         m.write_bytes('wTileDown', [0] * 4)
         m.write('wTilePermissions', 0)
+        m.write('wScriptVar', 0)  # WIN, checked by the Battle Tower after reloadmap
         native_call(h, 'FollowerRecheckAfterReload')
+        check(m.read('wScriptVar') == 0, 'post-battle release preserves the battle result')
         check(m.read('wFollowerState') == 1 and m.read('wMap17ObjectStructID') != 255 and
               m.read('wMap17ObjectYCoord') == y and abs(m.read('wMap17ObjectXCoord') - x) == 1,
               'silent post-battle release avoids the tile below the player')
@@ -147,6 +160,26 @@ def main():
             native_call(h, 'FollowerPendingUpdate')
             check((m.read('wMap17ObjectXCoord'), m.read('wMap17ObjectYCoord')) == expected,
                   f'Surf user appears on water only after a step ashore (direction={direction})')
+
+        # Battle Tower swaps out the Youngster for each incoming opponent.
+        # With a follower, its graphics slot is no longer the first NPC slot.
+        for name, value in {
+            'wMapGroup': 22, 'wMapNumber': 12, 'wXCoord': 3, 'wYCoord': 7,
+            'wDefaultSpawnpoint': 255, 'hMapEntryMethod': 0xf1, 'wBTChoiceOfLvlGroup': 1,
+        }.items():
+            m.write(name, value)
+        native_call(h, 'EnterMap')
+        before = m.read_bytes('wUsedSprites', 8)
+        check(before[2] == 0xfe and before[4] == m.read('wMap1ObjectSprite'),
+              'Battle Tower has distinct follower and trainer sprites')
+        check((m.read('wFollowerColorSlot') & 0xf) in (0, 7, 8),
+              'Battle Tower reserves trainer palettes for upcoming opponents')
+        m.write('wScriptVar', 2)  # BATTLETOWERBATTLEROOM_YOUNGSTER
+        native_call(h, 'LoadOpponentTrainerAndPokemonWithOTSprite')
+        after = m.read_bytes('wUsedSprites', 8)
+        check(after[:4] == before[:4] and after[5:] == before[5:] and
+              after[4] == m.read('wMap1ObjectSprite') == m.read('wBTTempOTSprite'),
+              'Battle Tower opponent changes only the trainer graphics slot')
     finally:
         h.pb.stop(save=False)
     return int(bool(failures))

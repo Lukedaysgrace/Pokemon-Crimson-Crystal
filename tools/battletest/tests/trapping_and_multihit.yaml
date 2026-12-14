@@ -46,6 +46,58 @@
   rng: forced_low
   assert: ["(player.substatus[4] | enemy.substatus[4]) & 128 == 0"]
 
+- name: Switching the Lock-On user out loses its aim
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [LOCK_ON]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: UMBREON, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  move_script: [1, 'switch:2']
+  turns: 2
+  turn_assert: ["turns_done != 1 or enemy.substatus[4] & 32"]
+  assert: ["player.species == 'SNORLAX'", "not (enemy.substatus[4] & 32)"]
+
+- name: A replacement cannot inherit the dragged-out opponent's Mind Reader
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [ROAR]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [MIND_READER]}
+  enemy2: {species: UMBREON, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced
+  rng_value: 1
+  before_action:
+    - side: player
+      assert: ["player.substatus[4] & 32"]
+  assert: ["enemy.species == 'UMBREON'", "not (player.substatus[4] & 32)"]
+
+- name: Lock-On lets the entire Foresight move reach a target using Fly
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [FORESIGHT]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FLY], substatus: [LOCK_ON]}
+  rng: forced_low
+  assert: ["enemy.substatus[2] & 64", "enemy.substatus[0] & 8", "not (enemy.substatus[4] & 32)"]
+
+- name: Lock-On lets Attract reach a target using Dig
+  player: {species: NIDOKING, level: 30, ability: NO_ABILITY, moves: [ATTRACT]}
+  enemy: {species: NIDOQUEEN, level: 50, ability: NO_ABILITY, moves: [DIG], substatus: [LOCK_ON]}
+  rng: forced_low
+  assert: ["enemy.substatus[2] & 32", "enemy.substatus[0] & 128", "not (enemy.substatus[4] & 32)"]
+
+- name: Lock-On lets a hit lower the target's stats during Dig
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SHADOW_BALL]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [DIG], substatus: [LOCK_ON]}
+  rng: forced_low
+  assert: ["enemy.substatus[2] & 32", "enemy.hp < enemy.start_hp", "enemy.stat_levels[4] == 6", "not (enemy.substatus[4] & 32)"]
+
+- name: Foresight without Lock-On still misses a target using Fly
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [FORESIGHT]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FLY]}
+  rng: forced_low
+  assert: ["enemy.substatus[2] & 64", "not (enemy.substatus[0] & 8)"]
+
+- name: A missed Shadow Ball cannot lower the stats of a target using Dig
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SHADOW_BALL]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [DIG]}
+  rng: forced_low
+  assert: ["enemy.substatus[2] & 32", "enemy.hp == enemy.start_hp", "enemy.stat_levels[4] == 7"]
+
 # Seed the battle RNG after entry. First byte picks Splash, followed by
 # accuracy, critical hit and damage variation for each kick. A roll of
 # 255 misses either attack, unless the accuracy check is skipped.

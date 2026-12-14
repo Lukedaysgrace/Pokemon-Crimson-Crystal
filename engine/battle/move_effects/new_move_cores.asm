@@ -679,7 +679,7 @@ BattleSkillSwap_Core:
 	farcall RunEntryAbilitiesInner
 	farcall SwitchTurn
 	farcall CheckNeutralizingGasEnded
-	farcall RunHPItemUpdatesBoth
+	farcall RunHealingItemUpdatesBoth
 	ret
 
 .failed

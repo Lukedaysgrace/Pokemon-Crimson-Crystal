@@ -4135,10 +4135,11 @@ AI_Abilities:
 	jr .done
 .no_boom
 
-; Contact punishment: Rocky Helmet and on-contact abilities.
+; AIDamageCalc has resolved the scored move's category on the enemy's
+; turn. Use the live contact check so Punching Glove and Klutz apply too.
 	push hl
 	push bc
-	farcall CheckContactMoveID ; c = move id
+	farcall CheckContactMove
 	pop bc
 	pop hl
 	jr nc, .done
@@ -4247,6 +4248,11 @@ AI_Abilities:
 
 .PlayerPunishesContact:
 ; carry if the player's held item or ability punishes contact moves.
+	; Magic Guard prevents Rocky Helmet and Iron Barbs damage, but the
+	; holder can still be affected by a non-damaging contact ability.
+	call AIGetEnemyAbility
+	cp MAGIC_GUARD
+	jr z, .guarded
 	ld a, [wBattleMonItem]
 	cp ROCKY_HELMET
 	jr nz, .no_helmet
@@ -4258,6 +4264,10 @@ AI_Abilities:
 	call AIGetPlayerAbilityEffective
 	cp IRON_BARBS
 	jr z, .punish_yes
+	jr .non_damage
+.guarded
+	call AIGetPlayerAbilityEffective
+.non_damage
 	cp TANGLING_HAIR
 	jr z, .punish_yes
 	cp PERISH_BODY
