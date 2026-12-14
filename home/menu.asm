@@ -102,6 +102,7 @@ PlaceGenericTwoOptionBox::
 
 YesNoBox::
 	lb bc, SCREEN_WIDTH - 6, 7
+	farcall TrainerPortrait_YesNoBoxCoords ; above a portrait, if one is up
 ; fallthrough
 
 PlaceYesNoBox::

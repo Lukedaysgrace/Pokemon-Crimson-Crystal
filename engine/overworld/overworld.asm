@@ -552,7 +552,7 @@ _GetSpritePalette::
 	jr nz, .npc_palette
 
 .mark
-	ld c, PAL_OW_PURPLE
+	ld c, PAL_OW_RED
 	ret
 
 .check_mint

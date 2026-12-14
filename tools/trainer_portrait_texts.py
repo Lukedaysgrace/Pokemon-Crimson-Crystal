@@ -137,6 +137,13 @@ SHARED_SPEAKERS.update({label: 'PETREL' for label in (
 	'FakeDirectorWinText',
 )})
 
+# Mom asks what day it is with special SetDayOfWeek, which prints with
+# PrintText. Listing them keeps her portrait up for the day box and yes/no.
+SHARED_SPEAKERS.update({label: 'MOM' for label in (
+	'SetDayOfWeekWhatDayText',
+	'SetDayOfWeekConfirmText',
+)})
+
 # Mom's in-person bank (special BankOfMom) prints her lines with PrintText.
 # The labels must be exported (::), since this table is assembled in another
 # object.

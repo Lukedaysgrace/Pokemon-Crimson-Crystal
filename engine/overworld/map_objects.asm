@@ -2998,6 +2998,7 @@ _UpdateSprites::
 	farcall DoOverworldWeather
 	call .fill
 	farcall TrainerPortrait_ClipOAM
+	farcall Pokepic_ClipOAM
 	ret
 
 .fill

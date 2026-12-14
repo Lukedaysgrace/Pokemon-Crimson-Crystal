@@ -2146,6 +2146,10 @@ PortraitTexts:
 	db PORTRAIT_CRYSTAL
 	dba Route25CrystalTryAgainText
 	db PORTRAIT_CRYSTAL
+	dba SetDayOfWeekConfirmText
+	db PORTRAIT_MOM
+	dba SetDayOfWeekWhatDayText
+	db PORTRAIT_MOM
 	dba UnknownText_0x16649
 	db PORTRAIT_MOM
 	dba UnknownText_0x1664e

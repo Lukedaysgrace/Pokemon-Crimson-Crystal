@@ -160,8 +160,8 @@ TrainerPortrait_Draw::
 ; messages, signs and unknown text must never inherit the previous speaker
 ; or a portrait-looking disguise from hLastTalked.
 	call TrainerPortrait_IsOnScreen
-	ret nz
-	jp TrainerPortrait_TakeDown
+	jp z, TrainerPortrait_TakeDown
+	jp TrainerPortrait_ClearGhost
 
 .show
 	ld e, a
@@ -187,6 +187,7 @@ TrainerPortrait_Draw::
 
 .new
 	push de
+	call TrainerPortrait_ClearGhost ; never back a leftover up as the map
 	call TrainerPortrait_BackUpMap
 	pop de
 
@@ -248,6 +249,41 @@ TrainerPortrait_ApplyPalette:
 	ldh [rSVBK], a
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
+	ret
+
+TrainerPortrait_ClearGhost:
+; A menu opened while a portrait was up backs its tiles up with the screen.
+; If the portrait was taken down in between, closing that menu puts its tiles
+; back with the palette and VRAM already returned: a wrong-colored ghost.
+; Put the map back over it.
+	ld a, [wPortraitDirty]
+	and a
+	ret nz ; still owns its palette: not a leftover
+	ld a, [wTileMap + PORTRAIT_Y * SCREEN_WIDTH + PORTRAIT_X]
+	cp PORTRAIT_VTILE
+	ret nz
+	ld a, [wTileMap + (PORTRAIT_Y + PORTRAIT_HEIGHT - 1) * SCREEN_WIDTH + PORTRAIT_X + PORTRAIT_WIDTH - 1]
+	cp PORTRAIT_VTILE + PORTRAIT_NUM_TILES - 1
+	ret nz
+	ld a, [wAttrMap + PORTRAIT_Y * SCREEN_WIDTH + PORTRAIT_X]
+	cp PAL_BG_TEXT | VRAM_BANK_1
+	ret nz
+	ld a, [wAttrMap + (PORTRAIT_Y + PORTRAIT_HEIGHT - 1) * SCREEN_WIDTH + PORTRAIT_X + PORTRAIT_WIDTH - 1]
+	cp PAL_BG_TEXT | VRAM_BANK_1
+	ret nz
+	jp TrainerPortrait_RestoreMap
+
+TrainerPortrait_YesNoBoxCoords::
+; Farcalled by YesNoBox with its usual corner in bc. That spot covers a
+; portrait, so while one is up, open the box above it instead.
+; Preserves b.
+	ldh a, [rSVBK]
+	and %110
+	ret nz ; WRAM bank 0/1 only
+	call TrainerPortrait_IsOnScreen
+	ret nz
+	assert PORTRAIT_FRAME_Y >= 5 ; the box is 5 tiles tall
+	ld c, PORTRAIT_FRAME_Y - 5
 	ret
 
 TrainerPortrait_GetObjectPortrait:
@@ -611,6 +647,7 @@ TrainerPortrait_ClipOAM::
 
 TrainerPortrait_HideForMenu::
 ; Also farcalled before a menu that would cover it (Mom's bank amount box).
+; (Yes/no boxes move above it instead: TrainerPortrait_YesNoBoxCoords.)
 TrainerPortrait_HideForMovement::
 ; Farcalled by ApplyMovement. NPC walking frames may be sitting under the
 ; portrait's tiles, so take it down (putting the map back under it) before
