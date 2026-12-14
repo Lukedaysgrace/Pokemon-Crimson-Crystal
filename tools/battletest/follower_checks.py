@@ -7,9 +7,10 @@ from cove_sprite_checks import native_call
 from probability_checks import call
 from runner import Harness
 from state import Request
+from symbols import STATE_WAIT
 
 
-def enter_cherrygrove(h):
+def enter_cherrygrove(h, species='CHARMELEON'):
     """Enter the southern rival trigger with a healthy follower in slot 1."""
     h.load_fixture()
     m = h.battle.mem
@@ -20,7 +21,7 @@ def enter_cherrygrove(h):
     }.items():
         m.write(name, value)
     address = h.sym.addr('wDebugPlayer1')
-    mon = dict(species='CHARMELEON', level=36, moves=['SCRATCH'])
+    mon = dict(species=species, level=36, moves=['SCRATCH'])
     m.write_bytes('wDebugPlayer1', Request(h.battle)._side_bytes(mon))
     call(h, 'DebugBuildPartyMon', B=0, D=address >> 8, E=address & 255)
     m.write('wFollowerState', 1)
@@ -31,6 +32,120 @@ def enter_cherrygrove(h):
     if slot == 255 or m.read(f'wObject{slot}Sprite') != 0xfe:
         raise RuntimeError('Cherrygrove follower did not spawn')
     return f'wObject{slot}'
+
+
+def check_follower_movement(h, check):
+    m = h.battle.mem
+
+    def advance(movement, frames):
+        m.write('wPlayerNextMovement', movement)
+        for _ in range(frames):
+            call(h, 'HandleNPCStep')
+
+    for visible in (False, True):
+        obj = enter_cherrygrove(h)
+        m.write('wScriptStackSize', 0)
+        call(h, 'Function58b9')  # unfreeze objects after map setup
+        advance(0x3e, 1)  # initialize movement
+        if visible:
+            advance(0x0f, 16)  # step RIGHT, leaving the follower in view
+        m.write('wPlayerState', 1)  # PLAYER_BIKE
+        bank, ptr = h.sym['FollowerGetOnBikeScript']
+        call(h, 'CallScript', A=bank, HL=ptr)
+        call(h, 'EnableScriptMode')
+        showed_ball = False
+        for _ in range(40):
+            native_call(h, 'ScriptEvents')
+            if not m.read('wScriptMode'):
+                break
+            native_call(h, 'HandleNPCStep')
+            if m.read('wMap17ObjectStructID') != 255 and not (m.read(obj + 'Flags') & 1):
+                showed_ball = True
+        else:
+            raise RuntimeError('FollowerGetOnBikeScript did not finish')
+        check(showed_ball == visible and m.read('wFollowerState') == 7
+              and m.read('wMap17ObjectStructID') == 255,
+              f'bike recall shows the ball only for a visible follower (visible={visible})')
+
+    obj = enter_cherrygrove(h)
+    call(h, 'Function58b9')
+    advance(0x3e, 1)
+    advance(0x30, 32)  # jump_step DOWN
+    y = m.read('wPlayerStandingMapY')
+    m.write_bytes('wMovementBuffer', [0x46, 16, 0x47])  # step_sleep 16, step_end
+    call(h, 'GetMovementData', B=1, C=0, HL=h.sym.addr('wMovementBuffer'))
+    advance(0x3e, 17)
+    check(m.read(obj + 'StandingMapY') == y - 2 and m.read(obj + 'Struct', 0x23) == 1,
+          'follower waits above the ledge throughout a scripted pause')
+    advance(0x0f, 16)  # step RIGHT from the landing
+    check(m.read(obj + 'StandingMapY') == y and m.read(obj + 'Struct', 0x27) == 4,
+          'follower jumps to the landing tile when the player leaves it')
+
+    m.write(obj + 'StandingTile', 0x23)  # COLL_ICE
+    call(h, 'FollowerTalkRecentEvent')
+    advance(0x3e, 2)
+    call(h, 'FollowerTalkRecentEvent')
+    check(not m.read('wScriptVar'), 'standing still on ice does not repeat a terrain reaction')
+    advance(0x0f, 16)
+    check(m.read(obj + 'Struct', 0x27) == 7, 'a step from ice still records a slide')
+
+    # Step ashore to the right, then turn to face the Surf user on the water.
+    enter_cherrygrove(h, species='SQUIRTLE')
+    call(h, 'FollowerSetInBall')
+    call(h, 'FollowerRemoveObject')
+    m.write('wJohtoBadges', 1 << 3)  # Fog Badge
+    m.write('wTMsHMsEnd', 1, -5)  # HM03 of seven HMs
+    m.write('wFollowerSurfSlot', 1)
+    m.write('wPlayerStepDirection', 3)
+    m.write('wTileLeft', 0x29)  # COLL_WATER
+    m.write('wTilePermissions', 0)
+    native_call(h, 'FollowerPendingUpdate')
+    obj = f"wObject{m.read('wMap17ObjectStructID')}"
+    advance(0x3e, 1)
+    m.write('wPlayerDirection', 8)  # left
+
+    def press_a():
+        m.write('hJoyPressed', 1)
+        call(h, 'CheckAPressOW')
+        return m.read('wScriptBank'), int.from_bytes(m.read_bytes('wScriptPos', 2), 'little')
+
+    check(m.read(obj + 'StandingMapX') == m.read('wPlayerStandingMapX') - 1
+          and press_a() == h.sym['AskSurfScript'] and call(h, 'SurfFunction.TrySurf') == 1,
+          'A and party-menu Surf can reboard a follower waiting on the water')
+    m.write('wTileLeft', 0)
+    check(press_a() == h.sym['FollowerTalkScript'], 'A still talks to a follower on land')
+    m.write('wTileLeft', 0x29)
+    m.write(obj + 'MovementType', 0x24)  # SPRITEMOVEDATA_SWIM_WANDER
+    check(call(h, 'SurfFunction.TrySurf') == 2, 'an ordinary swimmer still blocks Surf')
+
+
+def check_battle_switch(h, check):
+    """Trace the animation branches during a full turn with a manual switch."""
+    m = h.battle.mem
+    events = []
+
+    def record(event):
+        # The walking animation visits its frame label once per column.
+        if not events or events[-1] != event:
+            events.append(event)
+
+    for action in ('SendOut', 'Recall'):
+        for animation in ('frame', 'ball'):
+            event = f'{action}.{animation}'
+            h.pb.hook_register(*h.sym['FollowerBattle' + event], record, event)
+
+    mon = dict(species='MEW', level=50, ability='NO_ABILITY', moves=['SPLASH'])
+    for slot in (1, 2, 7):
+        h.load_fixture()
+        m.write('wFollowerState', slot)
+        events.clear()
+        state = h.run_battle(dict(player=mon, player2=dict(mon, species='PIKACHU'),
+                                  enemy=mon, move_script=['switch:2'], rng='forced_low'))
+        outgoing = 'frame' if slot == 1 else 'ball'
+        incoming = 'frame' if slot == 2 else 'ball'
+        check(state == STATE_WAIT and events == [
+            'SendOut.' + outgoing, 'Recall.' + outgoing, 'SendOut.' + incoming,
+        ], f'battle recalls the outgoing party member and sends in the replacement (state={slot})')
 
 
 def main():
@@ -46,6 +161,7 @@ def main():
 
     try:
         h.ensure_fixture()
+        check_follower_movement(h, check)
         obj = enter_cherrygrove(h)
         m = h.battle.mem
         x, y = m.read('wPlayerStandingMapX'), m.read('wPlayerStandingMapY')
@@ -180,6 +296,54 @@ def main():
         check(after[:4] == before[:4] and after[5:] == before[5:] and
               after[4] == m.read('wMap1ObjectSprite') == m.read('wBTTempOTSprite'),
               'Battle Tower opponent changes only the trainer graphics slot')
+
+        def prepare_party():
+            enter_cherrygrove(h)
+            # Identical OT, DVs, catch data and ability slot. A party swap
+            # used to look like an evolution of the mon in the original slot.
+            size = h.sym.addr('wPartyMon2') - h.sym.addr('wPartyMon1')
+            m.write_bytes('wPartyMon2', m.read_bytes('wPartyMon1', size))
+            other = call(h, 'GetPokemonIDFromIndex', HL=h.con.species['SQUIRTLE'])
+            m.write('wPartyMon2Species', other)
+            m.write_bytes('wPartySpecies', [m.read('wPartyMon1Species'), other, 255])
+            m.write('wPartyCount', 2)
+            call(h, 'FollowerSnapshotParty')
+
+        prepare_party()
+        original = m.read('wPartyMon1Species')
+        call(h, 'SwapStorageBoxSlots', B=0, C=2, D=0, E=1)
+        native_call(h, 'FollowerMapSetupReload')
+        check(m.read('wFollowerState') == 2 and m.read('wPartyMon2Species') == original
+              and m.read('wFollowerIdentity') == original,
+              'reordering in the PC keeps the selected follower even with matching catch data')
+        call(h, 'RemoveStorageBoxMon', B=0, C=1)
+        native_call(h, 'FollowerMapSetupReload')
+        check(m.read('wFollowerState') == 1 and m.read('wPartyMon1Species') == original,
+              'removing an earlier PC party slot moves the follower up')
+
+        prepare_party()
+        call(h, 'SwapStorageBoxSlots', B=1, C=1, D=0, E=1)
+        native_call(h, 'FollowerMapSetupReload')
+        check(m.read('wPartyCount') == 1 and not m.read('wFollowerState')
+              and m.read('wMap17ObjectStructID') == 255,
+              'depositing the follower leaves the next party member unselected')
+
+        prepare_party()
+        m.write('wCurPartyMon', 0)
+        call(h, 'DepositMonWithDayCareMan')
+        native_call(h, 'FollowerPendingUpdate')
+        check(not m.read('wFollowerState') and m.read('wMap17ObjectStructID') == 255,
+              'leaving the follower at Day Care removes it from the map')
+
+        prepare_party()
+        call(h, 'FollowerRemoveObject')
+        m.write('wFollowerState', 8)  # second slot in its ball
+        call(h, 'FollowerSnapshotParty')
+        m.write('wCurPartyMon', 0)
+        call(h, 'DepositMonWithDayCareLady')
+        check(m.read('wFollowerState') == 7 and m.read('wPartyCount') == 1,
+              'Day Care shifts a later follower without releasing it')
+        check_battle_switch(h, check)
     finally:
         h.pb.stop(save=False)
     return int(bool(failures))

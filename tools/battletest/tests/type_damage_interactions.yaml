@@ -1,0 +1,50 @@
+# At level 50 with equal stats, a 40-power hit deals 19 damage before
+# type effectiveness. An opposing weakness and resistance cancel exactly.
+- name: Water Gun stays neutral against Water Ground with Tinted Lens
+  player: {species: MEW, level: 50, ability: TINTED_LENS, moves: [WATER_GUN]}
+  enemy: {species: QUAGSIRE, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonSpclAtk: [0, 100], wEnemyMonSpclDef: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 19"]
+
+- name: Enemy Aqua Jet stays neutral against Water Ground with Filter
+  player: {species: QUAGSIRE, level: 50, ability: FILTER, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [AQUA_JET]}
+  setup_wram: {wEnemyMonAttack: [0, 100], wBattleMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == 19"]
+
+- name: Double resistance quarters damage before Tinted Lens
+  player: {species: MEW, level: 50, ability: TINTED_LENS, moves: [WATER_GUN]}
+  enemy: {species: KINGDRA, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonSpclAtk: [0, 100], wEnemyMonSpclDef: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 8"]
+
+- name: Double resistance cannot reduce a damaging hit to zero
+  player: {species: MEW, level: 5, ability: NO_ABILITY, moves: [WATER_GUN]}
+  enemy: {species: KINGDRA, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonSpclAtk: [0, 10], wEnemyMonSpclDef: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 1"]
+
+- name: Adaptability and double weakness both apply before Solid Rock
+  player: {species: SQUIRTLE, level: 50, ability: ADAPTABILITY, moves: [WATER_GUN]}
+  enemy: {species: MAGCARGO, level: 50, ability: SOLID_ROCK, moves: [SPLASH]}
+  setup_wram: {wBattleMonSpclAtk: [0, 100], wEnemyMonSpclDef: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 76"]
+
+- name: Pink Bow cannot boost typeless Struggle even on a Normal Adaptability user
+  player: {species: SNORLAX, level: 50, ability: ADAPTABILITY, item: PINK_BOW, moves: [STRUGGLE]}
+  enemy: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 24", "player.start_hp - player.hp == (player.maxhp + 2) // 4"]
+
+- name: Pink Bow still boosts a Normal hit through Scrappy
+  player: {species: MEW, level: 50, ability: SCRAPPY, item: PINK_BOW, moves: [TACKLE]}
+  enemy: {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 22"]

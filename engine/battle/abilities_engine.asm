@@ -3960,12 +3960,30 @@ DrainedHPAmount_Core::
 	inc c
 	ret
 
+PursuitInterceptsSwitch::
+; Carry while the opponent is leaving. An incoming Baton Pass recipient is
+; already in play, so use normal power and accuracy against it.
+	ld hl, wEnemyIsSwitching
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .check
+	ld hl, wPlayerIsSwitching
+.check
+	ld a, [hl]
+	rra
+	ret
+
 CurrentMoveSkipsAccuracy_Core::
 ; Carry if checkhit should skip the accuracy roll: the move never misses in
-; Showdown (`accuracy: true`), a Poison-type user's Toxic (Gen VIII+), or a
+; Showdown (`accuracy: true`), Pursuit intercepting a switch,
+; a Poison-type user's Toxic (Gen VIII+), or a
 ; Minimize-punishing move (Stomp, Body Slam, Heavy Slam, Heat Crash) against
 ; a minimized target. Protect and semi-invulnerability were already
 ; resolved. Clobbers bc and hl.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_PURSUIT
+	jp z, PursuitInterceptsSwitch
 	ld hl, NeverMissMoves
 	call CurrentMoveInList
 	ret c
@@ -7277,15 +7295,8 @@ TechnicianBoostsCurrentHit:
 	cp EFFECT_PURSUIT
 	ret nz
 	; Pursuit: doubled against a target that is switching out
-	ld hl, wEnemyIsSwitching
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .got_switching
-	ld hl, wPlayerIsSwitching
-.got_switching
-	ld a, [hl]
-	and a
-	ret z
+	call PursuitInterceptsSwitch
+	ret nc
 	inc c
 	ret
 

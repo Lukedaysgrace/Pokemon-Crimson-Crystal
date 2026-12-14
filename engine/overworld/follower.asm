@@ -693,10 +693,9 @@ FollowerRestoreAfterPartyChange::
 	jp FollowerRemoveObject
 
 FollowerCheckPartyChanged:
-; Crimson's Bill's PC, trades, the Day-Care and evolution change the party
-; without going through the hooks above. Each time the player gets control
-; back, make sure the follower's slot still holds the snapshot (and the party
-; is the same size); if not, find the follower again and redraw it.
+; Catch changes such as evolution and new party members when the player
+; gets control back. Explicit swaps and removals track the actual slot,
+; since two party members can have the same fingerprint.
 	ld a, [wFollowerState]
 	and a
 	ret z
@@ -800,6 +799,39 @@ FollowerCommitColors:
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
 	ret
+
+FollowerPartyMonRemoved::
+; Day Care and trades close the gap left by wCurPartyMon directly.
+	ld a, [wCurPartyMon]
+	inc a
+	ld c, a
+	ld b, TRUE
+	jr FollowerPartySlotCleared.check
+
+FollowerPartySlotCleared::
+; c = one-based slot. The PC has already shifted any later slots via swaps.
+	ld b, FALSE
+.check
+	ld a, [wFollowerState]
+	and a
+	ret z
+	call FollowerDecodeIndex
+	ld a, [wFollowerPartyIndex]
+	inc a
+	cp c
+	ret c
+	jr z, .dismiss
+	ld a, b
+	and a
+	ret z
+	ld hl, wFollowerState
+	dec [hl] ; preserve the walking/in-ball distinction
+	ret
+.dismiss
+	xor a
+	ld [wFollowerState], a
+	ld [wFollowerIdentity], a
+	jp FollowerRemoveObject
 
 FollowerSwapPartyMons::
 ; 7D:4206 + 7D:41E6 - party mons b and c (zero-based) were swapped
@@ -3197,16 +3229,12 @@ FollowerStepHappiness::
 ; ------------------------------------------------------------------
 
 FollowerIsBattleMon::
-; 7D:4E59 - carry if the walking follower is wCurBattleMon
+; 7D:4E59 - carry if zero-based party slot b is the walking follower
 	call FollowerMapSlotAvailable
-	ccf
-	jr c, .no
+	jr nc, .no
 	call FollowerIsOut
 	ret nc
-	call FollowerDecodeIndex
-	ld a, [wCurBattleMon]
-	ld b, a
-	ld a, [wFollowerPartyIndex]
+	dec a ; walking state is the one-based party slot
 	cp b
 	jr nz, .no
 	scf
@@ -3219,6 +3247,8 @@ FollowerBattleSendOut::
 ; 0F:5C63 - send out the player's mon. The follower walks in from the left
 ; edge (0F:6F18) instead of coming out of a Poke Ball; every other mon uses
 ; the normal ball animation.
+	ld a, [wCurBattleMon]
+	ld b, a
 	call FollowerIsBattleMon
 	jr nc, .ball
 	ld hl, wTileMap + 6 * SCREEN_WIDTH ; hlcoord 0, 6
@@ -3258,6 +3288,10 @@ FollowerBattleSendOut::
 FollowerBattleRecall::
 ; 0F:5E08 - recall the player's mon: the follower walks off to the left
 ; (0F:6F69); every other mon returns to its Poke Ball.
+	; The switch path set wCurBattleMon to the replacement before
+	; BattleMonEntrance; wLastPlayerMon is the mon being recalled.
+	ld a, [wLastPlayerMon]
+	ld b, a
 	call FollowerIsBattleMon
 	jr nc, .ball
 	ld hl, wTileMap + 6 * SCREEN_WIDTH + 7 ; hlcoord 7, 6

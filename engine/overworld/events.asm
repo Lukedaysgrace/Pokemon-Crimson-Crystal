@@ -564,7 +564,7 @@ PlayTalkObject:
 	ret
 
 TryObjectEvent:
-	farcall CheckFacingObject
+	farcall CheckFacingObjectExceptSurfUser
 	jr c, .IsObject
 	xor a
 	ret

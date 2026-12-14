@@ -1035,6 +1035,7 @@ EndOpponentProtectEndureDestinyBond:
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
 	call GetBattleVarAddr
 	res SUBSTATUS_DESTINY_BOND, [hl]
+	farcall FinishPursuedPivot_Core
 	ret
 
 EndUserDestinyBond:
@@ -3395,7 +3396,7 @@ EnemySwitch:
 	ld [wBattleParticipantsNotFainted], a
 	ld [wBattleParticipantsIncludingFainted], a
 	ld [wBattlePlayerAction], a
-	inc a
+	ld a, SWITCH_ENTERED
 	ld [wEnemyIsSwitching], a
 	call LoadTileMapToTempTileMap
 	jp PlayerSwitch
@@ -3408,7 +3409,7 @@ EnemySwitch_SetMode:
 .skip
 	; 'b' contains the PartyNr of the mon the AI will switch to
 	call LoadEnemyMonToSwitchTo
-	ld a, 1
+	ld a, SWITCH_ENTERED
 	ld [wEnemyIsSwitching], a
 	call ClearEnemyMonBox
 	call Function_BattleTextEnemySentOut
@@ -5621,7 +5622,7 @@ TryPlayerSwitch:
 	ld a, [wCurPartyMon]
 	ld [wCurBattleMon], a
 PlayerSwitch:
-	ld a, 1
+	ld a, SWITCH_MANUAL
 	ld [wPlayerIsSwitching], a
 	ld a, [wLinkMode]
 	and a
@@ -5696,12 +5697,20 @@ BattleMonEntrance:
 	res SUBSTATUS_RAGE, [hl]
 
 	call SetEnemyTurn
+	; Only a manual switch can interrupt the turn order. A pivot already
+	; resolved any queued Pursuit without nesting a second move script.
+	ld a, [wPlayerIsSwitching]
+	cp SWITCH_MANUAL
+	jr nz, .no_pursuit
 	call PursuitSwitch
 	jr c, .ok
+.no_pursuit
 	; Natural Cure / Regenerator on the outgoing mon
 	farcall RunPlayerSwitchOutAbilities
 	call RecallPlayerMon
 .ok
+	ld a, SWITCH_ENTERED
+	ld [wPlayerIsSwitching], a
 
 	hlcoord 9, 7
 	lb bc, 5, 11

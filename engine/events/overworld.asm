@@ -399,7 +399,7 @@ SurfFunction:
 	jr nz, .cannotsurf
 	call CheckDirection
 	jr c, .cannotsurf
-	farcall CheckFacingObject
+	farcall CheckFacingObjectExceptSurfUser
 	jr c, .cannotsurf
 	ld a, $1
 	ret

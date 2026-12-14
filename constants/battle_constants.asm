@@ -23,6 +23,12 @@ TREEMON_SLEEP_TURNS EQU 7
 ; default move priority
 BASE_PRIORITY EQU 7 ; room for the modern -7..+5 brackets
 
+; wPlayerIsSwitching / wEnemyIsSwitching. Bit 0 means the outgoing
+; battler is still on the field, so Pursuit can intercept it.
+SWITCH_MANUAL EQU 1
+SWITCH_ENTERED EQU 2
+SWITCH_PIVOT_PENDING EQU 3
+
 ; type effectiveness factors, scaled by 10
 SUPER_EFFECTIVE    EQU 20
 MORE_EFFECTIVE     EQU 15

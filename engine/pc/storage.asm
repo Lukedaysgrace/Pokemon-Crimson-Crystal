@@ -141,7 +141,7 @@ SetStorageBoxPointer::
 	jr z, .done ; empty entry: nothing to add
 	ld a, [wPartyCount]
 	cp c
-	jr nc, .party_slot_exists
+	jr nc, .replace_party_mon
 	; appending past the end: make it the last slot
 	ld a, [wPartyCount]
 	cp PARTY_LENGTH
@@ -155,7 +155,13 @@ SetStorageBoxPointer::
 	ld d, 0
 	add hl, de
 	ld [hl], -1
-.party_slot_exists
+	jr .copy_party_mon
+.replace_party_mon
+	; The outgoing party member is going into the box.
+	push bc
+	farcall FollowerPartySlotCleared
+	pop bc
+.copy_party_mon
 	call CopyTempToParty
 	jr .done
 
@@ -165,6 +171,9 @@ SetStorageBoxPointer::
 	jr c, .done
 	; shift the slot to the end, then drop it
 	call ShiftPartySlotToEnd
+	ld a, [wPartyCount]
+	ld c, a
+	farcall FollowerPartySlotCleared
 	ld hl, wPartyCount
 	dec [hl]
 	ld a, [hl]
@@ -243,6 +252,10 @@ SwapPartyMons::
 	ld bc, MAIL_STRUCT_LENGTH
 	call .Swap
 	call CloseSRAM
+	; As in the party menu, follow the actual record through each swap.
+	ld b, d
+	ld c, e
+	farcall FollowerSwapPartyMons
 .done
 	pop bc
 	pop de

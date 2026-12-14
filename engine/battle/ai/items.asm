@@ -684,7 +684,7 @@ AI_TrySwitch:
 	ret
 
 AI_Switch:
-	ld a, $1
+	ld a, SWITCH_MANUAL
 	ld [wEnemyIsSwitching], a
 	ld [wEnemyGoesFirst], a
 	ld hl, wEnemySubStatus4

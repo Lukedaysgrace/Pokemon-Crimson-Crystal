@@ -1105,6 +1105,7 @@ RemoveMonFromPartyOrBox:
 ; Removes party member [wCurPartyMon] (0-based), shifting later members up.
 ; wPokemonWithdrawDepositParameter is ignored: stored mons are managed by the
 ; storage backend (engine/pc/storage.asm) and are never "removed" this way.
+	farcall FollowerPartyMonRemoved
 	ld hl, wPartyCount
 	ld a, [hl]
 	dec a
