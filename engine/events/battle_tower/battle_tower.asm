@@ -1595,21 +1595,24 @@ LoadOpponentTrainerAndPokemonWithOTSprite:
 ; because s/he is chosen randomly and appears out of nowhere
 	ld a, [wScriptVar]
 	dec a
-	sla a
-	ld e, a
-	sla a
-	sla a
-	sla a
-	ld c, a
-	ld b, 0
-	ld d, 0
-	ld hl, wMapObjects
-	add hl, bc
+	call GetMapObject
+	inc bc ; MAPOBJECT_SPRITE
+	; The follower can reserve the first sprite after the player. Look up
+	; the outgoing trainer's actual graphics slot by its current sprite ID.
+	ld a, [bc]
+	ld hl, wUsedSprites + 2
+	ld d, SPRITE_GFX_LIST_CAPACITY - 1
+.find_sprite
+	cp [hl]
+	jr z, .found
 	inc hl
+	inc hl
+	dec d
+	jr nz, .find_sprite
+	ret
+.found
 	ld a, [wBTTempOTSprite]
-	ld [hl], a
-	ld hl, wUsedSprites
-	add hl, de
+	ld [bc], a
 	ld [hli], a
 	ldh [hUsedSpriteIndex], a
 	ld a, [hl]

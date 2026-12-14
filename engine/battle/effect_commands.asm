@@ -1485,22 +1485,7 @@ BattleCommand_Stab:
 	jr .SkipStab
 
 .stab
-	ld hl, wCurDamage + 1
-	ld a, [hld]
-	ld h, [hl]
-	ld l, a
-
-	ld b, h
-	ld c, l
-	srl b
-	rr c
-	add hl, bc
-
-	ld a, h
-	ld [wCurDamage], a
-	ld a, l
-	ld [wCurDamage + 1], a
-
+	farcall ApplySameTypeAttackBonus
 	ld hl, wTypeModifier
 	set 7, [hl]
 
@@ -4733,9 +4718,15 @@ StatDownSkipProtect::
 	and a
 	jr nz, .Failed
 
+	; A move already passed checkhit, which spent any Lock-On. Only
+	; ability-driven drops need their own reachability check here.
+	ld a, [wAbilityStatDropFlag]
+	and a
+	jr z, .reachable
 	call CheckHiddenOpponent
 	jr nz, .Failed
 
+.reachable
 ; Accuracy/Evasion reduction don't involve stats.
 	ld [hl], b
 	ld a, c

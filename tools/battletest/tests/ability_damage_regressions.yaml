@@ -1,0 +1,65 @@
+# Level 50 and equal attacking/defending stats give 19 damage before STAB.
+- name: Adaptability doubles an odd damage value exactly
+  player: {species: SNORLAX, level: 50, ability: ADAPTABILITY, moves: [TACKLE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 38"]
+
+- name: Neutralizing Gas restores ordinary STAB against Adaptability
+  player: {species: MEW, level: 50, ability: NEUTRALIZING_GAS, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: ADAPTABILITY, moves: [TACKLE]}
+  setup_wram: {wEnemyMonAttack: [0, 100], wBattleMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == 28"]
+
+- name: Adaptability cannot give a Normal type STAB on typeless Struggle
+  player: {species: SNORLAX, level: 50, ability: ADAPTABILITY, moves: [STRUGGLE]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 24", "player.start_hp - player.hp == (player.maxhp + 2) // 4"]
+
+# Guts should give the same physical damage for burn as for poison.
+- name: Poisoned Guts uses the full staged Attack
+  id: guts_tackle_poison
+  player: {species: MEW, level: 50, ability: GUTS, moves: [TACKLE], status_byte: 8, stages: {atk: 1}}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wPlayerAttack: [0, 101], wBattleMonAttack: [0, 151], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 42"]
+
+- name: Burned Guts recovers an odd staged Attack without doubling the damage formula constant
+  player: {species: MEW, level: 50, ability: GUTS, moves: [TACKLE], status_byte: 16, stages: {atk: 1}}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wPlayerAttack: [0, 101], wBattleMonAttack: [0, 75], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == result('guts_tackle_poison')['enemy']['damage']", "player.stats['attack'] == 75"]
+
+- name: Unaware still ignores a burned Guts user's Attack stage
+  player: {species: MEW, level: 50, ability: UNAWARE, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: GUTS, moves: [TACKLE], status_byte: 16, stages: {atk: 1}}
+  setup_wram: {wEnemyAttack: [0, 101], wEnemyMonAttack: [0, 75], wBattleMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == 28"]
+
+- name: Neutralizing Gas suppresses Guts and leaves the stored burn penalty intact
+  player: {species: MEW, level: 50, ability: GUTS, moves: [TACKLE], status_byte: 16}
+  enemy: {species: MEW, level: 50, ability: NEUTRALIZING_GAS, moves: [SPLASH]}
+  setup_wram: {wPlayerAttack: [0, 100], wBattleMonAttack: [0, 50], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 10"]
+
+- name: A burned Guts user borrows the target's full Attack with Foul Play
+  player: {species: MEW, level: 50, ability: GUTS, moves: [FOUL_PLAY], status_byte: 16}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wEnemyMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 64"]
+
+- name: Facade already ignores burn and gets the Guts boost once
+  player: {species: MEW, level: 50, ability: GUTS, moves: [FACADE], status_byte: 16}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wPlayerAttack: [0, 100], wBattleMonAttack: [0, 50], wEnemyMonDefense: [0, 100]}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 96"]

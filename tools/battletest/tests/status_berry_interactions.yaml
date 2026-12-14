@@ -1,0 +1,55 @@
+# Poison Puppeteer applies confusion while the original poison is still pending.
+- name: MiracleBerry cures both Toxic and Poison Puppeteer confusion
+  player: {species: SALAZZLE, level: 50, ability: POISON_PUPPETEER, moves: [TOXIC]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, item: MIRACLEBERRY, moves: [SPLASH]}
+  rng: forced_low
+  assert:
+    - "ability_seen('POISON_PUPPETEER') and enemy.item == 'NO_ITEM'"
+    - "enemy.status == 0 and not (enemy.substatus[2] & 128)"
+    - "not (enemy.substatus[4] & 1) and wram('wEnemyToxicSlots') == 0"
+    - "enemy.hp == enemy.start_hp"
+
+- name: Bitter Berry cures only Poison Puppeteer confusion
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, item: BITTER_BERRY, moves: [SPLASH]}
+  enemy: {species: SALAZZLE, level: 50, ability: POISON_PUPPETEER, moves: [TOXIC]}
+  rng: forced_low
+  assert:
+    - "player.item == 'NO_ITEM' and not (player.substatus[2] & 128)"
+    - "player.status & 8 and player.substatus[4] & 1"
+
+- name: A sleeping lead eats its Mint Berry before its first move
+  player: {species: MEW, level: 50, ability: NO_ABILITY, status_byte: 3, item: MINT_BERRY, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  before_action:
+    - side: player
+      assert: ["player.item == 'NO_ITEM' and player.status == 0"]
+  assert: ["enemy.hp < enemy.start_hp"]
+
+- name: Switching out Unnerve lets the sleeping opponent eat before it acts
+  player: {species: HAXORUS, level: 50, ability: UNNERVE, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, item: MINT_BERRY, status_byte: 3, moves: [TACKLE]}
+  move_script: ['switch:2']
+  rng: forced_low
+  before_action:
+    - side: enemy
+      assert: ["enemy.item == 'NO_ITEM' and enemy.status == 0"]
+  assert: ["enemy.start_item == 'MINT_BERRY' and enemy.start_status == 3", "player.species == 'SNORLAX' and player.hp < player.maxhp"]
+
+- name: Unnerve blocks a sleeping lead's Mint Berry until the foe leaves
+  player: {species: MEW, level: 50, ability: NO_ABILITY, status_byte: 3, item: MINT_BERRY, moves: [TACKLE]}
+  enemy: {species: HAXORUS, level: 50, ability: UNNERVE, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["player.item == 'MINT_BERRY' and player.status & 7", "enemy.hp == enemy.start_hp"]
+
+- name: Losing Klutz through Skill Swap enables the target's Mint Berry
+  player: {species: MEW, level: 50, ability: SYNCHRONIZE, moves: [SKILL_SWAP]}
+  enemy: {species: SNORLAX, level: 50, ability: KLUTZ, item: MINT_BERRY, moves: [TACKLE]}
+  # The tester overrides Klutz after the opening entry effects.
+  setup_wram: {wEnemyMonStatus: 3}
+  rng: forced_low
+  before_action:
+    - side: enemy
+      assert: ["enemy.ability == 'SYNCHRONIZE' and enemy.status == 0 and enemy.item == 'NO_ITEM'"]
+  assert: ["player.hp < player.start_hp"]

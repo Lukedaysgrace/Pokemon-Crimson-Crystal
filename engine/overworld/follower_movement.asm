@@ -529,9 +529,9 @@ FollowerReactHop:
 
 FollowerHopArc:
 ; a = frames left (16..1): rise for the first half, fall for the second
-	cp 9
 	ld hl, OBJECT_SPRITE_Y_OFFSET
 	add hl, bc
+	cp 9
 	jr c, .fall
 	bit 0, a
 	ret nz

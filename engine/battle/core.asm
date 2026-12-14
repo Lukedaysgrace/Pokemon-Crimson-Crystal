@@ -3873,10 +3873,21 @@ Function_SetEnemyMonAndSendOutAnimation:
 	ldh [hBGMapMode], a
 	ret
 
-NewEnemyMonStatus:
+ResetSharedSwitchState:
+; hl = the remaining battler's SubStatus5. The outgoing battler's flags
+; are cleared separately. Neither trapping nor aim survives either switch.
 	xor a
 	ld [wLastPlayerCounterMove], a
 	ld [wLastEnemyCounterMove], a
+	ld [wPlayerWrapCount], a
+	ld [wEnemyWrapCount], a
+	res SUBSTATUS_CANT_RUN, [hl]
+	res SUBSTATUS_LOCK_ON, [hl]
+	ret
+
+NewEnemyMonStatus:
+	ld hl, wPlayerSubStatus5
+	call ResetSharedSwitchState
 	ld [wLastEnemyMove], a
 	ld [wEnemyGigaHammerLock], a
 	ld [wEnemyChoiceLockedMove], a
@@ -3891,16 +3902,12 @@ endr
 	ld [wEnemyRageCounter], a
 	ld [wEnemyDisabledMove], a
 	ld [wEnemyMinimized], a
-	ld [wPlayerWrapCount], a
-	ld [wEnemyWrapCount], a
 	ld [wEnemyTurnsTaken], a
 	ld [wEnemyGlaiveRush], a
 	ld [wEnemyRageFistHits], a
 	ld [wEnemyMetronomeMove], a
 	ld [wEnemyMetronomeCount], a
 	ld [wEnemyItemSwitchPending], a
-	ld hl, wPlayerSubStatus5
-	res SUBSTATUS_CANT_RUN, [hl]
 	ld a, 1
 	ld [wEnemyFirstImpressionFresh], a
 	; Audit 2026-08-28 #7: the badly-poisoned restore used to run here, but
@@ -4378,9 +4385,8 @@ LoadBattleMonCaughtBall:
 	ret
 
 NewBattleMonStatus:
-	xor a
-	ld [wLastPlayerCounterMove], a
-	ld [wLastEnemyCounterMove], a
+	ld hl, wEnemySubStatus5
+	call ResetSharedSwitchState
 	ld [wLastPlayerMove], a
 	ld [wPlayerGigaHammerLock], a
 	ld [wPlayerChoiceLockedMove], a
@@ -4402,16 +4408,12 @@ endr
 	ld [wPlayerRageCounter], a
 	ld [wDisabledMove], a
 	ld [wPlayerMinimized], a
-	ld [wEnemyWrapCount], a
-	ld [wPlayerWrapCount], a
 	ld [wPlayerTurnsTaken], a
 	ld [wPlayerGlaiveRush], a
 	ld [wPlayerRageFistHits], a
 	ld [wPlayerMetronomeMove], a
 	ld [wPlayerMetronomeCount], a
 	ld [wPlayerItemSwitchPending], a
-	ld hl, wEnemySubStatus5
-	res SUBSTATUS_CANT_RUN, [hl]
 	ld a, 1
 	ld [wPlayerFirstImpressionFresh], a
 	; badly-poisoned persists across switches (counter resets)
@@ -4589,20 +4591,17 @@ HandleHealingItems:
 	cp USING_EXTERNAL_CLOCK
 	jr z, .player_1
 	call SetPlayerTurn
-	call HandleHPHealingItem
-	call UseHeldStatusHealingItem
-	call UseConfusionHealingItem
+	call HandleOpponentHealingItems
 	call SetEnemyTurn
-	call HandleHPHealingItem
-	call UseHeldStatusHealingItem
-	jp UseConfusionHealingItem
+	jr HandleOpponentHealingItems
 
 .player_1
 	call SetEnemyTurn
-	call HandleHPHealingItem
-	call UseHeldStatusHealingItem
-	call UseConfusionHealingItem
+	call HandleOpponentHealingItems
 	call SetPlayerTurn
+	; fallthrough
+
+HandleOpponentHealingItems::
 	call HandleHPHealingItem
 	call UseHeldStatusHealingItem
 	jp UseConfusionHealingItem
@@ -4817,6 +4816,12 @@ UseConfusionHealingItem:
 	jr z, .heal_status
 	cp HELD_HEAL_STATUS
 	ret nz
+	; Poison Puppeteer can add confusion before the poison's item check.
+	; Let MiracleBerry clear both conditions with a single consumption.
+	ld a, BATTLE_VARS_STATUS_OPP
+	call GetBattleVar
+	and a
+	jp nz, UseHeldStatusHealingItem
 
 .heal_status
 	ld a, [hl]
