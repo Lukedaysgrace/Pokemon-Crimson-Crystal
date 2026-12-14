@@ -318,6 +318,17 @@ PokeBallEffect:
 	ld a, [wAlwaysCatchCheat]
 	and a
 	jp nz, .catch_without_fail
+	ld a, [wBattleType]
+	cp BATTLETYPE_SAFARI
+	jr nz, .not_safari
+	; SAFARI ZONE catches use Red/Blue's formula, so BAIT and ROCKs
+	; have exactly the effect they had there
+	farcall SafariBallCatchCalc_Gen1
+	jp c, .catch_without_fail
+	xor a
+	jp .fail_to_catch
+
+.not_safari
 	ld a, [wCurItem]
 	ld c, a
 	ld hl, BallMultiplierFunctionTable

@@ -572,6 +572,8 @@ BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_JAW_LOCK_LEFT
 	const ANIM_OBJ_JAW_LOCK_RIGHT
 	const ANIM_OBJ_JAW_LOCK_X
+	const ANIM_OBJ_SAFARI_BAIT
+	const ANIM_OBJ_SAFARI_ROCK
 
 
 

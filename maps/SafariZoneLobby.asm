@@ -189,7 +189,7 @@ SafariZoneLobbyOfficerStopText:
 
 	para "¥500 gets you 30"
 	line "SAFARI BALLS and"
-	cont "300 steps."
+	cont "500 steps."
 
 	para "Would you like to"
 	line "pay the fee?"
@@ -208,7 +208,7 @@ SafariZoneLobbyGotBallsText:
 	text "OFFICER: Here are"
 	line "30 SAFARI BALLS."
 
-	para "You may take 300"
+	para "You may take 500"
 	line "steps out there."
 
 	para "When your steps"
@@ -260,7 +260,7 @@ SafariZoneLobbyOfficerInfoText:
 
 	para "¥500 buys you 30"
 	line "SAFARI BALLS and"
-	cont "300 steps."
+	cont "500 steps."
 
 	para "Pay at the gate"
 	line "if you want in."

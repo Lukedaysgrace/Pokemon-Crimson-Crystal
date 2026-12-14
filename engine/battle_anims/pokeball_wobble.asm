@@ -24,6 +24,22 @@ GetPokeBallWobble:
 	ld c, 0 ; next
 	jr nz, .done
 
+; SAFARI ZONE balls use Red/Blue's capture formula, which works out the
+; number of wobbles in advance (stored in wBuffer1).
+	ld a, [wBattleType]
+	cp BATTLETYPE_SAFARI
+	jr nz, .random_wobble
+	ld a, [wBuffer1]
+	ld b, a
+	ld a, [wBuffer2]
+	dec a ; wobbles so far
+	cp b
+	ld c, 0 ; next
+	jr c, .done
+	ld c, 2 ; escaped
+	jr .done
+
+.random_wobble
 	ld hl, WobbleProbabilities
 	ld a, [wBuffer1]
 	ld b, a

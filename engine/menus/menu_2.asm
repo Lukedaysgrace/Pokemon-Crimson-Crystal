@@ -113,39 +113,41 @@ ShowMoney_TerminatorString:
 StartMenu_DrawSafariStatusBox:
 	hlcoord 0, 0
 	ld b, 3
-	ld c, 10
+	ld c, 7
 	call Textbox
 	ret
 
 StartMenu_PrintSafariStatus:
-; Steps and balls left in the SAFARI ZONE game.
+; Steps and balls left in the SAFARI ZONE game, laid out like Red/Blue's:
+;  ###/500
+;  BALL×##
 	ld hl, wOptions
 	ld a, [hl]
 	push af
 	set NO_TEXT_SCROLL, [hl]
 	call StartMenu_DrawSafariStatusBox
 	hlcoord 1, 1
-	ld de, .Balls
-	call PlaceString
-	hlcoord 8, 1
-	ld de, wSafariBallsRemaining
-	lb bc, PRINTNUM_RIGHTALIGN | 1, 2
-	call PrintNum
-	hlcoord 1, 3
-	ld de, .Steps
-	call PlaceString
-	hlcoord 7, 3
 	ld de, wSafariStepsRemaining
 	lb bc, PRINTNUM_RIGHTALIGN | 2, 3
+	call PrintNum
+	hlcoord 4, 1
+	ld de, .Steps
+	call PlaceString
+	hlcoord 1, 3
+	ld de, .Balls
+	call PlaceString
+	hlcoord 6, 3
+	ld de, wSafariBallsRemaining
+	lb bc, PRINTNUM_RIGHTALIGN | 1, 2
 	call PrintNum
 	pop af
 	ld [wOptions], a
 	ret
 
-.Balls:
-	db "BALLS:@"
 .Steps:
-	db "STEPS:@"
+	db "/500@"
+.Balls:
+	db "BALL×@"
 
 StartMenu_DrawBugContestStatusBox:
 	hlcoord 0, 0

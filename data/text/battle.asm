@@ -404,6 +404,23 @@ BattleText_WildMonIsAngry:
 	line "is angry!"
 	prompt
 
+BattleText_SafariThrewBait:
+	text "<PLAYER> threw"
+	line "some BAIT."
+	done
+
+BattleText_SafariThrewRock:
+	text "<PLAYER> threw a"
+	line "ROCK."
+	done
+
+BattleText_SafariOutOfBalls:
+	text "PA: Ding-dong!"
+
+	para "You are out of"
+	line "SAFARI BALLS!"
+	prompt
+
 FastAsleepText:
 	text "<USER>"
 	line "is fast asleep!"
