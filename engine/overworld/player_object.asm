@@ -38,7 +38,7 @@ SpawnPlayer:
 .check_mark
 	cp PLAYERGENDER_MARK
 	jr nz, .check_female
-	ln e, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT
+	ln e, PAL_NPC_RED, OBJECTTYPE_SCRIPT
 	jr .ok
 .check_female
 	ld a, [wPlayerSpriteSetupFlags]

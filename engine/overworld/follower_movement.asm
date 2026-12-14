@@ -290,8 +290,9 @@ PartyFollowerMovement::
 	ret
 
 .IdleAction:
-; 01:500A - Crimson: stand still (CC stepped in place). Carry over
-; buoys/water edges, where the follower does not look around.
+; 01:500A - Crimson: stand still (CC stepped in place), except hovering
+; species, which keep flapping/floating in place. Carry over buoys/water
+; edges, where the follower settles down and does not look around.
 	ld hl, OBJECT_ACTION
 	add hl, bc
 	ld [hl], OBJECT_ACTION_STAND
@@ -307,6 +308,10 @@ PartyFollowerMovement::
 	and $f0
 	cp HI_NYBBLE_SIDE_BUOYS
 	jr z, .on_buoys
+	call FollowerIdleActionFrame
+	ld hl, OBJECT_ACTION
+	add hl, bc
+	ld [hl], a
 	xor a
 	ret
 .on_buoys
@@ -366,6 +371,18 @@ PartyFollowerMovement::
 	ld a, (1 << 2) | DOWN
 	farcall_a NormalStep
 	scf
+	ret
+
+FollowerIdleActionFrame:
+; a = OBJECT_ACTION for a follower that isn't walking: hovering species
+; step in place (wings/floating animation), everyone else stands still
+	ld hl, OBJECT_FOLLOWER_HOVER
+	add hl, bc
+	ld a, [hl]
+	and a
+	ld a, OBJECT_ACTION_STAND
+	ret z
+	ld a, OBJECT_ACTION_STEP
 	ret
 
 FollowerHopSFX:
@@ -547,9 +564,10 @@ FollowerReactLookAround:
 ; 01:56B0 - lean toward its facing, turn, then lean back toward the player
 	ld a, $78 ; 60fps: was $3c
 	call FollowerReactionInit
+	call FollowerIdleActionFrame ; Crimson: only hovering species step in place
 	ld hl, OBJECT_ACTION
 	add hl, bc
-	ld [hl], OBJECT_ACTION_STAND ; Crimson: no stepping in place
+	ld [hl], a
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld a, [hl]
@@ -613,9 +631,10 @@ FollowerReactGlance:
 ; 01:5792 - glance aside, then look back the way the player faces
 	ld a, $3c ; 60fps: was $1e
 	call FollowerReactionInit
+	call FollowerIdleActionFrame ; Crimson: only hovering species step in place
 	ld hl, OBJECT_ACTION
 	add hl, bc
-	ld [hl], OBJECT_ACTION_STAND ; Crimson: no stepping in place
+	ld [hl], a
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld a, [hl]

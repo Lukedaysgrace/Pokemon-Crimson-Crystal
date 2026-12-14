@@ -995,7 +995,7 @@ Intro_PlacePlayerSprite:
 .CheckMark
 	cp PLAYERGENDER_MARK
 	jr nz, .CheckFemale
-	ld b, PAL_OW_PURPLE
+	ld b, PAL_OW_RED
 	jr .male
 .CheckFemale
 	bit PLAYERGENDER_FEMALE_F, a

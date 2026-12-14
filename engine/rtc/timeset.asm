@@ -419,18 +419,21 @@ SetDayOfWeek:
 	hlcoord 0, 12
 	lb bc, 4, 18
 	call Textbox
-	call LoadStandardMenuHeader
-	ld hl, .WhatDayIsItText
+	; Mom asks this, so her portrait stays up (see PortraitTexts). Print it
+	; before the menu opens so her mouth moves while it prints.
+	ld hl, SetDayOfWeekWhatDayText
 	call PrintText
-	hlcoord 9, 3
+	call LoadStandardMenuHeader
+	; The day box sits above her portrait (which starts at row 5).
+	hlcoord 9, 1
 	ld b, 2
 	ld c, 9
 	call Textbox
-	hlcoord 14, 3
+	hlcoord 14, 1
 	ld [hl], TIMESET_UP_ARROW
-	hlcoord 14, 6
+	hlcoord 14, 4
 	ld [hl], TIMESET_DOWN_ARROW
-	hlcoord 10, 5
+	hlcoord 10, 3
 	call .PlaceWeekdayString
 	call ApplyTilemap
 	ld c, 10
@@ -441,7 +444,7 @@ SetDayOfWeek:
 	jr nc, .loop2
 	call ExitMenu
 	call UpdateSprites
-	ld hl, .ConfirmWeekdayText
+	ld hl, SetDayOfWeekConfirmText
 	call PrintText
 	call YesNoBox
 	jr c, .loop
@@ -498,11 +501,11 @@ SetDayOfWeek:
 .finish_dpad
 	xor a
 	ldh [hBGMapMode], a
-	hlcoord 10, 4
+	hlcoord 10, 2
 	ld b, 2
 	ld c, 9
 	call ClearBox
-	hlcoord 10, 5
+	hlcoord 10, 3
 	call .PlaceWeekdayString
 	call WaitBGMap
 	and a
@@ -542,15 +545,16 @@ SetDayOfWeek:
 .Friday:    db " FRIDAY@"
 .Saturday:  db "SATURDAY@"
 
-.WhatDayIsItText:
+; Mom's lines. Exported: PortraitTexts (another object) lists them as hers.
+SetDayOfWeekWhatDayText::
 	; What day is it?
 	text_far _OakTimeText13
 	text_end
 
-.ConfirmWeekdayText:
+SetDayOfWeekConfirmText::
 	text_asm
 	hlcoord 1, 14
-	call .PlaceWeekdayString
+	call SetDayOfWeek.PlaceWeekdayString
 	ld hl, .IsIt
 	ret
 

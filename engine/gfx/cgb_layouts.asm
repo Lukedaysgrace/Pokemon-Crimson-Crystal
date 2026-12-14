@@ -262,7 +262,7 @@ _CGB_PokegearPals:
 	ld bc, 8 palettes
 	call AddNTimes
 	ld a, [wPlayerGender]
-	ld bc, PAL_OW_PURPLE palettes
+	ld bc, PAL_OW_RED palettes
 	cp PLAYERGENDER_MARK
 	jr z, .got_player_palette
 	ld bc, PAL_OW_BLUE palettes

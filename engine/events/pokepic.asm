@@ -1,8 +1,16 @@
+DEF POKEPIC_LEFT   EQU 6
+DEF POKEPIC_TOP    EQU 4
+DEF POKEPIC_RIGHT  EQU 14
+DEF POKEPIC_BOTTOM EQU 13
+
 Pokepic::
 	ld hl, PokepicMenuHeader
 	call CopyMenuHeader
 	call MenuBox
 	call UpdateSprites
+	; The picture isn't in yet, so Pokepic_ClipOAM can't recognize the box:
+	; hide what overlaps it now, before the empty box reaches the screen.
+	call Pokepic_HideOAM
 	call ApplyTilemap
 	ld b, SCGB_POKEPIC
 	call GetSGBLayout
@@ -55,6 +63,49 @@ ClosePokepic::
 
 PokepicMenuHeader:
 	db MENU_BACKUP_TILES ; flags
-	menu_coords 6, 4, 14, 13
+	menu_coords POKEPIC_LEFT, POKEPIC_TOP, POKEPIC_RIGHT, POKEPIC_BOTTOM
 	dw NULL
 	db 1 ; default option
+
+Pokepic_ClipOAM::
+; Farcalled at the end of _UpdateSprites. The player, NPCs, followers and
+; weather are OAM, which draws over the background, so hide any that overlap
+; an open Pokepic box: it shows only the Pokemon. The box is recognized from
+; the tilemap (its frame corners and the picture's first tile), so nothing
+; has to remember it is up: closepokepic, closetext or a new screen ends it.
+	ld a, [wTileMap + POKEPIC_TOP * SCREEN_WIDTH + POKEPIC_LEFT]
+	cp "┌"
+	ret nz
+	ld a, [wTileMap + POKEPIC_BOTTOM * SCREEN_WIDTH + POKEPIC_RIGHT]
+	cp "┘"
+	ret nz
+	ld a, [wTileMap + (POKEPIC_TOP + 1) * SCREEN_WIDTH + POKEPIC_LEFT + 1]
+	cp $80 ; hGraphicStartTile of the picture
+	ret nz
+	; fallthrough
+
+Pokepic_HideOAM:
+; Move every OAM entry that overlaps the box off screen. Preserves bc and de.
+	push bc
+	push de
+	ld hl, wVirtualOAM
+	ld b, NUM_SPRITE_OAM_STRUCTS
+	ld de, SPRITEOAMSTRUCT_LENGTH
+.loop
+	ld a, [hl] ; y (screen y + 16)
+	sub POKEPIC_TOP * TILE_WIDTH + 9
+	cp (POKEPIC_BOTTOM - POKEPIC_TOP + 1) * TILE_WIDTH + 7
+	jr nc, .next
+	inc hl
+	ld a, [hld] ; x (screen x + 8)
+	sub POKEPIC_LEFT * TILE_WIDTH + 1
+	cp (POKEPIC_RIGHT - POKEPIC_LEFT + 1) * TILE_WIDTH + 7
+	jr nc, .next
+	ld [hl], SCREEN_HEIGHT_PX + 2 * TILE_WIDTH ; off screen
+.next
+	add hl, de
+	dec b
+	jr nz, .loop
+	pop de
+	pop bc
+	ret
