@@ -1446,26 +1446,90 @@ WeatherDefenseBoost_Core:
 	pop de
 	ret
 
+FinishPursuedPivot_Core::
+; After the opponent's action (including a lost turn), complete the
+; pending switch unless Pursuit knocked out the departing battler.
+	ld hl, wEnemyIsSwitching
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .check
+	ld hl, wPlayerIsSwitching
+.check
+	ld a, [hl]
+	cp SWITCH_PIVOT_PENDING
+	ret nz
+	ld [hl], 0
+	ldh a, [hBattleTurn]
+	push af
+	xor 1
+	ldh [hBattleTurn], a
+	call BattleUTurn_Core.SwitchUser
+	pop af
+	ldh [hBattleTurn], a
+	ret
+
 BattleUTurn_Core:
 	farcall ModernReactiveSwitch_Core
 	ld a, b
 	and a
 	ret nz
-.SwitchUser
 	ld a, [wAttackMissed]
 	and a
 	ret nz
-	; Contact recoil can faint the user in CheckFaint's post-hit hook.
-	; A fainted user must go through normal replacement, not pivot out.
+
+	; A slower Pursuit hits the outgoing mon. Let its normal turn run
+	; before switching: calling DoTurn inside a move would overwrite the
+	; shared script buffer. A faster Pursuit has already spent its turn.
+	farcall OppHasFainted
+	jr z, .SwitchUser
+	ld hl, wEnemyGoesFirst
+	ldh a, [hBattleTurn]
+	cp [hl]
+	jr nz, .SwitchUser
+	and a
+	ld a, [wCurEnemyMove]
+	jr z, .got_move
+	ld a, [wCurPlayerMove]
+.got_move
+	ld l, a
+	ld a, MOVE_EFFECT
+	call GetMoveAttribute
+	cp EFFECT_PURSUIT
+	jr nz, .SwitchUser
+	call .CanSwitch
+	ret z
+	ld hl, wPlayerIsSwitching
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .defer
+	ld hl, wEnemyIsSwitching
+.defer
+	ld [hl], SWITCH_PIVOT_PENDING
+	ret
+
+.CanSwitch
+	; Recoil, contact damage or Pursuit can KO the user before it leaves.
+	; With no usable bench, Pursuit must keep its ordinary power.
 	farcall UserHasFainted
 	ret z
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .check_enemy
+	callfar CheckAnyOtherAlivePartyMons
+	ret
+.check_enemy
+	ld a, [wBattleMode]
+	dec a ; WILDMON
+	ret z
+	callfar CheckAnyOtherAliveEnemyMons
+	ret
 
+.SwitchUser
+	call .CanSwitch
+	ret z
 	ldh a, [hBattleTurn]
 	and a
 	jp nz, .enemy
-
-	callfar CheckAnyOtherAlivePartyMons
-	ret z
 
 	; record the outgoing mon so switch-out abilities (Regenerator/
 	; Natural Cure) heal the right party slot in BattleMonEntrance
@@ -1504,13 +1568,6 @@ BattleUTurn_Core:
 	ret
 
 .enemy
-	ld a, [wBattleMode]
-	dec a ; WILDMON
-	ret z
-
-	callfar CheckAnyOtherAliveEnemyMons
-	ret z
-
 	callfar UpdateEnemyMonInParty
 	; switch-out abilities for the outgoing enemy mon
 	farcall RunEnemySwitchOutAbilities

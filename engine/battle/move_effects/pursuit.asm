@@ -2,15 +2,8 @@ BattleCommand_Pursuit:
 ; pursuit
 ; Double damage if the opponent is switching.
 
-	ld hl, wEnemyIsSwitching
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .ok
-	ld hl, wPlayerIsSwitching
-.ok
-	ld a, [hl]
-	and a
-	ret z
+	farcall PursuitInterceptsSwitch
+	ret nc
 
 	ld hl, wCurDamage + 1
 	sla [hl]

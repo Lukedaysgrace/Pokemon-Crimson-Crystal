@@ -48,10 +48,15 @@ FollowerRecallScript::
 .done
 	end
 
+FollowerSceneRecallScript::
 FollowerAnimatedRecallScript::
-; 7D:4607 - spin, turn into the ball and vanish
+; 7D:4607 - spin, turn into the ball and vanish. Scenes, rides and field
+; moves can all start right after a warp. Skip the ball over the player
+; if the follower hasn't stepped out yet.
 	callasm FollowerStateToScriptVar
 	ifnotequal 1, .done
+	callasm FollowerVisibleToScriptVar
+	iffalse FollowerRecallScript
 	callasm FollowerSetInBall
 	applymovement FOLLOWER, FollowerMovement_HideFaceDown
 	callasm FollowerShowBall
@@ -62,13 +67,6 @@ FollowerAnimatedRecallScript::
 	loadmem wFollowerPartyIndex, 0
 .done
 	end
-
-FollowerSceneRecallScript::
-; a cutscene is about to walk the player around (see FollowerSceneCheckMovement):
-; animated recall, or a plain one if the follower is hidden under the player
-	callasm FollowerVisibleToScriptVar
-	iftrue FollowerAnimatedRecallScript
-	sjump FollowerRecallScript
 
 FollowerRegroupScript::
 ; the follower got separated from the player (a cutscene made it step out of

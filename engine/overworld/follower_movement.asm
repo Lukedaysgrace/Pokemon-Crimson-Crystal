@@ -54,8 +54,14 @@ PartyFollowerMovement::
 	ld hl, OBJECT_FACING
 	add hl, bc
 	ld [hl], a
+	jr .idle_action
 
 .terrain
+; Record ice reactions on steps only. Standing still must not replace a
+; reaction that FollowerTalkRecentEvent just consumed.
+	ld a, [wPlayerStruct + OBJECT_DIRECTION_WALKING]
+	cp STANDING
+	jr z, .idle_action
 	ld hl, OBJECT_NEXT_TILE
 	add hl, bc
 	ld a, [hl]
@@ -63,6 +69,7 @@ PartyFollowerMovement::
 	jr z, .ice
 	cp COLL_ICE_2B
 	jr z, .ice
+.idle_action
 	call .IdleAction
 	jr .not_sliding
 
@@ -167,15 +174,13 @@ PartyFollowerMovement::
 
 .Jumping:
 ; 01:4F63
+; A pause, turn or other stationary script command can run as soon as the
+; player lands. Wait for a real step so the landing tile has been vacated.
 	ld a, [wPlayerStruct + OBJECT_STEP_TYPE]
-	cp STEP_TYPE_SLEEP
-	ret z
-	cp STEP_TYPE_BUMP
-	ret z
-	cp STEP_TYPE_HALF_STEP
-	ret z
 	cp STEP_TYPE_PLAYER_JUMP
 	jr z, .player_in_air
+	cp STEP_TYPE_PLAYER_WALK
+	ret nz
 	ld hl, OBJECT_FOLLOWER_JUMP
 	add hl, bc
 	ld [hl], 0

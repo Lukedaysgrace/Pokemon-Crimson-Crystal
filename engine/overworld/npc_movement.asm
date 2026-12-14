@@ -226,6 +226,24 @@ Function6fa1:
 	scf
 	ret
 
+CheckFacingObjectExceptSurfUser::
+; The Surf user waits in the water until the player takes another step.
+; Let A and the party menu board it again from the same shoreline tile.
+	call CheckFacingObject
+	ret nc
+	ld hl, OBJECT_MOVEMENTTYPE
+	add hl, bc
+	ld a, [hl]
+	cp SPRITEMOVEDATA_PARTY_FOLLOWER
+	jr nz, .object
+	call GetFacingTileCoord
+	call GetTileCollision
+	cp WATERTILE
+	ret z ; clear carry
+.object
+	scf
+	ret
+
 CheckFacingObject::
 	call GetFacingTileCoord
 

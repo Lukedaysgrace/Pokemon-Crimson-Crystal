@@ -1438,213 +1438,54 @@ BattleCommand_Stab:
 	farcall RunNullificationAbilities
 	ret
 .typed_move
-	ld hl, wBattleMonType1
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-	ld hl, wEnemyMonType1
-	ld a, [hli]
-	ld d, a
-	ld e, [hl]
-
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .go ; Who Attacks and who Defends
-
-	ld hl, wEnemyMonType1
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-	ld hl, wBattleMonType1
-	ld a, [hli]
-	ld d, a
-	ld e, [hl]
-
-.go
 	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVarAddr
+	call GetBattleVar
 	ld [wCurType], a
-
-	push hl
-	push de
-	push bc
 	farcall DoWeatherModifiers
-	pop bc
-	pop de
-	pop hl
 	; Modern critical damage includes the formula's +2 and follows weather,
 	; before STAB and type effectiveness. Confusion never reaches this hook.
 	call ApplyCriticalDamageMultiplier
 
+	ld hl, wBattleMonType1
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_types
+	ld hl, wEnemyMonType1
+.got_types
 	ld a, [wCurType]
-	cp b
+	cp [hl]
 	jr z, .stab
-	cp c
-	jr z, .stab
-
-	jr .SkipStab
-
+	inc hl
+	cp [hl]
+	jr nz, .matchup
 .stab
 	farcall ApplySameTypeAttackBonus
 	ld hl, wTypeModifier
 	set 7, [hl]
 
-.SkipStab:
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	ld b, a
-	ld hl, TypeMatchups
-
-.TypesLoop:
-	ld a, [hli]
-
-	cp -1
-	jp z, .end
-
-	; foresight
-	cp -2
-	jr nz, .SkipForesightCheck
-	ld a, BATTLE_VARS_SUBSTATUS1_OPP
-	call GetBattleVar
-	bit SUBSTATUS_IDENTIFIED, a
-	jp nz, .end
-	; Scrappy / Mind's Eye pierce Ghost immunities like Foresight
-	; (push hl: the farcall macro clobbers the table pointer)
-	push hl
-	farcall AbilityPiercesGhosts
-	pop hl
-	jp c, .end
-
-	jr .TypesLoop
-
-.SkipForesightCheck:
-	cp b
-	jr nz, .SkipType
-	ld a, [hl]
-	cp d
-	jr z, .GotMatchup
-	cp e
-	jr z, .GotMatchup
-	jr .SkipType
-
-.GotMatchup:
-	push hl
-	push bc
-	inc hl
-	ld a, [wTypeModifier]
-	and %10000000
-	ld b, a
-; If the target is immune to the move, treat it as a miss and calculate the damage as 0
-	call .GetMatchupValue
-	and a
-	jr nz, .NotImmune
-	; Corrosion only pierces Poison's immunity against Steel for the purpose
-	; of inflicting poison. Keep damaging Poison attacks immune as normal.
-	push hl
-	push de
-	push bc
-	farcall CorrosionPiercesCurrentMove_Core
-	ld a, b
-	pop bc
-	pop de
-	pop hl
-	and a
-	jr nz, .corrosion_neutral
-.immune
-	xor a
-	inc a
-	ld [wAttackMissed], a
-	xor a
-	jr .NotImmune
-.corrosion_neutral
-	ld a, EFFECTIVE
-.NotImmune:
-	ldh [hMultiplier], a
-	add b
-	ld [wTypeModifier], a
-
-	xor a
-	ldh [hMultiplicand + 0], a
-
-	ld hl, wCurDamage
-	ld a, [hli]
-	ldh [hMultiplicand + 1], a
-	ld a, [hld]
-	ldh [hMultiplicand + 2], a
-
-	call Multiply
-
-	ldh a, [hProduct + 1]
-	ld b, a
-	ldh a, [hProduct + 2]
-	or b
-	ld b, a
-	ldh a, [hProduct + 3]
-	or b
-	jr z, .ok ; This is a very convoluted way to get back that we've essentially dealt no damage.
-
-; Take the product and divide it by 10.
-	ld a, 10
-	ldh [hDivisor], a
-	ld b, 4
-	call Divide
-	ldh a, [hQuotient + 2]
-	ld b, a
-	ldh a, [hQuotient + 3]
-	or b
-	jr nz, .ok
-
-	ld a, 1
-	ldh [hMultiplicand + 2], a
-
-.ok
-	ldh a, [hMultiplicand + 1]
-	ld [hli], a
-	ldh a, [hMultiplicand + 2]
-	ld [hl], a
-	pop bc
-	pop hl
-
-.SkipType:
-	inc hl
-	inc hl
-	jp .TypesLoop
-
-.GetMatchupValue:
-; a = this row's effectiveness. Freeze-Dry reads WATER rows as 2x.
-	dec hl
-	ld a, [hl]
-	inc hl
-	cp WATER
-	ld a, [hl]
-	ret nz
-	push hl
-	push bc
-	ld b, a
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_FREEZE_DRY
-	ld a, b
-	pop bc
-	pop hl
-	ret nz
-	ld a, SUPER_EFFECTIVE
-	ret
-
-.end
+.matchup
+	; Use the combined chart result for damage and ability checks. Applying
+	; two rows separately lost odd damage when a resistance came first.
 	call BattleCheckTypeMatchup
-	; BattleCheckTypeMatchup recomputes the raw chart value. Preserve the
-	; Corrosion exception here as well so its neutral value is not overwritten.
 	ld a, [wTypeMatchup]
 	and a
-	jr nz, .merge_type_matchup
+	jr nz, .scale
+	; Corrosion pierces Steel only for moves that inflict poison directly.
 	farcall CorrosionPiercesCurrentMove_Core
 	ld a, b
 	and a
-	jr z, .merge_type_matchup
+	jr z, .immune
 	ld a, EFFECTIVE
 	ld [wTypeMatchup], a
-.merge_type_matchup
+	jr .merge
+.immune
+	ld a, 1
+	ld [wAttackMissed], a
+	call ResetDamage
+	jr .merge
+.scale
+	call .apply_matchup
+.merge
 	ld a, [wTypeMatchup]
 	ld b, a
 	ld a, [wTypeModifier]
@@ -1652,6 +1493,49 @@ BattleCommand_Stab:
 	or b
 	ld [wTypeModifier], a
 	farcall RunNullificationAbilities
+	ret
+
+.apply_matchup
+	; Nonzero matchups are powers of two. The chart's tenths encoding
+	; truncates a double resistance to 2, but the hit takes exactly 1/4.
+	cp EFFECTIVE
+	ret z
+	ld hl, wCurDamage
+	ld a, [hli]
+	ld l, [hl]
+	ld h, a
+	or l
+	ret z ; status moves must stay at zero damage
+	ld a, [wTypeMatchup]
+	cp EFFECTIVE
+	jr c, .resist
+	cp SUPER_EFFECTIVE
+	jr z, .double
+	add hl, hl
+	jr c, .cap
+.double
+	add hl, hl
+	jr nc, .store
+.cap
+	ld hl, $ffff
+	jr .store
+.resist
+	cp NOT_VERY_EFFECTIVE
+	jr z, .halve
+	srl h
+	rr l
+.halve
+	srl h
+	rr l
+	ld a, h
+	or l
+	jr nz, .store
+	inc l
+.store
+	ld a, h
+	ld [wCurDamage], a
+	ld a, l
+	ld [wCurDamage + 1], a
 	ret
 
 CheckTypeMatchupFar::
@@ -1695,10 +1579,7 @@ CheckTypeMatchup:
 	call GetBattleVar
 	bit SUBSTATUS_IDENTIFIED, a
 	jr nz, .End
-	; Scrappy / Mind's Eye pierce Ghost immunities here too - without
-	; this, BattleCommand_Stab's .end merge (which reads wTypeMatchup
-	; from this function) zeroed the modifier the damage loop had just
-	; pierced. (push hl: the farcall macro clobbers the table pointer)
+	; Scrappy and Mind's Eye pierce Ghost immunities like Foresight.
 	push hl
 	farcall AbilityPiercesGhosts
 	pop hl
@@ -3209,6 +3090,16 @@ ConfusionDamageCalc:
 	call GetBattleVar
 	cp b
 	jr nz, .DoneItem
+
+	; Struggle's move data uses Normal as a placeholder. Like STAB, a
+	; type-specific held item cannot boost the actual typeless attack.
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	ld bc, STRUGGLE
+	call CompareMove
+	pop bc
+	jr z, .DoneItem
 
 ; * 100 + item effect amount
 	ld a, c

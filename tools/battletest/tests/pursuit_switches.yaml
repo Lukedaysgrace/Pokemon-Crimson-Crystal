@@ -1,0 +1,114 @@
+- name: A faster Pursuit cannot attack twice when the player uses U-turn
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [U_TURN]}
+  player2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PURSUIT]}
+  rng: forced_low
+  assert:
+    - "player.species == 'MAGIKARP' and player.hp == player.maxhp"
+    - "enemy.pp[0] == enemy.start_pp[0] - 1"
+    - "wram('wPlayerRageFistHistory') == 1"
+
+- name: A faster Pursuit cannot attack twice when the enemy uses U-turn
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PURSUIT]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [U_TURN]}
+  enemy2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced_low
+  assert:
+    - "enemy.species == 'MAGIKARP' and enemy.hp == enemy.maxhp"
+    - "player.pp[0] == player.start_pp[0] - 1"
+    - "wram('wEnemyRageFistHistory') == 1"
+
+- name: With no reserve U-turn cannot switch so Pursuit keeps normal power
+  id: pursuit_no_reserve
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [U_TURN]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [PURSUIT]}
+  rng: forced_low
+  assert: ["player.hp < player.start_hp and player.species == 'MEW'"]
+
+- name: A slower Pursuit catches the player leaving with Volt Switch
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [VOLT_SWITCH]}
+  player2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [PURSUIT]}
+  rng: forced_low
+  assert:
+    - "player.species == 'MAGIKARP' and player.hp == player.maxhp"
+    - "enemy.pp[0] == enemy.start_pp[0] - 1"
+    - "wram('wPlayerRageFistHistory') == 1"
+    - "player.start_hp - wram16('wPartyMon1HP') == 2 * result('pursuit_no_reserve')['player']['damage']"
+
+- name: A slower Pursuit catches an enemy leaving with Flip Turn
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [PURSUIT]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [FLIP_TURN]}
+  enemy2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced_low
+  assert:
+    - "enemy.species == 'MAGIKARP' and enemy.hp == enemy.maxhp"
+    - "player.pp[0] == player.start_pp[0] - 1"
+    - "wram('wEnemyRageFistHistory') == 1"
+    - "enemy.start_hp - wram16('wOTPartyMon1HP') == 2 * result('pursuit_no_reserve')['player']['damage']"
+
+- name: Pursuit still catches a manual switch
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [PURSUIT]}
+  rng: forced_low
+  move_script: ['switch:2']
+  assert:
+    - "player.species == 'MAGIKARP' and player.hp == player.maxhp"
+    - "enemy.pp[0] == enemy.start_pp[0] - 1"
+    - "player.start_hp - wram16('wPartyMon1HP') == 2 * result('pursuit_no_reserve')['player']['damage']"
+
+- name: Pursuit targets the replacement at normal power after enemy Baton Pass
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [PURSUIT]}
+  enemy: {species: ALAKAZAM, level: 50, ability: NO_ABILITY, moves: [BATON_PASS]}
+  enemy2: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: FALKNER
+  rng: forced_low
+  assert:
+    - "enemy.species == 'MEW' and enemy.maxhp - enemy.hp == result('pursuit_no_reserve')['player']['damage']"
+    - "wram('wEnemyRageFistHistory') == 0"
+
+- name: Technician skips doubled Pursuit and Regenerator heals after the hit
+  player: {species: MEW, level: 50, ability: REGENERATOR, moves: [U_TURN]}
+  player2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: TECHNICIAN, moves: [PURSUIT]}
+  rng: forced_low
+  assert:
+    - "player.species == 'MAGIKARP' and player.hp == player.maxhp"
+    - "player.start_hp - wram16('wPartyMon1HP') == 2 * result('pursuit_no_reserve')['player']['damage'] - player.start_maxhp // 3"
+
+- name: Pursuit skips accuracy against an evasive switching target
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [U_TURN], stages: {eva: 6}}
+  player2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [PURSUIT]}
+  rng: forced_high
+  assert:
+    - "player.species == 'MAGIKARP' and player.hp == player.maxhp"
+    - "wram16('wPartyMon1HP') < player.start_hp"
+
+- name: Pursuit rolls accuracy against an evasive target staying in
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH], stages: {eva: 6}}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [PURSUIT]}
+  rng: forced_high
+  assert: ["player.hp == player.start_hp"]
+
+- name: A sleeping Pursuit user does not stop the opponent from pivoting
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [U_TURN]}
+  player2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [PURSUIT], status_byte: 3}
+  rng: forced_low
+  assert:
+    - "player.species == 'MAGIKARP' and player.hp == player.maxhp"
+    - "enemy.pp[0] == enemy.start_pp[0] and enemy.status == 2"
+    - "wram16('wPartyMon1HP') == player.start_hp"
+
+- name: Pursuit KO prevents the U-turn user's Regenerator
+  player: {species: MEW, level: 50, ability: REGENERATOR, moves: [U_TURN], hp: 33}
+  player2: {species: MAGIKARP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [PURSUIT]}
+  rng: forced_low
+  assert:
+    - "player.species == 'MAGIKARP' and player.hp == player.maxhp"
+    - "wram16('wPartyMon1HP') == 0 and enemy.pp[0] == enemy.start_pp[0] - 1"
