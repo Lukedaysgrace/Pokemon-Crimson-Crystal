@@ -472,7 +472,9 @@ NUM_ATTACKS EQU const_value + -1
 	const ANIM_HELD_ITEM_TRIGGER
 	const ANIM_ILLUSION_BREAK
 ; Animations with negative IDs will play even when animations are disabled
-const_value = -$1b ;fix if more negative values are added
+const_value = -$1d ;fix if more negative values are added
+	const ANIM_SAFARI_BAIT       ; -1d (ffe3)
+	const ANIM_SAFARI_ROCK       ; -1c (ffe4)
 	const ANIM_INTRO_RAIN        ; -1b (ffe5)
 	const ANIM_INTRO_SUN         ; -1a (ffe6)
 	const ANIM_INTRO_SANDSTORM   ; -19 (ffe7)

@@ -3,7 +3,7 @@
 ; announced out of the preserve the moment either one runs out.
 
 SAFARI_ZONE_BALL_COUNT EQU 30
-SAFARI_ZONE_STEP_COUNT EQU 300
+SAFARI_ZONE_STEP_COUNT EQU 500 ; Red/Blue's allowance
 
 StartSafariGame::
 ; special. Called from the SAFARI ZONE's new-map callback. Does nothing
@@ -131,9 +131,11 @@ SafariZoneTimesUpScript::
 	sjump SafariZoneReturnToGateScript
 
 SafariZoneOutOfBallsScript::
+; As in Red/Blue, running out of balls is announced in the battle that
+; used the last one; back in the preserve the PA just ends the game.
 	playsound SFX_ELEVATOR_END
 	opentext
-	writetext SafariZoneOutOfBallsText
+	writetext SafariZoneGameOverText
 	waitbutton
 	sjump SafariZoneReturnToGateScript
 
@@ -159,13 +161,8 @@ SafariZoneTimesUpText:
 	line "GAME is over!"
 	done
 
-SafariZoneOutOfBallsText:
-	text "PA: Ding-dong!"
-
-	para "You are out of"
-	line "SAFARI BALLS!"
-
-	para "PA: Your SAFARI"
+SafariZoneGameOverText:
+	text "PA: Your SAFARI"
 	line "GAME is over!"
 	done
 

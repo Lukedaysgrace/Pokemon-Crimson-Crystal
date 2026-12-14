@@ -66,6 +66,8 @@ DoBattle:
 	jp z, .tutorial_debug
 	cp BATTLETYPE_TUTORIAL
 	jp z, .tutorial_debug
+	cp BATTLETYPE_SAFARI
+	jp z, .safari
 	xor a
 	ld [wCurPartyMon], a
 .loop2
@@ -140,6 +142,11 @@ DoBattle:
 
 .tutorial_debug
 	jp BattleMenu
+
+.safari
+	; no #MON is sent out: the player throws BALLS, BAIT and ROCKS
+	farcall SafariBattleTurn
+	ret
 
 WildFled_EnemyFled_LinkBattleCanceled:
 	call Call_LoadTempTileMapToTileMap
@@ -4943,6 +4950,10 @@ GetOTPartymonItem:
 	ret
 
 UpdateBattleHUDs:
+	; there is no player #MON (or HUD) out in a SAFARI ZONE battle
+	ld a, [wBattleType]
+	cp BATTLETYPE_SAFARI
+	jp z, UpdateEnemyHUD
 	push hl
 	push de
 	push bc
@@ -4959,6 +4970,9 @@ UpdateBattleHUDs:
 	ret
 
 UpdatePlayerHUD::
+	ld a, [wBattleType]
+	cp BATTLETYPE_SAFARI
+	ret z
 	push hl
 	push de
 	push bc
@@ -5307,7 +5321,22 @@ BattleMenu:
 	cp BATTLETYPE_SAFARI
 	jr nz, .not_safari
 	farcall SafariBattleMenu
-	jr .next
+	ld a, $1
+	ldh [hBGMapMode], a
+	ld a, [wBattleMenuCursorBuffer]
+	cp $1
+	jr z, .safari_ball
+	cp $4
+	jp z, BattleMenu_Run
+	; BAIT (2) or THROW ROCK (3)
+	farcall SafariThrowBaitOrRock
+	and a
+	ret
+
+.safari_ball
+	call LoadStandardMenuHeader
+	ld a, SAFARI_BALL
+	jp BattleMenu_Pack.use_special_ball
 .not_safari
 
 	; Auto input: choose "ITEM"
@@ -5381,8 +5410,6 @@ BattleMenu_Pack:
 	jr z, .tutorial
 	cp BATTLETYPE_CONTEST
 	jr z, .contest
-	cp BATTLETYPE_SAFARI
-	jr z, .safari
 
 	farcall BattlePack
 	ld a, [wBattlePlayerAction]
@@ -5405,11 +5432,6 @@ BattleMenu_Pack:
 	ld a, LURE_BALL
 	jr .use_special_ball
 
-.safari
-; The pack is locked during a Safari Game. Selecting BALL throws one of
-; the gate's Safari Balls without exposing any carried items or other balls.
-	ld a, SAFARI_BALL
-
 .use_special_ball
 	ld [wCurItem], a
 	call DoItemEffect
@@ -5425,7 +5447,7 @@ BattleMenu_Pack:
 	call ClearPalettes
 	call DelayFrame
 	call _LoadBattleFontsHPBar
-	call GetBattleMonBackpic
+	call GetBattleMonOrTrainerBackpic
 	call GetEnemyMonFrontpic
 	call ExitMenu
 	call WaitBGMap
@@ -5456,7 +5478,7 @@ BattleMenu_Pack:
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	jr z, .tutorial2
-	call GetBattleMonBackpic
+	call GetBattleMonOrTrainerBackpic
 
 .tutorial2
 	call GetEnemyMonFrontpic
@@ -8208,36 +8230,6 @@ TextJump_ComeBack:
 	text_far Text_ComeBack
 	text_end
 
-Unreferenced_HandleSafariAngerEatingStatus:
-	ld hl, wSafariMonEating
-	ld a, [hl]
-	and a
-	jr z, .angry
-	dec [hl]
-	ld hl, BattleText_WildMonIsEating
-	jr .finish
-
-.angry
-	dec hl ; wSafariMonAngerCount
-	ld a, [hl]
-	and a
-	ret z
-	dec [hl]
-	ld hl, BattleText_WildMonIsAngry
-	jr nz, .finish
-	push hl
-	ld a, [wEnemyMonSpecies]
-	ld [wCurSpecies], a
-	call GetBaseData
-	ld a, [wBaseCatchRate]
-	ld [wEnemyMonCatchRate], a
-	pop hl
-
-.finish
-	push hl
-	call Call_LoadTempTileMapToTileMap
-	pop hl
-	jp StdBattleTextbox
 
 FillInExpBar:
 	push hl
@@ -8376,6 +8368,13 @@ PlaceExpBar:
 
 .finish
 	ret
+
+GetBattleMonOrTrainerBackpic:
+; In a SAFARI ZONE battle the player's own backpic stays out.
+	ld a, [wBattleType]
+	cp BATTLETYPE_SAFARI
+	jp z, GetTrainerBackpic
+	; fallthrough
 
 GetBattleMonBackpic:
 	ld a, [wPlayerSubStatus4]

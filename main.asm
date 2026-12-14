@@ -1086,6 +1086,10 @@ INCLUDE "data/follower/sprites.asm"
 
 ; Moved out of bank3 to make room for the party follower hooks (reached only
 ; through farcall/callfar; they call only home routines).
+SECTION "Safari Battle", ROMX
+
+INCLUDE "engine/battle/safari_battle.asm"
+
 SECTION "Poke Ball Wobble", ROMX
 
 INCLUDE "engine/battle_anims/pokeball_wobble.asm"

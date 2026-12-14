@@ -62,21 +62,23 @@ SafariBattleMenuHeader:
 SafariBattleMenuData:
 	db STATICMENU_CURSOR | STATICMENU_DISABLE_B ; flags
 	dn 2, 2 ; rows, columns
-	db 10 ; spacing
+	db 12 ; spacing
 	dba SafariBattleMenuStrings
 	dba SafariBattleMenuPrintBallCount
 
+; Red/Blue's SAFARI ZONE battle menu: no fighting, just BALL, BAIT,
+; THROW ROCK and RUN.
 SafariBattleMenuStrings:
-	db "FIGHT@"
-	db "<PKMN>@"
-	db "BALL×  @"
+	db "BALL×@"
+	db "BAIT@"
+	db "THROW ROCK@"
 	db "RUN@"
 
 SafariBattleMenuPrintBallCount:
-; BALL is the lower-left choice; show the gate's remaining ball count in it.
-	hlcoord 7, 16
+; BALL is the upper-left choice; show the gate's remaining ball count in it.
+	hlcoord 7, 14
 	ld de, wSafariBallsRemaining
-	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	lb bc, 1, 2
 	call PrintNum
 	ret
 

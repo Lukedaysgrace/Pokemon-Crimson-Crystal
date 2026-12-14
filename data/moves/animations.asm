@@ -10,6 +10,8 @@ ENDM
 	; and skips BattleAnimClearHud/BattleAnimRestoreHuds - the HUDs
 	; don't exist yet during BattleIntro, and drawing them from empty
 	; mon data corrupts the screen.
+	banim BattleAnim_SafariBait  ; ANIM_SAFARI_BAIT
+	banim BattleAnim_SafariRock  ; ANIM_SAFARI_ROCK
 	banim BattleAnim_RainDance   ; ANIM_INTRO_RAIN
 	banim BattleAnim_SunnyDay    ; ANIM_INTRO_SUN
 	banim BattleAnim_Sandstorm   ; ANIM_INTRO_SANDSTORM
@@ -1187,6 +1189,25 @@ BattleAnim_SweetScent2:
 	anim_obj ANIM_OBJ_COTTON, 136, 40, $3f
 	anim_bgeffect ANIM_BG_06, $0, $2, $0
 	anim_wait 128
+	anim_ret
+
+; SAFARI ZONE: the player tosses BAIT or a ROCK at the wild #MON
+; (Red/Blue's BAIT_ANIM / ROCK_ANIM).
+BattleAnim_SafariBait:
+	anim_1gfx ANIM_GFX_BERRY
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_obj ANIM_OBJ_SAFARI_BAIT, 64, 92, $20
+	anim_wait 40
+	anim_ret
+
+BattleAnim_SafariRock:
+	anim_2gfx ANIM_GFX_ROCKS, ANIM_GFX_HIT
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_obj ANIM_OBJ_SAFARI_ROCK, 64, 92, $20
+	anim_wait 36
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj ANIM_OBJ_01, 136, 56, $0
+	anim_wait 16
 	anim_ret
 
 BattleAnim_ThrowPokeBall:
