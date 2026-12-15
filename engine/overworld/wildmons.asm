@@ -52,8 +52,8 @@ FindNest:
 	decoord 0, 0
 	ld hl, JohtoGrassWildMons
 	call .FindGrass
-	; the SAFARI ZONE's icy and rocky tables sit past JohtoGrassWildMons's end
-	ld hl, SafariZoneIceWildMons
+	; the SAFARI ZONE's biome tables sit past JohtoGrassWildMons's end
+	ld hl, SafariZoneAreaWildMons
 	call .FindGrass
 	ld hl, JohtoWaterWildMons
 	call .FindWater
@@ -447,7 +447,10 @@ ApplySafariBadgeEncounterGate:
 	ret nz
 	ld a, [wMapNumber]
 	cp MAP_SAFARI_ZONE
+	jr z, .in_safari
+	cp MAP_SAFARI_ZONE_NORTH
 	ret nz
+.in_safari
 
 	push hl
 	ld hl, wJohtoBadges
@@ -527,7 +530,7 @@ LoadWildMonDataPointer:
 	call CheckOnWater
 	jr z, _WaterWildmonLookup
 
-; The SAFARI ZONE area boundaries (SAFARI_ZONE_*) are defined in
+; The SAFARI ZONE biome blocks (SAFARI_*_BLOCK) are defined in
 ; constants/pokemon_data_constants.asm.
 
 _GrassWildmonLookup:
@@ -543,13 +546,17 @@ _GrassWildmonLookup:
 	ret nc
 	; fallthrough: found grass data - swap tables in the SAFARI ZONE areas
 _SafariZoneAreaCheck:
+; GetSafariZoneArea: in the two SAFARI ZONE maps, the block under the player
+; picks the biome table. Plain tall grass keeps the map's own (meadow) table.
 	ld a, [wMapGroup]
 	cp GROUP_SAFARI_ZONE
 	jr nz, .done
 	ld a, [wMapNumber]
 	cp MAP_SAFARI_ZONE
+	jr z, .safari
+	cp MAP_SAFARI_ZONE_NORTH
 	jr nz, .done
-; mud patches (SAFARI_ZONE_MUD_BLOCK) have their own table, wherever they are
+.safari
 	push hl
 	ld a, [wPlayerStandingMapX]
 	ld d, a
@@ -558,32 +565,28 @@ _SafariZoneAreaCheck:
 	call GetBlockLocation
 	ld a, [hl]
 	pop hl
-	cp SAFARI_ZONE_MUD_BLOCK
-	jr nz, .not_mud
-	ld hl, SafariZoneMudWildMons
-	jr .done
-
-.not_mud
-	ld a, [wPlayerStandingMapX]
-	sub 4 ; remove the map border offset
-	ld b, a
-	ld a, [wPlayerStandingMapY]
-	sub 4
-	cp SAFARI_ZONE_LEFT_AREAS_Y
-	jr nc, .bottom_half
-; top half: the icy field fills the top left
-	ld a, b
-	cp SAFARI_ZONE_ICE_RIGHT_X
-	jr nc, .done
-	ld hl, SafariZoneIceWildMons
-	jr .done
-
-.bottom_half
-; bottom half: the rocky pen fills the bottom left
-	ld a, b
-	cp SAFARI_ZONE_ROCKY_RIGHT_X
-	jr nc, .done
-	ld hl, SafariZoneRockyWildMons
+	ld de, SafariZoneForestWildMons
+	cp SAFARI_FOREST_GRASS_BLOCK
+	jr z, .swap
+	ld de, SafariZoneRockyWildMons
+	cp SAFARI_DIRT_BLOCK
+	jr z, .swap
+	cp SAFARI_CLIFF_FIRST_BLOCK
+	jr c, .not_cliff
+	cp SAFARI_CLIFF_LAST_BLOCK + 1
+	jr c, .swap
+.not_cliff
+	ld de, SafariZoneMarshWildMons
+	cp SAFARI_MUD_BLOCK
+	jr z, .swap
+	cp SAFARI_PUDDLE_BLOCK
+	jr z, .swap
+	ld de, SafariZoneIceWildMons
+	cp SAFARI_SNOW_GRASS_BLOCK
+	jr nz, .done
+.swap
+	ld h, d
+	ld l, e
 .done
 	scf
 	ret

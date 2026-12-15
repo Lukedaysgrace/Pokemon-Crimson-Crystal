@@ -302,8 +302,9 @@ SafariZoneLobbyPokefanMText:
 	line "past me so fast,"
 	cont "its fur sparked!"
 
-	para "I hear MANECTRIC"
-	line "show up when you"
+	para "I hear KANGASKHAN"
+	line "and SKARMORY only"
+	cont "appear once you"
 	cont "have five BADGES."
 	done
 

@@ -227,30 +227,26 @@ FishGroups:
 	dbbw  90 percent + 1, 40, REMORAID
 	dbbw 100 percent,     40, OCTILLERY
 
-; Safari Zone rods. Levels sit in the Route 38 band (23-27) now that the
-; Safari Zone entrance is on Route 38. Paldean Wooper and Galarian Slowpoke
-; live only on the mud patches (SafariZoneMudWildMons in johto_grass.asm).
+; Safari Zone rods (both SAFARI ZONE maps), Gen 1 SAFARI ZONE style.
+; Mantyke and Feebas are kept as rare catches - this is their only home.
 .Safari_Old:
-	dbbw  40 percent,     23, QWILFISH
-	dbbw  72 percent,     23, GOLDEEN
-	dbbw  88 percent,     24, WIMPOD
-	dbbw 100 percent,     24, MAREANIE
+	dbbw  70 percent,     26, MAGIKARP
+	dbbw 100 percent,     26, GOLDEEN
 .Safari_Good:
-	dbbw  30 percent,     24, QWILFISH
-	dbbw  55 percent,     24, GOLDEEN
-	dbbw  70 percent,     25, WIMPOD
-	dbbw  82 percent,     25, CORSOLA
-	dbbw  92 percent,     25, CHINCHOU
-	dbbw  97 percent,     26, SHELLDER
-	dbbw 100 percent,     26, MANTYKE
+	dbbw  35 percent,     28, POLIWAG
+	dbbw  65 percent,     28, GOLDEEN
+	dbbw  82 percent,     29, KRABBY
+	dbbw  94 percent,     28, DRATINI
+	dbbw 100 percent,     29, MANTYKE
 .Safari_Super:
-	dbbw  25 percent,     26, QWILFISH
-	dbbw  45 percent,     26, GOLDEEN
-	dbbw  62 percent,     26, HORSEA
-	dbbw  78 percent,     26, STARYU
-	dbbw  90 percent,     27, MANTYKE
-	dbbw  97 percent,     27, SHELLDER
-	dbbw 100 percent,     27, FEEBAS ; rare (3%)
+	dbbw  22 percent,     30, GOLDEEN
+	dbbw  40 percent,     32, SEAKING
+	dbbw  56 percent,     31, KRABBY
+	dbbw  70 percent,     31, PSYDUCK
+	dbbw  84 percent,     30, DRATINI
+	dbbw  92 percent,     31, SLOWPOKE
+	dbbw  97 percent,     33, DRAGONAIR
+	dbbw 100 percent,     30, FEEBAS ; rare (3%)
 
 ; The shared Johto groups above list Old 10 / Good 20 / Super 40, which
 ; ScaleJohtoFishLevel (engine/events/fish.asm) raises with Johto badges.

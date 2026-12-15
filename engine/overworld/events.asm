@@ -1233,17 +1233,13 @@ CanUseSweetScent::
 	ld hl, wStatusFlags
 	bit STATUSFLAGS_NO_WILD_ENCOUNTERS_F, [hl]
 	jr nz, .no
-	call CheckSafariZoneNoEncounterBlock
-	jr c, .no
 	ld a, [wEnvironment]
 	cp CAVE
 	jr z, .ice_check
 	cp DUNGEON
 	jr z, .ice_check
-	call CheckSafariZoneRockyArea
-	jr c, .ice_check ; the rocky pen works like a cave: encounters on bare ground
-	call CheckSafariZoneMudBlock
-	jr c, .ice_check ; mud patches give encounters on bare ground too
+	call CheckSafariZoneBareGround
+	jr c, .ice_check ; Safari dirt, mud and puddles work like a cave floor
 	farcall CheckGrassCollision
 	jr nc, .no
 
@@ -1258,76 +1254,42 @@ CanUseSweetScent::
 	and a
 	ret
 
-CheckSafariZoneNoEncounterBlock:
-; Block $01 is the SAFARI ZONE's encounter-free path.
+CheckSafariZoneBareGround:
+; In the SAFARI ZONE maps, dirt, terrace tops and the marsh's mud
+; and puddles give encounters on bare ground, like a cave.
+; Returns carry if the player is standing on one of those blocks.
 	ld a, [wMapGroup]
 	cp GROUP_SAFARI_ZONE
-	jr nz, .outside
+	jr nz, .no
 	ld a, [wMapNumber]
 	cp MAP_SAFARI_ZONE
-	jr nz, .outside
+	jr z, .safari
+	cp MAP_SAFARI_ZONE_NORTH
+	jr nz, .no
+.safari
 	ld a, [wPlayerStandingMapX]
 	ld d, a
 	ld a, [wPlayerStandingMapY]
 	ld e, a
 	call GetBlockLocation
 	ld a, [hl]
-	cp SAFARI_ZONE_NO_ENCOUNTER_BLOCK
-	jr nz, .outside
-	scf
-	ret
-
-.outside
+	cp SAFARI_DIRT_BLOCK
+	jr z, .yes
+	cp SAFARI_CLIFF_FIRST_BLOCK
+	jr c, .not_cliff
+	cp SAFARI_CLIFF_LAST_BLOCK + 1
+	jr c, .yes
+.not_cliff
+	cp SAFARI_MUD_BLOCK
+	jr z, .yes
+	cp SAFARI_PUDDLE_BLOCK
+	jr z, .yes
+.no
 	and a
 	ret
 
-CheckSafariZoneMudBlock:
-; Block SAFARI_ZONE_MUD_BLOCK is the SAFARI ZONE's mud patch, home to
-; PALDEAN WOOPER and GALARIAN SLOWPOKE. Returns carry if standing on it.
-	ld a, [wMapGroup]
-	cp GROUP_SAFARI_ZONE
-	jr nz, .outside
-	ld a, [wMapNumber]
-	cp MAP_SAFARI_ZONE
-	jr nz, .outside
-	ld a, [wPlayerStandingMapX]
-	ld d, a
-	ld a, [wPlayerStandingMapY]
-	ld e, a
-	call GetBlockLocation
-	ld a, [hl]
-	cp SAFARI_ZONE_MUD_BLOCK
-	jr nz, .outside
+.yes
 	scf
-	ret
-
-.outside
-	and a
-	ret
-
-CheckSafariZoneRockyArea::
-; The SAFARI ZONE's rocky pen gives cave-style encounters on bare
-; ground. Returns carry if the player is standing inside it.
-; Boundaries are defined in constants/pokemon_data_constants.asm.
-	ld a, [wMapGroup]
-	cp GROUP_SAFARI_ZONE
-	jr nz, .outside
-	ld a, [wMapNumber]
-	cp MAP_SAFARI_ZONE
-	jr nz, .outside
-	ld a, [wPlayerStandingMapY]
-	sub 4 ; remove the map border offset
-	cp SAFARI_ZONE_LEFT_AREAS_Y
-	jr c, .outside
-	ld a, [wPlayerStandingMapX]
-	sub 4
-	cp SAFARI_ZONE_ROCKY_RIGHT_X
-	jr nc, .outside
-	scf
-	ret
-
-.outside
-	and a
 	ret
 
 _TryWildEncounter_BugContest:

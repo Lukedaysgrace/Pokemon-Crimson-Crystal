@@ -507,6 +507,7 @@ SECTION "Map Scripts 27", ROMX
 
 INCLUDE "maps/SafariZoneLobby.asm"
 INCLUDE "maps/SafariZone.asm"
+INCLUDE "maps/SafariZoneNorth.asm"
 
 
 ; Split out of "Map Scripts 12", which had filled its bank.

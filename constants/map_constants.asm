@@ -253,9 +253,10 @@ ENDM
 	map_const ROUTE_36_RUINS_OF_ALPH_GATE,                  5,  4 ; 16
 	map_const ROUTE_36_NATIONAL_PARK_GATE,                  5,  4 ; 17
 	map_const SAFARI_ZONE_LOBBY,                           10,  9 ; 18
-	map_const SAFARI_ZONE,                                 20, 18 ; 19
+	map_const SAFARI_ZONE,                                 28, 24 ; 19
 	map_const SILENT_CRYPT,                                10,  9 ; 20
 	map_const GRAVEKEEPERS_HOUSE,                           4,  4 ; 21
+	map_const SAFARI_ZONE_NORTH,                           28, 22 ; 22
 
 	newgroup                                                      ; 11
 

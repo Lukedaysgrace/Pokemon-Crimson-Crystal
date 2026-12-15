@@ -55,15 +55,20 @@ DoSafariStep::
 	bit STATUSFLAGS2_SAFARI_GAME_F, [hl]
 	jr z, .not_counting
 
-	; Only steps taken inside the preserve itself count. Getting out any
+	; Only steps taken inside the preserve itself (the SAFARI ZONE and the
+	; SAFARI ZONE NORTH, which share a map group) count. Getting out any
 	; other way - ESCAPE ROPE, DIG, FLY, TELEPORT - ends the game on the
 	; first step somewhere else, so the flag can never get stranded.
+	assert GROUP_SAFARI_ZONE == GROUP_SAFARI_ZONE_NORTH
 	ld a, [wMapGroup]
 	cp GROUP_SAFARI_ZONE
 	jr nz, .left_the_zone
 	ld a, [wMapNumber]
 	cp MAP_SAFARI_ZONE
+	jr z, .in_the_zone
+	cp MAP_SAFARI_ZONE_NORTH
 	jr nz, .left_the_zone
+.in_the_zone
 
 	; Out of balls is game over too, wherever they were spent.
 	ld a, [wSafariBallsRemaining]

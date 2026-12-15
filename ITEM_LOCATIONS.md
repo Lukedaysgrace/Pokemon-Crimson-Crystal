@@ -535,7 +535,8 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 | Location | How to obtain |
 | --- | --- |
 | Goldenrod Dept Store B1F | **Ground pickup** — Basement item ball; access depends on the moving-box layout and the warehouse passage. Tile (14, 2). |
-| Safari Zone | **Wild Pokémon** — Meowth (Alolan); approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 23. |
+| Safari Zone | **Wild Pokémon** — Meowth (Alolan); approx. 5% held-item chance. Grass / Cave; Night; Lv. 28. |
+| Safari Zone North | **Wild Pokémon** — Meowth (Alolan); approx. 5% held-item chance. Grass / Cave; Night; Lv. 30. |
 
 <a id="assault_vest"></a>
 ## Assault Vest
@@ -700,7 +701,12 @@ Unavailable.
 | Dragon's Den B1F | **Wild Pokémon** — Dratini; approx. 5% held-item chance. Super Rod; Morning/Day, Night; Lv. 40. |
 | Dragon's Den B1F | **Wild Pokémon** — Dratini; approx. 5% held-item chance. Surf; Any; Lv. 39–44. |
 | Olivine Fishing Cove | **Wild Pokémon** — Horsea; approx. 5% held-item chance. Fishing Contest (any rod); Any; Lv. 10–30. Condition: Friday contest. |
-| Safari Zone | **Wild Pokémon** — Horsea; approx. 5% held-item chance. Super Rod; Any; Lv. 26. |
+| Safari Zone | **Wild Pokémon** — Dratini; approx. 5% held-item chance. Good Rod; Any; Lv. 28. |
+| Safari Zone | **Wild Pokémon** — Dragonair; approx. 5% held-item chance. Super Rod; Any; Lv. 33. |
+| Safari Zone | **Wild Pokémon** — Dratini; approx. 5% held-item chance. Super Rod; Any; Lv. 30. |
+| Safari Zone North | **Wild Pokémon** — Dratini; approx. 5% held-item chance. Good Rod; Any; Lv. 28. |
+| Safari Zone North | **Wild Pokémon** — Dragonair; approx. 5% held-item chance. Super Rod; Any; Lv. 33. |
+| Safari Zone North | **Wild Pokémon** — Dratini; approx. 5% held-item chance. Super Rod; Any; Lv. 30. |
 | Silver Cave Outside | **Wild Pokémon** — Dragonair; approx. 5% held-item chance. Super Rod; Any; Lv. 85. |
 | Silver Cave Room 1 | **Wild Pokémon** — Dragonair; approx. 5% held-item chance. Grass / Cave; Day, Morning; Lv. 79–82. |
 | Silver Cave Room 2 | **Wild Pokémon** — Dragonair; approx. 5% held-item chance. Super Rod; Any; Lv. 85. |
@@ -728,6 +734,8 @@ Unavailable.
 | --- | --- |
 | Bill’s House (Route 25) | **Gift / reward** — Bill’s grandfather; show him Lickitung. House on Route 25. |
 | Elms Lab | **Gift / reward** — Professor Elm in New Bark Town; show him the hatched Togepi. |
+| Safari Zone | **Wild Pokémon** — Geodude (Alolan); approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 29–30. |
+| Safari Zone North | **Wild Pokémon** — Geodude (Alolan); approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 29–30. |
 | Team Rocket Base B1F | **Static wild Pokémon** — Geodude, Lv. 21; 5% held-item chance.  |
 | Cianwood City | **Wild Pokémon** — Geodude; approx. 5% held-item chance. Rock Smash; Any; Lv. 27. |
 | Dark Cave Blackthorn Entrance | **Wild Pokémon** — Geodude; approx. 5% held-item chance. Grass / Cave; Day, Morning; Lv. 40. |
@@ -750,7 +758,6 @@ Unavailable.
 | Route 40 | **Wild Pokémon** — Geodude; approx. 5% held-item chance. Rock Smash; Any; Lv. 27. |
 | Route 46 | **Wild Pokémon** — Geodude; approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 7. |
 | Route 9 | **Wild Pokémon** — Geodude; approx. 5% held-item chance. Grass / Cave; Morning, Night; Lv. 52. |
-| Safari Zone | **Wild Pokémon** — Geodude (Alolan); approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 23. |
 | Silver Cave Room 1 | **Wild Pokémon** — Golem; approx. 5% held-item chance. Grass / Cave; Morning, Night; Lv. 78–81. |
 | Slowpoke Well B1F | **Wild Pokémon** — Geodude; approx. 5% held-item chance. Rock Smash; Any; Lv. 17. |
 | Union Cave 1F | **Wild Pokémon** — Geodude; approx. 5% held-item chance. Grass / Cave; Morning, Night; Lv. 11. |
@@ -849,7 +856,6 @@ Unavailable.
 | Mt. Mortar 1F Outside | **Wild Pokémon** — Aron; approx. 5% held-item chance. Grass / Cave; Day; Lv. 29. |
 | Mt. Mortar 2F Inside | **Wild Pokémon** — Lairon; approx. 5% held-item chance. Grass / Cave; Morning; Lv. 48. |
 | Mt. Mortar B1F | **Wild Pokémon** — Aron; approx. 5% held-item chance. Grass / Cave; Day, Morning; Lv. 31–32. |
-| Safari Zone | **Wild Pokémon** — Aron; approx. 5% held-item chance. Grass / Cave; Morning, Night; Lv. 24–25. |
 | Silver Cave Item Rooms | **Wild Pokémon** — Aggron; approx. 5% held-item chance. Grass / Cave; Day, Night; Lv. 74. |
 | Union Cave 1F | **Wild Pokémon** — Aron; approx. 5% held-item chance. Grass / Cave; Day, Morning; Lv. 11. |
 | Union Cave B1F | **Wild Pokémon** — Aron; approx. 5% held-item chance. Grass / Cave; Day; Lv. 13. |
@@ -879,6 +885,15 @@ Unavailable.
 
 | Location | How to obtain |
 | --- | --- |
+| Safari Zone | **Wild Pokémon** — Slowpoke; approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 30–32. |
+| Safari Zone | **Wild Pokémon** — Slowpoke (Galarian); approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 28–31. |
+| Safari Zone | **Wild Pokémon** — Slowpoke; approx. 5% held-item chance. Super Rod; Any; Lv. 31. |
+| Safari Zone | **Wild Pokémon** — Slowpoke; approx. 5% held-item chance. Surf; Any; Lv. 30. |
+| Safari Zone | **Wild Pokémon** — Slowpoke (Galarian); approx. 5% held-item chance. Surf; Any; Lv. 31. |
+| Safari Zone North | **Wild Pokémon** — Slowpoke; approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 30–32. |
+| Safari Zone North | **Wild Pokémon** — Slowpoke (Galarian); approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 28–31. |
+| Safari Zone North | **Wild Pokémon** — Slowpoke; approx. 5% held-item chance. Super Rod; Any; Lv. 31. |
+| Safari Zone North | **Wild Pokémon** — Slowpoke; approx. 5% held-item chance. Surf; Any; Lv. 32. |
 | Slowpoke Well B2F | **Gift / reward** — Man on B2F; reach him with Surf and Strength. Tile (5, 4). |
 | Blackthorn City | **Wild Pokémon** — Poliwhirl; approx. 5% held-item chance. Super Rod; Any; Lv. 40. |
 | Blackthorn City | **Wild Pokémon** — Poliwhirl; approx. 5% held-item chance. Surf; Any; Lv. 38. |
@@ -932,7 +947,6 @@ Unavailable.
 | Route 9 | **Wild Pokémon** — Poliwhirl; approx. 5% held-item chance. Super Rod; Any; Lv. 48. |
 | Ruins of Alph Outside | **Wild Pokémon** — Poliwhirl; approx. 5% held-item chance. Super Rod; Any; Lv. 40. |
 | Ruins of Alph Outside | **Wild Pokémon** — Poliwrath; approx. 5% held-item chance. Super Rod; Any; Lv. 40. |
-| Safari Zone | **Wild Pokémon** — Slowpoke (Galarian); approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 23–26. |
 | Silver Cave Outside | **Wild Pokémon** — Poliwhirl; approx. 5% held-item chance. Good Rod; Any; Lv. 78. |
 | Silver Cave Outside | **Wild Pokémon** — Poliwrath; approx. 5% held-item chance. Super Rod; Any; Lv. 82. |
 | Silver Cave Outside | **Wild Pokémon** — Poliwrath; approx. 5% held-item chance. Surf; Any; Lv. 78. |
@@ -1190,7 +1204,8 @@ Unavailable.
 | Cerulean Cave 1F | **Wild Pokémon** — Chansey; approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 58. |
 | Cerulean Cave 2F | **Wild Pokémon** — Chansey; approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 60. |
 | Cerulean Cave B1F | **Wild Pokémon** — Chansey; approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 62. |
-| Safari Zone | **Wild Pokémon** — Chansey; approx. 5% held-item chance. Grass / Cave; Day; Lv. 26. |
+| Safari Zone | **Wild Pokémon** — Chansey; approx. 5% held-item chance. Grass / Cave; Day, Morning; Lv. 32. |
+| Safari Zone North | **Wild Pokémon** — Chansey; approx. 5% held-item chance. Grass / Cave; Day, Morning; Lv. 33. |
 | Silver Cave Outside | **Wild Pokémon** — Blissey; approx. 5% held-item chance. Grass / Cave; Day; Lv. 78. |
 
 <a id="lucky_punch"></a>
@@ -1201,7 +1216,8 @@ Unavailable.
 | Cerulean Cave 1F | **Wild Pokémon** — Chansey; approx. 20% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 58. |
 | Cerulean Cave 2F | **Wild Pokémon** — Chansey; approx. 20% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 60. |
 | Cerulean Cave B1F | **Wild Pokémon** — Chansey; approx. 20% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 62. |
-| Safari Zone | **Wild Pokémon** — Chansey; approx. 20% held-item chance. Grass / Cave; Day; Lv. 26. |
+| Safari Zone | **Wild Pokémon** — Chansey; approx. 20% held-item chance. Grass / Cave; Day, Morning; Lv. 32. |
+| Safari Zone North | **Wild Pokémon** — Chansey; approx. 20% held-item chance. Grass / Cave; Day, Morning; Lv. 33. |
 
 <a id="magnet"></a>
 ## Magnet
@@ -1341,8 +1357,6 @@ Unavailable.
 | Route 17 | **Wild Pokémon** — Seviper; approx. 5% held-item chance. Grass / Cave; Day; Lv. 58. |
 | Route 18 | **Wild Pokémon** — Seviper; approx. 5% held-item chance. Grass / Cave; Night; Lv. 58. |
 | Route 44 | **Wild Pokémon** — Seviper; approx. 5% held-item chance. Grass / Cave; Night; Lv. 37. |
-| Safari Zone | **Wild Pokémon** — Glimmet; approx. 5% held-item chance. Grass / Cave; Day; Lv. 26. |
-| Safari Zone | **Wild Pokémon** — Mareanie; approx. 5% held-item chance. Old Rod; Any; Lv. 24. |
 | Silver Cave Item Rooms | **Wild Pokémon** — Glimmora; approx. 5% held-item chance. Grass / Cave; Morning; Lv. 76. |
 | Silver Cave Room 2 | **Wild Pokémon** — Toxapex; approx. 5% held-item chance. Surf; Any; Lv. 84. |
 | Slowpoke Well B1F | **Wild Pokémon** — Mareanie; approx. 5% held-item chance. Surf; Any; Lv. 24. |
@@ -1385,9 +1399,9 @@ Unavailable.
 | Ice Path B2F Mahogany Side | **Wild Pokémon** — Sneasel; approx. 5% held-item chance. Grass / Cave; Night; Lv. 38. |
 | Route 18 | **Wild Pokémon** — Zangoose; approx. 5% held-item chance. Grass / Cave; Day; Lv. 58. |
 | Route 44 | **Wild Pokémon** — Zangoose; approx. 5% held-item chance. Grass / Cave; Night; Lv. 38. |
-| Safari Zone | **Wild Pokémon** — Sandshrew (Alolan); approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 23–26. |
-| Safari Zone | **Wild Pokémon** — Sandslash (Alolan); approx. 5% held-item chance. Grass / Cave; Night; Lv. 26. |
-| Safari Zone | **Wild Pokémon** — Sneasel (Hisuian); approx. 25% held-item chance. Grass / Cave; Night; Lv. 26. |
+| Safari Zone | **Wild Pokémon** — Sneasel (Hisuian); approx. 25% held-item chance. Grass / Cave; Night; Lv. 29. |
+| Safari Zone North | **Wild Pokémon** — Sandshrew (Alolan); approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 30–32. |
+| Safari Zone North | **Wild Pokémon** — Sneasel (Hisuian); approx. 25% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 29–33. |
 | Shiver Isle | **Wild Pokémon** — Sneasel; approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 27–28. |
 | Silver Cave Item Rooms | **Wild Pokémon** — Sneasler; approx. 5% held-item chance. Grass / Cave; Day; Lv. 70. |
 | Silver Cave Outside | **Wild Pokémon** — Sneasler; approx. 5% held-item chance. Grass / Cave; Night; Lv. 78. |
@@ -1529,7 +1543,8 @@ Unavailable.
 | Location | How to obtain |
 | --- | --- |
 | Route 38 | **Ground pickup** — Ground pickup at (4, 16). |
-| Safari Zone | **Wild Pokémon** — Diglett (Alolan); approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 23. |
+| Safari Zone | **Wild Pokémon** — Diglett (Alolan); approx. 5% held-item chance. Grass / Cave; Morning, Night; Lv. 29–30. |
+| Safari Zone North | **Wild Pokémon** — Diglett (Alolan); approx. 5% held-item chance. Grass / Cave; Morning, Night; Lv. 29–30. |
 
 <a id="spell_tag"></a>
 ## Spell Tag
@@ -1571,6 +1586,10 @@ Unavailable.
 | Rock Tunnel 1F | **Wild Pokémon** — Marowak; approx. 5% held-item chance. Grass / Cave; Day, Night; Lv. 54–55. |
 | Rock Tunnel B1F | **Wild Pokémon** — Cubone; approx. 5% held-item chance. Grass / Cave; Day, Morning; Lv. 53–54. |
 | Rock Tunnel B1F | **Wild Pokémon** — Marowak; approx. 5% held-item chance. Grass / Cave; Day, Night; Lv. 55. |
+| Safari Zone | **Wild Pokémon** — Cubone; approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 29–30. |
+| Safari Zone | **Wild Pokémon** — Marowak; approx. 5% held-item chance. Grass / Cave; Night; Lv. 31. |
+| Safari Zone North | **Wild Pokémon** — Cubone; approx. 5% held-item chance. Grass / Cave; Day, Morning, Night; Lv. 29–30. |
+| Safari Zone North | **Wild Pokémon** — Marowak; approx. 5% held-item chance. Grass / Cave; Night; Lv. 31. |
 | Union Cave B2F | **Wild Pokémon** — Marowak; approx. 5% held-item chance. Grass / Cave; Day; Lv. 30. |
 | Cianwood City | **Trainer item** — Crystal Crystal: Marowak Lv. 32. |
 | Ice Path 1F | **Trainer item** — Crystal Crystal: Marowak Lv. 42. |

@@ -1697,121 +1697,186 @@ JohtoGrassWildMons:
 	dbw 80, BISHARP
 	dbw 80, TSAREENA
 
+; SAFARI ZONE (Route 38) - meadow tall grass. Gen 1 SAFARI ZONE #MON plus
+; regional first forms (no regional evolutions). Biome tables follow the end.
 	map_id SAFARI_ZONE
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	dbw 23, RATTATA_ALOLAN
-	dbw 23, MEOWTH_ALOLAN
-	dbw 24, PONYTA_GALARIAN
-	dbw 25, RHYHORN ; uncommon (10%)
-	dbw 26, TAUROS ; rare (5%)
-	dbw 24, ELECTRIKE ; rare (4%)
-	dbw 26, KANGASKHAN ; rare (1%); unlocks at 5 Johto badges
+	dbw 28, NIDORAN_F
+	dbw 28, NIDORAN_M
+	dbw 29, DODUO
+	dbw 30, PONYTA_GALARIAN
+	dbw 31, EXEGGCUTE ; rare (5%)
+	dbw 31, ELECTRIKE ; rare (4%)
+	dbw 32, CHANSEY ; rare (1%)
 	; day
-	dbw 23, MEOWTH_ALOLAN
-	dbw 23, RATTATA_ALOLAN
-	dbw 24, PONYTA_GALARIAN
-	dbw 25, RHYHORN ; uncommon (10%)
-	dbw 26, TAUROS ; rare (5%)
-	dbw 26, MANECTRIC ; rare (4%); unlocks at 5 Johto badges
-	dbw 26, CHANSEY ; rare (1%)
+	dbw 28, DODUO
+	dbw 28, NIDORAN_M
+	dbw 29, NIDORAN_F
+	dbw 30, PONYTA_GALARIAN
+	dbw 31, TAUROS ; rare (5%)
+	dbw 31, ELECTRIKE ; rare (4%)
+	dbw 32, CHANSEY ; rare (1%)
 	; nite
-	dbw 23, RATTATA_ALOLAN
-	dbw 23, MEOWTH_ALOLAN
-	dbw 24, GRIMER_ALOLAN
-	dbw 25, VOLTORB_HISUIAN
-	dbw 26, SNEASEL_HISUIAN
-	dbw 26, LICKITUNG ; rare (4%)
-	dbw 26, MANECTRIC ; rare (1%); unlocks at 5 Johto badges
+	dbw 28, RATTATA_ALOLAN
+	dbw 28, MEOWTH_ALOLAN
+	dbw 29, NIDORAN_F
+	dbw 30, NIDORAN_M
+	dbw 31, EXEGGCUTE ; rare (5%)
+	dbw 31, TAUROS ; rare (4%)
+	dbw 32, LICKITUNG ; rare (1%)
+
+; SAFARI ZONE NORTH - meadow tall grass
+	map_id SAFARI_ZONE_NORTH
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	dbw 30, NIDORINA
+	dbw 30, DODUO
+	dbw 31, NIDORINO
+	dbw 31, PONYTA_GALARIAN
+	dbw 32, TAUROS ; rare (5%)
+	dbw 32, EXEGGCUTE ; rare (4%)
+	dbw 33, CHANSEY ; rare (1%)
+	; day
+	dbw 30, DODUO
+	dbw 30, NIDORINO
+	dbw 31, NIDORINA
+	dbw 31, PONYTA_GALARIAN
+	dbw 32, TAUROS ; rare (5%)
+	dbw 32, KANGASKHAN ; rare (4%)
+	dbw 33, CHANSEY ; rare (1%)
+	; nite
+	dbw 30, MEOWTH_ALOLAN
+	dbw 30, RATTATA_ALOLAN
+	dbw 31, NIDORINO
+	dbw 31, NIDORINA
+	dbw 32, EXEGGCUTE ; rare (5%)
+	dbw 32, TAUROS ; rare (4%)
+	dbw 33, KANGASKHAN ; rare (1%)
 
 	db -1 ; end
 
-; The SAFARI ZONE's icy, rocky and mud areas swap these tables in
-; via _SafariZoneAreaCheck (engine/overworld/wildmons.asm).
+; SAFARI ZONE biome tables, shared by both SAFARI ZONE maps. _SafariZoneAreaCheck
+; (engine/overworld/wildmons.asm) swaps them in by the block under the player.
 ; They sit after the end marker so normal lookups never find them.
+; Kangaskhan, Manectric and Skarmory are held back until 5 Johto badges
+; (ApplySafariBadgeEncounterGate).
 
-SafariZoneIceWildMons:
+SafariZoneAreaWildMons:
+SafariZoneForestWildMons:
+; forest grass (THE WOODS, DEEP FOREST)
 	map_id SAFARI_ZONE
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	dbw 23, SANDSHREW_ALOLAN
-	dbw 23, VULPIX_ALOLAN
-	dbw 24, SANDSHREW_ALOLAN
-	dbw 25, VULPIX_ALOLAN
-	dbw 26, SANDSHREW_ALOLAN
-	dbw 26, SNORUNT ; rare (4%)
-	dbw 26, SMOOCHUM ; rare (1%)
+	dbw 29, PARAS
+	dbw 29, VOLTORB_HISUIAN
+	dbw 30, EXEGGCUTE
+	dbw 30, VENONAT
+	dbw 31, PINSIR ; rare (5%)
+	dbw 32, SCYTHER ; rare (4%)
+	dbw 33, PARASECT ; rare (1%)
 	; day
-	dbw 23, VULPIX_ALOLAN
-	dbw 23, SANDSHREW_ALOLAN
-	dbw 24, VULPIX_ALOLAN
-	dbw 25, SANDSHREW_ALOLAN
-	dbw 26, VULPIX_ALOLAN
-	dbw 26, SNORUNT ; rare (4%)
-	dbw 26, CETODDLE ; rare (1%)
+	dbw 29, PARAS
+	dbw 29, EXEGGCUTE
+	dbw 30, VOLTORB_HISUIAN
+	dbw 30, PINSIR
+	dbw 31, SCYTHER ; rare (5%)
+	dbw 32, PARASECT ; rare (4%)
+	dbw 33, LICKITUNG ; rare (1%)
 	; nite
-	dbw 23, SANDSHREW_ALOLAN
-	dbw 23, VULPIX_ALOLAN
-	dbw 24, SANDSHREW_ALOLAN
-	dbw 25, VULPIX_ALOLAN
-	dbw 26, VULPIX_ALOLAN
-	dbw 26, SNORUNT ; rare (4%)
-	dbw 26, SANDSLASH_ALOLAN ; rare (1%)
+	dbw 29, VENONAT
+	dbw 29, SNEASEL_HISUIAN
+	dbw 30, PARAS
+	dbw 30, VOLTORB_HISUIAN
+	dbw 31, VENOMOTH ; rare (5%)
+	dbw 32, SCYTHER ; rare (4%)
+	dbw 33, PINSIR ; rare (1%)
 
 SafariZoneRockyWildMons:
+; bare dirt (ROCKY HILLS, MOUNTAIN PASS)
 	map_id SAFARI_ZONE
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	dbw 23, DIGLETT_ALOLAN
-	dbw 23, GEODUDE_ALOLAN
-	dbw 24, MEOWTH_GALARIAN
-	dbw 25, ARON
-	dbw 26, SANDILE ; rare (5%)
-	dbw 26, DRILBUR ; rare (4%)
-	dbw 26, BAGON ; rare (1%)
+	dbw 29, GEODUDE_ALOLAN
+	dbw 29, CUBONE
+	dbw 30, DIGLETT_ALOLAN
+	dbw 30, RHYHORN
+	dbw 31, SANDILE ; rare (5%)
+	dbw 32, GROWLITHE_HISUIAN ; rare (4%)
+	dbw 33, BAGON ; rare (1%)
 	; day
-	dbw 23, GEODUDE_ALOLAN
-	dbw 23, DIGLETT_ALOLAN
-	dbw 24, MEOWTH_GALARIAN
-	dbw 25, GROWLITHE_HISUIAN
-	dbw 26, SANDILE ; rare (5%)
-	dbw 26, GLIMMET ; rare (4%)
-	dbw 26, SHUCKLE ; rare (1%)
+	dbw 29, CUBONE
+	dbw 29, GEODUDE_ALOLAN
+	dbw 30, RHYHORN
+	dbw 30, MEOWTH_GALARIAN
+	dbw 31, GROWLITHE_HISUIAN ; rare (5%)
+	dbw 32, SANDILE ; rare (4%)
+	dbw 33, SHUCKLE ; rare (1%)
 	; nite
-	dbw 23, DIGLETT_ALOLAN
-	dbw 23, GEODUDE_ALOLAN
-	dbw 24, ARON
-	dbw 25, MEOWTH_GALARIAN
-	dbw 26, GROWLITHE_HISUIAN
-	dbw 26, ROOKIDEE ; rare (4%)
-	dbw 26, SKARMORY ; rare (1%); unlocks at 5 Johto badges
+	dbw 29, DIGLETT_ALOLAN
+	dbw 29, MEOWTH_GALARIAN
+	dbw 30, GEODUDE_ALOLAN
+	dbw 30, CUBONE
+	dbw 31, MAROWAK ; rare (5%)
+	dbw 32, GROWLITHE_HISUIAN ; rare (4%)
+	dbw 33, SKARMORY ; rare (1%)
 
-SafariZoneMudWildMons:
+SafariZoneMarshWildMons:
+; mud and puddles (LAKE AREA marsh, the NORTH pond)
 	map_id SAFARI_ZONE
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	dbw 23, WOOPER_PALDEAN
-	dbw 23, SLOWPOKE_GALARIAN
-	dbw 24, WOOPER_PALDEAN
-	dbw 24, SLOWPOKE_GALARIAN
-	dbw 25, WOOPER_PALDEAN
-	dbw 26, SLOWPOKE_GALARIAN
-	dbw 26, WOOPER_PALDEAN
+	dbw 28, WOOPER_PALDEAN
+	dbw 28, PSYDUCK
+	dbw 29, SLOWPOKE_GALARIAN
+	dbw 30, POLIWAG
+	dbw 30, SLOWPOKE ; rare (5%)
+	dbw 31, WOOPER_PALDEAN ; rare (4%)
+	dbw 32, GRIMER_ALOLAN ; rare (1%)
 	; day
-	dbw 23, SLOWPOKE_GALARIAN
-	dbw 23, WOOPER_PALDEAN
-	dbw 24, SLOWPOKE_GALARIAN
-	dbw 24, WOOPER_PALDEAN
-	dbw 25, SLOWPOKE_GALARIAN
-	dbw 26, WOOPER_PALDEAN
-	dbw 26, SLOWPOKE_GALARIAN
+	dbw 28, SLOWPOKE_GALARIAN
+	dbw 28, WOOPER_PALDEAN
+	dbw 29, PSYDUCK
+	dbw 30, SLOWPOKE
+	dbw 30, POLIWAG ; rare (5%)
+	dbw 31, SLOWPOKE_GALARIAN ; rare (4%)
+	dbw 32, KRABBY ; rare (1%)
 	; nite
-	dbw 23, WOOPER_PALDEAN
-	dbw 23, SLOWPOKE_GALARIAN
-	dbw 24, WOOPER_PALDEAN
-	dbw 24, SLOWPOKE_GALARIAN
-	dbw 25, WOOPER_PALDEAN
-	dbw 26, SLOWPOKE_GALARIAN
-	dbw 26, WOOPER_PALDEAN
+	dbw 28, GRIMER_ALOLAN
+	dbw 28, WOOPER_PALDEAN
+	dbw 29, POLIWAG
+	dbw 30, SLOWPOKE_GALARIAN
+	dbw 30, GRIMER_ALOLAN ; rare (5%)
+	dbw 31, PSYDUCK ; rare (4%)
+	dbw 32, SLOWPOKE ; rare (1%)
 
-	db -1 ; end (for FindNest, which scans all three Safari sub-tables)
+SafariZoneIceWildMons:
+; snowy grass (FROSTED FIELD)
+	map_id SAFARI_ZONE
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	dbw 30, SANDSHREW_ALOLAN
+	dbw 30, VULPIX_ALOLAN
+	dbw 31, SANDSHREW_ALOLAN
+	dbw 31, VULPIX_ALOLAN
+	dbw 32, SANDSHREW_ALOLAN ; rare (5%)
+	dbw 32, VULPIX_ALOLAN ; rare (4%)
+	dbw 33, SNEASEL_HISUIAN ; rare (1%)
+	; day
+	dbw 30, VULPIX_ALOLAN
+	dbw 30, SANDSHREW_ALOLAN
+	dbw 31, VULPIX_ALOLAN
+	dbw 31, SANDSHREW_ALOLAN
+	dbw 32, VULPIX_ALOLAN ; rare (5%)
+	dbw 32, SANDSHREW_ALOLAN ; rare (4%)
+	dbw 33, SNEASEL_HISUIAN ; rare (1%)
+	; nite
+	dbw 30, SANDSHREW_ALOLAN
+	dbw 30, VULPIX_ALOLAN
+	dbw 31, SNEASEL_HISUIAN
+	dbw 31, VULPIX_ALOLAN
+	dbw 32, SANDSHREW_ALOLAN ; rare (5%)
+	dbw 32, SNEASEL_HISUIAN ; rare (4%)
+	dbw 33, VULPIX_ALOLAN ; rare (1%)
+
+	db -1 ; end (for FindNest, which scans all the Safari biome tables)

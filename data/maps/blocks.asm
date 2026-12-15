@@ -860,6 +860,9 @@ SafariZoneLobby_Blocks:
 SafariZone_Blocks:
 	INCBIN "maps/SafariZone.ablk"
 
+SafariZoneNorth_Blocks:
+	INCBIN "maps/SafariZoneNorth.ablk"
+
 FastShip1F_Blocks:
 	INCBIN "maps/FastShip1F.ablk"
 
