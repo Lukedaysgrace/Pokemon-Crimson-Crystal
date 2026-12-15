@@ -228,9 +228,15 @@ JohtoWaterWildMons:
 
 	map_id SAFARI_ZONE
 	db 4 percent ; encounter rate
-	dbw 24, GOLDEEN
-	dbw 25, PSYDUCK
-	dbw 26, GOLDEEN
+	dbw 29, PSYDUCK
+	dbw 30, SLOWPOKE
+	dbw 31, SLOWPOKE_GALARIAN
+
+	map_id SAFARI_ZONE_NORTH
+	db 4 percent ; encounter rate
+	dbw 30, POLIWAG
+	dbw 31, PSYDUCK
+	dbw 32, SLOWPOKE
 
 	map_id SILVER_CAVE_OUTSIDE
 	db 2 percent ; encounter rate

@@ -181,7 +181,8 @@ TilesetJohtoAnim:
 	dw vTiles2 tile $14, AnimateWaterTile
 	dw NULL,  AnimateSilentCryptLights
 	; (former Route 39 windmill slots; kept as waits so the cycle stays 13 frames)
-	dw NULL,  WaitTileAnimation
+	; The SAFARI ZONE fountain spray (JOHTO tile $7f, used by nothing else).
+	dw vTiles2 tile $7f, AnimateFountain
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  AnimateFlowerTile

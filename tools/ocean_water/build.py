@@ -78,6 +78,11 @@ TILESETS = {
     'TILESET_JOHTO': dict(
         name='johto',
         slots=[0x49, 0x4a, 0x4b, 0x4c, 0x58, 0x59, 0x5a, 0x5b, 0x26],
+        # The SAFARI ZONE's National Park tree (tools/safari_zone/build.py)
+        # shares some of these slots. It is only placed in the two SAFARI ZONE
+        # maps, which are entered by warp from an indoor gate, so the tileset
+        # graphics are always freshly loaded there and no sea map ever shows it.
+        slot_exempt_blocks={0xea},
         land={(0x06, 0)},
         rock=(0x58, 0)),
     'TILESET_JOHTO_MODERN': dict(
@@ -237,6 +242,8 @@ class Tileset:
         if len(self.attr) != len(self.meta) or len(self.coll) != self.count * 4:
             fail(f'{self.name}: metatiles, attributes and collision disagree on block count')
         for i, (t, a) in enumerate(zip(self.meta, self.attr)):
+            if i // 16 in cfg.get('slot_exempt_blocks', ()):
+                continue
             if a & ATTR_BANK and t in self.slots:
                 fail(f'{self.name}: block ${i // 16:02x} uses VRAM bank 1 tile ${t:02x}, '
                      'which the open sea animation overwrites')

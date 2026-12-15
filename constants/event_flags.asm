@@ -376,23 +376,23 @@
 	const EVENT_BEAT_AROMA_LADY_LAVENDER ; reused unused EVENT_163; preserve save layout
 	const EVENT_BEAT_ROCKER_AXEL ; reused unused EVENT_164; preserve save layout
 	const EVENT_BEAT_BATTLE_GIRL_REI ; reused unused EVENT_165; preserve save layout
-	const EVENT_166
-	const EVENT_167
-	const EVENT_168
+	const EVENT_SAFARI_ZONE_WATER_STONE ; reused unused EVENT_166; preserve save layout
+	const EVENT_SAFARI_ZONE_MOON_STONE ; reused unused EVENT_167; preserve save layout
+	const EVENT_SAFARI_ZONE_LEAF_STONE ; reused unused EVENT_168; preserve save layout
 	const EVENT_169
-	const EVENT_16A
-	const EVENT_16B
+	const EVENT_SAFARI_ZONE_HIDDEN_RARE_CANDY ; reused unused EVENT_16A; preserve save layout
+	const EVENT_SAFARI_ZONE_HIDDEN_NUGGET ; reused unused EVENT_16B; preserve save layout
 	const EVENT_16C
-	const EVENT_16D
-	const EVENT_16E
+	const EVENT_SAFARI_ZONE_HIDDEN_PP_UP ; reused unused EVENT_16D; preserve save layout
+	const EVENT_SAFARI_ZONE_NORTH_ICE_STONE ; reused unused EVENT_16E; preserve save layout
 	const EVENT_16F
-	const EVENT_170
-	const EVENT_171
+	const EVENT_SAFARI_ZONE_NORTH_HP_UP ; reused unused EVENT_170; preserve save layout
+	const EVENT_SAFARI_ZONE_NORTH_REVIVE ; reused unused EVENT_171; preserve save layout
 	const EVENT_172
 	const EVENT_173
-	const EVENT_174
-	const EVENT_175
-	const EVENT_176
+	const EVENT_SAFARI_ZONE_NORTH_HIDDEN_STAR_PIECE ; reused unused EVENT_174; preserve save layout
+	const EVENT_SAFARI_ZONE_NORTH_HIDDEN_RARE_CANDY ; reused unused EVENT_175; preserve save layout
+	const EVENT_SAFARI_ZONE_NORTH_HIDDEN_MAX_ETHER ; reused unused EVENT_176; preserve save layout
 	const EVENT_177
 	const EVENT_178
 	const EVENT_179

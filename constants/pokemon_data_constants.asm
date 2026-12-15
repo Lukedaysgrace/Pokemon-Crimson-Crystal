@@ -268,21 +268,23 @@ NUM_WATERMON EQU 3 ; data/wild/*_water.asm table size
 
 GRASS_WILDDATA_LENGTH EQU 2 + (1 + NUM_GRASSMON * 3) * 3
 
-; The SAFARI ZONE is split into three encounter areas.
-; Boundaries are in map tile coordinates (the same numbers
-; Polished Map shows for events) - tweak to fit the layout:
-; - ice area:   y < SAFARI_ZONE_LEFT_AREAS_Y and x < SAFARI_ZONE_ICE_RIGHT_X
-; - rocky area: y >= SAFARI_ZONE_LEFT_AREAS_Y and x < SAFARI_ZONE_ROCKY_RIGHT_X
-;   (cave-style encounters on bare ground; see CheckSafariZoneRockyArea)
-; - mud area: any SAFARI_ZONE_MUD_BLOCK block (checked first; see below)
-; - everywhere else uses the normal SAFARI_ZONE table in johto_grass.asm
-SAFARI_ZONE_ICE_RIGHT_X   EQU 28
-SAFARI_ZONE_ROCKY_RIGHT_X EQU 16
-SAFARI_ZONE_LEFT_AREAS_Y  EQU 14
-SAFARI_ZONE_NO_ENCOUNTER_BLOCK EQU $01
-; Mud patches (JOHTO tileset block $A7) give their own encounters on bare
-; ground: SafariZoneMudWildMons in johto_grass.asm.
-SAFARI_ZONE_MUD_BLOCK EQU $A7
+; The SAFARI ZONE and SAFARI ZONE NORTH pick their encounter table from the
+; JOHTO block under the player (GetSafariZoneArea, engine/overworld/wildmons.asm).
+; Map layouts: tools/safari_zone/build.py.
+; - tall grass ($03): the map's own table in johto_grass.asm (meadow)
+; - forest grass: SafariZoneForestWildMons
+; - dirt and terrace tops: SafariZoneRockyWildMons, encounters on bare ground
+; - National Park wild grass: the map's own table (it is LONG_GRASS)
+; - mud / puddles: SafariZoneMarshWildMons, encounters on bare ground
+; - snowy grass: SafariZoneIceWildMons
+SAFARI_FOREST_GRASS_BLOCK EQU $E4 ; looks exactly like tall grass ($03)
+SAFARI_DIRT_BLOCK         EQU $A9
+; terrace tops: the JOHTO mountain blocks $68-$72 count as rocky ground too
+SAFARI_CLIFF_FIRST_BLOCK  EQU $68
+SAFARI_CLIFF_LAST_BLOCK   EQU $72
+SAFARI_MUD_BLOCK          EQU $A7
+SAFARI_PUDDLE_BLOCK       EQU $D7
+SAFARI_SNOW_GRASS_BLOCK   EQU $97
 WATER_WILDDATA_LENGTH EQU 2 + (1 + NUM_WATERMON * 3) * 1
 FISHGROUP_DATA_LENGTH EQU 1 + 2 * 3
 
