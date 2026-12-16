@@ -2,6 +2,7 @@
 	const SAFARIZONENORTH_POKE_BALL1
 	const SAFARIZONENORTH_POKE_BALL2
 	const SAFARIZONENORTH_POKE_BALL3
+	const SAFARIZONENORTH_TART_APPLE
 
 SafariZoneNorth_MapScripts:
 	db 0 ; scene scripts
@@ -27,6 +28,9 @@ SafariZoneNorthHPUp:
 
 SafariZoneNorthRevive:
 	itemball REVIVE
+
+SafariZoneNorthTartApple:
+	itemball TART_APPLE
 
 SafariZoneNorthHiddenStarPiece:
 	hiddenitem STAR_PIECE, EVENT_SAFARI_ZONE_NORTH_HIDDEN_STAR_PIECE
@@ -101,7 +105,8 @@ SafariZoneNorth_MapEvents:
 	bg_event 50, 18, BGEVENT_ITEM, SafariZoneNorthHiddenRareCandy
 	bg_event  6, 30, BGEVENT_ITEM, SafariZoneNorthHiddenMaxEther
 
-	db 3 ; object events
+	db 4 ; object events
 	object_event 48, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneNorthIceStone, EVENT_SAFARI_ZONE_NORTH_ICE_STONE
 	object_event  4, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneNorthHPUp, EVENT_SAFARI_ZONE_NORTH_HP_UP
 	object_event 22, 20, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneNorthRevive, EVENT_SAFARI_ZONE_NORTH_REVIVE
+	object_event  6,  6, SPRITE_APPLE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneNorthTartApple, EVENT_GOT_TART_APPLE

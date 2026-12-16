@@ -12,6 +12,7 @@
 	const LAKEOFRAGE_POKE_BALL1
 	const LAKEOFRAGE_POKE_BALL2
 	const LAKEOFRAGE_RAIKOU
+	const LAKEOFRAGE_SYRUPY_APPLE
 
 LakeOfRage_MapScripts:
 	db 2 ; scene scripts
@@ -245,6 +246,9 @@ LakeOfRageElixer:
 
 LakeOfRageTMDragonDance:
 	itemball TM_DRAGON_DANCE
+
+LakeOfRageSyrupyApple:
+	itemball SYRUPY_APPLE
 
 LakeOfRageHiddenFullRestore:
 	hiddenitem FULL_RESTORE, EVENT_LAKE_OF_RAGE_HIDDEN_FULL_RESTORE
@@ -546,7 +550,7 @@ LakeOfRage_MapEvents:
 	bg_event  4,  4, BGEVENT_ITEM, LakeOfRageHiddenRareCandy
 	bg_event 39, 10, BGEVENT_ITEM, LakeOfRageHiddenMaxPotion
 
-	db 13 ; object events
+	db 14 ; object events
 	object_event 21, 28, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageLanceScript, EVENT_LAKE_OF_RAGE_LANCE
 	object_event 20, 26, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageGrampsScript, -1
 	object_event 32, 20, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageSuperNerdScript, -1
@@ -560,3 +564,4 @@ LakeOfRage_MapEvents:
 	object_event  7, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, LakeOfRageElixer, EVENT_LAKE_OF_RAGE_ELIXER
 	object_event 36,  6, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, LakeOfRageTMDragonDance, EVENT_LAKE_OF_RAGE_TM_DRAGON_DANCE
 	object_event 35,  2, SPRITE_RAIKOU, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, LakeOfRageRaikou, EVENT_LAKE_OF_RAGE_RAIKOU
+	object_event 17,  3, SPRITE_APPLE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, LakeOfRageSyrupyApple, EVENT_GOT_SYRUPY_APPLE
