@@ -78,7 +78,7 @@ BattleMoveInfoStats::
 ; reset the box's attributes to the text palette (and battle attr copies can
 ; do the same), so fix up both the wram attrmap and VRAM directly.
 	hlcoord 1, 9, wAttrMap
-	ld a, PAL_BATTLE_BG_TYPE_CAT
+	ld a, [wDBMoveInfoPal]
 	ld b, 6
 .attr_wram_loop
 	ld [hli], a
@@ -96,7 +96,7 @@ BattleMoveInfoStats::
 	ldh a, [c]
 	and b
 	jr nz, .attr_vram_wait
-	ld a, PAL_BATTLE_BG_TYPE_CAT
+	ld a, [wDBMoveInfoPal]
 	ld [hli], a
 	ei
 	dec e

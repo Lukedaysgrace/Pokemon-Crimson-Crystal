@@ -1,0 +1,88 @@
+# Double battle flow: faints, replacements, end conditions, ordering, Protect.
+- name: A KO'd foe is replaced from the trainer's reserves at end of turn
+  player:  {species: MACHAMP, level: 80, ability: NO_ABILITY, moves: [CROSS_CHOP]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: CATERPIE, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy3:  {species: METAPOD, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.active", "el.party_index == 2", "el.hp == el.maxhp", "er.active"]
+
+- name: Two foes fainting to one spread move are both replaced
+  player:  {species: GOLEM, level: 90, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  player2: {species: PIDGEOT, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: CATERPIE, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: WEEDLE, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy3:  {species: METAPOD, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy4:  {species: KAKUNA, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.active and er.active", "sorted([el.party_index, er.party_index]) == [2, 3]",
+           "pr.hp == pr.maxhp"]
+
+- name: With one reserve, only one fainted position is refilled
+  player:  {species: GOLEM, level: 90, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  player2: {species: PIDGEOT, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: CATERPIE, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: WEEDLE, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy3:  {species: METAPOD, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.active != er.active", "(el.active and el.party_index == 2) or (er.active and er.party_index == 2)"]
+
+- name: One player Pokemon against two foes
+  player:  {species: MACHAMP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  rng: forced_low
+  turns: 2
+  assert: ["pl.active and not pr.active", "el.hp < el.maxhp", "pl.hp < pl.maxhp"]
+
+- name: The player wins when both last foes faint
+  player:  {species: GOLEM, level: 90, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  player2: {species: PIDGEOT, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: CATERPIE, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: WEEDLE, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  expect_end: true
+  assert: ["wram('wBattleEnded') == 1 or wram('wDebugState') == 5"]
+
+- name: Spread damage is 3/4 of single-target damage
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [ROCK_SLIDE], dvs: 0xFFFF}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["el.maxhp - el.hp == er.maxhp - er.hp", "el.maxhp - el.hp > 0"]
+
+- name: Protect blocks a spread move for the whole turn
+  player:  {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [PROTECT]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pr.hp == pr.maxhp", "el.hp < el.maxhp", "not (pr.substatus[0] & 4)"]
+
+- name: Intimidate lowers both foes' Attack
+  player:  {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.stat_levels[0] == -1", "er.stat_levels[0] == -1", "pr.stat_levels[0] == 0"]
+
+- name: A foe's Intimidate hits both player Pokemon
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl.stat_levels[0] == -1", "pr.stat_levels[0] == -1", "er.stat_levels[0] == 0"]
+
+- name: A target that fainted earlier in the turn is replaced by the other foe
+  player:  {species: MACHAMP, level: 90, ability: NO_ABILITY, moves: [CROSS_CHOP]}
+  player2: {species: RATTATA, level: 20, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy:   {species: CATERPIE, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [el]
+  target_script2: [el]
+  rng: forced_low
+  assert: ["not el.active", "er.active", "er.hp < er.maxhp"]

@@ -429,6 +429,23 @@ IllusionRevealDuringWarp::
 	ldh [hLCDCPointer], a
 	ret
 
+IllusionPicDest:
+; hl = a singles pic VRAM address -> de = where it is for the [hBattleTurn]
+; battler (double battles: rVBK = 1 for a right-hand battler)
+	ld d, h
+	ld e, l
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	push bc
+	ldh a, [hBattleTurn]
+	ld b, a
+	farcall DB_PicDestFor
+	pop bc
+	ld d, h
+	ld e, l
+	ret
+
 PrepareIllusionRevealPic::
 ; Buffer the real pic before arming the wave, as Transform does. Never wait
 ; for graphics with WRAM1 selected while the bank-5 LCD effect is running.
@@ -451,7 +468,8 @@ PrepareIllusionRevealPic::
 	ld [wCurPartySpecies], a
 	ld hl, wBattleMonDVs
 	predef GetUnownLetter
-	ld de, vTiles0
+	ld hl, vTiles0
+	call IllusionPicDest
 	predef GetMonBackpic
 	jr .done
 .enemy
@@ -465,7 +483,8 @@ PrepareIllusionRevealPic::
 	ld [wCurPartySpecies], a
 	ld hl, wEnemyMonDVs
 	predef GetUnownLetter
-	ld de, vTiles0
+	ld hl, vTiles0
+	call IllusionPicDest
 	predef GetMonFrontpic
 	jr .done
 .copy_player
@@ -476,10 +495,17 @@ PrepareIllusionRevealPic::
 	ld de, vTiles2
 	ld c, 7 * 7
 .copy
+	push bc
+	ld h, d
+	ld l, e
+	call IllusionPicDest ; (a right-hand battler: its slot and the staging
+	pop bc                ; tiles are both in VRAM bank 1)
 	ld hl, vTiles0
 	ld b, 0
 	call Request2bpp
 .done
+	xor a
+	ldh [rVBK], a
 	pop af
 	ld [wCurPartySpecies], a
 	pop af

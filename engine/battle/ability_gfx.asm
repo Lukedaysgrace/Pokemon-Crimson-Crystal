@@ -26,6 +26,26 @@
 ; original attributes from a backup taken at engagement - no palette
 ; reloads, no full-map pushes, no flash.
 
+AbilityBannerFirstTile:
+; a = first banner tile id (VRAM bank 1). Double battles keep their right-hand
+; pics in $ab-$ff, so their banners use the animated front pic buffer ($00-),
+; which is idle once the Pokemon are out.
+	ld a, [wDoubleBattle]
+	and a
+	ld a, SLIDEOUT_START_TILE
+	ret z
+	xor a
+	ret
+
+AbilityBannerVRAMBase:
+; bc = VRAM address of AbilityBannerFirstTile (bank 1)
+	ld a, [wDoubleBattle]
+	and a
+	ld bc, vTiles1 tile (SLIDEOUT_START_TILE ^ $80)
+	ret z
+	ld bc, vTiles2
+	ret
+
 PerformAbilityGFX::
 ; b = ability constant to display. hBattleTurn = which side.
 	push bc
@@ -330,12 +350,13 @@ EngageBannerColumn:
 	jr nz, .enemy
 	hlcoord 0, 8
 	ld de, vBGMap0 + 8 * BG_MAP_WIDTH + 0
-	ld a, SLIDEOUT_START_TILE + SLIDEOUT_WIDTH * 2
+	call AbilityBannerFirstTile
+	add SLIDEOUT_WIDTH * 2
 	jr .got_anchor
 .enemy
 	hlcoord 4, 3
 	ld de, vBGMap0 + 3 * BG_MAP_WIDTH + 4
-	ld a, SLIDEOUT_START_TILE
+	call AbilityBannerFirstTile
 .got_anchor
 	add c
 	ld b, a ; b = row-0 banner tile id for this column
@@ -389,6 +410,10 @@ EngageBannerColumn:
 	and a
 	ld a, PAL_BATTLE_BG_TEXT | VRAM_BANK_1 | PRIORITY ; player: blue
 	jr z, .got_attr
+	ld a, [wDoubleBattle] ; doubles: palette 5 belongs to a pic, use blue
+	and a
+	ld a, PAL_BATTLE_BG_TEXT | VRAM_BANK_1 | PRIORITY
+	jr nz, .got_attr
 	ld a, PAL_BATTLE_BG_ABILITY | VRAM_BANK_1 | PRIORITY ; enemy: red
 .got_attr
 	ld [hl], a ; wAttrMap -> banner attr
@@ -560,7 +585,7 @@ endr
 	ld d, h
 	ld e, l ; de = src in WRAM
 	pop hl
-	ld bc, vTiles1 tile (SLIDEOUT_START_TILE ^ $80)
+	call AbilityBannerVRAMBase
 	add hl, bc
 	ldh a, [hBattleTurn]
 	and a
@@ -744,7 +769,9 @@ GetBannerLayout:
 	ld [wAbilityBackupPtr], a
 	ld a, HIGH(wAbilityAttrBackup)
 	ld [wAbilityBackupPtr + 1], a
-	ld b, SLIDEOUT_START_TILE + SLIDEOUT_WIDTH * 2
+	call AbilityBannerFirstTile
+	add SLIDEOUT_WIDTH * 2
+	ld b, a
 	ret
 .enemy
 	hlcoord 4, 3
@@ -753,7 +780,8 @@ GetBannerLayout:
 	ld [wAbilityBackupPtr], a
 	ld a, HIGH(wAbilityAttrBackup + SLIDEOUT_WIDTH * 2)
 	ld [wAbilityBackupPtr + 1], a
-	ld b, SLIDEOUT_START_TILE
+	call AbilityBannerFirstTile
+	ld b, a
 	ret
 
 DismissAbilityOverlays::
@@ -799,6 +827,12 @@ RestoreBattleAttrMapNoPalettes:
 	ldh a, [hCGB]
 	and a
 	ret z
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .singles
+	farcall DB_BuildAttrMap ; double battle layout
+	ret
+.singles
 	; Same battle regions as _CGB_FinishBattleScreenLayout, minus palette data.
 	hlcoord 0, 0, wAttrMap
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT

@@ -300,14 +300,25 @@ PlaceMoveUsersName::
 	jr nz, .enemy
 
 	ld de, wBattleMonNick
-	jr PlaceCommandCharacter
+	; double battles: a mirrored pair can put a foe in the player area
+	ld a, [wDBMirror]
+	bit DB_MIRROR_PLAYER_AREA_F, a
+	jr z, PlaceCommandCharacter
+	jr .prefixed
 
 .enemy
+	ld de, wEnemyMonNick
+	; ...or the player's own mon in the enemy area (no "Enemy" prefix)
+	ld a, [wDBMirror]
+	bit DB_MIRROR_ENEMY_AREA_F, a
+	jr nz, PlaceCommandCharacter
+.prefixed
+	push de
 	ld de, EnemyText
 	call PlaceString
 	ld h, b
 	ld l, c
-	ld de, wEnemyMonNick
+	pop de
 	jr PlaceCommandCharacter
 
 PlaceEnemysName::
@@ -559,7 +570,19 @@ NullChar::
 TextScroll::
 	hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY
 	decoord TEXTBOX_INNERX, TEXTBOX_INNERY - 1
+	ld a, [wBattleMode]
+	and a
 	ld a, TEXTBOX_INNERH - 1
+	jr z, .col
+	; double battles: the text box's top border is on row 13, so scroll
+	; only within the text rows (engine/battle/double_battle_gfx.asm)
+	ld a, [wDBScreenActive]
+	and a
+	ld a, TEXTBOX_INNERH - 1
+	jr z, .col
+	hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY + 1
+	decoord TEXTBOX_INNERX, TEXTBOX_INNERY
+	dec a
 
 .col
 	push af

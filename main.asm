@@ -932,6 +932,17 @@ SECTION "Abilities Engine", ROMX
 
 INCLUDE "engine/battle/abilities_engine.asm"
 
+INCLUDE "engine/battle/double_battle.asm"
+INCLUDE "engine/battle/double_battle_turn.asm"
+INCLUDE "engine/battle/double_battle_ui.asm"
+INCLUDE "engine/battle/double_battle_gfx.asm"
+
+SECTION "Mobile Link Record", ROMX
+INCLUDE "engine/battle/link_record_mobile.asm"
+
+SECTION "Double Battle Move Targets", ROMX
+INCLUDE "data/moves/double_targets.asm"
+
 SECTION "Modern Held Item Core", ROMX
 INCLUDE "engine/battle/modern_held_items.asm"
 

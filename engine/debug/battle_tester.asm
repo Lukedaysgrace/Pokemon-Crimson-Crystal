@@ -33,6 +33,7 @@ DEBUGSTATE_DONE  EQU $05
 DEBUGSTATE_ERROR EQU $FF
 
 DEBUGFLAG_AUTO EQU 0 ; bit of wDebugBattleFlags
+DEBUGFLAG_DOUBLE EQU 1 ; double battle (engine/battle/double_battle*.asm)
 
 ; Scripted actions in wDebugMoveScript. Values 1..4 select move slots and
 ; $80..$83 switch to party slots 1..4; $ff attempts to run from battle.
@@ -320,6 +321,22 @@ DebugBattleSetup::
 
 	call DebugBackupParty
 
+	; double battles started from the DEBUG menu: a missing second mon on
+	; either side is a copy of the first, so one page of setup is enough
+	ld hl, wDebugBattleFlags
+	call DebugPeek
+	bit DEBUGFLAG_DOUBLE, a
+	jr z, .no_double_copies
+	bit DEBUGFLAG_AUTO, a ; scripted runs say exactly what they want
+	jr nz, .no_double_copies
+	ld hl, wDebugPlayer2
+	ld de, wDebugPlayer1
+	call .copy_if_empty
+	ld hl, wDebugEnemy2
+	ld de, wDebugEnemy
+	call .copy_if_empty
+.no_double_copies
+
 	; build the player's party from the request
 	xor a
 	ld [wPartyCount], a
@@ -341,7 +358,31 @@ DebugBattleSetup::
 	ld de, wDebugPlayer2
 	ld b, 1
 	call DebugBuildPartyMon
+	; doubles tests may add a third and fourth party member
+	ld de, wDebugPlayer3
+	ld b, 2
+	call .maybe_mon
+	ld de, wDebugPlayer4
+	ld b, 3
+	call .maybe_mon
 .one_mon
+
+	; double battle request?
+	ld hl, wDebugBattleFlags
+	call DebugPeek
+	bit DEBUGFLAG_DOUBLE, a
+	jr z, .not_double
+	ld a, BANK(wDBNextBattleDouble)
+	ld hl, wDBNextBattleDouble
+	ld c, a
+	ldh a, [rSVBK]
+	push af
+	ld a, c
+	ldh [rSVBK], a
+	ld [hl], 1
+	pop af
+	ldh [rSVBK], a
+.not_double
 
 	; enemy2 set -> trainer battle; else stage a wild encounter
 	ld hl, wDebugEnemy2 + dbg_SPECIES
@@ -369,6 +410,46 @@ DebugBattleSetup::
 	ld a, BATTLETYPE_NORMAL
 	ld [wBattleType], a
 	ret
+
+.copy_if_empty
+; hl = request block; if its species is 0, fill it from the block at de
+	push hl
+	call DebugPeek
+	ld b, a
+	inc hl
+	call DebugPeek
+	or b
+	pop hl
+	ret nz
+	ld c, dbg_SIZE
+.copy_loop
+	push hl
+	ld h, d
+	ld l, e
+	call DebugPeek
+	pop hl
+	call DebugPoke
+	inc hl
+	inc de
+	dec c
+	jr nz, .copy_loop
+	ret
+
+.maybe_mon
+; de = request block, b = party slot: build it if its species is set
+	ld h, d
+	ld l, e
+	push bc
+	call DebugPeek
+	ld c, a
+	inc hl
+	call DebugPeek
+	or c
+	pop bc
+	ret z
+	xor a
+	ld [wMonType], a
+	jp DebugBuildPartyMon
 
 .wild
 	ld hl, wDebugEnemy + dbg_SPECIES
@@ -680,9 +761,30 @@ DebugModifyOTParty::
 	ld de, wDebugEnemy2
 	ld b, 1
 	call DebugBuildPartyMon
+	ld de, wDebugEnemy3
+	ld b, 2
+	call .maybe_mon
+	ld de, wDebugEnemy4
+	ld b, 3
+	call .maybe_mon
 	xor a
 	ld [wMonType], a
 	ret
+
+.maybe_mon
+	ld h, d
+	ld l, e
+	push bc
+	call DebugPeek
+	ld c, a
+	inc hl
+	call DebugPeek
+	or c
+	pop bc
+	ret z
+	ld a, OTPARTYMON
+	ld [wMonType], a
+	jp DebugBuildPartyMon
 
 ; ==============================================================
 ; Wild mon overrides (hooked from InitEnemyWildmon, pre entry abilities)
@@ -1098,6 +1200,15 @@ DebugChoosePlayerMove::
 	ld e, a
 	ld d, 0
 	ld hl, wDebugMoveScript
+	; double battles: the right-hand Pokemon has its own script
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .got_script
+	ld a, [wDBSelecting]
+	cp DB_PLAYER_RIGHT
+	jr nz, .got_script
+	ld hl, wDebugMoveScript2
+.got_script
 	add hl, de
 	call DebugPeek
 	cp DEBUGACTION_RUN
@@ -1216,6 +1327,37 @@ DebugChoosePlayerMove::
 	xor a ; BATTLEPLAYERACTION_USEMOVE
 	ld [wBattlePlayerAction], a
 	and a ; nc
+	ret
+
+DebugChooseDoubleTarget::
+; Double battles: this turn's scripted target for the choosing Pokemon.
+; Returns a = position, or $ff for the default target.
+	ld hl, wDebugTurnsDone
+	call DebugPeek
+	and a
+	jr z, .first
+	dec a
+.first
+	cp 8
+	jr c, .in_range
+	ld a, 7
+.in_range
+	ld e, a
+	ld d, 0
+	ld hl, wDebugTargetScript
+	ld a, [wDBSelecting]
+	cp DB_PLAYER_RIGHT
+	jr nz, .got
+	ld hl, wDebugTargetScript2
+.got
+	add hl, de
+	call DebugPeek
+	and a
+	jr z, .default
+	dec a
+	ret
+.default
+	ld a, DB_NO_POSITION
 	ret
 
 ; ==============================================================
@@ -1560,7 +1702,16 @@ DebugDrawOptionsPage:
 	call DebugPeek
 	hlcoord 14, 4
 	call DebugPrintByteA
-	ret
+	; double battle toggle
+	ld hl, wDebugBattleFlags
+	call DebugPeek
+	hlcoord 14, 5
+	ld de, DebugStrOff
+	bit DEBUGFLAG_DOUBLE, a
+	jr z, .double_str
+	ld de, DebugStrOn
+.double_str
+	jp PlaceString
 
 DebugPrintByteA:
 ; print byte in a at hl as 3 digits
@@ -1895,7 +2046,7 @@ DebugMenuMaxRow:
 	cp 2
 	ld a, 11
 	ret nz
-	ld a, 3
+	ld a, 4 ; weather, RNG mode, RNG value, turns, double
 	ret
 
 DebugMenuAdjust:
@@ -2054,6 +2205,8 @@ DebugAdjustOption:
 	jr z, .rngmode
 	cp 2
 	jr z, .rngval
+	cp 4
+	jr z, .double
 	; turns
 	ld hl, wDebugTurnTarget
 	call DebugPeek
@@ -2090,6 +2243,14 @@ DebugAdjustOption:
 	ld hl, wDebugRNGValueReq
 	call DebugPoke
 	ret
+.double
+	; double battle on/off: party mons 1-2 vs enemy mons 1-2 (set ENEMY2 too)
+	ld hl, wDebugBattleFlags
+	call DebugPeek
+	xor 1 << DEBUGFLAG_DOUBLE
+	ld hl, wDebugBattleFlags
+	call DebugPoke
+	ret
 
 ; ---- strings ----
 
@@ -2101,6 +2262,8 @@ DebugStrOptions:
 	db "DEBUG:OPTIONS@"
 DebugStrOff:
 	db "OFF@"
+DebugStrOn:
+	db "ON @"
 
 DebugStrMonLabels:
 	db "SPECIES<LF>"
@@ -2120,4 +2283,5 @@ DebugStrOptLabels:
 	db "WEATHER<LF>"
 	db "RNG MODE<LF>"
 	db "RNG VALUE<LF>"
-	db "TURNS@"
+	db "TURNS<LF>"
+	db "DOUBLE@"
