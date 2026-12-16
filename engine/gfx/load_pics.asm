@@ -147,6 +147,58 @@ GetAnimatedFrontpic:
 	ldh [rSVBK], a
 	jp CloseSRAM
 
+GetAnimatedFrontpicBank1::
+; Double battles: GetAnimatedFrontpic with the static copy in VRAM bank 1 as
+; well, leaving bank 0's pics alone (de = vTiles2 -> bank 1 tiles $00-$7f).
+; Carry, with nothing loaded, if the frames don't fit in that $80-tile block.
+	ld a, [wCurPartySpecies]
+	ld [wCurSpecies], a
+	call IsAPokemon
+	ret c
+	ldh a, [rSVBK]
+	push af
+	xor a
+	ldh [hBGMapMode], a
+	ld a, 1
+	ldh [rVBK], a
+	call _GetFrontpic ; hl = de
+	; frames = tile count - dim * dim must fit beside the 49 static tiles
+	push hl
+	ld a, BANK(wBasePicSize)
+	ld hl, wBasePicSize
+	call GetFarWRAMByte
+	pop hl
+	and $f
+	ld c, 5 * 5
+	cp 5
+	jr z, .dims
+	ld c, 6 * 6
+	cp 6
+	jr z, .dims
+	ld c, 7 * 7
+.dims
+	ld a, [sEnemyFrontPicTileCount]
+	sub c
+	jr c, .too_big
+	cp 128 - 7 * 7
+	jr nc, .too_big
+	call GetAnimatedEnemyFrontpic
+	xor a
+	ldh [rVBK], a
+	pop af
+	ldh [rSVBK], a
+	call CloseSRAM
+	and a
+	ret
+.too_big
+	xor a
+	ldh [rVBK], a
+	pop af
+	ldh [rSVBK], a
+	call CloseSRAM
+	scf
+	ret
+
 _GetFrontpic:
 	ld a, BANK(sEnemyFrontPicTileCount)
 	call GetSRAMBank

@@ -1,6 +1,14 @@
 BattleCommand_BatonPass:
 ; batonpass
 
+	; doubles: nc = not a double battle; carry + z = nothing to pass to;
+	; carry + nz = the pass happens after the move (DB_RunPendingSwitch)
+	farcall DB_BatonPassHook
+	jr nc, .singles
+	jp z, FailedBatonPass
+	call AnimateCurrentMove
+	jp ResetBatonPassStatus
+.singles
 	ldh a, [hBattleTurn]
 	and a
 	jp nz, .Enemy

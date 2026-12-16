@@ -1,4 +1,17 @@
 _AnimateHPBar:
+	; double battles: compact per-position HUD bars
+	ld a, [wWhichHPBar]
+	cp 2
+	jr nc, .singles
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .singles
+	farcall DB_AnimateHPBar
+	ret
+.singles
 	call .IsMaximumMoreThan48Pixels
 	jr c, .MoreThan48Pixels
 	call .ComputePixels

@@ -1,0 +1,43 @@
+# Double battle basics: four battlers, targets, spread moves, friendly fire.
+- name: Both player Pokemon attack the foe straight across
+  player:  {species: MACHAMP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  player2: {species: MACHAMP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp < el.maxhp", "er.hp < er.maxhp", "pl.hp == pl.maxhp", "pr.hp == pr.maxhp",
+           "pl.active and pr.active and el.active and er.active"]
+
+- name: A chosen target is honoured
+  player:  {species: MACHAMP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  player2: {species: MACHAMP, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [er]
+  target_script2: [er]
+  rng: forced_low
+  assert: ["el.hp == el.maxhp", "er.hp < er.maxhp - 20"]
+
+- name: Rock Slide hits both foes and not the ally
+  player:  {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [ROCK_SLIDE]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: CHARIZARD, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: CHARIZARD, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp < el.maxhp", "er.hp < er.maxhp", "pr.hp == pr.maxhp"]
+
+- name: Earthquake hits the ally and both foes
+  player:  {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp < el.maxhp", "er.hp < er.maxhp", "pr.hp < pr.maxhp", "pl.hp == pl.maxhp"]
+
+- name: Earthquake misses a Flying ally
+  player:  {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  player2: {species: PIDGEOT, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pr.hp == pr.maxhp", "el.hp < el.maxhp", "er.hp < er.maxhp"]

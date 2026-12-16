@@ -684,6 +684,8 @@ AI_TrySwitch:
 	ret
 
 AI_Switch:
+	farcall DB_AISwitchHook ; doubles: becomes a switch action for later
+	ret c
 	ld a, SWITCH_MANUAL
 	ld [wEnemyIsSwitching], a
 	ld [wEnemyGoesFirst], a

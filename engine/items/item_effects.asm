@@ -278,6 +278,8 @@ PokeBallEffect:
 	ld a, [wBattleMode]
 	dec a
 	jp nz, UseBallInTrainerBattle
+	farcall DB_BallBlocked ; two wild Pokemon out: no clear target
+	ret c
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	jr z, .room_in_party

@@ -540,7 +540,8 @@ wEnemyAbility:: db
 ; Bit 6 of +0 = ability-driven stat drop (skips the 25% AI-miss roll).
 ; Bit 7 of +1 = Disguise presentation pending (set at damage calc, acted
 ; on at the kingsrock hook after the move animation).
-wDisguiseBusted:: ds 2
+wDisguiseBusted:: db
+wDisguiseBustedEnemy:: db ; = wDisguiseBusted + 1 (named for the double battle side table)
 ; nz while an ability-driven stat drop (Intimidate, Mirror Armor,
 ; Tangling Hair) is resolving: StatDown must not trust the stale
 ; move-effect byte and StatDropReaction must not let it veto Defiant.
@@ -824,6 +825,56 @@ wPlayerMetronomeLanded:: db
 wEnemyMetronomeLanded:: db
 ; Set by the mover's accuracy-roll miss; Blunder Policy resolves at move end.
 wBlunderPolicyPending:: db
+
+; Double battles (engine/battle/double_battle.asm). Zeroed with the rest of
+; the battle state at battle start; wDoubleBattle is then set from
+; wDBNextBattleDouble. Everything here is meaningless while wBattleMode is 0.
+wDoubleBattle:: db ; nonzero: this battle is a double battle
+wDBMirror::     db ; bit 0: player area holds a foe-side mon; bit 1: enemy area holds a player-side mon
+wDBLoadedPlayer:: db ; position (0-3) in the player working area, $ff = none
+wDBLoadedEnemy::  db ; position (0-3) in the enemy working area, $ff = none
+wDBActing::     db ; position whose action is resolving, $ff = none
+wDBSpread::     db ; nonzero: the resolving move hits more than one target (0.75x)
+wDBSpreadHit::  db ; index of the current target within a spread move (0 = first)
+wDBEndTurnPass:: db ; 0 = first end-of-turn pass (field/side ticks), 1 = later pass
+wDBTmpArea::    db ; DB_Transfer scratch
+wDBTmpDir::     db
+wDBTmpBank::    db
+wDBTmpAddr::    dw
+wDBTmpBank2::   db
+wDBTmpAddr2::   dw
+wDBTmpUser::    db
+wDBTmpTarget::  db
+wDBMoveBlocked:: db ; DoTurn: nonzero when CheckTurn stopped the user (sleep, flinch, ...)
+wDBTmpPos::     db
+wDBTmpIndex::   db
+wDBReserveIndex:: db ; DB_Find*Reserve loops
+wDBPairBank::   db ; DB_ForEachPair's routine
+wDBPairAddr::   dw
+wDBPairIndex::  db
+wDBExecIndex::  db ; DB_ExecuteActions loop
+wDBQueueLen::   db ; DB_Replacements send queue length
+wDBOrderCount:: db ; DB_SortOrder
+wDBSortMode::   db ; 0 = full action order, 1 = Speed only
+wDBScreenActive:: db ; nonzero once the doubles battle screen is drawn
+wDBPalDVs::     dw ; palette lookup scratch
+wDBMaxHPTmp::   dw ; HUD max HP (big endian)
+wDBAnimTmp::    ds 2
+wDBTagUsingB::  db ; the tag partner's names are swapped in
+wDBPendKind::   db ; a switch a move asked for (DB_PEND_*), done after the move
+wDBPendPos::    db
+wDBQuietSendOut:: db ; DB_SendOut*: no "sent out" text (dragged in)
+wDBBatonBuf::   ds 8 + 5 + 1 ; stat levels, substatus 1-5, Substitute HP
+wDBBatonArmed:: db
+wDBHiddenMask:: db ; OT slots whose HP is hidden from the AI right now
+wDBBattlerGfxRows:: db ; 1/2: a head/feet sprite was built this animation
+wDBAIDeciding:: db ; DB_AISwitchOrItem is running the singles switch/item AI
+wDBAIPos::      db ; enemy position the AI is deciding for
+wDBAISwitched:: db ; AI_Switch was turned into a switch action
+wDBPromptArm::  db ; text box redraws that still get the "What will X do?" prompt
+wDBMoveInfoPal:: db ; palette the move info box icons use (doubles: the yellow HP one)
+wDBGfxPos::     db ; screen layer scratch
+wDBGfxTmp::     ds 4
 wBattleEnd::
 
 NEXTU ; c608
@@ -3642,6 +3693,16 @@ wDebugPlayer1::    ds 31
 wDebugPlayer2::    ds 31 ; species 0 = no second party mon
 wDebugEnemy::      ds 31
 wDebugEnemy2::     ds 31 ; species != 0 = trainer battle, 2-mon enemy party
+; Double battles (wDebugBattleFlags bit 1): optional extra party members, a
+; move script for the right-hand player Pokemon and target scripts (per turn:
+; 0 = default target, 1-4 = position + 1).
+wDebugPlayer3::    ds 31
+wDebugPlayer4::    ds 31
+wDebugEnemy3::     ds 31
+wDebugEnemy4::     ds 31
+wDebugMoveScript2:: ds 8
+wDebugTargetScript:: ds 8
+wDebugTargetScript2:: ds 8
 
 wDebugPartyBackedUp:: db
 ; One contiguous blob: party structs + names + dex caught/seen flags
@@ -3784,3 +3845,74 @@ wGoldenrodStreetlightPalettesReserved:: db
 wGoldenrodStreetlightPalettesUsed:: db
 wGoldenrodStreetlightPreviousPalettes:: db
 wGoldenrodStreetlightPaletteUpload:: db
+
+
+SECTION "Double Battle RAM", WRAMX, BANK[5]
+; Double battles (engine/battle/double_battle.asm, docs/double-battles.md).
+
+; Set by the `doublebattle` script command (or the trainer double table) for
+; the next battle only; consumed and cleared when that battle starts.
+wDBNextBattleDouble:: db
+; Tag battles: nonzero = the enemy party holds two trainers' teams. The first
+; wDBTagSplit OT party slots belong to the trainer on the left position, the
+; rest to the trainer on the right. Second trainer's class/ID for the intro.
+wDBTagSplit:: db
+wDBTagTrainerClass:: db
+wDBTagWinText:: dw ; the partner's defeat line (script text), 0 = none
+wDBTagWinTextBank:: db
+wDBTagTrainerID:: db
+; Wild double battles: the second wild Pokemon (species 0 = none).
+
+; Saved state of each battler position not currently in a working area.
+wDBBattlers:: ds DB_BATTLER_BLOCK_SIZE * 4
+wDBBattlersEnd::
+
+; Side state of the side that is not mirrored, stashed while a pair is mirrored.
+wDBSideStash:: ds DB_SIDE_STATE_SIZE
+
+; Per-position turn data (index = position 0-3).
+wDBActive::      ds 4 ; nonzero: a battler occupies this position
+wDBShown::       ds 4 ; nonzero: its pic and HUD are on screen
+wDBAction::      ds 4 ; DBACTION_*
+wDBActionParam:: ds 4 ; move slot / party slot / item
+wDBMove::        ds 4 ; runtime move id chosen this turn
+wDBTarget::      ds 4 ; chosen target position ($ff = none / automatic)
+wDBQuickRoll::   ds 4 ; Quick Claw / Custap / Quick Draw outcome this turn
+wDBOrder::       ds 4 ; positions in action order, $ff = no action
+wDBFaintedThisTurn:: ds 4 ; nonzero: fainted this turn, awaiting replacement
+wDBParticipants:: ds 2 ; per enemy position (index side-1 pair): party bits that faced it
+wDBParticipantsAll:: ds 2 ; ... including fainted (wBattleParticipantsIncludingFainted)
+wDBHPPalPrev::   ds 4 ; last HP palette drawn per HUD (redraw attrs on change)
+wDBTargets::     ds 4 ; targets list for the resolving action, $ff-terminated
+wDBNumTargets::  db
+wDBSelecting::   db ; position whose action is being chosen (cursor arrow)
+wDBCursorPos::   db ; target-select cursor position
+wDBSendQueue::   ds 5 ; positions that entered this turn, $ff-terminated
+wDBLevels::      ds 4 ; party levels of player battlers before EXP
+wDBRow12Tiles::  ds SCREEN_WIDTH ; field row 12 under the doubles text box frame
+wDBRow12Attrs::  ds SCREEN_WIDTH
+wDBTextBuf::     ds 11 * 16 ; narrow HUD text tiles being composed
+wDBString::      ds 16
+wDBHiddenHP:: ds PARTY_LENGTH * 2 ; OT HP hidden from the AI (other trainer / partner)
+wDBSweepActive:: db ; debug animation sweep (tools/battletest/anim_sweep.py)
+wDBSweepMove:: dw
+wDBSweepEnd:: dw
+wDBSweepCombo:: db
+wDBAIScores:: ds NUM_MOVES ; raw AI scores of the last AIChooseMove
+wDBScratch::     ds 32
+
+
+SECTION "Double Battle Tag RAM", WRAMX, BANK[4]
+; Tag battles: the first trainer's team while the second one's is read.
+wDBTagSaveCount:: db
+wDBTagSaveSpecies:: ds PARTY_LENGTH
+wDBTagSaveMons:: ds PARTY_LENGTH * PARTYMON_STRUCT_LENGTH
+wDBTagSaveOTs:: ds PARTY_LENGTH * NAME_LENGTH
+wDBTagSaveNicks:: ds PARTY_LENGTH * MON_NAME_LENGTH
+; trainer names: A = the first trainer, B = the tag partner
+wDBTagNameA:: ds NAME_LENGTH
+wDBTagClassA:: ds TRAINER_CLASS_NAME_LENGTH
+wDBTagNameB:: ds NAME_LENGTH
+wDBTagClassB:: ds TRAINER_CLASS_NAME_LENGTH
+wDBTagIDsA:: ds 3
+wDBTagRewardA:: ds 3 ; the first trainer's prize, while the partner's is read ; wTrainerClass, wOtherTrainerClass, wOtherTrainerID while B speaks

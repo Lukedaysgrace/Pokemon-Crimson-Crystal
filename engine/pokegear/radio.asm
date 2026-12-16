@@ -1887,10 +1887,24 @@ BuenaOffTheAirText:
 CopyRadioTextToRAM:
 	ld a, [hl]
 	cp TX_FAR
-	jp z, FarCopyRadioText
+	jr z, .far
 	ld de, wRadioText
 	ld bc, SCREEN_WIDTH * 2
 	jp CopyBytes
+
+.far
+; (formerly FarCopyRadioText in home/battle.asm; moved out of ROM0)
+	inc hl
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hl] ; bank
+	ld h, d
+	ld l, e
+	ld de, wRadioText
+	ld bc, SCREEN_WIDTH * 2
+	jp FarCopyBytes
 
 StartRadioStation:
 	ld a, [wNumRadioLinesPrinted]

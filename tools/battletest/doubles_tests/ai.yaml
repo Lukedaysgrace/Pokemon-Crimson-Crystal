@@ -1,0 +1,32 @@
+# Double battle AI: friendly fire, targeting.
+- name: The AI avoids an Earthquake that would hit its partner
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [EARTHQUAKE, ROCK_SLIDE]}
+  enemy2:  {species: PIKACHU, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["el.last_move == 'ROCK_SLIDE'", "er.hp == er.maxhp", "pl.hp < pl.maxhp"]
+
+- name: The AI uses Earthquake when its partner is immune (Flying)
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [EARTHQUAKE, ROCK_SLIDE]}
+  enemy2:  {species: PIDGEOT, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["el.last_move == 'EARTHQUAKE'", "er.hp == er.maxhp"]
+
+- name: The AI uses Earthquake when its partner has Levitate
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [EARTHQUAKE, ROCK_SLIDE]}
+  enemy2:  {species: GENGAR, level: 50, ability: LEVITATE, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["el.last_move == 'EARTHQUAKE'", "er.hp == er.maxhp"]
+
+- name: The AI aims a super-effective move at the foe it hurts most
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: GYARADOS, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: RAICHU, level: 50, ability: NO_ABILITY, moves: [THUNDERBOLT]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["pr.hp < pr.maxhp", "pl.hp == pl.maxhp"]

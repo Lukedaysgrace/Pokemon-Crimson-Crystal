@@ -225,6 +225,7 @@ ClearBattleRAM:
 	ld bc, wBattleEnd - wBattle
 	xor a
 	call ByteFill
+	farcall DB_BattleStartFlags ; double battle? (engine/battle/double_battle.asm)
 
 	callfar ResetEnemyStatLevels
 

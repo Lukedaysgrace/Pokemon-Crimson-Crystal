@@ -38,6 +38,7 @@ DoTurn:
 	call CheckTurn
 
 	ld a, [wTurnEnded]
+	ld [wDBMoveBlocked], a ; double battles: a stopped user ends a spread move
 	and a
 	jr z, .can_move
 	farcall ModernMetronomeLostTurn_Core
@@ -1062,6 +1063,9 @@ IgnoreSleepOnly:
 
 BattleCommand_UsedMoveText:
 ; usedmovetext
+	ld a, [wDBSpreadHit] ; double battles: once per spread move
+	and a
+	ret nz
 	farcall DisplayUsedMoveText
 	ret
 
@@ -1076,6 +1080,9 @@ CheckUserIsCharging:
 	ret
 
 BattleCommand_DoTurn:
+	ld a, [wDBSpreadHit] ; double battles: PP is spent once per spread move
+	and a
+	ret nz
 	call CheckUserIsCharging
 	jp nz, .stance_only
 
@@ -1686,6 +1693,11 @@ INCLUDE "data/types/type_matchups.asm"
 
 BattleCommand_DamageVariation:
 ; damagevariation
+	ld a, [wDBSpread]
+	and a
+	jr z, .not_spread
+	farcall DB_ApplySpreadReduction ; 0.75x when a move hits several targets
+.not_spread
 
 ; Modify the damage spread between 85% and 100%.
 
@@ -2208,7 +2220,8 @@ BattleCommand_MoveAnim:
 
 BattleCommand_MoveAnimNoSub:
 	ld a, [wAttackMissed]
-	and a
+	ld hl, wDBSpreadHit ; double battles: a spread move animates once
+	or [hl]
 	jp nz, BattleCommand_MoveDelay
 
 	ldh a, [hBattleTurn]
@@ -5232,6 +5245,14 @@ BattleCommand_ForceSwitch:
 	; Suction Cups anchors the target in place
 	farcall SuctionCupsBlock_Core
 	jp c, .fail
+	; doubles: nc = singles; carry + z = no reserve; else dragged after the move
+	farcall DB_ForceSwitchHook
+	jr nc, .singles_phaze
+	jp z, .fail
+	ld a, $1
+	ld [wKickCounter], a
+	jp AnimateCurrentMove
+.singles_phaze
 	ldh a, [hBattleTurn]
 	and a
 	jp nz, .force_player_switch

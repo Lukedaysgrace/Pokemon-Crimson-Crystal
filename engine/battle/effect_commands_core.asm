@@ -1470,6 +1470,8 @@ BattleUTurn_Core:
 	ld a, [wAttackMissed]
 	and a
 	ret nz
+	farcall DB_PivotHook ; doubles: the switch happens after the move
+	ret c
 
 	; A slower Pursuit hits the outgoing mon. Let its normal turn run
 	; before switching: calling DoTurn inside a move would overwrite the

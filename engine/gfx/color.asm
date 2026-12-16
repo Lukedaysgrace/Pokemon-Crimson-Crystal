@@ -309,6 +309,13 @@ ApplyMonOrTrainerPals:
 	ret
 
 ApplyHPBarPals:
+	ld a, [wDBScreenActive] ; double battles colour each HUD by attributes
+	and a
+	jr z, .singles
+	ld a, [wBattleMode]
+	and a
+	ret nz
+.singles
 	ld a, [wWhichHPBar]
 	and a
 	jr z, .Enemy
@@ -1591,6 +1598,23 @@ LoadBattleCategoryAndTypePals::
 	ld a, [wPlayerMoveStructType]
 	ld c, a
 .got_stats
+	; double battles: palette 6 is the right-hand player pic, so the icons
+	; borrow the yellow HP palette while the move list covers the scene
+	ld a, [wDBScreenActive]
+	and a
+	ld a, PAL_BATTLE_BG_TYPE_CAT
+	jr z, .got_icon_pal
+	ld a, 3 ; DB_PAL_HP_YELLOW
+.got_icon_pal
+	ld [wDBMoveInfoPal], a
+	push bc
+	ld hl, wBGPals1
+	ld bc, 1 palettes
+	call AddNTimes
+	ld d, h
+	ld e, l
+	pop bc
+	push de
 	push bc
 	ld hl, CategoryIconPals
 	ld a, b
@@ -1599,7 +1623,12 @@ LoadBattleCategoryAndTypePals::
 	ld c, a
 	ld b, 0
 	add hl, bc
-	ld de, wBGPals1 palette PAL_BATTLE_BG_TYPE_CAT + 2
+	pop bc
+	pop de
+	push de
+	push bc
+	inc de
+	inc de ; color 1
 	ld bc, 4
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
@@ -1610,7 +1639,13 @@ LoadBattleCategoryAndTypePals::
 	ld c, a
 	ld b, 0
 	add hl, bc
-	ld de, wBGPals1 palette PAL_BATTLE_BG_TYPE_CAT + 6
+	pop de
+	ld a, 6 ; color 3
+	add e
+	ld e, a
+	adc d
+	sub e
+	ld d, a
 	ld bc, 2
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
@@ -1621,6 +1656,13 @@ RestoreBattleMoveInfoPals::
 ; menu closes; the palette also covers part of the player backpic row.
 ; Only fills the buffers - the caller uploads (hCGBPalUpdate) after the
 ; move info box tiles are off screen, so the icons never visibly recolor.
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .singles
+	ld c, 3 ; DB_PAL_HP_YELLOW: give the yellow HP bars their colours back
+	call LoadDefaultBattlePalette
+	jp ApplyPals
+.singles
 	call GetBattlemonBackpicPalettePointer
 	ld de, wBGPals1 palette PAL_BATTLE_BG_TYPE_CAT
 	call LoadPalette_White_Col1_Col2_Black

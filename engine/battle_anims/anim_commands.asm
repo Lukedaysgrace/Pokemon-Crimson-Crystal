@@ -279,6 +279,13 @@ BattleAnimDelayFrame:
 	ret
 
 ClearActorHud:
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles
+	ldh a, [hBattleTurn]
+	farcall_a DB_ClearAreaHUD
+	ret
+.singles
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .player
@@ -461,6 +468,14 @@ BattleAnimCmd_ClearOpponentHUD:
 ; Use this fork's complete HUD rectangles, matching ClearActorHud and the
 ; battle HUD draw routines. Vanilla coordinates leave HP/border fragments
 ; visible when Cosmic Power darkens the background and hides the target.
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles
+	ldh a, [hBattleTurn]
+	xor 1
+	farcall_a DB_ClearAreaHUD
+	ret
+.singles
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .clear_enemy_hud
@@ -581,6 +596,10 @@ SetBattleAnimPal:
 	jr z, .enemy_mon
 	; fallthrough
 .player_mon
+	ld a, [wDoubleBattle]
+	and a
+	ld a, 0
+	jr nz, .db_mon
 	; The middle of the backpic shares the move-info palette. Recolor it
 	; with the rest of the battler, as Polished Crystal does.
 	ld d, PAL_BATTLE_BG_PLAYER
@@ -591,11 +610,33 @@ SetBattleAnimPal:
 	jr .set_one
 
 .enemy_mon
+	ld a, [wDoubleBattle]
+	and a
+	ld a, 1
+	jr nz, .db_mon
 	; frontpic bg palette + enemy object palette
 	ld d, PAL_BATTLE_BG_ENEMY
 	call .set_one
 	ld d, PAL_BATTLE_OB_ENEMY + 8
 	jr .set_one
+
+.db_mon
+; double battles: the pic palette of whoever is in that area (a), and the
+; side's object palette
+	push af
+	push de
+	push bc
+	farcall_a DB_AreaBGPalSlot
+	pop bc
+	pop de
+	ld d, a
+	call .set_one
+	pop af
+	and a
+	ld d, PAL_BATTLE_OB_PLAYER + 8
+	jp z, .set_one
+	ld d, PAL_BATTLE_OB_ENEMY + 8
+	jp .set_one
 
 ReloadBattleAnimDefaultPals:
 ; Restore all default battle palettes (mon pals, HUD pals, anim object pals).
@@ -1057,6 +1098,13 @@ BattleAnimCmd_BattlerGFX_1Row:
 	ld a, ($80 - 6) - BATTLEANIM_BASE_TILE
 	ld [hl], a
 
+	ld a, [wDoubleBattle]
+	and a
+	ld a, 1
+	jr z, .singles
+	farcall_a DB_BattlerGfx ; doubles: from the pics actually involved
+	ret
+.singles
 	ld hl, vTiles0 tile ($80 - 6 - 7)
 	ld de, vTiles2 tile $06 ; Enemy feet start tile
 	ld a, 7 tiles ; Enemy pic height
@@ -1111,6 +1159,13 @@ BattleAnimCmd_BattlerGFX_2Row:
 	ld a, ($80 - 6 * 2) - BATTLEANIM_BASE_TILE
 	ld [hl], a
 
+	ld a, [wDoubleBattle]
+	and a
+	ld a, 2
+	jr z, .singles
+	farcall_a DB_BattlerGfx
+	ret
+.singles
 	ld hl, vTiles0 tile ($80 - 6 * 2 - 7 * 2)
 	ld de, vTiles2 tile $05 ; Enemy feet start tile
 	ld a, 7 tiles ; Enemy pic height
@@ -1185,7 +1240,8 @@ BattleAnimCmd_Transform:
 	ld [wCurPartySpecies], a ; CurPartySpecies
 	ld hl, wBattleMonDVs ; BattleMonDVs
 	predef GetUnownLetter
-	ld de, vTiles0 tile $00
+	ld hl, vTiles0 tile $00
+	call DBAnimPicDest_de
 	predef GetMonFrontpic
 	jr .done
 
@@ -1197,10 +1253,13 @@ BattleAnimCmd_Transform:
 	ld [wCurPartySpecies], a ; CurPartySpecies
 	ld hl, wEnemyMonDVs ; EnemyMonDVs
 	predef GetUnownLetter
-	ld de, vTiles0 tile $00
+	ld hl, vTiles0 tile $00
+	call DBAnimPicDest_de
 	predef GetMonBackpic
 
 .done
+	xor a
+	ldh [rVBK], a
 	pop af
 	ld [wCurPartySpecies], a ; CurPartySpecies
 	pop af
@@ -1226,14 +1285,43 @@ BattleAnimCmd_UpdateActorPic:
 	ld hl, vTiles2 tile $00
 	ld b, 0
 	ld c, 7 * 7
-	call Request2bpp
-	ret
+	jr .copy
 
 .player
 	ld hl, vTiles2 tile $31
 	ld b, 0
 	ld c, 6 * 6
+.copy
+	call DBAnimPicDest
 	call Request2bpp
+	xor a
+	ldh [rVBK], a
+	ret
+
+DBAnimPicDest_de:
+; Like DBAnimPicDest, for routines that take their destination in de.
+	call DBAnimPicDest
+	ld d, h
+	ld e, l
+	ret
+
+DBAnimPicDest:
+; hl = a pic's singles VRAM address (vTiles2 $00 foe / $31 player, or the
+; vTiles0 staging area) for the [hBattleTurn] side. In a double battle a
+; right-hand battler's pic lives in VRAM bank 1: returns the translated hl
+; with rVBK set (callers reset rVBK to 0 afterwards).
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	push de
+	push bc
+	ld d, h
+	ld e, l
+	ldh a, [hBattleTurn]
+	ld b, a
+	farcall DB_PicDestFor
+	pop bc
+	pop de
 	ret
 
 BattleAnimCmd_RaiseSub:
@@ -1276,8 +1364,7 @@ GetSubstitutePic: ; used only for BANK(GetSubstitutePic)
 	ld hl, vTiles2 tile $00
 	ld de, sScratch
 	lb bc, BANK(GetSubstitutePic), 7 * 7
-	call Request2bpp
-	jr .done
+	jr .copy
 
 .player
 	ld hl, MonsterSpriteGFX + 4 tiles
@@ -1296,7 +1383,11 @@ GetSubstitutePic: ; used only for BANK(GetSubstitutePic)
 	ld hl, vTiles2 tile $31
 	ld de, sScratch
 	lb bc, BANK(GetSubstitutePic), 6 * 6
+.copy
+	call DBAnimPicDest
 	call Request2bpp
+	xor a
+	ldh [rVBK], a
 
 .done
 	call CloseSRAM
@@ -1318,7 +1409,10 @@ BattleAnimCmd_MinimizeOpp:
 	xor a ; sScratch
 	call GetSRAMBank
 	call GetMinimizePic
+	call DBAnimPicDest
 	call Request2bpp
+	xor a
+	ldh [rVBK], a
 	call CloseSRAM
 	pop af
 	ldh [rSVBK], a
@@ -1373,7 +1467,10 @@ BattleAnimCmd_Minimize:
 	call GetSRAMBank
 	call GetMinimizePic
 	ld hl, vTiles0 tile $00
+	call DBAnimPicDest
 	call Request2bpp
+	xor a
+	ldh [rVBK], a
 	call CloseSRAM
 	pop af
 	ldh [rSVBK], a
@@ -1421,17 +1518,21 @@ BattleAnimCmd_BeatUp:
 
 	ld hl, wBattleMonDVs
 	predef GetUnownLetter
-	ld de, vTiles2 tile $00
+	ld hl, vTiles2 tile $00
+	call DBAnimPicDest_de
 	predef GetMonFrontpic
 	jr .done
 
 .player
 	ld hl, wEnemyMonDVs
 	predef GetUnownLetter
-	ld de, vTiles2 tile $31
+	ld hl, vTiles2 tile $31
+	call DBAnimPicDest_de
 	predef GetMonBackpic
 
 .done
+	xor a
+	ldh [rVBK], a
 	pop af
 	ld [wCurPartySpecies], a ; CurPartySpecies
 	ld b, SCGB_BATTLE_COLORS

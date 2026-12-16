@@ -74,7 +74,11 @@ UpdateUserInParty::
 
 UpdateBattleMonInParty::
 ; Update level, status, current HP
-
+; Double battles: skip while the player working area holds a foe (mirrored).
+; (Only battle code calls this, so wDBMirror is always valid here.)
+	ld a, [wDBMirror]
+	rra ; DB_MIRROR_PLAYER_AREA_F
+	ret c
 	ld a, [wCurBattleMon]
 
 UpdateBattleMon::
@@ -94,6 +98,10 @@ UpdateEnemyMonInParty::
 	ld a, [wBattleMode]
 	dec a
 	ret z
+	; Double battles: skip while the enemy working area holds a player mon.
+	ld a, [wDBMirror]
+	bit DB_MIRROR_ENEMY_AREA_F, a
+	ret nz
 
 	ld a, [wCurOTMon]
 	ld hl, wOTPartyMon1Level
@@ -117,29 +125,6 @@ UpdateBattleHuds::
 	ret
 
 INCLUDE "home/battle_vars.asm"
-
-FarCopyRadioText::
-	inc hl
-	ldh a, [hROMBank]
-	push af
-	ld a, [hli]
-	ld e, a
-	ld a, [hli]
-	ld d, a
-	ld a, [hli]
-	ldh [hROMBank], a
-	ld [MBC3RomBank], a
-	ld a, e
-	ld l, a
-	ld a, d
-	ld h, a
-	ld de, wRadioText
-	ld bc, 2 * SCREEN_WIDTH
-	call CopyBytes
-	pop af
-	ldh [hROMBank], a
-	ld [MBC3RomBank], a
-	ret
 
 MobileTextBorder::
 	; For mobile link battles only.

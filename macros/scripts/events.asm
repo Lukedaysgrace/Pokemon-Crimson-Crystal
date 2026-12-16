@@ -1081,3 +1081,25 @@ set_object_priority: MACRO
 	db \1 ; object
 	db \2 ; priority
 ENDM
+
+
+; Double battles (docs/double-battles.md). These expand to existing commands,
+; so they need no new script opcodes. Put them right before the battle:
+;	doublebattle                  ; the next trainer battle is a double
+;	tagbattle CLASS, ID           ; ...and a second trainer fights alongside
+;	tagwintext TextLabel          ; (optional) the partner's line when beaten
+doublebattle: MACRO
+	callasm ScriptRequestDoubleBattle
+ENDM
+
+tagwintext: MACRO
+	callasm ScriptSetTagWinText
+	dw \1
+ENDM
+
+tagbattle: MACRO
+	setval \1
+	callasm ScriptSetTagTrainerClass
+	setval \2
+	callasm ScriptSetTagTrainerID
+ENDM
