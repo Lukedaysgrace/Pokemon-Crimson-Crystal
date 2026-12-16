@@ -3122,11 +3122,18 @@
       "category": "Evolution item",
       "sources": [
         {
-          "location": "Ilex Forest",
+          "location": "National Park",
           "method": "Ground pickup",
-          "details": "Collect the item ball. Tile (18, 15).",
-          "source": "maps/IlexForest.asm",
-          "line": 480
+          "details": "Pick up the apple. Tile (25, 7).",
+          "source": "maps/NationalPark.asm",
+          "line": 310
+        },
+        {
+          "location": "National Park Bug Contest",
+          "method": "Ground pickup",
+          "details": "Pick up the apple. Tile (25, 7).",
+          "source": "maps/NationalParkBugContest.asm",
+          "line": 117
         }
       ],
       "description": "Sweet apple for DIPPLIN at LV.36+.",
@@ -3139,11 +3146,11 @@
       "category": "Evolution item",
       "sources": [
         {
-          "location": "Ilex Forest",
+          "location": "Lake of Rage",
           "method": "Ground pickup",
-          "details": "Collect the item ball. Tile (26, 21).",
-          "source": "maps/IlexForest.asm",
-          "line": 483
+          "details": "Pick up the apple. Tile (17, 31).",
+          "source": "maps/LakeOfRage.asm",
+          "line": 251
         }
       ],
       "description": "Syrupy apple for DIPPLIN at LV.36+.",
@@ -3156,11 +3163,11 @@
       "category": "Evolution item",
       "sources": [
         {
-          "location": "Ilex Forest",
+          "location": "Safari Zone North",
           "method": "Ground pickup",
-          "details": "Collect the item ball. Tile (10, 9).",
-          "source": "maps/IlexForest.asm",
-          "line": 477
+          "details": "Pick up the apple. Tile (13, 31).",
+          "source": "maps/SafariZoneNorth.asm",
+          "line": 33
         }
       ],
       "description": "Tart apple for DIPPLIN at LV.36+.",

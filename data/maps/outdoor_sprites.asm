@@ -430,7 +430,7 @@ VioletGroupSprites:
 	db SPRITE_YOUNGSTER
 	db SPRITE_COOLTRAINER_M
 	db SPRITE_BUG_CATCHER
-	db SPRITE_NONE ; freed: Violet City's generic NPC reuses COOLTRAINER_M
+	db SPRITE_APPLE ; Safari Zone North
 	db SPRITE_GRAMPS
 	db SPRITE_CRYSTAL
 	db SPRITE_SCHOOL_GIRL ; Route 35
@@ -596,7 +596,7 @@ LakeOfRageGroupSprites:
 	db SPRITE_NONE ; free slot (was SPRITE_WILL; unused outdoors here)
 	db SPRITE_NONE ; free slot (was SPRITE_KAREN; unused outdoors here)
 	db SPRITE_NONE ; free slot (was SPRITE_NURSE; Pokecenters load their own sprites)
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_APPLE
 	db SPRITE_SUPER_NERD
 	db SPRITE_COOLTRAINER_F
 	db SPRITE_SUDOWOODO
@@ -672,7 +672,7 @@ DungeonsGroupSprites:
 	db SPRITE_WILL
 	db SPRITE_PSYCHIC
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_APPLE ; National Park
 	db SPRITE_GAMEBOY_KID
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
