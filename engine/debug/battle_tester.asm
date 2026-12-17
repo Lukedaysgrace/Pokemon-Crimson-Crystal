@@ -34,6 +34,7 @@ DEBUGSTATE_ERROR EQU $FF
 
 DEBUGFLAG_AUTO EQU 0 ; bit of wDebugBattleFlags
 DEBUGFLAG_DOUBLE EQU 1 ; double battle (engine/battle/double_battle*.asm)
+DEBUGFLAG_SIX EQU 2 ; six-Pokemon teams: slots 5 and 6 reuse the slot 3/4 blocks (harness hook)
 
 ; Scripted actions in wDebugMoveScript. Values 1..4 select move slots and
 ; $80..$83 switch to party slots 1..4; $ff attempts to run from battle.
@@ -364,6 +365,19 @@ DebugBattleSetup::
 	call .maybe_mon
 	ld de, wDebugPlayer4
 	ld b, 3
+	call .maybe_mon
+	; six-Pokemon teams: the harness refills the slot 3/4 blocks with the
+	; fifth and sixth Pokemon at this hook, then they are built again
+	ld hl, wDebugBattleFlags
+	call DebugPeek
+	bit DEBUGFLAG_SIX, a
+	jr z, .one_mon
+.six_hook
+	ld de, wDebugPlayer3
+	ld b, 4
+	call .maybe_mon
+	ld de, wDebugPlayer4
+	ld b, 5
 	call .maybe_mon
 .one_mon
 
@@ -767,6 +781,18 @@ DebugModifyOTParty::
 	ld de, wDebugEnemy4
 	ld b, 3
 	call .maybe_mon
+	ld hl, wDebugBattleFlags
+	call DebugPeek
+	bit DEBUGFLAG_SIX, a
+	jr z, .enemy_done
+.six_hook
+	ld de, wDebugEnemy3
+	ld b, 4
+	call .maybe_mon
+	ld de, wDebugEnemy4
+	ld b, 5
+	call .maybe_mon
+.enemy_done
 	xor a
 	ld [wMonType], a
 	ret

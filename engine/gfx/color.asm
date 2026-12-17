@@ -19,6 +19,18 @@ CheckShininess:
 GetShinyGenderFlags:
 ; bc = DVs pointer -> a = that mon's shiny/gender flags byte.
 
+; double battles: DB_GetAppearance's WRAM0 copy
+	ld a, b
+	cp HIGH(wDBAppearanceDVs)
+	jr nz, .CheckEnemyMon
+	ld a, c
+	cp LOW(wDBAppearanceDVs)
+	jr nz, .CheckEnemyMon
+	ld a, [wDBAppearanceFlags]
+	ret
+
+.CheckEnemyMon:
+
 	ld a, b
 	cp HIGH(wEnemyMonDVs)
 	jr nz, .CheckEnemyBackup

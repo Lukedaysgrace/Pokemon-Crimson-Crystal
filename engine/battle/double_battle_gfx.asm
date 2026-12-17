@@ -1783,9 +1783,7 @@ DB_DrawHUDText:
 	ld a, [wDBGfxPos]
 	call DB_GetAppearance
 	ld [wCurSpecies], a
-	ld bc, MON_SHINY_GENDER_OFFSET_FROM_DVS
-	add hl, bc
-	ld a, [hl]
+	ld a, [wDBAppearanceFlags]
 	ld [wDBGfxTmp + 3], a
 	call GetBaseData
 	ld a, [wDBGfxPos]
@@ -1908,10 +1906,39 @@ DB_DrawHUDText:
 	ret
 
 DB_GetAppearance:
-; a = position -> a = displayed species, hl = party DVs pointer. Palette
-; lookup reads shiny/gender flags relative to that pointer, so a copy of
-; just the two DV bytes would read unrelated RAM. Use the actual side,
-; including when the partner is loaded in a mirrored working area.
+; a = position -> a = displayed species, hl = wDBAppearanceDVs: a WRAM0
+; copy of the party struct's DVs, with its shiny/gender flags in
+; wDBAppearanceFlags (GetShinyGenderFlags and GetMonPicFemaleFormFromDVs
+; recognise the copy). The party structs are in WRAMX bank 1, but HUD and
+; palette redraws run with other banks selected (a banner dismissal uses
+; bank 2), where a party pointer read unrelated RAM: random gender symbols
+; and shiny palettes. Use the actual side, including when the partner is
+; loaded in a mirrored working area.
+	ld b, a
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wPartyMon1)
+	ldh [rSVBK], a
+	ld a, b
+	call .from_party
+	push af
+	ld a, [hli]
+	ld [wDBAppearanceDVs], a
+	ld a, [hl]
+	ld [wDBAppearanceDVs + 1], a
+	ld bc, MON_SHINY_GENDER_OFFSET_FROM_DVS - 1
+	add hl, bc
+	ld a, [hl]
+	ld [wDBAppearanceFlags], a
+	pop bc ; b = species
+	pop af
+	ldh [rSVBK], a
+	ld a, b
+	ld hl, wDBAppearanceDVs
+	ret
+
+.from_party
+; a = position -> a = species, hl = its party DVs (WRAMX bank 1)
 	ld b, a
 	ld c, DBB_ILLUSION_SLOT
 	call DB_ReadBlockByte
