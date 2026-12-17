@@ -834,9 +834,10 @@ wDBMirror::     db ; bit 0: player area holds a foe-side mon; bit 1: enemy area 
 wDBLoadedPlayer:: db ; position (0-3) in the player working area, $ff = none
 wDBLoadedEnemy::  db ; position (0-3) in the enemy working area, $ff = none
 wDBActing::     db ; position whose action is resolving, $ff = none
-wDBSpread::     db ; nonzero: the resolving move hits more than one target (0.75x)
+wDBSpread::     db ; 0 = one target, DB_SPREAD_NORMAL = 3/4 damage, DB_SPREAD_DARTS = split hits
 wDBSpreadHit::  db ; index of the current target within a spread move (0 = first)
-wDBEndTurnPass:: db ; 0 = first end-of-turn pass (field/side ticks), 1 = later pass
+wDBSpreadParam:: db ; move-specific state shared by targets of the same spread move
+wDBSpreadAnimated:: db ; the spread move has played its attack animation
 wDBTmpArea::    db ; DB_Transfer scratch
 wDBTmpDir::     db
 wDBTmpBank::    db
@@ -857,7 +858,6 @@ wDBQueueLen::   db ; DB_Replacements send queue length
 wDBOrderCount:: db ; DB_SortOrder
 wDBSortMode::   db ; 0 = full action order, 1 = Speed only
 wDBScreenActive:: db ; nonzero once the doubles battle screen is drawn
-wDBPalDVs::     dw ; palette lookup scratch
 wDBMaxHPTmp::   dw ; HUD max HP (big endian)
 wDBAnimTmp::    ds 2
 wDBTagUsingB::  db ; the tag partner's names are swapped in
@@ -867,7 +867,6 @@ wDBQuietSendOut:: db ; DB_SendOut*: no "sent out" text (dragged in)
 wDBBatonBuf::   ds 8 + 5 + 1 ; stat levels, substatus 1-5, Substitute HP
 wDBBatonArmed:: db
 wDBHiddenMask:: db ; OT slots whose HP is hidden from the AI right now
-wDBBattlerGfxRows:: db ; 1/2: a head/feet sprite was built this animation
 wDBAIDeciding:: db ; DB_AISwitchOrItem is running the singles switch/item AI
 wDBAIPos::      db ; enemy position the AI is deciding for
 wDBAISwitched:: db ; AI_Switch was turned into a switch action
@@ -898,6 +897,9 @@ wDBSourcePass::  db ; Leech Seed / binding / Future Sight: run by the doubles pa
 wDBSrcPos::      db ; DB_SourceResiduals
 wDBRenderDest::  dw ; DB_RenderNarrow's destination, for its far half
 wDBPursuitPos::  db ; DB_PursuitIntercept: the position switching out
+wDBScanBest::    db ; Forewarn / Anticipation: result so far over both foes
+wDBScanMove::    db
+wDBScanTies::    db
 wBattleEnd::
 
 NEXTU ; c608

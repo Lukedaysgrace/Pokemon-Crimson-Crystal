@@ -1,0 +1,24 @@
+# The left battlers disguise themselves as their partners. Both middle
+# colors of the four BG palettes must match the corresponding model.
+- name: Illusion copies the partner's colors on both sides of the field
+  player:  {species: ZOROARK, level: 50, ability: ILLUSION, moves: [SPLASH]}
+  player2: {species: PIKACHU, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: ZOROARK, level: 50, ability: ILLUSION, moves: [SPLASH]}
+  enemy2:  {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert:
+    - wram('wBGPals2', 2) == wram('wBGPals2', 50) and wram('wBGPals2', 3) == wram('wBGPals2', 51)
+    - wram('wBGPals2', 4) == wram('wBGPals2', 52) and wram('wBGPals2', 5) == wram('wBGPals2', 53)
+    - wram('wBGPals2', 10) == wram('wBGPals2', 42) and wram('wBGPals2', 11) == wram('wBGPals2', 43)
+    - wram('wBGPals2', 12) == wram('wBGPals2', 44) and wram('wBGPals2', 13) == wram('wBGPals2', 45)
+
+- name: An ally hit restores the player's real nickname and triggers Illusion once
+  player:  {species: ZOROARK, level: 50, ability: ILLUSION, moves: [SPLASH]}
+  player2: {species: PIKACHU, level: 50, ability: NO_ABILITY, moves: [WATER_GUN]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script2: [pl]
+  rng: forced_low
+  assert:
+    - pl.hp < pl.maxhp and pl.stat_levels[2] == 1
+    - wram('wPlayerIllusionSlot') == 0 and wram('wBattleMonNick') == wram('wPartyMonNicknames')

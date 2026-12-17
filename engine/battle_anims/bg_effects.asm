@@ -456,6 +456,15 @@ BattleBGEffect_ShowMon:
 	db  3, $00, 3
 	db -1
 
+BGEffect_SkipBattlerObj:
+	; The head/feet objects protect the opposite side from a scanline
+	; effect. An ally target shares those lines and has the wrong shape
+	; for the opposite side's object. Keep its picture intact instead.
+	ld a, [wDBMirror]
+	and a
+	ret nz
+	jp BGEffect_CheckFlyDigStatus
+
 BattleBGEffect_BattlerObj_1Row:
 	call BattleBGEffects_AnonJumptable
 .anon_dw
@@ -467,7 +476,7 @@ BattleBGEffect_BattlerObj_1Row:
 	dw .five
 
 .zero
-	call BGEffect_CheckFlyDigStatus
+	call BGEffect_SkipBattlerObj
 	jr z, .not_flying_digging
 	ld hl, wLastAnimObjectIndex
 	inc [hl]
@@ -533,7 +542,6 @@ BattleBGEffect_BattlerObj_1Row:
 .five
 	xor a
 	ldh [hBGMapMode], a
-	ld [wDBBattlerGfxRows], a
 	call EndBattleBGEffect
 	ret
 
@@ -548,7 +556,7 @@ BattleBGEffect_BattlerObj_2Row:
 	dw .five
 
 .zero
-	call BGEffect_CheckFlyDigStatus
+	call BGEffect_SkipBattlerObj
 	jr z, .not_flying_digging
 	ld hl, wLastAnimObjectIndex
 	inc [hl]
@@ -614,7 +622,6 @@ BattleBGEffect_BattlerObj_2Row:
 .five
 	xor a
 	ldh [hBGMapMode], a
-	ld [wDBBattlerGfxRows], a
 	call EndBattleBGEffect
 	ret
 
@@ -2877,9 +2884,18 @@ BattleBGEffects_SetLYOverrides:
 	jr nz, .loop2
 	ret
 
+BGEffect_CheckPicSide:
+	; For a mirrored pair, both pictures are on the same screen lines.
+	; Bit 1 means the enemy area is holding the player's other battler.
+	ld a, [wDBMirror]
+	and a
+	jp z, BGEffect_CheckBattleTurn
+	and 1 << DB_MIRROR_ENEMY_AREA_F
+	ret
+
 BattleBGEffect_SetLCDStatCustoms1:
 	ldh [hLCDCPointer], a
-	call BGEffect_CheckBattleTurn
+	call BGEffect_CheckPicSide
 	jr nz, .player_turn
 	lb de, $00, $36
 	jr .okay
@@ -2899,7 +2915,7 @@ BattleBGEffect_SetLCDStatCustoms1:
 
 BattleBGEffect_SetLCDStatCustoms2:
 	ldh [hLCDCPointer], a
-	call BGEffect_CheckBattleTurn
+	call BGEffect_CheckPicSide
 	jr nz, .player_turn
 	lb de, $00, $36
 	jr .okay

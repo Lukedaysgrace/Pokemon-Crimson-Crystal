@@ -110,3 +110,7 @@ TrainerClassDVs:
 	dn 15, 15, 15, 15 ; DUELIST
 	dn 10,  9, 10, 10 ; ENGINEER
 	dn 15, 15, 15, 15 ; PSYCHIC_F
+	dn 15, 15, 15, 15 ; ACE_DUO
+	dn  9,  8,  8,  8 ; POKEFANS
+	dn  9,  8,  8,  8 ; SCHOOL_KIDS
+	dn  6, 10, 10,  8 ; PICNIC_PALS

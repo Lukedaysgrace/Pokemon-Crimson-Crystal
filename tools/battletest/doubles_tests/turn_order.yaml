@@ -1,0 +1,80 @@
+- name: Right-side U-turn heals the Regenerator user in its own party slot
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [SPLASH], hp: 50}
+  player2: {species: MEW, ability: REGENERATOR, moves: [U_TURN], hp: 50}
+  player3: {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  assert:
+    - pr.party_index == 2 and pl.hp == pl.maxhp // 2
+    - wram('wPartyMon2HP', 1) == pl.hp + pl.maxhp // 3
+
+- name: Right-side Baton Pass cures the passer without curing its partner
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [SPLASH], hp: 100, status_byte: 64}
+  player2: {species: MEW, ability: NATURAL_CURE, moves: [BATON_PASS], hp: 100, status_byte: 8}
+  player3: {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  assert:
+    - pr.party_index == 2 and wram('wPartyMon2Status') == 0
+    - wram('wPartyMon1Status') == pl.status == 64
+
+- name: Cross-field Leech Seed saves a low HP seeder before poison ticks
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [LEECH_SEED], hp: 5, status_byte: 8}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [er]
+  assert:
+    - pl.active and pl.hp == pl.maxhp * 5 // 100 + er.maxhp // 8 - pl.maxhp // 8
+    - er.hp == er.maxhp - er.maxhp // 8 and el.hp == el.maxhp
+
+- name: Counter cannot send friendly fire to an uninvolved foe
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [TACKLE]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [COUNTER]}
+  enemy:   {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [pr]
+  assert:
+    - pr.hp < pr.maxhp and pr.last_move == 'COUNTER'
+    - el.hp == el.maxhp and er.hp == er.maxhp and pl.hp == pl.maxhp
+
+- name: Mirror Coat cannot redirect a fainted attacker's hit to its partner
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [MIRROR_COAT]}
+  player2: {species: MACHAMP, level: 60, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy:   {species: MEW, level: 80, ability: NO_ABILITY, moves: [SWIFT], hp: 1}
+  enemy2:  {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script2: [el]
+  assert:
+    - not el.active and pl.hp < pl.maxhp and er.hp == er.maxhp
+
+- name: Pursuit catches a foe switching out even if it aimed at the other
+  # Gen 4+ (and Showdown): any adjacent foe that switches out is caught.
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: RATTATA, ability: NO_ABILITY, moves: [PURSUIT]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: ["switch:3"]
+  assert:
+    - pl.party_index == 2 and wram('wPartyMon1HP', 1) < pr.maxhp
+    - pr.hp == pr.maxhp and pl.hp == pl.maxhp
+
+- name: Switching the binder's partner does not release Wrap
+  turns: 2
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [WRAP, SPLASH]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: [1, 2]
+  move_script2: [1, "switch:3"]
+  target_script: [er]
+  assert:
+    - pr.party_index == 2 and er._byte(108) > 0 and el.hp == el.maxhp

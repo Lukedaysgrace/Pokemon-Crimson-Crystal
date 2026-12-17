@@ -400,6 +400,19 @@ starts. Each one applies to the next battle only and is cleared afterwards.
 Wild, link, Battle Tower, Safari, Bug Contest and tutorial battles ignore
 them.
 
+### Classes that always battle in doubles
+
+Every trainer of a class listed in `DoubleBattleClasses`
+(`data/trainers/double_battles.asm`) fights a double battle: TWINS and the
+duo classes ACE DUO (Cooltrainer M + F), #FANS (#fan M + F), SCHOOL KIDS
+(Schoolboy + School Girl) and PICNIC PALS (Lass + Picnicker). Their pics are
+in `gfx/trainers/doubles/`. On the overworld, place the pair as the two
+single-class sprites side by side (for example `SPRITE_COOLTRAINER_M_NEW`
+and `SPRITE_COOLTRAINER_F_NEW` for an Ace Duo) and give both objects the same
+`trainer` line, as the Twins do. The duo classes have no trainers yet: add
+them under the class in `constants/trainer_constants.asm` and their parties
+to the "Duo Class Trainer Parties" section of `data/trainers/parties.asm`.
+
 ### Trainers that always battle in doubles
 
 Add the trainer to `data/trainers/double_battles.asm`:

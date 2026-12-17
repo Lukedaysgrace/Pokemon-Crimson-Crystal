@@ -1,6 +1,13 @@
-BattleCommand_GetMagnitude:
+BattleGetMagnitude_Core::
 ; getmagnitude
-
+	; The entire field experiences one roll and one announcement.
+	ld a, [wDBSpreadHit]
+	and a
+	jr z, .roll
+	ld a, [wDBSpreadParam]
+	ld d, a
+	ret
+.roll
 	push bc
 	call BattleRandom
 	ld b, a
@@ -14,12 +21,13 @@ BattleCommand_GetMagnitude:
 	jr .loop
 
 .ok
-	ld d, [hl]
+	ld a, [hli]
+	ld [wDBSpreadParam], a
+	ld d, a
 	push de
-	inc hl
 	ld a, [hl]
 	ld [wDeciramBuffer], a
-	call BattleCommand_MoveDelay
+	callfar BattleCommand_MoveDelay
 	ld hl, MagnitudeText
 	call StdBattleTextbox
 	pop de

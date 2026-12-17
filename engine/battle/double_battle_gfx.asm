@@ -643,7 +643,7 @@ DB_AnimObjOffset::
 ; are scripted for the singles pic spots; here their coordinates are mapped
 ; onto the battlers actually involved. The foe-side spot moves by dE, the
 ; player-side spot by dP, and points in between by a blend of the two
-; (by height), so a projectile still travels from user to target.
+; (by horizontal position), so a projectile still travels from user to target.
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -712,51 +712,26 @@ DB_AnimObjOffset::
 	ret
 
 DB_AnimObjBank:
-; Head/feet sprites lifted from a right-hand battler's pic use the VRAM
-; bank 1 sprite tiles (DB_BattlerGfx).
-	ld a, [wDBBattlerGfxRows]
+; Head/feet sprites persist until anim_incobj, well after the BG effect
+; that created them ends. Use their framesets, not a flag on that effect.
+	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID_HI
+	add hl, bc
+	ld a, [hl]
 	and a
+	ret nz
+	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID
+	add hl, bc
+	ld a, [hl]
+	sub BATTLEANIMFRAMESET_B5
+	cp BATTLEANIMFRAMESET_B8 - BATTLEANIMFRAMESET_B5 + 1
+	ret nc
+	and 1 ; B5/B7 = enemy feet, B6/B8 = player head
+	xor 1
+	call DB_AreaPosition
+	cp DB_NO_POSITION
+	ret z ; nobody there: no pic was lifted
+	bit 1, a
 	ret z
-	ld b, a
-	ld a, [wBattleAnimTempTileID]
-	add BATTLEANIM_BASE_TILE
-	ld c, a
-	; foe feet base: $80 - 13 x rows
-	ld a, b
-	add a
-	add a
-	add a
-	add b
-	add b
-	add b
-	add b
-	add b
-	ld d, a
-	ld a, $80
-	sub d
-	cp c
-	jr nz, .not_feet
-	ld a, 1
-	call DB_AreaPosition
-	cp DB_ENEMY_RIGHT
-	ret nz
-	jr .bank1
-.not_feet
-	; player head base: $80 - 6 x rows
-	ld a, b
-	add a
-	add b
-	add a
-	ld d, a
-	ld a, $80
-	sub d
-	cp c
-	ret nz
-	xor a
-	call DB_AreaPosition
-	cp DB_PLAYER_RIGHT
-	ret nz
-.bank1
 	ld hl, wBattleAnimTempPalette
 	set OAM_TILE_BANK, [hl]
 	ret
@@ -847,9 +822,11 @@ DB_BattlerGfx::
 ; rows (its head) into the sprite tiles the anim objects use. A right-hand
 ; battler's pic is in VRAM bank 1, so its rows go to the bank 1 sprite
 ; tiles (DB_AnimObjOffset sets those objects' bank bit).
-	ld [wDBBattlerGfxRows], a
-	; enemy feet: 7 columns of `rows` tiles, from row 7 - rows
 	ld [wDBAnimTmp], a
+	ld a, [wDBMirror]
+	and a
+	ret nz ; both pics share scanlines, so neither is lifted out
+	; enemy feet: 7 columns of `rows` tiles, from row 7 - rows
 	ld a, 1
 	call DB_AreaPosition
 	ld hl, vTiles2
@@ -900,17 +877,6 @@ DB_BattlerGfx::
 	ld a, 1
 	ldh [rVBK], a
 .player_slot
-	ld a, [wDBAnimTmp]
-	ld b, a
-	add a
-	add a
-	add a
-	add b
-	add b
-	add b
-	add b
-	add b ; 13 x rows
-	ld b, a
 	ld a, [wDBAnimTmp]
 	ld c, a
 	add a
@@ -1114,14 +1080,14 @@ DB_PicDestFor::
 	add hl, de
 	ret
 
-DB_DropSubPlayerRight::
+DB_DropPlayerSub::
 ; Farcalled from DropPlayerSub/DropEnemySub: carry if the pic was reloaded
-; here (a right-hand battler in a double battle).
+; here. Mirrored battlers need their actual side's shape even on the left.
 	xor a
-	jr DB_DropSubRight
-DB_DropSubEnemyRight::
+	jr DB_DropSub
+DB_DropEnemySub::
 	ld a, 1
-DB_DropSubRight:
+DB_DropSub:
 	ld b, a
 	ld a, [wDoubleBattle]
 	and a
@@ -1130,11 +1096,8 @@ DB_DropSubRight:
 	call DB_AreaPosition
 	cp DB_NO_POSITION
 	ret z ; (nc)
-	bit 1, a
-	jr nz, .right
-	and a ; nc: a left-hand pic loads as in singles (cp left carry set)
-	ret
-.right
+	; The enemy's singles path also uploads animation frames into bank 1,
+	; which doubles reserves for its own send-out buffer and HUDs.
 	call DB_GfxLoadPicNoSub
 	scf
 	ret
@@ -1193,6 +1156,15 @@ DB_GfxLoadPicNoSub:
 	call DB_PicArea
 	ld a, [wCurPartySpecies]
 	push af
+	ld a, [wDBMirror]
+	and a
+	jr z, .natural
+	call DB_StoreLoaded
+	ld a, [wDBGfxTmp + 2]
+	call DB_GetAppearance
+	ld b, a
+	jr .got_species
+.natural
 	ld a, [wDBGfxTmp + 3]
 	and a
 	jr nz, .enemy_area
@@ -1331,62 +1303,49 @@ DB_GfxSendOut::
 	ld a, [wDBGfxPos]
 	and 1
 	jr z, .player_cry
-	; foes: the front pic animation plays from VRAM bank 1
-	ld a, [wEnemyMonSpecies]
+	; Keep the displayed species through AnimateFrontpic. It uses this
+	; value for frame pointers and dimensions as well as the cry.
+	ld a, [wDBGfxPos]
+	call DB_GetAppearance
 	ld [wCurPartySpecies], a
 	ld [wCurSpecies], a
+	push hl
 	farcall CheckBattleScene
+	pop hl
 	jr c, .enemy_cry
-	call DB_LoadEnemyAnimBuffer
+	predef GetUnownLetter
+	ld de, vTiles2
+	farcall GetAnimatedFrontpicBank1 ; engine/gfx/load_pics.asm
 	jr c, .enemy_cry ; too many frames to fit beside the other pics
 	ld a, [wDBGfxPos]
 	call DB_PicCoord
 	ld d, 0
 	ld e, ANIM_MON_SLOW
 	predef AnimateFrontpic
-	; the animation ends on bank 0 tiles: restore this pic's own
+	; replace the bank 1 animation buffer with this pic's own tiles
 	ld a, [wDBGfxPos]
 	call DB_PlacePic
 	call DB_CommitScreen
-	jr .done
+	jr .enemy_done
 .enemy_cry
 	ld a, $f
 	ld [wCryTracks], a
-	ld a, [wEnemyMonSpecies]
+	ld a, [wCurPartySpecies]
 	call PlayStereoCry
+.enemy_done
+	ld a, [wEnemyMonSpecies]
+	ld [wCurPartySpecies], a
 	jr .done
 .player_cry
 	ld a, $f0
 	ld [wCryTracks], a
-	ld a, [wBattleMonSpecies]
+	ld a, [wDBGfxPos]
+	call DB_GetAppearance
 	call PlayStereoCry
 .done
 	ld a, 1
 	ldh [hBGMapMode], a
 	jp LoadTileMapToTempTileMap
-
-DB_LoadEnemyAnimBuffer:
-; The loaded enemy's animated front pic into the bank 1 buffer ($00-$7f).
-; Carry if its frames don't fit there.
-	ld a, [wCurPartySpecies]
-	push af
-	ld a, [wEnemyMonSpecies]
-	ld b, a
-	ld hl, wEnemyMonDVs
-	farcall OverrideEnemyIllusionAppearance
-	push hl
-	ld a, b
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
-	call GetBaseData
-	pop hl
-	predef GetUnownLetter
-	ld de, vTiles2
-	farcall GetAnimatedFrontpicBank1 ; engine/gfx/load_pics.asm
-	pop bc
-	ld a, b
-	ld [wCurPartySpecies], a
-	ret
 
 DB_GfxWithdraw::
 ; a = position leaving the field
@@ -1820,14 +1779,15 @@ DB_DrawHUDText:
 	ld de, wDBString
 	ld c, 5
 	call DB_RenderNarrow
-	; species data for gender
+	; The HUD follows the same disguise as the picture and its palette.
 	ld a, [wDBGfxPos]
-	ld c, DBB_MON + DB_MON_SPECIES
-	call DB_ReadBlockByte
+	call DB_GetAppearance
 	ld [wCurSpecies], a
-	call GetBaseData
-	call DB_GetShinyGenderFlags ; a
+	ld bc, MON_SHINY_GENDER_OFFSET_FROM_DVS
+	add hl, bc
+	ld a, [hl]
 	ld [wDBGfxTmp + 3], a
+	call GetBaseData
 	ld a, [wDBGfxPos]
 	and 1
 	jp nz, .enemy
@@ -1947,22 +1907,51 @@ DB_DrawHUDText:
 	ld [hl], a
 	ret
 
-DB_GetShinyGenderFlags:
-; [wDBGfxPos] -> a = shiny/gender flags (party or enemy extra data)
-	ld a, [wDBGfxPos]
-	and 1
-	jr nz, .enemy
-	ld a, [wDBGfxPos]
+DB_GetAppearance:
+; a = position -> a = displayed species, hl = party DVs pointer. Palette
+; lookup reads shiny/gender flags relative to that pointer, so a copy of
+; just the two DV bytes would read unrelated RAM. Use the actual side,
+; including when the partner is loaded in a mirrored working area.
+	ld b, a
+	ld c, DBB_ILLUSION_SLOT
+	call DB_ReadBlockByte
+	and a
+	jr nz, .illusion
+	ld a, b
 	ld c, DBB_PARTY_INDEX
 	call DB_ReadBlockByte
-	ld hl, wPartyMon1Unused
-	call GetPartyLocation
+	push bc
+	call .party
+	pop bc
+	ld a, b
+	ld c, DBB_BLADE_FORM
+	call DB_ReadBlockByte
+	and a
+	jr nz, .blade
+	ld a, b
+	ld c, DBB_MON + DB_MON_SPECIES
+	call DB_ReadBlockByte
+	jr .dvs
+.blade
+	push hl
+	ld hl, AEGISLASH_BLADE
+	call GetPokemonIDFromIndex
+	pop hl
+	jr .dvs
+.illusion
+	dec a
+	call .party
 	ld a, [hl]
+.dvs
+	ld bc, MON_DVS
+	add hl, bc
 	ret
-.enemy
-	ld a, [wDBGfxPos]
-	ld c, DBB_MON_EXTRA + 7 ; wEnemyMonShinyGenderFlags
-	jp DB_ReadBlockByte
+.party
+	ld hl, wPartyMon1Species
+	bit 0, b
+	jp z, GetPartyLocation
+	ld hl, wOTPartyMon1Species
+	jp GetPartyLocation
 
 DB_CopyBlockBytes:
 ; [wDBGfxPos] = position, c = block offset, b = count, de = destination (bank 5)
@@ -2339,7 +2328,8 @@ DB_AnimateHPBar::
 
 DB_DefaultBattlePaletteKind::
 ; c = palette slot. Carry if doubles owns it: c = 0 back pic / 1 front pic
-; (b = species, wDBPalDVs = DVs) / 2 green-red HP / 3 yellow HP.
+; (b = species, hl = party DVs) / 2 green-red HP / 3 yellow HP.
+; On a miss, preserve c for LoadDefaultBattlePalette's normal dispatch.
 	ld a, c
 	ld b, DB_PLAYER_LEFT
 	ld c, 0
@@ -2363,6 +2353,7 @@ DB_DefaultBattlePaletteKind::
 	jr z, .yes
 	; the sides' object palettes (head/feet sprites, user-coloured effects):
 	; the colours of whoever is in that area
+	ld c, a
 	cp 8 + PAL_BATTLE_OB_PLAYER
 	jr z, .player_area
 	cp 8 + PAL_BATTLE_OB_ENEMY
@@ -2389,16 +2380,7 @@ DB_DefaultBattlePaletteKind::
 	pop bc
 	ld a, b
 	push bc
-	ld c, DBB_MON + 6 ; DVs
-	call DB_ReadBlockByte
-	ld [wDBPalDVs], a
-	ld a, b
-	ld c, DBB_MON + 7
-	call DB_ReadBlockByte
-	ld [wDBPalDVs + 1], a
-	ld a, b
-	ld c, DBB_MON + DB_MON_SPECIES
-	call DB_ReadBlockByte
+	call DB_GetAppearance
 	pop bc
 	ld b, a
 	scf

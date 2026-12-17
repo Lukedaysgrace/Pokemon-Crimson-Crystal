@@ -56,6 +56,8 @@ def block_layout():
 
 DBB, BLOCK_SIZE = block_layout()
 MON_HP, MON_MAXHP, MON_STATUS, MON_LEVEL, MON_ITEM = 18, 20, 16, 13, 1
+MON_PP = 8  # MON_PP within the block's battle_struct
+MON_TYPE1 = 32  # DB_MON_TYPE1 (constants/double_battle_constants.asm)
 
 
 class Position:
@@ -93,6 +95,27 @@ class Position:
         if not rid:
             return None
         return self.con.moves_by_index.get(self.mem.move_index_of(rid), f"MOVE_{rid}")
+
+    @property
+    def moves(self):
+        """Runtime move ids of the four move slots."""
+        return [self._byte(DBB["MON"] + 2 + i) for i in range(4)]
+
+    @property
+    def item(self):
+        return self._byte(DBB["MON"] + MON_ITEM)
+
+    @property
+    def pp(self):
+        return [self._byte(DBB["MON"] + MON_PP + i) & 0x3F for i in range(4)]
+
+    @property
+    def type1(self):
+        return self._byte(DBB["MON"] + MON_TYPE1)
+
+    @property
+    def type2(self):
+        return self._byte(DBB["MON"] + MON_TYPE1 + 1)
 
     @property
     def level(self):

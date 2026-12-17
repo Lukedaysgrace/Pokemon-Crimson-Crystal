@@ -1,0 +1,190 @@
+# Regression cases for the December 2026 doubles review. Run with
+# tools/battletest/doubles.py. Type values: ROCK 5, FIRE 20, WATER 21,
+# DRAGON 26 (the types that resist Fire).
+
+- name: "R01 Pursuit catches a switching foe it was not aimed at"
+  rng: "forced_low"
+  # Both foes aim Pursuit at the frail Psychic-type on the right; the left
+  # player switches out and is still caught (Gen 4+).
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"ABRA","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"RATTATA","level":50,"ability":"NO_ABILITY","moves":["PURSUIT"]}
+  enemy2: {"species":"RATTATA","level":50,"ability":"NO_ABILITY","moves":["PURSUIT"]}
+  move_script: ["switch:3"]
+  assert: ["pl.party_index==2", "wram('wPartyMon1HP',1) < wram('wPartyMon1MaxHP',1) or wram('wPartyMon1HP') < wram('wPartyMon1MaxHP')"]
+
+- name: "R02 Conversion 2 resists the chosen foe's last move"
+  rng: "forced_low"
+  player: {"species":"PORYGON","level":50,"ability":"NO_ABILITY","moves":["SPLASH","CONVERSION2"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"MACHOP","level":20,"ability":"NO_ABILITY","moves":["LOW_KICK"]}
+  enemy2: {"species":"VULPIX","level":20,"ability":"NO_ABILITY","moves":["EMBER"]}
+  turns: 2
+  move_script: [1, 2]
+  target_script: ["default", "er"]
+  assert: ["pl.type1 in (5,20,21,26) and pl.type2 in (5,20,21,26)"]
+
+- name: "R03 Mirror Move copies the chosen foe and hits it back"
+  rng: "forced_low"
+  player: {"species":"PIDGEOT","level":60,"ability":"NO_ABILITY","moves":["SPLASH","MIRROR_MOVE"]}
+  player2: {"species":"SNORLAX","level":60,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["TACKLE"]}
+  turns: 2
+  move_script: [1, 2]
+  target_script: ["default", "er"]
+  assert: ["er.hp < er.maxhp", "el.hp == el.maxhp"]
+
+- name: "R04 Trace banner swap on the left player pic"
+  # doubles_frames.py: replacing the banner text used to send the restored
+  # pic tiles a few frames before their VRAM bank (wrong tiles flashed).
+  rng: "forced_low"
+  player: {"species":"PORYGON","level":50,"ability":"TRACE","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"MACHOP","level":20,"ability":"GUTS","moves":["SPLASH"]}
+  enemy2: {"species":"VULPIX","level":20,"ability":"FLASH_FIRE","moves":["SPLASH"]}
+  assert: ["pl.ability in (el.ability, er.ability)"]
+
+# Partner abilities, Dragon Darts and Pressure (behaviour checks)
+- name: "R101 Pastel Veil protects its partner from Toxic"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["TOXIC"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["TOXIC"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"PONYTA_GALARIAN","level":50,"ability":"PASTEL_VEIL","moves":["SPLASH"]}
+  target_script: ["el"]
+  target_script2: ["er"]
+  assert: ["el.status==0 and er.status==0"]
+- name: "R102 Armor Tail protects its partner from priority"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["QUICK_ATTACK"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"FARIGIRAF","level":50,"ability":"ARMOR_TAIL","moves":["SPLASH"]}
+  target_script: ["el"]
+  assert: ["el.hp==el.maxhp"]
+- name: "R103 Damp on the foe's partner stops Explosion"
+  rng: "forced_low"
+  player: {"species":"GOLEM","level":50,"ability":"NO_ABILITY","moves":["EXPLOSION"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"QUAGSIRE","level":50,"ability":"DAMP","moves":["SPLASH"]}
+  assert: ["pl.hp==pl.maxhp and el.hp==el.maxhp and er.hp==er.maxhp and pr.hp==pr.maxhp"]
+- name: "R104 Steely Spirit boosts the partner's Steel move"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["IRON_HEAD"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"STEELY_SPIRIT","moves":["IRON_HEAD"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  target_script: ["el"]
+  target_script2: ["er"]
+  assert: ["el.maxhp-el.hp == er.maxhp-er.hp and el.hp < el.maxhp"]
+- name: "R105 Unnerve on the other foe stops a Berry"
+  rng: "forced_low"
+  player: {"species":"MACHAMP","level":60,"ability":"NO_ABILITY","moves":["CROSS_CHOP"]}
+  player2: {"species":"MEWTWO","level":50,"ability":"UNNERVE","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":40,"ability":"NO_ABILITY","moves":["SPLASH"],"item":"GOLD_BERRY"}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  target_script: ["el"]
+  assert: ["el.hp*2 < el.maxhp and el.item != 0"]
+- name: "R106 Bad Dreams hurts both sleeping foes"
+  rng: "forced_low"
+  player: {"species":"HYPNO","level":50,"ability":"BAD_DREAMS","moves":["SPORE"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPORE"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  target_script: ["el"]
+  target_script2: ["er"]
+  assert: ["el.hp < el.maxhp and er.hp < er.maxhp"]
+- name: "R109 Dragon Darts hits each foe once"
+  rng: "forced_low"
+  player: {"species":"DRAGONITE","level":50,"ability":"NO_ABILITY","moves":["DRAGON_DARTS"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  target_script: ["el"]
+  assert: ["el.maxhp-el.hp == 61 and er.maxhp-er.hp == 61"]
+- name: "R110 Dragon Darts goes twice into the unprotected foe"
+  rng: "forced_low"
+  player: {"species":"DRAGONITE","level":50,"ability":"NO_ABILITY","moves":["DRAGON_DARTS"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["PROTECT"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  target_script: ["el"]
+  assert: ["el.hp == el.maxhp and er.maxhp-er.hp == 122"]
+- name: "R111 Dragon Darts skips a Fairy partner"
+  rng: "forced_low"
+  player: {"species":"DRAGONITE","level":50,"ability":"NO_ABILITY","moves":["DRAGON_DARTS"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"CLEFABLE","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  target_script: ["el"]
+  assert: ["er.hp == er.maxhp and el.maxhp-el.hp == 122"]
+- name: "R112 Pressure on both foes charges Dragon Darts twice extra"
+  rng: "forced_low"
+  player: {"species":"DRAGONITE","level":50,"ability":"NO_ABILITY","moves":["DRAGON_DARTS"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"PRESSURE","moves":["PROTECT"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"PRESSURE","moves":["SPLASH"]}
+  target_script: ["el"]
+  assert: ["pl.pp[0] == 7"]
+- name: "R113 Dragon Darts: a dodged first foe sends both darts to the other"
+  rng: "forced_high"
+  player: {"species":"DRAGONITE","level":50,"ability":"NO_ABILITY","moves":["SPLASH","DRAGON_DARTS"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["MINIMIZE"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  turns: 4
+  move_script: [1, 1, 1, 2]
+  target_script: ["default", "default", "default", "el"]
+  assert: ["el.stat_levels[6] >= 4", "el.hp == el.maxhp and er.maxhp-er.hp > 100"]
+- name: "R114 Dragon Darts: a dodged second foe sends the dart back to the first"
+  rng: "forced_high"
+  player: {"species":"DRAGONITE","level":50,"ability":"NO_ABILITY","moves":["SPLASH","DRAGON_DARTS"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["MINIMIZE"]}
+  turns: 4
+  move_script: [1, 1, 1, 2]
+  target_script: ["default", "default", "default", "el"]
+  assert: ["er.stat_levels[6] >= 4", "er.hp == er.maxhp and el.maxhp-el.hp > 100"]
+
+# Entry abilities that look at both foes (Gen V+)
+- name: "R21 Download totals both foes' defenses"
+  rng: "forced_low"
+  # Golem alone has Def > SpDef (raise Sp. Atk); with Blissey the totals
+  # have Def < SpDef (raise Attack).
+  player: {"species":"PORYGON","level":50,"ability":"DOWNLOAD","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"GOLEM","level":50,"ability":"ROCK_HEAD","moves":["SPLASH"]}
+  enemy2: {"species":"BLISSEY","level":50,"ability":"NATURAL_CURE","moves":["SPLASH"]}
+  assert: ["pl.stat_levels[0] == 1 and pl.stat_levels[3] == 0"]
+- name: "R22 Imposter copies the foe directly opposite (right side)"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"DITTO","level":50,"ability":"IMPOSTER","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"THICK_FAT","moves":["SPLASH"]}
+  enemy2: {"species":"GENGAR","level":50,"ability":"LEVITATE","moves":["SPLASH"]}
+  assert: ["pr.type1 == er.type1 and pr.type1 != el.type1"]
+- name: "R23 Trace copies the foe that has a traceable ability"
+  rng: "forced_low"
+  player: {"species":"PORYGON","level":50,"ability":"TRACE","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"AEGISLASH","level":50,"ability":"STANCE_CHANGE","moves":["SPLASH"]}
+  enemy2: {"species":"GYARADOS","level":50,"ability":"INTIMIDATE","moves":["SPLASH"]}
+  assert: ["pl.ability == er.ability"]
+- name: "R24 Forewarn reveals the strongest move of either foe"
+  rng: "forced_low"
+  player: {"species":"JYNX","level":50,"ability":"FOREWARN","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"THICK_FAT","moves":["TACKLE"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"THICK_FAT","moves":["HYPER_BEAM"]}
+  assert: ["wram('wDBScanMove') == er.moves[0]"]
+- name: "R25 Anticipation shudders at the other foe's move"
+  rng: "forced_low"
+  player: {"species":"TOXICROAK","level":50,"ability":"ANTICIPATION","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"THICK_FAT","moves":["TACKLE"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"THICK_FAT","moves":["CONFUSION"]}
+  assert: ["wram('wDBScanBest') == 1"]

@@ -133,6 +133,8 @@ assert wBattleMonLevel - wBattleMon == DB_MON_LEVEL
 assert wBattleMonStatus - wBattleMon == DB_MON_STATUS
 assert wBattleMonHP - wBattleMon == DB_MON_HP
 assert wBattleMonMaxHP - wBattleMon == DB_MON_MAXHP
+assert wBattleMonDefense - wBattleMon == DB_MON_DEFENSE
+assert wBattleMonSpclDef - wBattleMon == DB_MON_SPCLDEF
 assert wBattleMonType1 - wBattleMon == DB_MON_TYPE1
 assert wEnemyMonHP - wEnemyMon == DB_MON_HP
 assert wPlayerProtectCount - wPlayerRolloutCount == 7, "battler count bytes moved"

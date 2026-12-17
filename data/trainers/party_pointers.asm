@@ -111,3 +111,7 @@ TrainerGroups:
 	dba DuelistGroup ; DUELIST
 	dba EngineerGroup ; ENGINEER
 	dba PsychicFGroup ; PSYCHIC_F
+	dba AceDuoGroup ; ACE_DUO
+	dba PokefansGroup ; POKEFANS
+	dba SchoolKidsGroup ; SCHOOL_KIDS
+	dba PicnicPalsGroup ; PICNIC_PALS

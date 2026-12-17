@@ -51,7 +51,10 @@ DB_MIRROR_ENEMY_AREA_F  EQU 1 ; the enemy working area holds a player-side mon
 	const TARGET_RANDOM_FOE   ; 11: a random foe (rampage moves)
 NUM_TARGET_CATEGORIES EQU const_value
 
-; spread damage multiplier: 3/4
+; wDBSpread: both cases use the per-target loop and pay recoil once.
+DB_SPREAD_NORMAL EQU 1 ; one animation and 3/4 damage
+DB_SPREAD_DARTS  EQU 2 ; separate full-power Dragon Darts hits
+DB_SPREAD_DARTS_RETRY EQU 3 ; a missed second dart goes into the first foe
 DB_SPREAD_NUMERATOR EQU 3
 DB_SPREAD_DENOMINATOR EQU 4
 
@@ -64,6 +67,8 @@ DB_MON_LEVEL   EQU 13
 DB_MON_STATUS  EQU 16
 DB_MON_HP      EQU 18
 DB_MON_MAXHP   EQU 20
+DB_MON_DEFENSE EQU 24
+DB_MON_SPCLDEF EQU 30
 DB_MON_TYPE1   EQU 32
 DB_MON_TYPE2   EQU 33
 

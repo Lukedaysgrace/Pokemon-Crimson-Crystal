@@ -1,0 +1,145 @@
+# A spread move is one action even though its script runs for each target.
+- name: Pressure on the second foe adds a PP cost to spread moves
+  player:  {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  player2: {species: PIDGEOT, level: 50, ability: PRESSURE, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: PRESSURE, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl._byte(8) == wram('wPartyMon1PP') == 8"]
+
+- name: Both foes charge Pressure on a spread attack and weather
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [SWIFT]}
+  player2: {species: MEW, level: 50, ability: NO_ABILITY, moves: [RAIN_DANCE]}
+  enemy:   {species: SNORLAX, level: 50, ability: PRESSURE, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: PRESSURE, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl._byte(8) == wram('wPartyMon1PP') == 17", "pr._byte(8) == wram('wPartyMon2PP') == 2"]
+
+- name: Ally Pressure never increases the cost of friendly fire
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  player2: {species: SNORLAX, level: 50, ability: PRESSURE, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: PRESSURE, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: PRESSURE, moves: [SPLASH]}
+  target_script: [pr]
+  rng: forced_low
+  assert: ["pr.hp < pr.maxhp", "pl._byte(8) == wram('wPartyMon1PP') == 34"]
+
+- name: A single foe and a self move do not draw extra Pressure from the other foe
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  player2: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SWORDS_DANCE]}
+  enemy:   {species: SNORLAX, level: 50, ability: PRESSURE, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: PRESSURE, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl._byte(8) == 33", "pr._byte(8) == 29"]
+
+- name: Sleep Talk calling Earthquake hits both foes and the partner with one PP charge
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [EARTHQUAKE, SLEEP_TALK], status_byte: 3, hp: 100}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: [2]
+  rng: forced_low
+  assert: ["el.hp < el.maxhp and er.hp < er.maxhp and pr.hp < pr.maxhp",
+           "pl._byte(8) == 10 and pl._byte(9) == 9"]
+
+- name: Sleep Talk calling Thunderbolt still draws Lightning Rod
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDERBOLT, SLEEP_TALK], status_byte: 3, hp: 100}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: RAICHU, level: 50, ability: LIGHTNING_ROD, moves: [SPLASH]}
+  move_script: [2]
+  rng: forced_low
+  assert: ["el.hp == el.maxhp and er.stat_levels[3] == 1"]
+
+- name: Metronome item does not boost the second target of the same use
+  player:  {species: MEW, level: 50, item: METRONOME_ITEM, ability: NO_ABILITY, moves: [SWIFT]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp == er.hp < er.maxhp"]
+
+- name: Parental Bond does not double each hit of a multi-target move
+  player:  {species: MEW, level: 50, ability: PARENTAL_BOND, moves: [BUBBLE]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.stat_levels[2] == er.stat_levels[2] == -1"]
+
+- name: Spider Web sets a hazard on the foes' side even with an ally in the script
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPIDER_WEB]}
+  player2: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [pr]
+  rng: forced_low
+  assert: ["wram('wEnemySpiderWeb') == 1 and wram('wPlayerSpiderWeb') == 0"]
+
+- name: Dragon Darts hits each foe once and takes Life Orb recoil once
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [DRAGON_DARTS], item: LIFE_ORB}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: STAMINA, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: STAMINA, moves: [SPLASH]}
+  target_script: [er]
+  rng: forced_low
+  assert: ["el.hp == er.hp < er.maxhp", "el.stat_levels[1] == er.stat_levels[1] == 1",
+           "pl._byte(8) == 9 and pl.maxhp - pl.hp == pl.maxhp // 10", "pr.hp == pr.maxhp"]
+
+- name: Dragon Darts fires both shots at the partner of a protected foe
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [DRAGON_DARTS]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [KINGS_SHIELD]}
+  enemy2:  {species: SNORLAX, level: 50, ability: STAMINA, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp == el.maxhp and er.stat_levels[1] == 2"]
+
+- name: Enemy Dragon Darts will not split between a Fairy and its partner
+  player:  {species: CLEFABLE, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, ability: STAMINA, moves: [SPLASH]}
+  enemy:   {species: MEW, level: 50, ability: NO_ABILITY, moves: [DRAGON_DARTS]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl.hp == pl.maxhp and pr.stat_levels[1] == 2"]
+
+- name: Dragon Darts respects the semi-invulnerable turn of Fly
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [DRAGON_DARTS]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: AERODACTYL, level: 50, ability: NO_ABILITY, moves: [FLY]}
+  enemy2:  {species: SNORLAX, level: 50, ability: STAMINA, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp == el.maxhp and er.stat_levels[1] == 2"]
+
+- name: No Guard lets Dragon Darts split against a foe using Fly
+  player:  {species: MEW, level: 50, ability: NO_GUARD, moves: [DRAGON_DARTS]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: AERODACTYL, level: 50, ability: NO_ABILITY, moves: [FLY]}
+  enemy2:  {species: SNORLAX, level: 50, ability: STAMINA, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp < el.maxhp and er.stat_levels[1] == 1"]
+
+- name: A Substitute takes one Dragon Darts hit while the other foe takes the second
+  player:  {species: MEW, level: 30, ability: NO_ABILITY, moves: [DRAGON_DARTS]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: MEW, level: 50, ability: NO_ABILITY, moves: [SUBSTITUTE]}
+  enemy2:  {species: SNORLAX, level: 50, ability: STAMINA, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["0 < el._byte(90) < el.maxhp // 4", "er.stat_levels[1] == 1"]
+
+- name: Magnitude rolls and announces its power once for the whole field
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [MAGNITUDE]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp == er.hp == pr.hp < pr.maxhp", "pl.h.battle.textbox_order.count('MagnitudeText') == 1"]
+
+- name: Perish Song succeeds once even with Soundproof on the first pair
+  player:  {species: MEW, level: 50, ability: SOUNDPROOF, moves: [PERISH_SONG]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: SOUNDPROOF, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl._byte(65) == el._byte(65) == 0", "pr._byte(65) == er._byte(65) == 3",
+           "not textbox_seen('ButItFailedText')",
+           "pl.h.battle.textbox_order.count('BattlePerishSong_Core.HeardSongText') == 1"]

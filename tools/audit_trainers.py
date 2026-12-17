@@ -493,7 +493,7 @@ def validate_parallel_tables(classes, items):
 	path = ROOT / "data/trainers/palettes.asm"
 	palettes = []
 	for line_number, line in enumerate(source_lines(path), 1):
-		match = re.match(r'INCBIN "gfx/trainers/([^/.]+)\.gbcpal"', line)
+		match = re.match(r'INCBIN "gfx/trainers/(?:doubles/)?([^/.]+)\.gbcpal"', line)
 		if match:
 			palettes.append((match.group(1), line_number))
 	if len(palettes) != len(classes):
@@ -501,6 +501,11 @@ def validate_parallel_tables(classes, items):
 	palette_aliases = {
 		"TRAINER_NONE": "CAL",
 		"POKEMON_PROF": "OAK",
+		# duo classes use the gfx/trainers/doubles art names
+		"ACE_DUO": "cooltrainers",
+		"POKEFANS": "pokefans",
+		"SCHOOL_KIDS": "schoolboygirl",
+		"PICNIC_PALS": "lasspicnick",
 		**pic_aliases,
 	}
 	for trainer_class, (palette, line_number) in zip(classes, palettes):
@@ -517,7 +522,7 @@ def validate_stat_exp_matching_policy(classes):
 	groups = (
 		(50, "FALKNER WHITNEY BUGSY MORTY PRYCE JASMINE CHUCK CLAIR SLOT_MANIAC ELDER KIMONO_GIRL "
 		     "PROTON PETREL PETREL_DIRECTOR ARIANA PSYCHIC_F"),
-		(65, "BROCK MISTY LT_SURGE ERIKA JANINE SABRINA BLAINE BLUE COOLTRAINERM COOLTRAINERF DUELIST MYSTICALMAN"),
+		(65, "BROCK MISTY LT_SURGE ERIKA JANINE SABRINA BLAINE BLUE COOLTRAINERM COOLTRAINERF ACE_DUO DUELIST MYSTICALMAN"),
 		(75, "RIVAL1 RIVAL2 CRYSTAL CRYSTAL2 HOSTESS ARCHER KARATE_KING"),
 		(80, "LORELEI KOGA BRUNO KAREN CHAMPION"),
 		(90, "RIVAL3 CRYSTAL3 FALKNER_REMATCH BUGSY_REMATCH WHITNEY_REMATCH MORTY_REMATCH CHUCK_REMATCH "

@@ -538,8 +538,8 @@ DB_RunSendQueue:
 	jr .loop
 
 DB_RunEntry::
-; a = position: its hazards and entry abilities. Abilities that act on each
-; foe (Intimidate) run once per active foe; the rest run once.
+; a = position: its hazards and entry abilities. The ability itself visits
+; each foe when appropriate, including when triggered outside send-out.
 	ld [wDBTmpPos], a
 	call DB_AnyFoeOf
 	ld c, a
@@ -558,40 +558,7 @@ DB_RunEntry::
 	farcall SpikesDamageAndEntryAbilities
 	pop af
 	ld [wDBTmpIndex], a
-	; a second foe for per-foe entry abilities?
-	ld a, [wDBTmpPos]
-	call DB_AnyFoeOf
-	cp DB_NO_POSITION
-	ret z
-	xor 2
-	ld c, a
-	call DB_IsActive
-	ret z
-	ld a, [wDBTmpPos]
-	ld b, a
-	call DB_LoadPair
-	ld hl, wPlayerAbility
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .got
-	ld hl, wEnemyAbility
-.got
-	ld a, [hl]
-	ld hl, DB_PerFoeEntryAbilities
-	ld de, 1
-	call IsInArray
-	ret nc
-	; HP 0 (fainted to hazards) skips it inside the engine as usual
-	ld a, [wDBTmpIndex]
-	push af
-	farcall RunEntryAbilities
-	pop af
-	ld [wDBTmpIndex], a
 	ret
-
-DB_PerFoeEntryAbilities:
-	db INTIMIDATE
-	db -1
 
 ; ---------------------------------------------------------------------------
 ; The turn loop
@@ -736,6 +703,15 @@ DebugDoublesScript::
 	givepoke MEW, 100
 	doublebattle
 	loadtrainer SCHOOLBOY, JACK1
+	startbattle
+	reloadmapafterbattle
+	end
+
+; No doublebattle command: TWINS is in DoubleBattleClasses.
+DebugTwinsScript::
+	givepoke MEWTWO, 100
+	givepoke MEW, 100
+	loadtrainer TWINS, AMYANDMAY1
 	startbattle
 	reloadmapafterbattle
 	end
@@ -1066,6 +1042,9 @@ DB_ComputeKeys:
 .load
 	ld a, [wDBTmpIndex]
 	call DB_LoadNaturalPair
+	; Priority shields and Prankster immunity need the original action,
+	; even if the ability or move changes before this battler acts.
+	farcall CaptureBattleActionContext
 	farcall AbilityCompareMovePriority ; b = player priority, d = enemy priority
 	ld a, [wDBTmpIndex]
 	ld hl, wDBScratch + 4
@@ -1388,7 +1367,7 @@ DB_ExecuteActions:
 
 DB_PursuitIntercept:
 ; a = position about to switch out by choice. As in Gen 4+, each foe that
-; chose Pursuit and hasn't acted yet hits it first, at double power with no
+; chose Pursuit and hasn't acted hits it first, at double power with no
 ; accuracy roll, and its turn is spent. Carry if the switch is off: the
 ; Pokemon fainted or the battle ended.
 	ld [wDBPursuitPos], a
@@ -1431,7 +1410,8 @@ DB_PursuitIntercept:
 	ld a, l
 	cp LOW(PURSUIT)
 	jr nz, .no
-	; aim it at the leaving Pokemon, flagged as switching out
+	; Gen 4+: Pursuit catches any adjacent foe that switches out, whichever
+	; foe was chosen. Aim it at the leaving Pokemon.
 	ld a, [wDBPursuitPos]
 	ld c, a
 	ld a, b
@@ -1490,6 +1470,8 @@ DB_DoMove:
 .has_targets
 	xor a
 	ld [wDBSpreadHit], a
+	ld [wDBSpreadParam], a
+	ld [wDBSpreadAnimated], a
 .target_loop
 	ld a, [wDBSpreadHit]
 	ld hl, wDBTargets
@@ -1502,8 +1484,8 @@ DB_DoMove:
 	ld a, [wDBSpreadHit]
 	and a
 	jr z, .first_target
-	; later targets of a spread move: no second turn check, text, PP or
-	; animation, but a fresh accuracy roll and damage for this target
+	; Later targets share one turn check, text and PP charge, but each
+	; gets a fresh accuracy roll and damage calculation.
 	ld a, 1
 	ld [wSkipCheckTurnOnce], a
 	xor a
@@ -1536,6 +1518,8 @@ DB_DoMove:
 	ld a, [wBattleEnded]
 	and a
 	jr nz, .finish
+	call DB_DartsMissRedirect
+	jp c, .target_loop
 	ld a, [wDBSpreadHit]
 	and a
 	jr nz, .next_target
@@ -1543,6 +1527,14 @@ DB_DoMove:
 	ld a, [wDBMoveBlocked]
 	and a
 	jr nz, .post
+	; Dragon Darts is a sequence of hits. Destiny Bond on the first
+	; target can knock the user out before it fires the second dart.
+	ld a, [wDBSpread]
+	cp DB_SPREAD_DARTS
+	jr nz, .check_charge
+	farcall UserHasFainted
+	jr z, .post
+.check_charge
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
 	and 1 << SUBSTATUS_CHARGED
@@ -1570,8 +1562,45 @@ DB_DoMove:
 	xor a
 	ld [wDBSpread], a
 	ld [wDBSpreadHit], a
+	ld [wDBSpreadParam], a
+	ld [wDBSpreadAnimated], a
 	ld [wDBLifeOrbPending], a
 	jp DB_RunPendingSwitch
+
+DB_DartsMissRedirect:
+; Dragon Darts judges accuracy for both foes at once: if either would be
+; missed, both darts go into the other one. The first dart missed: the
+; second foe takes a normal two-hit move. The second dart missed: it goes
+; into the first foe instead (no new accuracy roll), if that one stands.
+; Carry: run the current target index again.
+	ld a, [wDBSpread]
+	cp DB_SPREAD_DARTS
+	jr nz, .no
+	ld a, [wAttackMissed]
+	and a
+	jr z, .no
+	ld a, [wDBSpreadHit]
+	and a
+	jr nz, .second
+	xor a
+	ld [wDBSpread], a
+.no
+	and a
+	ret
+.second
+	xor a
+	ld hl, wDBTargets
+	call DB_ReadVar
+	ld b, a
+	call DB_GetHPNonzero ; its block is current: it left the working area
+	jr z, .no
+	ld a, 1
+	ld hl, wDBTargets
+	call DB_WriteVar
+	ld a, DB_SPREAD_DARTS_RETRY
+	ld [wDBSpread], a
+	scf
+	ret
 
 DB_SetOrderForTarget:
 ; Singles code asks "did the opponent go first?" (wEnemyGoesFirst against
@@ -1762,6 +1791,23 @@ DB_CounterSource:
 	and a
 	ret
 
+DB_CounterMatchesTarget::
+; An invalid source falls back to ordinary targeting for the failure
+; animation. Never reflect friendly fire or a departed foe's damage there.
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ld a, [wDBMirror]
+	and a
+	ret nz
+	call DB_UserPosition
+	ld hl, wDBCounterSrc
+	call DB_ReadVar
+	ld b, a
+	call DB_TargetPosition
+	cp b
+	ret
+
 DB_NoTarget:
 ; The move had nobody left to hit. As in Gen 5+, a freshly chosen move still
 ; spends its PP; a later turn of a locked or charging move doesn't. Either way
@@ -1946,10 +1992,8 @@ DB_BuildTargets:
 	; a foe: retarget to the other foe if it's gone
 	ld a, b
 	call DB_IsActive
-	jr z, .one_foe
-	ld a, b
-	call DB_Redirect
-	jp .add_one
+	jr nz, .foe_found
+	jr .one_foe
 .chosen_ally
 	ld a, b
 	call DB_IsActive
@@ -1979,8 +2023,7 @@ DB_BuildTargets:
 	call DB_IsActive
 	jr z, .none
 .foe_found
-	ld a, b
-	call DB_Redirect
+	call DB_ResolveFoeTarget
 	jr .add_one
 
 .random_foe
@@ -2024,7 +2067,7 @@ DB_BuildTargets:
 	jr z, .none
 	cp 2
 	jr c, .terminate
-	ld a, 1
+	ld a, DB_SPREAD_NORMAL
 	ld [wDBSpread], a
 	jr .terminate
 
@@ -2068,7 +2111,15 @@ DB_Redirect:
 ; user's ally; the user never draws its own move. A Mold Breaker user is not
 ; redirected, and Neutralizing Gas on the field turns the abilities off.
 	ld [wDBTmpTarget], a
-	; the user's move type
+	; Earlier actions may have changed the weather or the user's ability
+	; since selection. Resolve the move type as it will be used this turn.
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	and a
+	jr z, .keep
+	inc a
+	jr z, .keep
+	farcall UpdateMoveData
 	ld hl, wPlayerMoveStructType
 	ldh a, [hBattleTurn]
 	and a
@@ -2105,6 +2156,22 @@ DB_Redirect:
 	call DB_LiveAbilityAt
 	cp e
 	jr z, .keep
+	; When aiming at an ally, the remaining candidates are both foes.
+	ld a, [wDBTmpUser]
+	ld hl, wDBTmpTarget
+	xor [hl]
+	and 1
+	jr nz, .foe_target
+	ld a, [wDBTmpUser]
+	xor 1
+	call .holder
+	ret c
+	ld a, [wDBTmpUser]
+	xor 3
+	call .holder
+	ret c
+	jr .keep
+.foe_target
 	; the target's partner, then the user's ally
 	ld a, [wDBTmpTarget]
 	xor 2
@@ -2157,7 +2224,7 @@ DB_DoSwitch:
 	; take the result back so the coming unload keeps it
 	ld c, 0
 	call DB_PartySyncArea
-	farcall RunPlayerSwitchOutAbilities
+	call DB_PlayerSwitchOutAbilities
 	ld c, 0
 	call DB_PullHPStatus
 	call DB_StoreLoaded
@@ -2169,6 +2236,14 @@ DB_DoSwitch:
 	ld [wCurPartyMon], a
 	ld a, [wDBTmpPos]
 	jp DB_SendOutPlayer
+
+DB_PlayerSwitchOutAbilities:
+	; The menu's last selection may have been for the other position. Pivots
+	; and forced switches can also reach here without any menu selection.
+	ld a, [wCurBattleMon]
+	ld [wLastPlayerMon], a
+	farcall RunPlayerSwitchOutAbilities
+	ret
 
 ; ---------------------------------------------------------------------------
 ; Switches asked for by moves. The move only records the request (the hooks
@@ -2372,7 +2447,7 @@ DB_RunPendingSwitch:
 	ld a, c
 	and a
 	jr nz, .enemy_out
-	farcall RunPlayerSwitchOutAbilities
+	call DB_PlayerSwitchOutAbilities
 	jr .out_done
 .enemy_out
 	farcall RunEnemySwitchOutAbilities
@@ -3130,7 +3205,17 @@ DB_EndOfTurn:
 	ld hl, .PairRoutines1b
 	call .run_list
 	ret nz
-	; Leech Seed and binding work between the actual source and victim
+	; Keep the singles stage order. Seed can save its source from poison,
+	; and binding ends if its source faints to a status condition.
+	xor a ; seed
+	call DB_SourceResiduals
+	ret nz
+	ld a, BANK(HandleResidualDamageBoth)
+	ld hl, HandleResidualDamageBoth
+	call DB_ForEachPair
+	call .ended
+	ret nz
+	ld a, 1 ; binding
 	call DB_SourceResiduals
 	call .ended
 	ret nz
@@ -3211,7 +3296,6 @@ DB_EndOfTurn:
 	dba RunFaintAbilities
 	dba HandleWishBoth_Core
 	dba HandleStatusCureAbilitiesAndLeftovers
-	dba HandleResidualDamageBoth
 	db 0
 .PairRoutines1c:
 	dba HandleNewEndTurnEffects_Core
@@ -3339,40 +3423,36 @@ DB_ValidateBinds:
 	ret
 
 DB_SourceResiduals:
-; End of turn: Leech Seed drains its victim into whoever holds the seeder's
-; position (nobody there: no drain), and binding hurts its victim while its
-; source stays.
+; a = 0 for Leech Seed, 1 for binding. Load the actual source and victim.
+; The seeder's replacement can receive healing. A binder must still be out.
+	push af
 	call DB_UnloadAll
-	call DB_ValidateBinds
+	pop af
+	and a
+	push af
+	call nz, DB_ValidateBinds
+	pop de ; d = stage
 	xor a
 .loop
 	ld [wDBSrcPos], a
+	push de
 	call DB_StoreLoaded
 	ld a, [wDBSrcPos]
 	call DB_LiveAt
+	pop de
 	jr z, .next
-	; Leech Seed
+	ld a, d
+	and a
+	jr nz, .wrap
+.seed
 	ld a, [wDBSrcPos]
 	ld c, DBB_SUBSTATUS + 3 ; SubStatus4
 	call DB_ReadBlockByte
 	bit SUBSTATUS_LEECH_SEED, a
-	jr z, .wrap
+	jr z, .next
 	ld a, [wDBSrcPos]
 	ld hl, wDBSeedSrc
-	call DB_ReadVar
-	ld c, a
-	call DB_LiveAt
-	jr z, .wrap
-	ld a, [wDBSrcPos]
-	ld b, a
-	ld hl, ResidualLeechSeed
-	ld a, BANK(ResidualLeechSeed)
-	call .run
-	ret nz
-	call DB_StoreLoaded
-	ld a, [wDBSrcPos]
-	call DB_LiveAt
-	jr z, .next
+	jr .source
 .wrap
 	ld a, [wDBSrcPos]
 	ld c, DBB_WRAP_COUNT
@@ -3381,13 +3461,24 @@ DB_SourceResiduals:
 	jr z, .next
 	ld a, [wDBSrcPos]
 	ld hl, wDBWrapSrc
+.source
 	call DB_ReadVar
 	ld c, a
+	call DB_LiveAt
+	jr z, .next
 	ld a, [wDBSrcPos]
 	ld b, a
+	push de
+	ld a, d
+	and a
+	ld hl, ResidualLeechSeed
+	ld a, BANK(ResidualLeechSeed)
+	jr z, .dispatch
 	ld hl, HandleWrap
 	ld a, BANK(HandleWrap)
+.dispatch
 	call .run
+	pop de
 	ret nz
 .next
 	ld a, [wDBSrcPos]
@@ -3635,3 +3726,118 @@ ENDC
 	; the screen stays blank until the redraw is complete (it turns the
 	; palettes back on itself)
 	jp DB_GfxRedrawField
+
+DB_RebuildCalledTargets::
+; Sleep Talk, Metronome and Mirror Move have replaced the move in the
+; working area. Resolve its actual targets before the nested DoMove starts.
+; The outer DB_DoMove will continue with the remaining targets as usual.
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ld a, [wDBSpreadHit]
+	and a
+	ret nz
+	; Mirror Move sends the copied move back at the Pokemon it copied
+	; (Gen 5+). Metronome and Sleep Talk aim at a random foe.
+	farcall GetUserActionMoveContext ; b = the move originally chosen
+	ld a, b
+	ld bc, MIRROR_MOVE
+	farcall_a CompareMove
+	jr nz, .random_foe
+	call DB_TargetPosition
+	ld b, a
+	jr .set_target
+.random_foe
+	call BattleRandom
+	and 2
+	ld b, a
+	ld a, [wDBActing]
+	xor 1
+	xor b
+	ld b, a
+.set_target
+	ld a, [wDBActing]
+	ld hl, wDBTarget
+	call DB_WriteVar
+	call DB_BuildTargets
+	ret c ; the called move needs a target but none is available
+	xor a
+	ld hl, wDBTargets
+	call DB_ReadVar
+	ld c, a
+	ld a, [wDBActing]
+	ld b, a
+	call DB_LoadPair
+	jp DB_SetOrderForTarget ; clears carry
+
+DB_ResolveFoeTarget:
+; b = selected foe. Normally just return the redirected target in a.
+; Dragon Darts splits only when both foes can be hit. An ally selected
+; explicitly never comes through here and keeps the ordinary double hit.
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	and a
+	jr z, .normal
+	cp $ff
+	jr z, .normal
+	push bc
+	ld bc, DRAGON_DARTS
+	farcall_a CompareMove
+	pop bc
+	jr z, .darts
+.normal
+	ld a, b
+	jp DB_Redirect
+.darts
+	ld a, b
+	xor 2
+	call DB_IsActive
+	ld a, b
+	ret z
+	xor 2
+	call .unreachable
+	ld a, b
+	ret nz ; both shots into the original target
+	call .unreachable
+	ld a, b
+	jr nz, .other ; both shots into its partner
+	push bc
+	call DB_BuildTargets.add
+	pop bc
+	ld a, DB_SPREAD_DARTS
+	ld [wDBSpread], a
+.other
+	ld a, b
+	xor 2
+	ret
+
+.unreachable
+	; Check the current types and volatile state, without consuming a
+	; Lock-On, triggering a protective move, or damaging a Substitute.
+	push bc
+	ld c, a
+	ld a, [wDBTmpUser]
+	ld b, a
+	call DB_LoadPair
+	ld a, FAIRY
+	farcall_a OpponentIsType
+	jr z, .blocked
+	ld a, BATTLE_VARS_SUBSTATUS1_OPP
+	call GetBattleVar
+	bit SUBSTATUS_PROTECT, a
+	jr nz, .blocked
+	ld a, BATTLE_VARS_SUBSTATUS5_OPP
+	call GetBattleVar
+	bit SUBSTATUS_LOCK_ON, a
+	jr nz, .reachable
+	farcall SemiInvulnerableMiss_Core ; includes No Guard and Gas
+	pop bc
+	ret
+.blocked
+	pop bc
+	or 1
+	ret
+.reachable
+	pop bc
+	xor a
+	ret

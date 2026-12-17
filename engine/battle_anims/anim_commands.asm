@@ -1291,8 +1291,8 @@ BattleAnimCmd_UpdateActorPic:
 .normal
 	ld de, vTiles0 tile $00
 	ldh a, [hBattleTurn]
-	and a
-	jr z, .player
+	farcall_a DB_AreaHoldsPlayerMon ; an ally can be in the opposite area
+	jr nz, .player
 
 	ld hl, vTiles2 tile $00
 	ld b, 0
@@ -1357,8 +1357,8 @@ GetSubstitutePic: ; used only for BANK(GetSubstitutePic)
 	jr nz, .loop
 
 	ldh a, [hBattleTurn]
-	and a
-	jr z, .player
+	farcall_a DB_AreaHoldsPlayerMon
+	jr nz, .player
 
 	ld hl, MonsterSpriteGFX + 0 tiles
 	ld de, sScratch + (2 * 7 + 5) tiles
@@ -1442,8 +1442,8 @@ GetMinimizePic:
 	jr nz, .loop
 
 	ldh a, [hBattleTurn]
-	and a
-	jr z, .player
+	farcall_a DB_AreaHoldsPlayerMon
+	jr nz, .player
 
 	ld de, sScratch + $1a tiles
 	call CopyMinimizePic
@@ -1571,9 +1571,14 @@ BattleAnimCmd_KeepSprites:
 BattleAnimCmd_F5:
 ; anim_purplepal: tint the poison-move object palette slots purple for the
 ; duration of the current animation. Poison move objects use the gray slot
-; (sludge/acid/smog/etc.) or the green slot (poison powder), so both are
-; recolored. These slots are reset to their defaults at the start of every
-; animation (see RestoreAnimObjPals), so only the calling move is affected.
+; (sludge/acid/smog/etc.) or the green slot (poison powder). In doubles,
+; restore them before the next battler's effects can use the same slots.
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .tint
+	ld hl, wBattleAnimFlags
+	set BATTLEANIM_CUSTOM_PAL_F, [hl]
+.tint
 	ld hl, PoisonPurplePalette
 	ld de, wOBPals1 palette PAL_BATTLE_OB_GRAY
 	call CopyAnimObjPal
@@ -1900,23 +1905,22 @@ BattleAnim_SetBGPals:
 	call CopyPals
 	jr .obj
 .doubles
-	; The doubles HP bar palettes (2, 3) keep red in colour 1 for the red
-	; fill tiles: a colour remap would turn every bar red. Leave them out.
 	ld c, 2
 	call CopyPals ; 0, 1
-	ld bc, 2 palettes
-	add hl, bc
-	push hl
-	ld h, d
-	ld l, e
-	add hl, bc
-	ld d, h
-	ld e, l
-	pop hl
+	; The doubles HP bar palettes (2, 3) are also the HUD panels'. Their
+	; colours 1 and 2 are bar fills (red in colour 1), which a full remap
+	; would swap. Remap only the panel and text colours (0, 3), so the HUDs
+	; darken or fade with the rest of the screen and the bars keep colour.
 	ldh a, [rBGP]
 	ld b, a
+	call .hp_palette ; 2
+	call .hp_palette ; 3
 	ld c, 3
 	call CopyPals ; 4, 5, 6
+	; Doubles draw the whole scene background and the HUD panels in the
+	; text palette, so it follows too (singles keep it for the text box
+	; alone): Crunch, Night Shade and the like darken the entire screen.
+	call .hp_palette ; 7
 .obj
 	ld hl, wOBPals2
 	ld de, wOBPals1
@@ -1928,6 +1932,55 @@ BattleAnim_SetBGPals:
 	ldh [rSVBK], a
 	ld a, $1
 	ldh [hCGBPalUpdate], a
+	ret
+
+.hp_palette
+; de = source palette, hl = destination palette, b = BGP. Colours 0 and 3
+; follow b; colours 1 and 2 stay. Advances de and hl one palette.
+	push bc
+	ld a, b
+	and 3
+	call .src_colour
+	push de
+	inc de
+	inc de
+	ld c, 4
+.mid
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec c
+	jr nz, .mid
+	pop de
+	ld a, b
+	rlca
+	rlca
+	and 3
+	call .src_colour
+	ld a, PALETTE_SIZE
+	add e
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	pop bc
+	ret
+
+.src_colour
+; [hl++] <- colour a of the source palette at de
+	push de
+	add a
+	add e
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	ld a, [de]
+	ld [hli], a
+	inc de
+	ld a, [de]
+	ld [hli], a
+	pop de
 	ret
 
 BattleAnim_SetOBPals:

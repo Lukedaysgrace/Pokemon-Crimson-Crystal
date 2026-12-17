@@ -110,6 +110,7 @@ GetOpponentAbility::
 	ld a, l
 	pop hl
 	jr z, .user_gas
+.check_field
 	; double battles: any other battler's Neutralizing Gas covers the field
 	push af
 	ld a, [wDoubleBattle]
@@ -147,7 +148,7 @@ GetOpponentAbility::
 	jr z, .gas_active
 	ld a, b
 	pop bc
-	ret
+	jr .check_field ; a second Gas holder may still be alive
 .gas_active
 	; Neutralizing Gas suppresses unless the ability can't be suppressed.
 	ld a, b
@@ -334,6 +335,28 @@ ShowEnemyAbilityBannerBrief::
 	call ShowEnemyAbilityActivation
 	jr BannerHoldAndDismiss
 
+ShowOffPairAbilityBanner:
+; a = position of a live holder outside the working pair. Leave the move
+; and both battlers in place while the banner uses the holder's name.
+	ld c, a
+	ldh a, [hBattleTurn]
+	push af
+	ld a, c
+	and 1
+	ldh [hBattleTurn], a
+	ld a, c
+	farcall_a DB_EffectiveAbilityAt
+	ld b, a
+	call BeginAbility
+IF DEF(DEBUG_BATTLE)
+	farcall DebugLogAbilityActivation
+ENDC
+	farcall PerformPositionAbilityGFX
+	call BannerHoldAndDismiss
+	pop af
+	ldh [hBattleTurn], a
+	ret
+
 BeginAbility::
 	ld a, [wInAbility]
 	and a
@@ -457,6 +480,7 @@ RunEntryAbilitiesInner::
 	farcall PrepareSupremeEntry_Core
 	farcall LoadUserRageFistHistory_Core
 	call ReapplyBrokenDisguise
+	call CheckPartnerVeilHeal
 	call OppHasFainted
 	ld hl, BattleEntryAbilities
 	jr z, .got_table
@@ -497,11 +521,18 @@ CheckNeutralizingGasEnded:
 	ret c
 	xor a
 	ld [wNeutralizingGasActive], a
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, ResumeFieldAbilities
 	call OppHasFainted
 	ret z
 	ld hl, NeutralizingGasWoreOffText
 	call StdBattleTextbox
 	call SwitchTurn
+	call ResumeSuppressedAbility
+	jp SwitchTurn
+
+ResumeSuppressedAbility:
 	call EndAbility
 	call RefreshWeatherSuppression
 	call OppHasFainted
@@ -512,10 +543,55 @@ CheckNeutralizingGasEnded:
 	call GetTrueUserAbility
 	call BattleJumptable
 	; Status immunities also return immediately when suppression ends.
-	ld hl, StatusHealAbilities
-	call GetTrueUserAbility
-	call BattleJumptable
-	jp SwitchTurn
+	jp RunStatusHealAbilities
+
+ResumeFieldAbilities:
+; The entrant (or former Gas holder) already runs its own entry logic.
+; Revisit every other living holder, even when the loaded foe fainted.
+	ld hl, NeutralizingGasWoreOffText
+	call StdBattleTextbox
+	farcall DB_StoreLoaded
+	farcall DB_UserPosition
+	ld d, a
+	ld b, 0
+.loop
+	push bc
+	push de
+	ld a, b
+	cp d
+	call nz, .try
+	pop de
+	pop bc
+	inc b
+	ld a, b
+	cp NUM_DB_POSITIONS
+	jr c, .loop
+	ret
+.try
+	call .live
+	ret z
+	ld a, b
+	xor 1
+	ld c, a
+	call .live
+	jr nz, .run
+	ld a, c
+	xor 2
+	ld c, a
+.run
+	ld hl, ResumeSuppressedAbility
+	jp RunWithAbilityPair
+.live
+	push af
+	farcall_a DB_IsActive
+	jr z, .empty
+	pop af
+	farcall_a DB_GetHPNonzero
+	ret
+.empty
+	pop af
+	xor a
+	ret
 
 GasEndedAbilities:
 	dbw TRACE, TraceAbility
@@ -718,6 +794,55 @@ NotificationAbilities:
 	jp StdBattleTextbox
 
 TraceAbility:
+; Doubles (Gen V+): copy a random foe's ability, among those that can be
+; traced. With none, wait as in singles (the loaded foe's search).
+	ld a, [wDoubleBattle]
+	and a
+	jr z, TraceLoadedFoe
+	farcall DB_UserPosition
+	ld b, a
+	and 1
+	xor 1
+	ld c, a ; the left foe
+	call .traceable
+	jr nc, .right_only
+	ld a, c
+	xor 2
+	call .traceable_a
+	jr nc, .run ; only the left one
+	push bc
+	call BattleRandom
+	pop bc
+	and 2
+	xor c
+	ld c, a
+	jr .run
+.right_only
+	ld a, c
+	xor 2
+	ld c, a
+	call .traceable
+	jr nc, TraceLoadedFoe
+.run
+	ld hl, TraceLoadedFoe
+	jp RunWithAbilityPair
+
+.traceable
+; carry if position c holds a live foe with a traceable ability
+	ld a, c
+.traceable_a
+	push bc
+	farcall_a DB_EffectiveAbilityAt
+	pop bc
+	and a
+	ret z ; nc
+	call AbilityCanBeTraced
+	scf
+	ret z
+	and a
+	ret
+
+TraceLoadedFoe:
 	; Start a new search. No Ability ends it; an untraceable ability leaves
 	; it pending until the foe acquires a traceable ability or switches.
 	call GetUserSide
@@ -781,6 +906,22 @@ RunPendingTraceUpdatesBoth:
 ImposterAbility:
 ; Banner briefly, then Transform (wave deform + sprite swap).
 ; BattleCommand_Transform plays the anim itself; skip TransformedText.
+	; Doubles: only the foe directly opposite. With nobody there, Imposter
+	; does not transform.
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .transform
+	farcall DB_UserPosition
+	ld b, a
+	xor 1
+	ld c, a
+	push bc
+	farcall_a DB_IsActive
+	pop bc
+	ret z
+	ld hl, .transform
+	jp RunWithAbilityPair
+.transform
 	; Imposter simply does not activate when the copy is impossible (an
 	; active Illusion, a transformed or semi-invulnerable target, or one
 	; behind a Substitute): no banner and no "But it failed!".
@@ -876,6 +1017,11 @@ PlayPerTurnWeatherAnim::
 	jr PlayWeatherAnimDE
 
 IntimidateAbility:
+	ld hl, .one
+	jp RunForAllFoes
+.one
+	call OppHasFainted
+	ret z
 	; does not work against Inner Focus, Own Tempo, Oblivious, Scrappy
 	call GetOpponentIgnorableAbility
 	ld b, a
@@ -924,6 +1070,11 @@ IntimidateAbility:
 	jp EndAbility
 
 FriskAbility:
+	ld hl, .one
+	jp RunForAllFoes
+.one
+	call OppHasFainted
+	ret z
 	; wEnemyMonItem is in switchable WRAM, unlike wBattleMonItem. Select
 	; its bank explicitly so Frisk is safe in every entry/switch context.
 	ldh a, [rSVBK]
@@ -1057,7 +1208,9 @@ RefreshWeatherSuppression::
 	and a
 	jr z, .singles
 	; double battles: any of the four battlers (not just the loaded pair)
+	push bc ; TransformCopyAbility keeps its pending flag in c
 	farcall DB_FieldCloudNine
+	pop bc
 	ld hl, wBattleWeather
 	res WEATHER_SUPPRESSED_F, [hl]
 	ret nc
@@ -1166,6 +1319,7 @@ AbilityLowerOppStatSelfInflicted:
 RunEnemyStatusHealAbilities::
 	call StackCallOpponentTurn
 RunStatusHealAbilities::
+	call CheckPartnerVeilHeal
 	ld hl, StatusHealAbilities
 	call GetTrueUserAbility
 	jp BattleJumptable
@@ -1265,8 +1419,48 @@ RunHealingItemUpdatesBoth::
 	and a
 	ret
 
-ImmunityAbility:
 PastelVeilAbility:
+	call ImmunityAbility
+	; A newly active veil also cures a poisoned partner already in play.
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ld a, [wDBMirror]
+	and a
+	ret nz ; both allies are already in the status update pair
+	farcall DB_UserPosition
+	xor 2
+	ld b, a
+	farcall_a DB_IsActive
+	ret z
+	ld a, b
+	ld c, DBB_MON + DB_MON_STATUS
+	farcall_a DB_ReadBlockByte
+	bit PSN, a
+	ret z
+	farcall DB_TargetPosition
+	ld c, a
+	ld hl, CheckPartnerVeilHeal
+	jp RunWithAbilityPair
+
+CheckPartnerVeilHeal:
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	bit PSN, a
+	ret z
+	call UserHasFainted
+	ret z
+	call PartnerHasPastelVeil
+	ret nz
+	call ShowOffPairAbilityBanner
+	ld b, 1 << PSN
+	push bc
+	jr HealStatusAbility.cure
+
+ImmunityAbility:
 	ld a, 1 << PSN
 	jr HealStatusAbility
 WaterVeilAbility:
@@ -1290,6 +1484,7 @@ HealStatusAbility:
 	ret z ; not afflicted / wrong status
 	push bc
 	call ShowAbilityBannerBrief
+.cure
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVarAddr
 	xor a
@@ -1402,9 +1597,35 @@ ObliviousAbility:
 ; status pointer in de across the farcall). The carry paths all jump
 ; straight to failure handling, so de is free to clobber there.
 
+PartnerHasPastelVeil:
+; z and a = position when the user's partner protects it from poison.
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .check
+	or 1
+	ret
+.check
+	push bc
+	farcall DB_UserPosition
+	xor 2
+	ld b, a
+	farcall_a DB_EffectiveAbilityAt
+	cp PASTEL_VEIL
+	ld a, b
+	pop bc
+	ret
+
+GetUserPoisonGuard_b::
+; Toxic Orb, Baneful Bunker and entry hazards ignore the attacker's
+; Mold Breaker. Let a partner's veil substitute for the user's own guard.
+	call PartnerHasPastelVeil
+	jp nz, GetTrueUserAbility_b
+	ld b, PASTEL_VEIL
+	ret
+
 AbilityPreventsSleep::
 	ld hl, .abilities
-	jr CheckStatusPrevention
+	jp CheckStatusPrevention
 .abilities
 	db INSOMNIA, VITAL_SPIRIT, LEAF_GUARD, -1
 
@@ -1423,7 +1644,24 @@ AbilityPreventsParalysis::
 
 AbilityPreventsPoison::
 	ld hl, .abilities
-	jr CheckStatusPrevention
+	call CheckStatusPrevention
+	ret c
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	call GetTrueUserAbility
+	cp MOLD_BREAKER
+	ret z ; nc
+	call SwitchTurn
+	call PartnerHasPastelVeil
+	call SwitchTurn
+	jr nz, .allowed
+	call ShowOffPairAbilityBanner
+	scf
+	ret
+.allowed
+	and a
+	ret
 .abilities
 	db IMMUNITY, PASTEL_VEIL, LEAF_GUARD, -1
 
@@ -1611,11 +1849,83 @@ WeatherResidualAbilities:
 
 BadDreamsEndTurnAbility:
 ; Resolve the sleeping victim's knockout before the next holder acts.
+	ld hl, .one
+	jp RunForAllFoes
+.one
+	call OppHasFainted
+	ret z
 	ldh a, [hBattleTurn]
 	push af
 	call BadDreamsAbility
 	call SwitchTurn
 	farcall CheckResidualFaint
+	pop af
+	ldh [hBattleTurn], a
+	ret
+
+RunForAllFoes:
+; Run the ability in hl for each live foe. This also handles activations
+; outside send-out, such as Trace, Skill Swap and the end of Gas.
+	ld a, [wDoubleBattle]
+	and a
+	jp z, _hl_
+	push hl
+	farcall DB_UserPosition
+	ld b, a
+	and 1
+	xor 1
+	ld c, a
+	pop hl
+	push bc
+	push hl
+	call .try
+	pop hl
+	pop bc
+	inc c
+	inc c
+.try
+	push hl
+	ld a, c
+	farcall_a DB_IsActive
+	pop hl
+	ret z
+	; fallthrough
+
+RunWithAbilityPair:
+; Run hl with user b and target c, then restore the actual pair, orientation
+; and targeting scratch. A mirrored Skill Swap can run either ally's ability.
+	ldh a, [hBattleTurn]
+	push af
+	ld a, [wDBTmpUser]
+	push af
+	ld a, [wDBTmpTarget]
+	push af
+	ld a, [wDBLoadedPlayer]
+	ld d, a
+	ld a, [wDBLoadedEnemy]
+	ld e, a
+	ld a, [wDBMirror]
+	bit DB_MIRROR_PLAYER_AREA_F, a
+	jr nz, .reverse
+	ld a, d
+	cp DB_NO_POSITION
+	jr nz, .save
+.reverse
+	ld d, e
+	ld a, [wDBLoadedPlayer]
+	ld e, a
+.save
+	push de
+	push hl
+	farcall DB_LoadPair
+	pop hl
+	call _hl_
+	pop bc
+	farcall DB_LoadPair
+	pop af
+	ld [wDBTmpTarget], a
+	pop af
+	ld [wDBTmpUser], a
 	pop af
 	ldh [hBattleTurn], a
 	ret
@@ -2212,13 +2522,8 @@ AIScoredMoveFails_Core::
 	call CurrentMoveInList
 	ret c
 .priority
-	call GetOpponentIgnorableAbility
-	cp ARMOR_TAIL
-	jr z, .check_priority
-	cp QUEENLY_MAJESTY
-	jr z, .check_priority
-	and a
-	ret
+	call FindPriorityShield
+	ret nc
 .check_priority
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
@@ -2938,8 +3243,22 @@ RunDamageModifiers:
 	ret z
 	ld e, a ; e = category
 	call ApplyHeldItemDamageModifiers
+	; Steely Spirit boosts the partner independently of the user's ability.
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .attacker
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp STEEL
+	jr nz, .attacker
+	farcall DB_UserPosition
+	xor 2
+	farcall_a DB_EffectiveAbilityAt
+	cp STEELY_SPIRIT
+	call z, DamageX1_5
 
 	; ---- attacker's ability ----
+.attacker
 	call GetTrueUserAbility
 	ld d, a
 	cp ANALYTIC
@@ -4234,7 +4553,10 @@ AbilityPreHitTargetBlock::
 	ret c
 	; Since Gen VII, Dark-type opponents are immune to status moves whose
 	; priority was raised by Prankster. This hook only receives moves that
-	; actually target the opposing Pokemon, so self/side moves remain valid.
+	; target another Pokemon. An ally is not an opposing Dark type.
+	ld a, [wDBMirror]
+	and a
+	ret nz ; nc
 	call GetTrueUserAbility
 	cp PRANKSTER
 	jr nz, .not_prankster
@@ -4253,19 +4575,51 @@ AbilityPreHitTargetBlock::
 AbilityPriorityTargetBlock::
 ; Priority shields also block global Perish Song. Keep this check separate
 ; from Prankster's Dark immunity and ordinary foe-targeted status classes.
-	call GetOpponentIgnorableAbility
-	cp ARMOR_TAIL
-	jr z, .priority_block
-	cp QUEENLY_MAJESTY
-	jr nz, .not_blocked
-.priority_block
+	call FindPriorityShield
+	ret nc
 	call AbilityAccuracyMods.armor_tail_blocks
 	ret nc
+	ld a, b
+	cp DB_NO_POSITION
+	jr nz, .partner
 	call ShowEnemyAbilityBannerBrief
 	scf
 	ret
+.partner
+	call ShowOffPairAbilityBanner
+	scf
+	ret
+
+FindPriorityShield:
+; Carry if Armor Tail or Queenly Majesty protects the target. b is the
+; partner's position or DB_NO_POSITION for the target's own shield.
+	ld a, [wDBMirror]
+	and a
+	ret nz ; allies' moves are allowed
+	ld b, DB_NO_POSITION
+	call GetOpponentIgnorableAbility
+	call .shield
+	ret c
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	call GetTrueUserAbility
+	cp MOLD_BREAKER
+	ret z ; nc
+	farcall DB_TargetPosition
+	xor 2
+	ld b, a
+	farcall_a DB_EffectiveAbilityAt
+.shield
+	cp ARMOR_TAIL
+	jr z, .blocked
+	cp QUEENLY_MAJESTY
+	jr z, .blocked
 .not_blocked
 	and a
+	ret
+.blocked
+	scf
 	ret
 
 AbilityPreExecutionTargetBlock::
@@ -5302,6 +5656,8 @@ RunContactAbilitiesHookBody:
 	jr z, .life_orb
 	cp MAGIC_GUARD
 	jr z, .life_orb
+	call FindDampOutsidePair
+	jr c, .life_orb
 	call CheckContactMove
 	jr nc, .life_orb
 	call UserHasFainted
@@ -7155,6 +7511,9 @@ UnnerveCheck_b::
 	and a
 	ld b, FALSE
 	ret nz
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .doubles
 	call GetTrueUserAbility
 	cp UNNERVE
 	ld b, FALSE
@@ -7162,6 +7521,28 @@ UnnerveCheck_b::
 	call UserHasFainted
 	ret z
 	inc b
+	ret
+.doubles
+	; The Berry holder is the target, including in a mirrored pair.
+	; Check both real foes, even if one of their slots is empty.
+	push hl
+	farcall DB_TargetPosition
+	and 1
+	xor 1
+	ld b, a
+	farcall_a DB_EffectiveAbilityAt
+	cp UNNERVE
+	jr z, .blocked
+	ld a, b
+	xor 2
+	farcall_a DB_EffectiveAbilityAt
+	cp UNNERVE
+	ld b, FALSE
+	jr nz, .done
+.blocked
+	ld b, TRUE
+.done
+	pop hl
 	ret
 
 GetOpponentAbility_b::
@@ -7872,7 +8253,7 @@ RunStatDropReaction::
 	ret
 
 AbilityPreventsSelfdestruct::
-; Carry if Damp (on either side) blocks the user's selfdestructing move.
+; Carry if Damp anywhere on the field blocks the user's selfdestructing move.
 ; Sets the missed/failed flags so the rest of the script fizzles.
 	call GetOpponentIgnorableAbility
 	cp DAMP
@@ -7880,8 +8261,12 @@ AbilityPreventsSelfdestruct::
 	call GetTrueUserAbility
 	cp DAMP
 	jr z, .blocked_self
-	and a ; nc
-	ret
+	cp MOLD_BREAKER
+	ret z ; nc
+	call FindDampOutsidePair
+	ret nc
+	call ShowOffPairAbilityBanner
+	jr .fail
 .blocked_opp
 	call ShowEnemyAbilityBannerBrief
 	jr .fail
@@ -7891,6 +8276,35 @@ AbilityPreventsSelfdestruct::
 	ld a, 1
 	ld [wAttackMissed], a
 	ld [wEffectFailed], a
+	ld [wDBMoveBlocked], a ; stop the spread loop before another target
+	scf
+	ret
+
+FindDampOutsidePair:
+; Carry and a = position when a live, unsuppressed bystander has Damp.
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ld b, 0
+.loop
+	ld a, [wDBLoadedPlayer]
+	cp b
+	jr z, .next
+	ld a, [wDBLoadedEnemy]
+	cp b
+	jr z, .next
+	ld a, b
+	farcall_a DB_EffectiveAbilityAt
+	cp DAMP
+	jr z, .found
+.next
+	inc b
+	ld a, b
+	cp NUM_DB_POSITIONS
+	jr c, .loop
+	ret ; nc
+.found
+	ld a, b
 	scf
 	ret
 
@@ -8653,6 +9067,20 @@ DownloadAbility:
 	ld l, a
 	pop af
 	ldh [rSVBK], a
+	; Doubles: compare the totals over both foes (Gen V+).
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .compare
+	push hl
+	push bc
+	farcall DB_OtherFoeDefenses ; bc = Defense, de = Special Defense
+	pop hl
+	add hl, bc
+	ld b, h
+	ld c, l
+	pop hl
+	add hl, de
+.compare
 	; Def < SpDef -> raise Attack, else raise Sp.Atk
 	ld a, b
 	cp h
@@ -8677,6 +9105,11 @@ SupersweetSyrupAbility:
 	call CheckAndMarkSupersweetSyrup
 	ret c
 	call ShowAbilityBannerBrief
+	ld hl, .lower
+	jp RunForAllFoes
+.lower
+	call OppHasFainted
+	ret z
 	xor a
 	ld [wAttackMissed], a
 	ld [wEffectFailed], a
@@ -8757,17 +9190,37 @@ CopyOppMovesToBuffer:
 	ret
 
 ForewarnAbility:
-; Reveals the foe's strongest move (Showdown: highest Forewarn power, ties
-; picked at random). Status moves rank 0 and are never revealed, so a foe
-; with nothing but status moves gives no warning at all.
+; Reveals the strongest move among all foes (Showdown: highest Forewarn
+; power, ties picked at random over every foe's moves). Status moves rank 0
+; and are never revealed, so foes with nothing but status moves give no
+; warning at all.
+	xor a
+	ld [wDBScanBest], a
+	ld [wDBScanMove], a
+	ld [wDBScanTies], a
+	ld hl, ForewarnScanFoe
+	call RunForAllFoes
+	ld a, [wDBScanMove]
+	and a
+	ret z ; no damaging moves: Forewarn stays silent
+	call ShowAbilityBannerBrief
+	ld a, [wDBScanMove]
+	call AbilityBufferMoveName
+	ld hl, ForewarnAlertText
+	jp StdBattleTextbox
+
+ForewarnScanFoe:
+; The loaded foe's moves against the best so far (wDBScan*).
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBuffer1)
 	ldh [rSVBK], a
 	call CopyOppMovesToBuffer
 	ld hl, wBuffer1
-	ld b, 0 ; best power
-	ld c, 0 ; chosen move id
+	ld a, [wDBScanBest]
+	ld b, a ; best power
+	ld a, [wDBScanMove]
+	ld c, a ; chosen move id
 	ld e, NUM_MOVES
 .scan
 	ld a, [hli]
@@ -8790,13 +9243,13 @@ ForewarnAbility:
 	ld b, a
 	ld c, d
 	ld a, 1
-	ld [wBuffer6], a
+	ld [wDBScanTies], a
 	jr .next
 .tie
 	; reservoir pick: the n-th equally strong move replaces the choice 1/n
-	ld a, [wBuffer6]
+	ld a, [wDBScanTies]
 	inc a
-	ld [wBuffer6], a
+	ld [wDBScanTies], a
 	push hl
 	push de
 	push bc
@@ -8811,22 +9264,13 @@ ForewarnAbility:
 	dec e
 	jr nz, .scan
 .scanned
+	ld a, b
+	ld [wDBScanBest], a
 	ld a, c
-	and a
-	jr nz, .got_move
+	ld [wDBScanMove], a
 	pop af
 	ldh [rSVBK], a
-	ret ; no damaging moves: Forewarn stays silent
-.got_move
-	pop af
-	ldh [rSVBK], a
-	push bc
-	call ShowAbilityBannerBrief
-	pop bc
-	ld a, c
-	call AbilityBufferMoveName
-	ld hl, ForewarnAlertText
-	jp StdBattleTextbox
+	ret
 
 ForewarnMovePower:
 ; a = move id. Forewarn uses special rankings for OHKO, counter and
@@ -8876,7 +9320,23 @@ ForewarnMovePower:
 	ret
 
 AnticipationAbility:
-; Shudders if the foe has a super-effective or OHKO move.
+; Shudders (once) if any foe has a super-effective or OHKO move.
+	xor a
+	ld [wDBScanBest], a
+	ld hl, AnticipationScanFoe
+	call RunForAllFoes
+	ld a, [wDBScanBest]
+	and a
+	ret z
+	call ShowAbilityBannerBrief
+	ld hl, AnticipationShudderText
+	jp StdBattleTextbox
+
+AnticipationScanFoe:
+; wDBScanBest = 1 if the loaded foe has a move to shudder at.
+	ld a, [wDBScanBest]
+	and a
+	ret nz
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBuffer1)
@@ -8937,11 +9397,8 @@ AnticipationAbility:
 .shudder
 	pop bc
 	pop hl
-	pop af
-	ldh [rSVBK], a
-	call ShowAbilityBannerBrief
-	ld hl, AnticipationShudderText
-	jp StdBattleTextbox
+	ld a, 1
+	ld [wDBScanBest], a
 .no_shudder
 	pop af
 	ldh [rSVBK], a

@@ -180,12 +180,14 @@ LoadDefaultBattlePalette::
 	jp LoadPalette_White_Col1_Col2_Black
 .db_back
 	ld a, b
-	ld bc, wDBPalDVs
+	ld b, h
+	ld c, l
 	call GetBackpicPalettePointer
 	jp LoadPalette_White_Col1_Col2_Black
 .db_front
 	ld a, b
-	ld bc, wDBPalDVs
+	ld b, h
+	ld c, l
 	call GetFrontpicPalettePointer
 	jp LoadPalette_White_Col1_Col2_Black
 .singles

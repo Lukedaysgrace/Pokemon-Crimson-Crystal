@@ -924,4 +924,15 @@ HOSTESS_TIERS EQU 7
 	const DORIS
 	const LOTUS
 
+; Duo classes: two trainers on one pic (gfx/trainers/doubles). Every trainer
+; of these classes, and of TWINS, fights a double battle
+; (DoubleBattleClasses in data/trainers/double_battles.asm).
+	trainerclass ACE_DUO ; Cooltrainer M + Cooltrainer F
+
+	trainerclass POKEFANS ; Pokefan M + Pokefan F
+
+	trainerclass SCHOOL_KIDS ; Schoolboy + School Girl
+
+	trainerclass PICNIC_PALS ; Lass + Picnicker
+
 NUM_TRAINER_CLASSES EQU __enum__
