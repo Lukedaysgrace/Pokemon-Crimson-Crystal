@@ -12,7 +12,7 @@
 	db 20 ; step cycles to hatch
 	db 5 ; unknown 2
 	INCBIN "gfx/pokemon/wolfan/front.dimensions"
-	abilities_for WOLFAN, SNOW_CLOAK, INNER_FOCUS, SLUSH_RUSH
+	abilities_for WOLFAN, INTIMIDATE, MOXIE, SLUSH_RUSH
 	db 0 ; padding
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
