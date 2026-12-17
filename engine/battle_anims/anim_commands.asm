@@ -217,8 +217,7 @@ BattleAnimClearHud:
 	call BattleAnimDelayFrame
 	call WaitTop
 	call ClearActorHud
-	ld a, $1
-	ldh [hBGMapMode], a
+	call BattleAnimHudCommit
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
@@ -241,12 +240,24 @@ BattleAnimRestoreHuds:
 	pop af
 	ldh [rSVBK], a
 
-	ld a, $1
-	ldh [hBGMapMode], a
+	call BattleAnimHudCommit
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
 	call WaitTop
+	ret
+
+BattleAnimHudCommit:
+; Singles send the cleared or redrawn HUD as tiles only. Double battle HUDs
+; mix both VRAM banks, so tiles and attributes must arrive together.
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .doubles
+	ld a, $1
+	ldh [hBGMapMode], a
+	ret
+.doubles
+	farcall DB_CommitScreen
 	ret
 
 BattleAnimRequestPals:
@@ -474,6 +485,7 @@ BattleAnimCmd_ClearOpponentHUD:
 	ldh a, [hBattleTurn]
 	xor 1
 	farcall_a DB_ClearAreaHUD
+	farcall DB_CommitScreen ; (HUD cells mix VRAM banks: tiles and attributes together)
 	ret
 .singles
 	ldh a, [hBattleTurn]
@@ -1881,8 +1893,31 @@ BattleAnim_SetBGPals:
 	ld de, wBGPals1
 	ldh a, [rBGP]
 	ld b, a
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .doubles
 	ld c, 7
 	call CopyPals
+	jr .obj
+.doubles
+	; The doubles HP bar palettes (2, 3) keep red in colour 1 for the red
+	; fill tiles: a colour remap would turn every bar red. Leave them out.
+	ld c, 2
+	call CopyPals ; 0, 1
+	ld bc, 2 palettes
+	add hl, bc
+	push hl
+	ld h, d
+	ld l, e
+	add hl, bc
+	ld d, h
+	ld e, l
+	pop hl
+	ldh a, [rBGP]
+	ld b, a
+	ld c, 3
+	call CopyPals ; 4, 5, 6
+.obj
 	ld hl, wOBPals2
 	ld de, wOBPals1
 	ldh a, [rBGP]

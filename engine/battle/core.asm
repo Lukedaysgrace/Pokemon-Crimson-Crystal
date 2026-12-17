@@ -5313,6 +5313,7 @@ ret_3e138:
 	ret
 
 BattleMenu:
+	farcall DB_RearmPrompt ; double battles: "What will X do?" again
 	xor a
 	ldh [hBGMapMode], a
 	call LoadTempTileMapToTileMap
@@ -5467,6 +5468,7 @@ BattleMenu_Pack:
 	call _LoadBattleFontsHPBar
 	call GetBattleMonOrTrainerBackpic
 	call GetEnemyMonFrontpic
+	farcall DB_PromptRefresh
 	call ExitMenu
 	call WaitBGMap
 	call FinishBattleAnim
@@ -5569,6 +5571,7 @@ BattleMenuPKMN_Loop:
 	; battle pics' VRAM, so both must be reloaded on the way out.
 	call GetBattleMonBackpic
 	call GetEnemyMonFrontpic
+	farcall DB_PromptRefresh
 	call CloseWindow
 	call LoadTileMapToTempTileMap
 	call GetMemSGBLayout
@@ -5921,6 +5924,7 @@ MoveSelectionScreen:
 	ld c, 14
 .got_dims
 	call Textbox
+	farcall DB_HidePromptForMoves
 
 	hlcoord 6, 17 - NUM_MOVES
 	ld a, [wMoveSelectionMenuType]

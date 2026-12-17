@@ -143,6 +143,8 @@ MobileTextBorder::
 BattleTextbox::
 ; Restore the battle map and its palettes together before printing at hl.
 	push hl
+	xor a ; no tiles-only transfer of the box before the commit (doubles
+	ldh [hBGMapMode], a ; move its top edge and keep bank-1 cells' banks)
 	call SpeechTextbox
 	call MobileTextBorder
 	call UpdateSprites

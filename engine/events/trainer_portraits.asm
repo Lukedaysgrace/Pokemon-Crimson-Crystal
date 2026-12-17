@@ -122,10 +122,27 @@ TrainerPortrait_SetUpTextbox::
 	ld a, b
 	ld [wPortraitTextBank], a
 .no_portrait_text
+	ld a, [wDBScreenActive]
+	and a
+	jr nz, .double_battle
 	call SpeechTextbox
 	call TrainerPortrait_Draw
 	call UpdateSprites
 	call ApplyTilemap
+	pop hl
+	ret
+
+.double_battle
+; As BattleTextbox: the box must become the doubles one (top edge on row 13,
+; row 12 back to the field) and reach VRAM with its attributes in one go,
+; or the cells keep the field's bank-1 attributes.
+	xor a
+	ldh [hBGMapMode], a
+	call SpeechTextbox
+	call UpdateSprites
+	farcall CommitTilemapAndAttrmap
+	ld a, 1
+	ldh [hBGMapMode], a
 	pop hl
 	ret
 

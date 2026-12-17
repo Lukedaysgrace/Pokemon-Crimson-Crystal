@@ -244,7 +244,20 @@ row 13 [------------ text box ------------]
 * Names use a compact 3x6 font, two letters per tile, so ten-letter names fit.
 * HP bars are green/yellow/red per Pokémon, so four bars can show four colours.
 * An arrow marks the Pokémon choosing an action, and the selected target
-  during target selection.
+  during target selection. "What will X do?" sits in the box left of the
+  battle menu; it comes back after the party menu, the bag or a refusal
+  message, and is cleared once that Pokémon has chosen. The move list covers
+  most of that box, so the prompt is blanked while it is open.
+* The battle menu box and battle text boxes use rows 13-17 like the text box
+  (`DB_MenuBoxFixup`, `DB_TextboxFixup`, also for text printed with plain
+  `PrintText`), so row 12 (the pics' bottom row and the right-hand player's
+  HP numbers) stays visible. The move list needs rows 12-17 and covers it
+  while open, as in singles.
+* The weather icon of the battle menu sits right of "What will" in doubles
+  (the move menu keeps its singles spot).
+* HP bar palettes are left out of whole-screen colour flashes (Hail, Flash,
+  Psychic...): their colour 1 is the red fill, so a remap would turn every
+  bar red.
 
 VRAM and palettes:
 
@@ -278,7 +291,25 @@ the same side moves with it.
 
 `tools/battletest/anim_sweep.py` (debug ROM) plays every move's animation for
 all 12 user/target pairs (including ally targets) and checks the screen,
-VRAM pics and palettes are restored afterwards; all 5,436 pass.
+VRAM pics and palettes are restored afterwards; with `--frames` it also checks
+every frame while each animation plays (tiles from the wrong VRAM bank,
+stray tiles, colour changes on a Pokémon not in the move).
+
+VRAM bank rules the screen code keeps:
+
+* Cells that change VRAM bank (a right-hand pic appearing, the prompt, the
+  text box over row 12) only reach the screen with tiles and attributes
+  together (`DB_CommitScreen`); tiles-only transfers are paused meanwhile.
+* The VBlank BG map transfer (`UpdateBGMap`) writes in the bank it needs and
+  then restores the bank the interrupted code had selected, because loading
+  a right-hand pic keeps VRAM bank 1 selected for several frames.
+* A foe's front-pic animation plays from a copy in bank 1 and ends there
+  (`PokeAnim_DeinitFrames`); the send-out code then puts the pic's own slot
+  back in one commit.
+* The attacker's HUD hides during its animation (as in Gen 2); in doubles the
+  hide and the redraw are full commits.
+* Closing the party menu or the bag reloads every pic on the field (the
+  singles code reloads only the two in the working pair) and the prompt.
 
 ## 6. Abilities, items and end of turn
 
@@ -392,5 +423,9 @@ The macros are in `macros/scripts/events.asm` (`doublebattle`, `tagbattle`,
 * `python3 tools/battletest/doubles_script_test.py` starts a New Game and
   runs `doublebattle` and `tagbattle`/`tagwintext` from an overworld script
   (`DebugDoublesScript`/`DebugTagScript`, debug ROM only).
-* `python3 tools/battletest/anim_sweep.py` checks every move animation in
-  every position (section 5).
+* `python3 tools/battletest/anim_sweep.py [--frames]` checks every move
+  animation in every position (section 5).
+* `python3 tools/battletest/doubles_frames.py` replays the doubles tests at
+  normal text speed and checks every frame of the screen: a cell showing a
+  tile from the wrong VRAM bank (tile and attribute out of step), or a font
+  or HUD tile inside a pic.

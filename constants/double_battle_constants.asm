@@ -66,3 +66,7 @@ DB_MON_HP      EQU 18
 DB_MON_MAXHP   EQU 20
 DB_MON_TYPE1   EQU 32
 DB_MON_TYPE2   EQU 33
+
+; "What will X do?" prompt: 14 tiles in VRAM bank 1, in the front pic
+; animation buffer (idle while choosing)
+DB_TILE_PROMPT EQU $40
