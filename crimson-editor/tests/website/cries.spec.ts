@@ -45,15 +45,24 @@ test('clone and static front sprites play their own clips', async ({ page }) => 
   expect(cries[1]).toBe('/Pokemon-Crimson-Crystal/assets/cries/jirachi.wav');
 });
 
-test('Wolfan and Warwolf are linked and play their game cries', async ({ page }) => {
+test('Wolfan and Warwolf are linked and play their animations and game cries', async ({ page }) => {
   const cries = await trackCries(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('pokedex.html');
   await page.getByRole('link', { name: /Wolfan.*Ice/ }).click();
   await expect(page.getByRole('heading', { name: 'Wolfan', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: "Play Wolfan's cry" }).click();
+  const wolfan = page.getByRole('button', { name: "Play Wolfan's animation and cry" });
+  await expect(wolfan).toHaveAttribute('data-anim-frames', '11');
+  await wolfan.click();
+  await expect(wolfan).toHaveAttribute('src', /^data:image\/png/);
   await expect.poll(() => cries).toEqual(['/Pokemon-Crimson-Crystal/assets/cries/wolfan.wav']);
+  await expect(wolfan).toHaveAttribute('src', '../assets/pokemon/wolfan.png');
   await page.getByRole('link', { name: 'Warwolf', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Warwolf', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: "Play Warwolf's animation and cry" }).click();
+  const warwolf = page.getByRole('button', { name: "Play Warwolf's animation and cry" });
+  await expect(warwolf).toHaveAttribute('data-anim-frames', '9');
+  await warwolf.click();
+  await expect(warwolf).toHaveAttribute('src', /^data:image\/png/);
   await expect.poll(() => cries[1]).toBe('/Pokemon-Crimson-Crystal/assets/cries/warwolf.wav');
+  await expect(warwolf).toHaveAttribute('src', '../assets/pokemon/warwolf.png');
 });
