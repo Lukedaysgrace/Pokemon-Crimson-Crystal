@@ -206,7 +206,9 @@ ResetBatonPassStatus:
 	ld a, 1
 	ld [wEnemyFirstImpressionFresh], a
 .new_vars_done
-	xor a
+	ld a, [wDoubleBattle]
+	and a
+	ret nz ; DB_ValidateBinds releases only this passer's victims
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a
 	ret

@@ -1066,10 +1066,14 @@ ToxicSpikesPoison:
 	cp STEEL
 	ret z
 
-	; Poison-preventing abilities protect their owner.
+	; Boots or Immunity already protect the entrant. Check its partner too.
 	ld a, c
 	cp IMMUNITY
 	ret z
+	push hl
+	farcall GetUserPoisonGuard_b
+	pop hl
+	ld a, b
 	cp PASTEL_VEIL
 	ret z
 	cp LEAF_GUARD
@@ -1699,7 +1703,7 @@ SpiderWebEntry:
 	ret z
 	; This is field poison: no Corrosion, Mold Breaker, Safeguard,
 	; Substitute, Shield Dust or Synchronize. Gas still suppresses immunity.
-	farcall GetTrueUserAbility_b
+	farcall GetUserPoisonGuard_b
 	ld a, b
 	cp IMMUNITY
 	ret z

@@ -111,3 +111,7 @@ TrainerPicPointers::
 	dba DuelistPic ; DUELIST
 	dba EngineerPic ; ENGINEER
 	dba PsychicFPic ; PSYCHIC_F
+	dba AceDuoPic ; ACE_DUO
+	dba PokefansPic ; POKEFANS
+	dba SchoolKidsPic ; SCHOOL_KIDS
+	dba PicnicPalsPic ; PICNIC_PALS

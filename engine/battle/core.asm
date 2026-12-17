@@ -3916,8 +3916,15 @@ ResetSharedSwitchState:
 	xor a
 	ld [wLastPlayerCounterMove], a
 	ld [wLastEnemyCounterMove], a
+	; In doubles the loaded foe may be bound by the partner. The entrant
+	; resets its own count and DB_ValidateBinds checks the actual binder.
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .doubles
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a
+.doubles
+	xor a
 	res SUBSTATUS_CANT_RUN, [hl]
 	res SUBSTATUS_LOCK_ON, [hl]
 	ret
@@ -8466,7 +8473,7 @@ DropPlayerSub:
 	and a
 	ld hl, BattleAnimCmd_MinimizeOpp
 	jr nz, GetBattleMonBackpic_DoAnim
-	farcall DB_DropSubPlayerRight ; doubles: a right-hand pic is in VRAM bank 1
+	farcall DB_DropPlayerSub ; doubles: use the actual position's pic slot
 	ret c
 	ld a, [wCurPartySpecies]
 	push af
@@ -8505,7 +8512,7 @@ DropEnemySub:
 	and a
 	ld hl, BattleAnimCmd_MinimizeOpp
 	jr nz, GetEnemyMonFrontpic_DoAnim
-	farcall DB_DropSubEnemyRight
+	farcall DB_DropEnemySub
 	ret c
 
 	ld a, [wCurPartySpecies]

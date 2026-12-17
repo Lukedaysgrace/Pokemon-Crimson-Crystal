@@ -53,6 +53,10 @@ PrepareParentalBond_Core::
 	call ByteFill
 	pop af
 	ldh [rSVBK], a
+	; A move with just one remaining target can still get the second hit.
+	ld a, [wDBSpread]
+	and a
+	ret nz
 	farcall GetTrueUserAbility_b
 	ld a, b
 	cp PARENTAL_BOND
@@ -132,6 +136,10 @@ PrepareParentalBond_Core::
 
 CheckParentalBondSecondHit_Core::
 ; Carry if accuracy was already checked on this move's first hit.
+	; A redirected Dragon Darts dart had its accuracy judged with the first.
+	ld a, [wDBSpread]
+	cp DB_SPREAD_DARTS_RETRY
+	jr z, .yes
 	call ReadParentalBondState
 	cp 2
 	jr z, .yes

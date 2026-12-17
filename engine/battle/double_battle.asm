@@ -74,11 +74,22 @@ DB_ClearPendingExtras::
 	ret
 
 DB_IsTableDoubleTrainer:
-; carry if the trainer about to be fought is listed in DoubleBattleTrainers
+; carry if the trainer about to be fought is of a class in DoubleBattleClasses
+; or is listed in DoubleBattleTrainers
 	ld a, [wOtherTrainerClass]
 	and a
 	ret z ; wild (nc)
 	ld b, a
+	ld hl, DoubleBattleClasses
+.class_loop
+	ld a, [hli]
+	cp -1
+	jr z, .by_id
+	cp b
+	jr nz, .class_loop
+	scf
+	ret
+.by_id
 	ld a, [wOtherTrainerID]
 	ld c, a
 	ld hl, DoubleBattleTrainers
@@ -782,6 +793,103 @@ DB_GetArea:
 ; a = position -> a = 0 if it naturally lives in the player area, 1 if enemy
 	and 1
 	ret
+
+DB_UserPosition::
+; Position in the user's working area, even if the pair is mirrored.
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wDBLoadedPlayer]
+	ret z
+	ld a, [wDBLoadedEnemy]
+	ret
+
+DB_TargetPosition::
+; Position in the opposite working area.
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wDBLoadedEnemy]
+	ret z
+	ld a, [wDBLoadedPlayer]
+	ret
+
+DB_EffectiveAbilityAt::
+; a = position -> a = live ability after field suppression. Preserves bc/de.
+; Read the working copy when present, including during a hit on an ally.
+	cp NUM_DB_POSITIONS
+	jr nc, .none
+	call DB_LiveAbilityAt
+	and a
+	ret z
+	push bc
+	ld b, a
+	farcall_a GetAbilityFlags
+	and ABILFLAG_NO_SUPPRESS
+	jr nz, .active
+	ld a, [wSelfdestructGasTurn]
+	and a
+	jr nz, .suppressed
+	ld c, 0
+.gas
+	ld a, c
+	call DB_LiveAbilityAt
+	cp NEUTRALIZING_GAS
+	jr z, .suppressed
+	inc c
+	ld a, c
+	cp NUM_DB_POSITIONS
+	jr c, .gas
+.active
+	ld a, b
+	pop bc
+	ret
+.suppressed
+	pop bc
+.none
+	xor a
+	ret
+
+DB_OtherFoeDefenses::
+; Download: the target's partner's Defense in bc and Special Defense in de
+; (with stat stages, as the loaded foe's), or 0 and 0 if nobody is there.
+	call DB_TargetPosition
+	xor 2
+	ld h, a
+	call DB_IsActive
+	ld bc, 0
+	ld d, b
+	ld e, c
+	ret z
+	ld a, h
+	call DB_GetHPNonzero
+	ret z
+	ld a, h
+	ld c, DBB_MON + DB_MON_DEFENSE
+	call DB_ReadBlockByte
+	ld d, a
+	ld a, h
+	ld c, DBB_MON + DB_MON_DEFENSE + 1
+	call DB_ReadBlockByte
+	ld e, a
+	push de
+	ld a, h
+	ld c, DBB_MON + DB_MON_SPCLDEF
+	call DB_ReadBlockByte
+	ld d, a
+	ld a, h
+	ld c, DBB_MON + DB_MON_SPCLDEF + 1
+	call DB_ReadBlockByte
+	ld e, a
+	pop bc
+	ret
+
+DB_CopyBannerNick::
+; Copy an off-pair holder's nickname without changing the loaded pair.
+	call DB_GetBlock
+	ld bc, DBB_NICK
+	add hl, bc
+	ld de, wStringBuffer2
+	ld bc, MON_NAME_LENGTH
+	jp DB_CopyFromBank5
 
 ; ---------------------------------------------------------------------------
 ; Transfer one battler between its block and a working area.

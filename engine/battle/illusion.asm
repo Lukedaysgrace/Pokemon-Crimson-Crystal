@@ -408,14 +408,27 @@ IllusionRevealDuringWarp::
 	ldh a, [hBattleTurn]
 	and a
 	ld a, [wCurBattleMon]
-	ld hl, wPartyMonNicknames
 	ld de, wBattleMonNick
-	jr z, .name
+	jr z, .name_area
 	ld a, [wCurOTMon]
-	call IllusionCopyEnemyName
-	jr .graphics
-.name
+	ld de, wEnemyMonNick
+.name_area
+	; The destination is the working area. The source belongs to the
+	; actual side, which differs for a partner hit by its ally.
+	push af
+	ldh a, [hBattleTurn]
+	farcall_a DB_AreaHoldsPlayerMon
+	jr z, .enemy_name
+	pop af
+	ld hl, wPartyMonNicknames
 	call SkipNames
+	jr .copy_name
+.enemy_name
+	pop af
+	push de
+	call IllusionGetEnemyName
+	pop de
+.copy_name
 	ld bc, MON_NAME_LENGTH
 	call CopyBytes
 .graphics
@@ -460,34 +473,50 @@ PrepareIllusionRevealPic::
 	jr nz, .enemy
 	ld a, [wPlayerSubStatus4]
 	bit SUBSTATUS_SUBSTITUTE, a
-	jr nz, .copy_player
+	jr nz, .copy_current
 	ld a, [wPlayerMinimized]
 	and a
-	jr nz, .copy_player
+	jr nz, .copy_current
 	ld a, [wBattleMonSpecies]
 	ld [wCurPartySpecies], a
-	ld hl, wBattleMonDVs
-	predef GetUnownLetter
-	ld hl, vTiles0
-	call IllusionPicDest
-	predef GetMonBackpic
-	jr .done
+	ld a, [wCurBattleMon]
+	jr .load
 .enemy
 	ld a, [wEnemySubStatus4]
 	bit SUBSTATUS_SUBSTITUTE, a
-	jr nz, .copy_enemy
+	jr nz, .copy_current
 	ld a, [wEnemyMinimized]
 	and a
-	jr nz, .copy_enemy
+	jr nz, .copy_current
 	ld a, [wEnemyMonSpecies]
 	ld [wCurPartySpecies], a
-	ld hl, wEnemyMonDVs
+	ld a, [wCurOTMon]
+.load
+	; Use the real party's gender/form flags and the correct pic size.
+	ld c, a
+	ldh a, [hBattleTurn]
+	farcall_a DB_AreaHoldsPlayerMon
+	push af
+	ld hl, wPartyMon1DVs
+	jr nz, .dvs
+	ld hl, wOTPartyMon1DVs
+.dvs
+	ld a, c
+	call GetPartyLocation
 	predef GetUnownLetter
 	ld hl, vTiles0
 	call IllusionPicDest
+	pop af
+	jr z, .front
+	predef GetMonBackpic
+	jr .done
+.front
 	predef GetMonFrontpic
 	jr .done
-.copy_player
+.copy_current
+	ldh a, [hBattleTurn]
+	farcall_a DB_AreaHoldsPlayerMon
+	jr z, .copy_enemy
 	ld de, vTiles2 tile $31
 	ld c, 6 * 6
 	jr .copy
@@ -565,6 +594,12 @@ BattleAnim_IllusionBreak:
 	anim_ret
 
 IllusionCopyEnemyName:
+	call IllusionGetEnemyName
+	ld de, wEnemyMonNick
+	ld bc, MON_NAME_LENGTH
+	jp CopyBytes
+
+IllusionGetEnemyName:
 ; a = OT party slot. Regular NPC trainers have no stored nicknames.
 	ld c, a
 	ld a, [wLinkMode]
@@ -580,12 +615,8 @@ IllusionCopyEnemyName:
 	ld [wNamedObjectIndexBuffer], a
 	call GetPokemonName
 	ld hl, wStringBuffer1
-	jr .copy
+	ret
 .nickname
 	ld hl, wOTPartyMonNicknames
 	ld a, c
-	call SkipNames
-.copy
-	ld de, wEnemyMonNick
-	ld bc, MON_NAME_LENGTH
-	jp CopyBytes
+	jp SkipNames

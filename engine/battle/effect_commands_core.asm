@@ -1,5 +1,79 @@
 ; Effect Commands overflow (Battle Effect Overflow bank) — keeps Effect Commands bank under its limit.
 
+INCLUDE "engine/battle/move_effects/magnitude.asm"
+
+BattlePressureCost_Core::
+; Return the extra PP cost in a. Check each targeted foe once, even for
+; field/side moves whose effect runs just once. Allies never charge PP.
+	push bc
+	push de
+	call .count
+	pop de
+	pop bc
+	ret
+.count
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .single
+	ld a, [wDBMirror]
+	and a
+	jr nz, .none
+	ld a, [wDBSpread]
+	and a
+	jr nz, .both
+	; Dragon Darts aims at both foes even when both darts end up in one.
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	ld bc, DRAGON_DARTS
+	farcall_a CompareMove
+	jr z, .both
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	farcall_a DB_GetMoveTarget
+	cp TARGET_FIELD
+	jr z, .both
+	cp TARGET_FOE_SIDE
+	jr z, .hazard
+	cp TARGET_ALL
+	jr z, .both
+	cp TARGET_ALL_OTHERS
+	jr z, .both
+	cp TARGET_BOTH_FOES
+	jr z, .both
+.single
+	farcall OpponentHasPressure
+	jr nz, .none
+	ld a, 1
+	ret
+.hazard
+	; The two webs are exempt, like PressureExemptEffects in singles.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_STICKY_WEB
+	jr z, .none
+	cp EFFECT_SPIDER_WEB
+	jr z, .none
+.both
+	ldh a, [hBattleTurn]
+	xor 1
+	ld c, a
+	ld b, 0
+	call .check_foe
+	ld a, c
+	xor 2
+	call .check_foe
+	ld a, b
+	ret
+.check_foe
+	farcall_a DB_EffectiveAbilityAt
+	cp PRESSURE
+	ret nz
+	inc b
+	ret
+.none
+	xor a
+	ret
+
 BattleCurl_Core:
 	ld a, BATTLE_VARS_SUBSTATUS2
 	call GetBattleVarAddr
@@ -251,7 +325,7 @@ BanefulBunkerPunish_Core:
 
 .ability_check
 	push hl
-	farcall GetTrueUserAbility_b
+	farcall GetUserPoisonGuard_b
 	pop hl
 	ld a, b
 	cp IMMUNITY
@@ -1789,7 +1863,7 @@ HandleStatusOrbs_Core:
 	cp STEEL
 	ret z
 	; nor can mons whose ability prevents poison
-	farcall GetTrueUserAbility_b
+	farcall GetUserPoisonGuard_b
 	ld a, b
 	cp IMMUNITY
 	ret z

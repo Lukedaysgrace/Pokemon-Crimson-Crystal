@@ -46,11 +46,28 @@ AbilityBannerVRAMBase:
 	ld bc, vTiles2
 	ret
 
+PerformPositionAbilityGFX::
+; b = ability, c = off-pair position. Use its own nickname for the banner.
+	push bc
+	call GetAbilityName
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wStringBuffer2)
+	ldh [rSVBK], a
+	ld a, c
+	farcall_a DB_CopyBannerNick
+	ld hl, wStringBuffer2
+	call GetAbilityGFXPkmnName.copy_nick
+	pop af
+	ldh [rSVBK], a
+	jr PerformAbilityGFX.draw
+
 PerformAbilityGFX::
 ; b = ability constant to display. hBattleTurn = which side.
 	push bc
 	call GetAbilityName ; ability name -> wStringBuffer1
 	call GetAbilityGFXPkmnName ; "<MON>'s" -> wStringBuffer2
+.draw
 	pop bc
 
 	ldh a, [rSVBK]
@@ -444,7 +461,21 @@ PerformAbilityReplacementGFX::
 	ldh [rSVBK], a
 	; Restore this side before resizing, so a shorter replacement leaves no
 	; old border or text behind. The opposite side's panel stays engaged.
+	; Doubles restore only the buffers: send both maps together (the
+	; buffers mirror the engaged panels too), with no tiles-only transfer
+	; in between that would show the scene tiles in the banner's bank.
+	ldh a, [hBGMapMode]
+	push af
+	xor a
+	ldh [hBGMapMode], a
 	call DismissAbilityOverlaySide
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .restored
+	farcall DB_CommitScreen
+.restored
+	pop af
+	ldh [hBGMapMode], a
 	call CalculateAbilityBannerWidth
 	call FillBannerSolid
 	call ApplyAbilityTiles
@@ -498,6 +529,11 @@ GetAbilityGFXPkmnName:
 	jr z, .got_nick
 	ld hl, wEnemyMonNick
 .got_nick
+	call .copy_nick
+	pop af
+	ldh [rSVBK], a
+	ret
+.copy_nick
 	ld de, wStringBuffer2
 	ld c, MON_NAME_LENGTH
 .copy_loop
@@ -514,8 +550,6 @@ GetAbilityGFXPkmnName:
 	inc de
 	ld a, "@"
 	ld [de], a
-	pop af
-	ldh [rSVBK], a
 	ret
 
 RenderBannerChar:
@@ -809,13 +843,15 @@ DismissAbilityOverlays::
 	call DismissAbilityOverlaySide
 	pop af
 	ldh [hBattleTurn], a
-	pop af
-	ldh [hBGMapMode], a
 	; Scene tiles are restored above. Rebuild only the battle BG attribute
 	; map so stale banner attrs do not tint the HUD/sprites; do not run
 	; SCGB_BATTLE_COLORS here, since it also reloads mon palettes from temp
 	; species slots that can be stale during ability/move handoff.
+	; Keep automatic tile transfers off until then: in doubles the restored
+	; tiles and their VRAM banks reach the screen together (DB_CommitScreen).
 	call RestoreBattleAttrMapNoPalettes
+	pop af
+	ldh [hBGMapMode], a
 	pop af
 	ldh [rSVBK], a
 	pop bc

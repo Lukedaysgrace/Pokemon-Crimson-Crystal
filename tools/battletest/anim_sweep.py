@@ -5,7 +5,8 @@ user/target pair, and check the screen is put back afterwards.
 Debug ROM only (DB_DebugAnimSweep in engine/battle/double_battle_turn.asm).
 After each animation the ROM stops at DB_DebugSweepCheck.hook; this script
 compares the tile map, attribute map, BG map in VRAM, the four pic slots'
-tile data and the BG palettes with the state before the first animation.
+tile data and the palettes with the state before the first animation.
+Also check the initial palettes against ROM data so a corrupt baseline fails.
 
     python3 tools/battletest/anim_sweep.py [--from N] [--to N] [--shots DIR]
 
@@ -45,10 +46,36 @@ def snapshot(h):
         "bgmap0": bytes(pb.memory[0, 0x9800 + r * 32 + c] for r in range(18) for c in range(20)),
         "bgmap1": bytes(pb.memory[1, 0x9800 + r * 32 + c] for r in range(18) for c in range(20)),
         "pals": bytes(m.read_bytes("wBGPals2", 64)),
+        # The first two object palettes follow the current working pair.
+        "effects": m.read_bytes("wOBPals2", 6 * 8, 2 * 8),
     }
     for name, bank, start, count in PIC_SLOTS:
         snap[name] = bytes(pb.memory[bank, start + i] for i in range(count * 16))
     return snap
+
+
+def initial_palette_problems(h, snap):
+    def rom(name, count, offset=0):
+        bank, addr = h.sym[name]
+        return bytes(h.pb.memory[bank, addr + offset + i] for i in range(count))
+
+    out = []
+    if snap["effects"] != rom("BattleObjectPals", 48):
+        out.append("incorrect animation object palettes")
+    if snap["pals"][7 * 8:] != rom("PartyMenuBGPalette", 8):
+        out.append("incorrect text palette")
+    if snap["pals"][4 * 8 + 2:4 * 8 + 6] != rom("ExpBarPalette", 4):
+        out.append("incorrect HP label palette")
+    for pos, key, party in (("P-L", "player", "wPartyMon1Unused"),
+                            ("P-R", "player2", "wPartyMon2Unused"),
+                            ("E-L", "enemy", "wOTPartyMon1Unused"),
+                            ("E-R", "enemy2", "wOTPartyMon2Unused")):
+        species = h.con.species[REQUEST[key]["species"]]
+        shiny = h.battle.mem.read(party) >> 7
+        start = PAL_OF[pos] * 8 + 2
+        if snap["pals"][start:start + 4] != rom("PokemonPalettes", 4, species * 8 + shiny * 4):
+            out.append(f"incorrect {pos} palette")
+    return out
 
 
 def diff(base, now):
@@ -61,6 +88,8 @@ def diff(base, now):
     pals = [p for p in range(8) if base["pals"][p * 8:p * 8 + 8] != now["pals"][p * 8:p * 8 + 8]]
     if pals:
         out.append(f"BG palettes {pals}")
+    if base["effects"] != now["effects"]:
+        out.append("animation object palettes")
     for name, *_ in PIC_SLOTS:
         if base[name] != now[name]:
             tiles = sorted({i // 16 for i in range(len(base[name])) if base[name][i] != now[name][i]})
@@ -87,7 +116,7 @@ def read_map(pb):
     return tiles, attrs
 
 
-def frame_problems(base_tiles, base_attrs, tiles, attrs, pals, base_pals, combo):
+def frame_problems(base_tiles, base_attrs, tiles, attrs, pals, base_pals, combo, oam):
     """Cells of the field (rows 0-12) that are neither as before, blank, nor
     a tile of that cell's own pic; and palettes of Pokemon not in the move
     changing on their own."""
@@ -106,6 +135,8 @@ def frame_problems(base_tiles, base_attrs, tiles, attrs, pals, base_pals, combo)
             if px <= x < px + w and py <= y < py + h:
                 # a pic tile of this slot (possibly moved within it)
                 own = bank == pbank and first <= t < first + w * h
+                if own and a & 7 != PAL_OF[pos]:
+                    out.append(f"wrong {pos} palette at ({x},{y})")
         if own:
             continue
         if bank == 1 and not bank1_ok(t):
@@ -119,6 +150,20 @@ def frame_problems(base_tiles, base_attrs, tiles, attrs, pals, base_pals, combo)
     others = {p for p in changed if p in (0, 1, 5, 6) and p not in involved}
     if others and not (changed & involved):
         out.append(f"palette {sorted(others)} changed without the user/target's")
+    # The head/feet sprites lifted from a picture are the only objects
+    # assigned the battler palettes. They can outlive their spawning effect.
+    for i in range(0, len(oam), 4):
+        y, x, tile, attr = oam[i:i + 4]
+        pal = attr & 7
+        if not x or not y or pal > 1 or not 0x66 <= tile < 0x80:
+            continue
+        if user[0] == target[0]:
+            out.append("lifted opposite-side sprite for ally target")
+            break
+        pos = user if user[0] == ("P" if pal else "E") else target
+        if (attr >> 3) & 1 != PIC_RECTS[pos][5]:
+            out.append(f"wrong VRAM bank for {pos} head/feet sprite")
+            break
     return out
 
 
@@ -163,6 +208,7 @@ def main():
         combo = m.read("wDBSweepCombo")
         if combo == 0xFF:
             state["base"] = snapshot(h)
+            state["initial"] = initial_palette_problems(h, state["base"])
             return
         if combo == 0xFE:
             state["done"] = True
@@ -189,6 +235,7 @@ def main():
         if state["base"] is None:
             return
         playing["on"] = True
+        playing["pal_prev"] = set()
         playing["combo"] = (len(state["results"])) % len(COMBOS)
         tiles, attrs = read_map(h.pb)
         playing["base"] = (tiles, attrs, bytes(m.read_bytes("wBGPals2", 64)))
@@ -199,16 +246,16 @@ def main():
 
     hung = None
     while not state["done"]:
-        h.pb.button("a", 2)
-        if args.frames and playing["on"]:
-            for _ in range(8):
-                h.pb.tick(1, False)
-                if not playing["on"]:
-                    break
+        if not args.frames or h.pb.frame_count % 8 == 0:
+            h.pb.button("a", 2)
+        if args.frames:
+            h.pb.tick(1, False)
+            if playing["on"]:
                 tiles, attrs = read_map(h.pb)
                 pals = bytes(m.read_bytes("wBGPals2", 64))
                 bt, ba, bp = playing["base"]
-                probs = frame_problems(bt, ba, tiles, attrs, pals, bp, playing["combo"])
+                probs = frame_problems(bt, ba, tiles, attrs, pals, bp, playing["combo"],
+                                       h.pb.memory[0xFE00:0xFEA0])
                 # The palette buffer can be caught mid-copy; hardware only
                 # takes it once complete, so a palette finding must hold for
                 # two frames in a row.
@@ -222,7 +269,7 @@ def main():
                     frame_bad.setdefault(key, set()).update(probs[:3])
         else:
             h.tick(8)
-        state["since"] += 8
+        state["since"] += 1 if args.frames else 8
         if state["since"] > 60 * 60 * (3 if state["base"] is None else 1):  # a minute of game time without a checkpoint
             move = m.read("wDBSweepMove") | (m.read("wDBSweepMove", 1) << 8)
             hung = (move, con.moves_by_index.get(move, f"MOVE_{move}"))
@@ -237,12 +284,14 @@ def main():
     bad = [r for r in state["results"] if r[3]]
     with open(args.report, "w") as f:
         f.write(f"{state['count']} animations played, {len(bad)} left a difference\n")
+        for problem in state.get("initial", []):
+            f.write(f"Before first animation: {problem}\n")
         if hung:
             f.write(f"HUNG/CRASHED at {hung}\n")
         for move, name, combo, d, frames in bad:
             f.write(f"{move:3} {name:16} {combo}: {'; '.join(d)}\n")
     print(open(args.report).read()[:3000])
-    sys.exit(1 if bad or hung else 0)
+    sys.exit(1 if bad or hung or state.get("initial") else 0)
 
 
 if __name__ == "__main__":

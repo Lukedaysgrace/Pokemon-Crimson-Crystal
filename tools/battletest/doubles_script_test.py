@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the double battle script commands from a real overworld script.
 
-Debug ROM: starts a New Game, then queues DebugDoublesScript or
+Debug ROM: starts a New Game, then queues DebugDoublesScript, DebugTwinsScript or
 DebugTagScript (engine/battle/double_battle_turn.asm) as a map re-entry
 script, the way the overworld runs scripts, and plays the battle by
 pressing A. Checks that the battle was a double (and a tag battle with the
@@ -75,6 +75,11 @@ def main():
     r = run("DebugDoublesScript", args.shots)
     good = r["double"] and not r["tag"] and r["ended"] and r["map"] == (24, 7)
     print(("ok  " if good else "FAIL"), "doublebattle from a map script:",
+          {k: r[k] for k in ("double", "tag", "ended", "map")})
+    ok &= good
+    r = run("DebugTwinsScript", args.shots)
+    good = r["double"] and not r["tag"] and r["ended"] and r["map"] == (24, 7)
+    print(("ok  " if good else "FAIL"), "TWINS trainer battles in doubles by class:",
           {k: r[k] for k in ("double", "tag", "ended", "map")})
     ok &= good
     r = run("DebugTagScript", args.shots)

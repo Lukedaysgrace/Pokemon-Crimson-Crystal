@@ -9585,3 +9585,23 @@ PsychicFGroup:
 	db -1 ; end
 
 	end_list_items
+
+
+SECTION "Duo Class Trainer Parties", ROMX
+
+; Duo classes (ACE_DUO, POKEFANS, SCHOOL_KIDS, PICNIC_PALS) always fight a
+; double battle: list the pair's Pokemon here, lead two first (each party
+; needs at least two). Add `const NAME` under the class in
+; constants/trainer_constants.asm for each trainer.
+
+AceDuoGroup:
+	end_list_items
+
+PokefansGroup:
+	end_list_items
+
+SchoolKidsGroup:
+	end_list_items
+
+PicnicPalsGroup:
+	end_list_items

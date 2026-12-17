@@ -77,6 +77,9 @@ LoadCounterHit_Core::
 ; wCurDamage. b=0 means no qualifying hit occurred during this round.
 	push hl
 	push de
+	farcall DB_CounterMatchesTarget
+	ld b, 0
+	jr nz, .done
 	ld hl, wPlayerCounterHit
 	ldh a, [hBattleTurn]
 	and a
@@ -100,6 +103,7 @@ LoadCounterHit_Core::
 	ld [wCurDamage], a
 	ld a, e
 	ld [wCurDamage + 1], a
+.done
 	pop de
 	pop hl
 	ret

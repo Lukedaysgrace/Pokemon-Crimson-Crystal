@@ -1518,6 +1518,19 @@ EngineerPic: INCBIN "gfx/trainers/engineer.2bpp.lz"
 SECTION "Psychic F Trainer Pic", ROMX
 PsychicFPic: INCBIN "gfx/trainers/psychic_f.2bpp.lz"
 
+; Duo classes (double battles)
+SECTION "Ace Duo Trainer Pic", ROMX
+AceDuoPic: INCBIN "gfx/trainers/doubles/cooltrainers.2bpp.lz"
+
+SECTION "Pokefans Trainer Pic", ROMX
+PokefansPic: INCBIN "gfx/trainers/doubles/pokefans.2bpp.lz"
+
+SECTION "School Kids Trainer Pic", ROMX
+SchoolKidsPic: INCBIN "gfx/trainers/doubles/schoolboygirl.2bpp.lz"
+
+SECTION "Picnic Pals Trainer Pic", ROMX
+PicnicPalsPic: INCBIN "gfx/trainers/doubles/lasspicnick.2bpp.lz"
+
 SECTION "Jirachi Pics", ROMX
 
 JirachiFrontpic: INCBIN "gfx/pokemon/jirachi/front.animated.2bpp.lz"

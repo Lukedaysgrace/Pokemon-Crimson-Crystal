@@ -865,10 +865,15 @@ DB_AIHitsAlly:
 	ld a, MOVE_TYPE
 	call GetMoveAttribute
 	ld b, a
-	; absorbing / immune abilities
+	; Gas can suppress the partner's immunity, and a Mold Breaker user
+	; bypasses it even on a friendly hit. Type immunities still apply.
+	ld a, [wDBLoadedEnemy]
+	call DB_EffectiveAbilityAt
+	cp MOLD_BREAKER
+	jr z, .types
 	ld a, [wDBGfxTmp + 3]
-	ld c, DBB_ABILITY
-	call DB_ReadBlockByte
+	call DB_EffectiveAbilityAt
+	ld c, a
 	ld hl, DB_AIAllyImmunities
 .ability
 	ld a, [hli]
@@ -877,11 +882,7 @@ DB_AIHitsAlly:
 	ld d, a ; ability
 	ld a, [hli] ; type it absorbs
 	ld e, a
-	push hl
-	ld a, [wDBGfxTmp + 3]
-	ld c, DBB_ABILITY
-	call DB_ReadBlockByte
-	pop hl
+	ld a, c
 	cp d
 	jr nz, .ability
 	ld a, e

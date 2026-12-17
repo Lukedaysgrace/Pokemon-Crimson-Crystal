@@ -60,11 +60,46 @@ BattlePerishSong_Core::
 	ld a, c
 	and a
 	jr z, .failed
+	; Each working pair still gets its own Soundproof checks. Announce
+	; success once, and never report failure for a later immune target.
+	ld a, [wDBSpread]
+	and a
+	jr z, .announce
+	ld hl, wDBSpreadParam
+	ld a, [hl]
+	and a
+	ret nz
+	inc [hl]
+.announce
 	callfar AnimateCurrentMove
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .single
+	ld hl, .HeardSongText
+	jp BattleTextbox
+.single
 	ld hl, StartPerishText
 	jp StdBattleTextbox
 
 .failed
+	ld a, [wDBSpread]
+	and a
+	jr z, .report_failure
+	ld a, [wDBSpreadParam]
+	and a
+	ret nz
+	ld a, [wDBSpreadHit]
+	inc a
+	ld hl, wDBNumTargets
+	cp [hl]
+	ret nz ; later pairs may still be affected
+.report_failure
 	callfar AnimateFailedMove
 	farcall PrintButItFailed
 	ret
+
+.HeardSongText:
+	text "All who heard it"
+	line "will faint in"
+	cont "3 turns!"
+	prompt

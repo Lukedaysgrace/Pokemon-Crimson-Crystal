@@ -109,3 +109,7 @@ TrainerClassNames::
 	db "DUELIST@"
 	db "ENGINEER@"
 	db "PSYCHIC♀@"
+	db "ACE DUO@"
+	db "#FANS@"
+	db "SCHOOL KIDS@"
+	db "PICNIC PALS@"
