@@ -98,6 +98,8 @@ DBBattlerVars:
 	dbvar ACTION_MOVE,      wPlayerActionMove,       wEnemyActionMove,       1
 	dbvar ACTION_ABILITY,   wPlayerActionAbility,    wEnemyActionAbility,    1
 	dbvar COUNTER_HIT,      wPlayerCounterHit,       wEnemyCounterHit,       3
+	; each Supreme Overlord holder keeps the faint count from its own entry
+	dbvar SUPREME_FALLEN,   wPlayerSupremeFallen,    wEnemySupremeFallen,    1
 	; one side only
 	dbvarp USED_MOVES,      wPlayerUsedMoves,        NUM_MOVES
 	dbvare MON_EXTRA,       wEnemyMonBaseStats,      8
@@ -169,7 +171,6 @@ DBSideVars:
 	dbside wPlayerSyrupUsedFlags,   wEnemySyrupUsedFlags,   1
 	dbside wPlayerFaintCount,       wEnemyFaintCount,       1
 	dbside wPlayerFaintCounted,     wEnemyFaintCounted,     1
-	dbside wPlayerSupremeFallen,    wEnemySupremeFallen,    1
 	dbside wPlayerRageFistHistory,  wEnemyRageFistHistory,  PARTY_LENGTH
 	db -1 ; end
 

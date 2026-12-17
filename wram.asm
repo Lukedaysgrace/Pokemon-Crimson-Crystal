@@ -875,6 +875,29 @@ wDBPromptArm::  db ; text box redraws that still get the "What will X do?" promp
 wDBMoveInfoPal:: db ; palette the move info box icons use (doubles: the yellow HP one)
 wDBGfxPos::     db ; screen layer scratch
 wDBGfxTmp::     ds 4
+; Read and written with any WRAMX bank selected (the battle runs in bank 1,
+; where the bank-5 addresses are party and Pokedex data), so kept in WRAM0.
+wDBSelecting::   db ; position whose action is being chosen (cursor arrow)
+wDBCursorPos::   db ; target-select cursor position
+wDBNumTargets::  db ; length of wDBTargets for the resolving action
+wDBTargetCat::   db ; target select: the move's target category
+wDBAIBestScore:: db ; DB_AIChooseTarget
+wDBAIBestPos::   db
+wDBAIWorstOK::   db ; DB_AIAdjustForDoubles: worst score worth switching to
+wDBAIAltScore::  db ; best alternative so far
+wDBAIAltSlot::   db ; its slot
+wDBStatusBuf::   ds 2 ; HUD status condition for PlaceNonFaintStatus
+wDBFaintScanHits:: db ; DB_CheckAllFaints: a battler fainted this scan
+wDBLifeOrbPending:: db ; a spread move dealt damage: Life Orb recoil after its last target
+wDBTrapUser::    db ; DB_Check*Trapped: the battler leaving, its foe before,
+wDBTrapFoe::     db ; and the foe being checked
+wDBTrapCheck::   db
+wDBAITrapped::   db ; DB_AISwitchOrItem: a player battler traps this enemy battler
+wDBFullMenu::    db ; the party menu or bag is up (not the battle field)
+wDBSourcePass::  db ; Leech Seed / binding / Future Sight: run by the doubles pass
+wDBSrcPos::      db ; DB_SourceResiduals
+wDBRenderDest::  dw ; DB_RenderNarrow's destination, for its far half
+wDBPursuitPos::  db ; DB_PursuitIntercept: the position switching out
 wBattleEnd::
 
 NEXTU ; c608
@@ -3861,6 +3884,10 @@ wDBTagTrainerClass:: db
 wDBTagWinText:: dw ; the partner's defeat line (script text), 0 = none
 wDBTagWinTextBank:: db
 wDBTagTrainerID:: db
+; the trainer AI state not in use: the partner's two items and AI flags while
+; the first trainer decides, and the first trainer's while the partner does
+; (DB_TagAIOwner swaps them with wEnemyTrainerItem1/2, wEnemyTrainerAIFlags)
+wDBTagAIState:: ds 4
 ; Wild double battles: the second wild Pokemon (species 0 = none).
 
 ; Saved state of each battler position not currently in a working area.
@@ -3869,6 +3896,7 @@ wDBBattlersEnd::
 
 ; Side state of the side that is not mirrored, stashed while a pair is mirrored.
 wDBSideStash:: ds DB_SIDE_STATE_SIZE
+wDBSideOrig::  ds DB_SIDE_STATE_SIZE ; the copied side state when a mirror began
 
 ; Per-position turn data (index = position 0-3).
 wDBActive::      ds 4 ; nonzero: a battler occupies this position
@@ -3880,13 +3908,16 @@ wDBTarget::      ds 4 ; chosen target position ($ff = none / automatic)
 wDBQuickRoll::   ds 4 ; Quick Claw / Custap / Quick Draw outcome this turn
 wDBOrder::       ds 4 ; positions in action order, $ff = no action
 wDBFaintedThisTurn:: ds 4 ; nonzero: fainted this turn, awaiting replacement
+wDBActed::       ds 4 ; nonzero: has acted this turn (move, switch, item, or its turn passed)
+wDBCounterSrc::  ds 4 ; who last hit this position directly this turn ($ff = nobody)
+wDBSeedSrc::     ds 4 ; position that Leech Seeded this battler ($ff = none)
+wDBWrapSrc::     ds 4 ; position whose binding move holds this battler
+wDBWrapSrcIdx::  ds 4 ; ... and that battler's party index (it must still be there)
+wDBFutureTarget:: ds 4 ; per user: the position its Future Sight will strike
 wDBParticipants:: ds 2 ; per enemy position (index side-1 pair): party bits that faced it
 wDBParticipantsAll:: ds 2 ; ... including fainted (wBattleParticipantsIncludingFainted)
 wDBHPPalPrev::   ds 4 ; last HP palette drawn per HUD (redraw attrs on change)
 wDBTargets::     ds 4 ; targets list for the resolving action, $ff-terminated
-wDBNumTargets::  db
-wDBSelecting::   db ; position whose action is being chosen (cursor arrow)
-wDBCursorPos::   db ; target-select cursor position
 wDBSendQueue::   ds 5 ; positions that entered this turn, $ff-terminated
 wDBLevels::      ds 4 ; party levels of player battlers before EXP
 wDBRow12Tiles::  ds SCREEN_WIDTH ; field row 12 under the doubles text box frame

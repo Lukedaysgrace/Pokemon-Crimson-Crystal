@@ -4098,16 +4098,9 @@ Defrost:
 	xor a
 	ld [hl], a
 
-	ldh a, [hBattleTurn]
-	and a
-	ld a, [wCurOTMon]
-	ld hl, wOTPartyMon1Status
-	jr z, .ok
-	ld hl, wPartyMon1Status
-	ld a, [wCurBattleMon]
-.ok
-
-	call GetPartyLocation
+	; the target's party struct (double battles: whichever party owns it)
+	ld a, MON_STATUS
+	call OpponentPartyAttr
 	xor a
 	ld [hl], a
 	call UpdateOpponentInParty
@@ -4547,9 +4540,7 @@ BattleCommand_StatDown::
 	call CheckSubstituteOpp
 	jp nz, StatDownSkipProtect.Failed
 .ability_mist
-	ld a, BATTLE_VARS_SUBSTATUS4_OPP
-	call GetBattleVar
-	bit SUBSTATUS_MIST, a
+	farcall OppMistSide ; (double battles: or its partner's Mist)
 	jp nz, StatDownSkipProtect.Mist
 	farcall AbilityProtectsStatDrop
 	jp c, StatDownSkipProtect.Failed
@@ -4742,9 +4733,7 @@ CheckMist:
 	ld a, b
 	cp INFILTRATOR
 	ret z
-	ld a, BATTLE_VARS_SUBSTATUS4_OPP
-	call GetBattleVar
-	bit SUBSTATUS_MIST, a
+	farcall OppMistSide ; (double battles: or its partner's Mist)
 	ret
 
 ; The stat message implementations (and the generic stat up/down animation

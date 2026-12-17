@@ -51,6 +51,7 @@ BattleCommand_FutureSight:
 	jr nz, .failed
 	ld a, 4
 	ld [hl], a
+	farcall DB_NoteFutureTarget ; doubles: it strikes this position
 	call BattleCommand_LowerSub
 	call BattleCommand_MoveDelay
 	ld hl, ForesawAttackText

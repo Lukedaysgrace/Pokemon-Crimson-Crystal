@@ -144,6 +144,10 @@ DB_InitBattlers:
 	ld bc, NUM_DB_POSITIONS
 	ld a, DB_NO_POSITION
 	call ByteFill
+	ld hl, wDBSeedSrc
+	ld bc, wDBFutureTarget + NUM_DB_POSITIONS - wDBSeedSrc
+	ld a, DB_NO_POSITION
+	call ByteFill
 	pop af
 	ldh [rSVBK], a
 	ld a, DB_NO_POSITION
@@ -542,6 +546,13 @@ DB_RunEntry::
 	ld a, [wDBTmpPos]
 	ld b, a
 	call DB_LoadPair
+	; a player entrant holding Amulet Coin arms the prize bonus (as singles'
+	; send-out does)
+	ld a, [wDBTmpPos]
+	and 1
+	jr nz, .not_player
+	farcall CheckAmuletCoin_Core
+.not_player
 	ld a, [wDBTmpIndex]
 	push af
 	farcall SpikesDamageAndEntryAbilities
@@ -804,9 +815,16 @@ DB_StartOfTurn:
 	ld [wForcedSwitch], a
 	; per-battler resets, done in the blocks
 	call DB_UnloadAll
+	call DB_ValidateBinds
 	xor a
 .reset
 	ld [wDBTmpIndex], a
+	ld b, 0
+	ld hl, wDBActed
+	call DB_WriteVar
+	ld b, DB_NO_POSITION
+	ld hl, wDBCounterSrc
+	call DB_WriteVar
 	ld c, DBB_IS_SWITCHING
 	ld b, 0
 	call DB_WriteBlockByte
@@ -883,10 +901,14 @@ ENDC
 	jr z, .switch
 	and a
 	jr nz, .item
-	; a move: choose its target
+	; a move: choose its target (a locked or charging move keeps the one it
+	; started with)
+	farcall CheckPlayerLockedIn
+	jr c, .keep_target
 	ld a, [wDBSelecting]
 	call DB_ChooseTarget
 	jr c, .menu ; backed out
+.keep_target
 	ld a, [wDBSelecting]
 	ld b, DBACTION_MOVE
 	call DB_SetAction
@@ -969,6 +991,12 @@ DB_SelectEnemyActions:
 	ld [wDBTmpPos], a
 	call DB_IsActive
 	ret z
+	; in a tag battle each trainer decides with its own class, items and AI
+	ld a, [wDBTmpPos]
+	call DB_TagAIOwner
+	call .select
+	jp DB_TagAIOwnerEnd
+.select
 	ld a, [wDBTmpPos]
 	call DB_AIChooseTarget ; c = target
 	ld a, [wDBTmpPos]
@@ -979,16 +1007,31 @@ DB_SelectEnemyActions:
 	call DB_AIAdjustForDoubles
 	farcall ParseEnemyAction
 	pop bc
+	call DB_EnemyLockedIn
+	jr c, .keep_target ; keeps the target it started with
 	ld a, [wDBTmpPos]
 	ld hl, wDBTarget
 	ld b, c
 	call DB_WriteVar
+.keep_target
 	ld a, [wDBTmpPos]
 	ld b, DBACTION_MOVE
 	call DB_SetAction
 	; trainers may switch or use an item instead (their singles AI)
 	ld a, [wDBTmpPos]
 	jp DB_AISwitchOrItem
+
+DB_EnemyLockedIn:
+; carry if the loaded enemy is mid Rollout, rampage, Bide or a charged move
+	ld a, [wEnemySubStatus1]
+	bit SUBSTATUS_ROLLOUT, a
+	jr nz, .yes
+	ld a, [wEnemySubStatus3]
+	and 1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_BIDE
+	ret z
+.yes
+	scf
+	ret
 
 ; ---------------------------------------------------------------------------
 ; Ordering
@@ -1275,6 +1318,22 @@ DB_GoesFirst:
 ; Executing actions
 
 DB_ExecuteActions:
+	; items were used while choosing: those battlers have acted already
+	xor a
+.items
+	ld [wDBTmpIndex], a
+	call DB_GetAction
+	cp DBACTION_ITEM
+	jr nz, .no_item
+	ld a, [wDBTmpIndex]
+	ld b, 1
+	ld hl, wDBActed
+	call DB_WriteVar
+.no_item
+	ld a, [wDBTmpIndex]
+	inc a
+	cp NUM_DB_POSITIONS
+	jr c, .items
 	xor a
 .loop
 	ld [wDBExecIndex], a
@@ -1298,6 +1357,9 @@ DB_ExecuteActions:
 	jr .after
 .switch
 	ld a, [wDBActing]
+	call DB_PursuitIntercept ; carry: it fainted or the battle ended
+	jr c, .after
+	ld a, [wDBActing]
 	and 1
 	ld a, [wDBActing]
 	jr nz, .enemy_switch
@@ -1311,12 +1373,111 @@ DB_ExecuteActions:
 	and a
 	jr nz, .done
 .next
+	; this position's turn is over (it moved, switched, couldn't, or left)
+	ld a, [wDBActing]
+	ld b, 1
+	ld hl, wDBActed
+	call DB_WriteVar
 	ld a, [wDBExecIndex]
 	inc a
 	jr .loop
 .done
 	ld a, DB_NO_POSITION
 	ld [wDBActing], a
+	ret
+
+DB_PursuitIntercept:
+; a = position about to switch out by choice. As in Gen 4+, each foe that
+; chose Pursuit and hasn't acted yet hits it first, at double power with no
+; accuracy roll, and its turn is spent. Carry if the switch is off: the
+; Pokemon fainted or the battle ended.
+	ld [wDBPursuitPos], a
+	xor 1
+	call .try
+	jr c, .done
+	ld a, [wDBPursuitPos]
+	xor 3
+	call .try
+.done
+	ld a, [wDBPursuitPos]
+	ld [wDBActing], a
+	ret
+
+.try
+	ld b, a
+	call DB_IsActive
+	jp z, .no
+	ld a, b
+	call DB_GetAction
+	cp DBACTION_MOVE
+	jr nz, .no
+	ld a, b
+	ld hl, wDBActed
+	call DB_ReadVar
+	and a
+	jr nz, .no
+	push bc
+	call DB_StoreLoaded
+	pop bc
+	ld a, b
+	ld c, DBB_CUR_MOVE
+	call DB_ReadBlockByte
+	push bc
+	call GetMoveIndexFromID
+	pop bc
+	ld a, h
+	cp HIGH(PURSUIT)
+	jr nz, .no
+	ld a, l
+	cp LOW(PURSUIT)
+	jr nz, .no
+	; aim it at the leaving Pokemon, flagged as switching out
+	ld a, [wDBPursuitPos]
+	ld c, a
+	ld a, b
+	push af
+	ld b, c
+	ld hl, wDBTarget
+	call DB_WriteVar
+	call DB_UnloadAll
+	ld a, [wDBPursuitPos]
+	ld c, DBB_IS_SWITCHING
+	call DB_ReadBlockByte
+	push af
+	ld b, SWITCH_MANUAL
+	ld a, [wDBPursuitPos]
+	call DB_WriteBlockByte
+	pop af
+	ld e, a ; its old value
+	pop af ; the Pursuit user
+	push de
+	ld [wDBActing], a
+	push af
+	call DB_DoMove
+	pop af
+	ld b, 1
+	ld hl, wDBActed
+	call DB_WriteVar
+	ld b, DBACTION_NONE
+	call DB_SetAction
+	call DB_UnloadAll
+	pop de
+	ld b, e
+	ld a, [wDBPursuitPos]
+	ld c, DBB_IS_SWITCHING
+	call DB_WriteBlockByte
+	call DB_CheckAllFaints
+	ld a, [wBattleEnded]
+	and a
+	jr nz, .off
+	ld a, [wDBPursuitPos]
+	call DB_IsActive
+	jr z, .off
+.no
+	and a
+	ret
+.off
+	scf
 	ret
 
 DB_DoMove:
@@ -1337,6 +1498,7 @@ DB_DoMove:
 	ld a, [wDBTmpPos]
 	ld b, a
 	call DB_LoadPair
+	call DB_SetOrderForTarget
 	ld a, [wDBSpreadHit]
 	and a
 	jr z, .first_target
@@ -1393,19 +1555,321 @@ DB_DoMove:
 	cp [hl]
 	jp c, .target_loop
 .post
+	; once-per-move user effects of a spread move (Life Orb)
+	xor a
+	ld [wDBSpread], a
+	ld a, [wDBLifeOrbPending]
+	and a
+	jr z, .no_life_orb
+	xor a
+	ld [wDBLifeOrbPending], a
+	farcall LifeOrbRecoil_Apply
+.no_life_orb
 	farcall RunPostActionAbilityUpdates
 .finish
 	xor a
 	ld [wDBSpread], a
 	ld [wDBSpreadHit], a
+	ld [wDBLifeOrbPending], a
 	jp DB_RunPendingSwitch
 
+DB_SetOrderForTarget:
+; Singles code asks "did the opponent go first?" (wEnemyGoesFirst against
+; hBattleTurn): Sucker Punch, flinching, Analytic, Taunt/Encore length...
+; In doubles that means "has this target acted this turn?".
+	ld a, [wDBTmpTarget]
+	cp DB_NO_POSITION
+	ld b, 0
+	jr z, .got
+	ld hl, wDBActed
+	call DB_ReadVar
+	and a
+	jr z, .got
+	ld b, 1
+.got
+	ldh a, [hBattleTurn]
+	xor b
+	ld [wEnemyGoesFirst], a
+	ret
+
+DB_UserActsLast::
+; Protect in doubles (it fails when the user moves last, as in singles): carry
+; if every other battler on the field has already acted this turn.
+; Preserves de.
+	ld a, [wDBActing]
+	ld b, a
+	ld c, 0
+.loop
+	ld a, c
+	cp b
+	jr z, .next
+	call DB_IsActive
+	jr z, .next
+	ld a, c
+	ld hl, wDBActed
+	call DB_ReadVar
+	and a
+	ret z ; (nc) someone still has to act
+.next
+	inc c
+	ld a, c
+	cp NUM_DB_POSITIONS
+	jr c, .loop
+	scf
+	ret
+
+DB_NoteCounterHit::
+; RecordCounterHit_Core, doubles: the battler hit (the opponent of the turn
+; holder) remembers who hit it, for Counter and Mirror Coat. Preserves all.
+	push af
+	push bc
+	push hl
+	ld hl, wDBCounterSrc
+	jr DB_NoteSource
+
+DB_NoteSeedSrc::
+; Leech Seed hit: the seeded battler remembers the seeder's position.
+	push af
+	push bc
+	push hl
+	ld hl, wDBSeedSrc
+	jr DB_NoteSource
+
+DB_NoteFutureTarget::
+; Future Sight used: the user remembers the position it will strike.
+	push af
+	push bc
+	push hl
+	ld a, [wDoubleBattle]
+	and a
+	jr z, DB_NoteSource.done
+	ld hl, wDBFutureTarget
+	ld a, [wDBLoadedPlayer]
+	ld b, a
+	ld a, [wDBLoadedEnemy]
+	ld c, a
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .enemy_user
+	ld a, b ; player user: index b, value c
+	ld b, c
+	ld c, a
+	jr DB_NoteSource.got
+.enemy_user
+	jr DB_NoteSource.got ; index c (enemy), value b (player)
+
+DB_NoteWrapSrc::
+; A binding move took hold: the bound battler remembers who binds it (and
+; that battler's party index, so a replacement in that position doesn't).
+	push af
+	push bc
+	push hl
+	ld a, [wDoubleBattle]
+	and a
+	jr z, DB_NoteSource.done
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wDBLoadedPlayer]
+	ld b, a
+	ld a, [wDBLoadedEnemy]
+	ld c, a
+	jr z, .player_user
+	ld a, b
+	ld b, c
+	ld c, a
+.player_user
+	; b = binder, c = bound
+	ld a, c
+	cp DB_NO_POSITION
+	jr z, DB_NoteSource.done
+	ld hl, wDBWrapSrc
+	call DB_WriteVar
+	; the binder's party index, from its working area
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wCurBattleMon]
+	jr z, .got_index
+	ld a, [wCurOTMon]
+.got_index
+	ld b, a
+	ld a, c
+	ld hl, wDBWrapSrcIdx
+	call DB_WriteVar
+	jr DB_NoteSource.done
+
+DB_NoteSource:
+; hl = per-position array: [victim] = attacker, victim = the turn holder's
+; opponent. (Pushed af, bc, hl.)
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .done
+	ld a, [wDBLoadedPlayer]
+	ld b, a
+	ld a, [wDBLoadedEnemy]
+	ld c, a
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got
+	ld a, b ; enemy turn: the victim is in the player area
+	ld b, c
+	ld c, a
+.got
+	; b = attacker, c = victim (Future Sight: value, index)
+	ld a, c
+	cp DB_NO_POSITION
+	jr z, .done
+	call DB_WriteVar
+.done
+	pop hl
+	pop bc
+	pop af
+	ret
+
+DB_CounterSource:
+; DB_BuildTargets: Counter and Mirror Coat hit whichever foe last hit the
+; user directly this turn. carry, a = that position, if there is one.
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wCurPlayerMove]
+	jr z, .got_move
+	ld a, [wCurEnemyMove]
+.got_move
+	ld l, a
+	ld a, MOVE_EFFECT
+	call GetMoveAttribute
+	cp EFFECT_COUNTER
+	jr z, .counter
+	cp EFFECT_MIRROR_COAT
+	jr nz, .no
+.counter
+	ld a, [wDBTmpUser]
+	ld hl, wDBCounterSrc
+	call DB_ReadVar
+	cp DB_NO_POSITION
+	jr z, .no
+	ld b, a
+	ld a, [wDBTmpUser]
+	xor b
+	and 1
+	jr z, .no ; an ally (only foes are countered)
+	ld a, b
+	call DB_IsActive
+	jr z, .no
+	ld a, b
+	scf
+	ret
+.no
+	and a
+	ret
+
 DB_NoTarget:
-; The move had nobody left to hit.
+; The move had nobody left to hit. As in Gen 5+, a freshly chosen move still
+; spends its PP; a later turn of a locked or charging move doesn't. Either way
+; the charge, semi-invulnerable or Rollout/rampage lock ends here, so a Fly
+; user isn't left in the air.
 	ld a, [wDBTmpPos]
 	call DB_LoadSelf
+	call DB_NoTargetUnlock ; nz: was a continuing move
+	call z, DB_NoTargetSpendPP
 	ld hl, DBText_NoTarget
 	jp BattleTextbox
+
+DB_NoTargetUnlock:
+	ld a, BATTLE_VARS_SUBSTATUS3
+	call GetBattleVarAddr
+	ld a, [hl]
+	and 1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_BIDE
+	ld b, a
+	ld a, [hl]
+	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	ld c, a
+	ld a, [hl]
+	and ~(1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND)
+	ld [hl], a
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	bit SUBSTATUS_ROLLOUT, [hl]
+	res SUBSTATUS_ROLLOUT, [hl]
+	jr z, .no_rollout
+	set 0, b
+.no_rollout
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerRolloutCount
+	ld de, wPlayerCharging
+	jr z, .got
+	ld hl, wEnemyRolloutCount
+	ld de, wEnemyCharging
+.got
+	xor a
+	ld [de], a
+	bit 0, b
+	jr z, .keep_count
+	ld [hl], a
+.keep_count
+	; reappear if it was flying or underground
+	ld a, c
+	and a
+	jr z, .done
+	push bc
+	ld a, [wDBTmpPos]
+	call DB_PlacePic
+	call WaitBGMap2
+	pop bc
+.done
+	ld a, b
+	and a
+	ret
+
+DB_NoTargetSpendPP:
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	and a
+	ret z
+	call GetMoveIndexFromID
+	ld a, h
+	cp HIGH(STRUGGLE)
+	jr nz, .not_struggle
+	ld a, l
+	cp LOW(STRUGGLE)
+	ret z
+.not_struggle
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wBattleMonPP
+	ld a, [wCurMoveNum]
+	jr z, .got_live
+	ld hl, wEnemyMonPP
+	ld a, [wCurEnemyMoveNum]
+.got_live
+	ld c, a
+	ld b, 0
+	push bc
+	add hl, bc
+	call .spend
+	pop bc
+	ld a, BATTLE_VARS_SUBSTATUS5
+	call GetBattleVar
+	bit SUBSTATUS_TRANSFORMED, a
+	ret nz
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPartyMon1PP
+	ld a, [wCurBattleMon]
+	jr z, .got_party
+	ld hl, wOTPartyMon1PP
+	ld a, [wCurOTMon]
+.got_party
+	push bc
+	call GetPartyLocation
+	pop bc
+	add hl, bc
+.spend
+	ld a, [hl]
+	and PP_MASK
+	ret z
+	dec [hl]
+	ret
 
 DBText_NoTarget:
 	text "<USER> has no"
@@ -1466,6 +1930,8 @@ DB_BuildTargets:
 	jr z, .random_foe
 	cp TARGET_ALLY
 	jr z, .ally
+	call DB_CounterSource
+	jp c, .add_one
 	; chosen target
 	ld a, [wDBTmpUser]
 	ld hl, wDBTarget
@@ -1489,6 +1955,7 @@ DB_BuildTargets:
 	call DB_IsActive
 	jp z, .none
 	ld a, b
+	call DB_Redirect
 	jp .add_one
 .ally
 	ld a, [wDBTmpUser]
@@ -1594,13 +2061,13 @@ DB_BuildTargets:
 	ret
 
 DB_Redirect:
-; a = foe position targeted by a single-target move -> a = position that
-; actually takes it (Lightning Rod / Storm Drain on the target's partner).
+; a = position targeted by a single-target move -> a = position that actually
+; takes it. Gen 5+ Lightning Rod / Storm Drain: another battler on the field
+; with the ability matching the move's type draws it (the target keeps it if
+; it has the ability itself). The target's partner is checked before the
+; user's ally; the user never draws its own move. A Mold Breaker user is not
+; redirected, and Neutralizing Gas on the field turns the abilities off.
 	ld [wDBTmpTarget], a
-	xor 2
-	ld b, a
-	call DB_IsActive
-	jr z, .keep
 	; the user's move type
 	ld hl, wPlayerMoveStructType
 	ldh a, [hBattleTurn]
@@ -1609,29 +2076,63 @@ DB_Redirect:
 	ld hl, wEnemyMoveStructType
 .got_type
 	ld a, [hl]
-	ld c, LIGHTNING_ROD
+	ld e, LIGHTNING_ROD
 	cp ELECTRIC
 	jr z, .check
-	ld c, STORM_DRAIN
+	ld e, STORM_DRAIN
 	cp WATER
 	jr nz, .keep
 .check
-	; does the partner have the matching ability?
-	push bc
+	push de
 	call DB_StoreLoaded
-	pop bc
-	ld a, b
-	push bc
-	ld c, DBB_ABILITY
-	call DB_ReadBlockByte
-	pop bc
-	cp c
-	jr nz, .keep
-	; the target itself having it keeps the move where it was aimed
-	ld a, b
-	ret
+	farcall GetTrueUserAbility
+	pop de
+	cp MOLD_BREAKER
+	jr z, .keep
+	; Neutralizing Gas anywhere?
+	ld c, 0
+.gas
+	ld a, c
+	call DB_LiveAbilityAt
+	cp NEUTRALIZING_GAS
+	jr z, .keep
+	inc c
+	ld a, c
+	cp NUM_DB_POSITIONS
+	jr c, .gas
+	; the target itself
+	ld a, [wDBTmpTarget]
+	call DB_LiveAbilityAt
+	cp e
+	jr z, .keep
+	; the target's partner, then the user's ally
+	ld a, [wDBTmpTarget]
+	xor 2
+	call .holder
+	ret c
+	ld a, [wDBTmpUser]
+	xor 2
+	call .holder
+	ret c
 .keep
 	ld a, [wDBTmpTarget]
+	ret
+
+.holder
+; a = position -> carry (and a = position) if it draws the move
+	ld d, a
+	ld a, [wDBTmpUser]
+	cp d
+	jr z, .not
+	ld a, d
+	call DB_LiveAbilityAt
+	cp e
+	jr nz, .not
+	ld a, d
+	scf
+	ret
+.not
+	and a
 	ret
 
 ; ---------------------------------------------------------------------------
@@ -2125,6 +2626,53 @@ DB_TagUseNamesIfTag:
 	xor a
 	jp DB_TagUseNames
 
+DB_LoadActivePartyMon::
+; Bag items (IsItemUsedOnBattleMon): a = player party index the item is used
+; on. If another active player position holds it, load that position into
+; the player area, so the item treats it as the battle mon (HP, status,
+; confusion, stat drops, PP) like singles. carry if it is now loaded.
+	ld [wDBTmpIndex], a
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ld a, DB_PLAYER_LEFT
+	call .try
+	ret c
+	ld a, DB_PLAYER_RIGHT
+.try
+	ld [wDBTmpPos], a
+	call DB_IsActive
+	ret z ; (nc)
+	ld a, [wDBTmpPos]
+	ld c, DBB_PARTY_INDEX
+	call DB_ReadBlockByte
+	ld b, a
+	ld a, [wDBTmpIndex]
+	cp b
+	jr nz, .no
+	call DB_StoreLoaded
+	ld a, [wDBTmpPos]
+	call DB_LoadSelf
+	scf
+	ret
+.no
+	and a
+	ret
+
+DB_AfterBagItem::
+; Back from a bag item used while choosing: the battler choosing and a foe
+; are the working pair again (an item may have loaded its partner).
+	ld a, [wDBScreenActive]
+	and a
+	ret z
+	call DB_StoreLoaded
+	ld a, [wDBSelecting]
+	call DB_AnyFoeOf
+	ld c, a
+	ld a, [wDBSelecting]
+	ld b, a
+	jp DB_LoadPair
+
 DB_PullHPStatus:
 ; c = area: reload the loaded battler's HP and status from its party struct
 ; (after something healed it there)
@@ -2243,7 +2791,11 @@ DB_CheckAllFaints::
 	push af
 	call DB_Unmirror
 	call DB_StoreLoaded
+	; Every battler at 0 HP faints first (text, EXP, party records), then the
+	; battle's outcome is decided once: a spread move or end-of-turn damage
+	; can down several at the same time.
 	xor a
+	ld [wDBFaintScanHits], a
 .loop
 	ld [wDBTmpIndex], a
 	call DB_IsActive
@@ -2253,15 +2805,16 @@ DB_CheckAllFaints::
 	jr nz, .next
 	ld a, [wDBTmpIndex]
 	call DB_HandleFaint
-	ld a, [wBattleEnded]
-	and a
-	jr nz, .done
+	ld a, 1
+	ld [wDBFaintScanHits], a
 .next
 	ld a, [wDBTmpIndex]
 	inc a
 	cp NUM_DB_POSITIONS
 	jr c, .loop
-.done
+	ld a, [wDBFaintScanHits]
+	and a
+	call nz, DB_ResolveOutcome
 	pop af
 	ld [wDBTmpTarget], a
 	pop af
@@ -2300,17 +2853,7 @@ DB_HandleFaint:
 	ld a, [wCurBattleMon]
 	call DB_RemoveParticipant
 	farcall UpdateFaintedPlayerMon
-	call .mark_fainted
-	; out of usable Pokemon?
-	call DB_SideHasBattler
-	jr nz, .done
-	ld a, [wDBTmpPos]
-	call DB_FindPlayerReserve
-	jr nc, .done
-	call DB_StoreLoaded
-	farcall DB_GfxEndScreen
-	farcall LostBattle
-	jr .done
+	jp .mark_fainted
 
 .enemy
 	ld a, [wDBTmpPos]
@@ -2326,30 +2869,12 @@ DB_HandleFaint:
 	ld hl, BattleText_EnemyMonFainted
 	call StdBattleTextbox
 	call DB_GiveExperience
-	call .mark_fainted
-	; foe side defeated?
-	ld a, [wBattleMode]
-	dec a
-	jr z, .wild
-	farcall CheckEnemyTrainerDefeated
-	jr nz, .done
-	call DB_StoreLoaded
-	farcall DB_GfxEndScreen
-	farcall WinTrainerBattle
-	jr .done
-.wild
-	ld a, DB_ENEMY_LEFT
-	call DB_IsActive
-	jr nz, .done
-	ld a, DB_ENEMY_RIGHT
-	call DB_IsActive
-	jr nz, .done
-	ld a, 1
-	ld [wBattleEnded], a
-.done
-	ret
+	; (fall through)
 
 .mark_fainted
+	ld a, [wDBTmpPos]
+	and 1
+	farcall_a DB_RecordFaint_Core ; the side's faint history, once per faint
 	ld a, [wDBTmpPos]
 	ld b, 0
 	call DB_SetActive
@@ -2357,6 +2882,42 @@ DB_HandleFaint:
 	ld b, 1
 	ld hl, wDBFaintedThisTurn
 	jp DB_WriteVar
+
+DB_ResolveOutcome:
+; After faints: the player loses when no battler and no reserve is left
+; (also when the foes are all down at the same time, as in singles), and
+; wins when the trainer has no Pokemon left (a wild battle: both foes gone).
+	xor a ; DB_PLAYER_LEFT
+	ld [wDBTmpPos], a
+	call DB_SideHasBattler
+	jr nz, .player_ok
+	xor a
+	call DB_FindPlayerReserve
+	jr nc, .player_ok
+	call DB_StoreLoaded
+	farcall DB_GfxEndScreen
+	farcall LostBattle
+	ret
+.player_ok
+	ld a, [wBattleMode]
+	dec a
+	jr z, .wild
+	farcall CheckEnemyTrainerDefeated
+	ret nz
+	call DB_StoreLoaded
+	farcall DB_GfxEndScreen
+	farcall WinTrainerBattle
+	ret
+.wild
+	ld a, DB_ENEMY_LEFT
+	call DB_IsActive
+	ret nz
+	ld a, DB_ENEMY_RIGHT
+	call DB_IsActive
+	ret nz
+	ld a, 1
+	ld [wBattleEnded], a
+	ret
 
 DB_SideHasBattler:
 ; [wDBTmpPos]'s side: nz if any position on it is still active
@@ -2562,6 +3123,20 @@ DB_EndOfTurn:
 	ld hl, .PairRoutines1
 	call .run_list
 	ret nz
+	; Future Sight lands on its chosen position
+	call DB_FutureSightPass
+	call .ended
+	ret nz
+	ld hl, .PairRoutines1b
+	call .run_list
+	ret nz
+	; Leech Seed and binding work between the actual source and victim
+	call DB_SourceResiduals
+	call .ended
+	ret nz
+	ld hl, .PairRoutines1c
+	call .run_list
+	ret nz
 	; Trick Room: once
 	farcall HandleTrickRoom
 	ld hl, .PairRoutines2
@@ -2631,11 +3206,14 @@ DB_EndOfTurn:
 .PairRoutines1:
 	dba RunFaintAbilities
 	dba RunWeatherResidualAbilitiesBoth
-	dba HandleFutureSight
+	db 0
+.PairRoutines1b:
 	dba RunFaintAbilities
 	dba HandleWishBoth_Core
 	dba HandleStatusCureAbilitiesAndLeftovers
 	dba HandleResidualDamageBoth
+	db 0
+.PairRoutines1c:
 	dba HandleNewEndTurnEffects_Core
 	dba HandlePerishSong
 	dba RunFaintAbilities
@@ -2654,6 +3232,246 @@ DB_EndOfTurn:
 
 ; ---------------------------------------------------------------------------
 ; Replacements at the end of the turn
+
+DB_HealBellPartner::
+; Heal Bell / Aromatherapy in doubles: the user's partner on the field is
+; cured like the user (its party record already was).
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ld a, [wDBActing]
+	cp DB_NO_POSITION
+	ret z
+	ld [wDBSrcPos], a
+	xor 2
+	call DB_IsActive
+	ret z
+	call DB_StoreLoaded
+	ld a, [wDBSrcPos]
+	xor 2
+	call DB_LoadSelf
+	farcall HealBellCureActive
+	farcall UpdateBattleHuds
+	call DB_StoreLoaded
+	ld a, [wDBSrcPos]
+	jp DB_LoadSelf
+
+OppMistSide::
+; nz if Mist protects the turn holder's opponent: its own, or (doubles) its
+; partner's on the field.
+	ld a, BATTLE_VARS_SUBSTATUS4_OPP
+	call GetBattleVar
+	bit SUBSTATUS_MIST, a
+	ret nz
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wDBLoadedEnemy]
+	jr z, .got
+	ld a, [wDBLoadedPlayer]
+.got
+	cp DB_NO_POSITION
+	jr z, .none
+	xor 2
+	ld b, a
+	call DB_IsActive
+	jr z, .none
+	ld a, b
+	ld c, DBB_SUBSTATUS + 3 ; SubStatus4
+	call DB_ReadBlockByte
+	bit SUBSTATUS_MIST, a
+	ret
+.none
+	xor a
+	ret
+
+DB_LiveAt:
+; a = position -> nz if a battler holds it with HP left (blocks current).
+	cp DB_NO_POSITION
+	jr z, .no
+	push af
+	call DB_IsActive
+	jr z, .pop_no
+	pop af
+	jp DB_GetHPNonzero
+.pop_no
+	pop af
+.no
+	xor a
+	ret
+
+DB_ValidateBinds:
+; Binding ends once its source has left the field (or fainted): its
+; position empty or holding another Pokemon. Blocks must be current.
+	xor a
+.loop
+	ld [wDBSrcPos], a
+	ld c, DBB_WRAP_COUNT
+	call DB_ReadBlockByte
+	and a
+	jr z, .next
+	ld a, [wDBSrcPos]
+	ld hl, wDBWrapSrc
+	call DB_ReadVar
+	ld b, a
+	call DB_LiveAt
+	jr z, .release
+	ld a, b
+	call DB_GetPartyIndex
+	ld c, a
+	ld a, [wDBSrcPos]
+	ld hl, wDBWrapSrcIdx
+	call DB_ReadVar
+	cp c
+	jr z, .next
+.release
+	ld a, [wDBSrcPos]
+	ld c, DBB_WRAP_COUNT
+	ld b, 0
+	call DB_WriteBlockByte
+.next
+	ld a, [wDBSrcPos]
+	inc a
+	cp NUM_DB_POSITIONS
+	jr c, .loop
+	ret
+
+DB_SourceResiduals:
+; End of turn: Leech Seed drains its victim into whoever holds the seeder's
+; position (nobody there: no drain), and binding hurts its victim while its
+; source stays.
+	call DB_UnloadAll
+	call DB_ValidateBinds
+	xor a
+.loop
+	ld [wDBSrcPos], a
+	call DB_StoreLoaded
+	ld a, [wDBSrcPos]
+	call DB_LiveAt
+	jr z, .next
+	; Leech Seed
+	ld a, [wDBSrcPos]
+	ld c, DBB_SUBSTATUS + 3 ; SubStatus4
+	call DB_ReadBlockByte
+	bit SUBSTATUS_LEECH_SEED, a
+	jr z, .wrap
+	ld a, [wDBSrcPos]
+	ld hl, wDBSeedSrc
+	call DB_ReadVar
+	ld c, a
+	call DB_LiveAt
+	jr z, .wrap
+	ld a, [wDBSrcPos]
+	ld b, a
+	ld hl, ResidualLeechSeed
+	ld a, BANK(ResidualLeechSeed)
+	call .run
+	ret nz
+	call DB_StoreLoaded
+	ld a, [wDBSrcPos]
+	call DB_LiveAt
+	jr z, .next
+.wrap
+	ld a, [wDBSrcPos]
+	ld c, DBB_WRAP_COUNT
+	call DB_ReadBlockByte
+	and a
+	jr z, .next
+	ld a, [wDBSrcPos]
+	ld hl, wDBWrapSrc
+	call DB_ReadVar
+	ld c, a
+	ld a, [wDBSrcPos]
+	ld b, a
+	ld hl, HandleWrap
+	ld a, BANK(HandleWrap)
+	call .run
+	ret nz
+.next
+	ld a, [wDBSrcPos]
+	inc a
+	cp NUM_DB_POSITIONS
+	jr c, .loop
+	xor a
+	ret
+
+.run
+; b = victim, c = source, a:hl = the singles residual (victim's turn).
+; nz if the battle ended.
+	push af
+	push hl
+	call DB_LoadPair
+	pop hl
+	pop af
+	push af
+	ld a, 1
+	ld [wDBSourcePass], a
+	pop af
+	rst FarCall
+	xor a
+	ld [wDBSourcePass], a
+	farcall UpdateBattleHuds
+	call DB_CheckAllFaints
+	ld a, [wBattleEnded]
+	and a
+	ret
+
+DB_FutureSightPass:
+; End of turn: each pending Future Sight counts down; on its turn it strikes
+; whoever holds the chosen position, or ends if nobody does.
+	call DB_UnloadAll
+	xor a
+.loop
+	ld [wDBSrcPos], a
+	call DB_StoreLoaded
+	ld a, [wDBSrcPos]
+	call DB_LiveAt
+	jr z, .next
+	ld a, [wDBSrcPos]
+	ld c, DBB_FUTURE_COUNT
+	call DB_ReadBlockByte
+	and a
+	jr z, .next
+	ld a, [wDBSrcPos]
+	ld hl, wDBFutureTarget
+	call DB_ReadVar
+	ld c, a
+	call DB_LiveAt
+	jr z, .no_target
+	ld a, [wDBSrcPos]
+	ld b, a
+	call DB_LoadPair
+	ld a, 1
+	ld [wDBSourcePass], a
+	farcall HandleFutureSightUser
+	xor a
+	ld [wDBSourcePass], a
+	call DB_CheckAllFaints
+	ld a, [wBattleEnded]
+	and a
+	ret nz
+	jr .next
+.no_target
+	; count down; the strike itself has nobody to hit
+	ld a, [wDBSrcPos]
+	ld c, DBB_FUTURE_COUNT
+	call DB_ReadBlockByte
+	dec a
+	cp 1
+	jr nz, .store
+	xor a
+.store
+	ld b, a
+	ld a, [wDBSrcPos]
+	call DB_WriteBlockByte
+.next
+	ld a, [wDBSrcPos]
+	inc a
+	cp NUM_DB_POSITIONS
+	jr c, .loop
+	ret
 
 DB_Replacements:
 	xor a
@@ -2728,7 +3546,16 @@ DB_Replacements:
 	pop af
 	ldh [rSVBK], a
 	call DB_RunSendQueue
-	jp DB_CheckAllFaints
+	call DB_CheckAllFaints
+	ld a, [wBattleEnded]
+	and a
+	ret nz
+	; a newcomer can faint on entry (Spikes...): refill again while any
+	; position was filled this round (each round uses up a reserve)
+	ld a, [wDBQueueLen]
+	and a
+	jp nz, DB_Replacements
+	ret
 
 DB_PlayerPickReplacement:
 ; [wDBTmpPos] = empty player position. Sets [wCurPartyMon].
@@ -2746,25 +3573,60 @@ ENDC
 	ld [wDBSelecting], a
 	farcall EmptyBattleTextbox
 	call LoadStandardMenuHeader
+	ld a, 1 ; a full-screen menu, not the field
+	ld [wDBFullMenu], a
 	farcall SetUpBattlePartyMenu_NoLoop
 .pick
 	farcall ForcePickPartyMonInBattle
-	; refuse a Pokemon that's already out
+	; refuse a Pokemon that's already out: the partner, or this position's
+	; own occupant when it is leaving alive (U-turn, Baton Pass...)
 	ld a, [wCurPartyMon]
 	ld b, a
 	ld a, [wDBTmpPos]
-	xor 2
-	call DB_IsActive
-	jr z, .ok
+	call .is_out
+	jr z, .refuse
 	ld a, [wDBTmpPos]
 	xor 2
-	call DB_GetPartyIndex
+	call .is_out
+	jr z, .refuse
+	; ...or the one the partner is about to switch in this turn
+	ld a, [wDBTmpPos]
+	xor 2
+	ld hl, wDBActed
+	call DB_ReadVar
+	and a
+	jr nz, .ok
+	ld a, [wDBTmpPos]
+	xor 2
+	call DB_GetAction
+	cp DBACTION_SWITCH
+	jr nz, .ok
+	ld a, [wDBTmpPos]
+	xor 2
+	ld hl, wDBActionParam
+	call DB_ReadVar
 	cp b
 	jr nz, .ok
+.refuse
 	ld hl, BattleText_MonIsAlreadyOut
 	call StdBattleTextbox
 	jr .pick
+.is_out
+; a = position -> z if a battler holds it and it is party mon b
+	push af
+	call DB_IsActive
+	jr z, .not_out
+	pop af
+	call DB_GetPartyIndex
+	cp b
+	ret
+.not_out
+	pop af
+	or 1
+	ret
 .ok
+	xor a
+	ld [wDBFullMenu], a
 	call ClearSprites
 	call ClearPalettes
 	call DelayFrame

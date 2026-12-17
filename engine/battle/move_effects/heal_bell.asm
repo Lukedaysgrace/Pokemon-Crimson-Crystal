@@ -45,6 +45,29 @@ BattleCommand_HealBell:
 	ld hl, BellChimedText
 	call StdBattleTextbox
 
+	call HealBellCalcStats
+	farcall DB_HealBellPartner ; doubles: the partner on the field too
+	ret
+
+HealBellCureActive::
+; The turn holder's battle mon: status, Nightmare and bad poison gone.
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	res SUBSTATUS_NIGHTMARE, [hl]
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVarAddr
+	ld [hl], 0
+	ld a, BATTLE_VARS_SUBSTATUS5
+	call GetBattleVarAddr
+	res SUBSTATUS_TOXIC, [hl]
+	ld hl, wPlayerToxicCount
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_count
+	ld hl, wEnemyToxicCount
+.got_count
+	ld [hl], 0
+HealBellCalcStats:
 	ldh a, [hBattleTurn]
 	and a
 	jp z, CalcPlayerStats

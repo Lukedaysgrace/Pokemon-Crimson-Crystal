@@ -147,20 +147,26 @@ All four engine files are one ROM section ("Double Battle Engine"), so they
    `GetBattleEffectiveSpeeds` on the loaded pair, so Prankster, Gale Wings,
    Triage, Stall, Trick Room and Quick Claw behave as in singles. Quick Claw is
    rolled once per battler per turn; Speed ties are broken randomly.
+   Singles code that asks "did the opponent move first?" (Sucker Punch,
+   flinching, Analytic, Protect's "last to move" failure) is answered for the
+   battler actually targeted: has it acted yet this turn?
 5. **Execution**: for each action in order, fainted or empty positions are
    skipped, targets are resolved (section 4) and for each target the pair is
    loaded and the existing `DoPlayerTurn`/`DoEnemyTurn` runs.
 6. **Faints**: checked after every action. A fainted battler gets its cry,
    slide-out, text and experience share at once and its position becomes
    empty. Experience is split between the player Pokémon that faced it, as in
-   singles.
+   singles. All battlers at 0 HP faint before the outcome is decided once
+   (a loss wins over a win when both sides run out, as in singles).
 7. **End of turn**: the singles end-of-turn routines run once per natural pair
    (left/left, then right/right). Weather, Trick Room, screens and Safeguard
    count down once, and their messages print once. Protect/Endure flags are
    cleared on all four battlers.
 8. **Replacements**: empty positions are refilled at the end of the turn, the
    player choosing from the party and the AI choosing by matchup (section 7).
-   Entry hazards and entry abilities run for each incoming battler.
+   Entry hazards and entry abilities run for each incoming battler; if one
+   faints on entry (Spikes...), the refill runs again until no position can
+   be filled.
 9. **Victory/defeat**: a side loses when it has no battler on the field and no
    usable reserve. One Pokémon against two is supported throughout: the empty
    position is skipped everywhere. When the battle is decided the screen goes
@@ -175,6 +181,23 @@ picks one by matchup, a phazed side gets a random one, and a battler dragged
 in doesn't act that turn. Baton Pass passes stat stages, the passable
 substatus and the Substitute. Natural Cure and Regenerator apply on every
 kind of switch-out.
+
+**Pursuit.** When a battler switches out by choice, each foe that chose
+Pursuit and hasn't moved yet hits it first, at double power and without an
+accuracy roll, and that is its move for the turn. If the leaving Pokémon
+faints, the switch is off and the position is refilled at the end of turn.
+
+**Locked moves.** Rollout, and the second turn of Fly, Dig and the other
+charging moves, keep the target chosen when they started (the target prompt
+doesn't appear). If that foe is gone the move goes to the other foe; if no
+foe is left, "<USER> has no target!" ends the move: a Fly or Dig user comes
+back down and the lock ends. A freshly chosen move that finds no target
+still spends its PP (Gen 5+); a later turn of a locked move doesn't.
+
+**Residual and delayed effects** keep their real source and target: Leech
+Seed heals the battler that planted it, Wrap/Bind damage stops when its user
+leaves, Counter and Mirror Coat strike the foe that hit the user, and Future
+Sight lands on the position it was aimed at.
 
 ## 4. Move targeting
 
@@ -202,12 +225,17 @@ Crimson doesn't have yet: Helping Hand, Acupressure and the like.)
 Rules:
 
 * Spread moves hit each target in turn with its own accuracy roll, critical
-  hit, type effectiveness and secondary effect, at 0.75x damage. The move text,
+  hit, type effectiveness and secondary effect, at 0.75x damage (rounded as
+  Gen 5+ does: `(3 × damage + 1) / 4`). Life Orb recoil is taken once per
+  move, not once per target. The move text,
   PP use and the user's "charge" checks happen once; if the user can't move
   (sleep, paralysis, flinch, confusion) no target is hit.
 * A single-target move whose foe has fainted or left goes to the other foe.
-* Lightning Rod and Storm Drain draw single-target Electric/Water moves aimed
-  at the holder's partner.
+* Lightning Rod and Storm Drain draw single-target Electric/Water moves as in
+  Gen 5+: any other battler with the ability takes the move (the target keeps
+  it if it has the ability itself; the target's partner is checked before the
+  user's ally, and the user never draws its own move). A Mold Breaker user is
+  not redirected, and Neutralizing Gas on the field switches them off.
 * Protect and Detect block every move aimed at the protected battler for the
   rest of the turn, spread moves included.
 * Earthquake and the like hit the user's ally (friendly fire) unless it is
@@ -317,6 +345,11 @@ VRAM bank rules the screen code keeps:
   listed in `DB_PerFoeEntryAbilities`); other entry abilities run once for
   the battler entering, against the foe across from it.
 * **Lightning Rod / Storm Drain** redirect (section 4).
+* **Shadow Tag, Arena Trap and Magnet Pull** trap from either foe position;
+  **Cloud Nine** and **Neutralizing Gas** cover the whole field.
+* **Heal Bell / Aromatherapy** also cure the partner on the field, and
+  **Mist** protects both battlers of the side.
+* **Amulet Coin** arms when its holder enters, from either position.
 * Contact abilities, Rough Skin, Static and the like resolve against the
   battler actually hit, because each hit runs on its own loaded pair.
 * Held items, residual damage, Leftovers and berries resolve per battler in
@@ -340,7 +373,10 @@ Trainers also switch and use items with their normal singles AI
 (`AI_SwitchOrTryItem`, so the class's switch flags and items apply). For that
 decision each battler only sees the Pokémon it may bring in: the ones on its
 own trainer's team in a tag battle, minus its partner's. A switch it decides
-on becomes its action for the turn. Replacements after a faint and the
+on becomes its action for the turn. In a tag battle the right-hand battler
+decides everything (target, move, switch, item, replacement) as its own
+trainer: that trainer's class, AI flags and two items, with only its own
+team counted for the "highest level" item check. Replacements after a faint and the
 Pokémon brought in by U-turn or Baton Pass are chosen by matchup: elite
 trainers with their full bench scoring, others with the type-matchup tiers
 (a reserve that resists the foes and hits them super-effectively first).

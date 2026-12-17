@@ -278,8 +278,6 @@ PokeBallEffect:
 	ld a, [wBattleMode]
 	dec a
 	jp nz, UseBallInTrainerBattle
-	farcall DB_BallBlocked ; two wild Pokemon out: no clear target
-	ret c
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	jr z, .room_in_party
@@ -2158,12 +2156,21 @@ IsItemUsedOnBattleMon:
 	ld hl, wCurBattleMon
 	cp [hl]
 	pop hl
-	jr nz, .nope
+	jr nz, .other
 	scf
 	ret
 
-.nope
-	xor a
+.other
+	; double battles: the other active player battler is a battle mon too
+	push hl
+	push de
+	push bc
+	ld a, [wCurPartyMon]
+	farcall_a DB_LoadActivePartyMon
+	pop bc
+	pop de
+	pop hl
+	ld a, 0
 	ret
 
 ReviveHalfHP:
@@ -2822,11 +2829,8 @@ BattleRestorePP:
 	ld a, [wBattleMode]
 	and a
 	jr z, .not_in_battle
-	ld a, [wCurPartyMon]
-	ld b, a
-	ld a, [wCurBattleMon]
-	cp b
-	jr nz, .not_in_battle
+	call IsItemUsedOnBattleMon
+	jr nc, .not_in_battle
 	ld a, [wPlayerSubStatus5]
 	bit SUBSTATUS_TRANSFORMED, a
 	jr nz, .not_in_battle

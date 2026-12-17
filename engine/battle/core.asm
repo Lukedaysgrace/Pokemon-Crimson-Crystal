@@ -1252,6 +1252,8 @@ PlayResidualStatusAnim:
 	jp Call_PlayBattleAnim_OnlyIfVisible
 
 ResidualLeechSeed:
+	call DB_SkipUnlessSourcePass ; doubles: DB_SourceResiduals runs it
+	ret c
 	ld a, BATTLE_VARS_SUBSTATUS4
 	call GetBattleVar
 	bit SUBSTATUS_LEECH_SEED, a
@@ -1391,6 +1393,8 @@ HandlePerishSong:
 
 HandleWrap:
 ; The residual scheduler calls this once per living battler, in Speed order.
+	call DB_SkipUnlessSourcePass ; doubles: DB_SourceResiduals runs it
+	ret c
 	farcall OppHasFainted
 	jr z, .source_gone
 	ld hl, wPlayerWrapCount
@@ -1681,7 +1685,26 @@ HandleUserMysteryberry::
 	ld hl, BattleText_UserRecoveredPPUsing
 	jp StdBattleTextbox
 
+HandleFutureSightUser::
+; Double battles (DB_FutureSightPass): the turn holder's pending strike.
+	jp HandleFutureSight.do_it
+
+DB_SkipUnlessSourcePass:
+; carry: a double battle's ordinary pair pass, which leaves this to the
+; doubles pass that loads the real source and victim.
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ld a, [wDBSourcePass]
+	and a
+	ret nz
+	scf
+	ret
+
 HandleFutureSight:
+	ld a, [wDoubleBattle] ; doubles: DB_FutureSightPass
+	and a
+	ret nz
 	ldh a, [hBattleTurn]
 	push af
 	farcall GetResidualFirstSide
@@ -4216,9 +4239,8 @@ GetPartyMonDVs:
 	ld a, [wPlayerSubStatus5]
 	bit SUBSTATUS_TRANSFORMED, a
 	ret z
-	ld hl, wPartyMon1DVs
-	ld a, [wCurBattleMon]
-	jp GetPartyLocation
+	ld a, MON_DVS
+	jp BattlePartyAttr ; (double battles: the area's own party)
 
 GetEnemyMonDVs:
 	ld hl, wEnemyMonDVs
@@ -4229,9 +4251,8 @@ GetEnemyMonDVs:
 	ld a, [wBattleMode]
 	dec a
 	ret z
-	ld hl, wOTPartyMon1DVs
-	ld a, [wCurOTMon]
-	jp GetPartyLocation
+	ld a, MON_DVS
+	jp OTPartyAttr ; (double battles: the area's own party)
 
 ResetPlayerStatLevels:
 	ld a, BASE_STAT_LEVEL
@@ -4942,16 +4963,14 @@ HandleStatBoostingHeldItems:
 INCLUDE "data/battle/held_stat_up.asm"
 
 GetPartymonItem:
-	ld hl, wPartyMon1Item
-	ld a, [wCurBattleMon]
-	call GetPartyLocation
+	ld a, MON_ITEM
+	call BattlePartyAttr
 	ld bc, wBattleMonItem
 	ret
 
 GetOTPartymonItem:
-	ld hl, wOTPartyMon1Item
-	ld a, [wCurOTMon]
-	call GetPartyLocation
+	ld a, MON_ITEM
+	call OTPartyAttr
 	ld bc, wEnemyMonItem
 	ret
 
@@ -5423,6 +5442,8 @@ BattleMenu_Pack:
 	jp nz, .ItemsCantBeUsed
 
 	call LoadStandardMenuHeader
+	ld a, 1 ; doubles: a full-screen menu, not the field
+	ld [wDBFullMenu], a
 
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
@@ -5463,9 +5484,12 @@ BattleMenu_Pack:
 	jp .UseItem
 
 .didnt_use_item
+	xor a
+	ld [wDBFullMenu], a
 	call ClearPalettes
 	call DelayFrame
 	call _LoadBattleFontsHPBar
+	farcall DB_AfterBagItem ; doubles: an item check may have loaded the partner
 	call GetBattleMonOrTrainerBackpic
 	call GetEnemyMonFrontpic
 	farcall DB_PromptRefresh
@@ -5481,6 +5505,8 @@ BattleMenu_Pack:
 	jp BattleMenu
 
 .UseItem:
+	xor a
+	ld [wDBFullMenu], a
 	ld a, [wWildMon]
 	and a
 	jr nz, .run
@@ -5495,6 +5521,7 @@ BattleMenu_Pack:
 	ldh [hBGMapMode], a
 	call _LoadBattleFontsHPBar
 	call ClearSprites
+	farcall DB_AfterBagItem ; doubles: the chooser's pair again
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	jr z, .tutorial2
@@ -5502,10 +5529,12 @@ BattleMenu_Pack:
 
 .tutorial2
 	call GetEnemyMonFrontpic
+	farcall DB_ReloadOtherPics ; doubles: the bag reused every pic's tiles
 	ld a, $1
 	ld [wMenuCursorY], a
 	call ExitMenu
 	call UpdateBattleHUDs
+	farcall DB_AfterBagItemHUDs
 	call WaitBGMap
 	call LoadTileMapToTempTileMap
 	call ClearWindowData
@@ -5529,6 +5558,8 @@ BattleMenu_PKMN:
 BattleMenuPKMN_ReturnFromStats:
 	call ExitMenu
 	call LoadStandardMenuHeader
+	ld a, 1 ; doubles: a full-screen menu, not the field
+	ld [wDBFullMenu], a
 	call ClearBGPalettes
 BattleMenuPKMN_Loop:
 	call SetUpBattlePartyMenu
@@ -5563,6 +5594,8 @@ BattleMenuPKMN_Loop:
 	jp BattleMenuPKMN_ReturnFromStats
 
 .Cancel:
+	xor a
+	ld [wDBFullMenu], a
 	call ClearSprites
 	call ClearPalettes
 	call DelayFrame
@@ -5662,6 +5695,8 @@ TryPlayerSwitch:
 	ld [wLastPlayerMon], a
 	ld a, BATTLEPLAYERACTION_SWITCH
 	ld [wBattlePlayerAction], a
+	xor a
+	ld [wDBFullMenu], a
 	call ClearPalettes
 	call DelayFrame
 	call ClearSprites
@@ -8814,6 +8849,7 @@ CleanUpBattleRAM:
 	ld [wLowHealthAlarm], a
 	ld [wDangerBeepCount], a
 	ld [wBattleMode], a
+	ld [wDoubleBattle], a
 	ld [wBattleType], a
 	ld [wAttackMissed], a
 	ld [wTempWildMonSpecies], a
