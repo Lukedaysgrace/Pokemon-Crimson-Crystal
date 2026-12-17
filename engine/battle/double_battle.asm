@@ -228,6 +228,29 @@ DB_LoadTagPartner::
 	call DB_CopyToBank5
 	call DB_TagNamesA
 	call DB_TagReward
+	; the partner's own items and AI flags (DB_TagAIOwner swaps them in)
+	ld hl, wDBTagTrainerClass
+	call DB_PeekBank5
+	dec a
+	ld hl, TrainerClassAttributes
+	ld bc, NUM_TRAINER_ATTRIBUTES
+	call AddNTimes
+	push hl
+	ld de, wDBGfxTmp
+	ld bc, 2
+	ld a, BANK(TrainerClassAttributes)
+	call FarCopyBytes
+	pop hl
+	ld bc, TRNATTR_AI_MOVE_WEIGHTS
+	add hl, bc
+	ld de, wDBGfxTmp + 2
+	ld bc, 2
+	ld a, BANK(TrainerClassAttributes)
+	call FarCopyBytes
+	ld hl, wDBGfxTmp
+	ld de, wDBTagAIState
+	ld bc, 4
+	call DB_CopyToBank5
 	pop af
 	ld [wOtherTrainerID], a
 	pop af
@@ -442,6 +465,76 @@ DB_IsTag::
 	ld hl, wDBTagSplit
 	call DB_PeekBank5
 	and a
+	ret
+
+DB_TagAIOwner::
+; a = enemy position about to run trainer AI (move, target, switch, item or
+; replacement choice). In a tag battle the right-hand position decides as the
+; partner: its class, ID and names, and its own items and AI flags. Always
+; pair with DB_TagAIOwnerEnd.
+	cp DB_ENEMY_RIGHT
+	ret nz
+	call DB_IsTag
+	ret z
+	ld a, [wDBTagUsingB]
+	and a
+	ret nz
+	ld a, 1
+	call DB_TagUseNames
+	jr DB_TagSwapAIState
+
+DB_TagAIOwnerEnd::
+; back to the first trainer (harmless if DB_TagAIOwner did nothing)
+	call DB_IsTag
+	ret z
+	ld a, [wDBTagUsingB]
+	and a
+	ret z
+	xor a
+	call DB_TagUseNames
+DB_TagSwapAIState:
+	ld de, wDBTagAIState
+	ld hl, wEnemyTrainerItem1
+	call .swap
+	ld hl, wEnemyTrainerItem2
+	call .swap
+	ld hl, wEnemyTrainerAIFlags
+	call .swap
+	ld hl, wEnemyTrainerAIFlags + 1
+.swap
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wDBTagAIState)
+	ldh [rSVBK], a
+	ld a, [de]
+	ld b, [hl]
+	ld [hl], a
+	ld a, b
+	ld [de], a
+	inc de
+	pop af
+	ldh [rSVBK], a
+	ret
+
+DB_AIOwnTeam::
+; d = OT party count -> e = first slot, d = number of slots of the team that
+; the battler at [wDBAIPos] belongs to (a tag battle splits the party).
+	ld e, 0
+	ld hl, wDBTagSplit
+	call DB_PeekBank5
+	and a
+	ret z
+	ld b, a
+	ld a, [wDBAIPos]
+	cp DB_ENEMY_LEFT
+	jr nz, .right
+	ld d, b
+	ret
+.right
+	ld e, b
+	ld a, d
+	sub b
+	ld d, a
 	ret
 
 DB_TagUseNames::
@@ -875,7 +968,10 @@ DB_StoreFromArea:
 
 DB_SideCopy:
 ; [wDBTmpDir]: 0 = stash area c's side state, 1 = restore area c from the stash,
-; 2 = copy the other area's side state into area c.
+; 2 = copy the other area's side state into area c, 3 = snapshot area c's
+; side state (as just copied), 4 = apply area c's changes since that snapshot
+; to the other area (the same side's real state; bitwise, so changes the other
+; area made meanwhile are kept).
 	ldh a, [rSVBK]
 	push af
 	ld hl, wDBSideStash
@@ -883,7 +979,7 @@ DB_SideCopy:
 .entry
 	ld a, [de]
 	cp -1
-	jr z, .done
+	jp z, .done
 	push hl
 	; this area's half -> wDBTmpBank/Addr; other half -> wDBTmpBank2/Addr2
 	ld a, c
@@ -919,6 +1015,52 @@ DB_SideCopy:
 	jr z, .stash
 	dec a
 	jr z, .restore
+	dec a
+	jr z, .other_to_this
+	dec a
+	jr z, .snapshot
+	; 4: merge
+	call .read_this ; current value in this (mirrored) area
+	ld b, a
+	push hl
+	push de
+	ld de, wDBSideOrig - wDBSideStash
+	add hl, de
+	pop de
+	ld a, BANK(wDBSideOrig)
+	ldh [rSVBK], a
+	ld a, [hl] ; the value when the mirror began
+	xor b
+	ld d, a ; bits the mirrored battler changed
+	ld a, [wDBTmpBank2]
+	ldh [rSVBK], a
+	ld a, [wDBTmpAddr2]
+	ld l, a
+	ld a, [wDBTmpAddr2 + 1]
+	ld h, a
+	ld a, [hl]
+	xor d
+	ld [hli], a
+	ld a, l
+	ld [wDBTmpAddr2], a
+	ld a, h
+	ld [wDBTmpAddr2 + 1], a
+	pop hl
+	jr .next
+.snapshot
+	call .read_this
+	ld b, a
+	push hl
+	push de
+	ld de, wDBSideOrig - wDBSideStash
+	add hl, de
+	ld a, BANK(wDBSideOrig)
+	ldh [rSVBK], a
+	ld [hl], b
+	pop de
+	pop hl
+	jr .next
+.other_to_this
 	; other area -> this area
 	push de
 	ld a, [wDBTmpBank2]
@@ -952,9 +1094,9 @@ DB_SideCopy:
 .next
 	inc hl
 	dec e
-	jr nz, .copy
+	jp nz, .copy
 	pop de
-	jr .entry
+	jp .entry
 .done
 	pop af
 	ldh [rSVBK], a
@@ -1026,9 +1168,30 @@ DB_SideCopy:
 ; ---------------------------------------------------------------------------
 ; The working pair
 
+DB_AreaHoldsPlayerMon::
+; a = working area (0 player, 1 enemy) -> a = 1 and nz if the battler there
+; belongs to the player, else a = 0 and z. Double battles mirror an ally
+; target into the other area (wDBMirror); singles never do.
+; Preserves bc, de and hl. (Farcall it with farcall_a.)
+	push bc
+	ld c, a
+	ld a, [wDBMirror]
+	bit 0, c
+	jr z, .got_bit
+	rra ; the enemy area's flag is bit 1
+.got_bit
+	and 1
+	xor c
+	xor 1 ; player mon = (area is the player's) xor (area mirrored)
+	pop bc
+	ret
+
 DB_PartySyncArea:
 ; c = area: write the battler loaded in that area back into its party struct,
-; unless the area is mirrored (it then holds the other side's mon).
+; unless the area is mirrored (it then holds the other side's mon) or the
+; position is unoccupied. An empty position loads as a 0 HP placeholder whose
+; party index is meaningless (0 = the first party member), and a fainted one
+; committed its party record when it fainted (DB_HandleFaint).
 	ld a, c
 	and a
 	jr nz, .enemy
@@ -1037,6 +1200,8 @@ DB_PartySyncArea:
 	ret nz
 	ld a, [wDBLoadedPlayer]
 	cp DB_NO_POSITION
+	ret z
+	call DB_IsActive
 	ret z
 	push bc
 	call UpdateBattleMonInParty
@@ -1048,6 +1213,8 @@ DB_PartySyncArea:
 	ret nz
 	ld a, [wDBLoadedEnemy]
 	cp DB_NO_POSITION
+	ret z
+	call DB_IsActive
 	ret z
 	push bc
 	call UpdateEnemyMonInParty
@@ -1098,6 +1265,10 @@ DB_Unmirror::
 	ld c, 0
 	call DB_UnloadArea
 	ld c, 0
+	ld a, 4
+	ld [wDBTmpDir], a
+	call DB_SideCopy ; what the mirrored battler changed goes to its side
+	ld c, 0
 	ld a, 1
 	ld [wDBTmpDir], a
 	call DB_SideCopy ; restore the player area's side state
@@ -1107,6 +1278,10 @@ DB_Unmirror::
 	jr z, .done
 	ld c, 1
 	call DB_UnloadArea
+	ld c, 1
+	ld a, 4
+	ld [wDBTmpDir], a
+	call DB_SideCopy
 	ld c, 1
 	ld a, 1
 	ld [wDBTmpDir], a
@@ -1238,6 +1413,11 @@ DB_LoadPair::
 	ld [wDBTmpDir], a
 	push bc
 	call DB_SideCopy ; copy the user's side state into it
+	pop bc
+	ld a, 3
+	ld [wDBTmpDir], a
+	push bc
+	call DB_SideCopy ; remember it, to keep what the ally changes
 	pop bc
 	push bc
 	ld a, [wDBTmpTarget]

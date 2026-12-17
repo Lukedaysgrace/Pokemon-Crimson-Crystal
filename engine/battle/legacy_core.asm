@@ -252,14 +252,16 @@ KeepPlayerAtOneHP::
 ; immediately so ending one battle and starting another cannot make party
 ; validation see a fainted active mon while the invincibility cheat says it
 ; survived.
+	xor a ; the player area
+	farcall_a DB_AreaHoldsPlayerMon
+	ret z ; (double battles: a foe mirrored into the player area)
 	push bc
 	xor a
 	ld [wBattleMonHP], a
 	inc a
 	ld [wBattleMonHP + 1], a
-	ld hl, wPartyMon1HP
-	ld a, [wCurBattleMon]
-	call GetPartyLocation
+	ld a, MON_HP
+	call BattlePartyAttr
 	xor a
 	ld [hli], a
 	inc a

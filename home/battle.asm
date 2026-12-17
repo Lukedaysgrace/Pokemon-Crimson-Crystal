@@ -21,25 +21,34 @@ OpponentPartyAttr::
 	jr OTPartyAttr
 
 BattlePartyAttr::
-; Get attribute a from the party struct of the active battle mon. 
+; Get attribute a from the party struct of the active battle mon.
+; Double battles: a mirrored player area holds a foe (an OT party index).
 	push bc
 	ld c, a
-	ld b, 0
-	ld hl, wPartyMons
-	add hl, bc
+	ld a, [wDBMirror]
+	rra ; carry: DB_MIRROR_PLAYER_AREA_F
 	ld a, [wCurBattleMon]
-	call GetPartyLocation
-	pop bc
-	ret
+	jr PartyAttr_Pick
 
 OTPartyAttr::
 ; Get attribute a from the party struct of the active enemy mon.
+; Double battles: a mirrored enemy area holds a player mon (an ally target).
 	push bc
 	ld c, a
-	ld b, 0
-	ld hl, wOTPartyMon1Species
-	add hl, bc
+	ld a, [wDBMirror]
+	rra
+	rra ; carry: DB_MIRROR_ENEMY_AREA_F
+	ccf
 	ld a, [wCurOTMon]
+PartyAttr_Pick:
+; carry = the OT party
+	assert DB_MIRROR_PLAYER_AREA_F == 0 && DB_MIRROR_ENEMY_AREA_F == 1
+	ld hl, wPartyMons
+	jr nc, .got_party
+	ld hl, wOTPartyMon1Species
+.got_party
+	ld b, 0
+	add hl, bc
 	call GetPartyLocation
 	pop bc
 	ret

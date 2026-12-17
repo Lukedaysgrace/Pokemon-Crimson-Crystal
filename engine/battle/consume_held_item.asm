@@ -49,13 +49,20 @@ ConsumeHeldItem:
 	ld [de], a
 	pop af
 	pop hl
-	call GetPartyLocation
+	; the holder's party struct: the area's own party (double battles can
+	; mirror an ally target into the other area)
 	ldh a, [hBattleTurn]
 	and a
-	jr nz, .ourturn
+	ld a, MON_ITEM
+	jr nz, .player_area
 	ld a, [wBattleMode]
 	dec a
-	jr z, .done
+	jr z, .done ; wild: no OT party struct
+	ld a, MON_ITEM
+	call OTPartyAttr
+	jr .ourturn
+.player_area
+	call BattlePartyAttr
 
 .ourturn
 	ld [hl], NO_ITEM

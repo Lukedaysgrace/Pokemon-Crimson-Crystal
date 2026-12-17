@@ -3,29 +3,36 @@
 ; (same section as engine/battle/double_battle.asm)
 
 DB_ApplySpreadReduction::
-; wCurDamage *= 3/4 (a spread move hitting more than one target), min 1.
+; wCurDamage *= 3/4 (a spread move hitting more than one target), rounded as
+; Gen 5+ does (nearest, halves down): (3 * damage + 1) / 4, 17-bit safe.
+; Nonzero damage stays at least 1.
 	ld hl, wCurDamage
 	ld a, [hli]
 	ld l, [hl]
 	ld h, a
 	or l
 	ret z
+	ld b, 0
 	ld d, h
 	ld e, l
-	srl d
-	rr e
-	srl d
-	rr e ; de = damage / 4
-	ld a, l
-	sub e
-	ld l, a
+	add hl, hl
+	rl b
+	add hl, de
+	jr nc, .no_carry
+	inc b
+.no_carry
+	inc hl
 	ld a, h
-	sbc d
-	ld h, a
 	or l
-	jr nz, .store
-	inc l
-.store
+	jr nz, .shift
+	inc b
+.shift
+	srl b
+	rr h
+	rr l
+	srl b
+	rr h
+	rr l
 	ld a, h
 	ld [wCurDamage], a
 	ld a, l
@@ -70,7 +77,7 @@ DB_ChooseTarget::
 	and a
 	jr z, .auto
 	call DB_GetMoveTarget
-	ld [wDBScratch + 31], a
+	ld [wDBTargetCat], a
 	call DB_NeedsTargetChoice
 	jr z, .auto
 IF DEF(DEBUG_BATTLE)
@@ -88,7 +95,7 @@ ENDC
 	ret c
 	jr .store
 .default
-	ld a, [wDBScratch + 31]
+	ld a, [wDBTargetCat]
 	cp TARGET_USER_OR_ALLY
 	ld a, [wDBCursorPos]
 	jr z, .store
@@ -111,7 +118,7 @@ DB_AIChooseTarget::
 ; a = enemy position -> c = the player position it aims at.
 ; Scores each active foe with the ordinary AI and keeps the better one; the
 ; chosen move is re-picked against that foe by the caller.
-	ld [wDBScratch + 30], a
+	ld [wDBAIBestScore], a
 	ld b, a
 	xor 1
 	ld c, a ; foe across
@@ -137,13 +144,13 @@ DB_AIChooseTarget::
 	ret
 .score
 	; best (lowest) AI score against each foe
-	ld a, [wDBScratch + 30]
+	ld a, [wDBAIBestScore]
 	ld b, a
 	push bc
 	call DB_LoadPair
 	farcall AIChooseMove
 	call DB_AIBestScore
-	ld [wDBScratch + 29], a
+	ld [wDBAIBestPos], a
 	pop bc
 	ld a, c
 	xor 2
@@ -153,7 +160,7 @@ DB_AIChooseTarget::
 	farcall AIChooseMove
 	call DB_AIBestScore
 	pop bc
-	ld hl, wDBScratch + 29
+	ld hl, wDBAIBestPos
 	cp [hl]
 	ret c ; the second foe scores better
 	jr nz, .first
@@ -181,16 +188,17 @@ DB_AISwitchOrItem:
 	ret nz
 	xor a
 	ld [wDBAISwitched], a
+	call DB_CheckEnemyTrapped ; by either player battler (the singles AI sees one)
+	sbc a
+	ld [wDBAITrapped], a
 	call DB_AIHideExcluded
-	ld a, [wDBAIPos]
-	call DB_TagSpeaker
+	; (DB_SelectEnemyActions made this battler's trainer the AI owner)
 	ld a, 1
 	ld [wDBAIDeciding], a
 	farcall AI_SwitchOrTryItem
 	push af
 	xor a
 	ld [wDBAIDeciding], a
-	call DB_TagUseNamesIfTag
 	call DB_AIRestoreExcluded
 	pop af
 	ret nc ; keeps its move
@@ -202,6 +210,192 @@ DB_AISwitchOrItem:
 	ld b, DBACTION_ITEM
 	jp DB_SetAction
 
+DB_LiveAbilityAt:
+; a = position -> a = its ability if it is on the field with HP left, else 0.
+; Uses the loaded copy for a battler in a working area. Preserves bc/de/hl.
+	push hl
+	push bc
+	ld b, a
+	call DB_IsActive
+	jr z, .none
+	ld a, [wDBLoadedPlayer]
+	cp b
+	jr z, .player
+	ld a, [wDBLoadedEnemy]
+	cp b
+	jr z, .enemy
+	ld a, b
+	call DB_GetHPNonzero
+	jr z, .none
+	ld a, b
+	ld c, DBB_ABILITY
+	call DB_ReadBlockByte
+	jr .done
+.player
+	ld a, [wBattleMonHP]
+	ld h, a
+	ld a, [wBattleMonHP + 1]
+	or h
+	jr z, .none
+	ld a, [wPlayerAbility]
+	jr .done
+.enemy
+	ld a, [wEnemyMonHP]
+	ld h, a
+	ld a, [wEnemyMonHP + 1]
+	or h
+	jr z, .none
+	ld a, [wEnemyAbility]
+	jr .done
+.none
+	xor a
+.done
+	pop bc
+	pop hl
+	ret
+
+DB_OtherGasOnField::
+; Carry if a battler outside the working pair is on the field with
+; Neutralizing Gas (the pair's own Gas is checked by the singles code).
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ld c, 0
+.loop
+	ld a, [wDBLoadedPlayer]
+	cp c
+	jr z, .next
+	ld a, [wDBLoadedEnemy]
+	cp c
+	jr z, .next
+	ld a, c
+	call DB_LiveAbilityAt
+	cp NEUTRALIZING_GAS
+	jr nz, .next
+	scf
+	ret
+.next
+	inc c
+	ld a, c
+	cp NUM_DB_POSITIONS
+	jr c, .loop
+	and a
+	ret
+
+DB_FieldCloudNine::
+; Carry if any battler on the field has a working Cloud Nine (alive, and no
+; other battler's Neutralizing Gas suppresses it).
+	ld c, 0
+.loop
+	ld a, c
+	call DB_LiveAbilityAt
+	cp CLOUD_NINE
+	jr nz, .next
+	; suppressed by someone else's Neutralizing Gas?
+	ld b, 0
+.gas
+	ld a, b
+	cp c
+	jr z, .gas_next
+	call DB_LiveAbilityAt
+	cp NEUTRALIZING_GAS
+	jr z, .next
+.gas_next
+	inc b
+	ld a, b
+	cp NUM_DB_POSITIONS
+	jr c, .gas
+	scf
+	ret
+.next
+	inc c
+	ld a, c
+	cp NUM_DB_POSITIONS
+	jr c, .loop
+	and a
+	ret
+
+DB_CheckPlayerTrapped::
+; CheckPlayerIsTrapped in doubles: the player battler in the player area
+; can't leave if either foe traps it. Carry if trapped. The pair is put back.
+	ld a, [wDBLoadedPlayer]
+	ld [wDBTrapUser], a
+	ld a, [wDBLoadedEnemy]
+	ld [wDBTrapFoe], a
+	ld a, DB_ENEMY_LEFT
+	call .try
+	jr c, .trapped
+	ld a, DB_ENEMY_RIGHT
+	call .try
+	jr c, .trapped
+	call DB_TrapRestorePair
+	and a
+	ret
+.trapped
+	call DB_TrapRestorePair
+	scf
+	ret
+.try
+	ld [wDBTrapCheck], a
+	call DB_IsActive
+	ret z ; (nc)
+	call DB_StoreLoaded
+	ld a, [wDBTrapUser]
+	ld b, a
+	ld a, [wDBTrapCheck]
+	ld c, a
+	call DB_LoadPair
+	farcall CheckPlayerIsTrapped_One
+	ret
+
+DB_CheckEnemyTrapped:
+; Before the singles switch AI: carry if either player battler traps the
+; enemy battler at [wDBAIPos]. The pair is put back.
+	ld a, [wDBLoadedEnemy]
+	ld [wDBTrapUser], a
+	ld a, [wDBLoadedPlayer]
+	ld [wDBTrapFoe], a
+	ld a, DB_PLAYER_LEFT
+	call .try
+	jr c, .trapped
+	ld a, DB_PLAYER_RIGHT
+	call .try
+	jr c, .trapped
+	call .restore
+	and a
+	ret
+.trapped
+	call .restore
+	scf
+	ret
+.try
+	ld [wDBTrapCheck], a
+	call DB_IsActive
+	ret z
+	call DB_StoreLoaded
+	ld a, [wDBTrapUser]
+	ld b, a
+	ld a, [wDBTrapCheck]
+	ld c, a
+	call DB_LoadPair
+	farcall AI_EnemyIsTrapped
+	ret
+.restore
+	call DB_StoreLoaded
+	ld a, [wDBTrapUser]
+	ld b, a
+	ld a, [wDBTrapFoe]
+	ld c, a
+	jp DB_LoadPair
+
+DB_TrapRestorePair:
+	call DB_StoreLoaded
+	ld a, [wDBTrapUser]
+	ld b, a
+	ld a, [wDBTrapFoe]
+	ld c, a
+	jp DB_LoadPair
+
 DB_AISwitchHook::
 ; Farcalled at the top of AI_Switch. Doubles: record the switch (into
 ; [wEnemySwitchMonIndex], or the first healthy reserve) as this battler's
@@ -209,6 +403,9 @@ DB_AISwitchHook::
 	ld a, [wDBAIDeciding]
 	and a
 	ret z ; (other switches - Baton Pass, U-turn... - go their own way)
+	ld a, [wDBAITrapped]
+	and a
+	jr nz, .none ; a player battler traps it: keep the chosen move
 	ld a, [wEnemySwitchMonIndex]
 	ld b, a
 	xor a
@@ -285,6 +482,17 @@ DB_PickEnemyReplacement:
 ; the trainer's own replacement logic (elite trainers' full scoring, others
 ; the singles type-matchup pick); carry if there is none.
 	ld [wDBAIPos], a
+	call DB_TagAIOwner ; the partner picks its own replacements
+	call .pick
+	push af
+	push bc
+	call DB_TagAIOwnerEnd
+	pop bc
+	pop af
+	ret
+
+.pick
+	ld a, [wDBAIPos]
 	call DB_FindEnemyReserve ; b = first available (fallback)
 	ret c
 	push bc
@@ -571,10 +779,10 @@ DB_AIAdjustForDoubles::
 	jr nc, .limit_ok
 	ld a, $ff
 .limit_ok
-	ld [wDBScratch + 28], a ; worst score worth switching to
+	ld [wDBAIWorstOK], a ; worst score worth switching to
 	ld a, $ff
-	ld [wDBScratch + 27], a ; best alternative so far
-	ld [wDBScratch + 26], a ; its slot
+	ld [wDBAIAltScore], a ; best alternative so far
+	ld [wDBAIAltSlot], a ; its slot
 	ld c, 0
 .slot
 	ld hl, wEnemyMonMoves
@@ -606,23 +814,23 @@ DB_AIAdjustForDoubles::
 	ld a, c
 	call DB_AIScore
 	ld b, a
-	ld a, [wDBScratch + 28]
+	ld a, [wDBAIWorstOK]
 	cp b
 	jr c, .next ; too much worse
-	ld a, [wDBScratch + 27]
+	ld a, [wDBAIAltScore]
 	cp b
 	jr c, .next
 	jr z, .next
 	ld a, b
-	ld [wDBScratch + 27], a
+	ld [wDBAIAltScore], a
 	ld a, c
-	ld [wDBScratch + 26], a
+	ld [wDBAIAltSlot], a
 .next
 	inc c
 	ld a, c
 	cp NUM_MOVES
 	jr c, .slot
-	ld a, [wDBScratch + 26]
+	ld a, [wDBAIAltSlot]
 	cp NUM_MOVES
 	ret nc ; nothing better: accept the friendly fire
 	ld [wCurEnemyMoveNum], a

@@ -330,6 +330,9 @@ DB_TextboxFixup::
 	ld a, [wDBScreenActive]
 	and a
 	ret z
+	ld a, [wDBFullMenu]
+	and a
+	ret nz ; a text box over the party menu or bag keeps the singles shape
 	ld a, [wTileMap + 12 * SCREEN_WIDTH]
 	cp "┌"
 	ret nz
@@ -374,6 +377,9 @@ DB_MenuBoxFixup::
 	ld a, [wDBScreenActive]
 	and a
 	ret z
+	ld a, [wDBFullMenu]
+	and a
+	ret nz
 	ld a, [wTileMap + 12 * SCREEN_WIDTH + 8]
 	cp "┌"
 	ret nz
@@ -1478,6 +1484,11 @@ DB_GfxFaint::
 ; ---------------------------------------------------------------------------
 ; Compact HUDs
 
+DB_AfterBagItemHUDs::
+; A bag item may have healed either player battler: redraw every HUD.
+	ld a, [wDBScreenActive]
+	and a
+	ret z
 DB_GfxDrawAllHUDs::
 	call DB_StoreLoaded
 	xor a
@@ -1879,14 +1890,14 @@ DB_DrawHUDText:
 	ld a, [wDBGfxPos]
 	ld c, DBB_MON + DB_MON_STATUS
 	call DB_ReadBlockByte
-	ld [wDBString], a
+	ld [wDBStatusBuf], a
 	ld a, [wDBGfxPos]
 	ld c, DBB_MON + DB_MON_STATUS + 1
 	call DB_ReadBlockByte
-	ld [wDBString + 1], a
+	ld [wDBStatusBuf + 1], a
 	pop hl
 	push hl
-	ld de, wDBString
+	ld de, wDBStatusBuf
 	predef PlaceNonFaintStatus
 	pop hl
 	ret nz ; a status was printed
@@ -2151,76 +2162,13 @@ DB_WriteDecimal16:
 
 DB_RenderNarrow:
 ; Render the string at de (bank 5, "@" ends it) into c tiles at hl (bank 5),
-; two 4-pixel glyphs per tile.
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wDBString)
-	ldh [rSVBK], a
-.tile
-	push bc
-	ld a, [de]
-	cp "@"
-	jr z, .space1
-	inc de
-	jr .got1
-.space1
-	ld a, " "
-.got1
-	ld b, a
-	ld a, [de]
-	cp "@"
-	jr z, .space2
-	inc de
-	jr .got2
-.space2
-	ld a, " "
-.got2
-	ld c, a
-	; rows: (glyph b << 4) | glyph c
-	push de
-	push hl
-	ld l, b
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	add hl, hl
-	ld de, DBNarrowFont
-	add hl, de
-	ld d, h
-	ld e, l ; de = left glyph
-	ld l, c
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	add hl, hl
-	ld bc, DBNarrowFont
-	add hl, bc ; hl = right glyph
-	ld b, h
-	ld c, l
-	pop hl
-	ld a, 8
-.row
-	push af
-	ld a, [de]
-	swap a
-	push hl
-	ld h, b
-	ld l, c
-	or [hl]
-	pop hl
-	ld [hli], a
-	ld [hli], a
-	inc de
-	inc bc
-	pop af
-	dec a
-	jr nz, .row
-	pop de
-	pop bc
-	dec c
-	jr nz, .tile
-	pop af
-	ldh [rSVBK], a
+; two 4-pixel glyphs per tile. (The font and renderer live in their own
+; bank: engine/battle/double_battle_font.asm.)
+	ld a, l
+	ld [wDBRenderDest], a
+	ld a, h
+	ld [wDBRenderDest + 1], a
+	farcall DB_RenderNarrowFar
 	ret
 
 DB_UploadText:
@@ -2496,6 +2444,15 @@ DB_PromptRefresh::
 	ld a, [wDBScreenActive]
 	and a
 	ret z
+	call DB_ReloadOtherPics
+	jr DB_PromptRearmNow
+
+DB_ReloadOtherPics::
+; Reload the pic of every shown battler that isn't in a working area (the
+; singles code reloads those two). For returns from full-screen menus.
+	ld a, [wDBScreenActive]
+	and a
+	ret z
 	xor a
 .pics
 	ld [wDBGfxPos], a
@@ -2517,6 +2474,8 @@ DB_PromptRefresh::
 	inc a
 	cp NUM_DB_POSITIONS
 	jr c, .pics
+	ret
+
 DB_PromptRearmNow:
 	call DB_PromptRender
 	ld a, 2
@@ -2779,7 +2738,7 @@ DB_TargetSelectUI:
 	ld a, [wDBGfxPos]
 	cp b
 	jr z, .skip ; never the user itself
-	ld a, [wDBScratch + 31] ; target category
+	ld a, [wDBTargetCat] ; target category
 	cp TARGET_FOE_ONLY
 	jr nz, .any
 	ld a, [wDBGfxPos]
@@ -2865,4 +2824,3 @@ DB_ClearAreaHUD::
 	cp DB_NO_POSITION
 	ret z
 	jp DB_ClearHUD
-INCLUDE "data/battle/narrow_font.asm"

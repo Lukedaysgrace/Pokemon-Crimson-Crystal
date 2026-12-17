@@ -889,6 +889,7 @@ BattleTrapTarget_Core:
 	and 1
 	add 5
 	ld [hl], a
+	farcall DB_NoteWrapSrc ; doubles: binding lasts while its source stays
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld [de], a

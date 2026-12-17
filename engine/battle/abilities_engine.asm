@@ -109,7 +109,29 @@ GetOpponentAbility::
 	cp NEUTRALIZING_GAS
 	ld a, l
 	pop hl
-	ret nz
+	jr z, .user_gas
+	; double battles: any other battler's Neutralizing Gas covers the field
+	push af
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .no_field_gas
+	push bc
+	push de
+	push hl
+	farcall DB_OtherGasOnField
+	pop hl
+	pop de
+	pop bc
+	jr c, .field_gas
+.no_field_gas
+	pop af
+	ret
+.field_gas
+	pop af
+	push bc
+	ld b, a
+	jr .gas_active
+.user_gas
 	; A fainted Neutralizing Gas holder no longer suppresses the field,
 	; except while its committed Selfdestruct hit is still resolving.
 	; Keep the opponent's ability in b while checking the current user.
@@ -464,6 +486,15 @@ CheckNeutralizingGasEnded:
 	call OppHasFainted
 	ret nz ; the mon already out still has it
 .ended
+	; double battles: a holder outside the loaded pair keeps it going
+	push bc
+	push de
+	push hl
+	farcall DB_OtherGasOnField
+	pop hl
+	pop de
+	pop bc
+	ret c
 	xor a
 	ld [wNeutralizingGasActive], a
 	call OppHasFainted
@@ -1022,6 +1053,17 @@ RefreshWeatherSuppression::
 ; Recompute Cloud Nine's field state after entry or an ability change.
 ; Fainted holders do not suppress weather; Neutralizing Gas is respected
 ; by the effective-ability helpers.
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles
+	; double battles: any of the four battlers (not just the loaded pair)
+	farcall DB_FieldCloudNine
+	ld hl, wBattleWeather
+	res WEATHER_SUPPRESSED_F, [hl]
+	ret nc
+	set WEATHER_SUPPRESSED_F, [hl]
+	ret
+.singles
 	ld hl, wBattleWeather
 	res WEATHER_SUPPRESSED_F, [hl]
 	ld a, [wBattleMonHP]
@@ -4826,6 +4868,16 @@ RunPostDamageDefenderHeldItems:
 LifeOrbRecoil::
 	; Once after the full move and defender's after-move ability, so
 	; Pickpocket can take the Orb before its recoil event.
+	; Double battles: a spread move runs this once per target; the recoil
+	; waits until all targets are done (DB_DoMove -> LifeOrbRecoil_Apply).
+	ld a, [wDBSpread]
+	and a
+	jr z, LifeOrbRecoil_Apply
+	ld a, 1
+	ld [wDBLifeOrbPending], a
+	ret
+
+LifeOrbRecoil_Apply::
 	callfar GetUserItem
 	ld a, b
 	cp HELD_LIFE_ORB
@@ -7386,6 +7438,14 @@ TechnicianBoostsCurrentHit:
 CheckPlayerIsTrapped::
 ; Carry if the player's mon can't be recalled: Wrap, Mean Look, or an
 ; enemy trapping ability. (Lives here to keep Battle Core bytes down.)
+; Double battles: checked against each foe on the field in turn.
+	ld a, [wDoubleBattle]
+	and a
+	jr z, CheckPlayerIsTrapped_One
+	farcall DB_CheckPlayerTrapped
+	ret
+
+CheckPlayerIsTrapped_One::
 	ld a, [wBattleMonType1]
 	cp GHOST
 	jr z, .free
