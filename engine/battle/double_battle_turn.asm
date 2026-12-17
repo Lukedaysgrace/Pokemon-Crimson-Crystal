@@ -2770,6 +2770,6 @@ ENDC
 	call DelayFrame
 	farcall _LoadHPBar
 	call CloseWindow
-	call GetMemSGBLayout
-	call SetPalettes
+	; the screen stays blank until the redraw is complete (it turns the
+	; palettes back on itself)
 	jp DB_GfxRedrawField

@@ -21,7 +21,7 @@ DB_TILE_TEXT_PL     EQU $93 ; 11 tiles
 DB_TILE_TEXT_PR     EQU $9e ; 11 tiles
 DB_TILE_PIC_PR      EQU $ab
 DB_TILE_PIC_ER      EQU $cf
-DB_TILE_PROMPT      EQU $40 ; 14 tiles in the animation buffer (idle while choosing)
+; DB_TILE_PROMPT: constants/double_battle_constants.asm
 
 DB_PAL_HP_GREEN_RED EQU 2 ; white, red, green, black
 DB_PAL_HP_YELLOW    EQU 3
@@ -367,6 +367,45 @@ DB_TextboxFixup::
 	ld [wDBPromptArm], a
 	jp DB_PlacePrompt
 
+DB_MenuBoxFixup::
+; After Draw2DMenu draws the battle menu (cols 8-19 from row 12): like the
+; doubles text box, its top edge goes on row 13 and row 12 stays the field
+; (the right-hand player pic's bottom row and HP numbers).
+	ld a, [wDBScreenActive]
+	and a
+	ret z
+	ld a, [wTileMap + 12 * SCREEN_WIDTH + 8]
+	cp "┌"
+	ret nz
+	ld a, [wTileMap + 13 * SCREEN_WIDTH + 8]
+	cp "│"
+	ret nz
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wDBRow12Tiles)
+	ldh [rSVBK], a
+	ld hl, wDBRow12Tiles + 8
+	decoord 8, 12
+	ld bc, SCREEN_WIDTH - 8
+	call CopyBytes
+	ld hl, wDBRow12Attrs + 8
+	decoord 8, 12, wAttrMap
+	ld bc, SCREEN_WIDTH - 8
+	call CopyBytes
+	pop af
+	ldh [rSVBK], a
+	hlcoord 8, 13
+	ld a, "┌"
+	ld [hli], a
+	ld a, "─"
+	ld c, SCREEN_WIDTH - 8 - 2
+.border
+	ld [hli], a
+	dec c
+	jr nz, .border
+	ld [hl], "┐"
+	ret
+
 DB_LoadHUDTiles:
 ; Bank 1: red HP bar fills (colour 2 -> colour 1 of palette 2) and a blank.
 	ldh a, [rSVBK]
@@ -474,6 +513,12 @@ DB_GfxClearField:
 DB_BuildAttrMap::
 ; Replaces FinishBattleScreenLayout in doubles: text palette everywhere,
 ; then each battler's pic and HUD colours.
+	call DB_BuildAttrMapNoApply
+	farcall ApplyAttrMap
+	ret
+
+DB_BuildAttrMapNoApply::
+; DB_BuildAttrMap in WRAM only (HUD tiles and attributes; no VRAM).
 	hlcoord 0, 0, wAttrMap
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	ld a, PAL_BATTLE_BG_TEXT
@@ -492,16 +537,18 @@ DB_BuildAttrMap::
 	inc a
 	cp NUM_DB_POSITIONS
 	jr c, .loop
-	call DB_SaveRow12
-	farcall ApplyAttrMap
-	ret
+	; keep the "What will X do?" prompt's bank-1 attributes if it is shown
+	ld a, [wTileMap + 14 * SCREEN_WIDTH + 1]
+	cp DB_TILE_PROMPT
+	call z, DB_PlacePrompt
+	jp DB_SaveRow12
 
 RestoreMoveMenuAttrs::
 ; After the move list closes (ParsePlayerAction): give the scene its own
 ; attributes back where the move info box drew.
 	ld a, [wDBScreenActive]
 	and a
-	jp nz, DB_BuildAttrMap
+	jp nz, DB_BuildAttrMapNoApply ; (CGBOnly_CopyTilemapAtOnce follows)
 	hlcoord 0, 8, wAttrMap
 	lb bc, 4, 10
 	xor a ; PAL_BATTLE_BG_PLAYER
@@ -517,8 +564,10 @@ RestoreMoveMenuAttrs::
 	ret
 
 DB_GfxRedrawField::
-; Full redraw after a full-screen menu (party, bag).
+; Full redraw after a full-screen menu (party, bag). Nothing reaches the
+; screen until the final commit; palettes come on after it.
 	xor a
+	ldh [hBGMapMode], a
 	call DB_LoadNaturalPair ; (no ally target mirrored in the areas)
 	call DB_LoadHUDTiles
 	call DB_GfxClearField
@@ -539,8 +588,10 @@ DB_GfxRedrawField::
 	jr c, .loop
 	ld b, SCGB_BATTLE_COLORS
 	call GetSGBLayout
-	call SetPalettes
 	call DB_CommitScreen
+	call SetPalettes
+	ld a, 1
+	ldh [hBGMapMode], a
 	jp LoadTileMapToTempTileMap
 
 DB_CommitScreen::
@@ -1072,9 +1123,12 @@ DB_DropSubRight:
 	ld a, b
 	call DB_AreaPosition
 	cp DB_NO_POSITION
-	ret z
+	ret z ; (nc)
 	bit 1, a
-	ret z
+	jr nz, .right
+	and a ; nc: a left-hand pic loads as in singles (cp left carry set)
+	ret
+.right
 	call DB_GfxLoadPicNoSub
 	scf
 	ret
@@ -1247,7 +1301,14 @@ DB_ClearPic::
 
 DB_GfxSendOut::
 ; a = position (loaded in its own area): pic, cry, front-pic animation, HUD.
+; No tiles-only BG map transfers meanwhile: a right-hand pic's cells change
+; VRAM bank, so tiles and attributes may only reach the screen together
+; (DB_CommitScreen).
+; (.done turns tiles-only transfers back on, as before.)
 	ld [wDBGfxPos], a
+	xor a
+	ldh [hBGMapMode], a
+	ld a, [wDBGfxPos]
 	ld b, 1
 	call DB_SetShown
 	ld a, [wDBGfxPos]
@@ -2404,6 +2465,66 @@ DB_GfxShowSelecting::
 	farcall EmptyBattleTextbox
 	call DB_CommitScreen ; (the old prompt's tiles leave the screen first)
 	call DB_StoreLoaded
+	call DB_PromptRender
+	; the battle menu draws its empty text box twice before it snapshots the
+	; screen; DB_TextboxFixup puts the prompt into both
+	ld a, 2
+	ld [wDBPromptArm], a
+	call DB_PlacePrompt
+	call DB_CommitScreen
+	ld a, [wDBSelecting]
+	jp DB_ShowArrow
+
+DB_RearmPrompt::
+; BattleMenu entry: coming back to the menu (from the party menu, the bag,
+; a refusal message...) the prompt was used up; render and arm it again,
+; and put the arrow back over the Pokemon choosing.
+	ld a, [wDBScreenActive]
+	and a
+	ret z
+	ld a, [wDBPromptArm]
+	and a
+	call z, DB_PromptRearmNow
+	ld a, [wDBSelecting]
+	jp DB_ShowArrow
+
+DB_PromptRefresh::
+; Party menu / bag closing (screen still blank): those menus reused the
+; prompt's tile graphics and the pic slots. The singles code has just
+; reloaded the two Pokemon in the areas; reload the others' pics, then the
+; prompt (the restored screen map still shows it).
+	ld a, [wDBScreenActive]
+	and a
+	ret z
+	xor a
+.pics
+	ld [wDBGfxPos], a
+	call DB_IsShown
+	jr z, .next
+	ld a, [wDBLoadedPlayer]
+	ld b, a
+	ld a, [wDBGfxPos]
+	cp b
+	jr z, .next
+	ld a, [wDBLoadedEnemy]
+	ld b, a
+	ld a, [wDBGfxPos]
+	cp b
+	jr z, .next
+	call DB_GfxLoadPicSafe
+.next
+	ld a, [wDBGfxPos]
+	inc a
+	cp NUM_DB_POSITIONS
+	jr c, .pics
+DB_PromptRearmNow:
+	call DB_PromptRender
+	ld a, 2
+	ld [wDBPromptArm], a
+	ret
+
+DB_PromptRender:
+; "What will" / "<NAME> do?" for wDBSelecting into the prompt tiles.
 	ld a, [wDBSelecting]
 	ld [wDBGfxPos], a
 	; line 1
@@ -2447,15 +2568,40 @@ DB_GfxShowSelecting::
 	ld c, 7
 	call DB_RenderNarrow
 	ld hl, vTiles2 tile (DB_TILE_PROMPT + 7)
-	call DB_PromptUpload
-	; the battle menu draws its empty text box twice before it snapshots the
-	; screen; DB_TextboxFixup puts the prompt into both
-	ld a, 2
-	ld [wDBPromptArm], a
-	call DB_PlacePrompt
-	call DB_CommitScreen
-	ld a, [wDBSelecting]
-	jp DB_ShowArrow
+	jp DB_PromptUpload
+
+DB_HidePromptForMoves::
+; The move list covers most of the text box; blank what would be left of
+; the prompt ("What w"/"PIKACH"), as singles leaves that corner empty. The
+; arrow still marks who is choosing; BattleMenu re-arms the prompt.
+	ld a, [wDBScreenActive]
+	and a
+	ret z
+	ld c, 3 ; columns 1-3: the move list box (drawn already) covers 4-7
+DB_BlankPrompt:
+; c = columns from column 1: blank the prompt rows (tiles and attributes),
+; if the prompt is there. nz if it was.
+	ld a, [wTileMap + 14 * SCREEN_WIDTH + 1]
+	cp DB_TILE_PROMPT
+	ret nz
+	hlcoord 1, 14
+	call .row
+	hlcoord 1, 16
+	call .row
+	or 1
+	ret
+.row
+	ld b, c
+.cell
+	ld [hl], " "
+	push hl
+	call DB_AttrOf
+	ld [hl], PAL_BATTLE_BG_TEXT
+	pop hl
+	inc hl
+	dec b
+	jr nz, .cell
+	ret
 
 DB_PlacePrompt:
 	hlcoord 1, 14
@@ -2501,8 +2647,14 @@ DB_PromptDo:
 	db " do?@"
 
 DB_GfxHideSelecting::
+; This Pokemon has chosen. Take the prompt off the screen with its bank-1
+; attributes, so text printed next (some of it tiles-only, like a trainer's
+; item message) never lands on them.
 	xor a
 	ld [wDBPromptArm], a
+	ld c, 7
+	call DB_BlankPrompt
+	call nz, DB_CommitScreen
 	jp DB_HideArrow
 
 DB_ShowArrow:

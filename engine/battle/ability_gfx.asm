@@ -830,7 +830,10 @@ RestoreBattleAttrMapNoPalettes:
 	ld a, [wDBScreenActive]
 	and a
 	jr z, .singles
-	farcall DB_BuildAttrMap ; double battle layout
+	; Double battle layout: the backup can predate a HUD drawn under the
+	; banner, so rebuild HUDs and attributes and send both maps together.
+	farcall DB_BuildAttrMapNoApply
+	farcall DB_CommitScreen
 	ret
 .singles
 	; Same battle regions as _CGB_FinishBattleScreenLayout, minus palette data.
@@ -916,8 +919,11 @@ DismissAbilityOverlaySide:
 	ld [hl], a
 	pop de
 	pop hl
-	; BGMap cell <- (tile, attribute) in one hblank
-	call WriteBGCellAtomic
+	; BGMap cell <- (tile, attribute) in one hblank. Double battles
+	; rebuild and commit the whole screen afterwards instead.
+	ld a, [wDBScreenActive]
+	and a
+	call z, WriteBGCellAtomic
 	inc hl
 	inc de
 	pop bc

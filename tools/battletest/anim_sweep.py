@@ -68,12 +68,68 @@ def diff(base, now):
     return out
 
 
+# Bank 1 tiles the doubles screen may show (DB layout): HP fills, HUD text
+# and blank, the two right-hand pics, the ability banner and the prompt.
+def bank1_ok(t):
+    return 0x80 <= t <= 0xA9 or t >= 0xAB or t <= 0x4D
+
+
+PIC_RECTS = {  # position -> (x, y, w, h, first tile, bank)
+    "P-L": (0, 7, 6, 6, 0x31, 0), "E-L": (6, 0, 7, 7, 0x00, 0),
+    "P-R": (6, 7, 6, 6, 0xAB, 1), "E-R": (13, 0, 7, 7, 0xCF, 1),
+}
+PAL_OF = {"P-L": 0, "E-L": 1, "P-R": 6, "E-R": 5}
+
+
+def read_map(pb):
+    tiles = [pb.memory[0, 0x9800 + r * 32 + c] for r in range(13) for c in range(20)]
+    attrs = [pb.memory[1, 0x9800 + r * 32 + c] for r in range(13) for c in range(20)]
+    return tiles, attrs
+
+
+def frame_problems(base_tiles, base_attrs, tiles, attrs, pals, base_pals, combo):
+    """Cells of the field (rows 0-12) that are neither as before, blank, nor
+    a tile of that cell's own pic; and palettes of Pokemon not in the move
+    changing on their own."""
+    user, target = COMBOS[combo].split(">")
+    out = []
+    for i in range(13 * 20):
+        t, a = tiles[i], attrs[i]
+        bank = (a >> 3) & 1
+        if (t, a) == (base_tiles[i], base_attrs[i]):
+            continue
+        if bank == 0 and t == 0x7F or bank == 1 and t == 0xA9:
+            continue  # blank
+        x, y = i % 20, i // 20
+        own = False
+        for pos, (px, py, w, h, first, pbank) in PIC_RECTS.items():
+            if px <= x < px + w and py <= y < py + h:
+                # a pic tile of this slot (possibly moved within it)
+                own = bank == pbank and first <= t < first + w * h
+        if own:
+            continue
+        if bank == 1 and not bank1_ok(t):
+            out.append(f"bad bank-1 tile {t:02x} at ({x},{y}) was {base_tiles[i]:02x}/{base_attrs[i]:02x} now attr {a:02x}")
+        elif base_tiles[i] == t and (base_attrs[i] >> 3 & 1) != bank:
+            out.append(f"wrong VRAM bank at ({x},{y})")
+        elif base_tiles[i] != t:
+            out.append(f"stray tile {t:02x}/{a:02x} at ({x},{y})")
+    involved = {PAL_OF[user], PAL_OF[target]}
+    changed = {p for p in range(8) if pals[p * 8:p * 8 + 8] != base_pals[p * 8:p * 8 + 8]}
+    others = {p for p in changed if p in (0, 1, 5, 6) and p not in involved}
+    if others and not (changed & involved):
+        out.append(f"palette {sorted(others)} changed without the user/target's")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="first", type=int, default=1)
     ap.add_argument("--to", dest="last", type=int, default=0)
     ap.add_argument("--shots", help="save a mid-animation frame per animation here")
     ap.add_argument("--report", default="anim_sweep_report.txt")
+    ap.add_argument("--frames", action="store_true",
+                    help="also check every frame while an animation plays")
     args = ap.parse_args()
 
     h = DoublesHarness(instant_text=True)
@@ -103,6 +159,7 @@ def main():
     state = {"base": None, "results": [], "done": False, "count": 0, "since": 0}
 
     def on_check(_):
+        playing["on"] = False
         combo = m.read("wDBSweepCombo")
         if combo == 0xFF:
             state["base"] = snapshot(h)
@@ -125,10 +182,46 @@ def main():
     bank, addr = h.sym["DB_DebugSweepCheck.hook"]
     h.pb.hook_register(bank, addr, on_check, None)
 
+    playing = {"on": False, "combo": 0}
+    frame_bad = {}
+
+    def on_play(_):
+        if state["base"] is None:
+            return
+        playing["on"] = True
+        playing["combo"] = (len(state["results"])) % len(COMBOS)
+        tiles, attrs = read_map(h.pb)
+        playing["base"] = (tiles, attrs, bytes(m.read_bytes("wBGPals2", 64)))
+
+    if args.frames:
+        b, a = h.sym["PlayBattleAnim"]
+        h.pb.hook_register(b, a, on_play, None)
+
     hung = None
     while not state["done"]:
         h.pb.button("a", 2)
-        h.tick(8)
+        if args.frames and playing["on"]:
+            for _ in range(8):
+                h.pb.tick(1, False)
+                if not playing["on"]:
+                    break
+                tiles, attrs = read_map(h.pb)
+                pals = bytes(m.read_bytes("wBGPals2", 64))
+                bt, ba, bp = playing["base"]
+                probs = frame_problems(bt, ba, tiles, attrs, pals, bp, playing["combo"])
+                # The palette buffer can be caught mid-copy; hardware only
+                # takes it once complete, so a palette finding must hold for
+                # two frames in a row.
+                pal_now = {q for q in probs if q.startswith("palette")}
+                probs = [q for q in probs if not q.startswith("palette")] + \
+                    sorted(pal_now & playing.get("pal_prev", set()))
+                playing["pal_prev"] = pal_now
+                if probs:
+                    move = m.read("wDBSweepMove") | (m.read("wDBSweepMove", 1) << 8)
+                    key = (move, COMBOS[playing["combo"]])
+                    frame_bad.setdefault(key, set()).update(probs[:3])
+        else:
+            h.tick(8)
         state["since"] += 8
         if state["since"] > 60 * 60 * (3 if state["base"] is None else 1):  # a minute of game time without a checkpoint
             move = m.read("wDBSweepMove") | (m.read("wDBSweepMove", 1) << 8)
@@ -138,6 +231,9 @@ def main():
             hung = ("crash", h.state())
             break
 
+    for (move, combo), probs in frame_bad.items():
+        name = con.moves_by_index.get(move, f"MOVE_{move}")
+        state["results"].append((move, name, combo, ["during: " + "; ".join(sorted(probs)[:4])], 0))
     bad = [r for r in state["results"] if r[3]]
     with open(args.report, "w") as f:
         f.write(f"{state['count']} animations played, {len(bad)} left a difference\n")
