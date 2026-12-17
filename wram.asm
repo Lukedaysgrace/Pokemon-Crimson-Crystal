@@ -900,6 +900,8 @@ wDBPursuitPos::  db ; DB_PursuitIntercept: the position switching out
 wDBScanBest::    db ; Forewarn / Anticipation: result so far over both foes
 wDBScanMove::    db
 wDBScanTies::    db
+wDBAppearanceDVs::   dw ; DB_GetAppearance: a party struct's DVs and its
+wDBAppearanceFlags:: db ; shiny/gender flags (GetShinyGenderFlags knows them)
 wBattleEnd::
 
 NEXTU ; c608

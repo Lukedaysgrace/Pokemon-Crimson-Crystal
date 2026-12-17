@@ -78,6 +78,10 @@ GetMonPicFemaleFormFromDVs:
 	call .Match
 	ld a, [wOTTrademonShinyGender]
 	jr z, .got_flags
+	ld de, wDBAppearanceDVs ; double battles: DB_GetAppearance's copy
+	call .Match
+	ld a, [wDBAppearanceFlags]
+	jr z, .got_flags
 	ld de, wBattleMonDVs
 	call .Match
 	jr nz, .party_layout
