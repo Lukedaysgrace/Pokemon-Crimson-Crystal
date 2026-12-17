@@ -194786,17 +194786,17 @@
       "Ice"
     ],
     "abilities": [
-      "Snow Cloak",
-      "Inner Focus",
+      "Intimidate",
+      "Moxie",
       "Slush Rush"
     ],
     "ability_slots": [
       {
-        "name": "Snow Cloak",
+        "name": "Intimidate",
         "slot": 1
       },
       {
-        "name": "Inner Focus",
+        "name": "Moxie",
         "slot": 2
       },
       {
@@ -195064,17 +195064,17 @@
       "Fighting"
     ],
     "abilities": [
-      "Tough Claws",
-      "Inner Focus",
+      "Intimidate",
+      "Moxie",
       "Slush Rush"
     ],
     "ability_slots": [
       {
-        "name": "Tough Claws",
+        "name": "Intimidate",
         "slot": 1
       },
       {
-        "name": "Inner Focus",
+        "name": "Moxie",
         "slot": 2
       },
       {
