@@ -870,7 +870,7 @@ wDBHiddenMask:: db ; OT slots whose HP is hidden from the AI right now
 wDBAIDeciding:: db ; DB_AISwitchOrItem is running the singles switch/item AI
 wDBAIPos::      db ; enemy position the AI is deciding for
 wDBAISwitched:: db ; AI_Switch was turned into a switch action
-wDBPromptArm::  db ; text box redraws that still get the "What will X do?" prompt
+wIntimidateBannerShown:: db ; Intimidate's banner already shown for this activation (one banner, a drop per foe)
 wDBMoveInfoPal:: db ; palette the move info box icons use (doubles: the yellow HP one)
 wDBGfxPos::     db ; screen layer scratch
 wDBGfxTmp::     ds 4

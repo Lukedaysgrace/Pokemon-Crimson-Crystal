@@ -5966,7 +5966,6 @@ MoveSelectionScreen:
 	ld c, 14
 .got_dims
 	call Textbox
-	farcall DB_HidePromptForMoves
 
 	hlcoord 6, 17 - NUM_MOVES
 	ld a, [wMoveSelectionMenuType]
@@ -6275,10 +6274,10 @@ MoveInfoBox:
 	lb bc, 3, 9
 	call Textbox
 	call MobileTextBorder
-	ld a, [wDBScreenActive] ; doubles: the box covers bank 1 pic tiles, so
-	and a                   ; its attributes must reach VRAM with it
+	ld a, [wDBScreenActive] ; doubles: a row taller; it covers bank 1 pic
+	and a                   ; tiles, so its attributes reach VRAM with it
 	jr z, .attrs_ok
-	farcall DB_CommitScreen
+	farcall DB_MoveInfoBoxTop
 .attrs_ok
 
 	ld hl, wMenuCursorY

@@ -290,13 +290,12 @@ BattleAnimDelayFrame:
 	ret
 
 ClearActorHud:
+; Singles hide the attacker's HUD during its animation, as Gen 2 does.
+; Double battles keep every HUD up: four of them blinking off and on with
+; each move is only noise.
 	ld a, [wDoubleBattle]
 	and a
-	jr z, .singles
-	ldh a, [hBattleTurn]
-	farcall_a DB_ClearAreaHUD
-	ret
-.singles
+	ret nz
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .player

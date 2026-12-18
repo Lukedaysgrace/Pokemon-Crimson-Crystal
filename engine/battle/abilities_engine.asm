@@ -1017,6 +1017,10 @@ PlayPerTurnWeatherAnim::
 	jr PlayWeatherAnimDE
 
 IntimidateAbility:
+; One banner, then the Attack drop on each foe (in double battles the second
+; foe gets its drop without the banner showing again).
+	xor a
+	ld [wIntimidateBannerShown], a
 	ld hl, .one
 	jp RunForAllFoes
 .one
@@ -1036,7 +1040,11 @@ IntimidateAbility:
 	ld a, b
 	push af
 	call BeginAbility
-	call ShowAbilityActivation
+	ld a, [wIntimidateBannerShown]
+	and a
+	call z, ShowAbilityActivation
+	ld a, 1
+	ld [wIntimidateBannerShown], a
 	call ShowEnemyAbilityActivation
 	call BannerHoldAndDismiss
 	pop af
@@ -1046,7 +1054,13 @@ IntimidateAbility:
 	jp StdBattleTextbox
 
 .intimidate_ok
+	ld a, [wIntimidateBannerShown]
+	and a
+	jr nz, .banner_done
+	inc a
+	ld [wIntimidateBannerShown], a
 	call ShowAbilityBannerBrief
+.banner_done
 	xor a
 	ld [wAttackMissed], a
 	ld [wEffectFailed], a

@@ -31,16 +31,6 @@ DrawBattleWeatherIndicator::
 	ld b, a
 	ld hl, wVirtualOAM
 	ld de, .Positions
-	; double battles: with "What will X do?" in the box (battle menu), sit
-	; to the right of "What will" instead (the move menu blanks the prompt)
-	ld a, [wDBScreenActive]
-	and a
-	jr z, .got_positions
-	ld a, [wTileMap + 14 * SCREEN_WIDTH + 1]
-	cp DB_TILE_PROMPT
-	jr nz, .got_positions
-	ld de, .PositionsDoublesPrompt
-.got_positions
 	ld c, 4
 .sprite
 	ld a, [de]
@@ -74,13 +64,6 @@ DrawBattleWeatherIndicator::
 	db 136, 20 ; bottom left
 	db 128, 28 ; top right
 	db 128, 20 ; top left
-
-.PositionsDoublesPrompt:
-; screen (48, 112): right of the prompt's "What will", left of the menu box
-	db 136, 64
-	db 136, 56
-	db 128, 64
-	db 128, 56
 
 ClearBattleWeatherIndicator::
 ; Battle menus normally freeze hardware OAM (hOAMUpdate = 1). Commit both

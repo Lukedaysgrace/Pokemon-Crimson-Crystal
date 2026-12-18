@@ -10,18 +10,19 @@
 ;
 ; VRAM: positions 0/1 use the singles locations in bank 0 (vTiles2 $31/$00).
 ; Bank 1 BG tiles: $00-$7f animated front pic buffer, $80-$88 red HP fills,
-; $89-$a8 narrow HUD text, $a9 blank, $ab-$ce right player pic,
-; $cf-$ff right enemy pic.
+; $89-$a6 narrow HUD text, $a7/$a8 coloured gender symbols, $a9 blank,
+; $ab-$ce right player pic, $cf-$ff right enemy pic.
 
 DB_TILE_RED_FILL    EQU $80
 DB_TILE_BLANK1      EQU $a9
 DB_TILE_TEXT_EL     EQU $89 ; 5 tiles
 DB_TILE_TEXT_ER     EQU $8e ; 5 tiles
-DB_TILE_TEXT_PL     EQU $93 ; 11 tiles
-DB_TILE_TEXT_PR     EQU $9e ; 11 tiles
+DB_TILE_TEXT_PL     EQU $93 ; 11 tiles (7 used)
+DB_TILE_TEXT_PR     EQU $9e ; 9 tiles (7 used)
+DB_TILE_MALE        EQU $a7 ; ♂ in colour 2: blue in the EXP palette
+DB_TILE_FEMALE      EQU $a8 ; ♀ in colour 1: red in the HP bar palette
 DB_TILE_PIC_PR      EQU $ab
 DB_TILE_PIC_ER      EQU $cf
-; DB_TILE_PROMPT: constants/double_battle_constants.asm
 
 DB_PAL_HP_GREEN_RED EQU 2 ; white, red, green, black
 DB_PAL_HP_YELLOW    EQU 3
@@ -363,12 +364,7 @@ DB_TextboxFixup::
 	dec c
 	jr nz, .border
 	ld [hl], "┐"
-	ld a, [wDBPromptArm]
-	and a
-	ret z
-	dec a
-	ld [wDBPromptArm], a
-	jp DB_PlacePrompt
+	ret
 
 DB_MenuBoxFixup::
 ; After Draw2DMenu draws the battle menu (cols 8-19 from row 12): like the
@@ -456,14 +452,16 @@ DB_LoadHUDTiles:
 	ld hl, vTiles4 tile (DB_TILE_RED_FILL - $80)
 	lb bc, BANK(@), 9
 	call Get2bpp
-	; a blank tile for cleared bank 1 areas
-	ld hl, wDBTextBuf
+	; the coloured gender symbols and a blank tile for cleared bank 1
+	; areas, in one transfer ($a7-$a9)
+	call DB_BuildGenderTiles
+	ld hl, wDBTextBuf + 2 tiles
 	ld bc, 1 tiles
 	xor a
 	call ByteFill
 	ld de, wDBTextBuf
-	ld hl, vTiles4 tile (DB_TILE_BLANK1 - $80)
-	lb bc, BANK(@), 1
+	ld hl, vTiles4 tile (DB_TILE_MALE - $80)
+	lb bc, BANK(@), 3
 	call Get2bpp
 	xor a
 	ldh [rVBK], a
@@ -533,7 +531,7 @@ DB_BuildAttrMapNoApply::
 .loop
 	ld [wDBGfxPos], a
 	call DB_IsShown
-	jr z, .next
+	jr z, .empty
 	ld a, [wDBGfxPos]
 	call DB_PicAttrs
 	ld a, [wDBGfxPos]
@@ -543,11 +541,102 @@ DB_BuildAttrMapNoApply::
 	inc a
 	cp NUM_DB_POSITIONS
 	jr c, .loop
-	; keep the "What will X do?" prompt's bank-1 attributes if it is shown
-	ld a, [wTileMap + 14 * SCREEN_WIDTH + 1]
-	cp DB_TILE_PROMPT
-	call z, DB_PlacePrompt
 	jp DB_SaveRow12
+
+.empty
+; Nobody stands here, so its cells now get the text palette in bank 0. A
+; right-hand spot left empty (a faint) still holds the bank 1 blank there,
+; which in bank 0 is the font's "j": make those cells the bank 0 blank.
+	ld a, [wDBGfxPos]
+	call DB_PicCoord
+.row
+	push bc
+	push hl
+.col
+	ld a, [hl]
+	cp DB_TILE_BLANK1
+	jr nz, .keep
+	ld [hl], " "
+.keep
+	inc hl
+	dec b
+	jr nz, .col
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	pop bc
+	dec c
+	jr nz, .row
+	jr .next
+
+DB_MoveInfoBoxTop::
+; MoveInfoBox, doubles: the arrow over the Pokemon choosing would sit on the
+; box's edge, so it is hidden while the move list is open (BattleMenu and
+; the target cursor show it again). The box itself is reshaped once it is
+; filled in (DB_MoveInfoBoxTighten).
+	jp DB_HideArrow
+
+DB_MoveInfoBoxTighten::
+; End of BattleMoveInfoStats, doubles. The info box is drawn on rows 8-12
+; with its three lines on rows 9-11; it moves up a row (rows 7-11), with no
+; gap, and covers the whole left-hand player pic with row 12's blank, so
+; its icons can borrow that pic's palette (LoadBattleCategoryAndTypePals)
+; without recolouring anything on screen (the HP bar palettes stay put).
+; Row 12 gets back the move list's own top edge under the box. The battle
+; menu's snapshot brings everything back when the list closes.
+	ld b, 7
+.row
+	; row b <- row b + 1, tiles and attributes, columns 0-10
+	push bc
+	ld a, b
+	ld hl, wTileMap
+	ld bc, SCREEN_WIDTH
+	call AddNTimes
+	push hl
+	ld d, h
+	ld e, l
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	ld bc, 11
+	call CopyBytes
+	pop hl
+	call DB_AttrOf
+	ld d, h
+	ld e, l
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	ld bc, 11
+	call CopyBytes
+	pop bc
+	inc b
+	ld a, b
+	cp 12
+	jr c, .row
+	; the top and bottom edges: text palette
+	hlcoord 0, 7, wAttrMap
+	lb bc, 11, 1
+	ld a, PAL_BATTLE_BG_TEXT
+	call DB_FillRect
+	hlcoord 0, 11, wAttrMap
+	lb bc, 11, 2
+	ld a, PAL_BATTLE_BG_TEXT
+	call DB_FillRect
+	; row 12: blank under the pic's last row, then the move list's edge
+	hlcoord 0, 12
+	ld a, " "
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld a, "┌"
+	ld [hli], a
+	ld a, "─"
+	ld c, 6
+.edge
+	ld [hli], a
+	dec c
+	jr nz, .edge
+	jp DB_CommitScreen
 
 RestoreMoveMenuAttrs::
 ; After the move list closes (ParsePlayerAction): give the scene its own
@@ -1295,6 +1384,23 @@ DB_GfxSendOut::
 	call DB_GfxLoadPic
 	; this position's palette still holds whoever stood here before
 	farcall ReloadBattleAnimColors
+	; The pic starts hidden (its cells already in its own VRAM bank), and
+	; the singles send-out brings it in: the ball is thrown, pops open and
+	; the Pokemon comes out (then sparkles if it is shiny).
+	ld a, [wDBGfxPos]
+	call DB_PicAttrs
+	ld a, [wDBGfxPos]
+	call DB_ClearPic
+	ld a, [wDBGfxPos]
+	call DB_ClearHUD
+	call DB_CommitScreen
+	ld a, [wDBGfxPos]
+	push af
+	call DB_SendOutBallAnim
+	pop af
+	ld [wDBGfxPos], a
+	xor a
+	ldh [hBGMapMode], a
 	ld a, [wDBGfxPos]
 	call DB_PlacePic
 	ld a, [wDBGfxPos]
@@ -1346,6 +1452,62 @@ DB_GfxSendOut::
 	ld a, 1
 	ldh [hBGMapMode], a
 	jp LoadTileMapToTempTileMap
+
+DB_SendOutBallAnim:
+; [wDBGfxPos] = position, loaded in its own area with its pic in VRAM:
+; ANIM_SEND_OUT_MON as in singles (the ball thrown in the colour of the ball
+; a player's Pokemon was caught in, the poof, the Pokemon coming out), then
+; the shiny sparkles. The anim objects are mapped onto this position's pic
+; (DB_AnimObjOffset) and ANIM_BG_ENTER_MON shows its pic (DBBGEffect_Show).
+	ldh a, [hBattleTurn]
+	push af
+	ld a, [wDBGfxPos]
+	and 1
+	ldh [hBattleTurn], a
+	ld a, POKE_BALL
+	jr nz, .got_ball
+	ld a, [wCurBattleMon]
+	ld e, a
+	farcall GetPartyMonCaughtBallItem
+	ld a, c
+.got_ball
+	ld [wCurItem], a
+	xor a
+	ld [wNumHits], a
+	ld [wBattleAnimParam], a
+	ld de, ANIM_SEND_OUT_MON
+	call .play
+	ld a, [wDBGfxPos]
+	and 1
+	jr nz, .enemy_dvs
+	farcall IllusionPlayerPalette
+	jr .check_shiny
+.enemy_dvs
+	farcall IllusionEnemyPalette
+.check_shiny
+	ld b, h
+	ld c, l
+	callfar CheckShininess
+	jr nc, .done
+	ld a, 1 ; shiny sparkles
+	ld [wBattleAnimParam], a
+	ld de, ANIM_SEND_OUT_MON
+	call .play
+.done
+	xor a
+	ld [wBattleAnimParam], a
+	farcall RestoreBallOBPal
+	pop af
+	ldh [hBattleTurn], a
+	ret
+
+.play
+	ld a, e
+	ld [wFXAnimID], a
+	ld a, d
+	ld [wFXAnimID + 1], a
+	call WaitBGMap
+	predef_jump PlayBattleAnim
 
 DB_GfxWithdraw::
 ; a = position leaving the field
@@ -1529,7 +1691,22 @@ DB_SetShown:
 
 DB_DrawHUDInternal:
 ; a = position: draw its compact HUD from its block (no screen commit).
+; The HUD is cleared and rebuilt in the maps over a few frames (its text
+; tiles are uploaded at VBlank); keep the BG map transfer off meanwhile so
+; the screen never shows it half drawn or blank (a blink after every HP
+; change).
 	ld [wDBGfxTmp], a
+	ldh a, [hBGMapMode]
+	push af
+	xor a
+	ldh [hBGMapMode], a
+	ld a, [wDBGfxTmp]
+	call .draw
+	pop af
+	ldh [hBGMapMode], a
+	ret
+
+.draw
 	call DB_ClearHUD
 	ld a, [wDBGfxTmp]
 	call DB_IsActive
@@ -1891,18 +2068,80 @@ DB_DrawHUDText:
 	ret
 
 .gender
-; hl = cell after the name
+; hl = cell after the name (kept): blue ♂, red ♀, as the PC shows them
 	ld a, [wBaseGender]
 	cp GENDER_UNKNOWN
-	ld a, " "
+	lb bc, " ", PAL_BATTLE_BG_TEXT
 	jr z, .put_gender
 	ld a, [wDBGfxTmp + 3]
 	and MON_MALE_FLAG
-	ld a, "♂"
+	lb bc, DB_TILE_MALE, PAL_BATTLE_BG_EXP | VRAM_BANK_1
 	jr nz, .put_gender
-	ld a, "♀"
+	lb bc, DB_TILE_FEMALE, DB_PAL_HP_GREEN_RED | VRAM_BANK_1
 .put_gender
-	ld [hl], a
+	ld [hl], b
+	push hl
+	call DB_AttrOf
+	ld [hl], c
+	pop hl
+	ret
+
+DB_LoadGenderTiles:
+; The font's ♂ and ♀ as bank 1 tiles DB_TILE_MALE/DB_TILE_FEMALE: ♂ in
+; colour 2 (blue in the EXP palette), ♀ in colour 1 (red in the HP bar
+; palette). Loaded with the other HUD tiles (DB_LoadHUDTiles: the screen
+; setup, and the full redraw after the party menu or the bag).
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wDBTextBuf)
+	ldh [rSVBK], a
+	call DB_BuildGenderTiles
+	ld a, 1
+	ldh [rVBK], a
+	ld de, wDBTextBuf
+	ld hl, vTiles4 tile (DB_TILE_MALE - $80)
+	lb bc, BANK(@), 2
+	call Get2bpp
+	xor a
+	ldh [rVBK], a
+	pop af
+	ldh [rSVBK], a
+	ret
+
+DB_BuildGenderTiles:
+; the two tiles -> wDBTextBuf (rSVBK = BANK(wDBTextBuf))
+	ld hl, Font + ("♂" - $80) * LEN_1BPP_TILE
+	ld de, wDBTextBuf + 4 tiles
+	ld bc, LEN_1BPP_TILE
+	ld a, BANK(Font)
+	call FarCopyBytes
+	ld hl, Font + ("♀" - $80) * LEN_1BPP_TILE
+	ld de, wDBTextBuf + 4 tiles + LEN_1BPP_TILE
+	ld bc, LEN_1BPP_TILE
+	ld a, BANK(Font)
+	call FarCopyBytes
+	ld hl, wDBTextBuf + 4 tiles
+	ld de, wDBTextBuf
+	ld c, LEN_1BPP_TILE
+.male
+	xor a
+	ld [de], a ; low plane
+	inc de
+	ld a, [hli]
+	ld [de], a ; high plane: colour 2
+	inc de
+	dec c
+	jr nz, .male
+	ld c, LEN_1BPP_TILE
+.female
+	ld a, [hli]
+	ld [de], a ; low plane: colour 1
+	inc de
+	xor a
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .female
 	ret
 
 DB_GetAppearance:
@@ -2417,44 +2656,46 @@ DB_DefaultBattlePaletteKind::
 ; Selection and target indicators: an OAM arrow over a pic
 
 DB_GfxShowSelecting::
-; "What will <MON> do?" in the text box beside the battle menu, plus the
-; arrow over the Pokemon choosing.
+; "What will <MON> do?" in the dialogue box, in the regular battle font like
+; every other battle message, plus the arrow over the Pokemon choosing. The
+; battle menu then opens over the right of the box as in singles. (Beside
+; the menu there are only seven columns, too few for a ten-letter name at
+; full size, so the prompt is printed in the whole box first.)
 	farcall EmptyBattleTextbox
-	call DB_CommitScreen ; (the old prompt's tiles leave the screen first)
-	call DB_StoreLoaded
-	call DB_PromptRender
-	; the battle menu draws its empty text box twice before it snapshots the
-	; screen; DB_TextboxFixup puts the prompt into both
-	ld a, 2
-	ld [wDBPromptArm], a
-	call DB_PlacePrompt
 	call DB_CommitScreen
+	call DB_StoreLoaded
 	ld a, [wDBSelecting]
-	jp DB_ShowArrow
+	call DB_ShowArrow
+	ld a, [wDBSelecting]
+	ld [wDBGfxPos], a
+	ld c, DBB_NICK
+	ld de, wDBString
+	ld b, MON_NAME_LENGTH
+	call DB_CopyBlockBytes
+	call DB_NameToStringBuffer1
+	ld hl, DBText_WhatWill
+	call BattleTextbox
+	ld c, 24
+	jp DelayFrames
 
 DB_RearmPrompt::
-; BattleMenu entry: coming back to the menu (from the party menu, the bag,
-; a refusal message...) the prompt was used up; render and arm it again,
-; and put the arrow back over the Pokemon choosing.
+; BattleMenu entry (also coming back from the party menu, the bag, a refusal
+; message...): put the arrow back over the Pokemon choosing.
 	ld a, [wDBScreenActive]
 	and a
 	ret z
-	ld a, [wDBPromptArm]
-	and a
-	call z, DB_PromptRearmNow
 	ld a, [wDBSelecting]
 	jp DB_ShowArrow
 
 DB_PromptRefresh::
-; Party menu / bag closing (screen still blank): those menus reused the
-; prompt's tile graphics and the pic slots. The singles code has just
-; reloaded the two Pokemon in the areas; reload the others' pics, then the
-; prompt (the restored screen map still shows it).
+; Party menu / bag closing (screen still blank): those menus reused the pic
+; slots. The singles code has just reloaded the two Pokemon in the areas;
+; reload the others' pics and the coloured gender symbols.
 	ld a, [wDBScreenActive]
 	and a
 	ret z
-	call DB_ReloadOtherPics
-	jr DB_PromptRearmNow
+	call DB_LoadGenderTiles
+	jr DB_ReloadOtherPics
 
 DB_ReloadOtherPics::
 ; Reload the pic of every shown battler that isn't in a working area (the
@@ -2485,144 +2726,8 @@ DB_ReloadOtherPics::
 	jr c, .pics
 	ret
 
-DB_PromptRearmNow:
-	call DB_PromptRender
-	ld a, 2
-	ld [wDBPromptArm], a
-	ret
-
-DB_PromptRender:
-; "What will" / "<NAME> do?" for wDBSelecting into the prompt tiles.
-	ld a, [wDBSelecting]
-	ld [wDBGfxPos], a
-	; line 1
-	ld hl, DB_PromptWhatWill
-	ld de, wDBString
-	ld bc, 10
-	ld a, BANK(wDBString)
-	call FarCopyWRAM
-	ld hl, wDBTextBuf
-	ld de, wDBString
-	ld c, 7
-	call DB_RenderNarrow
-	ld hl, vTiles2 tile DB_TILE_PROMPT
-	call DB_PromptUpload
-	; line 2: name + " do?"
-	ld c, DBB_NICK
-	ld de, wDBString
-	ld b, MON_NAME_LENGTH
-	call DB_CopyBlockBytes
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wDBString)
-	ldh [rSVBK], a
-	ld hl, wDBString
-.find_end
-	ld a, [hli]
-	cp "@"
-	jr nz, .find_end
-	dec hl
-	ld de, DB_PromptDo
-.append
-	ld a, [de]
-	inc de
-	ld [hli], a
-	cp "@"
-	jr nz, .append
-	pop af
-	ldh [rSVBK], a
-	ld hl, wDBTextBuf
-	ld de, wDBString
-	ld c, 7
-	call DB_RenderNarrow
-	ld hl, vTiles2 tile (DB_TILE_PROMPT + 7)
-	jp DB_PromptUpload
-
-DB_HidePromptForMoves::
-; The move list covers most of the text box; blank what would be left of
-; the prompt ("What w"/"PIKACH"), as singles leaves that corner empty. The
-; arrow still marks who is choosing; BattleMenu re-arms the prompt.
-	ld a, [wDBScreenActive]
-	and a
-	ret z
-	ld c, 3 ; columns 1-3: the move list box (drawn already) covers 4-7
-DB_BlankPrompt:
-; c = columns from column 1: blank the prompt rows (tiles and attributes),
-; if the prompt is there. nz if it was.
-	ld a, [wTileMap + 14 * SCREEN_WIDTH + 1]
-	cp DB_TILE_PROMPT
-	ret nz
-	hlcoord 1, 14
-	call .row
-	hlcoord 1, 16
-	call .row
-	or 1
-	ret
-.row
-	ld b, c
-.cell
-	ld [hl], " "
-	push hl
-	call DB_AttrOf
-	ld [hl], PAL_BATTLE_BG_TEXT
-	pop hl
-	inc hl
-	dec b
-	jr nz, .cell
-	ret
-
-DB_PlacePrompt:
-	hlcoord 1, 14
-	ld a, DB_TILE_PROMPT
-	call .row
-	hlcoord 1, 16
-	ld a, DB_TILE_PROMPT + 7
-.row
-	ld b, 7
-.cell
-	ld [hl], a
-	push hl
-	push af
-	call DB_AttrOf
-	ld [hl], PAL_BATTLE_BG_TEXT | VRAM_BANK_1
-	pop af
-	pop hl
-	inc hl
-	inc a
-	dec b
-	jr nz, .cell
-	ret
-
-DB_PromptUpload:
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wDBTextBuf)
-	ldh [rSVBK], a
-	ld a, 1
-	ldh [rVBK], a
-	ld de, wDBTextBuf
-	lb bc, BANK(@), 7
-	call Get2bpp
-	xor a
-	ldh [rVBK], a
-	pop af
-	ldh [rSVBK], a
-	ret
-
-DB_PromptWhatWill:
-	db "What will@"
-DB_PromptDo:
-	db " do?@"
-
 DB_GfxHideSelecting::
-; This Pokemon has chosen. Take the prompt off the screen with its bank-1
-; attributes, so text printed next (some of it tiles-only, like a trainer's
-; item message) never lands on them.
-	xor a
-	ld [wDBPromptArm], a
-	ld c, 7
-	call DB_BlankPrompt
-	call nz, DB_CommitScreen
+; This Pokemon has chosen: the arrow goes.
 	jp DB_HideArrow
 
 DB_ShowArrow:
@@ -2663,7 +2768,7 @@ DB_ShowArrow:
 	ld e, 6 * 8 + 16 + 3
 	ld c, "▲"
 .place
-	ld hl, wVirtualOAMSprite00
+	ld hl, wVirtualOAMSprite04 ; (the menu weather icon owns entries 0-3)
 	ld [hl], e ; y
 	inc hl
 	ld [hl], d ; x
@@ -2675,8 +2780,9 @@ DB_ShowArrow:
 
 DB_HideArrow:
 	xor a
-	ld [wVirtualOAMSprite00YCoord], a
+	ld [wVirtualOAMSprite04YCoord], a
 	ret
+
 
 DB_TargetSelectUI:
 ; a = choosing position -> a = target, carry = cancelled
@@ -2779,6 +2885,12 @@ DB_TargetSelectUI:
 	call DB_CopyBlockBytes
 	pop af
 	ld [wDBGfxPos], a
+	call DB_NameToStringBuffer1
+	ld hl, DBText_Target
+	jp BattleTextbox ; (this bank's text, not BattleText's)
+
+DB_NameToStringBuffer1:
+; wDBString (a nickname) -> wStringBuffer1
 	ld hl, wDBString
 	ld de, wStringBuffer1
 	ld c, MON_NAME_LENGTH
@@ -2794,8 +2906,14 @@ DB_TargetSelectUI:
 	inc de
 	dec c
 	jr nz, .copy_name
-	ld hl, DBText_Target
-	jp BattleTextbox ; (this bank's text, not BattleText's)
+	ret
+
+DBText_WhatWill:
+	text "What will"
+	line "@"
+	text_ram wStringBuffer1
+	text " do?"
+	done
 
 DBText_Target:
 	text "Which target?"
