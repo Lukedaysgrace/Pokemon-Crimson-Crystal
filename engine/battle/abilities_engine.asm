@@ -5693,6 +5693,11 @@ RunAfterMoveAbilities_Core::
 	ld a, b
 	and a
 	jr z, .berserk
+	; A stand-in for an absent Future Sight caster did not attack.
+	; Keep the defender's reaction, but skip attacker rewards and recoil.
+	ld a, [wDBSourcePass]
+	cp DB_FUTURE_NO_USER
+	jr z, .berserk
 	call RunPickpocketMoveEnd
 	call LifeOrbRecoil
 	call RunMoveKOAbilities
@@ -8226,6 +8231,11 @@ RunStatDropReaction::
 ; Called after a successful stat-drop message. If the victim (the turn
 ; holder's opponent) has Defiant/Competitive, its Atk/SpA sharply rises.
 	ld a, [wFailedMessage]
+	and a
+	ret nz
+	; A mirrored pair puts the user's partner in the opposing area.
+	; Friendly stat drops still land but never trigger these abilities.
+	ld a, [wDBMirror]
 	and a
 	ret nz
 	; Ability-driven drops (Intimidate & co.) always come from the

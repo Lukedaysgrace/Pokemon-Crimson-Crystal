@@ -871,7 +871,7 @@ wDBAIDeciding:: db ; DB_AISwitchOrItem is running the singles switch/item AI
 wDBAIPos::      db ; enemy position the AI is deciding for
 wDBAISwitched:: db ; AI_Switch was turned into a switch action
 wIntimidateBannerShown:: db ; Intimidate's banner already shown for this activation (one banner, a drop per foe)
-wDBMoveInfoPal:: db ; palette the move info box icons use (doubles: the yellow HP one)
+wDBMoveInfoPal:: db ; move icon attributes (palette and VRAM bank)
 wDBGfxPos::     db ; screen layer scratch
 wDBGfxTmp::     ds 4
 ; Read and written with any WRAMX bank selected (the battle runs in bank 1,
@@ -3913,11 +3913,16 @@ wDBQuickRoll::   ds 4 ; Quick Claw / Custap / Quick Draw outcome this turn
 wDBOrder::       ds 4 ; positions in action order, $ff = no action
 wDBFaintedThisTurn:: ds 4 ; nonzero: fainted this turn, awaiting replacement
 wDBActed::       ds 4 ; nonzero: has acted this turn (move, switch, item, or its turn passed)
-wDBCounterSrc::  ds 4 ; who last hit this position directly this turn ($ff = nobody)
+wDBCounterSrc::  ds 4 ; last direct attacker this turn, retained during Bide ($ff = nobody)
 wDBSeedSrc::     ds 4 ; position that Leech Seeded this battler ($ff = none)
 wDBWrapSrc::     ds 4 ; position whose binding move holds this battler
 wDBWrapSrcIdx::  ds 4 ; ... and that battler's party index (it must still be there)
-wDBFutureTarget:: ds 4 ; per user: the position its Future Sight will strike
+; Future Sight belongs to the target position, even across replacements.
+wDBFutureSource:: ds 4
+wDBFutureParty::  ds 4 ; party slot of the caster
+wDBFutureTurns::  ds 4
+wDBFutureDamageHi:: ds 4
+wDBFutureDamageLo:: ds 4
 wDBParticipants:: ds 2 ; per enemy position (index side-1 pair): party bits that faced it
 wDBParticipantsAll:: ds 2 ; ... including fainted (wBattleParticipantsIncludingFainted)
 wDBHPPalPrev::   ds 4 ; last HP palette drawn per HUD (redraw attrs on change)

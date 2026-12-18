@@ -223,6 +223,12 @@ AI_Redundant:
 	ret
 
 .FutureSight:
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .single
+	farcall DB_FutureSightPending
+	ret
+.single
 	ld a, [wEnemyFutureSightCount]
 	and a
 	ret

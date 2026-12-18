@@ -47,6 +47,13 @@ BattleMoveInfoStats::
 
 ; Category icon (2 tiles, 2bpp) and type colorbox (4 tiles, 1bpp)
 	farcall LoadBattleCategoryAndTypePals
+	; In doubles the two icon rows alternate between banks at $79-$7e.
+	ld a, [wDBMoveInfoPal]
+	and VRAM_BANK_1
+	rrca
+	rrca
+	rrca
+	ldh [rVBK], a
 	ld a, [wStringBuffer2]
 	ld hl, CategoryIconGFX
 	ld bc, 2 tiles
@@ -65,6 +72,8 @@ BattleMoveInfoStats::
 	ld hl, vTiles2 tile $7b
 	lb bc, BANK(TypeIconGFX), 4
 	call Get1bpp_2
+	xor a
+	ldh [rVBK], a
 	hlcoord 1, 9
 	ld b, 6
 	ld a, $79

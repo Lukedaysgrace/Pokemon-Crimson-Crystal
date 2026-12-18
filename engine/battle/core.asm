@@ -677,17 +677,9 @@ ENDC
 	call MoveSelectionScreen
 	push af
 	call Call_LoadTempTileMapToTileMap
-	; The move info box borrowed PAL_BATTLE_BG_TYPE_CAT for its icons; give
-	; the player backpic row its own colors back. First repair the attrmap
-	; rows the box's Textbox call dirtied (back to the battle scene values),
-	; then push tiles + attrs to the screen in one shot - the box vanishes
-	; instantly - and only then upload the palettes, so the icons never
-	; visibly recolor before the menu closes.
+	; Restore the colours borrowed by the icons along with the battle scene.
 	farcall RestoreBattleMoveInfoPals
-	farcall RestoreMoveMenuAttrs ; engine/battle/double_battle_gfx.asm
-	call CGBOnly_CopyTilemapAtOnce
-	ld a, $1
-	ldh [hCGBPalUpdate], a
+	farcall RestoreMoveMenuScreen
 	call UpdateBattleHuds
 	ld a, [wCurPlayerMove]
 	call GetMoveIndexFromID

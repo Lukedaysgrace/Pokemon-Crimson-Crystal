@@ -58,6 +58,10 @@ DB_SPREAD_DARTS_RETRY EQU 3 ; a missed second dart goes into the first foe
 DB_SPREAD_NUMERATOR EQU 3
 DB_SPREAD_DENOMINATOR EQU 4
 
+; wDBSourcePass is normally 1 for a residual effect. A delayed hit may
+; need a working area even though its original user is no longer out.
+DB_FUTURE_NO_USER EQU 2
+
 ; battle_struct field offsets inside a block's DBB_MON (link-time asserted)
 DB_MON_SPECIES EQU 0
 DB_MON_ITEM    EQU 1

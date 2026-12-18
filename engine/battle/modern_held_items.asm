@@ -205,6 +205,10 @@ ModernCustapOrder_Core::
 
 ModernMetronomeMove_Core::
 ; Called once per executed move script, never once per hit.
+	; Landing a delayed strike isn't another action by the current battler.
+	ld a, [wDBSourcePass]
+	and a
+	ret nz
 	; A new move never inherits another move's Blunder Policy miss.
 	xor a
 	ld [wBlunderPolicyPending], a

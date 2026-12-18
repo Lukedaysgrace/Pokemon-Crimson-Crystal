@@ -1278,6 +1278,28 @@ BattleAnimCmd_Transform:
 	ret
 
 BattleAnimCmd_UpdateActorPic:
+	; In doubles each slot's default palette follows its battle species.
+	; Change colours with the picture, before the wave settles, instead
+	; of waiting for an unrelated animation or menu to reload them.
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .check_illusion
+	ld a, [wFXAnimID + 1]
+	cp HIGH(TRANSFORM)
+	jr nz, .check_illusion
+	ld a, [wFXAnimID]
+	cp LOW(TRANSFORM)
+	jr nz, .check_illusion
+	; The scanline handler needs bank 5 while the palette loader uses 1.
+	ldh a, [hLCDCPointer]
+	push af
+	xor a
+	ldh [hLCDCPointer], a
+	call ReloadBattleAnimDefaultPals
+	pop af
+	ldh [hLCDCPointer], a
+	jr .normal
+.check_illusion
 	; Illusion's Transform-style cue loads the actual holder, rather than
 	; Transform's preloaded copy of the opponent, and changes its palette.
 	ld a, [wFXAnimID + 1]
