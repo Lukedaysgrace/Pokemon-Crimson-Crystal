@@ -1610,13 +1610,15 @@ LoadBattleCategoryAndTypePals::
 	ld a, [wPlayerMoveStructType]
 	ld c, a
 .got_stats
-	; double battles: palette 6 is the right-hand player pic, so the icons
-	; borrow the yellow HP palette while the move list covers the scene
+	; double battles: palette 6 is the right-hand player pic, and every
+	; HP bar palette is on screen. The box grows a row there and covers the
+	; whole left-hand player pic (DB_MoveInfoBoxTop), so the icons borrow
+	; that pic's palette instead.
 	ld a, [wDBScreenActive]
 	and a
 	ld a, PAL_BATTLE_BG_TYPE_CAT
 	jr z, .got_icon_pal
-	ld a, 3 ; DB_PAL_HP_YELLOW
+	ld a, PAL_BATTLE_BG_PLAYER
 .got_icon_pal
 	ld [wDBMoveInfoPal], a
 	push bc
@@ -1671,7 +1673,7 @@ RestoreBattleMoveInfoPals::
 	ld a, [wDBScreenActive]
 	and a
 	jr z, .singles
-	ld c, 3 ; DB_PAL_HP_YELLOW: give the yellow HP bars their colours back
+	ld c, PAL_BATTLE_BG_PLAYER ; the left-hand player pic's colours back
 	call LoadDefaultBattlePalette
 	jp ApplyPals
 .singles

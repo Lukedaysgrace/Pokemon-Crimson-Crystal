@@ -84,6 +84,13 @@ BattleMoveInfoStats::
 	ld [hli], a
 	dec b
 	jr nz, .attr_wram_loop
+	; double battles: the box is reshaped and sent to the screen whole
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .attr_vram
+	farcall DB_MoveInfoBoxTighten
+	jr .weather
+.attr_vram
 	ld a, $1
 	ldh [rVBK], a
 	ld hl, vBGMap0 + 9 * BG_MAP_WIDTH + 1
@@ -103,6 +110,7 @@ BattleMoveInfoStats::
 	jr nz, .attr_vram_loop
 	xor a
 	ldh [rVBK], a
+.weather
 	farcall DrawBattleWeatherIndicator
 	ret
 

@@ -5,12 +5,17 @@
 ; screen, then reveals left-aligned "<MON>'s" / "<ABILITY>" in a small panel.
 ; Style - colors 1 and 2 come from the side's palette:
 ;   player: PAL_BATTLE_BG_TEXT (light periwinkle, periwinkle)
-;   enemy:  PAL_BATTLE_BG_ABILITY (light red, crimson; AbilityBannerPalette)
+;   enemy:  PAL_BATTLE_BG_ABILITY (light red, crimson; AbilityBannerPalette);
+;           in double battles the HP bar palette's red for both
+;           (RecolorDoublesFoeBannerTile), as palette 5 holds a pic there
 ;   - black body with a color 2 underline on its bottom pixel row
 ;   - "<MON>'s" in color 1, "<ABILITY>" in white
 ;   - the inner end is a forward-leaning slant edged by a color 2 stripe
 ;     that joins the underline (AbilityBannerCapPlayer/Enemy); the outer
-;     edge joins the screen without a gap.
+;     edge joins the screen without a gap. In double battles the band lies
+;     over Pokemon pics, where the white beyond the slant would show as a
+;     box: there the cap is two sprites over the scene instead (colour 0
+;     is see-through), DoublesBannerCapSprites.
 ; Neither palette is changed by the banner.
 ; Full-width names use all 16 columns (no cap) so the longest ability names
 ; remain readable.
@@ -48,6 +53,7 @@ AbilityBannerVRAMBase:
 
 PerformPositionAbilityGFX::
 ; b = ability, c = off-pair position. Use its own nickname for the banner.
+; (hBattleTurn = that position's side.)
 	push bc
 	call GetAbilityName
 	ldh a, [rSVBK]
@@ -60,16 +66,52 @@ PerformPositionAbilityGFX::
 	call GetAbilityGFXPkmnName.copy_nick
 	pop af
 	ldh [rSVBK], a
-	jr PerformAbilityGFX.draw
+	pop bc
+	jr AbilityBannerDraw
 
 PerformAbilityGFX::
-; b = ability constant to display. hBattleTurn = which side.
+; b = ability constant to display. hBattleTurn = which working area (the
+; side in singles).
 	push bc
 	call GetAbilityName ; ability name -> wStringBuffer1
 	call GetAbilityGFXPkmnName ; "<MON>'s" -> wStringBuffer2
-.draw
 	pop bc
+	ldh a, [hBattleTurn]
+	push af
+	call AbilityBannerSide
+	ldh [hBattleTurn], a
+	call AbilityBannerDraw
+	pop af
+	ldh [hBattleTurn], a
+	ret
 
+AbilityBannerSide:
+; hBattleTurn = a working area -> a = the side its battler is on (0 player,
+; 1 enemy): where its banner goes. In double battles an ally target sits in
+; the other side's area (wDBMirror), e.g. Levitate taking an ally's
+; Earthquake, and its banner still belongs on its own side.
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .area
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wDBMirror]
+	jr nz, .enemy_area
+	and 1 ; bit 0: the player area holds a foe-side mon
+	ret
+.enemy_area
+	bit 1, a ; bit 1: the enemy area holds a player-side mon
+	ld a, 1
+	ret z
+	xor a
+	ret
+.area
+	ldh a, [hBattleTurn]
+	ret
+
+AbilityBannerDraw:
+; hBattleTurn = the side the banner goes on; the names are in
+; wStringBuffer1 (ability) and wStringBuffer2 ("<MON>'s").
 	ldh a, [rSVBK]
 	push af
 
@@ -83,6 +125,9 @@ PerformAbilityGFX::
 
 	ld a, BANK(wAbilityTiles)
 	ldh [rSVBK], a
+	; Doubles: two battlers of one side (a user and its ally target) can
+	; both show a banner; take the first one down before the second.
+	call DismissSideBannerIfShown
 	call CalculateAbilityBannerWidth
 
 	; Fill the banner tiles with the solid band and upload them. The BGMap
@@ -335,6 +380,23 @@ SlideInBanner:
 	ld e, a
 	ld d, 0 ; column step
 .loop
+	; doubles: the last step (the slanted cap of an inset panel) is drawn
+	; with sprites, leaving the scene under it
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .column
+	ld a, d
+	inc a
+	cp e
+	jr nz, .column
+	call GetAbilityBannerInset
+	and a
+	jr z, .column
+	push de
+	call DoublesBannerCapSprites
+	pop de
+	jr .next
+.column
 	ldh a, [hBattleTurn]
 	and a
 	ld a, d
@@ -346,10 +408,101 @@ SlideInBanner:
 	call EngageBannerColumn
 	call DelayFrame
 	pop de
+.next
 	inc d
 	ld a, d
 	cp e
 	jr c, .loop
+	ret
+
+DOUBLES_CAP_OAM EQUS "(wVirtualOAM + 36 * SPRITEOAMSTRUCT_LENGTH)" ; player 36-37, enemy 38-39
+
+DoublesBannerCapSprites:
+; Double battles: the slanted inner end of hBattleTurn's banner as two 8x8
+; sprites (top, bottom) in the cap column, in VRAM bank 1 sprite tiles
+; 0-1 (player) / 2-3 (enemy), which only move animations' head and feet
+; copies ($5a-$7f) share. Their colour 0 is see-through, so the pic or
+; field under the slant shows instead of a white box; the band and the
+; edge stripe use the blue (player) or red (enemy) object palette.
+	ldh a, [hBattleTurn]
+	and a
+	ld de, AbilityBannerCapPlayer
+	ld hl, vTiles0 tile 0
+	jr z, .got_tiles
+	ld de, AbilityBannerCapEnemy
+	ld hl, vTiles0 tile 2
+.got_tiles
+	ld a, 1
+	ldh [rVBK], a
+	lb bc, BANK(@), 2
+	call Get2bpp ; (waits for VBlank: one step of the slide)
+	xor a
+	ldh [rVBK], a
+	call GetAbilityBannerWidth
+	ld b, a
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .enemy
+	; player: column width - 1, rows 8-9
+	ld a, b
+	dec a
+	lb de, 0, PAL_BATTLE_OB_BLUE | VRAM_BANK_1
+	ld c, 8
+	ld hl, DOUBLES_CAP_OAM
+	jr .place
+.enemy
+	; enemy: column 4 + SLIDEOUT_WIDTH - width, rows 3-4
+	ld a, 4 + SLIDEOUT_WIDTH
+	sub b
+	lb de, 2, PAL_BATTLE_OB_RED | VRAM_BANK_1
+	ld c, 3
+	ld hl, DOUBLES_CAP_OAM + 2 * SPRITEOAMSTRUCT_LENGTH
+.place
+	add a
+	add a
+	add a
+	add 8 ; OAM x
+	ld b, a
+	ld a, c
+	add a
+	add a
+	add a
+	add 16 ; OAM y
+	ld c, a
+	ld [hli], a
+	ld a, b
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	ld a, c
+	add 8
+	ld [hli], a
+	ld a, b
+	ld [hli], a
+	ld a, d
+	inc a
+	ld [hli], a
+	ld [hl], e
+	ret
+
+HideDoublesBannerCap:
+; hBattleTurn's side: take its cap sprites off
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, DOUBLES_CAP_OAM
+	jr z, .got
+	ld hl, DOUBLES_CAP_OAM + 2 * SPRITEOAMSTRUCT_LENGTH
+.got
+	xor a ; y 0: off screen
+	ld [hl], a
+	ld bc, SPRITEOAMSTRUCT_LENGTH
+	add hl, bc
+	ld [hl], a
 	ret
 
 EngageBannerColumn:
@@ -427,9 +580,12 @@ EngageBannerColumn:
 	and a
 	ld a, PAL_BATTLE_BG_TEXT | VRAM_BANK_1 | PRIORITY ; player: blue
 	jr z, .got_attr
-	ld a, [wDoubleBattle] ; doubles: palette 5 belongs to a pic, use blue
+	; doubles: palette 5 belongs to a pic; foes use the red of the HP bar
+	; palette (2: white, red, green, black), their tiles recoloured to it
+	; (RecolorDoublesFoeBannerTile)
+	ld a, [wDoubleBattle]
 	and a
-	ld a, PAL_BATTLE_BG_TEXT | VRAM_BANK_1 | PRIORITY
+	ld a, PAL_BATTLE_BG_ENEMY_HP | VRAM_BANK_1 | PRIORITY
 	jr nz, .got_attr
 	ld a, PAL_BATTLE_BG_ABILITY | VRAM_BANK_1 | PRIORITY ; enemy: red
 .got_attr
@@ -449,6 +605,10 @@ PerformAbilityReplacementGFX::
 	pop bc
 	call GetAbilityName ; -> wStringBuffer1
 	call GetAbilityGFXPkmnName ; rebuild the replacing side's possessive name
+	ldh a, [hBattleTurn]
+	push af
+	call AbilityBannerSide
+	ldh [hBattleTurn], a
 	ldh a, [rSVBK]
 	push af
 	ld hl, wStringBuffer2
@@ -481,10 +641,12 @@ PerformAbilityReplacementGFX::
 	call ApplyAbilityTiles
 	call BackupBannerAttrs
 	call SlideInBanner
-	call PerformAbilityGFX.DrawBannerText
+	call AbilityBannerDraw.DrawBannerText
 	call WaitSFX
 	pop af
 	ldh [rSVBK], a
+	pop af
+	ldh [hBattleTurn], a
 	ret
 
 CopyStringToAbilityBank:
@@ -618,6 +780,7 @@ endr
 	add hl, bc
 	ld d, h
 	ld e, l ; de = src in WRAM
+	call RecolorDoublesFoeBannerTile
 	pop hl
 	call AbilityBannerVRAMBase
 	add hl, bc
@@ -630,6 +793,40 @@ endr
 	ld c, LEN_2BPP_TILE
 	call SafeCopyWRAMToVRAM
 	pop hl
+	ret
+
+RecolorDoublesFoeBannerTile:
+; de = banner tile in wAbilityTiles. A foe's banner in a double battle uses
+; the HP bar palette (white, red, green, black): its colour 2 pixels (the
+; edge stripe and underline) become colour 1, so the banner is black with
+; a red name and stripe, the way the singles foe banner is. Idempotent.
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ldh a, [hBattleTurn]
+	and a
+	ret z
+	push de
+	push hl
+	push bc
+	ld h, d
+	ld l, e
+	ld c, LEN_2BPP_TILE / 2
+.row
+	ld a, [hli] ; low plane
+	ld b, a
+	ld a, [hld] ; high plane
+	ld e, a
+	or b
+	ld [hli], a ; colour 2 (high only) -> colour 1 (low only)
+	ld a, e
+	and b
+	ld [hli], a ; colour 3 keeps both planes
+	dec c
+	jr nz, .row
+	pop bc
+	pop hl
+	pop de
 	ret
 
 StyleAbilityBannerTile:
@@ -921,7 +1118,50 @@ RestoreBattleAttrMapNoPalettes:
 	dec b
 	jr nz, .row
 	ret
+DismissSideBannerIfShown:
+; Double battles: if hBattleTurn's side already shows a banner, restore it
+; (both maps sent together) before a new banner goes there. rSVBK =
+; BANK(wAbilityTiles).
+	ld a, [wDBScreenActive]
+	and a
+	ret z
+	call BannerSideEngaged
+	ret z
+	ldh a, [hBGMapMode]
+	push af
+	xor a
+	ldh [hBGMapMode], a
+	call DismissAbilityOverlaySide
+	farcall DB_BuildAttrMapNoApply
+	farcall DB_CommitScreen
+	pop af
+	ldh [hBGMapMode], a
+	ret
+
+BannerSideEngaged:
+; Doubles: nz if hBattleTurn's side shows a banner. Its anchor cell then
+; holds a banner tile (bank 1, below $80); the right-hand foe's pic under
+; the enemy anchor is bank 1 too, but its tiles are $cf and up.
+	ldh a, [hBattleTurn]
+	and a
+	hlcoord 0, 8
+	jr z, .got_anchor
+	hlcoord 19, 3 ; enemy panels always touch the right edge
+.got_anchor
+	ld a, [hl]
+	cp $80
+	jr nc, .no
+	ld bc, wAttrMap - wTileMap
+	add hl, bc
+	ld a, [hl]
+	and VRAM_BANK_1
+	ret
+.no
+	xor a
+	ret
+
 DismissAbilityOverlaySide:
+	call HideDoublesBannerCap
 	; only if this side's banner is engaged (bank-1 bit at the anchor)
 	ldh a, [hBattleTurn]
 	and a
