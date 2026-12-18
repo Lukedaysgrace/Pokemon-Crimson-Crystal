@@ -1,0 +1,57 @@
+- name: Bulldoze triggers Defiant on a foe but not on the user's partner
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [BULLDOZE]}
+  player2: {species: SNORLAX, ability: DEFIANT, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: DEFIANT, moves: [SPLASH]}
+  assert:
+    - pr.stat_levels[2] == el.stat_levels[2] == er.stat_levels[2] == -1
+    - pr.stat_levels[0] == el.stat_levels[0] == 0 and er.stat_levels[0] == 2
+
+- name: Competitive ignores an ally's Scary Face
+  rng: forced_low
+  player:  {species: SNORLAX, ability: COMPETITIVE, moves: [SPLASH]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [SCARY_FACE]}
+  enemy:   {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script2: [pl]
+  assert:
+    - pl.stat_levels[2] == -2 and pl.stat_levels[3] == 0
+
+- name: Right foe reflects Spikes once while the other foe charges Pressure
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [SPIKES]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: PRESSURE, moves: [SPLASH]}
+  enemy2:  {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  assert:
+    - wram('wPlayerSpikesLayers') == 1 and wram('wEnemySpikesLayers') == 0
+    - pl.pp[0] == 18
+
+- name: Right player reflects enemy Stealth Rock
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  enemy:   {species: MEW, ability: NO_ABILITY, moves: [STEALTH_ROCK]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  assert:
+    - wram('wEnemyScreens') & 128 and not (wram('wPlayerScreens') & 128)
+
+- name: Mold Breaker lays Spikes through both Magic Bounce holders
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: MEW, ability: MOLD_BREAKER, moves: [SPIKES]}
+  enemy:   {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  enemy2:  {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  assert:
+    - wram('wEnemySpikesLayers') == 1 and wram('wPlayerSpikesLayers') == 0
+
+- name: A hidden Magic Bounce holder leaves reflection to its partner
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPIKES]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: ESPEON, ability: MAGIC_BOUNCE, moves: [FLY]}
+  enemy2:  {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  assert:
+    - el.last_move == 'FLY'
+    - wram('wPlayerSpikesLayers') == 1 and wram('wEnemySpikesLayers') == 0

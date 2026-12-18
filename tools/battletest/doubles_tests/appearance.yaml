@@ -22,3 +22,26 @@
   assert:
     - pl.hp < pl.maxhp and pl.stat_levels[2] == 1
     - wram('wPlayerIllusionSlot') == 0 and wram('wBattleMonNick') == wram('wPartyMonNicknames')
+
+# No further move in these battles reloads the default palettes. An old
+# palette can otherwise go unnoticed until the next animation or menu.
+- name: Transform updates the left backpic colors for a cross-field copy
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [TRANSFORM]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: CHARIZARD, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [er]
+  assert:
+    - pl.species == er.species == 'CHARIZARD'
+    - pl.mem.read_bytes('wBGPals2', 8) == er.mem.read_bytes('wBGPals2', 8, 40)
+
+- name: Right foe Imposter uses the copied species palette
+  rng: forced_low
+  player:  {species: JOLTEON, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: CHARIZARD, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: GYARADOS, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: DITTO, ability: IMPOSTER, moves: [SPLASH]}
+  assert:
+    - er.species == pr.species == 'CHARIZARD'
+    - er.mem.read_bytes('wBGPals2', 8, 40) == pr.mem.read_bytes('wBGPals2', 8, 48)

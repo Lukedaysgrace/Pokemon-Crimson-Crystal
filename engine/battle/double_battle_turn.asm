@@ -145,7 +145,7 @@ DB_InitBattlers:
 	ld a, DB_NO_POSITION
 	call ByteFill
 	ld hl, wDBSeedSrc
-	ld bc, wDBFutureTarget + NUM_DB_POSITIONS - wDBSeedSrc
+	ld bc, wDBFutureSource + NUM_DB_POSITIONS - wDBSeedSrc
 	ld a, DB_NO_POSITION
 	call ByteFill
 	pop af
@@ -798,11 +798,7 @@ DB_StartOfTurn:
 	ld b, 0
 	ld hl, wDBActed
 	call DB_WriteVar
-	ld b, DB_NO_POSITION
-	ld hl, wDBCounterSrc
-	call DB_WriteVar
 	ld c, DBB_IS_SWITCHING
-	ld b, 0
 	call DB_WriteBlockByte
 	ld c, DBB_JUST_FROZEN
 	call DB_WriteBlockByte
@@ -812,6 +808,14 @@ DB_StartOfTurn:
 	ld b, a
 	ld a, [wDBTmpIndex]
 	call DB_WriteBlockByte
+	; Bide remembers the last direct attacker across both storage turns.
+	; Counter and Mirror Coat still clear their damage history below.
+	bit SUBSTATUS_BIDE, b
+	jr nz, .keep_source
+	ld b, DB_NO_POSITION
+	ld hl, wDBCounterSrc
+	call DB_WriteVar
+.keep_source
 	ld b, DBACTION_NONE
 	call DB_SetAction
 	ld a, [wDBTmpIndex]
@@ -1664,29 +1668,6 @@ DB_NoteSeedSrc::
 	ld hl, wDBSeedSrc
 	jr DB_NoteSource
 
-DB_NoteFutureTarget::
-; Future Sight used: the user remembers the position it will strike.
-	push af
-	push bc
-	push hl
-	ld a, [wDoubleBattle]
-	and a
-	jr z, DB_NoteSource.done
-	ld hl, wDBFutureTarget
-	ld a, [wDBLoadedPlayer]
-	ld b, a
-	ld a, [wDBLoadedEnemy]
-	ld c, a
-	ldh a, [hBattleTurn]
-	and a
-	jr nz, .enemy_user
-	ld a, b ; player user: index b, value c
-	ld b, c
-	ld c, a
-	jr DB_NoteSource.got
-.enemy_user
-	jr DB_NoteSource.got ; index c (enemy), value b (player)
-
 DB_NoteWrapSrc::
 ; A binding move took hold: the bound battler remembers who binds it (and
 ; that battler's party index, so a replacement in that position doesn't).
@@ -1743,7 +1724,7 @@ DB_NoteSource:
 	ld b, c
 	ld c, a
 .got
-	; b = attacker, c = victim (Future Sight: value, index)
+	; b = attacker, c = victim
 	ld a, c
 	cp DB_NO_POSITION
 	jr z, .done
@@ -1935,6 +1916,48 @@ DB_GetMoveTarget::
 	pop hl
 	ret
 
+DB_ReflectToPartner::
+; Magic Bounce has already resolved against the original attacker. A
+; both-foes move can have two return targets even if only one foe was
+; left to receive it. Side hazards and single-target moves stop here.
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	call DB_GetMoveTarget
+	cp TARGET_BOTH_FOES
+	ret nz
+	call DB_TargetPosition
+	xor 2
+	ld b, a
+	call DB_IsActive
+	ret z
+	; Only change the receiving area. Preserve the original move's
+	; target list and position in it while executing the extra hit.
+	ld a, b
+	and 1
+	ld c, a
+	push bc
+	ld a, b
+	call DB_EnsureInArea
+	ld a, [wDBSpreadHit]
+	push af
+	ld a, 1
+	ld [wDBSpreadHit], a
+	xor a
+	ld [wAttackMissed], a
+	ld [wEffectFailed], a
+	ld [wAlreadyFailed], a
+	ld [wKickCounter], a
+	farcall DoMove
+	pop af
+	ld [wDBSpreadHit], a
+	pop bc
+	ld a, b
+	xor 2
+	jp DB_EnsureInArea
+
 DB_BuildTargets:
 ; a = user position. Fills wDBTargets ($ff-terminated) and wDBNumTargets,
 ; sets wDBSpread for a spread move with more than one target.
@@ -1959,11 +1982,11 @@ DB_BuildTargets:
 	dec a
 	call DB_GetMoveTarget
 	cp TARGET_USER
-	jp z, .no_target_needed
+	jp z, .user
 	cp TARGET_USER_SIDE
 	jp z, .no_target_needed
 	cp TARGET_FOE_SIDE
-	jp z, .no_target_needed
+	jp z, .foe_side
 	cp TARGET_FIELD
 	jp z, .no_target_needed
 	cp TARGET_BOTH_FOES
@@ -2021,7 +2044,7 @@ DB_BuildTargets:
 	xor 2
 	ld b, a
 	call DB_IsActive
-	jr z, .none
+	jp z, .none
 .foe_found
 	call DB_ResolveFoeTarget
 	jr .add_one
@@ -2071,6 +2094,19 @@ DB_BuildTargets:
 	ld [wDBSpread], a
 	jr .terminate
 
+.foe_side
+	; A hazard is one action against the whole side. Load a reachable
+	; Magic Bounce holder so the normal reflection command can handle it
+	; (including Mold Breaker and Neutralizing Gas) exactly once.
+	call DB_StoreLoaded
+	ld a, [wDBTmpUser]
+	and 1
+	xor 1
+	call .can_reflect
+	jr z, .add_one
+	xor 2
+	call .can_reflect
+	jr z, .add_one
 .no_target_needed
 	; the move acts on the user, a side or the field: run it once
 	ld a, [wDBTmpUser]
@@ -2087,6 +2123,37 @@ DB_BuildTargets:
 	ret
 .none
 	scf
+	ret
+
+.user
+	; Bide needs no cursor, but releases at the last battler to hit
+	; the user, even a partner. With no source, use the normal fallback.
+	ld a, BATTLE_VARS_SUBSTATUS3
+	call GetBattleVar
+	bit SUBSTATUS_BIDE, a
+	jr z, .no_target_needed
+	ld a, [wDBTmpUser]
+	ld hl, wDBCounterSrc
+	call DB_ReadVar
+	cp DB_NO_POSITION
+	jr z, .no_target_needed
+	ld b, a
+	call DB_IsActive
+	ld a, b
+	jr nz, .add_one
+	jr .no_target_needed
+
+.can_reflect
+	; Preserve the candidate position in a and return z if eligible.
+	ld b, a
+	call DB_LiveAbilityAt
+	cp MAGIC_BOUNCE
+	ld a, b
+	ret nz
+	ld c, DBB_SUBSTATUS + 2
+	call DB_ReadBlockByte
+	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	ld a, b
 	ret
 
 .add_if_active
@@ -3509,33 +3576,121 @@ DB_SourceResiduals:
 	and a
 	ret
 
+DB_FutureSightPending::
+; AI_Redundant: the player position currently being scored.
+	ld a, [wDBLoadedPlayer]
+	ld hl, wDBFutureTurns
+	call DB_ReadVar
+	and a
+	ret
+
+DB_ScheduleFutureSight::
+; One pending hit per target position. Keep its damage independent of
+; both working areas so switching or losing the caster can't erase it.
+	call DB_TargetPosition
+	ld c, a
+	ld hl, wDBFutureTurns
+	call DB_ReadVar
+	and a
+	scf
+	ret nz
+	ld a, c
+	ld b, 3
+	call DB_WriteVar
+	call DB_UserPosition
+	ld b, a
+	ld a, c
+	ld hl, wDBFutureSource
+	call DB_WriteVar
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wCurBattleMon]
+	jr z, .party
+	ld a, [wCurOTMon]
+.party
+	ld b, a
+	ld a, c
+	ld hl, wDBFutureParty
+	call DB_WriteVar
+	ld a, [wCurDamage]
+	ld b, a
+	ld a, c
+	ld hl, wDBFutureDamageHi
+	call DB_WriteVar
+	ld a, [wCurDamage + 1]
+	ld b, a
+	ld a, c
+	ld hl, wDBFutureDamageLo
+	call DB_WriteVar
+	and a
+	ret
+
 DB_FutureSightPass:
-; End of turn: each pending Future Sight counts down; on its turn it strikes
-; whoever holds the chosen position, or ends if nobody does.
+; Count the turn of use and two further turns. An empty position on
+; the due turn consumes the strike without redirecting it.
 	call DB_UnloadAll
 	xor a
 .loop
 	ld [wDBSrcPos], a
+	ld hl, wDBFutureTurns
+	call DB_ReadVar
+	and a
+	jp z, .next
+	dec a
+	ld b, a
+	ld a, [wDBSrcPos]
+	call DB_WriteVar
+	jp nz, .next
 	call DB_StoreLoaded
 	ld a, [wDBSrcPos]
 	call DB_LiveAt
 	jr z, .next
 	ld a, [wDBSrcPos]
-	ld c, DBB_FUTURE_COUNT
-	call DB_ReadBlockByte
-	and a
-	jr z, .next
-	ld a, [wDBSrcPos]
-	ld hl, wDBFutureTarget
+	ld hl, wDBFutureSource
 	call DB_ReadVar
-	ld c, a
-	call DB_LiveAt
-	jr z, .no_target
-	ld a, [wDBSrcPos]
 	ld b, a
-	call DB_LoadPair
+	; Look for the actual caster, including a return in the other slot.
+	call .is_caster
+	jr z, .caster
+	ld a, b
+	xor 2
+	ld b, a
+	call .is_caster
+	jr z, .caster
+	; Use a live working area for the animation when the caster is gone.
+	ld a, [wDBSrcPos]
+	call DB_AnyFoeOf
+	cp DB_NO_POSITION
+	jr z, .next
+	ld b, a
+	ld a, DB_FUTURE_NO_USER
+	jr .got_source
+.caster
 	ld a, 1
+.got_source
 	ld [wDBSourcePass], a
+	ld a, [wDBSrcPos]
+	ld c, a
+	call DB_LoadPair
+	; Feed the pending hit to the normal strike script on its final tick.
+	ld hl, wPlayerFutureSightCount
+	ld de, wPlayerFutureSightDamage
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .strike
+	ld hl, wEnemyFutureSightCount
+	ld de, wEnemyFutureSightDamage
+.strike
+	ld [hl], 2
+	ld a, [wDBSrcPos]
+	ld hl, wDBFutureDamageHi
+	call DB_ReadVar
+	ld [de], a
+	inc de
+	ld a, [wDBSrcPos]
+	ld hl, wDBFutureDamageLo
+	call DB_ReadVar
+	ld [de], a
 	farcall HandleFutureSightUser
 	xor a
 	ld [wDBSourcePass], a
@@ -3543,25 +3698,31 @@ DB_FutureSightPass:
 	ld a, [wBattleEnded]
 	and a
 	ret nz
-	jr .next
-.no_target
-	; count down; the strike itself has nobody to hit
-	ld a, [wDBSrcPos]
-	ld c, DBB_FUTURE_COUNT
-	call DB_ReadBlockByte
-	dec a
-	cp 1
-	jr nz, .store
-	xor a
-.store
-	ld b, a
-	ld a, [wDBSrcPos]
-	call DB_WriteBlockByte
 .next
 	ld a, [wDBSrcPos]
 	inc a
 	cp NUM_DB_POSITIONS
-	jr c, .loop
+	jp c, .loop
+	ret
+
+.is_caster
+	ld a, [wDBSrcPos]
+	cp b
+	jr z, .absent ; never load one battler into both areas
+	ld a, b
+	call DB_LiveAt
+	jr z, .absent
+	ld c, DBB_PARTY_INDEX
+	ld a, b
+	call DB_ReadBlockByte
+	ld c, a
+	ld a, [wDBSrcPos]
+	ld hl, wDBFutureParty
+	call DB_ReadVar
+	cp c
+	ret
+.absent
+	or 1
 	ret
 
 DB_Replacements:

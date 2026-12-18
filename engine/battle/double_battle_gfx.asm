@@ -636,14 +636,18 @@ DB_MoveInfoBoxTighten::
 	ld [hli], a
 	dec c
 	jr nz, .edge
+	; Show the cursor on the move whose stats we just drew.
+	farcall Move2DMenuCursor
 	jp DB_CommitScreen
 
-RestoreMoveMenuAttrs::
-; After the move list closes (ParsePlayerAction): give the scene its own
-; attributes back where the move info box drew.
+RestoreMoveMenuScreen::
+; Restore the backpic and its palette in the same VBlank in doubles.
 	ld a, [wDBScreenActive]
 	and a
-	jp nz, DB_BuildAttrMapNoApply ; (CGBOnly_CopyTilemapAtOnce follows)
+	jr z, .singles
+	call DB_BuildAttrMapNoApply
+	jp DB_CommitScreen
+.singles
 	hlcoord 0, 8, wAttrMap
 	lb bc, 4, 10
 	xor a ; PAL_BATTLE_BG_PLAYER
@@ -656,6 +660,9 @@ RestoreMoveMenuAttrs::
 	; the HP palette turned the start of the bar red/yellow at low HP.
 	ld a, PAL_BATTLE_BG_EXP
 	ldcoord_a 10, 11, wAttrMap
+	call CGBOnly_CopyTilemapAtOnce
+	ld a, 1
+	ldh [hCGBPalUpdate], a
 	ret
 
 DB_GfxRedrawField::

@@ -197,7 +197,11 @@ still spends its PP (Gen 5+); a later turn of a locked move doesn't.
 **Residual and delayed effects** keep their real source and target: Leech
 Seed heals the battler that planted it, Wrap/Bind damage stops when its user
 leaves, Counter and Mirror Coat strike the foe that hit the user, and Future
-Sight lands on the position it was aimed at.
+Sight stores one strike per target position. A second cast can target a
+different position while the first is pending. The strike can hit a replacement
+even if the caster has left the battle. Only the caster can receive a Moxie
+boost or take Life Orb recoil for that hit. Bide remembers the last direct
+attacker across both storage turns, including a partner that hit the user.
 
 ## 4. Move targeting
 
@@ -215,7 +219,7 @@ this table.
 | `TARGET_ALL` | every battler | Haze, Perish Song |
 | `TARGET_USER` | the user (no target prompt) | stat boosts, recovery, Protect/Detect/Endure, Substitute, Baton Pass, Wish, Rest... |
 | `TARGET_USER_SIDE` | the user's side | Mist, Light Screen, Reflect, Heal Bell, Safeguard |
-| `TARGET_FOE_SIDE` | the foes' side | Spikes, Toxic Spikes, Stealth Rock, Sticky Web |
+| `TARGET_FOE_SIDE` | the foes' side | Spikes, Toxic Spikes, Stealth Rock, Sticky Web, Spider Web |
 | `TARGET_FIELD` | the whole field | Sandstorm, Rain Dance, Sunny Day, Hail, Trick Room |
 | `TARGET_RANDOM_FOE` | a random foe, not chosen | Thrash, Petal Dance, Outrage, Raging Fury, Struggle |
 
@@ -294,8 +298,13 @@ row 13 [------------ text box ------------]
 * The move info box (type and category icons, power/accuracy, PP) sits a
   row higher in doubles (rows 7-11, `DB_MoveInfoBoxTighten`) with row 12
   blank beside the move list's edge, so it covers the whole left-hand player
-  pic and its icons borrow that pic's palette: every HP bar palette stays as
-  it is.
+  pic and its icons borrow that pic's palette. Opening and closing the box
+  commit the palette and maps in the same VBlank to avoid a flash of icon
+  colours on the backpic. Scrolling loads the next icons into the other
+  VRAM bank and updates the cursor, icons and stats in one frame.
+  The HP bar palettes stay unchanged.
+* Transform and Imposter reload the copied species' colours when the
+  picture changes, including when battle animations are off.
 * HP bar palettes are left out of whole-screen colour flashes (Hail, Flash,
   Psychic...): their colour 1 is the red fill, so a remap would turn every
   bar red.
@@ -378,6 +387,12 @@ VRAM bank rules the screen code keeps:
   **Cloud Nine** and **Neutralizing Gas** cover the whole field.
 * **Heal Bell / Aromatherapy** also cure the partner on the field, and
   **Mist** protects both battlers of the side.
+* **Magic Bounce** on either foe can reflect a side hazard once. A holder
+  in the middle of Fly or Dig leaves the check to its partner. For moves
+  like Growl and Poison Gas, each holder reflects the move at both opponents.
+  Each opponent's protection and immunities apply independently.
+* **Defiant and Competitive** respond to drops caused by foes. A partner's
+  Bulldoze can lower Speed without triggering either boost.
 * **Amulet Coin** arms when its holder enters, from either position.
 * Contact abilities, Rough Skin, Static and the like resolve against the
   battler actually hit, because each hit runs on its own loaded pair.
@@ -503,6 +518,9 @@ The macros are in `macros/scripts/events.asm` (`doublebattle`, `tagbattle`,
   (`DebugDoublesScript`/`DebugTagScript`, debug ROM only).
 * `python3 tools/battletest/anim_sweep.py [--frames]` checks every move
   animation in every position (section 5).
+* `python3 tools/battletest/doubles_menu_check.py` opens, scrolls and
+  confirms both move lists and checks the rendered backpic, move icons
+  and weather indicator for single-frame glitches.
 * `python3 tools/battletest/doubles_frames.py` replays the doubles tests at
   normal text speed and checks every frame of the screen: a cell showing a
   tile from the wrong VRAM bank (tile and attribute out of step), or a font

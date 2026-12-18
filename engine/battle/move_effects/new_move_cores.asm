@@ -1293,6 +1293,9 @@ TryMagicBounceCommand_Core::
 	xor a
 	ld [wAttackMissed], a
 	farcall DoMove
+	; A reflected spread move also targets the attacker's partner.
+	; Keep the anti-rebounce guard and the reflector's move in place.
+	farcall DB_ReflectToPartner
 	ld hl, wDisguiseBusted + 1
 	res 6, [hl]
 	pop af

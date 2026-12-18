@@ -1,0 +1,49 @@
+- name: Reflected Growl reaches both attackers and leaves the partner free to act
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [GROWL]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy:   {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  assert:
+    - pl.stat_levels[0] == pr.stat_levels[0] == er.stat_levels[0] == -1
+    - el.stat_levels[0] == 0 and er.hp < er.maxhp
+    - pl.pp[0] == 39 and pr.pp[0] == 34
+
+- name: A right-side player reflects an enemy Growl onto both foes
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  enemy:   {species: MEW, ability: NO_ABILITY, moves: [GROWL]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  assert:
+    - pl.stat_levels[0] == el.stat_levels[0] == er.stat_levels[0] == -1
+    - pr.stat_levels[0] == 0
+
+- name: Reflected Poison Gas poisons both attackers and the unprotected foe
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [POISON_GAS]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  assert:
+    - pl.status == pr.status == el.status == 8 and er.status == 0
+
+- name: Two Magic Bounce holders each reflect Leer once
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [LEER]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  enemy2:  {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  assert:
+    - pl.stat_levels[1] == pr.stat_levels[1] == -2
+    - el.stat_levels[1] == er.stat_levels[1] == 0
+
+- name: Protect blocks the reflected hit on the partner only
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [GROWL]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [PROTECT]}
+  enemy:   {species: ESPEON, ability: MAGIC_BOUNCE, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  assert:
+    - pl.stat_levels[0] == er.stat_levels[0] == -1
+    - pr.stat_levels[0] == el.stat_levels[0] == 0
