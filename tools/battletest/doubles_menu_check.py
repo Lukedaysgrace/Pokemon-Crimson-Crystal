@@ -1,16 +1,75 @@
-"""Check rendered frames as both battlers enter, scroll and exit FIGHT.
+"""Check FIGHT transitions and field restoration after full-screen menus.
 
 The move icons borrow the left backpic's palette. A palette upload one
 VBlank early or late can flash the wrong colours even when the maps and
 palette buffers are correct at the end of the turn.
 """
+from anim_sweep import snapshot
 from doubles import DEBUG_FLAG_DOUBLE, DoublesHarness
 from record_double_menus import PLAYER, ENEMY
+from ui_checks import tile_text, wait
+
+
+def check_menu_returns(h):
+    """Leave each full-screen menu without changing the party or using an item."""
+    h.load_fixture()
+    h.write_request(dict(player=PLAYER[0], player2=PLAYER[1], player3=PLAYER[2],
+                         enemy=ENEMY[0], enemy2=ENEMY[1],
+                         enemy_class="TWINS", rng="seeded", rng_value=0x5A))
+    m = h.battle.mem
+    m.write("wDebugBattleFlags", DEBUG_FLAG_DOUBLE)
+    entered = set()
+    for label in ("BattleMenu_PKMN", "BattleStatsScreenInit", "BattleMenu_Pack"):
+        h.pb.hook_register(*h.sym[label], entered.add, label)
+
+    def field():
+        data = snapshot(h)
+        # The bottom five rows contain the menu and its movable cursor.
+        for name in ("tilemap", "attrmap", "bgmap0", "bgmap1"):
+            data[name] = data[name][:13 * 20]
+        data["pixels"] = h.pb.screen.ndarray[:104, :, :3].tobytes()
+        data["HUD tiles"] = bytes(h.pb.memory[1, 0x8800 + i] for i in range(42 * 16))
+        return data
+
+    def press(button, frames=80):
+        h.press(button, hold=5, wait=frames)
+
+    for pos in (0, 2):
+        wait(h, lambda: m.read("wDBSelecting") == pos and "FIGHT" in tile_text(h), advance=True)
+        before = field()
+        for menu in ("BattleMenu_PKMN", "BattleStatsScreenInit", "BattleMenu_Pack"):
+            entered.clear()
+            if menu == "BattleMenu_PKMN":
+                press("right", 20)
+            elif menu == "BattleMenu_Pack":
+                press("left", 20)
+                press("down", 20)
+            press("a", 140)
+            if menu == "BattleStatsScreenInit":
+                press("a")
+                press("down", 20)
+                press("a", 150)
+                press("right", 90)
+                press("b", 135)
+            if menu not in entered or not m.read("wDBFullMenu"):
+                raise AssertionError(f"position {pos}: failed to enter {menu}")
+            press("b", 155)
+            wait(h, lambda: "FIGHT" in tile_text(h))
+            after = field()
+            changed = [k for k in before if before[k] != after[k]]
+            if changed:
+                raise AssertionError(f"position {pos}: {menu} changed {changed}")
+            print(f"ok   position {pos}: field restored after {menu}")
+        if pos == 0:
+            press("up", 20)
+            press("a")
+            press("a")  # Air Cutter has no target prompt
 
 
 def main():
     h = DoublesHarness()
     h.ensure_fixture()
+    check_menu_returns(h)
     h.load_fixture()
     h.write_request(dict(player=PLAYER[0], player2=PLAYER[1],
                          enemy=ENEMY[0], enemy2=ENEMY[1],

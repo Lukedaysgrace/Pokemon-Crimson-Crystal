@@ -3517,7 +3517,14 @@ RunDamageModifiers:
 	jp .defender
 
 .analytic
-	; x1.3 if the user moved last this turn
+	; A faster target alone is insufficient while any move is queued.
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .analytic_singles
+	farcall DB_UserActsLast
+	jp nc, .defender
+	jr .analytic_boost
+.analytic_singles
 	ld a, [wEnemyGoesFirst] ; 0 if the player went first
 	ld b, a
 	ldh a, [hBattleTurn]

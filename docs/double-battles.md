@@ -147,9 +147,10 @@ All four engine files are one ROM section ("Double Battle Engine"), so they
    `GetBattleEffectiveSpeeds` on the loaded pair, so Prankster, Gale Wings,
    Triage, Stall, Trick Room and Quick Claw behave as in singles. Quick Claw is
    rolled once per battler per turn; Speed ties are broken randomly.
-   Singles code that asks "did the opponent move first?" (Sucker Punch,
-   flinching, Analytic, Protect's "last to move" failure) is answered for the
-   battler actually targeted: has it acted yet this turn?
+   After each action, the engine updates effective Speed and reorders the
+   remaining moves. Priority brackets and Quick Claw rolls stay fixed.
+   Sucker Punch and flinching check whether the target has acted. Analytic
+   and Protect check whether any other battler still has a move queued.
 5. **Execution**: for each action in order, fainted or empty positions are
    skipped, targets are resolved (section 4) and for each target the pair is
    loaded and the existing `DoPlayerTurn`/`DoEnemyTurn` runs.
@@ -214,6 +215,7 @@ this table.
 | Category | Meaning | Moves |
 | --- | --- | --- |
 | `TARGET_SELECTED` | one battler, chosen (a foe by default; the ally can be chosen) | everything not listed below |
+| `TARGET_FOE_ONLY` | one chosen foe | Curse from a Ghost type |
 | `TARGET_BOTH_FOES` | every foe on the field | Razor Wind, Tail Whip, Leer, Growl, Acid, Blizzard, Razor Leaf, String Shot, Swift, Poison Gas, Bubble, Rock Slide, Cotton Spore, Powder Snow, Icy Wind, Sweet Scent, Twister, Dazzling Gleam, Disarming Voice, Struggle Bug, Hyper Voice, Mortal Spin, Heat Wave, Snarl, Air Cutter, Incinerate, Eruption, Water Spout |
 | `TARGET_ALL_OTHERS` | every battler but the user | Surf, Earthquake, Selfdestruct, Explosion, Magnitude, Bulldoze, Discharge, Lava Plume, Petal Blizzard |
 | `TARGET_ALL` | every battler | Haze, Perish Song |
@@ -223,8 +225,9 @@ this table.
 | `TARGET_FIELD` | the whole field | Sandstorm, Rain Dance, Sunny Day, Hail, Trick Room |
 | `TARGET_RANDOM_FOE` | a random foe, not chosen | Thrash, Petal Dance, Outrage, Raging Fury, Struggle |
 
-(`TARGET_FOE_ONLY`, `TARGET_ALLY` and `TARGET_USER_OR_ALLY` exist for moves
-Crimson doesn't have yet: Helping Hand, Acupressure and the like.)
+Curse checks the user's type at selection and again at execution. A non-Ghost
+uses it on itself. `TARGET_ALLY` and `TARGET_USER_OR_ALLY` are reserved for
+moves such as Helping Hand and Acupressure.
 
 Rules:
 
@@ -235,11 +238,15 @@ Rules:
   PP use and the user's "charge" checks happen once; if the user can't move
   (sleep, paralysis, flinch, confusion) no target is hit.
 * A single-target move whose foe has fainted or left goes to the other foe.
-* Lightning Rod and Storm Drain draw single-target Electric/Water moves as in
-  Gen 5+: any other battler with the ability takes the move (the target keeps
-  it if it has the ability itself; the target's partner is checked before the
-  user's ally, and the user never draws its own move). A Mold Breaker user is
-  not redirected, and Neutralizing Gas on the field switches them off.
+* Lightning Rod and Storm Drain draw single-target Electric and Water moves.
+  The fastest eligible holder in the current Speed order draws the move.
+  The intended target and the user's partner both qualify. The user cannot
+  draw its own move. Mold Breaker bypasses redirection and Neutralizing Gas
+  suppresses both abilities.
+* Reflect reduces physical damage and Light Screen reduces special damage,
+  including Psyshock. They multiply damage by 2732/4096 in doubles and by
+  1/2 in singles, rounding to nearest with ties down. Critical hits,
+  Infiltrator and screen-breaking moves bypass the reduction.
 * Protect and Detect block every move aimed at the protected battler for the
   rest of the turn, spread moves included.
 * Earthquake and the like hit the user's ally (friendly fire) unless it is
@@ -530,9 +537,10 @@ The macros are in `macros/scripts/events.asm` (`doublebattle`, `tagbattle`,
   (`DebugDoublesScript`/`DebugTagScript`, debug ROM only).
 * `python3 tools/battletest/anim_sweep.py [--frames]` checks every move
   animation in every position (section 5).
-* `python3 tools/battletest/doubles_menu_check.py` opens, scrolls and
-  confirms both move lists and checks the rendered backpic, move icons
-  and weather indicator for single-frame glitches.
+* `python3 tools/battletest/doubles_menu_check.py` compares the rendered
+  field, palettes, maps and tile data after closing the party, summary
+  and bag screens from either position. It also checks both move lists,
+  the backpic, move icons and weather indicator for single-frame glitches.
 * `python3 tools/battletest/doubles_frames.py` replays the doubles tests at
   normal text speed and checks every frame of the screen: a cell showing a
   tile from the wrong VRAM bank (tile and attribute out of step), or a font

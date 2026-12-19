@@ -1,0 +1,50 @@
+- name: Psyshock without a screen
+  id: unscreened_psyshock
+  player: {species: MEW, ability: NO_ABILITY, moves: [PSYSHOCK]}
+  enemy: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.hp < enemy.start_hp"]
+
+- name: Psyshock uses Light Screen even against a physical defense stat
+  player: {species: MEW, ability: NO_ABILITY, moves: [PSYSHOCK]}
+  enemy: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wEnemyScreens: 8, wEnemyLightScreenCount: 5}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == result('unscreened_psyshock')['enemy']['damage'] // 2"]
+
+- name: Reflect leaves Psyshock damage unchanged
+  player: {species: MEW, ability: NO_ABILITY, moves: [PSYSHOCK]}
+  enemy: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wEnemyScreens: 16, wEnemyReflectCount: 5}
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == result('unscreened_psyshock')['enemy']['damage']"]
+
+- name: Reflect cannot reduce confusion damage to the user
+  player: {species: MEW, ability: NO_ABILITY, moves: [GROWL], substatus: [CONFUSED]}
+  enemy: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  setup_wram: {wPlayerConfuseCount: 3, wPlayerScreens: 16, wPlayerReflectCount: 5, wBattleMonAttack: [0, 100], wBattleMonDefense: [0, 100]}
+  rng: forced_low
+  assert: ["player.start_hp - player.hp == 19", "enemy.stat_levels[0] == 7"]
+
+- name: Seismic Toss ignores Reflect
+  player: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: MEW, ability: NO_ABILITY, moves: [SEISMIC_TOSS]}
+  setup_wram: {wPlayerScreens: 16, wPlayerReflectCount: 5}
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == 50"]
+
+- name: A critical Flail bypasses Reflect and triggers Anger Point
+  player: {species: MEW, ability: NO_ABILITY, moves: [FLAIL]}
+  enemy: {species: MEW, ability: ANGER_POINT, moves: [SPLASH]}
+  setup_wram: {wEnemyScreens: 16, wEnemyReflectCount: 5, wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced
+  rng_value: 0
+  assert: ["enemy.start_hp - enemy.hp == 15", "enemy.stat_levels[0] == 13"]
+
+- name: Battle Armor prevents Reversal from bypassing Reflect on a critical roll
+  player: {species: MEW, ability: NO_ABILITY, moves: [REVERSAL]}
+  enemy: {species: SNORLAX, ability: BATTLE_ARMOR, moves: [SPLASH]}
+  setup_wram: {wEnemyScreens: 16, wEnemyReflectCount: 5, wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
+  rng: forced
+  rng_value: 0
+  assert: ["enemy.start_hp - enemy.hp == 10"]

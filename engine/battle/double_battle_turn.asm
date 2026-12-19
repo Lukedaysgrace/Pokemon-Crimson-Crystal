@@ -1018,16 +1018,40 @@ DB_EnemyLockedIn:
 
 DB_SpeedOrder:
 ; wDBOrder = active positions, fastest first (Trick Room reverses).
-	call DB_ComputeKeys
 	ld a, 1
 	ld [wDBSortMode], a ; ignore action class
+	call DB_ComputeKeys
 	jp DB_SortOrder
 
 DB_ComputeOrder:
+	xor a
+	ld [wDBSortMode], a
+	call DB_ComputeKeys
+	jp DB_SortOrder
+
+DB_RefreshMoveOrder:
+; Gen 8+: update Speed between actions, keeping the original priority
+; brackets, Quick Claw rolls and selected-move context. Include battlers
+; that already acted in the Speed cache for Lightning Rod / Storm Drain.
+	ld a, [wDBExecIndex]
+	inc a
+	ld hl, wDBOrderCount
+	cp [hl]
+	ret nc
+	ld hl, wDBOrder
+	call DB_ReadVar
+	call DB_GetAction
+	cp DBACTION_MOVE
+	ret nz
+	ld a, 1
+	ld [wDBSortMode], a
 	call DB_ComputeKeys
 	xor a
 	ld [wDBSortMode], a
-	jp DB_SortOrder
+	ld a, [wDBExecIndex]
+	inc a
+	ld d, a
+	jp DB_SortOrder.pending
 
 ; key layout in wDBScratch: +0 class[4], +4 priority[4], +8 speed hi[4],
 ; +12 speed lo[4], +16 quick[4]
@@ -1042,10 +1066,13 @@ DB_ComputeKeys:
 	ld a, b
 	inc a
 	call DB_IsActive
-	jr z, .next_pair
+	jp z, .next_pair
 .load
 	ld a, [wDBTmpIndex]
 	call DB_LoadNaturalPair
+	ld a, [wDBSortMode]
+	and a
+	jr nz, .speed
 	; Priority shields and Prankster immunity need the original action,
 	; even if the ability or move changes before this battler acts.
 	farcall CaptureBattleActionContext
@@ -1060,6 +1087,7 @@ DB_ComputeKeys:
 	ld b, d
 	ld hl, wDBScratch + 4
 	call DB_WriteVar
+.speed
 	farcall GetBattleEffectiveSpeeds ; hl = player, de = enemy
 	push de
 	push hl
@@ -1083,6 +1111,9 @@ DB_ComputeKeys:
 	ld b, e
 	ld hl, wDBScratch + 12
 	call DB_WriteVar
+	ld a, [wDBSortMode]
+	and a
+	jr nz, .next_pair
 	; Quick Claw rolls, one per battler
 	call SetPlayerTurn
 	call .quick
@@ -1100,6 +1131,9 @@ DB_ComputeKeys:
 	add 2
 	cp NUM_DB_POSITIONS
 	jp c, .pairs
+	ld a, [wDBSortMode]
+	and a
+	ret nz
 	; action classes
 	xor a
 .classes
@@ -1168,8 +1202,11 @@ DB_SortOrder:
 	inc d
 	jr .pad
 .sort
-	; insertion sort: for i = 1 .. count-1
-	ld a, 1
+	ld d, 0
+.pending
+	; Insertion sort only the pending suffix starting at index d.
+	ld a, d
+	inc a
 .outer
 	ld [wDBTmpPos], a
 	ld hl, wDBOrderCount
@@ -1178,7 +1215,7 @@ DB_SortOrder:
 	ld e, a ; j
 .inner
 	ld a, e
-	and a
+	cp d
 	jr z, .next_outer
 	; compare order[j-1] vs order[j]: swap if order[j] goes first
 	dec a
@@ -1210,6 +1247,15 @@ DB_SortOrder:
 	ld a, [wDBTmpPos]
 	inc a
 	jr .outer
+
+DB_CompareRedirectSpeed:
+	push de
+	call .compare
+	pop de
+	ret
+.compare
+	push bc
+	jr DB_GoesFirst.speed
 
 DB_GoesFirst:
 ; b, c = positions. Carry if b acts before c.
@@ -1361,6 +1407,7 @@ DB_ExecuteActions:
 	ld b, 1
 	ld hl, wDBActed
 	call DB_WriteVar
+	call DB_RefreshMoveOrder
 	ld a, [wDBExecIndex]
 	inc a
 	jr .loop
@@ -1608,7 +1655,7 @@ DB_DartsMissRedirect:
 
 DB_SetOrderForTarget:
 ; Singles code asks "did the opponent go first?" (wEnemyGoesFirst against
-; hBattleTurn): Sucker Punch, flinching, Analytic, Taunt/Encore length...
+; hBattleTurn): Sucker Punch, flinching, Taunt/Encore length...
 ; In doubles that means "has this target acted this turn?".
 	ld a, [wDBTmpTarget]
 	cp DB_NO_POSITION
@@ -1626,8 +1673,7 @@ DB_SetOrderForTarget:
 	ret
 
 DB_UserActsLast::
-; Protect in doubles (it fails when the user moves last, as in singles): carry
-; if every other battler on the field has already acted this turn.
+; Protect and Analytic: carry if no other battler still has a move queued.
 ; Preserves de.
 	ld a, [wDBActing]
 	ld b, a
@@ -1638,6 +1684,10 @@ DB_UserActsLast::
 	jr z, .next
 	call DB_IsActive
 	jr z, .next
+	ld a, c
+	call DB_GetAction
+	cp DBACTION_MOVE
+	jr nz, .next
 	ld a, c
 	ld hl, wDBActed
 	call DB_ReadVar
@@ -1908,10 +1958,35 @@ DB_GetMoveTarget::
 	push hl
 	push bc
 	call GetMoveIndexFromID
+	ld a, h
+	cp HIGH(CURSE)
+	jr nz, .table
+	ld a, l
+	cp LOW(CURSE)
+	jr nz, .table
+	; Evaluate at both selection and execution in case the type changed.
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wBattleMonType1
+	jr z, .types
+	ld hl, wEnemyMonType1
+.types
+	ld a, [hli]
+	cp GHOST
+	jr z, .ghost
+	ld a, [hl]
+	cp GHOST
+	ld a, TARGET_USER
+	jr nz, .done
+.ghost
+	ld a, TARGET_FOE_ONLY
+	jr .done
+.table
 	ld bc, DoubleMoveTargets
 	add hl, bc
 	ld a, BANK(DoubleMoveTargets)
 	call GetFarByte
+.done
 	pop bc
 	pop hl
 	ret
@@ -1976,9 +2051,9 @@ DB_BuildTargets:
 .got_move
 	ld a, [hl]
 	and a
-	jr z, .one_foe
+	jp z, .one_foe
 	inc a
-	jr z, .one_foe ; $ff: recharging
+	jp z, .one_foe ; $ff: recharging
 	dec a
 	call DB_GetMoveTarget
 	cp TARGET_USER
@@ -1996,9 +2071,23 @@ DB_BuildTargets:
 	cp TARGET_ALL
 	jp z, .all_others
 	cp TARGET_RANDOM_FOE
-	jr z, .random_foe
+	jp z, .random_foe
 	cp TARGET_ALLY
 	jr z, .ally
+	cp TARGET_FOE_ONLY
+	jr nz, .selected
+	; A Ghost's Curse with no valid foe selection picks a random foe.
+	ld a, [wDBTmpUser]
+	ld hl, wDBTarget
+	call DB_ReadVar
+	cp DB_NO_POSITION
+	jr z, .random_foe
+	ld b, a
+	ld a, [wDBTmpUser]
+	xor b
+	and 1
+	jr z, .random_foe
+.selected
 	call DB_CounterSource
 	jp c, .add_one
 	; chosen target
@@ -2171,12 +2260,9 @@ DB_BuildTargets:
 	ret
 
 DB_Redirect:
-; a = position targeted by a single-target move -> a = position that actually
-; takes it. Gen 5+ Lightning Rod / Storm Drain: another battler on the field
-; with the ability matching the move's type draws it (the target keeps it if
-; it has the ability itself). The target's partner is checked before the
-; user's ally; the user never draws its own move. A Mold Breaker user is not
-; redirected, and Neutralizing Gas on the field turns the abilities off.
+; Choose the fastest eligible Lightning Rod / Storm Drain holder, including
+; the intended target and the user's partner. Ignore move priority and items
+; that only change the ordering of actions within a priority bracket.
 	ld [wDBTmpTarget], a
 	; Earlier actions may have changed the weather or the user's ability
 	; since selection. Resolve the move type as it will be used this turn.
@@ -2207,66 +2293,33 @@ DB_Redirect:
 	pop de
 	cp MOLD_BREAKER
 	jr z, .keep
-	; Neutralizing Gas anywhere?
-	ld c, 0
-.gas
-	ld a, c
-	call DB_LiveAbilityAt
-	cp NEUTRALIZING_GAS
-	jr z, .keep
-	inc c
-	ld a, c
-	cp NUM_DB_POSITIONS
-	jr c, .gas
-	; the target itself
-	ld a, [wDBTmpTarget]
-	call DB_LiveAbilityAt
+	ld c, DB_NO_POSITION
+	ld b, 0
+.loop
+	ld a, [wDBTmpUser]
+	cp b
+	jr z, .next
+	ld a, b
+	call DB_EffectiveAbilityAt ; includes field-wide Gas suppression
 	cp e
-	jr z, .keep
-	; When aiming at an ally, the remaining candidates are both foes.
-	ld a, [wDBTmpUser]
-	ld hl, wDBTmpTarget
-	xor [hl]
-	and 1
-	jr nz, .foe_target
-	ld a, [wDBTmpUser]
-	xor 1
-	call .holder
-	ret c
-	ld a, [wDBTmpUser]
-	xor 3
-	call .holder
-	ret c
-	jr .keep
-.foe_target
-	; the target's partner, then the user's ally
-	ld a, [wDBTmpTarget]
-	xor 2
-	call .holder
-	ret c
-	ld a, [wDBTmpUser]
-	xor 2
-	call .holder
-	ret c
+	jr nz, .next
+	ld a, c
+	cp DB_NO_POSITION
+	jr z, .choose
+	call DB_CompareRedirectSpeed
+	jr nc, .next
+.choose
+	ld c, b
+.next
+	inc b
+	ld a, b
+	cp NUM_DB_POSITIONS
+	jr c, .loop
+	ld a, c
+	cp DB_NO_POSITION
+	ret nz
 .keep
 	ld a, [wDBTmpTarget]
-	ret
-
-.holder
-; a = position -> carry (and a = position) if it draws the move
-	ld d, a
-	ld a, [wDBTmpUser]
-	cp d
-	jr z, .not
-	ld a, d
-	call DB_LiveAbilityAt
-	cp e
-	jr nz, .not
-	ld a, d
-	scf
-	ret
-.not
-	and a
 	ret
 
 ; ---------------------------------------------------------------------------

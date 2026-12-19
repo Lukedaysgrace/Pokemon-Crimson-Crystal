@@ -631,6 +631,7 @@ CheckEnemyTurn:
 
 	call HitSelfInConfusion
 	call ConfusionDamageCalc
+	call BattleCommand_DamageVariation.roll
 	call BattleCommand_LowerSub
 
 	xor a
@@ -744,6 +745,7 @@ HitConfusion:
 
 	call HitSelfInConfusion
 	call ConfusionDamageCalc
+	call BattleCommand_DamageVariation.roll
 	call BattleCommand_LowerSub
 
 	xor a
@@ -1722,18 +1724,12 @@ INCLUDE "data/types/type_matchups.asm"
 
 BattleCommand_DamageVariation:
 ; damagevariation
-	ld a, [wDBSpread]
-	cp DB_SPREAD_NORMAL ; split darts are individual full-power hits
-	jr nz, .not_spread
-	farcall DB_ApplySpreadReduction ; 0.75x when a move hits several targets
-.not_spread
+	call .roll
+	farcall ApplyDefensiveScreen_Core
+	ret
 
-; Modify the damage spread between 85% and 100%.
-
-; Because of the method of division the probability distribution
-; is not consistent. This makes the highest damage multipliers
-; rarer than normal.
-
+.roll
+; Confusion uses the same 16 rolls, without defensive screens.
 ; No point in reducing 1 or 0 damage.
 	ld hl, wCurDamage
 	ld a, [hli]
@@ -1755,18 +1751,15 @@ BattleCommand_DamageVariation:
 
 ; Multiply by 85-100%...
 IF DEF(DEBUG_BATTLE)
-; Battle tester forced-RNG mode: the reroll loop below never terminates on
-; a fixed out-of-range value, so pin the roll to maximum (100%) damage.
+; Keep forced battle tests at maximum damage.
 	ldh a, [hDebugRNGMode]
 	dec a ; 1 = forced
-	ld a, $ff
+	ld a, 100
 	jr z, .got_roll
 ENDC
-.loop
 	call BattleRandom
-	rrca
-	cp 85 percent + 1
-	jr c, .loop
+	and $f
+	add 85
 
 IF DEF(DEBUG_BATTLE)
 .got_roll
@@ -1775,7 +1768,7 @@ ENDC
 	call Multiply
 
 ; ...divide by 100%...
-	ld a, $ff ; 100%
+	ld a, 100
 	ldh [hDivisor], a
 	ld b, $4
 	call Divide
@@ -2996,25 +2989,16 @@ HitSelfInConfusion:
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wBattleMonDefense
-	ld de, wPlayerScreens
 	ld a, [wBattleMonLevel]
 	jr z, .got_it
 
 	ld hl, wEnemyMonDefense
-	ld de, wEnemyScreens
 	ld a, [wEnemyMonLevel]
 .got_it
 	push af
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
-	ld a, [de]
-	bit SCREENS_REFLECT, a
-	jr z, .mimic_screen
-
-	sla c
-	rl b
-.mimic_screen
 	dec hl
 	dec hl
 	dec hl
@@ -3241,8 +3225,7 @@ ConfusionDamageCalc:
 .dont_floor
 	farcall QuarterParentalBondDamage_Core
 
-	; Glaive Rush users take double damage
-	farcall GlaiveRushIncomingDouble_Core
+	farcall ApplyBaseDamageModifiers_Core
 
 	ld a, 1
 	and a

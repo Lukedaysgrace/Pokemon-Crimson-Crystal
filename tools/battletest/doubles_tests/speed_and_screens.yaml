@@ -1,0 +1,86 @@
+- name: Analytic waits for the slower partner even when both foes already moved
+  rng: forced_high
+  player:  {species: MEW, ability: ANALYTIC, moves: [TACKLE]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [TACKLE], status_byte: 64, hp: 100}
+  enemy:   {species: MEWTWO, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEWTWO, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [el]
+  target_script2: [er]
+  assert: ["el.hp == er.hp < er.maxhp"]
+
+- name: Analytic boosts the last move after both foes and the partner acted
+  rng: forced_high
+  player:  {species: MEW, ability: NO_ABILITY, moves: [TACKLE]}
+  player2: {species: MEW, ability: ANALYTIC, moves: [TACKLE], status_byte: 64, hp: 100}
+  enemy:   {species: MEWTWO, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEWTWO, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [el]
+  target_script2: [er]
+  assert: ["er.maxhp - er.hp == (el.maxhp - el.hp) * 13 // 10 > 0"]
+
+- name: Fastest Lightning Rod draws the attack even from another Lightning Rod
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [THUNDERBOLT]}
+  player2: {species: JOLTEON, ability: LIGHTNING_ROD, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: LIGHTNING_ROD, moves: [SPLASH]}
+  enemy2:  {species: MEW, ability: LIGHTNING_ROD, moves: [SPLASH]}
+  target_script: [el]
+  assert: ["pr.stat_levels[3] == 1 and el.stat_levels[3] == er.stat_levels[3] == 0"]
+
+- name: Storm Drain compares both foes when Water Gun targets the user's partner
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [WATER_GUN]}
+  enemy:   {species: JOLTEON, ability: STORM_DRAIN, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: STORM_DRAIN, moves: [SPLASH]}
+  target_script2: [pl]
+  assert: ["el.stat_levels[3] == 1 and er.stat_levels[3] == 0 and pl.hp == pl.maxhp"]
+
+- name: Icy Wind lets a slower partner use Spore before the slowed attacker
+  rng: forced_low
+  player:  {species: JOLTEON, level: 50, ability: NO_ABILITY, moves: [ICY_WIND]}
+  player2: {species: MEW, level: 42, ability: NO_ABILITY, moves: [SPORE]}
+  enemy:   {species: MEW, level: 50, ability: NO_ABILITY, moves: [SWIFT]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script2: [el]
+  assert: ["el.stat_levels[2] == -1 and el.status != 0", "pl.hp == pl.maxhp and pr.hp == pr.maxhp"]
+
+- name: Reflect uses doubles damage rounding and Infiltrator bypasses it
+  rng: forced_high
+  player:  {species: MEW, ability: NO_ABILITY, moves: [TACKLE]}
+  player2: {species: MEW, ability: INFILTRATOR, moves: [TACKLE]}
+  enemy:   {species: MEWTWO, ability: NO_ABILITY, moves: [REFLECT]}
+  enemy2:  {species: MEWTWO, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [el]
+  target_script2: [er]
+  assert: ["el.maxhp - el.hp == ((er.maxhp - er.hp) * 2732 + 2047) // 4096 > 0"]
+
+- name: Light Screen reduces Psyshock even though it uses Defense
+  rng: forced_high
+  player:  {species: MEW, ability: INFILTRATOR, moves: [PSYSHOCK]}
+  player2: {species: MEW, ability: UNAWARE, moves: [PSYSHOCK]}
+  enemy:   {species: MEWTWO, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEWTWO, ability: NO_ABILITY, moves: [LIGHT_SCREEN]}
+  target_script: [el]
+  target_script2: [er]
+  assert: ["er.maxhp - er.hp == ((el.maxhp - el.hp) * 2732 + 2047) // 4096 > 0"]
+
+- name: Ghost Curse cannot hit a partner even with a stale ally target
+  rng: forced_low
+  player:  {species: GENGAR, ability: NO_ABILITY, moves: [CURSE]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [pr]
+  assert:
+    - pr.hp == pr.maxhp and pl.hp == pl.maxhp - pl.maxhp // 2
+    - sorted([el.maxhp - el.hp, er.maxhp - er.hp]) == [0, el.maxhp // 4]
+
+- name: Non-Ghost Curse needs no target when the partner faints first
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [CURSE]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [SPLASH], hp: 1}
+  enemy:   {species: JOLTEON, ability: NO_ABILITY, moves: [SWIFT]}
+  enemy2:  {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [pr]
+  assert: ["not pr.active and pl.stat_levels[:3] == [1, 1, -1]"]

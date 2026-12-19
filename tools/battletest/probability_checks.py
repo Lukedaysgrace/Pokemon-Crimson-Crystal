@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enumerate every RNG byte through actual ROM chance/critical routines.
+"""Enumerate every RNG byte through ROM damage, chance and critical routines.
 
 These are routine-level outcome checks. They prove probability thresholds
 and suppression/bypass behavior, not the hardware RNG's distribution.
@@ -7,6 +7,7 @@ and suppression/bypass behavior, not the hardware RNG's distribution.
 
 import io
 import json
+from collections import Counter
 from pathlib import Path
 
 from runner import Harness
@@ -58,6 +59,24 @@ def main():
     prepared = io.BytesIO()
     h.pb.save_state(prepared)
     checks = failures = groups = 0
+
+    # Forced mode deliberately pins damage at 100%. Feed one byte at a
+    # time through the seeded stream to exercise the normal roll instead.
+    m.write("hDebugRNGMode", 2)
+    rolls = Counter()
+    for roll in range(256):
+        m.write("wLinkBattleRNCount", 0)
+        m.write("wLinkBattleRNs", roll)
+        m.write_bytes("wCurDamage", [0, 100])
+        call(h, "BattleCommand_DamageVariation")
+        rolls[m.read("wCurDamage") * 256 + m.read("wCurDamage", 1)] += 1
+    groups += 1
+    checks += 256
+    if rolls != Counter({value: 16 for value in range(85, 101)}):
+        failures += 1
+        print(f"FAIL damage distribution: {rolls}")
+    else:
+        print("CHECK damage: all 16 rolls equally likely")
 
     configurations = [("NO_ABILITY", "NO_ABILITY", 1), ("SERENE_GRACE", "NO_ABILITY", 2),
                       ("SHEER_FORCE", "NO_ABILITY", 0), ("NO_ABILITY", "SHIELD_DUST", 0),

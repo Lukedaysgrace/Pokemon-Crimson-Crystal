@@ -1397,12 +1397,14 @@ AIElitePlayerMoveDamage:
 	callfar BattleCommand_DamageCalc
 	callfar BattleCommand_Stab
 	callfar AIPredictVariableMoveDamage_Core
-	jr .done
+	jr .screen
 .reversal
 ; The live Flail/Reversal command derives power from this owner's HP,
 ; loads its stats and applies the formula, restoring the table placeholder.
 	callfar BattleCommand_ConstantDamage
 	callfar BattleCommand_Stab
+.screen
+	callfar ApplyDefensiveScreen_Core
 .done
 	xor a
 	ld [wAIDamagePrediction], a

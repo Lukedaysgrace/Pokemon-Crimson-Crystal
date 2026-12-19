@@ -1447,12 +1447,15 @@ Reversal:
 	checkobedience
 	usedmovetext
 	doturn
+	critical
 	constantdamage
 	stab
+	damagevariation
 	checkhit
 	moveanim
 	failuretext
 	applydamage
+	criticaltext
 	supereffectivetext
 	checkfaint
 	buildopponentrage
