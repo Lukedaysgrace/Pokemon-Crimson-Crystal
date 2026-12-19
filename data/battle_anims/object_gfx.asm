@@ -130,3 +130,4 @@ AnimObjGFX:
 	anim_obj_gfx 43, AnimObjGigatonHammerSwingGFX
 	anim_obj_gfx 4, AnimObjRocksGFX ; just the first rock, for the Gigaton Hammer debris
 	anim_obj_gfx 9, AnimObjXSignGFX ; one quarter of the X; the OAM set mirrors it
+	anim_obj_gfx 12, AnimObjCoral_DRAGON_DARTS

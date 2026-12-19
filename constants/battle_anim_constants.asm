@@ -574,6 +574,7 @@ BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_JAW_LOCK_X
 	const ANIM_OBJ_SAFARI_BAIT
 	const ANIM_OBJ_SAFARI_ROCK
+	const ANIM_OBJ_CORAL_DRAGON_DARTS
 
 
 
@@ -1102,6 +1103,7 @@ BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const BATTLEANIMFRAMESET_CORAL_BIG_ROCK_STAR_HEART
 	const BATTLEANIMFRAMESET_CORAL_AGILITY
 	const BATTLEANIMFRAMESET_JAW_LOCK_X
+	const BATTLEANIMFRAMESET_CORAL_DRAGON_DARTS
 
 
 
@@ -1577,6 +1579,7 @@ BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const BATTLEANIMOAMSET_CORAL_1C
 	const BATTLEANIMOAMSET_CORAL_AC
 	const BATTLEANIMOAMSET_X_SIGN
+	const BATTLEANIMOAMSET_CORAL_CE
 
 
 
@@ -1789,6 +1792,7 @@ OAMENDANIM_COMMAND  EQU $ffff
 	const ANIM_GFX_GIGATON_HAMMER_SWING
 	const ANIM_GFX_GIGATON_ROCKS
 	const ANIM_GFX_X_SIGN
+	const ANIM_GFX_CORAL_DRAGON_DARTS
 
 
 ; battle_bg_effect struct members (see macros/wram.asm)
@@ -1922,6 +1926,8 @@ PAL_BATTLE_BG_TARGET EQU 9
 ; Gigaton Hammer: steel head and wooden handle.
 	const PAL_BTLCUSTOM_GIGATON_STEEL
 	const PAL_BTLCUSTOM_GIGATON_WOOD
+; Dragon Darts (polishedcoral): Dreepy colors.
+	const PAL_BTLCUSTOM_DREEPY
 
 NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 

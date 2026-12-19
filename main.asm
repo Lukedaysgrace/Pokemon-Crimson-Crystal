@@ -358,6 +358,7 @@ AnimObjCoral_HUGE_ROCK: INCBIN "gfx/battle_anims/coral_huge_rock.lz.bin"
 AnimObjCoral_WIND_BG: INCBIN "gfx/battle_anims/coral_wind_bg.lz.bin"
 AnimObjCoral_STARS: INCBIN "gfx/battle_anims/coral_stars.lz.bin"
 AnimObjCoral_HIT_2: INCBIN "gfx/battle_anims/coral_hit2.lz.bin"
+AnimObjCoral_DRAGON_DARTS: INCBIN "gfx/battle_anims/coral_dragondarts.lz.bin"
 
 SECTION "Crystal Features 2", ROMX
 

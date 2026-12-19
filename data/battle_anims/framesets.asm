@@ -438,6 +438,7 @@ BattleAnimFrameData:
 	dw .Frameset_Coral_BigRockStarHeart ; BATTLEANIMFRAMESET_CORAL_BIG_ROCK_STAR_HEART
 	dw .Frameset_Coral_Agility ; BATTLEANIMFRAMESET_CORAL_AGILITY
 	dw .Frameset_JawLockX ; BATTLEANIMFRAMESET_JAW_LOCK_X
+	dw .Frameset_Coral_DragonDarts ; BATTLEANIMFRAMESET_CORAL_DRAGON_DARTS
 
 
 .Frameset_00:
@@ -2870,4 +2871,8 @@ BattleAnimFrameData:
 
 .Frameset_JawLockX:
 	oamframe BATTLEANIMOAMSET_X_SIGN, 8
+	oamendanim
+
+.Frameset_Coral_DragonDarts:
+	oamframe BATTLEANIMOAMSET_CORAL_CE, $08
 	oamendanim
