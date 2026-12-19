@@ -115,6 +115,7 @@ LoadSpecialMapPalette:
 	call FarCopyWRAM
 	farcall ApplyOceanPalette ; open-sea maps: sand-coloured foam on the normal water palette
 	call ApplyPuddlePalettes
+	call ApplySafariNorthPlantPalette
 	farcall LoadGoldenrodStreetlightPalette
 	scf
 	ret
@@ -190,12 +191,16 @@ LoadSpecialMapPalette:
 ;  - Grass puddles (Lake of Rage) use the red slot, unused there, set to the
 ;    three grass colours plus the puddle's water (water colour 1). Their rim
 ;    is drawn in the darkest grass colour.
+;  - The SAFARI ZONE needs its red slot (entrance mat, pink trees), so its
+;    grass puddles are block $F0, a copy of $D7 in the yellow slot, which gets
+;    the same colours (PUDDLES_GRASS_YELLOW).
 ; A map listed here must not use the colour it gives up (see above), or show
 ; another map's edge that does; Route 43 is the one exception, handled by
 ; UpdateRoute43PuddlePalette.
 
 DEF PUDDLES_PATH  EQU 0
 DEF PUDDLES_GRASS EQU 1
+DEF PUDDLES_GRASS_YELLOW EQU 2
 
 puddle_map: MACRO
 ; map, PUDDLES_* type
@@ -209,6 +214,8 @@ PuddlePaletteMaps:
 	puddle_map ROUTE_33,      PUDDLES_PATH
 	puddle_map AZALEA_TOWN,   PUDDLES_PATH
 	puddle_map LAKE_OF_RAGE,  PUDDLES_GRASS
+	puddle_map SAFARI_ZONE,       PUDDLES_GRASS_YELLOW
+	puddle_map SAFARI_ZONE_NORTH, PUDDLES_GRASS_YELLOW
 	; Kanto
 	puddle_map PALLET_TOWN,   PUDDLES_PATH
 	puddle_map VIRIDIAN_CITY, PUDDLES_PATH
@@ -222,6 +229,33 @@ PuddlePaletteMaps:
 ; screen, and the southern puddle (block row 22) no longer can.
 DEF ROUTE_43_MAHOGANY_VIEW_Y EQU 50
 
+ApplySafariNorthPlantPalette:
+; SAFARI ZONE NORTH's lily pads ($BE-$C0) draw in the roof slot, like the
+; OLIVINE FISHING COVE's, so that slot gets the cove's floating plant colours
+; for the current time of day (LoadMapRoofPalette leaves it alone there).
+; The flowers share the slot, so they look like the cove's flowers too.
+	ld a, [wMapGroup]
+	cp GROUP_SAFARI_ZONE_NORTH
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_SAFARI_ZONE_NORTH
+	ret nz
+	ld a, [wTimeOfDayPal]
+	maskbits NUM_DAYTIMES
+	swap a ; * 16
+	add a  ; * 32
+	add a  ; * 64 (8 palettes)
+	ld hl, OlivineFishingCovePalette + PAL_BG_ROOF palettes
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ld de, wBGPals1 palette PAL_BG_ROOF
+	ld bc, 1 palettes
+	ld a, BANK(wBGPals1)
+	jp FarCopyWRAM
+
 ApplyPuddlePalettes:
 ; (wMapGroup, wMapNumber and wYCoord are in another WRAM bank than wBGPals1,
 ; so everything that reads them happens before switching banks.)
@@ -229,6 +263,8 @@ ApplyPuddlePalettes:
 	ret c
 	cp PUDDLES_GRASS
 	jr z, .grass
+	cp PUDDLES_GRASS_YELLOW
+	jr z, .grass_yellow
 	call Route43ShowsMahogany
 	ret c
 	ldh a, [rSVBK]
@@ -240,12 +276,16 @@ ApplyPuddlePalettes:
 	call .CopyColor
 	jr .done
 
+.grass_yellow
+	ld de, wBGPals1 palette PAL_BG_YELLOW color 0
+	jr .grass_slot
 .grass
+	ld de, wBGPals1 palette PAL_BG_RED color 0
+.grass_slot
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBGPals1)
 	ldh [rSVBK], a
-	ld de, wBGPals1 palette PAL_BG_RED color 0
 	ld hl, wBGPals1 palette PAL_BG_GREEN color 0
 	call .CopyColor
 	call .CopyColor

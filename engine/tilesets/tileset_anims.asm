@@ -181,8 +181,12 @@ TilesetJohtoAnim:
 	dw vTiles2 tile $14, AnimateWaterTile
 	dw NULL,  AnimateSilentCryptLights
 	; (former Route 39 windmill slots; kept as waits so the cycle stays 13 frames)
-	; The SAFARI ZONE fountain spray (JOHTO tile $7f, used by nothing else).
-	dw vTiles2 tile $7f, AnimateFountain
+	; The SAFARI ZONE fountain spray: JOHTO bank-1 tile $58 (tileset tile $d8),
+	; animated only in the two SAFARI ZONE maps. Never bank-0 tile $7f: that is
+	; the text box space tile, so writing it fills every menu and text box with
+	; fountains. Bank-1 $58 is an open sea slot (tools/ocean_water/build.py),
+	; so the animation must not run on any other JOHTO map.
+	dw vTiles5 tile $58, AnimateSafariFountain
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  AnimateFlowerTile
@@ -544,6 +548,27 @@ ScrollTileDown:
 	inc hl
 	dec a
 	jr nz, .loop
+	ret
+
+AnimateSafariFountain:
+; AnimateFountain into VRAM bank 1, only in the SAFARI ZONE maps.
+	assert GROUP_SAFARI_ZONE == GROUP_SAFARI_ZONE_NORTH
+	ld a, [wMapGroup]
+	cp GROUP_SAFARI_ZONE
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_SAFARI_ZONE
+	jr z, .animate
+	cp MAP_SAFARI_ZONE_NORTH
+	ret nz
+.animate
+	ldh a, [rVBK]
+	push af
+	ld a, BANK(vTiles5)
+	ldh [rVBK], a
+	call AnimateFountain
+	pop af
+	ldh [rVBK], a
 	ret
 
 AnimateFountain:

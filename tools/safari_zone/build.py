@@ -39,7 +39,7 @@ LEGEND = {
     'd': 0xA9,  # dirt (rocky encounters)
     'o': 0xA8,  # boulders
     'u': 0xA7,  # mud (marsh encounters)
-    'p': 0xD7,  # puddle on grass (marsh encounters)
+    'p': 0xF0,  # puddle on grass (marsh encounters): $D7 in the yellow slot
     'E': 0x0C,  # entrance mat (warp to the lobby)
     'S': 0x93,  # snowy trees
     's': 0x89,  # snow
@@ -391,7 +391,9 @@ COPIED_TILES = {
     ('kanto', 0x3A): 0x84, ('kanto', 0x3B): 0x85,
     ('kanto', 0x4B): 0x86,                          # Nugget Bridge planks
     ('kanto', 0xA8): 0x87,                          # cliff stairs
-    ('park', 0x5F): 0x7F,                           # fountain spray (animated: AnimateFountain)
+    # fountain spray, animated by AnimateSafariFountain. Bank-1 tile $58, never
+    # $7F: bank-0 $7F is the text box space tile and is never loaded from here.
+    ('park', 0x5F): 0xD8,
     ('park', 0x80): 0x80, ('park', 0x81): 0x8E,     # fountain
     ('park', 0x90): 0x8F, ('park', 0x91): 0x90,
     ('park', 0x3A): 0x91, ('park', 0x3B): 0x92,     # National Park wild grass
@@ -414,7 +416,7 @@ COPIED_TILES = {
     ('park', 0x3E): 0xCB,
     ('park', 0x3F): 0xCC,
 }
-PAL_GRAY, PAL_RED, PAL_GREEN, PAL_WATER, PAL_BROWN = 0, 1, 2, 3, 5
+PAL_GRAY, PAL_RED, PAL_GREEN, PAL_WATER, PAL_YELLOW, PAL_BROWN = 0, 1, 2, 3, 4, 5
 W = 0x14  # animated water
 SNOW_TOP = [0x6A, 0x6C, 0x6A, 0x6A, 0x6C, 0x6A, 0x6C, 0x6C]  # top half of snow block $89
 SAFARI_BLOCKS = [  # (comment, 16 png tiles, 16 palettes, collision)
@@ -431,21 +433,27 @@ SAFARI_BLOCKS = [  # (comment, 16 png tiles, 16 palettes, collision)
     ('safari National Park tree', [0x9A, 0x9D, 0x9E, 0x9F, 0xA6, 0xAC, 0xAE, 0xB5, 0xBB, 0xBC, 0xC3, 0xC8, 0xC9, 0xCA, 0xCB, 0xCC],
      [PAL_GREEN] * 9 + [PAL_BROWN] * 2 + [PAL_GREEN] * 2 + [PAL_BROWN] * 2 + [PAL_GREEN],
      'WALL, WALL, WALL, WALL'),                                                                    # $EA
-    ('safari fountain, left', [W, W, W, 0x7F, W, W, 0x7F, 0x80, W, W, 0x7F, 0x8F, W, W, W, 0x7F],
+    ('safari fountain, left', [W, W, W, 0xD8, W, W, 0xD8, 0x80, W, W, 0xD8, 0x8F, W, W, W, 0xD8],
      [PAL_WATER] * 16, 'WATER, WALL, WATER, WALL'),                                                # $EB
-    ('safari fountain, right', [0x7F, W, W, W, 0x8E, 0x7F, W, W, 0x90, 0x7F, W, W, 0x7F, W, W, W],
+    ('safari fountain, right', [0xD8, W, W, W, 0x8E, 0xD8, W, W, 0x90, 0xD8, W, W, 0xD8, W, W, W],
      [PAL_WATER] * 16, 'WALL, WATER, WALL, WATER'),                                                # $EC
     ('safari cliff stairs', [0x3C] * 8 + [0x87] * 8, [PAL_BROWN] * 16, 'FLOOR, FLOOR, FLOOR, FLOOR'),  # $ED
     ('safari wild grass (National Park)', [0x91, 0x92, 0x91, 0x92, 0x93, 0x99, 0x93, 0x99] * 2,
      [PAL_GREEN] * 16, 'LONG_GRASS, LONG_GRASS, LONG_GRASS, LONG_GRASS'),                          # $EE
     ('safari snow stairs', SNOW_TOP + [0x87] * 8, [PAL_WATER] * 8 + [PAL_BROWN] * 8,
      'FLOOR, FLOOR, FLOOR, FLOOR'),                                                                # $EF
+    # A copy of the grass puddle $D7 (flips included) with its rim moved from
+    # the red slot to the yellow slot, which neither SAFARI ZONE map uses. The
+    # SAFARI ZONE needs its red slot for the entrance mat and the pink trees, so
+    # ApplyPuddlePalettes (PUDDLES_GRASS_YELLOW) puts the grass colours there.
+    ('safari puddle on grass', ('copy', 0xD7, {PAL_RED: PAL_YELLOW}), None,
+     'PUDDLE, PUDDLE, PUDDLE, PUDDLE'),                                                            # $F0
 ]
 FIRST_SAFARI_BLOCK = 0xE4
 
 
 def ensure_tileset_blocks():
-    """(Re)write the SAFARI blocks $E4-$E9 at the end of the JOHTO tileset."""
+    """(Re)write the SAFARI blocks ($E4 onward) at the end of the JOHTO tileset."""
     from PIL import Image
     png_p = os.path.join(ROOT, 'gfx/tilesets/johto.png')
     johto = Image.open(png_p)
@@ -477,6 +485,12 @@ def ensure_tileset_blocks():
         if tiles is None:  # forest grass: exact copy of tall grass $03
             meta += meta[0x03 * 16:0x04 * 16]
             attr += attr[0x03 * 16:0x04 * 16]
+        elif isinstance(tiles, tuple) and tiles[0] == 'copy':  # (copy, block, {old pal: new pal})
+            _, src, remap = tiles
+            for j in range(16):
+                a = attr[src * 16 + j]
+                meta.append(meta[src * 16 + j])
+                attr.append((a & ~7) | remap.get(a & 7, a & 7))
         else:
             for t, pal in zip(tiles, pals):
                 meta.append(t & 0x7F)

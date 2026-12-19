@@ -19,9 +19,18 @@ LoadMapRoofPalette:
 ; map palette instead of replacing those colors with Olivine's roof colors.
 	ld a, [wMapGroup]
 	cp GROUP_OLIVINE_FISHING_COVE
-	jr nz, .check_cinnabar_roof
+	jr nz, .check_safari_roof
 	ld a, [wMapNumber]
 	cp MAP_OLIVINE_FISHING_COVE
+	ret z
+.check_safari_roof
+; SAFARI ZONE NORTH gets the cove's floating plant colours in that slot for
+; its lily pads (ApplySafariNorthPlantPalette).
+	ld a, [wMapGroup]
+	cp GROUP_SAFARI_ZONE_NORTH
+	jr nz, .check_cinnabar_roof
+	ld a, [wMapNumber]
+	cp MAP_SAFARI_ZONE_NORTH
 	ret z
 .check_cinnabar_roof
 ; Cinnabar has no roofs in that slot: it holds the gray of Blaine's gym floor

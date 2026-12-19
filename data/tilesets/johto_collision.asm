@@ -238,3 +238,4 @@
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; ed (safari cliff stairs)
 	tilecoll LONG_GRASS, LONG_GRASS, LONG_GRASS, LONG_GRASS ; ee (safari wild grass (National Park))
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; ef (safari snow stairs)
+	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; f0 (safari puddle on grass)

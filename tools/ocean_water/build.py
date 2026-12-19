@@ -82,7 +82,9 @@ TILESETS = {
         # shares some of these slots. It is only placed in the two SAFARI ZONE
         # maps, which are entered by warp from an indoor gate, so the tileset
         # graphics are always freshly loaded there and no sea map ever shows it.
-        slot_exempt_blocks={0xea},
+        # The SAFARI ZONE fountain (blocks $eb/$ec) animates bank-1 tile $58
+        # only in those two maps (AnimateSafariFountain), for the same reason.
+        slot_exempt_blocks={0xea, 0xeb, 0xec},
         land={(0x06, 0)},
         rock=(0x58, 0)),
     'TILESET_JOHTO_MODERN': dict(
