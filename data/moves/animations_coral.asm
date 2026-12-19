@@ -241,3 +241,18 @@ BattleAnim_JawLock_Coral:
 	anim_sound 0, 1, SFX_WRONG
 	anim_wait 112
 	anim_ret
+
+BattleAnim_DragonDarts_Coral:
+; Ported from polishedcoral: two Dreepy darts streak into the target.
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_DREEPY
+	anim_2gfx ANIM_GFX_HIT_2, ANIM_GFX_CORAL_DRAGON_DARTS
+	anim_obj ANIM_OBJ_CORAL_DRAGON_DARTS, 64, 92, $14
+	anim_wait 12
+	anim_obj ANIM_OBJ_CORAL_DRAGON_DARTS, 56, 84, $14
+	anim_sound 0, 1, SFX_DOUBLE_KICK
+	anim_obj ANIM_OBJ_HIT_BIG, 136, 56, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_DOUBLE_KICK
+	anim_obj ANIM_OBJ_HIT_BIG, 128, 48, $0
+	anim_wait 16
+	anim_ret

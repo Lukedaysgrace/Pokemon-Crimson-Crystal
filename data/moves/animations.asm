@@ -427,7 +427,7 @@ BattleAnimations::
 	banim BattleAnim_ArmorCannon_Creative ; ARMOR_CANNON
 	banim BattleAnim_ShellSideArm_CC ; SHELLSIDEARM
 	banim BattleAnim_GlaiveRush_CC ; GLAIVE_RUSH
-	banim BattleAnim_DragonDarts_CC ; DRAGON_DARTS
+	banim BattleAnim_DragonDarts_Coral ; DRAGON_DARTS
 	banim BattleAnim_AppleAcid_Creative ; APPLE_ACID
 	banim BattleAnim_GravApple_Creative ; GRAV_APPLE
 	banim BattleAnim_PsyshieldBash_Coral ; PSYSHIELD

@@ -474,6 +474,7 @@ BattleAnimOAMData:
 	dbbw $05, 12, .OAMData_Coral_1c ; BATTLEANIMOAMSET_CORAL_1C
 	dbbw $00,  4, .OAMData_Coral_59 ; BATTLEANIMOAMSET_CORAL_AC
 	dbbw $00, 36, .OAMData_XSign ; BATTLEANIMOAMSET_X_SIGN
+	dbbw $00, 12, .OAMData_Coral_1c ; BATTLEANIMOAMSET_CORAL_CE
 
 
 .OAMData_lumina_crash:
