@@ -141,14 +141,14 @@ TrainerBattleGirlMina:
 	jumptextfaceplayer BattleGirlMinaAfterBattleText
 
 TrainerCooltrainerMAdrian:
-	trainer COOLTRAINERM, ADRIAN, EVENT_BEAT_COOLTRAINERM_ADRIAN, CooltrainerMAdrianSeenText, CooltrainerMAdrianBeatenText, 0, .Script
+	trainer ACE_DUO, ADRIANANDSELENE, EVENT_BEAT_COOLTRAINERM_ADRIAN, CooltrainerMAdrianSeenText, CooltrainerMAdrianBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	jumptextfaceplayer CooltrainerMAdrianAfterBattleText
 
 TrainerCooltrainerFSelene:
-	trainer COOLTRAINERF, SELENE, EVENT_BEAT_COOLTRAINERF_SELENE, CooltrainerFSeleneSeenText, CooltrainerFSeleneBeatenText, 0, .Script
+	trainer ACE_DUO, ADRIANANDSELENE, EVENT_BEAT_COOLTRAINERM_ADRIAN, CooltrainerFSeleneSeenText, CooltrainerFSeleneBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -449,5 +449,5 @@ VictoryRoad_MapEvents:
 	object_event 14, 34, SPRITE_DUELIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerDuelistSonia, -1
 	object_event 16, 42, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerBattleGirlMina, -1
 	object_event 12, 12, SPRITE_COOLTRAINER_M_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerCooltrainerMAdrian, -1
-	object_event  4, 14, SPRITE_COOLTRAINER_F_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerFSelene, -1
+	object_event 12, 11, SPRITE_COOLTRAINER_F_NEW, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerFSelene, -1
 	object_event  1, 26, SPRITE_DUELIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerDuelistIrelia, -1

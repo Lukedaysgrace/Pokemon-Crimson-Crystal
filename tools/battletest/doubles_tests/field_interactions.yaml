@@ -1,0 +1,56 @@
+- name: Gas stays active when one of two holders switches out
+  rng: forced_low
+  player:  {species: WEEZING, ability: NEUTRALIZING_GAS, moves: [SPLASH]}
+  player2: {species: POLITOED, ability: DRIZZLE, moves: [SPLASH]}
+  player3: {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: WEEZING, ability: NEUTRALIZING_GAS, moves: [SPLASH]}
+  enemy2:  {species: ARCANINE, ability: INTIMIDATE, moves: [SPLASH]}
+  move_script: ["switch:3"]
+  assert:
+    - pl.party_index == 2 and wram('wNeutralizingGasActive') and not wram('wBattleWeather')
+    - pl.stat_levels[0] == pr.stat_levels[0] == 0
+
+- name: Skill Swap gives the partner Water Absorb before Surf resolves
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SURF]}
+  player2: {species: MEW, ability: SYNCHRONIZE, moves: [SKILL_SWAP]}
+  enemy:   {species: VAPOREON, ability: WATER_ABSORB, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script2: [el]
+  assert:
+    - pr.ability == pr.con.ability_id('WATER_ABSORB')
+    - pr.hp == pr.maxhp and el.hp < el.maxhp and er.hp < er.maxhp
+
+- name: Cloud Nine keeps Solar Beam charging despite Drought
+  rng: forced_low
+  player:  {species: NINETALES, ability: DROUGHT, moves: [SPLASH]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [SOLARBEAM]}
+  enemy:   {species: ALTARIA, ability: CLOUD_NINE, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script2: [er]
+  assert:
+    - el.hp == el.maxhp and er.hp == er.maxhp and pr.substatus[2] & 16
+
+- name: Spore interrupts the right foe's Solar Beam before release
+  rng: forced_low
+  rng_value: 0x34
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPORE, SPLASH]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEW, ability: NO_ABILITY, moves: [SOLARBEAM]}
+  target_script: [er]
+  move_script: [1, 2]
+  turns: 2
+  assert:
+    - er.status & 7 and not (er.substatus[2] & 16)
+    - pl.hp == pl.maxhp and pr.hp == pr.maxhp
+
+- name: Fully blocked Surf costs no Life Orb recoil
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [SURF], item: LIFE_ORB}
+  player2: {species: VAPOREON, ability: WATER_ABSORB, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [PROTECT]}
+  enemy2:  {species: VAPOREON, ability: WATER_ABSORB, moves: [SPLASH]}
+  assert:
+    - pl.hp == pl.maxhp and pr.hp == pr.maxhp
+    - el.hp == el.maxhp and er.hp == er.maxhp

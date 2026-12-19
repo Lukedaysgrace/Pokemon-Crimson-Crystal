@@ -19,6 +19,18 @@ CheckShininess:
 GetShinyGenderFlags:
 ; bc = DVs pointer -> a = that mon's shiny/gender flags byte.
 
+; double battles: DB_GetAppearance's WRAM0 copy
+	ld a, b
+	cp HIGH(wDBAppearanceDVs)
+	jr nz, .CheckEnemyMon
+	ld a, c
+	cp LOW(wDBAppearanceDVs)
+	jr nz, .CheckEnemyMon
+	ld a, [wDBAppearanceFlags]
+	ret
+
+.CheckEnemyMon:
+
 	ld a, b
 	cp HIGH(wEnemyMonDVs)
 	jr nz, .CheckEnemyBackup
@@ -309,6 +321,13 @@ ApplyMonOrTrainerPals:
 	ret
 
 ApplyHPBarPals:
+	ld a, [wDBScreenActive] ; double battles colour each HUD by attributes
+	and a
+	jr z, .singles
+	ld a, [wBattleMode]
+	and a
+	ret nz
+.singles
 	ld a, [wWhichHPBar]
 	and a
 	jr z, .Enemy
@@ -1578,19 +1597,36 @@ INCLUDE "gfx/slots/slots.pal"
 ; PAL_BATTLE_BG_TYPE_CAT; color 0 stays white.
 
 LoadBattleCategoryAndTypePals::
-	ld a, [wPlayerMoveStructEffect]
-	cp EFFECT_HIDDEN_POWER
-	jr nz, .not_hidden_power
-	ld de, wBattleMonHiddenPowerType
-	ld bc, wBattleMonAttack ; stage-modified stats
-	farcall GetHiddenPowerDisplayStats ; b = category, c = type
-	jr .got_stats
-.not_hidden_power
-	ld a, [wPlayerMoveStructCategory]
+	; BattleMoveInfoStats already resolved both icons, including Hidden Power.
+	ld a, [wStringBuffer2]
 	ld b, a
-	ld a, [wPlayerMoveStructType]
+	ld a, [wStringBuffer2 + 1]
 	ld c, a
-.got_stats
+	; double battles: palette 6 is the right-hand player pic, and every
+	; HP bar palette is on screen. The box grows a row there and covers the
+	; whole left-hand player pic (DB_MoveInfoBoxTighten), so the icons borrow
+	; that pic's palette instead.
+	ld a, [wDBScreenActive]
+	and a
+	ld a, PAL_BATTLE_BG_TYPE_CAT
+	jr z, .got_icon_pal
+	; Upload into the other VRAM bank while the old icons are visible.
+	; DB_CommitScreen changes the bank attribute and colours together.
+	ld a, [wDBMoveInfoPal]
+	xor VRAM_BANK_1
+	and VRAM_BANK_1
+	or PAL_BATTLE_BG_PLAYER
+.got_icon_pal
+	ld [wDBMoveInfoPal], a
+	and PALETTE_MASK
+	push bc
+	ld hl, wBGPals1
+	ld bc, 1 palettes
+	call AddNTimes
+	ld d, h
+	ld e, l
+	pop bc
+	push de
 	push bc
 	ld hl, CategoryIconPals
 	ld a, b
@@ -1599,7 +1635,12 @@ LoadBattleCategoryAndTypePals::
 	ld c, a
 	ld b, 0
 	add hl, bc
-	ld de, wBGPals1 palette PAL_BATTLE_BG_TYPE_CAT + 2
+	pop bc
+	pop de
+	push de
+	push bc
+	inc de
+	inc de ; color 1
 	ld bc, 4
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
@@ -1610,17 +1651,34 @@ LoadBattleCategoryAndTypePals::
 	ld c, a
 	ld b, 0
 	add hl, bc
-	ld de, wBGPals1 palette PAL_BATTLE_BG_TYPE_CAT + 6
+	pop de
+	ld a, 6 ; color 3
+	add e
+	ld e, a
+	adc d
+	sub e
+	ld d, a
 	ld bc, 2
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
+	; The icon transfers can span several VBlanks. In doubles let the
+	; map commit upload these colours when the box covers the backpic.
+	ld a, [wDBScreenActive]
+	and a
+	jp nz, ApplyPals
 	jr _ApplyMoveInfoPals
 
 RestoreBattleMoveInfoPals::
 ; Restore PAL_BATTLE_BG_TYPE_CAT to the player mon's palette when the move
 ; menu closes; the palette also covers part of the player backpic row.
-; Only fills the buffers - the caller uploads (hCGBPalUpdate) after the
-; move info box tiles are off screen, so the icons never visibly recolor.
+; Only fills the buffers. RestoreMoveMenuScreen handles the upload.
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .singles
+	ld c, PAL_BATTLE_BG_PLAYER ; the left-hand player pic's colours back
+	call LoadDefaultBattlePalette
+	jp ApplyPals
+.singles
 	call GetBattlemonBackpicPalettePointer
 	ld de, wBGPals1 palette PAL_BATTLE_BG_TYPE_CAT
 	call LoadPalette_White_Col1_Col2_Black

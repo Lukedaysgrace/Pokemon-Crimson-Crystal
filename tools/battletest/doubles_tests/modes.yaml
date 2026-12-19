@@ -1,0 +1,29 @@
+# Switching.
+
+- name: A chosen switch brings the reserve into that position
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: RATTATA, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: PIDGEY, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  move_script: ["switch:3"]
+  assert: ["pl.active and pl.party_index == 2", "pr.party_index == 1"]
+
+- name: The right Pokemon can switch too
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: RATTATA, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: PIDGEY, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  move_script2: ["switch:3"]
+  assert: ["pr.active and pr.party_index == 2", "pl.party_index == 0"]
+
+
+- name: Wild battles stay singles even when a double battle was requested
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: RATTATA, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["wram('wDoubleBattle') == 0", "wram('wBattleMode') == 1"]

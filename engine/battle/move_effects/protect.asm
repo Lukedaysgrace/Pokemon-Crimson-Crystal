@@ -26,8 +26,16 @@ ProtectChance:
 	ld de, wEnemyProtectCount
 .asm_37637
 
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles_order
+	farcall DB_UserActsLast ; doubles: nobody left to protect from
+	jr c, .failed
+	jr .order_ok
+.singles_order
 	call CheckOpponentWentFirst
 	jr nz, .failed
+.order_ok
 
 ; Protect works fine behind the user's own Substitute (the old bail here
 ; was not a real rule).

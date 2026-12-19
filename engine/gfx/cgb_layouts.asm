@@ -135,6 +135,11 @@ LoadAllDefaultBattlePalettes:
 	jr nz, .loop
 	ret
 
+DBGreenRedHPPal:
+; double battles: red HP fills (recoloured tiles, colour 1), green (colour 2)
+	RGB 31, 00, 00
+	RGB 00, 23, 00
+
 LoadDefaultBattlePalette::
 ; c = palette slot: 0-7 = wBGPals1 slot, 8-15 = wOBPals1 slot (wOBPals1
 ; directly follows wBGPals1).
@@ -152,6 +157,40 @@ LoadDefaultBattlePalette::
 	pop bc
 	ld d, h
 	ld e, l
+	; double battles: four mon palettes and shared HP colours
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .singles
+	push de
+	farcall DB_DefaultBattlePaletteKind ; c = kind, b = species
+	pop de
+	jr nc, .singles
+	ld a, c
+	and a
+	jr z, .db_back
+	dec a
+	jr z, .db_front
+	dec a
+	ld hl, DBGreenRedHPPal
+	jp z, LoadPalette_White_Col1_Col2_Black
+	ld hl, HPBarPals + 1 * 4 ; yellow
+	jp LoadPalette_White_Col1_Col2_Black
+.db_back
+	ld a, b
+	ld b, h
+	ld c, l
+	call GetBackpicPalettePointer
+	jp LoadPalette_White_Col1_Col2_Black
+.db_front
+	ld a, b
+	ld b, h
+	ld c, l
+	call GetFrontpicPalettePointer
+	jp LoadPalette_White_Col1_Col2_Black
+.singles
 	ld hl, .Jumptable
 	ld b, 0
 	add hl, bc

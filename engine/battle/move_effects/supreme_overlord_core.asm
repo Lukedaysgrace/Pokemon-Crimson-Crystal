@@ -89,6 +89,12 @@ InitializeSupremeHistory:
 	ret
 
 RecordFaintHistoryBoth_Core::
+	; Double battles count each faint once in DB_HandleFaint
+	; (DB_RecordFaint_Core): their working areas also hold empty or
+	; already-fainted positions at 0 HP, which would count again and again.
+	ld a, [wDoubleBattle]
+	and a
+	ret nz
 	push bc
 	push de
 	ldh a, [rSVBK]
@@ -140,6 +146,35 @@ RecordFaintHistoryBoth_Core::
 .restore
 	ld a, b
 	ldh [rSVBK], a
+	ret
+
+DB_RecordFaint_Core::
+; Double battles: a = side (0 player, 1 enemy) of a battler that just
+; fainted. Add it to that side's capped faint history.
+	push bc
+	push de
+	ld b, a
+	ldh a, [hBattleTurn]
+	push af
+	ld a, b
+	ldh [hBattleTurn], a
+	call InitializeSupremeHistory
+	call SupremeHistoryAddrs
+	ldh a, [rSVBK]
+	ld b, a
+	ld a, BANK(wPlayerFaintCount)
+	ldh [rSVBK], a
+	ld a, [hl]
+	cp 5
+	jr nc, .capped
+	inc [hl]
+.capped
+	ld a, b
+	ldh [rSVBK], a
+	pop af
+	ldh [hBattleTurn], a
+	pop de
+	pop bc
 	ret
 
 ReadSupremeFallen_Core::

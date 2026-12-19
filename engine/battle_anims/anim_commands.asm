@@ -217,8 +217,7 @@ BattleAnimClearHud:
 	call BattleAnimDelayFrame
 	call WaitTop
 	call ClearActorHud
-	ld a, $1
-	ldh [hBGMapMode], a
+	call BattleAnimHudCommit
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
@@ -241,12 +240,24 @@ BattleAnimRestoreHuds:
 	pop af
 	ldh [rSVBK], a
 
-	ld a, $1
-	ldh [hBGMapMode], a
+	call BattleAnimHudCommit
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
 	call WaitTop
+	ret
+
+BattleAnimHudCommit:
+; Singles send the cleared or redrawn HUD as tiles only. Double battle HUDs
+; mix both VRAM banks, so tiles and attributes must arrive together.
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .doubles
+	ld a, $1
+	ldh [hBGMapMode], a
+	ret
+.doubles
+	farcall DB_CommitScreen
 	ret
 
 BattleAnimRequestPals:
@@ -279,6 +290,12 @@ BattleAnimDelayFrame:
 	ret
 
 ClearActorHud:
+; Singles hide the attacker's HUD during its animation, as Gen 2 does.
+; Double battles keep every HUD up: four of them blinking off and on with
+; each move is only noise.
+	ld a, [wDoubleBattle]
+	and a
+	ret nz
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .player
@@ -461,6 +478,15 @@ BattleAnimCmd_ClearOpponentHUD:
 ; Use this fork's complete HUD rectangles, matching ClearActorHud and the
 ; battle HUD draw routines. Vanilla coordinates leave HP/border fragments
 ; visible when Cosmic Power darkens the background and hides the target.
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles
+	ldh a, [hBattleTurn]
+	xor 1
+	farcall_a DB_ClearAreaHUD
+	farcall DB_CommitScreen ; (HUD cells mix VRAM banks: tiles and attributes together)
+	ret
+.singles
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .clear_enemy_hud
@@ -581,6 +607,10 @@ SetBattleAnimPal:
 	jr z, .enemy_mon
 	; fallthrough
 .player_mon
+	ld a, [wDoubleBattle]
+	and a
+	ld a, 0
+	jr nz, .db_mon
 	; The middle of the backpic shares the move-info palette. Recolor it
 	; with the rest of the battler, as Polished Crystal does.
 	ld d, PAL_BATTLE_BG_PLAYER
@@ -591,11 +621,33 @@ SetBattleAnimPal:
 	jr .set_one
 
 .enemy_mon
+	ld a, [wDoubleBattle]
+	and a
+	ld a, 1
+	jr nz, .db_mon
 	; frontpic bg palette + enemy object palette
 	ld d, PAL_BATTLE_BG_ENEMY
 	call .set_one
 	ld d, PAL_BATTLE_OB_ENEMY + 8
 	jr .set_one
+
+.db_mon
+; double battles: the pic palette of whoever is in that area (a), and the
+; side's object palette
+	push af
+	push de
+	push bc
+	farcall_a DB_AreaBGPalSlot
+	pop bc
+	pop de
+	ld d, a
+	call .set_one
+	pop af
+	and a
+	ld d, PAL_BATTLE_OB_PLAYER + 8
+	jp z, .set_one
+	ld d, PAL_BATTLE_OB_ENEMY + 8
+	jp .set_one
 
 ReloadBattleAnimDefaultPals:
 ; Restore all default battle palettes (mon pals, HUD pals, anim object pals).
@@ -1057,6 +1109,13 @@ BattleAnimCmd_BattlerGFX_1Row:
 	ld a, ($80 - 6) - BATTLEANIM_BASE_TILE
 	ld [hl], a
 
+	ld a, [wDoubleBattle]
+	and a
+	ld a, 1
+	jr z, .singles
+	farcall_a DB_BattlerGfx ; doubles: from the pics actually involved
+	ret
+.singles
 	ld hl, vTiles0 tile ($80 - 6 - 7)
 	ld de, vTiles2 tile $06 ; Enemy feet start tile
 	ld a, 7 tiles ; Enemy pic height
@@ -1111,6 +1170,13 @@ BattleAnimCmd_BattlerGFX_2Row:
 	ld a, ($80 - 6 * 2) - BATTLEANIM_BASE_TILE
 	ld [hl], a
 
+	ld a, [wDoubleBattle]
+	and a
+	ld a, 2
+	jr z, .singles
+	farcall_a DB_BattlerGfx
+	ret
+.singles
 	ld hl, vTiles0 tile ($80 - 6 * 2 - 7 * 2)
 	ld de, vTiles2 tile $05 ; Enemy feet start tile
 	ld a, 7 tiles ; Enemy pic height
@@ -1185,7 +1251,8 @@ BattleAnimCmd_Transform:
 	ld [wCurPartySpecies], a ; CurPartySpecies
 	ld hl, wBattleMonDVs ; BattleMonDVs
 	predef GetUnownLetter
-	ld de, vTiles0 tile $00
+	ld hl, vTiles0 tile $00
+	call DBAnimPicDest_de
 	predef GetMonFrontpic
 	jr .done
 
@@ -1197,10 +1264,13 @@ BattleAnimCmd_Transform:
 	ld [wCurPartySpecies], a ; CurPartySpecies
 	ld hl, wEnemyMonDVs ; EnemyMonDVs
 	predef GetUnownLetter
-	ld de, vTiles0 tile $00
+	ld hl, vTiles0 tile $00
+	call DBAnimPicDest_de
 	predef GetMonBackpic
 
 .done
+	xor a
+	ldh [rVBK], a
 	pop af
 	ld [wCurPartySpecies], a ; CurPartySpecies
 	pop af
@@ -1208,6 +1278,28 @@ BattleAnimCmd_Transform:
 	ret
 
 BattleAnimCmd_UpdateActorPic:
+	; In doubles each slot's default palette follows its battle species.
+	; Change colours with the picture, before the wave settles, instead
+	; of waiting for an unrelated animation or menu to reload them.
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .check_illusion
+	ld a, [wFXAnimID + 1]
+	cp HIGH(TRANSFORM)
+	jr nz, .check_illusion
+	ld a, [wFXAnimID]
+	cp LOW(TRANSFORM)
+	jr nz, .check_illusion
+	; The scanline handler needs bank 5 while the palette loader uses 1.
+	ldh a, [hLCDCPointer]
+	push af
+	xor a
+	ldh [hLCDCPointer], a
+	call ReloadBattleAnimDefaultPals
+	pop af
+	ldh [hLCDCPointer], a
+	jr .normal
+.check_illusion
 	; Illusion's Transform-style cue loads the actual holder, rather than
 	; Transform's preloaded copy of the opponent, and changes its palette.
 	ld a, [wFXAnimID + 1]
@@ -1220,20 +1312,49 @@ BattleAnimCmd_UpdateActorPic:
 .normal
 	ld de, vTiles0 tile $00
 	ldh a, [hBattleTurn]
-	and a
-	jr z, .player
+	farcall_a DB_AreaHoldsPlayerMon ; an ally can be in the opposite area
+	jr nz, .player
 
 	ld hl, vTiles2 tile $00
 	ld b, 0
 	ld c, 7 * 7
-	call Request2bpp
-	ret
+	jr .copy
 
 .player
 	ld hl, vTiles2 tile $31
 	ld b, 0
 	ld c, 6 * 6
+.copy
+	call DBAnimPicDest
 	call Request2bpp
+	xor a
+	ldh [rVBK], a
+	ret
+
+DBAnimPicDest_de:
+; Like DBAnimPicDest, for routines that take their destination in de.
+	call DBAnimPicDest
+	ld d, h
+	ld e, l
+	ret
+
+DBAnimPicDest:
+; hl = a pic's singles VRAM address (vTiles2 $00 foe / $31 player, or the
+; vTiles0 staging area) for the [hBattleTurn] side. In a double battle a
+; right-hand battler's pic lives in VRAM bank 1: returns the translated hl
+; with rVBK set (callers reset rVBK to 0 afterwards).
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	push de
+	push bc
+	ld d, h
+	ld e, l
+	ldh a, [hBattleTurn]
+	ld b, a
+	farcall DB_PicDestFor
+	pop bc
+	pop de
 	ret
 
 BattleAnimCmd_RaiseSub:
@@ -1257,8 +1378,8 @@ GetSubstitutePic: ; used only for BANK(GetSubstitutePic)
 	jr nz, .loop
 
 	ldh a, [hBattleTurn]
-	and a
-	jr z, .player
+	farcall_a DB_AreaHoldsPlayerMon
+	jr nz, .player
 
 	ld hl, MonsterSpriteGFX + 0 tiles
 	ld de, sScratch + (2 * 7 + 5) tiles
@@ -1276,8 +1397,7 @@ GetSubstitutePic: ; used only for BANK(GetSubstitutePic)
 	ld hl, vTiles2 tile $00
 	ld de, sScratch
 	lb bc, BANK(GetSubstitutePic), 7 * 7
-	call Request2bpp
-	jr .done
+	jr .copy
 
 .player
 	ld hl, MonsterSpriteGFX + 4 tiles
@@ -1296,7 +1416,11 @@ GetSubstitutePic: ; used only for BANK(GetSubstitutePic)
 	ld hl, vTiles2 tile $31
 	ld de, sScratch
 	lb bc, BANK(GetSubstitutePic), 6 * 6
+.copy
+	call DBAnimPicDest
 	call Request2bpp
+	xor a
+	ldh [rVBK], a
 
 .done
 	call CloseSRAM
@@ -1318,7 +1442,10 @@ BattleAnimCmd_MinimizeOpp:
 	xor a ; sScratch
 	call GetSRAMBank
 	call GetMinimizePic
+	call DBAnimPicDest
 	call Request2bpp
+	xor a
+	ldh [rVBK], a
 	call CloseSRAM
 	pop af
 	ldh [rSVBK], a
@@ -1336,8 +1463,8 @@ GetMinimizePic:
 	jr nz, .loop
 
 	ldh a, [hBattleTurn]
-	and a
-	jr z, .player
+	farcall_a DB_AreaHoldsPlayerMon
+	jr nz, .player
 
 	ld de, sScratch + $1a tiles
 	call CopyMinimizePic
@@ -1373,7 +1500,10 @@ BattleAnimCmd_Minimize:
 	call GetSRAMBank
 	call GetMinimizePic
 	ld hl, vTiles0 tile $00
+	call DBAnimPicDest
 	call Request2bpp
+	xor a
+	ldh [rVBK], a
 	call CloseSRAM
 	pop af
 	ldh [rSVBK], a
@@ -1421,17 +1551,21 @@ BattleAnimCmd_BeatUp:
 
 	ld hl, wBattleMonDVs
 	predef GetUnownLetter
-	ld de, vTiles2 tile $00
+	ld hl, vTiles2 tile $00
+	call DBAnimPicDest_de
 	predef GetMonFrontpic
 	jr .done
 
 .player
 	ld hl, wEnemyMonDVs
 	predef GetUnownLetter
-	ld de, vTiles2 tile $31
+	ld hl, vTiles2 tile $31
+	call DBAnimPicDest_de
 	predef GetMonBackpic
 
 .done
+	xor a
+	ldh [rVBK], a
 	pop af
 	ld [wCurPartySpecies], a ; CurPartySpecies
 	ld b, SCGB_BATTLE_COLORS
@@ -1458,9 +1592,14 @@ BattleAnimCmd_KeepSprites:
 BattleAnimCmd_F5:
 ; anim_purplepal: tint the poison-move object palette slots purple for the
 ; duration of the current animation. Poison move objects use the gray slot
-; (sludge/acid/smog/etc.) or the green slot (poison powder), so both are
-; recolored. These slots are reset to their defaults at the start of every
-; animation (see RestoreAnimObjPals), so only the calling move is affected.
+; (sludge/acid/smog/etc.) or the green slot (poison powder). In doubles,
+; restore them before the next battler's effects can use the same slots.
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .tint
+	ld hl, wBattleAnimFlags
+	set BATTLEANIM_CUSTOM_PAL_F, [hl]
+.tint
 	ld hl, PoisonPurplePalette
 	ld de, wOBPals1 palette PAL_BATTLE_OB_GRAY
 	call CopyAnimObjPal
@@ -1780,8 +1919,30 @@ BattleAnim_SetBGPals:
 	ld de, wBGPals1
 	ldh a, [rBGP]
 	ld b, a
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .doubles
 	ld c, 7
 	call CopyPals
+	jr .obj
+.doubles
+	ld c, 2
+	call CopyPals ; 0, 1
+	; The doubles HP bar palettes (2, 3) are also the HUD panels'. Their
+	; colours 1 and 2 are bar fills (red in colour 1), which a full remap
+	; would swap. Remap only the panel and text colours (0, 3), so the HUDs
+	; darken or fade with the rest of the screen and the bars keep colour.
+	ldh a, [rBGP]
+	ld b, a
+	call .hp_palette ; 2
+	call .hp_palette ; 3
+	ld c, 3
+	call CopyPals ; 4, 5, 6
+	; Doubles draw the whole scene background and the HUD panels in the
+	; text palette, so it follows too (singles keep it for the text box
+	; alone): Crunch, Night Shade and the like darken the entire screen.
+	call .hp_palette ; 7
+.obj
 	ld hl, wOBPals2
 	ld de, wOBPals1
 	ldh a, [rBGP]
@@ -1792,6 +1953,55 @@ BattleAnim_SetBGPals:
 	ldh [rSVBK], a
 	ld a, $1
 	ldh [hCGBPalUpdate], a
+	ret
+
+.hp_palette
+; de = source palette, hl = destination palette, b = BGP. Colours 0 and 3
+; follow b; colours 1 and 2 stay. Advances de and hl one palette.
+	push bc
+	ld a, b
+	and 3
+	call .src_colour
+	push de
+	inc de
+	inc de
+	ld c, 4
+.mid
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec c
+	jr nz, .mid
+	pop de
+	ld a, b
+	rlca
+	rlca
+	and 3
+	call .src_colour
+	ld a, PALETTE_SIZE
+	add e
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	pop bc
+	ret
+
+.src_colour
+; [hl++] <- colour a of the source palette at de
+	push de
+	add a
+	add e
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	ld a, [de]
+	ld [hli], a
+	inc de
+	ld a, [de]
+	ld [hli], a
+	pop de
 	ret
 
 BattleAnim_SetOBPals:

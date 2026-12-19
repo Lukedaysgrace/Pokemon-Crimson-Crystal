@@ -1,0 +1,70 @@
+# With these levels and the fixed damage roll, a single hit deals 50 HP.
+- name: Two Future Sight users cannot stack strikes on the same position
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [FUTURE_SIGHT, SPLASH]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [FUTURE_SIGHT, SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  turns: 3
+  move_script: [1, 2, 2]
+  move_script2: [1, 2, 2]
+  target_script: [er]
+  target_script2: [er]
+  assert:
+    - er.maxhp - er.hp == 50 and el.hp == el.maxhp
+
+- name: One Future Sight user can target two positions on consecutive turns
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [FUTURE_SIGHT, SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  turns: 4
+  move_script2: [1, 1, 2, 2]
+  target_script2: [el, er]
+  assert:
+    - el.maxhp - el.hp == er.maxhp - er.hp == 50
+
+- name: Future Sight still hits when the caster has fainted without a replacement
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [FUTURE_SIGHT, SPLASH]}
+  player2: {species: SNORLAX, level: 100, ability: NO_ABILITY, item: LIFE_ORB, moves: [HYPER_BEAM, SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  turns: 3
+  move_script: [1, 2, 2]
+  move_script2: [1, 2, 2]
+  target_script: [er]
+  target_script2: [pl]
+  assert:
+    - not pl.active and er.maxhp - er.hp == 50 and el.hp == el.maxhp
+    # The partner pays for its own Hyper Beam only.
+    - pr.maxhp - pr.hp == pr.maxhp // 10
+
+- name: A replacement with Moxie gets no credit for the former occupant's Future Sight
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [FUTURE_SIGHT]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: GYARADOS, ability: MOXIE, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: WEEDLE, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  turns: 3
+  move_script: [1, "switch:3", 1]
+  target_script: [er]
+  assert:
+    - pl.party_index == 2 and not er.active and pl.stat_levels[0] == 0
+
+- name: Future Sight hits the replacement in the original position
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [FUTURE_SIGHT, SPLASH]}
+  player2: {species: MEWTWO, level: 90, ability: NO_ABILITY, moves: [SPLASH, PSYCHIC_M]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: WEEDLE, level: 10, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy3:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  turns: 3
+  move_script: [1, 2, 2]
+  move_script2: [1, 2, 1]
+  target_script: [er]
+  target_script2: [el, er]
+  assert:
+    - er.party_index == 2 and er.hp < er.maxhp and el.hp == el.maxhp

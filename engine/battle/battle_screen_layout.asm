@@ -1,6 +1,15 @@
 ; _CGB_FinishBattleScreenLayout's attribute map, kept out of the full
 ; graphics bank (farcalled from engine/gfx/cgb_layouts.asm).
 FinishBattleScreenLayout::
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .singles
+	farcall DB_BuildAttrMap ; engine/battle/double_battle_gfx.asm
+	ret
+.singles
 	hlcoord 0, 0, wAttrMap
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	ld a, PAL_BATTLE_BG_ENEMY_HP

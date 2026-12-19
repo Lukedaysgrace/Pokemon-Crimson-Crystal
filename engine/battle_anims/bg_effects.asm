@@ -374,6 +374,20 @@ BattleBGEffect_HideMon:
 .zero
 	call BattleBGEffects_IncrementJumptable
 	push bc
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles_hide
+	call BGEffect_CheckBattleTurn
+	ld a, 0
+	jr nz, .hide_area
+	inc a
+.hide_area
+	farcall_a DB_HideAreaPic
+	ld a, $1
+	ldh [hBGMapMode], a
+	pop bc
+	ret
+.singles_hide
 	call BGEffect_CheckBattleTurn
 	jr nz, .player_side
 	hlcoord 12, 0
@@ -405,6 +419,21 @@ BattleBGEffect_ShowMon:
 	ret
 
 .not_flying
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles_show
+	call BGEffect_CheckBattleTurn
+	ld a, 0
+	jr nz, .show_area
+	inc a
+.show_area
+	push bc ; (farcall hands back the callee's bc; bc = this effect)
+	farcall_a DB_ShowAreaPic
+	pop bc
+	ld a, $1
+	ldh [hBGMapMode], a
+	jp EndBattleBGEffect
+.singles_show
 	call BGEffect_CheckBattleTurn
 	jr nz, .player_side
 	ld de, .EnemyData
@@ -427,6 +456,15 @@ BattleBGEffect_ShowMon:
 	db  3, $00, 3
 	db -1
 
+BGEffect_SkipBattlerObj:
+	; The head/feet objects protect the opposite side from a scanline
+	; effect. An ally target shares those lines and has the wrong shape
+	; for the opposite side's object. Keep its picture intact instead.
+	ld a, [wDBMirror]
+	and a
+	ret nz
+	jp BGEffect_CheckFlyDigStatus
+
 BattleBGEffect_BattlerObj_1Row:
 	call BattleBGEffects_AnonJumptable
 .anon_dw
@@ -438,7 +476,7 @@ BattleBGEffect_BattlerObj_1Row:
 	dw .five
 
 .zero
-	call BGEffect_CheckFlyDigStatus
+	call BGEffect_SkipBattlerObj
 	jr z, .not_flying_digging
 	ld hl, wLastAnimObjectIndex
 	inc [hl]
@@ -472,6 +510,18 @@ BattleBGEffect_BattlerObj_1Row:
 .one
 	call BattleBGEffects_IncrementJumptable
 	push bc
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles_clear
+	; doubles: clear that row of the battler's own pic
+	call BGEffect_CheckBattleTurn
+	ld a, 0 * 2 + 1 ; enemy area
+	jr z, .db_clear
+	ld a, 0 * 2 ; player area
+.db_clear
+	farcall_a DB_ClearPicRows
+	jr .cleared
+.singles_clear
 	call BGEffect_CheckBattleTurn
 	jr nz, .player_side_2
 	hlcoord 12, 6
@@ -483,6 +533,7 @@ BattleBGEffect_BattlerObj_1Row:
 	lb bc, 1, 6
 .okay2
 	call ClearBox
+.cleared
 	ld a, $1
 	ldh [hBGMapMode], a
 	pop bc
@@ -505,7 +556,7 @@ BattleBGEffect_BattlerObj_2Row:
 	dw .five
 
 .zero
-	call BGEffect_CheckFlyDigStatus
+	call BGEffect_SkipBattlerObj
 	jr z, .not_flying_digging
 	ld hl, wLastAnimObjectIndex
 	inc [hl]
@@ -539,6 +590,18 @@ BattleBGEffect_BattlerObj_2Row:
 .one
 	call BattleBGEffects_IncrementJumptable
 	push bc
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles_clear
+	; doubles: clear that row of the battler's own pic
+	call BGEffect_CheckBattleTurn
+	ld a, 1 * 2 + 1 ; enemy area
+	jr z, .db_clear
+	ld a, 1 * 2 ; player area
+.db_clear
+	farcall_a DB_ClearPicRows
+	jr .cleared
+.singles_clear
 	call BGEffect_CheckBattleTurn
 	jr nz, .player_side_2
 	hlcoord 12, 5
@@ -550,6 +613,7 @@ BattleBGEffect_BattlerObj_2Row:
 	lb bc, 2, 6
 .okay2
 	call ClearBox
+.cleared
 	ld a, $1
 	ldh [hBGMapMode], a
 	pop bc
@@ -570,6 +634,10 @@ _QueueBattleAnimation:
 	ret
 
 BattleBGEffect_27:
+; (remove mon: slides the pic off its singles spot) doubles: just hide it
+	ld a, [wDoubleBattle]
+	and a
+	jp nz, DBBGEffect_Hide
 	call BattleBGEffects_AnonJumptable
 .anon_dw
 	dw .zero
@@ -670,6 +738,9 @@ BattleBGEffect_27:
 	ret
 
 BattleBGEffect_EnterMon:
+	ld a, [wDoubleBattle]
+	and a
+	jp nz, DBBGEffect_Show
 	call BGEffect_CheckBattleTurn
 	jr nz, .player_turn
 	ld de, .EnemyData
@@ -697,6 +768,9 @@ BattleBGEffect_EnterMon:
 	db -1
 
 BattleBGEffect_ReturnMon:
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, DBBGEffect_Hide
 	call BGEffect_CheckBattleTurn
 	jr nz, .player_turn
 	ld de, .EnemyData
@@ -730,6 +804,33 @@ BattleBGEffect_ReturnMon:
 	db -2, $33, 5
 	db -3, $00, 0
 	db -1
+
+; Double battles: the pic-resizing effects work on the singles pic spots, so
+; they just hide or show the battler's own pic.
+DBBGEffect_Hide:
+	call DBBGEffect_Area
+	push bc ; (farcall hands back the callee's bc; bc = this effect)
+	farcall_a DB_HideAreaPic
+	pop bc
+	jr DBBGEffect_End
+DBBGEffect_Show:
+	call DBBGEffect_Area
+	push bc
+	farcall_a DB_ShowAreaPic
+	pop bc
+DBBGEffect_End:
+	xor a
+	ldh [hBGMapThird], a
+	ld a, $1
+	ldh [hBGMapMode], a
+	jp EndBattleBGEffect
+DBBGEffect_Area:
+; a = 0 for the player area, 1 for the enemy area
+	call BGEffect_CheckBattleTurn
+	ld a, 0
+	ret nz
+	inc a
+	ret
 
 BattleBGEffect_RunPicResizeScript:
 	call BattleBGEffects_AnonJumptable
@@ -2615,6 +2716,11 @@ BGEffect_RapidCyclePals:
 
 BGEffects_LoadBGPal0_OBPal1:
 	ld h, a
+	ld a, [wDoubleBattle]
+	and a
+	ld e, 0
+	jr nz, BGEffects_DBLoadAreaPal
+	ld a, h
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBGPals1)
@@ -2650,6 +2756,11 @@ BGEffects_LoadBGPal0_OBPal1:
 
 BGEffects_LoadBGPal1_OBPal0:
 	ld h, a
+	ld a, [wDoubleBattle]
+	and a
+	ld e, 1
+	jr nz, BGEffects_DBLoadAreaPal
+	ld a, h
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBGPals1)
@@ -2671,6 +2782,61 @@ BGEffects_LoadBGPal1_OBPal0:
 	pop bc
 	pop af
 	ldh [rSVBK], a
+	ld a, $1
+	ldh [hCGBPalUpdate], a
+	ret
+
+BGEffects_DBLoadAreaPal:
+; Double battles: h = palette order, e = area (0 player, 1 enemy). Fade the
+; pic palette of whoever is in that area (P-L 0, E-L 1, P-R 6, E-R 5) and
+; that side's object palette.
+	push bc
+	push hl
+	ld a, e
+	push af
+	farcall_a DB_AreaBGPalSlot ; a = BG palette slot
+	ld c, a
+	pop af
+	ld e, a ; area
+	pop hl
+	ld b, h ; order
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rSVBK], a
+	push de
+	push bc
+	; de = wBGPals1 + slot palettes, hl = wBGPals2 + slot palettes
+	ld a, c
+	add a
+	add a
+	add a
+	ld e, a
+	ld d, 0
+	ld hl, wBGPals1
+	add hl, de
+	ld d, h
+	ld e, l
+	ld hl, wBGPals2 - wBGPals1
+	add hl, de
+	ld c, $1
+	call CopyPals
+	pop bc
+	pop de
+	; the object palette of that side
+	ld a, e
+	and a
+	ld hl, wOBPals2 palette PAL_BATTLE_OB_PLAYER
+	ld de, wOBPals1 palette PAL_BATTLE_OB_PLAYER
+	jr z, .ob
+	ld hl, wOBPals2 palette PAL_BATTLE_OB_ENEMY
+	ld de, wOBPals1 palette PAL_BATTLE_OB_ENEMY
+.ob
+	ld c, $1
+	call CopyPals
+	pop af
+	ldh [rSVBK], a
+	pop bc
 	ld a, $1
 	ldh [hCGBPalUpdate], a
 	ret
@@ -2718,15 +2884,28 @@ BattleBGEffects_SetLYOverrides:
 	jr nz, .loop2
 	ret
 
+BGEffect_CheckPicSide:
+	; For a mirrored pair, both pictures are on the same screen lines.
+	; Bit 1 means the enemy area is holding the player's other battler.
+	ld a, [wDBMirror]
+	and a
+	jp z, BGEffect_CheckBattleTurn
+	and 1 << DB_MIRROR_ENEMY_AREA_F
+	ret
+
 BattleBGEffect_SetLCDStatCustoms1:
 	ldh [hLCDCPointer], a
-	call BGEffect_CheckBattleTurn
+	call BGEffect_CheckPicSide
 	jr nz, .player_turn
 	lb de, $00, $36
 	jr .okay
 
 .player_turn
 	lb de, $2f, $5e
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .okay
+	lb de, $38, $67 ; doubles: the player pics are a row lower (rows 7-12)
 .okay
 	ld a, d
 	ldh [hLYOverrideStart], a
@@ -2736,13 +2915,17 @@ BattleBGEffect_SetLCDStatCustoms1:
 
 BattleBGEffect_SetLCDStatCustoms2:
 	ldh [hLCDCPointer], a
-	call BGEffect_CheckBattleTurn
+	call BGEffect_CheckPicSide
 	jr nz, .player_turn
 	lb de, $00, $36
 	jr .okay
 
 .player_turn
 	lb de, $2d, $5e
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .okay
+	lb de, $38, $67 ; doubles: the player pics are a row lower (rows 7-12)
 .okay
 	ld a, d
 	ldh [hLYOverrideStart], a

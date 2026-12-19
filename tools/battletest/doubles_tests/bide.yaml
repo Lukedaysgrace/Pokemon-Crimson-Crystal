@@ -1,0 +1,22 @@
+- name: Bide returns stored damage to the right foe that used Swift
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [BIDE]}
+  player2: {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEW, level: 30, ability: NO_ABILITY, moves: [SWIFT]}
+  turns: 3
+  assert:
+    - pl.hp < pl.maxhp and er.hp < er.maxhp and el.hp == el.maxhp
+
+- name: Bide remembers a friendly hit across an undamaged second turn
+  rng: forced_low
+  player:  {species: MEW, ability: NO_ABILITY, moves: [TACKLE, SPLASH]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [BIDE]}
+  enemy:   {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  turns: 3
+  move_script: [1, 2, 2]
+  target_script: [pr]
+  assert:
+    - pr.hp < pr.maxhp and pl.maxhp - pl.hp == 2 * (pr.maxhp - pr.hp)
+    - el.hp == el.maxhp and er.hp == er.maxhp

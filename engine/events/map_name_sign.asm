@@ -378,6 +378,13 @@ RemapMapNameFont::
 	add MAP_NAME_FONT_TILE_START - "A"
 	jr .write
 .punctuation
+	; A space must not use tile " " ($7f): on TILESET_JOHTO maps that tile is
+	; the animated Safari Zone fountain, which showed up between the words of
+	; every Johto sign. Use the sign's own blank interior tile instead.
+	cp " "
+	ld a, MAP_NAME_SIGN_START + 13
+	jr z, .write
+	ld a, [hl]
 	cp "'"
 	ld a, MAP_NAME_FONT_TILE_START + 16
 	jr z, .write

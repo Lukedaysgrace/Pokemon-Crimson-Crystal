@@ -1,0 +1,159 @@
+# Effects whose source may be outside the loaded user/target pair.
+- name: Damp on the second foe stops Explosion before any hit
+  player:  {species: ELECTRODE, level: 30, ability: NO_ABILITY, moves: [EXPLOSION]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: QUAGSIRE, level: 50, ability: DAMP, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl.active and pl.hp == pl.maxhp and pl._byte(8) == 4",
+           "el.hp == el.maxhp and er.hp == er.maxhp and pr.hp == pr.maxhp"]
+
+- name: The user's partner can stop Selfdestruct with Damp
+  player:  {species: ELECTRODE, level: 30, ability: NO_ABILITY, moves: [SELFDESTRUCT]}
+  player2: {species: QUAGSIRE, level: 50, ability: DAMP, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl.active and pl.hp == pl.maxhp", "el.hp == el.maxhp and er.hp == er.maxhp"]
+
+- name: Neutralizing Gas suppresses Damp across the whole field
+  player:  {species: ELECTRODE, level: 30, ability: NO_ABILITY, moves: [EXPLOSION]}
+  player2: {species: WEEZING, level: 50, ability: NEUTRALIZING_GAS, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: QUAGSIRE, level: 50, ability: DAMP, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["not pl.active and el.hp < el.maxhp and er.hp < er.maxhp and pr.hp < pr.maxhp"]
+
+- name: Armor Tail protects its holder and partner from priority
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [QUICK_ATTACK]}
+  player2: {species: MEW, level: 50, ability: NO_ABILITY, moves: [QUICK_ATTACK]}
+  enemy:   {species: FARIGIRAF, level: 50, ability: ARMOR_TAIL, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp == el.maxhp and er.hp == er.maxhp", "pl._byte(8) == pr._byte(8) == 29"]
+
+- name: Mold Breaker bypasses the target's partner's Queenly Majesty
+  player:  {species: HAXORUS, level: 50, ability: MOLD_BREAKER, moves: [QUICK_ATTACK]}
+  player2: {species: MEW, level: 50, ability: NO_ABILITY, moves: [QUICK_ATTACK]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: TSAREENA, level: 50, ability: QUEENLY_MAJESTY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp < el.maxhp and er.hp == er.maxhp"]
+
+- name: Priority shields do not stop friendly fire
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [QUICK_ATTACK]}
+  player2: {species: TSAREENA, level: 50, ability: QUEENLY_MAJESTY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: FARIGIRAF, level: 50, ability: ARMOR_TAIL, moves: [SPLASH]}
+  target_script: [pr]
+  rng: forced_low
+  assert: ["pr.hp < pr.maxhp"]
+
+- name: Prankster status is blocked by Dark typing on the selected foe
+  player:  {species: MEW, level: 50, ability: PRANKSTER, moves: [THUNDER_WAVE]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: UMBREON, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [er]
+  rng: forced_low
+  assert: ["er.status == 0 and pl._byte(8) == 19"]
+
+- name: A foe's Lightning Rod draws an Electric move aimed at an ally
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [THUNDERBOLT]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: RAICHU, level: 50, ability: LIGHTNING_ROD, moves: [SPLASH]}
+  target_script: [pr]
+  rng: forced_low
+  assert: ["pr.hp == pr.maxhp and er.stat_levels[3] == 1"]
+
+- name: Storm Drain uses Weather Ball's type after a faster Rain Dance
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [WEATHER_BALL]}
+  player2: {species: MEW, level: 50, ability: NO_ABILITY, moves: [RAIN_DANCE]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: CRADILY, level: 50, ability: STORM_DRAIN, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.hp == el.maxhp and er.stat_levels[3] == 1"]
+
+- name: Unnerve keeps both foes from eating their berries
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], hp: 40, item: BERRY}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], hp: 40, item: BERRY}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: HAXORUS, level: 50, ability: UNNERVE, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["wram('wPartyMon1Item') != 0 and wram('wPartyMon2Item') != 0"]
+
+- name: Bad Dreams drains both sleeping foes once
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], status_byte: 3, hp: 100}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], status_byte: 3, hp: 100}
+  enemy:   {species: HYPNO, level: 50, ability: BAD_DREAMS, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl.maxhp - pl.hp == pl.maxhp // 8", "pr.maxhp - pr.hp == pr.maxhp // 8"]
+
+- name: Supersweet Syrup lowers both foes' evasion on entry
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: DIPPLIN, level: 50, ability: SUPERSWEET_SYRUP, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.stat_levels[6] == er.stat_levels[6] == -1"]
+
+- name: Steely Spirit boosts a partner's Steel attack only while present
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [IRON_HEAD]}
+  player2: {species: PERRSERKER, level: 50, ability: STEELY_SPIRIT, moves: [SPLASH]}
+  player3: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  turns: 2
+  target_script: [el, er]
+  move_script2: [1, "switch:3"]
+  rng: forced_low
+  assert: ["pr.party_index == 2", "el.maxhp - el.hp > er.maxhp - er.hp > 0"]
+
+- name: Frisk notices the item on the second foe
+  player:  {species: BANETTE, level: 50, ability: FRISK, moves: [SPLASH]}
+  player2: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], item: LEFTOVERS}
+  rng: forced_low
+  assert: ["textbox_seen('FriskedItemText')"]
+
+- name: Skill Swap with an ally activates Intimidate on both foes
+  player:  {species: ARCANINE, level: 50, ability: INTIMIDATE, moves: [SKILL_SWAP]}
+  player2: {species: MEW, level: 50, ability: SYNCHRONIZE, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [pr]
+  rng: forced_low
+  assert: ["el.stat_levels[0] == er.stat_levels[0] == -2",
+           "pl.stat_levels[0] == pr.stat_levels[0] == 0"]
+
+- name: Removing the last Neutralizing Gas restores abilities on both sides
+  player:  {species: WEEZING, level: 50, ability: NEUTRALIZING_GAS, moves: [SPLASH]}
+  player2: {species: POLITOED, level: 50, ability: DRIZZLE, moves: [SPLASH]}
+  player3: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: ARCANINE, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  move_script: ["switch:3"]
+  rng: forced_low
+  assert: ["pl.party_index == 2", "pl.stat_levels[0] == pr.stat_levels[0] == -1",
+           "wram('wBattleWeather') == 1 and wram('wWeatherCount') == 4"]
+
+- name: Pastel Veil protects a partner from Toxic and Toxic Orb
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [TOXIC]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH], item: TOXIC_ORB}
+  enemy2:  {species: RAPIDASH_GALARIAN, level: 50, ability: PASTEL_VEIL, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["el.status == 0 and el.hp == el.maxhp", "not (el.substatus[4] & 1)"]
+
+- name: Incoming Pastel Veil cures its partner's poison
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH], status_byte: 8, hp: 100}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: RAPIDASH_GALARIAN, level: 50, ability: PASTEL_VEIL, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script2: ["switch:3"]
+  rng: forced_low
+  assert: ["pr.party_index == 2", "pl.status == wram('wPartyMon1Status') == 0", "pl.hp == pl.maxhp"]

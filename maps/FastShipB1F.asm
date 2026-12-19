@@ -180,7 +180,7 @@ TrainerTeacherShirley:
 	end
 
 TrainerSchoolboyNate:
-	trainer SCHOOLBOY, NATE, EVENT_BEAT_SCHOOLBOY_NATE, SchoolboyNateSeenText, SchoolboyNateBeatenText, 0, .Script
+	trainer SCHOOL_KIDS, NATEANDROSIE, EVENT_BEAT_SCHOOLBOY_NATE, SchoolboyNateSeenText, SchoolboyNateBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -190,13 +190,13 @@ TrainerSchoolboyNate:
 	closetext
 	end
 
-TrainerSchoolboyRicky:
-	trainer SCHOOLBOY, RICKY, EVENT_BEAT_SCHOOLBOY_RICKY, SchoolboyRickySeenText, SchoolboyRickyBeatenText, 0, .Script
+TrainerSchoolGirlRosie:
+	trainer SCHOOL_KIDS, NATEANDROSIE, EVENT_BEAT_SCHOOLBOY_NATE, SchoolGirlRosieSeenText, SchoolGirlRosieBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext SchoolboyRickyAfterBattleText
+	writetext SchoolGirlRosieAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -437,17 +437,17 @@ SchoolboyNateAfterBattleText:
 	cont "inside the RUINS."
 	done
 
-SchoolboyRickySeenText:
+SchoolGirlRosieSeenText:
 	text "There are some odd"
 	line "stone panels in"
 	cont "the RUINS OF ALPH."
 	done
 
-SchoolboyRickyBeatenText:
+SchoolGirlRosieBeatenText:
 	text "I was done in!"
 	done
 
-SchoolboyRickyAfterBattleText:
+SchoolGirlRosieAfterBattleText:
 	text "I read that there"
 	line "are four of those"
 	cont "stone panels."
@@ -478,5 +478,5 @@ FastShipB1F_MapEvents:
 	object_event 15, 11, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltWai, EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
 	object_event 23,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSailorKenneth, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
 	object_event  9, 11, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerTeacherShirley, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
-	object_event 14,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSchoolboyNate, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
-	object_event 14, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSchoolboyRicky, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
+	object_event 14,  9, SPRITE_SCHOOL_BOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSchoolboyNate, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
+	object_event 14, 10, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSchoolGirlRosie, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND

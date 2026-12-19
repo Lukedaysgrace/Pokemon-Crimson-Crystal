@@ -136,6 +136,10 @@ INCBIN "gfx/trainers/hostess.gbcpal", middle_colors ; HOSTESS
 INCBIN "gfx/trainers/duelist.gbcpal", middle_colors ; DUELIST
 INCBIN "gfx/trainers/engineer.gbcpal", middle_colors ; ENGINEER
 INCBIN "gfx/trainers/psychic_f.gbcpal", middle_colors ; PSYCHIC_F
+INCBIN "gfx/trainers/doubles/cooltrainers.gbcpal", middle_colors ; ACE_DUO
+INCBIN "gfx/trainers/doubles/pokefans.gbcpal", middle_colors ; POKEFANS
+INCBIN "gfx/trainers/doubles/schoolboygirl.gbcpal", middle_colors ; SCHOOL_KIDS
+INCBIN "gfx/trainers/doubles/lasspicnick.gbcpal", middle_colors ; PICNIC_PALS
 
 KimonoGirlPalettes:
 ; The Dance Theatre's Kimono Girls, indexed by trainer ID (NAOKO1 = 1).

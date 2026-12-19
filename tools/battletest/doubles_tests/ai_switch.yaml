@@ -1,0 +1,70 @@
+# Double battle trainer AI: switching, items, replacements; switch-type moves.
+- name: A trainer switches a badly matched Pokemon for a better one
+  turns: 2
+  player:  {species: GOLDUCK, level: 50, ability: NO_ABILITY, moves: [WATER_GUN]}
+  player2: {species: GOLDUCK, level: 50, ability: NO_ABILITY, moves: [WATER_GUN]}
+  enemy:   {species: ARCANINE, level: 50, ability: NO_ABILITY, moves: [EMBER]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy3:  {species: VAPOREON, level: 50, ability: NO_ABILITY, moves: [WATER_GUN]}
+  rng: forced_low
+  assert: ["el.species == 'VAPOREON' and el.party_index == 2", "er.species == 'SNORLAX'"]
+
+- name: A trainer with a Hyper Potion heals a badly hurt Pokemon
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH], hp: 10}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_class: PRYCE
+  rng: forced_low
+  assert: ["el.hp > el.maxhp // 4", "wram('wEnemyTrainerItem1') == 0"]
+
+- name: The replacement is the reserve that suits the field, not just the next one
+  turns: 2
+  move_script: [1, 1]
+  move_script2: [1, 1]
+  player:  {species: MACHAMP, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: MACHAMP, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: ELECTRODE, level: 50, ability: NO_ABILITY, moves: [EXPLOSION]}
+  enemy2:  {species: ALAKAZAM, level: 50, ability: NO_ABILITY, moves: [PSYCHIC_M]}
+  enemy3:  {species: TYRANITAR, level: 50, ability: NO_ABILITY, moves: [CRUNCH]}
+  enemy4:  {species: GENGAR, level: 50, ability: NO_ABILITY, moves: [SHADOW_BALL]}
+  rng: forced_high
+  assert: ["el.active and el.species == 'GENGAR'", "er.species == 'ALAKAZAM'"]
+
+- name: In a tag battle each trainer only switches within its own team
+  player:  {species: GOLDUCK, level: 50, ability: NO_ABILITY, moves: [WATER_GUN]}
+  player2: {species: GOLDUCK, level: 50, ability: NO_ABILITY, moves: [WATER_GUN]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: ARCANINE, level: 50, ability: NO_ABILITY, moves: [EMBER]}
+  enemy3:  {species: VAPOREON, level: 50, ability: NO_ABILITY, moves: [WATER_GUN]}
+  tag: [YOUNGSTER, 2]
+  rng: forced_low
+  assert: ["er.party_index >= 3 or er.species == 'ARCANINE'", "el.party_index < 3"]
+
+- name: U-turn in doubles brings a reserve into the user's position
+  player:  {species: SCYTHER, level: 50, ability: NO_ABILITY, moves: [U_TURN]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl.active and pl.species == 'MEW'", "pr.species == 'SNORLAX'", "el.hp < el.maxhp"]
+
+- name: Baton Pass in doubles passes to a reserve in the same position
+  player:  {species: ALAKAZAM, level: 50, ability: NO_ABILITY, moves: [BATON_PASS]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH], }
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  assert: ["pl.active and pl.species == 'MEW'", "pr.species == 'SNORLAX'"]
+
+- name: Roar in doubles drags in a reserve on the target's position
+  player:  {species: ARCANINE, level: 50, ability: NO_ABILITY, moves: [ROAR]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: GOLEM, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy3:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_low
+  target_script: [el]
+  assert: ["el.active and el.species == 'MEW'", "er.species == 'GOLEM'"]

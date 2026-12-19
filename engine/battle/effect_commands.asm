@@ -38,6 +38,7 @@ DoTurn:
 	call CheckTurn
 
 	ld a, [wTurnEnded]
+	ld [wDBMoveBlocked], a ; double battles: a stopped user ends a spread move
 	and a
 	jr z, .can_move
 	farcall ModernMetronomeLostTurn_Core
@@ -47,7 +48,14 @@ DoTurn:
 	call UpdateMoveData
 
 DoMove:
+	; Replaying a spread move on another target is still the same use.
+	ld a, [wDBSpreadHit]
+	and a
+	jr nz, .same_move
 	farcall ModernMetronomeMove_Core
+	xor a
+	ld [wSelfdestructGasTurn], a
+.same_move
 	; A self-drop move that missed / was Protected exits at failuretext
 	; before restoremiss, leaving wPreStatScopeActive stale; the other side's
 	; stat drops would then be treated as self-inflicted and bypass Mist,
@@ -55,7 +63,6 @@ DoMove:
 	xor a
 	ld [wPreStatScopeActive], a
 	ld [wHitSubstitute], a
-	ld [wSelfdestructGasTurn], a
 ; Get the user's move effect.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
@@ -117,8 +124,20 @@ DoMove:
 ; endturn_command (-2) is used to terminate branches without ending the read cycle.
 	cp endturn_command
 	jr c, .DispatchMoveEffectCommand
+	; A committed Neutralizing Gas explosion suppresses every target,
+	; including those hit after the user has already dropped to 0 HP.
+	ld a, [wDBSpread]
+	and a
+	jr z, .clear_gas
+	ld a, [wDBSpreadHit]
+	inc a
+	ld hl, wDBNumTargets
+	cp [hl]
+	jr c, .after_hit
+.clear_gas
 	xor a
 	ld [wSelfdestructGasTurn], a
+.after_hit
 	farcall RunAfterMoveAbilities_Core
 	ret
 .DispatchMoveEffectCommand
@@ -748,6 +767,9 @@ HitConfusion:
 BattleCommand_CheckObedience:
 ; checkobedience
 
+	ld a, [wDBSpreadHit]
+	and a
+	ret nz
 	; Enemy can't disobey
 	ldh a, [hBattleTurn]
 	and a
@@ -1017,6 +1039,8 @@ BattleCommand_CheckObedience:
 	ld [wCurMoveNum], a
 
 .EndDisobedience:
+	ld a, 1
+	ld [wDBMoveBlocked], a ; don't retry the disobeyed move on another target
 	xor a
 	ld [wLastPlayerMove], a
 	ld [wPlayerGigaHammerLock], a
@@ -1062,6 +1086,9 @@ IgnoreSleepOnly:
 
 BattleCommand_UsedMoveText:
 ; usedmovetext
+	ld a, [wDBSpreadHit] ; double battles: once per spread move
+	and a
+	ret nz
 	farcall DisplayUsedMoveText
 	ret
 
@@ -1076,6 +1103,9 @@ CheckUserIsCharging:
 	ret
 
 BattleCommand_DoTurn:
+	ld a, [wDBSpreadHit] ; double battles: PP is spent once per spread move
+	and a
+	jp nz, .target_block_only
 	call CheckUserIsCharging
 	jp nz, .stance_only
 
@@ -1161,17 +1191,20 @@ BattleCommand_DoTurn:
 	and PP_MASK
 	jr z, .out_of_pp
 	dec [hl]
-	; Pressure makes moves targeting its holder cost one additional PP.
-	; Apply this to both the live battler PP and the backing party copy:
-	; .consume_pp intentionally runs once for each of those structures.
+	; Apply the same Pressure cost to live PP and its backing party copy.
 	push hl
-	farcall OpponentHasPressure
+	farcall BattlePressureCost_Core
 	pop hl
-	jr nz, .pressure_done
+	and a
+	ret z ; b = 0
+	ld b, a
+.pressure_loop
 	ld a, [hl]
 	and PP_MASK
 	jr z, .pressure_done
 	dec [hl]
+	dec b
+	jr nz, .pressure_loop
 .pressure_done
 	ld b, 0
 	ret
@@ -1187,6 +1220,7 @@ BattleCommand_DoTurn:
 	; fallthrough
 .check_target_block
 	farcall StanceChangeBeforeMove
+.target_block_only
 	; A few true foe-target status moves have no checkhit command. Run their
 	; priority-immunity gate only after every applicable PP copy is updated,
 	; then end immediately when Armor Tail / Queenly Majesty blocks them.
@@ -1204,6 +1238,8 @@ BattleCommand_DoTurn:
 	jp .check_target_block
 
 .out_of_pp
+	ld a, 1
+	ld [wDBMoveBlocked], a ; later targets must not bypass the PP failure
 	call BattleCommand_MoveDelay
 ; get move effect
 	ld a, BATTLE_VARS_MOVE_EFFECT
@@ -1686,6 +1722,11 @@ INCLUDE "data/types/type_matchups.asm"
 
 BattleCommand_DamageVariation:
 ; damagevariation
+	ld a, [wDBSpread]
+	cp DB_SPREAD_NORMAL ; split darts are individual full-power hits
+	jr nz, .not_spread
+	farcall DB_ApplySpreadReduction ; 0.75x when a move hits several targets
+.not_spread
 
 ; Modify the damage spread between 85% and 100%.
 
@@ -2202,6 +2243,9 @@ BattleCommand_LowerSub:
 
 BattleCommand_MoveAnim:
 ; moveanim
+	ld a, [wDBSpreadAnimated]
+	and a
+	ret nz
 	call BattleCommand_LowerSub
 	call BattleCommand_MoveAnimNoSub
 	jp BattleCommand_RaiseSub
@@ -2210,6 +2254,8 @@ BattleCommand_MoveAnimNoSub:
 	ld a, [wAttackMissed]
 	and a
 	jp nz, BattleCommand_MoveDelay
+	call CheckSpreadAnimation
+	ret nz
 
 	ldh a, [hBattleTurn]
 	and a
@@ -2286,13 +2332,6 @@ BattleCommand_MoveAnimNoSub:
 	jr .triplekick
 
 BattleCommand_StatUpAnim:
-	ld a, [wAttackMissed]
-	and a
-	jp nz, BattleCommand_MoveDelay
-
-	xor a
-	jr BattleCommand_StatUpDownAnim
-
 BattleCommand_StatDownAnim:
 ; The old wobble/flash hack is gone; the generic stat-down animation
 ; (played from BattleCommand_StatDownMessage) replaces it.
@@ -2300,18 +2339,31 @@ BattleCommand_StatDownAnim:
 	and a
 	jp nz, BattleCommand_MoveDelay
 
-	xor a
-
-	; fallthrough
-
 BattleCommand_StatUpDownAnim:
-	ld [wNumHits], a
+	call CheckSpreadAnimation
+	ret nz
 	xor a
+	ld [wNumHits], a
 	ld [wKickCounter], a
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	call SetMoveAnimationID
 	jp PlaySelectedFXAnim
+
+CheckSpreadAnimation:
+; nz if a previous target already saw this animation. An attack that
+; missed its first target can still animate on the next one. Each Dragon
+; Darts projectile animates separately, just like a normal double hit.
+	ld a, [wDBSpreadAnimated]
+	and a
+	ret nz
+	ld a, [wDBSpread]
+	cp DB_SPREAD_NORMAL
+	jr nz, .play
+	ld [wDBSpreadAnimated], a
+.play
+	xor a
+	ret
 
 BattleCommand_SwitchTurn:
 ; switchturn
@@ -3891,7 +3943,8 @@ BattleCommand_Poison:
 	jp StdBattleTextbox
 
 .apply_poison
-	call AnimateCurrentMove
+	call CheckSpreadAnimation
+	call z, AnimateCurrentMove
 	call PoisonOpponent
 	jp RefreshBattleHuds
 
@@ -4085,16 +4138,9 @@ Defrost:
 	xor a
 	ld [hl], a
 
-	ldh a, [hBattleTurn]
-	and a
-	ld a, [wCurOTMon]
-	ld hl, wOTPartyMon1Status
-	jr z, .ok
-	ld hl, wPartyMon1Status
-	ld a, [wCurBattleMon]
-.ok
-
-	call GetPartyLocation
+	; the target's party struct (double battles: whichever party owns it)
+	ld a, MON_STATUS
+	call OpponentPartyAttr
 	xor a
 	ld [hl], a
 	call UpdateOpponentInParty
@@ -4534,9 +4580,7 @@ BattleCommand_StatDown::
 	call CheckSubstituteOpp
 	jp nz, StatDownSkipProtect.Failed
 .ability_mist
-	ld a, BATTLE_VARS_SUBSTATUS4_OPP
-	call GetBattleVar
-	bit SUBSTATUS_MIST, a
+	farcall OppMistSide ; (double battles: or its partner's Mist)
 	jp nz, StatDownSkipProtect.Mist
 	farcall AbilityProtectsStatDrop
 	jp c, StatDownSkipProtect.Failed
@@ -4729,9 +4773,7 @@ CheckMist:
 	ld a, b
 	cp INFILTRATOR
 	ret z
-	ld a, BATTLE_VARS_SUBSTATUS4_OPP
-	call GetBattleVar
-	bit SUBSTATUS_MIST, a
+	farcall OppMistSide ; (double battles: or its partner's Mist)
 	ret
 
 ; The stat message implementations (and the generic stat up/down animation
@@ -5232,6 +5274,14 @@ BattleCommand_ForceSwitch:
 	; Suction Cups anchors the target in place
 	farcall SuctionCupsBlock_Core
 	jp c, .fail
+	; doubles: nc = singles; carry + z = no reserve; else dragged after the move
+	farcall DB_ForceSwitchHook
+	jr nc, .singles_phaze
+	jp z, .fail
+	ld a, $1
+	ld [wKickCounter], a
+	jp AnimateCurrentMove
+.singles_phaze
 	ldh a, [hBattleTurn]
 	and a
 	jp nz, .force_player_switch
@@ -5464,6 +5514,9 @@ BattleCommand_EndLoop:
 ; endloop
 
 ; Loop back to 'critical'.
+	ld a, [wDBSpread]
+	cp DB_SPREAD_DARTS
+	ret nc ; one dart per run: DB_DoMove aims the second one
 
 	ld de, wPlayerRolloutCount
 	ld bc, wPlayerDamageTaken
@@ -6232,6 +6285,9 @@ BattleCommand_ResetStats:
 	pop af
 	ldh [hBattleTurn], a
 
+	ld a, [wDBSpreadHit] ; Haze affects every battler with one announcement
+	and a
+	ret nz
 	call AnimateCurrentMove
 
 	ld hl, EliminatedStatsText
@@ -6533,6 +6589,8 @@ ResetTurn:
 	ld [hl], 1
 	xor a
 	ld [wAlreadyDisobeyed], a
+	farcall DB_RebuildCalledTargets
+	jp c, BattleEffect_ButItFailed
 	call DoMove
 	jp EndMoveEffect
 
@@ -6578,32 +6636,6 @@ BattleCommand_Defrost:
 ; Frostbite is not cured by the user's own Fire moves (Flame Wheel, Sacred
 ; Fire, etc.), so this self-thaw is now a no-op.
 	ret
-
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVarAddr
-	bit FRZ, [hl]
-	ret z
-	res FRZ, [hl]
-
-; Don't update the enemy's party struct in a wild battle.
-
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .party
-
-	ld a, [wBattleMode]
-	dec a
-	jr z, .done
-
-.party
-	ld a, MON_STATUS
-	call UserPartyAttr
-	res FRZ, [hl]
-
-.done
-	call RefreshBattleHuds
-	ld hl, WasDefrostedText
-	jp StdBattleTextbox
 
 INCLUDE "engine/battle/move_effects/curse.asm"
 
@@ -6655,7 +6687,9 @@ BattleCommand_CheckSafeguard:
 	call StdBattleTextbox
 	jp EndMoveEffect
 
-INCLUDE "engine/battle/move_effects/magnitude.asm"
+BattleCommand_GetMagnitude:
+	farcall BattleGetMagnitude_Core
+	ret
 
 INCLUDE "engine/battle/move_effects/baton_pass.asm"
 

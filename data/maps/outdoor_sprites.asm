@@ -45,7 +45,7 @@ PalletGroupSprites:
 	db SPRITE_BIG_SNORLAX
 	db SPRITE_TEACHER
 	db SPRITE_FAT_GUY ; Pallet Town non-trainer NPC
-	db SPRITE_YOUNGSTER
+	db SPRITE_SCHOOL_BOY ; Route 1 School Boy (was the unused Youngster)
 	db SPRITE_BLUE
 	db SPRITE_GRAMPS
 	db SPRITE_BUG_CATCHER
@@ -172,7 +172,7 @@ CeruleanGroupSprites:
 	db SPRITE_COOLTRAINER_M ; Cerulean City wanderer (also Route 25)
 	db SPRITE_SUPER_NERD ; Cerulean City wanderer (also Route 25)
 	db SPRITE_FAT_GUY ; Cerulean City non-trainer NPC
-	db SPRITE_YOUNGSTER ; Cerulean City spinner
+	db SPRITE_SCHOOL_BOY ; Cerulean City spinner, Route 4 School Kids (was Youngster)
 	db SPRITE_CAMPER_NEW ; Route 9 trainers
 	db SPRITE_JUGGLER_NEW ; Route 9/25 trainers
 	; --- walkers below here land in VRAM bank 0 (font-shared step frames) ---
@@ -181,11 +181,11 @@ CeruleanGroupSprites:
 	db SPRITE_HIKER ; Route 9 (visible at font reload; only walks when engaging)
 	db SPRITE_COOLTRAINER_F ; Cerulean City (standing; never steps)
 	db SPRITE_COSPLAYER ; Route 4/25
-	db SPRITE_BIRD_KEEPER_NEW ; Route 4
+	db SPRITE_AROMA_LADY ; Route 4 trainer (was an unused Bird Keeper)
 	db SPRITE_DUELIST ; Route 25's fifth challenger; replaces the Lass slot
 	db SPRITE_COOLTRAINER_M_NEW ; Route 25
 	db SPRITE_MISTY ; Route 25
-	db SPRITE_POKEFAN_M ; Route 25
+	db SPRITE_NONE ; free slot (Route 25's Pokefan M is now a Hiker; keeps room for a follower)
 	db SPRITE_POKE_BALL
 	db SPRITE_SLOWBRO_NPC
 	db SPRITE_GAMBLER_ASLEEP ; Route 9's sleeping Rock Tunnel blocker
@@ -247,7 +247,7 @@ LavenderGroupSprites:
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_ROCKER ; Route 10 trainer; spins, so it must pack into VRAM bank 1 (was the unused Will)
 	db SPRITE_HIKER
 	db SPRITE_NURSE
 	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
@@ -275,7 +275,7 @@ VermilionGroupSprites:
 	db SPRITE_WILL
 	db SPRITE_KAREN
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_POKEFAN_F ; Route 6 Pokefans pair (was a free slot)
 	db SPRITE_COOLTRAINER_M_NEW ; CHANTZ in Vermilion City (was SPRITE_BIG_LAPRAS, unused in this group)
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
@@ -284,11 +284,11 @@ VermilionGroupSprites:
 	db SPRITE_MACHOP
 	db SPRITE_GRAMPS
 	db SPRITE_YOUNGSTER
-	db SPRITE_FISHER
+	db SPRITE_ENGINEER ; Route 11 (was the unused Fisher)
 	db SPRITE_TEACHER
 	db SPRITE_SUPER_NERD
 	db SPRITE_PSYCHIC
-	db SPRITE_BIKER
+	db SPRITE_PSYCHIC_F ; Route 6 trainer (was the unused Biker)
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
 
@@ -297,17 +297,17 @@ FuchsiaGroupSprites:
 	db SPRITE_TAMER ; was SPRITE_SILVER_TROPHY (unused filler) - for Route 18 Tamers
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
-	db SPRITE_HIKER
+	db SPRITE_SCHOOL_GIRL ; Route 15 School Kids pairs (replaces unused Will)
+	db SPRITE_BATTLE_GIRL ; Route 13 trainer (was the unused Hiker)
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_POKEFAN_F ; Route 13/14 Pokefans pairs (was a free slot)
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
 	db SPRITE_BIG_SNORLAX
 	db SPRITE_POKEFAN_M
 	db SPRITE_MACHOP
-	db SPRITE_GRAMPS
+	db SPRITE_SCHOOL_BOY ; Route 15 School Kids pairs (was the unused Gramps)
 	db SPRITE_YOUNGSTER
 	db SPRITE_FISHER
 	db SPRITE_BIRD_KEEPER_NEW
@@ -433,7 +433,7 @@ VioletGroupSprites:
 	db SPRITE_APPLE ; Safari Zone North
 	db SPRITE_GRAMPS
 	db SPRITE_CRYSTAL
-	db SPRITE_SCHOOL_GIRL ; Route 35
+	db SPRITE_SCHOOL_BOY ; Route 36 School Boy (Route 35's School Girl is now a Lass, freeing this slot)
 	db SPRITE_PSYCHIC
 	db SPRITE_APRICORN ; Route 37 apricorns (stationary, fits bank 1's still-sprite tail)
 	db SPRITE_FIREBREATHER_NEW ; Route 35 spinner; keep in VRAM bank 1
@@ -581,7 +581,7 @@ OlivineGroupSprites:
 	db SPRITE_LASS
 	db SPRITE_BUENA
 	db SPRITE_MILTANK
-	db SPRITE_SWIMMER_GUY
+	db SPRITE_SCHOOL_BOY ; Route 38 School Boy (was the unused Swimmer; Olivine City's swimmer is the OLIVINE_RIVAL variable sprite)
 	db SPRITE_SAILOR
 	db SPRITE_POKEFAN_F
 	db SPRITE_BIRD_KEEPER_NEW
@@ -669,7 +669,7 @@ DungeonsGroupSprites:
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_SCHOOL_BOY ; National Park School Boy; spins, so it must pack into VRAM bank 1 (was the unused Will)
 	db SPRITE_PSYCHIC
 	db SPRITE_NURSE
 	db SPRITE_APPLE ; National Park

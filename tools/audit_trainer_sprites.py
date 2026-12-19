@@ -15,9 +15,14 @@ ALLOWED_CLASS_SPRITES = {
 	("NINJA", "SPRITE_FUCHSIA_GYM_2"),
 	("NINJA", "SPRITE_FUCHSIA_GYM_3"),
 	("NINJA", "SPRITE_FUCHSIA_GYM_4"),
-	("SCHOOLBOY", "SPRITE_STANDING_YOUNGSTER"),
 	("SWIMMERM", "SPRITE_OLIVINE_RIVAL"),
 	("TWINS", "SPRITE_WEIRD_TREE"),
+	# Duo classes: the second object of a pair uses the partner's sprite
+	# (data/trainers/sprites.asm lists the first one).
+	("ACE_DUO", "SPRITE_COOLTRAINER_F_NEW"),
+	("POKEFANS", "SPRITE_POKEFAN_F"),
+	("SCHOOL_KIDS", "SPRITE_SCHOOL_GIRL"),
+	("PICNIC_PALS", "SPRITE_PICNICKER_NEW"),
 }
 
 AUTONOMOUS_MOVEMENT_PREFIXES = (
@@ -140,9 +145,12 @@ def sprite_size(sprite, ids, types):
 	return type_id, {1: 12, 2: 12, 3: 8, 4: 4, 5: 12, 6: 16}[type_id]
 
 
-def packed_sprite_tiles(sprites, ids, types):
+def packed_sprite_tiles(sprites, ids, types, follower=False):
 	unique = []
-	for sprite in ["SPRITE_CHRIS", *sprites]:
+	# FollowerReserveSprite puts SPRITE_FOLLOWER (a 12-tile walker) right
+	# after the player whenever a follower is selected.
+	lead = ["SPRITE_CHRIS", "SPRITE_FOLLOWER"] if follower else ["SPRITE_CHRIS"]
+	for sprite in [*lead, *sprites]:
 		if sprite not in unique and sprite != "SPRITE_NONE":
 			unique.append(sprite)
 	entries = [
@@ -326,6 +334,19 @@ def main():
 		if failed:
 			status += f", unassigned {', '.join(failed)}"
 		print(f"{group:12} {status}")
+
+	# Informational: the follower's reserved slot costs every outdoor group
+	# 12 more tiles. Sprites listed here render wrongly only while a
+	# follower is out on a map of that group that uses them.
+	print("\n=== WITH A FOLLOWER OUT (informational) ===")
+	follower_failures = 0
+	for group, sprites in groups.items():
+		_, _, _, failed = packed_sprite_tiles(sprites, ids, types, follower=True)
+		used = sorted(set(failed) & needed_by_group.get(group, set()))
+		if used:
+			follower_failures += 1
+			print(f"{group}: no VRAM for {', '.join(used)}")
+	print(f"Total: {follower_failures}")
 
 	return 1 if mismatches or issue_count or font_risks or local_failures else 0
 

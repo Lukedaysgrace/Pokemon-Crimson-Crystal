@@ -154,6 +154,7 @@ AIChooseMove:
 	ld hl, AI_UniversalLayer
 	ld a, BANK(AIScoring)
 	call FarCall_hl
+	farcall DB_AISaveScores ; doubles keeps the raw scores to compare targets
 	; fallthrough
 
 ; Decrement the scores of all moves one by one until one reaches 0.

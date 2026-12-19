@@ -1,3 +1,25 @@
+AI_EnemyIsTrapped::
+; Double battles (DB_CheckEnemyTrapped): carry if the loaded player battler
+; keeps the loaded enemy in, by the same rules as AI_SwitchOrTryItem.
+	ld a, [wEnemyMonType1]
+	cp GHOST
+	jr z, .ability
+	ld a, [wEnemyMonType2]
+	cp GHOST
+	jr z, .ability
+	ld a, [wPlayerSubStatus5]
+	bit SUBSTATUS_CANT_RUN, a
+	jr nz, .trapped
+	ld a, [wEnemyWrapCount]
+	and a
+	jr nz, .trapped
+.ability
+	farcall CheckPlayerTrapsEnemy
+	ret
+.trapped
+	scf
+	ret
+
 AI_SwitchOrTryItem:
 	and a
 
@@ -263,8 +285,17 @@ AI_TryItem:
 	ld a, [wOTPartyCount]
 	ld d, a
 	ld e, 0
+	; a tag battle's trainers each count only their own team
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .range
+	farcall DB_AIOwnTeam ; e = first slot, d = slots
+.range
+	ld a, e
 	ld hl, wOTPartyMon1Level
 	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld e, 0
 .next
 	ld a, [hl]
 	cp e
@@ -684,6 +715,8 @@ AI_TrySwitch:
 	ret
 
 AI_Switch:
+	farcall DB_AISwitchHook ; doubles: becomes a switch action for later
+	ret c
 	ld a, SWITCH_MANUAL
 	ld [wEnemyIsSwitching], a
 	ld [wEnemyGoesFirst], a
