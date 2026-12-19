@@ -10,7 +10,7 @@ Route6_MapScripts:
 	db 0 ; callbacks
 
 TrainerPokefanmRex:
-	trainer POKEFANM, REX, EVENT_BEAT_POKEFANM_REX, PokefanmRexSeenText, PokefanmRexBeatenText, 0, .Script
+	trainer POKEFANS, REXANDANNA, EVENT_BEAT_POKEFANM_REX, PokefanmRexSeenText, PokefanmRexBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -20,13 +20,13 @@ TrainerPokefanmRex:
 	closetext
 	end
 
-TrainerPokefanmAllan:
-	trainer POKEFANM, ALLAN, EVENT_BEAT_POKEFANM_ALLAN, PokefanmAllanSeenText, PokefanmAllanBeatenText, 0, .Script
+TrainerPokefanfAnna:
+	trainer POKEFANS, REXANDANNA, EVENT_BEAT_POKEFANM_REX, PokefanfAnnaSeenText, PokefanfAnnaBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext PokefanmAllanAfterBattleText
+	writetext PokefanfAnnaAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -84,7 +84,7 @@ PokefanmRexAfterBattleText:
 	cont "adorable?"
 	done
 
-PokefanmAllanSeenText:
+PokefanfAnnaSeenText:
 	text "SNORLAX is the"
 	line "cutest #MON"
 	cont "there is. Just"
@@ -92,11 +92,11 @@ PokefanmAllanSeenText:
 	cont "sleepy face!"
 	done
 
-PokefanmAllanBeatenText:
+PokefanfAnnaBeatenText:
 	text "My SNORLAX!"
 	done
 
-PokefanmAllanAfterBattleText:
+PokefanfAnnaAfterBattleText:
 	text "My SNORLAX naps on"
 	line "my bed. Well, it"
 	cont "naps on my whole"
@@ -142,5 +142,5 @@ Route6_MapEvents:
 	db 4 ; object events
 	object_event 17,  4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 2, Route6PokefanMScript, EVENT_ROUTE_5_6_POKEFAN_M_BLOCKS_UNDERGROUND_PATH
 	object_event  9, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokefanmRex, -1
-	object_event 10, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokefanmAllan, -1
+	object_event 10, 12, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerPokefanfAnna, -1
 	object_event 16, 10, SPRITE_PSYCHIC_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_PSYCHIC_F, OBJECTTYPE_TRAINER, 3, TrainerPsychicLotus, -1

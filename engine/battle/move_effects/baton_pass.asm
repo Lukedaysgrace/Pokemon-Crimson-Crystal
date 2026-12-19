@@ -1,6 +1,14 @@
 BattleCommand_BatonPass:
 ; batonpass
 
+	; doubles: nc = not a double battle; carry + z = nothing to pass to;
+	; carry + nz = the pass happens after the move (DB_RunPendingSwitch)
+	farcall DB_BatonPassHook
+	jr nc, .singles
+	jp z, FailedBatonPass
+	call AnimateCurrentMove
+	jp ResetBatonPassStatus
+.singles
 	ldh a, [hBattleTurn]
 	and a
 	jp nz, .Enemy
@@ -198,7 +206,9 @@ ResetBatonPassStatus:
 	ld a, 1
 	ld [wEnemyFirstImpressionFresh], a
 .new_vars_done
-	xor a
+	ld a, [wDoubleBattle]
+	and a
+	ret nz ; DB_ValidateBinds releases only this passer's victims
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a
 	ret

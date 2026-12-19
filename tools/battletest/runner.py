@@ -209,18 +209,23 @@ class Harness:
     def ensure_fixture(self):
         path = self.fixture_path()
         if path.exists():
-            with open(path, "rb") as f:
-                self.pb.load_state(f)
+            cached = io.BytesIO(path.read_bytes())
+            self.pb.load_state(cached)
             if self.state() == STATE_MENU:
-                self.fixture = io.BytesIO(path.read_bytes())
+                self.fixture = cached
                 return
             print("cached fixture stale; rebuilding")
         self.bootstrap()
         buf = io.BytesIO()
         self.pb.save_state(buf)
         FIXTURES.mkdir(exist_ok=True)
-        path.write_bytes(buf.getvalue())
-        self.fixture = io.BytesIO(buf.getvalue())
+        # Parallel emulator runs may bootstrap the same ROM. Publish only
+        # complete states so a reader never sees a partially written save.
+        with tempfile.TemporaryDirectory(dir=FIXTURES) as tmp:
+            pending = Path(tmp) / path.name
+            pending.write_bytes(buf.getvalue())
+            pending.replace(path)
+        self.fixture = buf
 
     def bootstrap(self):
         """Fresh boot -> new game -> overworld -> START -> DEBUG (state $01).

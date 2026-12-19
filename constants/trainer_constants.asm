@@ -208,6 +208,7 @@ LYRA EQU __enum__
 	const KATHRYN
 	const PAIGE
 	const ELISE
+	const KIM
 
 	trainerclass JANINE ; 1a
 	const JANINE1
@@ -465,6 +466,7 @@ LYRA EQU __enum__
 	const PARRY3
 	const ANTHONY4
 	const ANTHONY5
+	const DUSTIN
 
 	trainerclass BIKER ; 2d
 	const DWAYNE
@@ -627,7 +629,6 @@ LYRA EQU __enum__
 	const ALEX
 	const REX
 	const ALLAN
-	const DUSTIN
 
 	trainerclass KIMONO_GIRL ; 3c
 	const NAOKO1
@@ -787,7 +788,6 @@ CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
 	const ROLF
 
 	trainerclass SCHOOL_GIRL ; 55
-	const KIM
 	const HOPE
 	const SHARON
 	const DEBRA
@@ -923,5 +923,34 @@ HOSTESS_TIERS EQU 7
 	const REBECCA
 	const DORIS
 	const LOTUS
+
+; Duo classes: two trainers on one pic (gfx/trainers/doubles). Every trainer
+; of these classes, and of TWINS, fights a double battle
+; (DoubleBattleClasses in data/trainers/double_battles.asm).
+	trainerclass ACE_DUO ; Cooltrainer M + Cooltrainer F
+	const SEANANDCAROL
+	const LOLAANDMIKE
+	const CODYANDFRAN
+	const CARAANDDARIN
+	const MEGANANDBLAKE
+	const CYBILANDALLEN
+	const ADRIANANDSELENE
+
+	trainerclass POKEFANS ; Pokefan M + Pokefan F
+	const RUTHANDDEREK
+	const JEREMYANDGEORGIA
+	const MILDREDANDJOSHUA
+	const REXANDANNA
+	const CARTERANDIVY
+
+	trainerclass SCHOOL_KIDS ; Schoolboy + School Girl
+	const NATEANDROSIE
+	const KIPPANDTAMMY
+	const BILLYANDJUNE
+	const SHANEANDHOPE
+
+	trainerclass PICNIC_PALS ; Lass + Picnicker
+	const BRIDGETANDCARRIE
+	const DANIANDKAT
 
 NUM_TRAINER_CLASSES EQU __enum__

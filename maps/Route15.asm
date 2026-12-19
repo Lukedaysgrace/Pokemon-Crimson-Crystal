@@ -35,7 +35,7 @@ TrainerTeacherHillary:
 	end
 
 TrainerSchoolboyKipp:
-	trainer SCHOOLBOY, KIPP, EVENT_BEAT_SCHOOLBOY_KIP, SchoolboyKippSeenText, SchoolboyKippBeatenText, 0, .Script
+	trainer SCHOOL_KIDS, KIPPANDTAMMY, EVENT_BEAT_SCHOOLBOY_KIP, SchoolboyKippSeenText, SchoolboyKippBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -45,30 +45,30 @@ TrainerSchoolboyKipp:
 	closetext
 	end
 
-TrainerSchoolboyTommy:
-	trainer SCHOOLBOY, TOMMY, EVENT_BEAT_SCHOOLBOY_TOMMY, SchoolboyTommySeenText, SchoolboyTommyBeatenText, 0, .Script
+TrainerSchoolGirlTammy:
+	trainer SCHOOL_KIDS, KIPPANDTAMMY, EVENT_BEAT_SCHOOLBOY_KIP, SchoolGirlTammySeenText, SchoolGirlTammyBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext SchoolboyTommyAfterBattleText
+	writetext SchoolGirlTammyAfterBattleText
 	waitbutton
 	closetext
 	end
 
-TrainerSchoolboyJohnny:
-	trainer SCHOOLBOY, JOHNNY, EVENT_BEAT_SCHOOLBOY_JOHNNY, SchoolboyJohnnySeenText, SchoolboyJohnnyBeatenText, 0, .Script
+TrainerSchoolGirlJune:
+	trainer SCHOOL_KIDS, BILLYANDJUNE, EVENT_BEAT_SCHOOLBOY_BILLY, SchoolGirlJuneSeenText, SchoolGirlJuneBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext SchoolboyJohnnyAfterBattleText
+	writetext SchoolGirlJuneAfterBattleText
 	waitbutton
 	closetext
 	end
 
 TrainerSchoolboyBilly:
-	trainer SCHOOLBOY, BILLY, EVENT_BEAT_SCHOOLBOY_BILLY, SchoolboyBillySeenText, SchoolboyBillyBeatenText, 0, .Script
+	trainer SCHOOL_KIDS, BILLYANDJUNE, EVENT_BEAT_SCHOOLBOY_BILLY, SchoolboyBillySeenText, SchoolboyBillyBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -141,23 +141,23 @@ SchoolboyKippAfterBattleText:
 	line "all the time."
 	done
 
-SchoolboyTommySeenText:
+SchoolGirlTammySeenText:
 	text "Let's battle."
 	line "I won't lose!"
 	done
 
-SchoolboyTommyBeatenText:
+SchoolGirlTammyBeatenText:
 	text "I forgot to do my"
 	line "homework!"
 	done
 
-SchoolboyTommyAfterBattleText:
+SchoolGirlTammyAfterBattleText:
 	text "Sayonara! I just"
 	line "learned that in my"
 	cont "Japanese class."
 	done
 
-SchoolboyJohnnySeenText:
+SchoolGirlJuneSeenText:
 	text "We're on a field"
 	line "trip to LAVENDER"
 
@@ -165,12 +165,12 @@ SchoolboyJohnnySeenText:
 	line "social studies."
 	done
 
-SchoolboyJohnnyBeatenText:
+SchoolGirlJuneBeatenText:
 	text "You're wickedly"
 	line "tough!"
 	done
 
-SchoolboyJohnnyAfterBattleText:
+SchoolGirlJuneAfterBattleText:
 	text "I'm tired of walk-"
 	line "ing. I need to"
 	cont "take a break."
@@ -212,10 +212,10 @@ Route15_MapEvents:
 	bg_event 19,  9, BGEVENT_READ, Route15Sign
 
 	db 7 ; object events
-	object_event 10, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolboyKipp, -1
-	object_event 15, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyTommy, -1
-	object_event 33, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyJohnny, -1
-	object_event 27, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyBilly, -1
+	object_event 10, 10, SPRITE_SCHOOL_BOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolboyKipp, -1
+	object_event 10, 11, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolGirlTammy, -1
+	object_event 28, 10, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolGirlJune, -1
+	object_event 27, 10, SPRITE_SCHOOL_BOY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyBilly, -1
 	object_event 30, 12, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerTeacherColette, -1
 	object_event 20, 10, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerTeacherHillary, -1
 	object_event 12,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route15PPUp, EVENT_ROUTE_15_PP_UP

@@ -115,13 +115,13 @@ TrainerPicnickerBrooke:
 	closetext
 	end
 
-TrainerSchoolGirlKim:
-	trainer SCHOOL_GIRL, KIM, EVENT_BEAT_SCHOOL_GIRL_KIM, SchoolGirlKimSeenText, SchoolGirlKimBeatenText, 0, .Script
+TrainerLassKim:
+	trainer LASS, KIM, EVENT_BEAT_LASS_KIM, LassKimSeenText, LassKimBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext SchoolGirlKimAfterBattleText
+	writetext LassKimAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -329,7 +329,7 @@ PicnickerBrookeAfterBattleText:
 	cont "my boyfriend."
 	done
 
-SchoolGirlKimSeenText:
+LassKimSeenText:
 	text "I just came from"
 	line "the GOLDENROD GYM!"
 
@@ -338,12 +338,12 @@ SchoolGirlKimSeenText:
 	cont "day. Quiz me!"
 	done
 
-SchoolGirlKimBeatenText:
+LassKimBeatenText:
 	text "I need to study"
 	line "that matchup!"
 	done
 
-SchoolGirlKimAfterBattleText:
+LassKimAfterBattleText:
 	text "KIRLIA can tell"
 	line "when I haven't"
 	cont "studied."
@@ -488,7 +488,7 @@ Route35_MapEvents:
 	object_event  4, 19, SPRITE_CAMPER_NEW, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerCamperIvan, -1
 	object_event  8, 20, SPRITE_CAMPER_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperElliot, -1
 	object_event  7, 20, SPRITE_PICNICKER_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerBrooke, -1
-	object_event 10, 26, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSchoolGirlKim, -1
+	object_event 10, 26, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerLassKim, -1
 	object_event 14, 28, SPRITE_BIRD_KEEPER_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 0, TrainerBirdKeeperBryan, -1
 	object_event  2, 10, SPRITE_FIREBREATHER_NEW, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerFirebreatherWalt, -1
 	object_event 16,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_DOWN, 2, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherArnie, -1

@@ -1,0 +1,511 @@
+# Control cases from the Codex review of commit 13acb51b2: behaviour that
+# was already right and must stay so.
+# Expected to pass on 13acb51b2. Block offsets 8, 65, 90 and 108 are PP, Perish count, substitute HP and Wrap count.
+- name: "C01 Enemy Counter"
+  rng: "forced_low"
+  player: {"species":"MACHAMP","level":50,"ability":"NO_ABILITY","moves":["TACKLE"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["COUNTER"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pl.hp<pl.maxhp"]
+
+- name: "C02 Shadow Tag left"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"WOBBUFFET","level":50,"ability":"SHADOW_TAG","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  move_script: ["switch:3"]
+  assert: ["pl.party_index==0"]
+
+- name: "C03 Cloud Nine right"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"GOLDUCK","level":50,"ability":"CLOUD_NINE","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  weather: "sandstorm"
+  assert: ["pl.hp==pl.maxhp and pr.hp==pr.maxhp and el.hp==el.maxhp and er.hp==er.maxhp"]
+
+- name: "C04 Razor Wind"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["RAZOR_WIND"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  turns: 2
+  assert: ["el.hp<el.maxhp and er.hp<er.maxhp"]
+
+- name: "C05 Lightning Rod"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["THUNDERBOLT"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"RAICHU","level":50,"ability":"LIGHTNING_ROD","moves":["SPLASH"]}
+  assert: ["el.hp==el.maxhp and er.stat_levels[3]==1"]
+
+- name: "C06 Spread blocked"
+  rng: "forced_low"
+  player: {"species":"GOLEM","level":50,"ability":"NO_ABILITY","moves":["EARTHQUAKE"],"hp":100,"status_byte":3}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["el.hp==el.maxhp and er.hp==er.maxhp"]
+
+- name: "C07 Explosion"
+  rng: "forced_low"
+  player: {"species":"ELECTRODE","level":30,"ability":"NO_ABILITY","moves":["EXPLOSION"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["el.hp<el.maxhp and er.hp<er.maxhp and pr.hp<pr.maxhp"]
+
+- name: "C08 1v2 party"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["wram('wPartyMon1Level')==50"]
+
+- name: "C09 Volt"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["VOLT_SWITCH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pl.party_index==2"]
+
+- name: "C10 Flip"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["FLIP_TURN"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pl.party_index==2"]
+
+- name: "C11 Life Orb single"
+  rng: "forced_low"
+  player: {"species":"GOLEM","level":50,"ability":"NO_ABILITY","moves":["TACKLE"],"item":"LIFE_ORB"}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pl.maxhp-pl.hp==pl.maxhp//10"]
+
+- name: "C12 Dragon Tail KO"
+  rng: "forced_low"
+  player: {"species":"DRAGONITE","level":100,"ability":"NO_ABILITY","moves":["DRAGON_TAIL"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"CATERPIE","level":5,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["el.party_index==2 and not wram('wOTPartyMon1HP',1)"]
+
+- name: "C13 Left Wish when right switches"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["WISH","SPLASH"],"hp":50}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"hp":50}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"hp":50}
+  turns: 2
+  move_script: [1,2]
+  move_script2: [1,"switch:3"]
+  assert: ["pl.hp>pl.maxhp//2 and pr.hp<=pr.maxhp//2"]
+
+- name: "C14 Right Wish when left switches"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"hp":50}
+  player2: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["WISH","SPLASH"],"hp":50}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"hp":50}
+  turns: 2
+  move_script2: [1,2]
+  move_script: [1,"switch:3"]
+  assert: ["pr.hp>pr.maxhp//2 and pl.hp<=pl.maxhp//2"]
+
+- name: "C15 Outrage"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["OUTRAGE","SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  turns: 2
+  move_script: [1,2]
+  assert: ["pl.last_move=='OUTRAGE'"]
+
+- name: "C16 Discharge status"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["DISCHARGE"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pl.status==0 and pr.status==64 and el.status==64 and er.status==64"]
+
+- name: "C17 Paralyzed spread"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["EARTHQUAKE"],"hp":100,"status_byte":64}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["el.hp==el.maxhp and er.hp==er.maxhp"]
+
+- name: "C18 Contact"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["TACKLE"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"IRON_BARBS","moves":["SPLASH"]}
+  target_script: ["er"]
+  assert: ["pl.hp<pl.maxhp and pr.hp==pr.maxhp"]
+
+- name: "C19 Leftovers"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"item":"LEFTOVERS","hp":50}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"item":"LEFTOVERS","hp":50}
+  assert: ["pr.hp>pr.maxhp//2 and er.hp>er.maxhp//2"]
+
+- name: "C20 Berries"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"item":"BERRY","hp":25}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"item":"BERRY","hp":25}
+  assert: ["pr.hp>pr.maxhp//4 and er.hp>er.maxhp//4"]
+
+- name: "C21 Trick Room"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["TRICK_ROOM"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["wram('wTrickRoomTimer')==4"]
+
+- name: "C22 Screens"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["REFLECT"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SAFEGUARD"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["wram('wPlayerReflectCount')==4 and wram('wPlayerSafeguardCount')==4"]
+
+- name: "C23 Perish song"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["PERISH_SONG"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pl._byte(65)==pr._byte(65)==el._byte(65)==er._byte(65)>0"]
+
+- name: "C24 Spikes"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPIKES","SPLASH"]}
+  player2: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH","ROAR"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy3: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  turns: 2
+  move_script: [1,2]
+  move_script2: [1,2]
+  target_script2: ["el","er"]
+  assert: ["er.hp<er.maxhp and el.hp==el.maxhp"]
+
+- name: "C25 Uturn regen"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"REGENERATOR","moves":["U_TURN"],"hp":50}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pl.party_index==2 and wram('wPartyMon1HP',1)>87"]
+
+- name: "C26 Baton boost"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SWORDS_DANCE","BATON_PASS"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  turns: 2
+  move_script: [1,2]
+  assert: ["pl.party_index==2 and pl.stat_levels[0]==2"]
+
+- name: "C27 Enemy Uturn"
+  rng: "forced_high"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SCYTHER","level":50,"ability":"NO_ABILITY","moves":["U_TURN"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["el.party_index==2"]
+
+- name: "C28 Enemy Whirlwind"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["WHIRLWIND"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["sorted([pl.party_index,pr.party_index])[-1]==2"]
+
+- name: "C29 Run trainer"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  move_script: ["run"]
+  assert: ["pl.active and not wram('wBattleEnded')"]
+
+- name: "C30 Haze"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SWORDS_DANCE"]}
+  player2: {"species":"SHUCKLE","level":50,"ability":"NO_ABILITY","moves":["HAZE"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SWORDS_DANCE"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SWORDS_DANCE"]}
+  assert: ["pl.stat_levels[0]==0 and er.stat_levels[0]==0"]
+
+- name: "C31 AI safe"
+  rng: "forced_high"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"GOLEM","level":50,"ability":"NO_ABILITY","moves":["EARTHQUAKE","ROCK_SLIDE"]}
+  enemy2: {"species":"PIKACHU","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["er.hp==er.maxhp"]
+
+- name: "C32 Enemy self KO"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"ELECTRODE","level":30,"ability":"NO_ABILITY","moves":["EXPLOSION"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["not el.active and er.hp<er.maxhp and pl.hp<pl.maxhp and pr.hp<pr.maxhp"]
+
+- name: "C33 First target immune"
+  rng: "forced_low"
+  player: {"species":"GOLEM","level":50,"ability":"NO_ABILITY","moves":["EARTHQUAKE"]}
+  player2: {"species":"PIDGEOT","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"PIDGEOT","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["el.hp==el.maxhp and er.hp<er.maxhp"]
+
+- name: "C34 Storm Drain"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["WATER_GUN"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"CRADILY","level":50,"ability":"STORM_DRAIN","moves":["SPLASH"]}
+  assert: ["el.hp==el.maxhp and er.stat_levels[3]==1"]
+
+- name: "C35 Trapped ghost"
+  rng: "forced_low"
+  player: {"species":"GENGAR","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"WOBBUFFET","level":50,"ability":"SHADOW_TAG","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  move_script: ["switch:3"]
+  assert: ["pl.party_index==2"]
+
+- name: "C36 Wrap control"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["WRAP"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  target_script: ["el"]
+  assert: ["el._byte(108)>0"]
+
+- name: "C37 Fly immune"
+  rng: "forced_low"
+  player: {"species":"PIDGEOT","level":50,"ability":"NO_ABILITY","moves":["FLY"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["TACKLE"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["TACKLE"]}
+  assert: ["pl.hp==pl.maxhp"]
+
+- name: "C38 Dig immune"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["DIG"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["TACKLE"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["TACKLE"]}
+  assert: ["pl.hp==pl.maxhp"]
+
+- name: "C39 Pryce control"
+  rng: "forced_low"
+  player: {"species":"MEW","level":100,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"MEW","level":100,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"CATERPIE","level":5,"ability":"NO_ABILITY","moves":["SPLASH"],"hp":10}
+  enemy2: {"species":"WEEDLE","level":5,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy_class: "PRYCE"
+  assert: ["wram('wEnemyTrainerItem1')==0"]
+
+- name: "C40 Protect twice"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["PROTECT"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["TACKLE"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["TACKLE"]}
+  assert: ["pl.hp==pl.maxhp"]
+
+- name: "C41 Struggle"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["STRUGGLE"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["el.hp<el.maxhp or er.hp<er.maxhp"]
+
+- name: "C42 Last no reserve pivot"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["U_TURN"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pl.party_index==0 and el.hp<el.maxhp"]
+
+- name: "C43 Right Wish heals incoming Pokemon"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"hp":50}
+  player2: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["WISH","SPLASH"],"hp":50}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"hp":50}
+  turns: 2
+  move_script2: [1,"switch:3"]
+  assert: ["pr.hp>pr.maxhp//2 and pl.hp<=pl.maxhp//2"]
+
+- name: "C44 Giga drain off-pair"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["GIGA_DRAIN"],"hp":50}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  target_script: ["er"]
+  assert: ["pl.hp>pl.maxhp//2 and er.hp<er.maxhp"]
+
+- name: "C45 Spread PP"
+  rng: "forced_low"
+  player: {"species":"GOLEM","level":50,"ability":"NO_ABILITY","moves":["EARTHQUAKE"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pl._byte(8)==9"]
+
+- name: "C46 Player phazed"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"DRAGONITE","level":30,"ability":"NO_ABILITY","moves":["DRAGON_TAIL"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pl.party_index==2 or pr.party_index==2"]
+
+- name: "C47 Player all faints"
+  rng: "forced_low"
+  player: {"species":"CATERPIE","level":5,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"WEEDLE","level":5,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"GOLEM","level":90,"ability":"NO_ABILITY","moves":["EARTHQUAKE"]}
+  enemy2: {"species":"PIDGEOT","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  expect_end: true
+  assert: ["not pl.active and not pr.active","wram('wDebugState')==5"]
+
+- name: "C48 Player Switch Natural Cure"
+  rng: "forced_low"
+  player: {"species":"BLISSEY","level":50,"ability":"NATURAL_CURE","moves":["SPLASH"],"hp":100,"status_byte":64}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  move_script: ["switch:3"]
+  assert: ["pl.party_index==2 and wram('wPartyMon1Status')==0"]
+
+- name: "C49 Sandstorm tick"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SANDSTORM"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["wram('wWeatherCount')==4 and er.hp<er.maxhp and pl.hp<pl.maxhp"]
+
+- name: "C50 Friendly switch after KO"
+  rng: "forced_low"
+  player: {"species":"GOLEM","level":50,"ability":"NO_ABILITY","moves":["EARTHQUAKE"]}
+  player2: {"species":"CATERPIE","level":5,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["pr.party_index==2 and pr.hp==pr.maxhp"]
+
+- name: "C51 Right baton substitute"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SUBSTITUTE","BATON_PASS"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  turns: 2
+  move_script2: [1,2]
+  assert: ["pr.party_index==2 and pr._byte(90)>0"]
+
+- name: "C52 Enemy switching move no reserve"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SCYTHER","level":50,"ability":"NO_ABILITY","moves":["U_TURN"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["el.party_index==0 and (pl.hp<pl.maxhp or pr.hp<pr.maxhp)"]
+
+- name: "C53 Double faint order with one replacement"
+  rng: "forced_low"
+  player: {"species":"GOLEM","level":90,"ability":"NO_ABILITY","moves":["EARTHQUAKE"]}
+  player2: {"species":"PIDGEOT","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"CATERPIE","level":5,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"WEEDLE","level":5,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["el.active and el.party_index==2 and not er.active"]
+
+- name: "C54 Pryce potion with low-level partner team"
+  rng: "forced_low"
+  player: {"species":"MEW","level":100,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"MEW","level":100,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"hp":10}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy_class: "PRYCE"
+  tag: ["YOUNGSTER",2]
+  assert: ["wram('wEnemyTrainerItem1')==0"]
+
+- name: "C55 Double immovable"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["PROTECT"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["PROTECT"]}
+  enemy: {"species":"GOLEM","level":50,"ability":"NO_ABILITY","moves":["EARTHQUAKE"]}
+  enemy2: {"species":"GOLEM","level":50,"ability":"NO_ABILITY","moves":["EARTHQUAKE"]}
+  assert: ["pl.hp==pl.maxhp and pr.hp==pr.maxhp"]
+
+- name: "C56 Enemy pivot target"
+  rng: "forced_high"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["VOLT_SWITCH"]}
+  enemy3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["er.party_index==2"]
+
+- name: "C57 Poison"
+  rng: "forced_low"
+  player: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"hp":100,"status_byte":8}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"],"hp":100,"status_byte":8}
+  assert: ["er.hp<er.maxhp and pr.hp<pr.maxhp and el.hp==el.maxhp and pl.hp==pl.maxhp"]
+
+- name: "C58 Ineligible phaze"
+  rng: "forced_low"
+  player: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["ROAR"]}
+  player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  assert: ["el.party_index==0 and er.party_index==1"]

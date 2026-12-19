@@ -164,6 +164,7 @@ SPRITE_FOSSIL EQU SPRITE_PAPER ; reuse the otherwise-unused paper sprite slot
 	const SPRITE_SHUCKLE_SIGN ; Goldenrod's neon Shuckle (SHUCKS bar)
 	const SPRITE_DUELIST
 	const SPRITE_PSYCHIC_F ; Saffron Gym's female psychics
+	const SPRITE_SCHOOL_BOY ; School Boy trainers (and the boy of each School Kids pair)
 
 ; SpriteMons indexes (see data/sprites/sprite_mons.asm)
 ; (shifted up to make room for new NPC sprites; hex comments below are stale)
@@ -185,7 +186,7 @@ SPRITE_POKEMON EQU const_value
 	const SPRITE_PIKACHU ; 8e
 	const SPRITE_CLEFAIRY ; 8f
 	const SPRITE_CHARMANDER ; 90
-	const SPRITE_JYNX ; 91
+; SPRITE_JYNX was never placed on a map; its slot went to SPRITE_SCHOOL_BOY.
 	const SPRITE_STARMIE ; 92
 	const SPRITE_BULBASAUR ; 93
 	const SPRITE_JIGGLYPUFF ; 94

@@ -7,14 +7,15 @@ DrawBattleWeatherIndicator::
 ; battle menus. Show effective weather; Cloud Nine keeps the underlying
 ; weather/timer, but suppresses its effects and therefore hides its icon.
 ; Uses OBJ tiles 0-3 and OAM entries 0-3 until the menu closes.
-	call ClearBattleWeatherIndicatorOAM
+	; A redraw replaces all four sprites. Keep them visible while
+	; Request2bpp waits for VBlank, especially when scrolling moves.
 	ld a, [wBattleWeather]
 	bit WEATHER_SUPPRESSED_F, a
-	jp nz, CommitBattleWeatherIndicator
+	jp nz, ClearBattleWeatherIndicator
 	and WEATHER_TYPE_MASK
 	dec a
 	cp WEATHER_HAIL
-	jp nc, CommitBattleWeatherIndicator ; no weather, or an end-message value
+	jp nc, ClearBattleWeatherIndicator ; no weather, or an end-message value
 	ld hl, .Images
 	ld bc, 3
 	call AddNTimes

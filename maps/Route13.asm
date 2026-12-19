@@ -11,7 +11,7 @@ Route13_MapScripts:
 	db 0 ; callbacks
 
 TrainerPokefanfMildred:
-	trainer POKEFANF, MILDRED, EVENT_BEAT_POKEFANF_MILDRED, PokefanfMildredSeenText, PokefanfMildredBeatenText, 0, .Script
+	trainer POKEFANS, MILDREDANDJOSHUA, EVENT_BEAT_POKEFANF_MILDRED, PokefanfMildredSeenText, PokefanfMildredBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -22,7 +22,7 @@ TrainerPokefanfMildred:
 	end
 
 TrainerPokefanmJoshua:
-	trainer POKEFANM, JOSHUA, EVENT_BEAT_POKEFANM_JOSHUA, PokefanmJoshuaSeenText, PokefanmJoshuaBeatenText, 0, .Script
+	trainer POKEFANS, MILDREDANDJOSHUA, EVENT_BEAT_POKEFANF_MILDRED, PokefanmJoshuaSeenText, PokefanmJoshuaBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -212,4 +212,4 @@ Route13_MapEvents:
 	object_event 43,  6, SPRITE_BIRD_KEEPER_NEW, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperBret, -1
 	object_event 32,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmJoshua, -1
 	object_event 14, 10, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerBattleGirlRei, -1
-	object_event 25,  6, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanfMildred, -1
+	object_event 33,  8, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanfMildred, -1

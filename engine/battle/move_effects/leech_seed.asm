@@ -26,6 +26,7 @@ BattleCommand_LeechSeed:
 	bit SUBSTATUS_LEECH_SEED, [hl]
 	jr nz, .evaded
 	set SUBSTATUS_LEECH_SEED, [hl]
+	farcall DB_NoteSeedSrc ; doubles: the seeder's position heals
 	call AnimateCurrentMove
 	ld hl, WasSeededText
 	jp StdBattleTextbox

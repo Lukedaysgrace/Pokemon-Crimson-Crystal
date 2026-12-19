@@ -107,7 +107,7 @@ TrainerAromaLadyLavender:
 	end
 
 TrainerSchoolGirlHope:
-	trainer SCHOOL_GIRL, HOPE, EVENT_BEAT_SCHOOL_GIRL_HOPE, SchoolGirlHopeSeenText, SchoolGirlHopeBeatenText, 0, .Script
+	trainer SCHOOL_KIDS, SHANEANDHOPE, EVENT_BEAT_SCHOOL_GIRL_HOPE, SchoolGirlHopeSeenText, SchoolGirlHopeBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -117,13 +117,13 @@ TrainerSchoolGirlHope:
 	closetext
 	end
 
-TrainerSchoolGirlSharon:
-	trainer SCHOOL_GIRL, SHARON, EVENT_BEAT_SCHOOL_GIRL_SHARON, SchoolGirlSharonSeenText, SchoolGirlSharonBeatenText, 0, .Script
+TrainerSchoolboyShane:
+	trainer SCHOOL_KIDS, SHANEANDHOPE, EVENT_BEAT_SCHOOL_GIRL_HOPE, SchoolboyShaneSeenText, SchoolboyShaneBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext SchoolGirlSharonAfterBattleText
+	writetext SchoolboyShaneAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -200,7 +200,7 @@ SchoolGirlHopeAfterBattleText:
 	para "That's my theory!"
 	done
 
-SchoolGirlSharonSeenText:
+SchoolboyShaneSeenText:
 	text "My sketchbook is"
 	line "full of #MON."
 
@@ -208,12 +208,12 @@ SchoolGirlSharonSeenText:
 	line "a masterpiece!"
 	done
 
-SchoolGirlSharonBeatenText:
+SchoolboyShaneBeatenText:
 	text "You colored"
 	line "outside my lines…"
 	done
 
-SchoolGirlSharonAfterBattleText:
+SchoolboyShaneAfterBattleText:
 	text "SMEARGLE painted a"
 	line "mustache on my"
 	cont "portrait of"
@@ -282,7 +282,7 @@ Route4_MapEvents:
 	db 7 ; object events
 	object_event 17, 14, SPRITE_AROMA_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerAromaLadyLavender, -1
 	object_event  9,  8, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolGirlHope, -1
-	object_event 21,  6, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolGirlSharon, -1
+	object_event  9,  7, SPRITE_SCHOOL_BOY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolboyShane, -1
 	object_event 26,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route4HPUp, EVENT_ROUTE_4_HP_UP
 	object_event 14,  6, SPRITE_COSPLAYER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCosplayerPearl, -1
 	object_event 22, 10, SPRITE_COSPLAYER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCosplayerPixie, -1

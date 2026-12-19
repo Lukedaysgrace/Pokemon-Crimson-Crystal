@@ -54,6 +54,7 @@ TrainerStatExpMatchingPolicy:
 ; Cooltrainers, Duelists, and Eusine
 	db COOLTRAINERM, 65
 	db COOLTRAINERF, 65
+	db ACE_DUO, 65
 	db DUELIST, 65
 	db MYSTICALMAN, 65
 

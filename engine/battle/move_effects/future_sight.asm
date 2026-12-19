@@ -40,6 +40,13 @@ BattleCommand_FutureSight:
 	call GetBattleVarAddr
 	ld [hl], b
 .AlreadyChargingFutureSight:
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles
+	farcall DB_ScheduleFutureSight
+	jr c, .failed
+	jr .announce
+.singles
 	ld hl, wPlayerFutureSightCount
 	ldh a, [hBattleTurn]
 	and a
@@ -51,11 +58,15 @@ BattleCommand_FutureSight:
 	jr nz, .failed
 	ld a, 4
 	ld [hl], a
+.announce
 	call BattleCommand_LowerSub
 	call BattleCommand_MoveDelay
 	ld hl, ForesawAttackText
 	call StdBattleTextbox
 	call BattleCommand_RaiseSub
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .clear_damage
 	ld de, wPlayerFutureSightDamage
 	ldh a, [hBattleTurn]
 	and a
@@ -63,14 +74,13 @@ BattleCommand_FutureSight:
 	ld de, wEnemyFutureSightDamage
 .StoreDamage:
 	ld hl, wCurDamage
-	ld a, [hl]
+	ld a, [hli]
 	ld [de], a
-	ld [hl], 0
-	inc hl
 	inc de
 	ld a, [hl]
 	ld [de], a
-	ld [hl], 0
+.clear_damage
+	call ResetDamage
 	jp EndMoveEffect
 
 .failed

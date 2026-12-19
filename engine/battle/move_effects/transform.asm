@@ -47,6 +47,11 @@ BattleCommand_Transform::
 .mimic_anims
 	call BattleCommand_MoveDelay
 	call BattleCommand_RaiseSubNoAnim
+	; No animation means no UpdateActorPic cue to refresh the slot.
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .after_anim
+	farcall ReloadBattleAnimColors
 .after_anim
 	xor a
 	ld [wNumHits], a

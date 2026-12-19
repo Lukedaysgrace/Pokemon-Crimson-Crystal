@@ -106,13 +106,13 @@ GoldenrodGymActivateRockets:
 .RadioTowerRockets:
 	jumpstd radiotowerrockets
 
-TrainerLassCarrie:
-	trainer LASS, CARRIE, EVENT_BEAT_LASS_CARRIE, LassCarrieSeenText, LassCarrieBeatenText, 0, .Script
+TrainerPicnickerCarrie:
+	trainer PICNIC_PALS, BRIDGETANDCARRIE, EVENT_BEAT_LASS_BRIDGET, PicnickerCarrieSeenText, PicnickerCarrieBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext LassCarrieAfterBattleText
+	writetext PicnickerCarrieAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -131,7 +131,7 @@ WhitneyCriesScript:
 	end
 
 TrainerLassBridget:
-	trainer LASS, BRIDGET, EVENT_BEAT_LASS_BRIDGET, LassBridgetSeenText, LassBridgetBeatenText, 0, .Script
+	trainer PICNIC_PALS, BRIDGETANDCARRIE, EVENT_BEAT_LASS_BRIDGET, LassBridgetSeenText, LassBridgetBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -280,7 +280,7 @@ WhitneyGoodCryText:
 	line "again! Bye-bye!"
 	done
 
-LassCarrieSeenText:
+PicnickerCarrieSeenText:
 	text "Don't let my"
 	line "#MON's cute"
 
@@ -288,12 +288,12 @@ LassCarrieSeenText:
 	line "They can whip you!"
 	done
 
-LassCarrieBeatenText:
+PicnickerCarrieBeatenText:
 	text "Darn… I thought"
 	line "you were weak…"
 	done
 
-LassCarrieAfterBattleText:
+PicnickerCarrieAfterBattleText:
 	text "Do my #MON"
 	line "think I'm cute?"
 	done
@@ -432,7 +432,7 @@ GoldenrodGym_MapEvents:
 
 	db 6 ; object events
 	object_event  8,  3, SPRITE_WHITNEY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGymWhitneyScript, -1
-	object_event  9, 13, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerLassCarrie, -1
+	object_event  9,  7, SPRITE_PICNICKER_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerPicnickerCarrie, -1
 	object_event  9,  6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerLassBridget, -1
 	object_event  0,  2, SPRITE_BUENA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBeautyVictoria, -1
 	object_event 19,  5, SPRITE_BUENA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBeautySamantha, -1

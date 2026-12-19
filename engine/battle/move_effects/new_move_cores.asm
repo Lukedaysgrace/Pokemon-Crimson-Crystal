@@ -473,18 +473,26 @@ BattleKnockOff_Core:
 	jr c, .mail
 	xor a
 	ld [hl], a
-	; Remove it from the target's party struct too
+	; Remove it from the target's party struct too. A player mon's item is
+	; only knocked off for this battle (Incinerate really destroys its
+	; Berry): remember it for ExitBattle. (Double battles: an ally target is
+	; a player mon in the enemy area.)
 	ldh a, [hBattleTurn]
-	and a
-	jr z, .target_is_enemy
-	; The player's item is only knocked off for this battle (Incinerate
-	; really destroys its Berry). Remember it for ExitBattle.
+	xor 1 ; the target's area
+	push af
+	farcall_a DB_AreaHoldsPlayerMon
+	jr z, .not_players
+	pop af
+	push af
 	call RecordKnockedOffItem
+.not_players
+	pop af
+	and a
 	ld a, MON_ITEM
+	jr nz, .target_enemy_area
 	call BattlePartyAttr
 	jr .remove
-.target_is_enemy
-	ld a, MON_ITEM
+.target_enemy_area
 	call OTPartyAttr
 .remove
 	xor a
@@ -514,19 +522,33 @@ BattleKnockOff_Core:
 	ret
 
 RecordKnockedOffItem:
-; Turn = the enemy using Knock Off. Store the active player mon's party
+; a = the target's working area, which holds a player mon. Store its party
 ; item in its wPlayerKnockedOffItems slot before the caller clears it.
+	ld c, a
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_INCINERATE
 	ret z
+	ld a, c
+	and a
 	ld a, [wCurBattleMon]
+	jr z, .got_index
+	ld a, [wCurOTMon]
+.got_index
 	cp PARTY_LENGTH
 	ret nc
+	push af
+	ld a, c
+	and a
 	ld a, MON_ITEM
+	jr nz, .enemy_area
 	call BattlePartyAttr
+	jr .got_item
+.enemy_area
+	call OTPartyAttr
+.got_item
 	ld b, [hl]
-	ld a, [wCurBattleMon]
+	pop af
 	ld e, a
 	ld d, 0
 	ld hl, wPlayerKnockedOffItems
@@ -1044,10 +1066,14 @@ ToxicSpikesPoison:
 	cp STEEL
 	ret z
 
-	; Poison-preventing abilities protect their owner.
+	; Boots or Immunity already protect the entrant. Check its partner too.
 	ld a, c
 	cp IMMUNITY
 	ret z
+	push hl
+	farcall GetUserPoisonGuard_b
+	pop hl
+	ld a, b
 	cp PASTEL_VEIL
 	ret z
 	cp LEAF_GUARD
@@ -1267,6 +1293,9 @@ TryMagicBounceCommand_Core::
 	xor a
 	ld [wAttackMissed], a
 	farcall DoMove
+	; A reflected spread move also targets the attacker's partner.
+	; Keep the anti-rebounce guard and the reflector's move in place.
+	farcall DB_ReflectToPartner
 	ld hl, wDisguiseBusted + 1
 	res 6, [hl]
 	pop af
@@ -1677,7 +1706,7 @@ SpiderWebEntry:
 	ret z
 	; This is field poison: no Corrosion, Mold Breaker, Safeguard,
 	; Substitute, Shield Dust or Synchronize. Gas still suppresses immunity.
-	farcall GetTrueUserAbility_b
+	farcall GetUserPoisonGuard_b
 	ld a, b
 	cp IMMUNITY
 	ret z

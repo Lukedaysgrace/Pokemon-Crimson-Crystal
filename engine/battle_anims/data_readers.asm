@@ -3,6 +3,7 @@
 
 BattleAnimOAMUpdate:
 	call InitBattleAnimBuffer
+	farcall DB_AnimObjOffset ; doubles: move it onto the doubles pic spots
 	farcall GetBattleAnimFrame
 	ld a, h
 	cp HIGH(OAMDOWAIT_COMMAND)

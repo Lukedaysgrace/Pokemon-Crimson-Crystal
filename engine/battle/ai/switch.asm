@@ -1122,6 +1122,18 @@ GetEnemyMoveTypeIfDamaging:
 	pop bc
 	ret
 
+AIPickReplacementByMatchup::
+; Double battles, any trainer: the type-matchup tiers of AIPickPostKOSwitchIn
+; (without the elite bench scoring). Same result convention.
+	xor a
+	ld [wEnemySwitchMonIndex], a
+	ld hl, wBattleMonHP
+	ld a, [hli]
+	or [hl]
+	ret z
+	call SetEnemyTurn
+	jr AIPickPostKOSwitchIn.tiers
+
 AIPickPostKOSwitchIn::
 ; Choose the replacement after the enemy's mon faints (farcalled from
 ; EnemyPartyMonEntrance in Battle Core). Elite trainers pick the best
@@ -1147,6 +1159,7 @@ AIPickPostKOSwitchIn::
 ; attacks, its typing, speed and HP (see AIEliteBenchScore)
 	call AIElitePickBestBench
 	jr c, .store
+.tiers
 ; fallback: the type-matchup tiers
 ; ideal: healthy, resists the player, and carries a super-effective move
 	call CheckAbleToSwitch.FindGoodCandidate

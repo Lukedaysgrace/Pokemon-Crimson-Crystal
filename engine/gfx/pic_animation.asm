@@ -262,8 +262,15 @@ PokeAnim_DeinitFrames:
 	ldh [rSVBK], a
 	call PokeAnim_PlaceGraphic
 	farcall HDMATransferTileMapToWRAMBank3
+	; Double battles play a foe's animation from a static copy and its frames
+	; in VRAM bank 1; bank 0's $00-$30 is another Pokemon's pic. Stay on the
+	; copy - DB_GfxSendOut puts the pic's own slot back afterwards.
+	ld a, [wDBScreenActive]
+	and a
+	jr nz, .keep_bank
 	call PokeAnim_SetVBank0
 	farcall HDMATransferAttrMapToWRAMBank3
+.keep_bank
 	pop af
 	ldh [rSVBK], a
 	ret

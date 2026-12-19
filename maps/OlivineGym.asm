@@ -135,7 +135,7 @@ OlivineGymGuyScript:
 	end
 
 TrainerLassDanielle:
-	trainer LASS, DANIELLE, EVENT_BEAT_LASS_DANIELLE, LassDanielleSeenText, LassDanielleBeatenText, 0, .Script
+	trainer PICNIC_PALS, DANIANDKAT, EVENT_BEAT_LASS_DANIELLE, LassDanielleSeenText, LassDanielleBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -145,13 +145,13 @@ TrainerLassDanielle:
 	closetext
 	end
 
-TrainerLassKathryn:
-	trainer LASS, KATHRYN, EVENT_BEAT_LASS_KATHRYN, LassKathrynSeenText, LassKathrynBeatenText, 0, .Script
+TrainerPicnickerKathryn:
+	trainer PICNIC_PALS, DANIANDKAT, EVENT_BEAT_LASS_DANIELLE, PicnickerKathrynSeenText, PicnickerKathrynBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext LassKathrynAfterBattleText
+	writetext PicnickerKathrynAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -329,7 +329,7 @@ LassDanielleAfterBattleText:
 	cont "JASMINE!"
 	done
 
-LassKathrynSeenText:
+PicnickerKathrynSeenText:
 	text "I've been polish-"
 	line "ing my steel-types"
 	cont "just for today!"
@@ -338,12 +338,12 @@ LassKathrynSeenText:
 	line "so easily!"
 	done
 
-LassKathrynBeatenText:
+PicnickerKathrynBeatenText:
 	text "My MAGNETON stuck"
 	line "to the wall again!"
 	done
 
-LassKathrynAfterBattleText:
+PicnickerKathrynAfterBattleText:
 	text "JASMINE is waiting"
 	line "at the back of"
 	cont "the GYM."
@@ -390,6 +390,6 @@ OlivineGym_MapEvents:
 	db 5 ; object events
 	object_event  5,  3, SPRITE_JASMINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineGymJasmineScript, EVENT_OLIVINE_GYM_JASMINE
 	object_event  7, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineGymGuyScript, -1
-	object_event  6,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerLassDanielle, EVENT_OLIVINE_GYM_LASS_DANIELLE
-	object_event  3, 11, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerLassKathryn, EVENT_OLIVINE_GYM_LASS_KATHRYN
+	object_event  6,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerLassDanielle, EVENT_OLIVINE_GYM_LASS_DANIELLE
+	object_event  6, 10, SPRITE_PICNICKER_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerPicnickerKathryn, EVENT_OLIVINE_GYM_LASS_KATHRYN
 	object_event  3,  7, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerLassElise, EVENT_OLIVINE_GYM_LASS_ELISE

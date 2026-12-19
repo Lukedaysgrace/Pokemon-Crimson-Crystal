@@ -111,3 +111,7 @@ BTTrainerClassGenders:
 	db FEMALE ; DUELIST
 	db MALE ; ENGINEER
 	db FEMALE ; PSYCHIC_F
+	db MALE ; ACE_DUO (mixed)
+	db MALE ; POKEFANS (mixed)
+	db MALE ; SCHOOL_KIDS (mixed)
+	db FEMALE ; PICNIC_PALS

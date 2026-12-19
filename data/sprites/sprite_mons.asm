@@ -15,7 +15,6 @@ SpriteMons:
 	dw PIKACHU
 	dw CLEFAIRY
 	dw CHARMANDER
-	dw JYNX
 	dw STARMIE
 	dw BULBASAUR
 	dw JIGGLYPUFF

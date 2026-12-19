@@ -1,4 +1,6 @@
 CommitTilemapAndAttrmap::
+	; double battles: move a fresh battle text box's top edge to row 13
+	farcall DB_TextboxFixup
 StatsScreen_CommitPage::
 ; Summary pages and overworld text commit palettes, both maps and OAM together.
 ; The ordinary queued HDMA path consumes a separate VBlank for each map and

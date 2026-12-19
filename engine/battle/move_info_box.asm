@@ -47,6 +47,13 @@ BattleMoveInfoStats::
 
 ; Category icon (2 tiles, 2bpp) and type colorbox (4 tiles, 1bpp)
 	farcall LoadBattleCategoryAndTypePals
+	; In doubles the two icon rows alternate between banks at $79-$7e.
+	ld a, [wDBMoveInfoPal]
+	and VRAM_BANK_1
+	rrca
+	rrca
+	rrca
+	ldh [rVBK], a
 	ld a, [wStringBuffer2]
 	ld hl, CategoryIconGFX
 	ld bc, 2 tiles
@@ -65,6 +72,8 @@ BattleMoveInfoStats::
 	ld hl, vTiles2 tile $7b
 	lb bc, BANK(TypeIconGFX), 4
 	call Get1bpp_2
+	xor a
+	ldh [rVBK], a
 	hlcoord 1, 9
 	ld b, 6
 	ld a, $79
@@ -78,12 +87,19 @@ BattleMoveInfoStats::
 ; reset the box's attributes to the text palette (and battle attr copies can
 ; do the same), so fix up both the wram attrmap and VRAM directly.
 	hlcoord 1, 9, wAttrMap
-	ld a, PAL_BATTLE_BG_TYPE_CAT
+	ld a, [wDBMoveInfoPal]
 	ld b, 6
 .attr_wram_loop
 	ld [hli], a
 	dec b
 	jr nz, .attr_wram_loop
+	; double battles: the box is reshaped and sent to the screen whole
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .attr_vram
+	farcall DB_MoveInfoBoxTighten
+	jr .weather
+.attr_vram
 	ld a, $1
 	ldh [rVBK], a
 	ld hl, vBGMap0 + 9 * BG_MAP_WIDTH + 1
@@ -96,13 +112,14 @@ BattleMoveInfoStats::
 	ldh a, [c]
 	and b
 	jr nz, .attr_vram_wait
-	ld a, PAL_BATTLE_BG_TYPE_CAT
+	ld a, [wDBMoveInfoPal]
 	ld [hli], a
 	ei
 	dec e
 	jr nz, .attr_vram_loop
 	xor a
 	ldh [rVBK], a
+.weather
 	farcall DrawBattleWeatherIndicator
 	ret
 
