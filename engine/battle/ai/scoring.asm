@@ -1767,6 +1767,7 @@ AI_Smart_PriorityHit:
 	ld a, 1
 	ld [wAIDamagePrediction], a
 	callfar BattleCommand_Stab
+	callfar ApplyDefensiveScreen_Core
 	xor a
 	ld [wAIDamagePrediction], a
 	pop hl
@@ -3253,12 +3254,14 @@ AIDamageCalc:
 	callfar BattleCommand_DamageCalc
 	callfar BattleCommand_Stab
 	callfar AIPredictVariableMoveDamage_Core
-	jr .done
+	jr .screen
 .reversal
 	; Flail/Reversal's live command derives HP-scaled power and then runs
 	; the ordinary stat loader and formula. It restores the table placeholder.
 	callfar BattleCommand_ConstantDamage
 	callfar BattleCommand_Stab
+.screen
+	callfar ApplyDefensiveScreen_Core
 .done
 	xor a
 	ld [wAIDamagePrediction], a

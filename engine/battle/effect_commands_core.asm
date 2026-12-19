@@ -633,11 +633,17 @@ BattleGlaiveRush_Core:
 	ld [hl], 1
 	ret
 
-GlaiveRushIncomingDouble_Core:
-; Double the computed damage if the DEFENDER is in Glaive Rush recoil.
+ApplyBaseDamageModifiers_Core:
 	ld a, [wIsConfusionDamage]
 	and a
 	ret nz
+	; Spread rounding precedes weather, critical hits, STAB and type.
+	ld a, [wDBSpread]
+	cp DB_SPREAD_NORMAL ; split darts are individual full-power hits
+	jr nz, .glaive_rush
+	farcall DB_ApplySpreadReduction
+.glaive_rush
+	; Double the computed damage if the defender is in Glaive Rush recoil.
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .player_attacking
@@ -1053,7 +1059,7 @@ BattleSuckerPunch_CheckCore:
 BattleBrickBreak_Core:
 ; Shatter Reflect and Light Screen on the target's side once the move is
 ; known to connect. (The damage itself already ignored them: see
-; CheckDefScreenPierced.) If the target is immune to the move (e.g. a
+; ApplyDefensiveScreen_Core.) If the target is immune to the move (e.g. a
 ; Ghost type against this Fighting move), protected, out of reach or
 ; simply dodged it, the screens are spared.
 	ld a, [wAttackMissed]
@@ -2475,21 +2481,12 @@ CheckMoveExceptionList:
 
 INCLUDE "data/moves/metronome_exception_moves.asm"
 
-CheckDefScreenPierced:
-; a = screens mask. z = the screen has no effect: either it isn't up, or
-; the attacker's Infiltrator ignores it. Preserves de, hl; preserves bc.
-	push af
+ApplyDefensiveScreen_Core::
+; Screens modify rolled damage, independently of which defensive stat
+; the move used. Psyshock, for example, is still special.
 	ld a, [wCriticalHit]
 	and a
-	jr z, .not_critical
-	pop af
-	xor a ; modern critical hits ignore both defensive screens
-	ret
-.not_critical
-	pop af
-	push hl
-	push bc
-	ld b, a
+	ret nz
 	ld hl, wEnemyScreens
 	ldh a, [hBattleTurn]
 	and a
@@ -2497,19 +2494,67 @@ CheckDefScreenPierced:
 	ld hl, wPlayerScreens
 .got_side
 	ld a, [hl]
+	and 1 << SCREENS_LIGHT_SCREEN | 1 << SCREENS_REFLECT
+	ret z
+	push af
+	farcall GetMoveCategory_b
+	ld a, b
+	cp CATEGORIZE_SPECIAL
+	ld b, 1 << SCREENS_LIGHT_SCREEN
+	jr z, .category
+	ld b, 1 << SCREENS_REFLECT
+.category
+	pop af
 	and b
-	jr z, .done
-	; Brick Break breaks the screens (after checkhit) and ignores them here
+	ret z
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_BRICK_BREAK
-	jr z, .done
+	ret z
 	farcall GetTrueUserAbility_b
 	ld a, b
-	sub INFILTRATOR ; z when the attacker infiltrates the screen
-.done
-	pop bc
-	pop hl
+	cp INFILTRATOR
+	ret z
+	ld hl, wCurDamage
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+	and a
+	jr nz, .reduce
+	ld a, e
+	cp 2
+	ret c ; preserve zero and minimum damage
+.reduce
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .doubles
+	ld h, d
+	ld l, e
+	srl h
+	rr l
+	jr .store
+.doubles
+	; Gen 9 rounds 2732/4096 to nearest, ties down. Compute
+	; (683 * damage + 511) >> 10 one multiplier bit at a time.
+	; Shift the carry out of each addition into the high bit.
+	ld hl, 511
+	ld bc, 683
+.bit
+	srl b
+	rr c
+	jr nc, .shift
+	add hl, de
+.shift
+	rr h
+	rr l
+	ld a, b
+	or c
+	jr nz, .bit
+.store
+	ld a, h
+	ld [wCurDamage], a
+	ld a, l
+	ld [wCurDamage + 1], a
 	ret
 
 UnawareStats_Player:
@@ -2518,7 +2563,7 @@ UnawareStats_Player:
 ; - the defender's Unaware ignores the attacker's stat stages: swap hl to
 ;   the unmodified stat.
 ; - the attacker's Unaware ignores the defender's stat stages: reload bc
-;   from the unmodified defense (re-applying any screen).
+;   from the unmodified defense.
 	push de
 	push bc
 	push hl
@@ -2585,8 +2630,7 @@ UnawareStats_Player:
 	ld b, a
 	ld c, [hl]
 	pop hl
-	ld a, 1 << SCREENS_REFLECT
-	jr .rescreen
+	ret
 .special
 	push hl
 	ld hl, wEnemySpDef
@@ -2594,12 +2638,6 @@ UnawareStats_Player:
 	ld b, a
 	ld c, [hl]
 	pop hl
-	ld a, 1 << SCREENS_LIGHT_SCREEN
-.rescreen
-	call CheckDefScreenPierced
-	ret z
-	sla c
-	rl b
 	ret
 
 UnawareStats_Enemy:
@@ -2668,8 +2706,7 @@ UnawareStats_Enemy:
 	ld b, a
 	ld c, [hl]
 	pop hl
-	ld a, 1 << SCREENS_REFLECT
-	jr .rescreen
+	ret
 .special
 	push hl
 	ld hl, wPlayerSpDef
@@ -2677,12 +2714,6 @@ UnawareStats_Enemy:
 	ld b, a
 	ld c, [hl]
 	pop hl
-	ld a, 1 << SCREENS_LIGHT_SCREEN
-.rescreen
-	call CheckDefScreenPierced
-	ret z
-	sla c
-	rl b
 	ret
 
 UnawareSwapScan:
@@ -2780,8 +2811,6 @@ PlayerAttackDamage_Core:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
-	ld a, 1 << SCREENS_LIGHT_SCREEN
-	call .screen
 	jr .special_offense
 .psystrike
 	call .physical_defense
@@ -2819,12 +2848,6 @@ PlayerAttackDamage_Core:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
-	ld a, 1 << SCREENS_REFLECT
-.screen
-	call CheckDefScreenPierced
-	ret z
-	sla c
-	rl b
 	ret
 
 CriticalOffensePointer_Core:
@@ -3224,8 +3247,6 @@ EnemyAttackDamage_Core:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
-	ld a, 1 << SCREENS_LIGHT_SCREEN
-	call .screen
 	jr .special_offense
 .psystrike
 	call .physical_defense
@@ -3263,12 +3284,6 @@ EnemyAttackDamage_Core:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
-	ld a, 1 << SCREENS_REFLECT
-.screen
-	call CheckDefScreenPierced
-	ret z
-	sla c
-	rl b
 	ret
 
 ; ==== Toxic slot tracking (modern badly-poison persistence) ==============

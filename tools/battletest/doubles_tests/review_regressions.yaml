@@ -330,12 +330,14 @@
   assert: ["(pl.substatus[2] & 0x50)==0"]
 
 - name: "F38 Spread rounding"
+  # 140 Attack vs 85 Defense gives 74 base damage. Spread rounds 55.5
+  # down to 55 before STAB rounds 82.5 down to 82 on all three targets.
   rng: "forced_low"
   player: {"species":"GOLEM","level":50,"ability":"NO_ABILITY","moves":["EARTHQUAKE"]}
   player2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
   enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
   enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
-  assert: ["el.maxhp-el.hp==83"]
+  assert: ["el.maxhp - el.hp == er.maxhp - er.hp == pr.maxhp - pr.hp == 82"]
 
 - name: "F39 Enemy K Shield"
   rng: "forced_low"
