@@ -911,9 +911,9 @@ PortraitTexts:
 	db 0
 	dba LassBridgetSeenText
 	db 0
-	dba LassCarrieAfterBattleText
+	dba PicnickerCarrieAfterBattleText
 	db 0
-	dba LassCarrieSeenText
+	dba PicnickerCarrieSeenText
 	db 0
 	dba PlayerReceivedPlainBadgeText
 	db 0
@@ -1419,15 +1419,15 @@ PortraitTexts:
 	db 0
 	dba LassEliseSeenText
 	db 0
-	dba LassKathrynAfterBattleText
-	db 0
-	dba LassKathrynSeenText
-	db 0
 	dba OlivineGymGuyPreText
 	db 0
 	dba OlivineGymGuyText
 	db 0
 	dba OlivineGymGuyWinText
+	db 0
+	dba PicnickerKathrynAfterBattleText
+	db 0
+	dba PicnickerKathrynSeenText
 	db 0
 	dba Text_ReceivedMineralBadge
 	db 0
@@ -1623,13 +1623,13 @@ PortraitTexts:
 	db 0
 	dba DuelistPaigeSeenText
 	db 0
+	dba HikerDustinAfterBattleText
+	db 0
+	dba HikerDustinSeenText
+	db 0
 	dba JugglerSilasAfterBattleText
 	db 0
 	dba JugglerSilasSeenText
-	db 0
-	dba PokefanmDustinAfterBattleText
-	db 0
-	dba PokefanmDustinSeenText
 	db 0
 	dba Route25MewText
 	db 0

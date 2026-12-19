@@ -453,9 +453,21 @@ duo classes ACE DUO (Cooltrainer M + F), #FANS (#fan M + F), SCHOOL KIDS
 in `gfx/trainers/doubles/`. On the overworld, place the pair as the two
 single-class sprites side by side (for example `SPRITE_COOLTRAINER_M_NEW`
 and `SPRITE_COOLTRAINER_F_NEW` for an Ace Duo) and give both objects the same
-`trainer` line, as the Twins do. The duo classes have no trainers yet: add
-them under the class in `constants/trainer_constants.asm` and their parties
-to the "Duo Class Trainer Parties" section of `data/trainers/parties.asm`.
+`trainer` line, as the Twins do. Add new duo trainers under the class in
+`constants/trainer_constants.asm` and their parties to the "Duo Class Trainer
+Parties" section of `data/trainers/parties.asm`.
+
+There are 18 duo trainers: 7 Ace Duos, 5 #fans pairs, 4 School Kids pairs
+and 2 Picnic Pals pairs. Each one was made from two trainers who used to fight
+alone. Each object keeps its own `trainer` header and texts, but both headers
+name the duo class/ID and the first trainer's `EVENT_BEAT_*` flag. The old
+single-trainer parties and constants are still in place, so phone contacts
+and other references keep working.
+
+`<ENEMY>` prints "CLASS NAME" when both fit on one text box line (18 tiles),
+and otherwise only the name (`PlaceEnemyClassAndName`). So "ACE DUO SEAN&CAROL"
+shows in full, while "SCHOOL KIDS" and "PICNIC PALS" pairs show only
+"BILLY&JUNE" and the like. Duo names are 10 characters at most.
 
 ### Trainers that always battle in doubles
 
