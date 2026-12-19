@@ -2958,3 +2958,58 @@ DB_ClearAreaHUD::
 	cp DB_NO_POSITION
 	ret z
 	jp DB_ClearHUD
+
+
+SECTION "Enemy Name Width", ROMX
+
+PlaceEnemyClassAndName::
+; <ENEMY> for trainers: place "<class> <name>" at bc, or only the trainer name
+; when the two don't fit on one text box line (duo classes such as SCHOOL KIDS
+; have long class names and two-person names). Returns bc = end of the text.
+	push bc
+	callfar Battle_GetTrainerName
+	call .TooWide
+	pop hl
+	jr c, .name
+	ld de, wOTClassName
+	call PlaceString
+	ld h, b
+	ld l, c
+	ld de, String_Space
+	call PlaceString
+	ld h, b
+	ld l, c
+.name
+	ld de, wStringBuffer1
+	jp PlaceString
+
+.TooWide:
+; carry if "<wOTClassName> <wStringBuffer1>" is wider than TEXTBOX_INNERW
+	ld hl, wOTClassName
+	call .Width
+	ld b, a
+	ld hl, wStringBuffer1
+	call .Width
+	add b
+	inc a ; the space between them
+	cp TEXTBOX_INNERW + 1
+	ccf
+	ret
+
+.Width:
+; a = tiles printed for the "@"-terminated string at hl
+	ld c, 0
+.loop
+	ld a, [hli]
+	cp "@"
+	jr z, .done
+	inc c
+	cp "#" ; prints "POKé", four tiles
+	jr nz, .loop
+	inc c
+	inc c
+	inc c
+	jr .loop
+.done
+	ld a, c
+	ret

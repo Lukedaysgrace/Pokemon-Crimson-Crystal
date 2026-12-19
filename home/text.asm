@@ -342,17 +342,14 @@ PlaceEnemysName::
 	cp CRYSTAL3
 	jr z, .crystal_name
 
-	ld de, wOTClassName
-	call PlaceString
+; "<class> <name>", or just the name when both don't fit on one line
+	ld b, h
+	ld c, l
+	farcall PlaceEnemyClassAndName
 	ld h, b
 	ld l, c
-	ld de, String_Space
-	call PlaceString
-	push bc
-	callfar Battle_GetTrainerName
-	pop hl
-	ld de, wStringBuffer1
-	jr PlaceCommandCharacter
+	pop de
+	jp NextChar
 
 .crystal_name
 	ld de, wOTClassName

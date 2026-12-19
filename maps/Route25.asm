@@ -2,7 +2,7 @@
 	const ROUTE25_MISTY
 	const ROUTE25_COOLTRAINER_M1
 	const ROUTE25_PICNICKER
-	const ROUTE25_POKEFAN_M
+	const ROUTE25_HIKER
 	const ROUTE25_COSPLAYER
 	const ROUTE25_JUGGLER
 	const ROUTE25_DUELIST
@@ -463,13 +463,13 @@ TrainerDuelistPaige:
 	closetext
 	end
 
-TrainerPokefanmDustin:
-	trainer POKEFANM, DUSTIN, EVENT_BEAT_POKEFANM_DUSTIN, PokefanmDustinSeenText, PokefanmDustinBeatenText, 0, .Script
+TrainerHikerDustin:
+	trainer HIKER, DUSTIN, EVENT_BEAT_HIKER_DUSTIN, HikerDustinSeenText, HikerDustinBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext PokefanmDustinAfterBattleText
+	writetext HikerDustinAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -759,16 +759,16 @@ SchoolGirlNadiaAfterBattleText:
 	line "ours!"
 	done
 
-PokefanmDustinSeenText:
+HikerDustinSeenText:
 	text "I'm second!"
 	line "Now it's serious!"
 	done
 
-PokefanmDustinBeatenText:
+HikerDustinBeatenText:
 	text "How could I lose?"
 	done
 
-PokefanmDustinAfterBattleText:
+HikerDustinAfterBattleText:
 	text "I still think my"
 	line "#MON are the"
 	cont "best!"
@@ -948,7 +948,7 @@ Route25_MapEvents:
 	object_event 46,  9, SPRITE_MISTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_25_MISTY_BOYFRIEND
 	object_event 46, 10, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_25_MISTY_BOYFRIEND
 	object_event 12,  8, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolGirlNadia, -1
-	object_event 16, 11, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokefanmDustin, -1
+	object_event 16, 11, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerDustin, -1
 	object_event 21,  8, SPRITE_COSPLAYER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCosplayerNoelle, -1
 	object_event 26,  8, SPRITE_JUGGLER_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerJugglerSilas, -1
 	object_event 28,  4, SPRITE_DUELIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerDuelistPaige, -1
