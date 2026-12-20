@@ -116,12 +116,14 @@ endif
 
 
 pokecrystal.gbc: $(crystal_obj) pokecrystal.link
+	python3 tools/audit_doubles_animations.py
 	$(RGBLINK) -n pokecrystal.sym -m pokecrystal.map -l pokecrystal.link -o $@ $(crystal_obj)
 	$(RGBFIX) -Cjv -i BYTE -k 01 -l 0x33 -m 0x10 -p 0 -r 5 -t PM_CRYSTAL $@
 	sh tools/sort_symfile.sh pokecrystal.sym
 	python3 tools/generate_cheats.py
 
 pokecrystal_debug.gbc: $(crystal_debug_obj) pokecrystal.link
+	python3 tools/audit_doubles_animations.py
 	$(RGBLINK) -n pokecrystal_debug.sym -m pokecrystal_debug.map -l pokecrystal.link -o $@ $(crystal_debug_obj)
 	$(RGBFIX) -Cjv -i BYTE -k 01 -l 0x33 -m 0x10 -p 0 -r 5 -t PM_CRYSTAL $@
 	sh tools/sort_symfile.sh pokecrystal_debug.sym

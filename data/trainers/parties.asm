@@ -6415,8 +6415,8 @@ TwinsGroup:
 	dw LEDIAN
 	dw BUG_BITE, AERIAL_ACE, MACH_PUNCH, ROOST
 	db 25
-	dw FURRET
-	dw SLAM, QUICK_ATTACK, REST, SCRATCH
+	dw RATICATE ; was Furret (too many animation frames for doubles)
+	dw HYPER_FANG, QUICK_ATTACK, BITE, PURSUIT
 	db -1 ; end
 
 	next_list_item ; TWINS (3) ANNANDANNE2 - Route 37
@@ -6470,8 +6470,8 @@ TwinsGroup:
 	next_list_item ; TWINS (8) MEGANDPEG2 - Fast Ship Cabins_SE_SSE_Captains Cabin
 	db "MEG & PEG@", TRAINERTYPE_MOVES
 	db 59
-	dw FURRET
-	dw EXTREMESPEED, PLAY_ROUGH, THUNDERPUNCH, QUICK_ATTACK
+	dw AMBIPOM ; was Furret (too many animation frames for doubles)
+	dw FAKE_OUT, DOUBLE_EDGE, THUNDERPUNCH, U_TURN
 	db 59
 	dw AZUMARILL
 	dw AQUA_JET, PLAY_ROUGH, WATERFALL, ICE_PUNCH
@@ -9717,8 +9717,8 @@ AceDuoGroup:
 	dw CORSOLA
 	dw POWER_GEM, BUBBLEBEAM, EARTH_POWER, RECOVER
 	db 41
-	dw DUSKNOIR
-	dw SHADOW_PUNCH, SHADOW_BALL, THUNDERPUNCH, WILL_O_WISP
+	dw DUSCLOPS ; was Dusknoir (too many animation frames for doubles)
+	dw SHADOW_PUNCH, THUNDERPUNCH, WILL_O_WISP, TRICK_ROOM
 	db 43
 	dw SCIZOR
 	dw IRON_HEAD, X_SCISSOR, BUG_BITE, SWORDS_DANCE
@@ -9747,9 +9747,9 @@ AceDuoGroup:
 	db ABILITY_1
 	dw PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, RECOVER
 	db 70
-	dw MILOTIC
-	db ABILITY_2
-	dw SURF, MOONBLAST, ICE_BEAM, RECOVER
+	dw STARMIE ; was Milotic (too many animation frames for doubles)
+	db ABILITY_1 ; Natural Cure
+	dw SURF, ICE_BEAM, THUNDERBOLT, RECOVER
 	db -1 ; end
 	end_list_items
 
@@ -9776,8 +9776,8 @@ PokefansGroup:
 	dw ZANGOOSE
 	dw STRENGTH, CLOSE_COMBAT, ICE_PUNCH, QUICK_ATTACK
 	db 57
-	dw MILOTIC
-	dw SCALD, ICE_BEAM, RECOVER, CALM_MIND
+	dw VAPOREON ; was Milotic (too many animation frames for doubles)
+	dw SCALD, ICE_BEAM, WISH, CALM_MIND
 	db 59
 	dw SNORLAX
 	dw BODY_SLAM, EARTHQUAKE, HAMMER_ARM, SLACK_OFF
@@ -9801,8 +9801,8 @@ PokefansGroup:
 	dw RAICHU
 	dw THUNDERPUNCH, THUNDERBOLT, IRON_TAIL, NASTY_PLOT
 	db 59
-	dw KINGAMBIT
-	dw SUCKER_PUNCH, IRON_HEAD, SWORDS_DANCE, LOW_KICK
+	dw KINGLER ; was Kingambit (too many animation frames for doubles)
+	dw CRABHAMMER, X_SCISSOR, KNOCK_OFF, SWORDS_DANCE
 	db 61
 	dw RAICHU_ALOLAN
 	dw THUNDERBOLT, PSYCHIC_M, SURF, NASTY_PLOT
@@ -9867,8 +9867,8 @@ SchoolKidsGroup:
 	next_list_item ; SCHOOL_KIDS (2) KIPPANDTAMMY - Route 15 (was KIPP + TOMMY)
 	db "KIPP&TAMMY@", TRAINERTYPE_MOVES
 	db 60
-	dw FURRET
-	dw EXTREMESPEED, PLAY_ROUGH, STRENGTH, SUCKER_PUNCH
+	dw URSARING ; was Furret (too many animation frames for doubles)
+	dw BODY_SLAM, CRUNCH, CLOSE_COMBAT, PLAY_ROUGH
 	db 61
 	dw CHANSEY
 	dw HYPER_VOICE, ICE_BEAM, FIRE_BLAST, PSYCHIC_M

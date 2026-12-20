@@ -90,3 +90,33 @@ ApricornTreeObjectPalettes:
 ; body (colour 2) with a yellow highlight; YLW APRICORN is drawn one-tone in
 ; Sour's yellow highlight (colour 1, SPRITEMOVEDATA_APRICORN_ONE_TONE).
 	RGB 31,31,31, 30,27,08, 27,07,16, 00,00,00
+
+LoadFlyLeafPalette::
+; The Fly takeoff and landing leaves are drawn in PAL_OW_TREE, but a busy town
+; can lend that slot to the follower for its exact colors, which turned the
+; leaves the follower's colors (often near-white). The follower is hidden for
+; both animations, so put the plain tree colors back in the slot while they
+; play. RestoreFlyLeafSlot hands the slot back to the follower on landing.
+	ld a, [wTimeOfDayPal]
+	maskbits NUM_DAYTIMES
+	ld hl, MapObjectPals + PAL_OW_TREE palettes
+	ld bc, 8 palettes
+	call AddNTimes
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wOBPals1)
+	ldh [rSVBK], a
+	ld de, wOBPals1 palette PAL_OW_TREE
+	ld bc, 1 palettes
+	ld a, BANK(MapObjectPals)
+	call FarCopyBytes
+	pop af
+	ldh [rSVBK], a
+	ret
+
+RestoreFlyLeafSlot::
+; after the landing animation: the tree colors again, then the follower's own
+; colors if this map lent it that slot (wOBPals1 only; the caller applies)
+	call LoadFlyLeafPalette
+	farcall FollowerApplyColors
+	ret

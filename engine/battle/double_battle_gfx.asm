@@ -15,6 +15,7 @@
 
 DB_TILE_RED_FILL    EQU $80
 DB_TILE_BLANK1      EQU $a9
+	assert DB_TILE_BLANK1 == DB_ANIM_BLANK_TILE, "PokeAnim_PlaceUnpaddedGraphic pads with DB_ANIM_BLANK_TILE"
 DB_TILE_TEXT_EL     EQU $89 ; 5 tiles
 DB_TILE_TEXT_ER     EQU $8e ; 5 tiles
 DB_TILE_TEXT_PL     EQU $93 ; 11 tiles (7 used)
@@ -1430,11 +1431,16 @@ DB_GfxSendOut::
 	ld de, vTiles2
 	farcall GetAnimatedFrontpicBank1 ; engine/gfx/load_pics.asm
 	jr c, .enemy_cry ; too many frames to fit beside the other pics
+	; play it from GetAnimatedFrontpicBank1's unpadded layout
+	ld hl, wDBScreenActive
+	set DB_SCREEN_UNPADDED_ANIM_F, [hl]
 	ld a, [wDBGfxPos]
 	call DB_PicCoord
 	ld d, 0
 	ld e, ANIM_MON_SLOW
 	predef AnimateFrontpic
+	ld hl, wDBScreenActive
+	res DB_SCREEN_UNPADDED_ANIM_F, [hl]
 	; replace the bank 1 animation buffer with this pic's own tiles
 	ld a, [wDBGfxPos]
 	call DB_PlacePic
