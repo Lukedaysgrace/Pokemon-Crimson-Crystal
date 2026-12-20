@@ -427,6 +427,20 @@ ENDM
 	map_const ROUTE_7_SAFFRON_GATE,                         5,  4 ; 25
 	map_const ROUTE_17_ROUTE_18_GATE,                       5,  4 ; 26
 	map_const CELADON_TRIAD_VAULT,                          8,  6 ; 27
+	map_const CELADON_CHIEF_HOUSE,                          4,  4 ; 28
+	map_const CELADON_HOTEL,                               10,  5 ; 29
+	map_const CELADON_HOTEL_2F,                              10,  3 ; 30
+	map_const CELADON_HOTEL_3F,                              10,  3 ; 31
+	map_const CELADON_HOTEL_4F,                              10,  4 ; 32
+	map_const CELADON_HOTEL_ROOM_201,                         5,  4 ; 33
+	map_const CELADON_HOTEL_ROOM_202,                         6,  4 ; 34
+	map_const CELADON_HOTEL_ROOM_203,                         5,  4 ; 35
+	map_const CELADON_HOTEL_ROOM_301,                         6,  4 ; 36
+	map_const CELADON_HOTEL_ROOM_302,                         7,  4 ; 37
+	map_const CELADON_HOTEL_ROOM_303,                         5,  4 ; 38
+	map_const CELADON_HOTEL_ROOM_401,                         6,  4 ; 39
+	map_const CELADON_HOTEL_PENTHOUSE,                        8,  5 ; 40
+	map_const CELADON_HOTEL_KITCHEN,                          8,  5 ; 41
 
 	newgroup                                                      ; 22
 

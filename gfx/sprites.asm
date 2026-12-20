@@ -353,3 +353,15 @@ assert NurseChanseySpriteGFXEnd - NurseChanseySpriteGFX == 12 * 16
 SECTION "Munchlax Sprite", ROMX
 MunchlaxSpriteGFX:: INCBIN "gfx/sprites/munchlax.2bpp"
 assert @ - MunchlaxSpriteGFX == 12 * 16
+
+SECTION "Celadon Gen 1 Sprites", ROMX
+; Rage Blue's hotel clerk uses the three standing facings of its Granny sheet.
+CeladonReceptionistSpriteGFX:: INCBIN "gfx/sprites/celadon_granny.2bpp"
+CeladonBeautySpriteGFX::       INCBIN "gfx/sprites/celadon_beauty.2bpp"
+CeladonSuperNerdSpriteGFX::    INCBIN "gfx/sprites/celadon_super_nerd.2bpp"
+CeladonRocketSpriteGFX::       INCBIN "gfx/sprites/celadon_rocket.2bpp"
+
+SECTION "Celadon Hotel Kitchen Sprites", ROMX
+; Chef: Rage Blue's cook. Waitress: Polished Crystal.
+HotelChefSpriteGFX::     INCBIN "gfx/sprites/hotel_chef.2bpp"
+HotelWaitressSpriteGFX:: INCBIN "gfx/sprites/hotel_waitress.2bpp"

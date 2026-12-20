@@ -73,3 +73,4 @@ Tilesets::
 	tileset TilesetSaffronGym
 	tileset TilesetCeladonGym
 	tileset TilesetFuchsiaGym
+	tileset TilesetHotel

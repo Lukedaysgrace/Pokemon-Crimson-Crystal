@@ -62,6 +62,7 @@
 	const TILESET_SAFFRON_GYM
 	const TILESET_CELADON_GYM
 	const TILESET_FUCHSIA_GYM
+	const TILESET_HOTEL               ; Celadon Hotel (tools/celadon_hotel/build.py)
 FIRST_THEMED_GYM_TILESET EQU TILESET_VIOLET_GYM
 LAST_THEMED_GYM_TILESET EQU TILESET_FUCHSIA_GYM
 INCLUDE "data/tilesets/themed_gym_blocks.inc" ; block ids for map scripts

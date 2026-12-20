@@ -183,3 +183,19 @@ ExtendedNPCSprites:
 
 MunchlaxSpriteData:
 	overworld_sprite MunchlaxSpriteGFX, 12, STANDING_SPRITE, PAL_OW_BLUE
+
+; Local variants selected by GetNPCSpriteData. The chief and sailor already
+; share their Gen 1 graphics with the regular overworld sprites.
+CeladonReceptionistSpriteData:
+	overworld_sprite CeladonReceptionistSpriteGFX, 12, STANDING_SPRITE, PAL_OW_RED
+CeladonBeautySpriteData:
+	overworld_sprite CeladonBeautySpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE
+CeladonSuperNerdSpriteData:
+	overworld_sprite CeladonSuperNerdSpriteGFX, 12, WALKING_SPRITE, PAL_OW_GREEN
+CeladonRocketSpriteData:
+	overworld_sprite CeladonRocketSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BROWN
+; Celadon Hotel kitchen: SPRITE_CLERK is a chef, SPRITE_LASS a waitress.
+HotelChefSpriteData:
+	overworld_sprite HotelChefSpriteGFX, 12, WALKING_SPRITE, PAL_OW_SILVER
+HotelWaitressSpriteData:
+	overworld_sprite HotelWaitressSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED

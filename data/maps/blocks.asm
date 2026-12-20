@@ -966,6 +966,9 @@ BetaCeladonMansion1F_Blocks:
 CeladonCafe_Blocks:
 	INCBIN "maps/CeladonCafe.ablk"
 
+CeladonChiefHouse_Blocks:
+	INCBIN "maps/CeladonChiefHouse.ablk"
+
 BetaCeladonMansion2F_Blocks:
 	INCBIN "maps/unused/BetaCeladonMansion2F.ablk"
 
@@ -1126,3 +1129,45 @@ GoldenrodTriadLounge_Blocks:
 
 CeladonTriadVault_Blocks:
 	INCBIN "maps/CeladonTriadVault.ablk"
+
+
+SECTION "Celadon Hotel Map Blocks", ROMX
+
+CeladonHotel_Blocks:
+	INCBIN "maps/CeladonHotel.ablk"
+
+CeladonHotel2F_Blocks:
+	INCBIN "maps/CeladonHotel2F.ablk"
+
+CeladonHotel3F_Blocks:
+	INCBIN "maps/CeladonHotel3F.ablk"
+
+CeladonHotel4F_Blocks:
+	INCBIN "maps/CeladonHotel4F.ablk"
+
+CeladonHotelRoom201_Blocks:
+	INCBIN "maps/CeladonHotelRoom201.ablk"
+
+CeladonHotelRoom202_Blocks:
+	INCBIN "maps/CeladonHotelRoom202.ablk"
+
+CeladonHotelRoom203_Blocks:
+	INCBIN "maps/CeladonHotelRoom203.ablk"
+
+CeladonHotelRoom301_Blocks:
+	INCBIN "maps/CeladonHotelRoom301.ablk"
+
+CeladonHotelRoom302_Blocks:
+	INCBIN "maps/CeladonHotelRoom302.ablk"
+
+CeladonHotelRoom303_Blocks:
+	INCBIN "maps/CeladonHotelRoom303.ablk"
+
+CeladonHotelRoom401_Blocks:
+	INCBIN "maps/CeladonHotelRoom401.ablk"
+
+CeladonHotelPenthouse_Blocks:
+	INCBIN "maps/CeladonHotelPenthouse.ablk"
+
+CeladonHotelKitchen_Blocks:
+	INCBIN "maps/CeladonHotelKitchen.ablk"

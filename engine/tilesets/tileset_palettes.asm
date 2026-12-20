@@ -38,6 +38,8 @@ LoadSpecialMapPalette:
 	jp z, .triad_club
 	cp TILESET_VOLCANO_GYM
 	jp z, .volcano_gym
+	cp TILESET_HOTEL
+	jp z, .hotel
 	cp FIRST_THEMED_GYM_TILESET
 	jr c, .not_themed_gym
 	cp LAST_THEMED_GYM_TILESET + 1
@@ -166,6 +168,11 @@ LoadSpecialMapPalette:
 
 .volcano_gym
 	farcall LoadVolcanoGymPalette
+	scf
+	ret
+
+.hotel
+	farcall LoadHotelPalette
 	scf
 	ret
 
