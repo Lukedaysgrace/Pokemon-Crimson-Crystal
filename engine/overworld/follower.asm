@@ -1695,7 +1695,13 @@ FollowerChooseColorSlot:
 	jr z, .rock_ok
 	set PAL_OW_ROCK, d
 .rock_ok
+	; weather particles borrow an OBJ slot of their own: snow and rain the
+	; silver one reserved above, sand the brown one, petals the pink one
 	ldh a, [hCurWeather]
+	cp OW_WEATHER_SANDSTORM
+	jr nz, .not_sand
+	set PAL_OW_BROWN, d
+.not_sand
 	cp OW_WEATHER_CHERRY_BLOSSOMS
 	jr nz, .weather_ok
 	set PAL_OW_PINK, d
@@ -1864,7 +1870,7 @@ FollowerChooseColorSlot:
 	or 1
 	ret
 
-FollowerApplyColors:
+FollowerApplyColors::
 ; load the follower's exact colors into its slot in wOBPals1
 	ld a, [wFollowerState]
 	and a

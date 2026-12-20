@@ -704,6 +704,7 @@ FlyWarpScript:
 	end
 
 .ReturnFromFly:
+	farcall RestoreFlyLeafSlot ; the leaves borrowed PAL_OW_TREE from the follower
 	farcall RestoreFirstOBJPalette ; undo the FlyMon palette on OBJ pal 0
 	farcall Function561d
 	call DelayFrame

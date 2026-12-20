@@ -1,5 +1,14 @@
 ; Pic animation arrangement.
 
+; Double battles: DB_GfxSendOut sets this bit of wDBScreenActive (whose other
+; readers only test it for nonzero) while a foe's send-out animation plays from
+; GetAnimatedFrontpicBank1's layout - the static pic unpadded (dim x dim tiles)
+; and its frames straight after it in VRAM bank 1 $00-$7f, $7f included.
+; Singles pad the static pic to 7x7 and skip $7f, which left no room for the
+; frames of Bellossom and other 5x5/6x6 pics with long animations.
+DEF DB_SCREEN_UNPADDED_ANIM_F EQU 1
+DEF DB_ANIM_BLANK_TILE EQU $a9 ; DB_TILE_BLANK1, a blank tile in VRAM bank 1
+
 Unused_AnimateMon_Slow_Normal:
 	hlcoord 12, 0
 	ld a, [wBattleMode]
@@ -636,12 +645,23 @@ PokeAnim_ConvertAndApplyBitmask:
 	call .GetCoord
 	pop af
 	push hl
+	ld hl, wDBScreenActive
+	bit DB_SCREEN_UNPADDED_ANIM_F, [hl]
+	jr nz, .unpadded
 	call .GetTilemap
 	ld hl, wPokeAnimGraphicStartTile
 	add [hl]
 	pop hl
 	cp $7f
 	sbc -1 ;increment if no carry
+	ld [hl], a
+	ret
+
+.unpadded
+	; the frame tilemap indexes the unpadded tiles directly
+	ld hl, wPokeAnimGraphicStartTile
+	add [hl]
+	pop hl
 	ld [hl], a
 	ret
 
@@ -794,6 +814,17 @@ PokeAnim_ConvertAndApplyBitmask:
 	ret
 
 PokeAnim_PlaceGraphic:
+	ld a, [wDBScreenActive]
+	bit DB_SCREEN_UNPADDED_ANIM_F, a
+	jr z, .padded
+	ld a, [wBoxAlignment]
+	and a
+	jr nz, .padded
+	ld a, [wPokeAnimFrontpicHeight]
+	cp 7
+	jr c, PokeAnim_PlaceUnpaddedGraphic
+	; a 7x7 pic has no padding: the same layout either way
+.padded
 	call .ClearBox
 	ld a, [wBoxAlignment]
 	and a
@@ -842,6 +873,47 @@ PokeAnim_PlaceGraphic:
 	ld b, 7
 	ld c, 7
 	call ClearBox
+	ret
+
+PokeAnim_PlaceUnpaddedGraphic:
+; Double battles (DB_SCREEN_UNPADDED_ANIM_F): a 5x5 or 6x6 pic's own tiles in
+; their cells of the 7x7 box, column by column from the start tile, and bank
+; 1's blank tile in the padding cells around them.
+	ld hl, wPokeAnimCoord
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
+	lb bc, 7, 7
+	ld a, DB_ANIM_BLANK_TILE
+	call FillBoxWithByte
+	pop hl
+	; the cells GetStartCoord's frames are drawn from
+	ld a, [wPokeAnimFrontpicHeight]
+	ld de, SCREEN_WIDTH + 1
+	cp 6
+	jr z, .got_start
+	ld de, 2 * SCREEN_WIDTH + 1
+.got_start
+	add hl, de
+	ld b, a ; rows
+	ld c, a ; columns
+	ld a, [wPokeAnimGraphicStartTile]
+	ld de, SCREEN_WIDTH
+.column
+	push bc
+	push hl
+.row
+	ld [hl], a
+	inc a
+	add hl, de
+	dec b
+	jr nz, .row
+	pop hl
+	inc hl
+	pop bc
+	dec c
+	jr nz, .column
 	ret
 
 PokeAnim_SetVBank1:

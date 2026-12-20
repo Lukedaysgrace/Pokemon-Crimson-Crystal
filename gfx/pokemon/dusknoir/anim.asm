@@ -1,16 +1,13 @@
 	frame 1, 07
 	frame 2, 06
 	frame 3, 06
-	frame 4, 05
+	frame 4, 06
 	setrepeat 7
-	frame 5, 03
-	frame 6, 03
+	frame 5, 06
+	frame 6, 06
 	dorepeat 5
 	frame 4, 06
-	frame 3, 05
-	frame 2, 04
-	setrepeat 4
-	frame 1, 03
-	frame 7, 03
-	dorepeat 12
+	frame 3, 06
+	frame 2, 06
+	frame 1, 10
 	endanim

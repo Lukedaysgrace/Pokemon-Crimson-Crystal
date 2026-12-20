@@ -408,6 +408,7 @@ FlyFunction_InitGFX:
 	add hl, de
 	ld a, [hl]
 	ld [wTempIconSpecies], a
+	farcall LoadFlyLeafPalette ; applied with the flying mon's colors below
 	ld e, FIELDMOVE_FLY
 	farcall FlyFunction_GetMonIcon
 	xor a

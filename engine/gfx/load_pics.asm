@@ -152,9 +152,12 @@ GetAnimatedFrontpic:
 	jp CloseSRAM
 
 GetAnimatedFrontpicBank1::
-; Double battles: GetAnimatedFrontpic with the static copy in VRAM bank 1 as
-; well, leaving bank 0's pics alone (de = vTiles2 -> bank 1 tiles $00-$7f).
-; Carry, with nothing loaded, if the frames don't fit in that $80-tile block.
+; Double battles: GetAnimatedFrontpic into VRAM bank 1 tiles $00-$7f, leaving
+; bank 0's pics alone (de = vTiles2). Unlike singles, the static pic goes in
+; unpadded (dim x dim tiles) with the frames straight after it and $7f in use,
+; so a 6x6 pic has 92 tiles for frames instead of 78 (Bellossom needs 89). The
+; pic animation reads this layout while DB_SCREEN_UNPADDED_ANIM_F is set.
+; Carry, with nothing loaded, if the pic and its frames don't fit.
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a
 	call IsAPokemon
@@ -165,8 +168,7 @@ GetAnimatedFrontpicBank1::
 	ldh [hBGMapMode], a
 	ld a, 1
 	ldh [rVBK], a
-	call _GetFrontpic ; hl = de
-	; frames = tile count - dim * dim must fit beside the 49 static tiles
+	call _GetFrontpic ; hl = de; the pic stays unpadded at wDecompressScratch
 	push hl
 	ld a, BANK(wBasePicSize)
 	ld hl, wBasePicSize
@@ -181,12 +183,48 @@ GetAnimatedFrontpicBank1::
 	jr z, .dims
 	ld c, 7 * 7
 .dims
+	; b = frame tiles; the pic and its frames must fit in $80 tiles
 	ld a, [sEnemyFrontPicTileCount]
 	sub c
 	jr c, .too_big
-	cp 128 - 7 * 7
+	ld b, a
+	add c
+	jr c, .too_big
+	cp $80 + 1
 	jr nc, .too_big
-	call GetAnimatedEnemyFrontpic
+	; the static pic, unpadded
+	push bc
+	push hl
+	ld de, wDecompressScratch
+	ldh a, [hROMBank]
+	ld b, a
+	call Get2bpp
+	pop hl
+	pop bc
+	; move hl (VRAM) and de (its frames' source) past it
+	ld a, c
+	call .TilesToBytes
+	add hl, de
+	push hl
+	ld hl, wDecompressScratch
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
+	ld a, b
+	and a
+	jr z, .done ; no frames
+	ld c, a
+	push hl
+	push bc
+	call LoadFrontpicTiles ; the frames, oriented, to wDecompressScratch
+	pop bc
+	pop hl
+	ld de, wDecompressScratch
+	ldh a, [hROMBank]
+	ld b, a
+	call Get2bpp
+.done
 	xor a
 	ldh [rVBK], a
 	pop af
@@ -194,6 +232,7 @@ GetAnimatedFrontpicBank1::
 	call CloseSRAM
 	and a
 	ret
+
 .too_big
 	xor a
 	ldh [rVBK], a
@@ -201,6 +240,16 @@ GetAnimatedFrontpicBank1::
 	ldh [rSVBK], a
 	call CloseSRAM
 	scf
+	ret
+
+.TilesToBytes:
+; de = a tiles' worth of bytes
+	ld e, a
+	ld d, 0
+rept 4
+	sla e
+	rl d
+endr
 	ret
 
 _GetFrontpic:
