@@ -5,6 +5,7 @@
 LoadDanceTheatreObjectPalette:
 ; The Dance Theatre has no rock-paletted objects, so reuse that OBJ slot for
 ; Yumi's pink kimono without changing the rock palette anywhere else.
+	call LoadHotelKitchenObjectPalette
 	ld a, [wMapGroup]
 	cp GROUP_DANCE_THEATRE
 	ret nz
@@ -19,6 +20,24 @@ LoadDanceTheatreObjectPalette:
 
 DanceTheatrePinkPalette:
 	RGB 31,31,31, 31,19,10, 31,15,26, 00,00,00
+
+LoadHotelKitchenObjectPalette:
+; The Celadon Hotel kitchen has no rock-paletted objects either: its chefs
+; (PAL_NPC_ROCK) get skin and gray uniforms, which no stock slot has together.
+	ld a, [wMapGroup]
+	cp GROUP_CELADON_HOTEL_KITCHEN
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_CELADON_HOTEL_KITCHEN
+	ret nz
+	ld hl, HotelKitchenChefPalette
+	ld de, wOBPals1 palette PAL_OW_ROCK
+	ld bc, 1 palettes
+	ld a, BANK(wOBPals1)
+	jp FarCopyWRAM
+
+HotelKitchenChefPalette:
+	RGB 31,31,31, 31,19,10, 21,21,21, 00,00,00
 
 LoadRoute4MewPalette:
 ; Route 4 has no rock-paletted NPCs. Give the party Mew its own pink slot;

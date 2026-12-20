@@ -13,7 +13,8 @@ Writes:
   maps/CeladonHotel*.ablk
   previews/celadon_hotel/*.png
 
-Re-running overwrites the .ablk files, so once you start editing the maps in
+Blocks no hotel map uses are dropped, so the tileset only holds what the
+maps need. Re-running overwrites the .ablk files, so once you start editing the maps in
 a map editor, edit those files directly instead of re-running this.
 """
 import os, re, shutil, sys
@@ -82,7 +83,8 @@ EXTRA_TILES = {
 # tile IDs $00+ with the bank bit set in their attributes.
 KITCHEN_SRC = ['fridge_tl', 'fridge_tr', 'fridge_ml', 'fridge_mr', 'fridge_bl', 'fridge_br',
                'stove_tl', 'stove_tr', 'stove_bl', 'stove_br', 'sink_tl', 'sink_tr', 'sink_bl', 'sink_br',
-               'floor_dither', 'floor_blank']
+               'floor_dither', 'floor_blank',
+               'trash_tl', 'trash_tr', 'trash_bl', 'trash_br']  # trash can on the tile floor (built in write_png)
 K = {name: i for i, name in enumerate(KITCHEN_SRC)}
 BANK1 = 0x08
 
@@ -97,6 +99,7 @@ CUSTOM = {
     'O': ([K['stove_tl'], K['stove_tr'], K['stove_bl'], K['stove_br']], [BANK1] * 4, 'WALL'),  # stove
     'u': ([K['sink_tl'], K['sink_tr'], K['sink_bl'], K['sink_br']], [BANK1, BANK1, BANK1 | 5, BANK1 | 5], 'WALL'),  # sink
     '_': ([K['floor_blank'], K['floor_dither'], K['floor_dither'], K['floor_blank']], [BANK1] * 4, 'FLOOR'),  # kitchen tile floor
+    'T': ([K['trash_tl'], K['trash_tr'], K['trash_bl'], K['trash_br']], [BANK1] * 4, 'WALL'),  # trash can on the tile floor
 }
 
 # ---------------------------------------------------------------------------
@@ -135,7 +138,7 @@ q . . . . . . . . . . . . . t . . . . q
 """
 
 MAPS['CeladonHotel4F'] = """
-p W w W d S W w W P W w W S d d W W D p
+p W w W d S W w W P W w W S d W W W D p
 Q , , , , , , , , , , , , , , , , , , Q
 , , , , , , , , , , , , , , , , , , , ,
 , , , v v , , , , , , , , , , , , , , ,
@@ -237,14 +240,14 @@ Q , , , , , , , , , , , , , , Q
 
 MAPS['CeladonHotelKitchen'] = """
 A W W W W S W W W W P W W W W A
-a O u O u _ _ t _ O u O u _ _ a
+a O u O u _ _ T _ O u O u _ _ a
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 _ [ c c c c ] _ _ [ c c c ] _ _
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 _ _ [ c c ] _ _ _ ( ) ( ) _ _ _
 _ _ _ _ _ _ _ _ _ { } { } _ _ _
-t _ _ _ _ _ _ _ _ _ _ _ _ _ _ t
+T _ _ _ _ _ _ _ _ _ _ _ _ _ _ T
 _ _ _ _ _ _ _ m m _ _ _ _ _ _ _
 """
 
@@ -345,9 +348,32 @@ def write_png():
     im = Image.new('L', (128, 112), 255)  # 224 tiles: $00-$7f bank 0, $80-$df bank 1
     im.paste(base, (0, 0))
     kitchen = Image.open(os.path.join(SRC, 'kitchen.png')).convert('L')
-    for i in range(len(KITCHEN_SRC)):
+    for i in range(kitchen.size[0] // 8):
         t = 0x80 + K[KITCHEN_SRC[i]]
         im.paste(kitchen.crop((i * 8, 0, i * 8 + 8, 8)), ((t % 16) * 8, (t // 16) * 8))
+    # Trash can on the kitchen floor: the marble trash can (hotel tiles $42 $43
+    # $52 $53) with everything outside its outline, row by row, swapped for the
+    # checkered floor. Both use the gray palette.
+    def tile_at(idx):
+        return [[im.getpixel(((idx % 16) * 8 + x, (idx // 16) * 8 + y)) for x in range(8)] for y in range(8)]
+    can = [[0] * 16 for _ in range(16)]; floor = [[0] * 16 for _ in range(16)]
+    floor_q = [K['floor_blank'], K['floor_dither'], K['floor_dither'], K['floor_blank']]
+    for q, (ct, ft) in enumerate(zip([0x42, 0x43, 0x52, 0x53], floor_q)):
+        cp, fp = tile_at(ct), tile_at(0x80 + ft)
+        for y in range(8):
+            for x in range(8):
+                can[(q // 2) * 8 + y][(q % 2) * 8 + x] = cp[y][x]
+                floor[(q // 2) * 8 + y][(q % 2) * 8 + x] = fp[y][x]
+    for y in range(16):
+        dark = [x for x in range(16) if can[y][x] <= 85]   # shades 2 and 3: the can itself
+        for x in range(16):
+            if not dark or x < dark[0] or x > dark[-1]:
+                can[y][x] = floor[y][x]
+    for q, name in enumerate(['trash_tl', 'trash_tr', 'trash_bl', 'trash_br']):
+        t = 0x80 + K[name]
+        for y in range(8):
+            for x in range(8):
+                im.putpixel(((t % 16) * 8 + x, (t // 16) * 8 + y), can[(q // 2) * 8 + y][(q % 2) * 8 + x])
     for t, rows in EXTRA_TILES.items():
         for y, row in enumerate(rows):
             for x, ch in enumerate(row):
@@ -358,12 +384,19 @@ def main():
     write_png()
     blocks = load_base()
     base = len(blocks)
-    sizes = {}
+    sizes = {}; datas = {}
     for name, text in MAPS.items():
         rows = parse(text)
-        data = build_map(blocks, rows)
-        open(os.path.join(ROOT, 'maps', name + '.ablk'), 'wb').write(data)
+        datas[name] = build_map(blocks, rows)
         sizes[name] = (len(rows[0]) // 2, len(rows) // 2)
+    # Drop every block no hotel map uses (block 0 stays: the border/void block).
+    total_before = len(blocks)
+    used = {0} | {b for d in datas.values() for b in d}
+    keep = [b for b in range(len(blocks)) if b in used]
+    remap = {old: new for new, old in enumerate(keep)}
+    blocks[:] = [blocks[b] for b in keep]
+    for name, data in datas.items():
+        open(os.path.join(ROOT, 'maps', name + '.ablk'), 'wb').write(bytes(remap[b] for b in data))
     with open(os.path.join(ROOT, 'data/tilesets/hotel_metatiles.bin'), 'wb') as f:
         f.write(bytes(x for t, a, c in blocks for x in t))
     with open(os.path.join(ROOT, 'data/tilesets/hotel_attributes.bin'), 'wb') as f:
@@ -371,7 +404,7 @@ def main():
     with open(os.path.join(ROOT, 'data/tilesets/hotel_collision.asm'), 'w', newline='\n') as f:
         for i, (t, a, c) in enumerate(blocks):
             f.write('\ttilecoll %s ; %02x\n' % (', '.join(c), i))
-    print('blocks: %d from Polished Crystal, %d new, %d total' % (base, len(blocks) - base, len(blocks)))
+    print('blocks: %d kept, %d unused ones dropped' % (len(keep), total_before - len(keep)))
     for name, (w, h) in sizes.items():
         print('  %-24s %2d x %d blocks' % (name, w, h))
     if '--no-preview' not in sys.argv:

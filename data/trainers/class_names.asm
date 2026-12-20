@@ -111,5 +111,5 @@ TrainerClassNames::
 	db "PSYCHIC♀@"
 	db "ACE DUO@"
 	db "#FANS@"
-	db "SCHOOL KIDS@"
-	db "PICNIC PALS@"
+	db "STUDENTS@"
+	db "GAL PALS@"

@@ -121,6 +121,7 @@ LYRA EQU __enum__
 	const JED
 	const MARC
 	const RICH
+	const SCIENTIST_HOLLIS
 
 	trainerclass ERIKA ; 15
 	const ERIKA1
@@ -259,6 +260,7 @@ LYRA EQU __enum__
 	const REENA3
 	const CARA
 	const SELENE
+	const COOLTRAINERF_MARGO
 
 	trainerclass BEAUTY ; 1d
 	const VICTORIA
@@ -310,6 +312,7 @@ LYRA EQU __enum__
 	const EDWARD
 	const GREGORY
 	const ALFRED
+	const GENTLEMAN_WINSTON
 
 	trainerclass SKIER ; 21
 	const ROXANNE
@@ -442,6 +445,8 @@ LYRA EQU __enum__
 	const VINCENT
 	const ROCKER_RIFF
 	const ROCKER_AXEL
+	const ROCKER_JETT
+	const ROCKER_BRODY
 
 	trainerclass HIKER ; 2c
 	const ANTHONY1

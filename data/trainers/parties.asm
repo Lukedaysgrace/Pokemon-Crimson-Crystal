@@ -1178,6 +1178,25 @@ ScientistGroup:
 	dw SLUDGE_BOMB, SELFDESTRUCT, SLUDGE, TOXIC
 	db -1 ; end
 
+	next_list_item ; SCIENTIST (6) SCIENTIST_HOLLIS - Celadon Hotel Room 303
+	db "HOLLIS@", TRAINERTYPE_ITEM_MOVES_ABILITY
+	db 58
+	dw WEEZING_GALARIAN
+	db ROCKY_HELMET
+	db ABILITY_2 ; Neutralizing Gas
+	dw SLUDGE_BOMB, DAZZLING_GLEAM, WILL_O_WISP, FLAMETHROWER
+	db 59
+	dw PORYGON_Z
+	db CHOICE_SPECS
+	db ABILITY_1 ; Adaptability
+	dw TRI_ATTACK, THUNDERBOLT, ICE_BEAM, SHADOW_BALL
+	db 60
+	dw ALAKAZAM
+	db LIFE_ORB
+	db ABILITY_1 ; Magic Guard
+	dw PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, CALM_MIND
+	db -1 ; end
+
 	end_list_items
 
 ErikaGroup:
@@ -2846,6 +2865,30 @@ CooltrainerFGroup:
 	dw SURF, MOONBLAST, ICE_BEAM, RECOVER
 	db -1 ; end
 
+	next_list_item ; COOLTRAINERF (23) COOLTRAINERF_MARGO - Celadon Hotel Room 301
+	db "MARGO@", TRAINERTYPE_ITEM_MOVES_ABILITY
+	db 59
+	dw NINETALES_ALOLAN
+	db NO_ITEM
+	db ABILITY_3 ; Snow Warning
+	dw BLIZZARD, FREEZE_DRY, MOONBLAST, ICE_BEAM
+	db 59
+	dw TALONFLAME
+	db NO_ITEM
+	db ABILITY_3 ; Gale Wings
+	dw BRAVE_BIRD, FLARE_BLITZ, U_TURN, ROOST
+	db 60
+	dw MAMOSWINE
+	db NO_ITEM
+	db ABILITY_1
+	dw EARTHQUAKE, ICICLE_CRASH, ICE_SHARD, ROCK_SLIDE
+	db 61
+	dw VOLCARONA
+	db LEFTOVERS
+	db ABILITY_1 ; Flame Body
+	dw QUIVER_DANCE, FIERY_DANCE, BUG_BUZZ, PSYCHIC_M
+	db -1 ; end
+
 	end_list_items
 
 BeautyGroup:
@@ -3275,6 +3318,30 @@ GentlemanGroup:
 	db "ALFRED@", TRAINERTYPE_NORMAL
 	db 34
 	dw PONYTA_GALARIAN
+	db -1 ; end
+
+	next_list_item ; GENTLEMAN (5) GENTLEMAN_WINSTON - Celadon Hotel Penthouse
+	db "WINSTON@", TRAINERTYPE_ITEM_MOVES_ABILITY
+	db 60
+	dw PERSIAN_ALOLAN
+	db NO_ITEM
+	db ABILITY_1 ; Fur Coat
+	dw NASTY_PLOT, DARK_PULSE, POWER_GEM, THUNDERBOLT
+	db 61
+	dw CORVIKNIGHT
+	db LEFTOVERS
+	db ABILITY_3 ; Mirror Armor
+	dw BRAVE_BIRD, IRON_HEAD, BODY_PRESS, ROOST
+	db 61
+	dw TOGEKISS
+	db NO_ITEM
+	db ABILITY_2 ; Serene Grace
+	dw AIR_SLASH, MOONBLAST, FLAMETHROWER, ROOST
+	db 62
+	dw KINGAMBIT
+	db LIFE_ORB
+	db ABILITY_2 ; Supreme Overlord
+	dw KOWTOW_CLEAVE, IRON_HEAD, SUCKER_PUNCH, SWORDS_DANCE
 	db -1 ; end
 
 	end_list_items
@@ -4441,6 +4508,38 @@ RockerGroup:
 	dw AMPHAROS
 	db ABILITY_3 ; Galvanize
 	dw HYPER_VOICE, DRAGON_PULSE, FOCUS_BLAST, POWER_GEM
+	db -1 ; end
+
+	next_list_item ; ROCKER (5) ROCKER_JETT - Celadon Hotel Room 302 (tag battle with Brody)
+	db "JETT@", TRAINERTYPE_MOVES_ABILITY
+	db 57
+	dw GALVANTULA
+	db ABILITY_1 ; Compound Eyes
+	dw DISCHARGE, BUG_BUZZ, ENERGY_BALL, AGILITY
+	db 58
+	dw NOIVERN
+	db ABILITY_2 ; Wind Rider
+	dw HYPER_VOICE, DRAGON_PULSE, AIR_SLASH, FLAMETHROWER
+	db 58
+	dw LANTURN
+	db ABILITY_1 ; Volt Absorb
+	dw DISCHARGE, SURF, ICE_BEAM, THUNDER_WAVE
+	db -1 ; end
+
+	next_list_item ; ROCKER (6) ROCKER_BRODY - Celadon Hotel Room 302 (Jett's tag partner)
+	db "BRODY@", TRAINERTYPE_MOVES_ABILITY
+	db 57
+	dw ELECTIVIRE
+	db ABILITY_1 ; Motor Drive
+	dw WILD_CHARGE, ICE_PUNCH, FIRE_PUNCH, CLOSE_COMBAT
+	db 58
+	dw RAICHU
+	db ABILITY_2 ; Lightning Rod
+	dw FAKE_OUT, THUNDERBOLT, FOCUS_BLAST, NASTY_PLOT
+	db 58
+	dw MAGNEZONE
+	db ABILITY_3 ; Levitate
+	dw THUNDERBOLT, FLASH_CANNON, TRI_ATTACK, VOLT_SWITCH
 	db -1 ; end
 
 	end_list_items
@@ -9849,7 +9948,7 @@ PokefansGroup:
 
 SchoolKidsGroup:
 	next_list_item ; SCHOOL_KIDS (1) NATEANDROSIE - Fast Ship B1F (was NATE + RICKY)
-	db "NATE&ROSIE@", TRAINERTYPE_MOVES
+	db "NATE&ROSE@", TRAINERTYPE_MOVES
 	db 59
 	dw PORYGON2
 	dw TRI_ATTACK, ICE_BEAM, PSYCHIC_M, RECOVER
@@ -9865,7 +9964,7 @@ SchoolKidsGroup:
 	db -1 ; end
 
 	next_list_item ; SCHOOL_KIDS (2) KIPPANDTAMMY - Route 15 (was KIPP + TOMMY)
-	db "KIPP&TAMMY@", TRAINERTYPE_MOVES
+	db "KIP&TAMMY@", TRAINERTYPE_MOVES
 	db 60
 	dw URSARING ; was Furret (too many animation frames for doubles)
 	dw BODY_SLAM, CRUNCH, CLOSE_COMBAT, PLAY_ROUGH
@@ -9878,7 +9977,7 @@ SchoolKidsGroup:
 	db -1 ; end
 
 	next_list_item ; SCHOOL_KIDS (3) BILLYANDJUNE - Route 15 (was BILLY + JOHNNY)
-	db "BILLY&JUNE@", TRAINERTYPE_MOVES
+	db "BILLY&JUN@", TRAINERTYPE_MOVES
 	db 58
 	dw FARIGIRAF
 	dw PSYCHIC_M, STOMP, CRUNCH, PSYBEAM
@@ -9897,7 +9996,7 @@ SchoolKidsGroup:
 	db -1 ; end
 
 	next_list_item ; SCHOOL_KIDS (4) SHANEANDHOPE - Route 4 (was SHARON + HOPE)
-	db "SHANE&HOPE@", TRAINERTYPE_MOVES
+	db "KENNY&JOY@", TRAINERTYPE_MOVES
 	db 51
 	dw SMEARGLE
 	dw SPORE, SHELL_SMASH, BATON_PASS, EXTREMESPEED
@@ -9915,7 +10014,7 @@ SchoolKidsGroup:
 
 PicnicPalsGroup:
 	next_list_item ; PICNIC_PALS (1) BRIDGETANDCARRIE - Goldenrod Gym (was BRIDGET + CARRIE)
-	db "BRI&CARRIE@", TRAINERTYPE_MOVES
+	db "BRI&CARI@", TRAINERTYPE_MOVES
 	db 18
 	dw SNUBBULL
 	dw PIXIE_PUNCH, LICK, BITE, HEADBUTT
@@ -9928,7 +10027,7 @@ PicnicPalsGroup:
 	db -1 ; end
 
 	next_list_item ; PICNIC_PALS (2) DANIANDKAT - Olivine Gym (was DANIELLE + KATHRYN)
-	db "DANI & KAT@", TRAINERTYPE_NORMAL
+	db "DANI&KAT@", TRAINERTYPE_NORMAL
 	db 31
 	dw LAIRON
 	db 31

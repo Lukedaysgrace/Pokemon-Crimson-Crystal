@@ -22,7 +22,7 @@ RuinsOfAlphOmanyteChamber_MapScripts:
 .HiddenDoors:
 	checkevent EVENT_WALL_OPENED_IN_OMANYTE_CHAMBER
 	iftrue .WallOpen
-	changeblock 4, 0, $2e ; closed wall
+	changeblock 4, 0, $24 ; closed wall
 .WallOpen:
 	checkevent EVENT_SOLVED_OMANYTE_PUZZLE
 	iffalse .FloorClosed
@@ -39,7 +39,7 @@ RuinsOfAlphOmanyteChamber_MapScripts:
 	showemote EMOTE_SHOCK, PLAYER, 20
 	pause 30
 	playsound SFX_STRENGTH
-	changeblock 4, 0, $30 ; open wall
+	changeblock 4, 0, $25 ; open wall
 	reloadmappart
 	earthquake 50
 	setscene SCENE_FINISHED
@@ -61,8 +61,8 @@ RuinsOfAlphOmanyteChamberPuzzle:
 	setmapscene RUINS_OF_ALPH_INNER_CHAMBER, SCENE_RUINSOFALPHINNERCHAMBER_STRANGE_PRESENCE
 	earthquake 30
 	showemote EMOTE_SHOCK, PLAYER, 15
-	changeblock 2, 2, $18 ; left hole
-	changeblock 4, 2, $19 ; right hole
+	changeblock 2, 2, $14 ; left hole
+	changeblock 4, 2, $15 ; right hole
 	reloadmappart
 	playsound SFX_STRENGTH
 	earthquake 80

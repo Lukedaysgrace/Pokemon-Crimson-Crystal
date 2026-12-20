@@ -57,7 +57,7 @@ TeamRocketBaseB3F_MapScripts:
 	callasm LanceDragoniteSetRocketVariable
 	checkevent EVENT_GOT_UP_GRADE
 	iffalse .UpGradeStillOnTable
-	changeblock 22, 6, $41 ; empty table, disc taken
+	changeblock 22, 6, $3a ; empty table, disc taken
 .UpGradeStillOnTable:
 	checkevent EVENT_OPENED_DOOR_TO_GIOVANNIS_OFFICE
 	iftrue .OpenSesame
@@ -378,7 +378,7 @@ TeamRocketBaseB3FUpGrade:
 	iffalse .NoRoom
 	setevent EVENT_GOT_UP_GRADE
 	closetext
-	changeblock 22, 6, $41 ; empty table, disc taken
+	changeblock 22, 6, $3a ; empty table, disc taken
 	reloadmappart
 	end
 

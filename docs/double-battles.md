@@ -455,8 +455,8 @@ them.
 
 Every trainer of a class listed in `DoubleBattleClasses`
 (`data/trainers/double_battles.asm`) fights a double battle: TWINS and the
-duo classes ACE DUO (Cooltrainer M + F), #FANS (#fan M + F), SCHOOL KIDS
-(Schoolboy + School Girl) and PICNIC PALS (Lass + Picnicker). Their pics are
+duo classes ACE DUO (Cooltrainer M + F), #FANS (#fan M + F), STUDENTS
+(Schoolboy + School Girl) and GAL PALS (Lass + Picnicker). Their pics are
 in `gfx/trainers/doubles/`. On the overworld, place the pair as the two
 single-class sprites side by side (for example `SPRITE_COOLTRAINER_M_NEW`
 and `SPRITE_COOLTRAINER_F_NEW` for an Ace Duo) and give both objects the same
@@ -464,17 +464,17 @@ and `SPRITE_COOLTRAINER_F_NEW` for an Ace Duo) and give both objects the same
 `constants/trainer_constants.asm` and their parties to the "Duo Class Trainer
 Parties" section of `data/trainers/parties.asm`.
 
-There are 18 duo trainers: 7 Ace Duos, 5 #fans pairs, 4 School Kids pairs
-and 2 Picnic Pals pairs. Each one was made from two trainers who used to fight
+There are 18 duo trainers: 7 Ace Duos, 5 #fans pairs, 4 Students pairs
+and 2 Gal Pals pairs. Each one was made from two trainers who used to fight
 alone. Each object keeps its own `trainer` header and texts, but both headers
 name the duo class/ID and the first trainer's `EVENT_BEAT_*` flag. The old
 single-trainer parties and constants are still in place, so phone contacts
 and other references keep working.
 
 `<ENEMY>` prints "CLASS NAME" when both fit on one text box line (18 tiles),
-and otherwise only the name (`PlaceEnemyClassAndName`). So "ACE DUO SEAN&CAROL"
-shows in full, while "SCHOOL KIDS" and "PICNIC PALS" pairs show only
-"BILLY&JUNE" and the like. Duo names are 10 characters at most.
+and otherwise only the name (`PlaceEnemyClassAndName`). The 8-tile STUDENTS
+and GAL PALS titles leave 9 tiles for the pair's names, so "STUDENTS BILLY&JUN"
+and "GAL PALS BRI&CARI" both show in full. Duo names are 10 characters at most.
 
 ### Trainers that always battle in doubles
 

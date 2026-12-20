@@ -393,14 +393,14 @@
 	const EVENT_SAFARI_ZONE_NORTH_HIDDEN_STAR_PIECE ; reused unused EVENT_174; preserve save layout
 	const EVENT_SAFARI_ZONE_NORTH_HIDDEN_RARE_CANDY ; reused unused EVENT_175; preserve save layout
 	const EVENT_SAFARI_ZONE_NORTH_HIDDEN_MAX_ETHER ; reused unused EVENT_176; preserve save layout
-	const EVENT_177
-	const EVENT_178
-	const EVENT_179
-	const EVENT_17A
+	const EVENT_CELADON_HOTEL_KITCHEN_HIDDEN_FULL_RESTORE ; reused unused EVENT_177; preserve save layout
+	const EVENT_CELADON_HOTEL_ROOM_301_HIDDEN_PP_UP ; reused unused EVENT_178; preserve save layout
+	const EVENT_CELADON_HOTEL_ROOM_401_HIDDEN_MAX_REVIVE ; reused unused EVENT_179; preserve save layout
+	const EVENT_BEAT_ROCKER_JETT ; Celadon Hotel 302 tag battle (with Brody); reused unused EVENT_17A
 	const EVENT_17B
-	const EVENT_17C
-	const EVENT_17D
-	const EVENT_17E
+	const EVENT_BEAT_GENTLEMAN_WINSTON ; reused unused EVENT_17C; preserve save layout
+	const EVENT_BEAT_COOLTRAINERF_MARGO ; reused unused EVENT_17D; preserve save layout
+	const EVENT_BEAT_SCIENTIST_HOLLIS ; reused unused EVENT_17E; preserve save layout
 	const EVENT_17F
 	const EVENT_180
 	const EVENT_181
