@@ -670,6 +670,20 @@ ENDM
 	map_attributes Route7SaffronGate, ROUTE_7_SAFFRON_GATE, $00, 0
 	map_attributes Route17Route18Gate, ROUTE_17_ROUTE_18_GATE, $00, 0
 	map_attributes CeladonTriadVault, CELADON_TRIAD_VAULT, $00, 0
+	map_attributes CeladonChiefHouse, CELADON_CHIEF_HOUSE, $00, 0
+	map_attributes CeladonHotel, CELADON_HOTEL, $00, 0
+	map_attributes CeladonHotel2F, CELADON_HOTEL_2F, $00, 0
+	map_attributes CeladonHotel3F, CELADON_HOTEL_3F, $00, 0
+	map_attributes CeladonHotel4F, CELADON_HOTEL_4F, $00, 0
+	map_attributes CeladonHotelRoom201, CELADON_HOTEL_ROOM_201, $00, 0
+	map_attributes CeladonHotelRoom202, CELADON_HOTEL_ROOM_202, $00, 0
+	map_attributes CeladonHotelRoom203, CELADON_HOTEL_ROOM_203, $00, 0
+	map_attributes CeladonHotelRoom301, CELADON_HOTEL_ROOM_301, $00, 0
+	map_attributes CeladonHotelRoom302, CELADON_HOTEL_ROOM_302, $00, 0
+	map_attributes CeladonHotelRoom303, CELADON_HOTEL_ROOM_303, $00, 0
+	map_attributes CeladonHotelRoom401, CELADON_HOTEL_ROOM_401, $00, 0
+	map_attributes CeladonHotelPenthouse, CELADON_HOTEL_PENTHOUSE, $00, 0
+	map_attributes CeladonHotelKitchen, CELADON_HOTEL_KITCHEN, $00, 0
 	map_attributes ManiasHouse, MANIAS_HOUSE, $00, 0
 	map_attributes CianwoodGym, CIANWOOD_GYM, $00, 0
 	map_attributes CianwoodPokecenter1F, CIANWOOD_POKECENTER_1F, $00, 0

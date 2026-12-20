@@ -264,6 +264,49 @@ GetSprite:
 	ret
 
 GetNPCSpriteData:
+	; Keep the Gen 1 sheets local to these two rooms without allocating
+	; additional global sprite IDs.
+	ld c, a
+	ld a, [wMapGroup]
+	cp GROUP_CELADON_HOTEL
+	jr nz, .standard
+	ld a, [wMapNumber]
+	cp MAP_CELADON_HOTEL
+	jr z, .hotel
+	cp MAP_CELADON_HOTEL_KITCHEN
+	jr z, .hotel_kitchen
+	cp MAP_CELADON_CHIEF_HOUSE
+	jr nz, .standard
+	ld a, c
+	ld hl, CeladonRocketSpriteData
+	cp SPRITE_ROCKET
+	ret z
+	jr .standard
+
+.hotel
+	ld a, c
+	ld hl, CeladonReceptionistSpriteData
+	cp SPRITE_RECEPTIONIST
+	ret z
+	ld hl, CeladonBeautySpriteData
+	cp SPRITE_BUENA
+	ret z
+	ld hl, CeladonSuperNerdSpriteData
+	cp SPRITE_SUPER_NERD
+	ret z
+	jr .standard
+
+.hotel_kitchen
+	ld a, c
+	ld hl, HotelChefSpriteData
+	cp SPRITE_CLERK
+	ret z
+	ld hl, HotelWaitressSpriteData
+	cp SPRITE_LASS
+	ret z
+
+.standard
+	ld a, c
 	ld hl, MunchlaxSpriteData
 	cp SPRITE_MUNCHLAX
 	ret z

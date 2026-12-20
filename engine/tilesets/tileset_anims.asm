@@ -71,7 +71,8 @@ TilesetKantoAnim:
 	dw ViridianForestTreeLeft2, AnimateViridianForestTree
 	dw NULL,  AnimateFlowerTile
 	dw ViridianForestTreeRight2, AnimateViridianForestTree
-	dw NULL,  WaitTileAnimation
+	; Celadon City fountain spray (bank-0 tile $5f, as in TILESET_PARK)
+	dw vTiles2 tile $5f, AnimateFountain
 	dw NULL,  StandingTileFrame8
 	dw NULL,  DoneTileAnimation
 
@@ -361,6 +362,7 @@ TilesetViridianGymAnim:
 TilesetVermilionGymAnim:
 TilesetSaffronGymAnim:
 TilesetFuchsiaGymAnim:
+TilesetHotelAnim:
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
