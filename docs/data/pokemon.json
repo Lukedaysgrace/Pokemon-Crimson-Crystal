@@ -3919,6 +3919,11 @@
         "move": "Agility"
       },
       {
+        "level": 32,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
+      },
+      {
         "level": 34,
         "const": "NIGHT_SLASH",
         "move": "Night Slash"
@@ -25746,6 +25751,11 @@
         "level": 40,
         "const": "STONE_EDGE",
         "move": "Stone Edge"
+      },
+      {
+        "level": 40,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
       },
       {
         "level": 44,
@@ -62454,6 +62464,11 @@
         "move": "Rage"
       },
       {
+        "level": 37,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
+      },
+      {
         "level": 42,
         "const": "CLOSE_COMBAT",
         "move": "Close Combat"
@@ -93638,10 +93653,10 @@
     "number": 209,
     "stats": {
       "HP": 70,
-      "Attack": 40,
+      "Attack": 55,
       "Defense": 50,
       "Speed": 25,
-      "Sp. Atk": 55,
+      "Sp. Atk": 40,
       "Sp. Def": 50
     },
     "types": [
@@ -93650,7 +93665,7 @@
     ],
     "abilities": [
       "Thick Fat",
-      "Ice Body",
+      "Strong Jaw",
       "Slush Rush"
     ],
     "ability_slots": [
@@ -93659,7 +93674,7 @@
         "slot": 1
       },
       {
-        "name": "Ice Body",
+        "name": "Strong Jaw",
         "slot": 2
       },
       {
@@ -93699,9 +93714,19 @@
         "move": "Encore"
       },
       {
+        "level": 12,
+        "const": "BITE",
+        "move": "Bite"
+      },
+      {
         "level": 16,
         "const": "WATER_PULSE",
         "move": "Water Pulse"
+      },
+      {
+        "level": 18,
+        "const": "ICE_FANG",
+        "move": "Ice Fang"
       },
       {
         "level": 19,
@@ -93712,6 +93737,11 @@
         "level": 22,
         "const": "BODY_SLAM",
         "move": "Body Slam"
+      },
+      {
+        "level": 24,
+        "const": "HYPER_FANG",
+        "move": "Hyper Fang"
       },
       {
         "level": 25,
@@ -93727,6 +93757,11 @@
         "level": 28,
         "const": "HAIL",
         "move": "Hail"
+      },
+      {
+        "level": 30,
+        "const": "CRUNCH",
+        "move": "Crunch"
       },
       {
         "level": 31,
@@ -93849,10 +93884,10 @@
     ],
     "updated_stats": {
       "HP": 70,
-      "Attack": 40,
+      "Attack": 55,
       "Defense": 50,
       "Speed": 25,
-      "Sp. Atk": 55,
+      "Sp. Atk": 40,
       "Sp. Def": 50
     },
     "original_stats": {
@@ -94063,10 +94098,10 @@
     "number": 210,
     "stats": {
       "HP": 90,
-      "Attack": 60,
+      "Attack": 75,
       "Defense": 70,
       "Speed": 45,
-      "Sp. Atk": 75,
+      "Sp. Atk": 60,
       "Sp. Def": 70
     },
     "types": [
@@ -94075,7 +94110,7 @@
     ],
     "abilities": [
       "Thick Fat",
-      "Ice Body",
+      "Strong Jaw",
       "Slush Rush"
     ],
     "ability_slots": [
@@ -94084,7 +94119,7 @@
         "slot": 1
       },
       {
-        "name": "Ice Body",
+        "name": "Strong Jaw",
         "slot": 2
       },
       {
@@ -94124,9 +94159,19 @@
         "move": "Encore"
       },
       {
+        "level": 12,
+        "const": "BITE",
+        "move": "Bite"
+      },
+      {
         "level": 16,
         "const": "WATER_PULSE",
         "move": "Water Pulse"
+      },
+      {
+        "level": 18,
+        "const": "ICE_FANG",
+        "move": "Ice Fang"
       },
       {
         "level": 19,
@@ -94144,6 +94189,11 @@
         "move": "Swagger"
       },
       {
+        "level": 24,
+        "const": "HYPER_FANG",
+        "move": "Hyper Fang"
+      },
+      {
         "level": 26,
         "const": "REST",
         "move": "Rest"
@@ -94157,6 +94207,11 @@
         "level": 30,
         "const": "HAIL",
         "move": "Hail"
+      },
+      {
+        "level": 32,
+        "const": "CRUNCH",
+        "move": "Crunch"
       },
       {
         "level": 34,
@@ -94286,10 +94341,10 @@
     ],
     "updated_stats": {
       "HP": 90,
-      "Attack": 60,
+      "Attack": 75,
       "Defense": 70,
       "Speed": 45,
-      "Sp. Atk": 75,
+      "Sp. Atk": 60,
       "Sp. Def": 70
     },
     "original_stats": {
@@ -94485,10 +94540,10 @@
     "number": 211,
     "stats": {
       "HP": 110,
-      "Attack": 80,
+      "Attack": 95,
       "Defense": 90,
       "Speed": 65,
-      "Sp. Atk": 95,
+      "Sp. Atk": 80,
       "Sp. Def": 90
     },
     "types": [
@@ -94497,7 +94552,7 @@
     ],
     "abilities": [
       "Thick Fat",
-      "Ice Body",
+      "Strong Jaw",
       "Slush Rush"
     ],
     "ability_slots": [
@@ -94506,7 +94561,7 @@
         "slot": 1
       },
       {
-        "name": "Ice Body",
+        "name": "Strong Jaw",
         "slot": 2
       },
       {
@@ -94524,11 +94579,6 @@
         "level": 1,
         "const": "GROWL",
         "move": "Growl"
-      },
-      {
-        "level": 1,
-        "const": "ICE_FANG",
-        "move": "Ice Fang"
       },
       {
         "level": 1,
@@ -94551,6 +94601,11 @@
         "move": "Encore"
       },
       {
+        "level": 12,
+        "const": "BITE",
+        "move": "Bite"
+      },
+      {
         "level": 16,
         "const": "WATER_PULSE",
         "move": "Water Pulse"
@@ -94559,6 +94614,11 @@
         "level": 18,
         "const": "AVALANCHE",
         "move": "Avalanche"
+      },
+      {
+        "level": 18,
+        "const": "ICE_FANG",
+        "move": "Ice Fang"
       },
       {
         "level": 19,
@@ -94574,6 +94634,11 @@
         "level": 24,
         "const": "SWAGGER",
         "move": "Swagger"
+      },
+      {
+        "level": 24,
+        "const": "HYPER_FANG",
+        "move": "Hyper Fang"
       },
       {
         "level": 26,
@@ -94596,6 +94661,11 @@
         "move": "Body Press"
       },
       {
+        "level": 32,
+        "const": "CRUNCH",
+        "move": "Crunch"
+      },
+      {
         "level": 34,
         "const": "ICE_BEAM",
         "move": "Ice Beam"
@@ -94606,9 +94676,9 @@
         "move": "Aqua Tail"
       },
       {
-        "level": 40,
-        "const": "CRUNCH",
-        "move": "Crunch"
+        "level": 38,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
       },
       {
         "level": 44,
@@ -94731,10 +94801,10 @@
     ],
     "updated_stats": {
       "HP": 110,
-      "Attack": 80,
+      "Attack": 95,
       "Defense": 90,
       "Speed": 65,
-      "Sp. Atk": 95,
+      "Sp. Atk": 80,
       "Sp. Def": 90
     },
     "original_stats": {
@@ -108134,6 +108204,11 @@
         "level": 32,
         "const": "ROAR",
         "move": "Roar"
+      },
+      {
+        "level": 34,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
       },
       {
         "level": 36,
@@ -131458,6 +131533,11 @@
         "move": "Rock Blast"
       },
       {
+        "level": 39,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
+      },
+      {
         "level": 40,
         "const": "SCALE_SHOT",
         "move": "Scale Shot"
@@ -135849,7 +135929,7 @@
     "anim": {
       "sheet": "assets/pokemon/dusknoir.sheet.png",
       "size": 56,
-      "frames": 9,
+      "frames": 8,
       "main": [
         [
           1,
@@ -135865,63 +135945,63 @@
         ],
         [
           4,
-          5
+          6
         ],
         [
           5,
-          3
+          6
         ],
         [
           6,
-          3
+          6
         ],
         [
           5,
-          3
+          6
         ],
         [
           6,
-          3
+          6
         ],
         [
           5,
-          3
+          6
         ],
         [
           6,
-          3
+          6
         ],
         [
           5,
-          3
+          6
         ],
         [
           6,
-          3
+          6
         ],
         [
           5,
-          3
+          6
         ],
         [
           6,
-          3
+          6
         ],
         [
           5,
-          3
+          6
         ],
         [
           6,
-          3
+          6
         ],
         [
           5,
-          3
+          6
         ],
         [
           6,
-          3
+          6
         ],
         [
           4,
@@ -135929,43 +136009,15 @@
         ],
         [
           3,
-          5
+          6
         ],
         [
           2,
-          4
+          6
         ],
         [
           1,
-          3
-        ],
-        [
-          7,
-          3
-        ],
-        [
-          1,
-          3
-        ],
-        [
-          7,
-          3
-        ],
-        [
-          1,
-          3
-        ],
-        [
-          7,
-          3
-        ],
-        [
-          1,
-          3
-        ],
-        [
-          7,
-          3
+          10
         ]
       ],
       "idle": [
@@ -135974,7 +136026,7 @@
           12
         ],
         [
-          8,
+          7,
           12
         ],
         [
@@ -135982,7 +136034,7 @@
           12
         ],
         [
-          8,
+          7,
           12
         ]
       ],
@@ -139238,6 +139290,11 @@
         "level": 45,
         "const": "DARK_PULSE",
         "move": "Dark Pulse"
+      },
+      {
+        "level": 45,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
       },
       {
         "level": 46,
@@ -146874,6 +146931,11 @@
         "level": 35,
         "const": "TORMENT",
         "move": "Torment"
+      },
+      {
+        "level": 36,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
       },
       {
         "level": 38,
@@ -189790,6 +189852,11 @@
         "move": "Crunch"
       },
       {
+        "level": 24,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
+      },
+      {
         "level": 34,
         "const": "STEALTH_ROCK",
         "move": "Stealth Rock"
@@ -199099,6 +199166,11 @@
         "level": 26,
         "const": "WORK_UP",
         "move": "Work Up"
+      },
+      {
+        "level": 28,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
       },
       {
         "level": 29,
@@ -223212,6 +223284,11 @@
         "move": "Stealth Rock"
       },
       {
+        "level": 37,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
+      },
+      {
         "level": 38,
         "const": "IRON_DEFENSE",
         "move": "Iron Defense"
@@ -225703,6 +225780,11 @@
         "level": 36,
         "const": "CRUNCH",
         "move": "Crunch"
+      },
+      {
+        "level": 41,
+        "const": "JAW_LOCK",
+        "move": "Jaw Lock"
       },
       {
         "level": 46,
