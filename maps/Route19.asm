@@ -15,12 +15,12 @@ Route19_MapScripts:
 .ClearRocks:
 	farscall CheckSouthernKantoAccessScript
 	iftrue .Done
-	changeblock  6,  6, $7a ; rock
-	changeblock  8,  6, $7a ; rock
-	changeblock 10,  6, $7a ; rock
-	changeblock 12,  8, $7a ; rock
-	changeblock  4,  8, $7a ; rock
-	changeblock 10, 10, $7a ; rock
+	changeblock  6,  6, $78 ; rock
+	changeblock  8,  6, $78 ; rock
+	changeblock 10,  6, $78 ; rock
+	changeblock 12,  8, $78 ; rock
+	changeblock  4,  8, $78 ; rock
+	changeblock 10, 10, $78 ; rock
 .Done:
 	return
 

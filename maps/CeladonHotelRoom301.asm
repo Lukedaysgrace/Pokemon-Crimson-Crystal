@@ -9,13 +9,41 @@ CeladonHotelRoom301_MapScripts:
 
 	db 0 ; callbacks
 
-CeladonHotelRoom301CooltrainerFScript:
-	jumptextfaceplayer CeladonHotelRoom301CooltrainerFText
+TrainerCooltrainerfMargo:
+	trainer COOLTRAINERF, COOLTRAINERF_MARGO, EVENT_BEAT_COOLTRAINERF_MARGO, CooltrainerfMargoSeenText, CooltrainerfMargoBeatenText, 0, .Script
 
-CeladonHotelRoom301CooltrainerFText:
+.Script:
+	endifjustbattled
+	opentext
+	writetext CooltrainerfMargoAfterBattleText
+	waitbutton
+	closetext
+	end
+
+CeladonHotelRoom301HiddenPPUp:
+	hiddenitem PP_UP, EVENT_CELADON_HOTEL_ROOM_301_HIDDEN_PP_UP
+
+CooltrainerfMargoSeenText:
 	text "I'm in town to"
 	line "challenge ERIKA."
-	cont "I need my rest!"
+
+	para "Fire and ice beat"
+	line "grass, right? Let"
+	cont "me warm up on you!"
+	done
+
+CooltrainerfMargoBeatenText:
+	text "If I lose to you,"
+	line "how will I beat"
+	cont "ERIKA?"
+	done
+
+CooltrainerfMargoAfterBattleText:
+	text "I'd better get"
+	line "some rest before"
+	cont "my GYM battle."
+
+	para "Good night!"
 	done
 
 CeladonHotelRoom301_MapEvents:
@@ -27,7 +55,8 @@ CeladonHotelRoom301_MapEvents:
 
 	db 0 ; coord events
 
-	db 0 ; bg events
+	db 1 ; bg events
+	bg_event  5,  1, BGEVENT_ITEM, CeladonHotelRoom301HiddenPPUp
 
 	db 1 ; object events
-	object_event  8,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonHotelRoom301CooltrainerFScript, -1
+	object_event  8,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfMargo, -1

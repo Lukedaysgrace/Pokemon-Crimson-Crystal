@@ -362,6 +362,8 @@ CeladonSuperNerdSpriteGFX::    INCBIN "gfx/sprites/celadon_super_nerd.2bpp"
 CeladonRocketSpriteGFX::       INCBIN "gfx/sprites/celadon_rocket.2bpp"
 
 SECTION "Celadon Hotel Kitchen Sprites", ROMX
-; Chef: Rage Blue's cook. Waitress: Polished Crystal.
+; Chef: Rage Blue's cook, recoloured for Gen 2 (face and hands in colour 1 =
+; skin, hat and uniform in colour 2; see LoadHotelKitchenObjectPalette).
+; Waitress: Polished Crystal.
 HotelChefSpriteGFX::     INCBIN "gfx/sprites/hotel_chef.2bpp"
 HotelWaitressSpriteGFX:: INCBIN "gfx/sprites/hotel_waitress.2bpp"

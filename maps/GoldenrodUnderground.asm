@@ -51,7 +51,7 @@ GoldenrodUnderground_MapScripts:
 	return
 
 .LockBasementDoor:
-	changeblock 18, 6, $3d ; locked door
+	changeblock 18, 6, $34 ; locked door
 	return
 
 .CheckDayOfWeek:
@@ -390,7 +390,7 @@ BasementDoorScript::
 	writetext GoldenrodUndergroundBasementKeyOpenedDoorText
 	waitbutton
 	closetext
-	changeblock 18, 6, $2e ; unlocked door
+	changeblock 18, 6, $26 ; unlocked door
 	reloadmappart
 	closetext
 	setevent EVENT_USED_BASEMENT_KEY

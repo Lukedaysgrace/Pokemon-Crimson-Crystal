@@ -29,7 +29,7 @@ ForestRivalryRemainsTiles::
 	checkevent EVENT_VIRIDIAN_FOREST_ZANGOOSE_PERISHED
 	iffalse .Done
 	; Only the upper-left 16x16 quadrant differs from the normal $93 floor.
-	changeblock 2, 30, $a4
+	changeblock 2, 30, $8f
 .Done:
 	return
 

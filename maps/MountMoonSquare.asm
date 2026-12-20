@@ -26,7 +26,7 @@ MountMoonSquare_MapScripts:
 .CraterTiles:
 	checkevent EVENT_MT_MOON_WISHING_STAR_CRASHED
 	iffalse .NoCrater
-	changeblock 20, 14, $9f
+	changeblock 20, 14, $8a
 .NoCrater:
 	return
 
@@ -98,7 +98,7 @@ MountMoonSquareWishingStarCrash::
 	earthquake 80
 	waitsfx
 	setevent EVENT_MT_MOON_WISHING_STAR_CRASHED
-	changeblock 20, 14, $9f
+	changeblock 20, 14, $8a
 	reloadmappart
 	opentext
 	writetext MountMoonSquareStarCrashedText

@@ -38,11 +38,10 @@ CeladonHotel4FPokefanFText:
 CeladonHotel4F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	db 3 ; warp events
 	warp_event 18,  0, CELADON_HOTEL_3F, 2
 	warp_event  4,  0, CELADON_HOTEL_ROOM_401, 1
 	warp_event 14,  0, CELADON_HOTEL_PENTHOUSE, 1
-	warp_event 15,  0, CELADON_HOTEL_PENTHOUSE, 2
 
 	db 0 ; coord events
 

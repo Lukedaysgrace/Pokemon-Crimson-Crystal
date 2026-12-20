@@ -196,6 +196,6 @@ CeladonRocketSpriteData:
 	overworld_sprite CeladonRocketSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BROWN
 ; Celadon Hotel kitchen: SPRITE_CLERK is a chef, SPRITE_LASS a waitress.
 HotelChefSpriteData:
-	overworld_sprite HotelChefSpriteGFX, 12, WALKING_SPRITE, PAL_OW_SILVER
+	overworld_sprite HotelChefSpriteGFX, 12, WALKING_SPRITE, PAL_OW_ROCK
 HotelWaitressSpriteData:
 	overworld_sprite HotelWaitressSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
