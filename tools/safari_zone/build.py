@@ -8,8 +8,8 @@ Every block is an existing JOHTO tileset block, plus two blocks this script
 appends to the JOHTO tileset (built only from tiles already in johto.png):
   $E4  forest tall grass - looks exactly like $03; the engine reads the block
        id to give the forest its own encounter table
-  $E5-$E7  Nugget Bridge style bridge (planks + posts, tiles copied
-       from the KANTO tileset into blank JOHTO slots)
+  $E5-$E7  Nugget Bridge style bridge (posts copied from the KANTO tileset
+       into blank JOHTO slots; the planks are JOHTO's own tile $07)
   $E8/$E9  plain path with an up / down warp edge (the two maps are linked
        by warps, like the Gen 1 SAFARI ZONE areas)
 
@@ -389,7 +389,7 @@ OVERRIDES = {
 COPIED_TILES = {
     ('kanto', 0x2A): 0x82, ('kanto', 0x2B): 0x83,   # Nugget Bridge posts
     ('kanto', 0x3A): 0x84, ('kanto', 0x3B): 0x85,
-    ('kanto', 0x4B): 0x86,                          # Nugget Bridge planks
+    # (Nugget Bridge planks: kanto $4B is the same tile as JOHTO's own $07)
     ('kanto', 0xA8): 0x87,                          # cliff stairs
     # fountain spray, animated by AnimateSafariFountain. Bank-1 tile $58, never
     # $7F: bank-0 $7F is the text box space tile and is never loaded from here.
@@ -421,7 +421,7 @@ W = 0x14  # animated water
 SNOW_TOP = [0x6A, 0x6C, 0x6A, 0x6A, 0x6C, 0x6A, 0x6C, 0x6C]  # top half of snow block $89
 SAFARI_BLOCKS = [  # (comment, 16 png tiles, 16 palettes, collision)
     ('safari forest grass', None, None, 'TALL_GRASS, TALL_GRASS, TALL_GRASS, TALL_GRASS'),       # $E4
-    ('safari bridge planks', [0x86] * 16, [PAL_BROWN] * 16, 'FLOOR, FLOOR, FLOOR, FLOOR'),       # $E5
+    ('safari bridge planks', [0x07] * 16, [PAL_BROWN] * 16, 'FLOOR, FLOOR, FLOOR, FLOOR'),       # $E5
     ('safari bridge: water | posts', [W, W, 0x82, 0x83, W, W, 0x84, 0x85] * 2,
      [PAL_WATER, PAL_WATER, PAL_GRAY, PAL_GRAY] * 4, 'WATER, WALL, WATER, WALL'),                  # $E6
     ('safari bridge: posts | water', [0x82, 0x83, W, W, 0x84, 0x85, W, W] * 2,
@@ -470,17 +470,30 @@ def ensure_tileset_blocks():
     meta_p = os.path.join(ROOT, 'data/tilesets/johto_metatiles.bin')
     attr_p = os.path.join(ROOT, 'data/tilesets/johto_attributes.bin')
     coll_p = os.path.join(ROOT, 'data/tilesets/johto_collision.asm')
-    meta = bytearray(open(meta_p, 'rb').read())[:FIRST_SAFARI_BLOCK * 16]
-    attr = bytearray(open(attr_p, 'rb').read())[:FIRST_SAFARI_BLOCK * 16]
+    # Blocks after the SAFARI ones (the glassy pond blocks from $F1,
+    # engine/tilesets/glassy_pond.asm) are kept as they are.
+    end = FIRST_SAFARI_BLOCK + len(SAFARI_BLOCKS)
+    old_meta = bytearray(open(meta_p, 'rb').read())
+    old_attr = bytearray(open(attr_p, 'rb').read())
+    meta = old_meta[:FIRST_SAFARI_BLOCK * 16]
+    attr = old_attr[:FIRST_SAFARI_BLOCK * 16]
+    meta_tail, attr_tail = old_meta[end * 16:], old_attr[end * 16:]
     assert len(meta) == FIRST_SAFARI_BLOCK * 16
     lines = open(coll_p).read().rstrip('\n').split('\n')
-    coll, count = [], 0
+    coll, coll_tail, count = [], [], 0
     for line in lines:
         if line.strip().startswith('tilecoll'):
-            if count == FIRST_SAFARI_BLOCK:
-                break
             count += 1
-        coll.append(line)
+            if count > end:
+                coll_tail.append(line)
+            elif count > FIRST_SAFARI_BLOCK:
+                continue
+            else:
+                coll.append(line)
+        elif count <= FIRST_SAFARI_BLOCK:
+            coll.append(line)
+        else:
+            coll_tail.append(line)
     for i, (comment, tiles, pals, collision) in enumerate(SAFARI_BLOCKS):
         if tiles is None:  # forest grass: exact copy of tall grass $03
             meta += meta[0x03 * 16:0x04 * 16]
@@ -496,6 +509,9 @@ def ensure_tileset_blocks():
                 meta.append(t & 0x7F)
                 attr.append((0x08 if t >= 0x80 else 0) | pal)
         coll.append('\ttilecoll %s ; %02x (%s)' % (collision, FIRST_SAFARI_BLOCK + i, comment))
+    meta += meta_tail
+    attr += attr_tail
+    coll += coll_tail
     open(meta_p, 'wb').write(meta)
     open(attr_p, 'wb').write(attr)
     open(coll_p, 'w').write('\n'.join(coll) + '\n')

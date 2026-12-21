@@ -85,6 +85,10 @@ TILESETS = {
         # The SAFARI ZONE fountain (blocks $eb/$ec) animates bank-1 tile $58
         # only in those two maps (AnimateSafariFountain), for the same reason.
         slot_exempt_blocks={0xea, 0xeb, 0xec},
+        # Glassy ponds (engine/tilesets/glassy_pond.asm) draw their bank
+        # shadows in $59-$5b, in any block. Ponds are never open sea, and they
+        # draw their own tiles back in on every animation cycle.
+        pond_slots={0x59, 0x5a, 0x5b},
         land={(0x06, 0)},
         rock=(0x58, 0)),
     'TILESET_JOHTO_MODERN': dict(
@@ -245,6 +249,8 @@ class Tileset:
             fail(f'{self.name}: metatiles, attributes and collision disagree on block count')
         for i, (t, a) in enumerate(zip(self.meta, self.attr)):
             if i // 16 in cfg.get('slot_exempt_blocks', ()):
+                continue
+            if a & ATTR_BANK and t in cfg.get('pond_slots', ()):
                 continue
             if a & ATTR_BANK and t in self.slots:
                 fail(f'{self.name}: block ${i // 16:02x} uses VRAM bank 1 tile ${t:02x}, '

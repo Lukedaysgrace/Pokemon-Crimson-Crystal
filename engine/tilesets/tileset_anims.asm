@@ -179,7 +179,7 @@ TilesetForestAnim:
 	dw NULL,  DoneTileAnimation
 
 TilesetJohtoAnim:
-	dw vTiles2 tile $14, AnimateWaterTile
+	dw vTiles2 tile $14, AnimateJohtoWaterTile
 	dw NULL,  AnimateSilentCryptLights
 	; (former Route 39 windmill slots; kept as waits so the cycle stays 13 frames)
 	; The SAFARI ZONE fountain spray: JOHTO bank-1 tile $58 (tileset tile $d8),
@@ -256,6 +256,20 @@ TilesetAzaleaGymAnim:
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  AnimateFlowerTile
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  StandingTileFrame8
+	dw NULL,  DoneTileAnimation
+
+TilesetCeladonGymAnim:
+; Erika's flower beds sway like the ones outdoors (the flower is tile $0d here).
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw NULL,  WaitTileAnimation
+	dw vTiles2 tile $0d, AnimateFlowerTileAt
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  StandingTileFrame8
@@ -352,7 +366,6 @@ TilesetShucksAnim:
 TilesetTriadLoungeAnim:
 TilesetTriadVaultAnim:
 TilesetVioletGymAnim:
-TilesetCeladonGymAnim:
 TilesetGoldenrodGymAnim:
 TilesetMahoganyGymAnim:
 TilesetOlivineGymAnim:
@@ -644,6 +657,13 @@ AnimateWaterTile:
 
 WaterTileFrames:
 	INCBIN "gfx/tilesets/water/water.2bpp"
+
+AnimateJohtoWaterTile:
+; Glassy ponds (engine/tilesets/glassy_pond.asm) keep their water still and
+; draw the shadows of their banks instead.
+	call GlassyPondWaterTrampoline
+	ret c
+	jr AnimateWaterTile
 
 ; Block $94's upper corners are the same two base tiles used by Ilex's
 ; restless trees, stored at $0a/$0d in VRAM bank 1 instead of $0c/$0f in bank 0.
@@ -944,7 +964,12 @@ GameCornerMarqueeFrames:
 	INCBIN "gfx/tilesets/game_corner_marquee/2.2bpp"
 
 AnimateFlowerTile:
-; No parameters.
+; No parameters: sways the overworld flower in tile $03.
+	ld de, vTiles2 tile $03
+	; fallthrough
+
+AnimateFlowerTileAt:
+; Parameter: de = destination tile (for tilesets that keep the flower elsewhere).
 
 ; Save sp in bc (see WriteTile).
 	ld hl, sp+0
@@ -956,19 +981,21 @@ AnimateFlowerTile:
 	and %10
 
 ; CGB has different color mappings for flowers.
-	ld e, a
+	ld h, a
 	ldh a, [hCGB]
 	and 1
-	add e
+	add h
 
 	swap a
-	ld e, a
-	ld d, 0
-	ld hl, FlowerTileFrames
-	add hl, de
+	add LOW(FlowerTileFrames)
+	ld l, a
+	ld a, 0
+	adc HIGH(FlowerTileFrames)
+	ld h, a
 	ld sp, hl
 
-	ld hl, vTiles2 tile $03
+	ld h, d
+	ld l, e
 
 	jp WriteTile
 

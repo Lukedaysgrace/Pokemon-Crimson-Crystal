@@ -3874,6 +3874,13 @@ wGoldenrodStreetlightPreviousPalettes:: db
 wGoldenrodStreetlightPaletteUpload:: db
 
 
+SECTION "Glassy Pond Camera", WRAMX, BANK[5]
+; RenderPondReflections (engine/overworld/weather.asm)
+wGlassyPondCamera:: ds 2 ; x, y: wPlayerBGMapOffset + 16 * wX/YCoord, taken standing still
+wGlassyPondBaseX:: dw    ; OAM x of the map's left edge this frame
+wGlassyPondBaseY:: dw    ; OAM y of the map's top edge this frame
+
+
 SECTION "Double Battle RAM", WRAMX, BANK[5]
 ; Double battles (engine/battle/double_battle.asm, docs/double-battles.md).
 

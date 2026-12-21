@@ -1710,6 +1710,9 @@ def main():
         if name == 'azalea_gym':
             # the overworld flower tile, which AnimateFlowerTile sways in slot $03
             seeded = {0x03: tuple(tuple(r) for r in load_png_tiles(ROOT / 'gfx/tilesets/flower/cgb_1.png')[0])}
+        if name == 'celadon_gym':
+            # the bed flowers: TilesetCeladonGymAnim sways them in slot $0d
+            seeded = {0x0d: tuple(tuple(r) for r in load_png_tiles(ROOT / 'gfx/tilesets/flower/cgb_1.png')[0])}
         if name == 'blackthorn_gym':
             seeded = {slot: tuple(tuple(r) for r in t) for slot, t in zip(LAVA_PHASE_SLOTS, LAVA_MARKERS)}
         store = TileStore(seeded, TILE_SLOTS)
