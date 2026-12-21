@@ -521,6 +521,9 @@ JOHTO_POKEMON EQU const_value
 	const SPHEAL            ; restored after the internal forms; regional Dex order is separate
 	const SEALEO            ;
 	const WALREIN           ;
+	const BELDUM            ;
+	const METANG            ;
+	const METAGROSS         ;
 NUM_POKEMON EQU const_value + -1
 NUM_POKEDEX_ENTRIES EQU NUM_POKEMON - 2 ; Excludes the two internal forms
 

@@ -508,3 +508,6 @@ PokemonCries::
 	mon_cry CRY_SEEL,        $0aa,  $0ff ; SPHEAL
 	mon_cry CRY_SEEL,        $039,  $140 ; SEALEO
 	mon_cry CRY_SEEL,       -$02c,  $200 ; WALREIN
+	mon_cry CRY_METAPOD,     $0a0,  $0c0 ; BELDUM
+	mon_cry CRY_LAIRON,      $020,  $120 ; METANG
+	mon_cry CRY_AGGRON,     -$040,  $180 ; METAGROSS

@@ -1581,6 +1581,21 @@ SECTION "Walrein Pics", ROMX
 WalreinFrontpic: INCBIN "gfx/pokemon/walrein/front.animated.2bpp.lz"
 WalreinBackpic: INCBIN "gfx/pokemon/walrein/back.2bpp.lz"
 
+SECTION "Beldum Pics", ROMX
+
+BeldumFrontpic: INCBIN "gfx/pokemon/beldum/front.animated.2bpp.lz"
+BeldumBackpic: INCBIN "gfx/pokemon/beldum/back.2bpp.lz"
+
+SECTION "Metang Pics", ROMX
+
+MetangFrontpic: INCBIN "gfx/pokemon/metang/front.animated.2bpp.lz"
+MetangBackpic: INCBIN "gfx/pokemon/metang/back.2bpp.lz"
+
+SECTION "Metagross Pics", ROMX
+
+MetagrossFrontpic: INCBIN "gfx/pokemon/metagross/front.animated.2bpp.lz"
+MetagrossBackpic: INCBIN "gfx/pokemon/metagross/back.2bpp.lz"
+
 ; Female Butterfree is a gender appearance form of BUTTERFREE, not a species.
 SECTION "Butterfree Female Pics", ROMX
 

@@ -504,3 +504,6 @@ MenuIconPointers:
 	dba SphealMenuIcon
 	dba SealeoMenuIcon
 	dba WalreinMenuIcon
+	dba BeldumMenuIcon
+	dba MetangMenuIcon
+	dba MetagrossMenuIcon

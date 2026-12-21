@@ -510,3 +510,6 @@ MonMenuIconPals:
 	icon_pals BLUE  , GRAY   ; SPHEAL
 	icon_pals BLUE  , GRAY   ; SEALEO
 	icon_pals BLUE  , GRAY   ; WALREIN
+	icon_pals BLUE  , GRAY   ; BELDUM
+	icon_pals BLUE  , GRAY   ; METANG
+	icon_pals BLUE  , GRAY   ; METAGROSS

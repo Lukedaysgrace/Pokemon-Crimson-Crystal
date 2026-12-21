@@ -4,7 +4,8 @@
 ; Check both the old data checksum and move-table checksum before expanding.
 ; Only the in-game save is upgraded; species and move indexes do not change.
 
-assert (NUM_POKEMON + 7) / 8 == 63
+; Legacy only: nothing calls this since the v7 clean break (CheckPrimarySaveFile
+; rejects every other version), so it no longer tracks the current Dex size.
 
 upgrade_pokedex_copy: MACRO
 	ld a, BANK(\1CheckValue1)

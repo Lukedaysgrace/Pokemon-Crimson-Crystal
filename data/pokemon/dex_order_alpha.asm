@@ -38,6 +38,7 @@ AlphabeticalPokedexOrder:
 	dw BAXCALIBUR
 	dw BAYLEEF
 	dw BEEDRILL
+	dw BELDUM
 	dw BELLOSSOM
 	dw BELLSPROUT
 	dw BISHARP
@@ -271,6 +272,8 @@ AlphabeticalPokedexOrder:
 	dw MEOWTH_ALOLAN
 	dw MEOWTH_GALARIAN
 	dw MESMERIA
+	dw METAGROSS
+	dw METANG
 	dw METAPOD
 	dw MEW
 	dw MEWTWO

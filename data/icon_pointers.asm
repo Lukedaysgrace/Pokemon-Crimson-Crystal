@@ -503,3 +503,6 @@ IconPointers:
 	dba SphealIcon
 	dba SealeoIcon
 	dba WalreinIcon
+	dba BeldumIcon
+	dba MetangIcon
+	dba MetagrossIcon

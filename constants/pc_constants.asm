@@ -98,4 +98,5 @@ PCANIM_QUICKFRAMES EQU  9
 	const PAL_PC_SHADOW
 
 ; Save file format
-SAVE_FORMAT_VERSION EQU 7 ; 7: Bloodmoon Teddiursa/Ursaring removed, species IDs after Aegislash shifted; clean break (older versions, including the old v3/v4 upgrade path, are rejected)
+SAVE_FORMAT_VERSION EQU 8 ; 8: Beldum line added (505 species), Dex flag arrays grew to 64 bytes; clean break (v7 and older are rejected)
+; 7: Bloodmoon Teddiursa/Ursaring removed, species IDs after Aegislash shifted; clean break (older versions, including the old v3/v4 upgrade path, are rejected)

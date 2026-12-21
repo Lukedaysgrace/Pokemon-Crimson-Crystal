@@ -504,6 +504,9 @@ TechnicalTutorPointers::
 	dba TechnicalTutor_SPHEAL ; SPHEAL
 	dba TechnicalTutor_SEALEO ; SEALEO
 	dba TechnicalTutor_WALREIN ; WALREIN
+	dba TechnicalTutor_None ; BELDUM
+	dba TechnicalTutor_METANG ; METANG
+	dba TechnicalTutor_METANG ; METAGROSS
 assert (@ - TechnicalTutorPointers) == NUM_POKEMON * 3
 
 SECTION "Blackthorn Tutor Moves 1", ROMX
@@ -12312,4 +12315,22 @@ TechnicalTutor_WALREIN:
 	dw MIMIC
 	dw SUPER_FANG
 	dw SWORDS_DANCE
+	dw 0
+
+TechnicalTutor_METANG:
+	dw AERIAL_ACE
+	dw BODY_PRESS
+	dw BODY_SLAM
+	dw BRICK_BREAK
+	dw DOUBLE_EDGE
+	dw DOUBLE_TEAM
+	dw ENDURE
+	dw EXPLOSION
+	dw FRUSTRATION
+	dw GYRO_BALL
+	dw HEAVY_SLAM
+	dw MIMIC
+	dw PSYCH_UP
+	dw ROCK_SLIDE
+	dw SNORE
 	dw 0

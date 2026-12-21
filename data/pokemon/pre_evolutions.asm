@@ -503,4 +503,7 @@ PreEvolutionSpecies::
 	dw 0 ; SPHEAL
 	dw SPHEAL ; SEALEO
 	dw SEALEO ; WALREIN
+	dw 0 ; BELDUM
+	dw BELDUM ; METANG
+	dw METANG ; METAGROSS
 assert (@ - PreEvolutionSpecies) == NUM_POKEMON * 2

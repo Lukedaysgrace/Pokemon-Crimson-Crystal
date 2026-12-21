@@ -507,4 +507,7 @@ FollowerColors::
 	ds 4 * 2 ; SPHEAL
 	ds 4 * 2 ; SEALEO
 	ds 4 * 2 ; WALREIN
+	ds 4 * 2 ; BELDUM
+	ds 4 * 2 ; METANG
+	ds 4 * 2 ; METAGROSS
 	assert @ - FollowerColors == NUM_POKEMON * 4 * 2, "FollowerColors size"

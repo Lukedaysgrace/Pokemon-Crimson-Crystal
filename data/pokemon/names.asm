@@ -505,3 +505,6 @@ PokemonNames::
 	db "SPHEAL@@@@"
 	db "SEALEO@@@@"
 	db "WALREIN@@@"
+	db "BELDUM@@@@"
+	db "METANG@@@@"
+	db "METAGROSS@"
