@@ -218,8 +218,8 @@ describe('save read/write transactions', () => {
   });
   it('round trips Jirachi and every October move in party and boxed records', () => {
     const jirachi = game.species.find((s) => s.const === 'JIRACHI')!;
-    // Removing the retired Nuzleaf and Galarian Corsola slots moved Jirachi from 496 to 494.
-    expect(jirachi.index).toBe(494);
+    // Removing the separate Bloodmoon Teddiursa and Ursaring species moved Jirachi to 492.
+    expect(jirachi.index).toBe(492);
     const additions = game.moves.filter((m) => m.index > 421 && m.index <= 439);
     expect(additions).toHaveLength(18);
     expect(game.moves.find((m) => m.const === 'DOOM_DESIRE')).toMatchObject({ power: 160, accuracy: 100 });

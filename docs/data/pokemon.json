@@ -139335,35 +139335,75 @@
     "anim": {
       "sheet": "assets/pokemon/hydreigon.sheet.png",
       "size": 56,
-      "frames": 7,
+      "frames": 5,
       "main": [
         [
           0,
-          15
+          7
         ],
         [
           1,
-          15
+          6
         ],
         [
           2,
-          15
+          7
         ],
         [
           3,
-          15
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          0,
+          7
         ],
         [
           4,
-          15
+          7
         ],
         [
-          5,
-          15
+          0,
+          6
         ],
         [
-          6,
-          15
+          4,
+          7
+        ],
+        [
+          0,
+          6
         ]
       ],
       "idle": [
@@ -229318,9 +229358,970 @@
     ]
   },
   {
+    "const": "BELDUM",
+    "name": "Beldum",
+    "number": 500,
+    "stats": {
+      "HP": 40,
+      "Attack": 55,
+      "Defense": 80,
+      "Speed": 30,
+      "Sp. Atk": 35,
+      "Sp. Def": 60
+    },
+    "types": [
+      "Steel",
+      "Psychic"
+    ],
+    "abilities": [
+      "Clear Body",
+      "Tough Claws"
+    ],
+    "ability_slots": [
+      {
+        "name": "Clear Body",
+        "slot": 1
+      },
+      {
+        "name": "Tough Claws",
+        "slot": 3
+      }
+    ],
+    "learnset": [
+      {
+        "level": 1,
+        "const": "TACKLE",
+        "move": "Tackle"
+      },
+      {
+        "level": 1,
+        "const": "TAKE_DOWN",
+        "move": "Take Down"
+      },
+      {
+        "level": 1,
+        "const": "IRON_DEFENSE",
+        "move": "Iron Defense"
+      },
+      {
+        "level": 1,
+        "const": "IRON_HEAD",
+        "move": "Iron Head"
+      }
+    ],
+    "evolutions": [
+      {
+        "method": "EVOLVE_LEVEL",
+        "args": [
+          "20"
+        ],
+        "target": "METANG",
+        "text": "Level 20",
+        "target_name": "Metang",
+        "target_slug": "metang"
+      }
+    ],
+    "egg_moves": [],
+    "tmhm": [],
+    "info": {
+      "catch_rate": 3,
+      "base_exp": 60,
+      "items": [
+        "NO_ITEM",
+        "METAL_COAT"
+      ],
+      "gender": "Gender unknown",
+      "egg_cycles": 40,
+      "growth": "Slow",
+      "egg_groups": [
+        "Mineral"
+      ]
+    },
+    "sprite": "assets/pokemon/beldum.png",
+    "tutor_moves": [],
+    "blackthorn_tutor_moves": [],
+    "evolves_from": null,
+    "updated_types": [
+      "Steel",
+      "Psychic"
+    ],
+    "updated_stats": {
+      "HP": 40,
+      "Attack": 55,
+      "Defense": 80,
+      "Speed": 30,
+      "Sp. Atk": 35,
+      "Sp. Def": 60
+    },
+    "anim": {
+      "sheet": "assets/pokemon/beldum.sheet.png",
+      "size": 56,
+      "frames": 4,
+      "main": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "idle": [
+        [
+          3,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "gap": 18
+    },
+    "back_size": 48,
+    "sprite_size": 56,
+    "back": "assets/pokemon/beldum.back.png",
+    "tmhm_labeled": []
+  },
+  {
+    "const": "METANG",
+    "name": "Metang",
+    "number": 501,
+    "stats": {
+      "HP": 60,
+      "Attack": 75,
+      "Defense": 100,
+      "Speed": 50,
+      "Sp. Atk": 55,
+      "Sp. Def": 80
+    },
+    "types": [
+      "Steel",
+      "Psychic"
+    ],
+    "abilities": [
+      "Clear Body",
+      "Tough Claws"
+    ],
+    "ability_slots": [
+      {
+        "name": "Clear Body",
+        "slot": 1
+      },
+      {
+        "name": "Tough Claws",
+        "slot": 3
+      }
+    ],
+    "learnset": [
+      {
+        "level": 1,
+        "const": "TACKLE",
+        "move": "Tackle"
+      },
+      {
+        "level": 1,
+        "const": "TAKE_DOWN",
+        "move": "Take Down"
+      },
+      {
+        "level": 1,
+        "const": "IRON_DEFENSE",
+        "move": "Iron Defense"
+      },
+      {
+        "level": 1,
+        "const": "IRON_HEAD",
+        "move": "Iron Head"
+      },
+      {
+        "level": 20,
+        "const": "CONFUSION",
+        "move": "Confusion"
+      },
+      {
+        "level": 20,
+        "const": "METAL_CLAW",
+        "move": "Metal Claw"
+      },
+      {
+        "level": 23,
+        "const": "PURSUIT",
+        "move": "Pursuit"
+      },
+      {
+        "level": 26,
+        "const": "PSYBEAM",
+        "move": "Psybeam"
+      },
+      {
+        "level": 29,
+        "const": "ZEN_HEADBUTT",
+        "move": "Zen Headbutt"
+      },
+      {
+        "level": 32,
+        "const": "BULLET_PUNCH",
+        "move": "Bullet Punch"
+      },
+      {
+        "level": 35,
+        "const": "SCARY_FACE",
+        "move": "Scary Face"
+      },
+      {
+        "level": 38,
+        "const": "AGILITY",
+        "move": "Agility"
+      },
+      {
+        "level": 41,
+        "const": "PSYCHIC_M",
+        "move": "Psychic"
+      },
+      {
+        "level": 44,
+        "const": "METEOR_MASH",
+        "move": "Meteor Mash"
+      },
+      {
+        "level": 50,
+        "const": "HYPER_BEAM",
+        "move": "Hyper Beam"
+      }
+    ],
+    "evolutions": [
+      {
+        "method": "EVOLVE_LEVEL",
+        "args": [
+          "45"
+        ],
+        "target": "METAGROSS",
+        "text": "Level 45",
+        "target_name": "Metagross",
+        "target_slug": "metagross"
+      }
+    ],
+    "egg_moves": [],
+    "tmhm": [
+      "HEADBUTT",
+      "ROCK_TOMB",
+      "TOXIC",
+      "ROCK_SMASH",
+      "HIDDEN_POWER",
+      "SUNNY_DAY",
+      "HYPER_BEAM",
+      "PROTECT",
+      "RAIN_DANCE",
+      "FACADE",
+      "IRON_HEAD",
+      "EARTHQUAKE",
+      "RETURN",
+      "PSYCHIC_M",
+      "SHADOW_BALL",
+      "MUD_SLAP",
+      "SWAGGER",
+      "ICE_PUNCH",
+      "FLASH_CANNON",
+      "SANDSTORM",
+      "SWIFT",
+      "THUNDERPUNCH",
+      "REST",
+      "HONE_CLAWS",
+      "ZEN_HEADBUTT",
+      "STRENGTH",
+      "FLASH"
+    ],
+    "info": {
+      "catch_rate": 3,
+      "base_exp": 147,
+      "items": [
+        "NO_ITEM",
+        "METAL_COAT"
+      ],
+      "gender": "Gender unknown",
+      "egg_cycles": 40,
+      "growth": "Slow",
+      "egg_groups": [
+        "Mineral"
+      ]
+    },
+    "sprite": "assets/pokemon/metang.png",
+    "tutor_moves": [
+      "SUBSTITUTE",
+      "SLEEP_TALK",
+      "REFLECT",
+      "LIGHT_SCREEN"
+    ],
+    "blackthorn_tutor_moves": [
+      "AERIAL_ACE",
+      "BODY_PRESS",
+      "BODY_SLAM",
+      "BRICK_BREAK",
+      "DOUBLE_EDGE",
+      "DOUBLE_TEAM",
+      "ENDURE",
+      "EXPLOSION",
+      "FRUSTRATION",
+      "GYRO_BALL",
+      "HEAVY_SLAM",
+      "MIMIC",
+      "PSYCH_UP",
+      "ROCK_SLIDE",
+      "SNORE"
+    ],
+    "evolves_from": {
+      "const": "BELDUM",
+      "name": "Beldum",
+      "slug": "beldum",
+      "text": "Level 20"
+    },
+    "updated_types": [
+      "Steel",
+      "Psychic"
+    ],
+    "updated_stats": {
+      "HP": 60,
+      "Attack": 75,
+      "Defense": 100,
+      "Speed": 50,
+      "Sp. Atk": 55,
+      "Sp. Def": 80
+    },
+    "anim": {
+      "sheet": "assets/pokemon/metang.sheet.png",
+      "size": 48,
+      "frames": 5,
+      "main": [
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "idle": [
+        [
+          0,
+          16
+        ]
+      ],
+      "gap": 18
+    },
+    "back_size": 48,
+    "sprite_size": 48,
+    "back": "assets/pokemon/metang.back.png",
+    "tmhm_labeled": [
+      {
+        "tm": "TM02",
+        "const": "HEADBUTT",
+        "move": "Headbutt"
+      },
+      {
+        "tm": "TM04",
+        "const": "ROCK_TOMB",
+        "move": "Rock Tomb"
+      },
+      {
+        "tm": "TM06",
+        "const": "TOXIC",
+        "move": "Toxic"
+      },
+      {
+        "tm": "TM08",
+        "const": "ROCK_SMASH",
+        "move": "Rock Smash"
+      },
+      {
+        "tm": "TM10",
+        "const": "HIDDEN_POWER",
+        "move": "Hidden Power"
+      },
+      {
+        "tm": "TM11",
+        "const": "SUNNY_DAY",
+        "move": "Sunny Day"
+      },
+      {
+        "tm": "TM15",
+        "const": "HYPER_BEAM",
+        "move": "Hyper Beam"
+      },
+      {
+        "tm": "TM17",
+        "const": "PROTECT",
+        "move": "Protect"
+      },
+      {
+        "tm": "TM18",
+        "const": "RAIN_DANCE",
+        "move": "Rain Dance"
+      },
+      {
+        "tm": "TM21",
+        "const": "FACADE",
+        "move": "Facade"
+      },
+      {
+        "tm": "TM23",
+        "const": "IRON_HEAD",
+        "move": "Iron Head"
+      },
+      {
+        "tm": "TM26",
+        "const": "EARTHQUAKE",
+        "move": "Earthquake"
+      },
+      {
+        "tm": "TM27",
+        "const": "RETURN",
+        "move": "Return"
+      },
+      {
+        "tm": "TM29",
+        "const": "PSYCHIC_M",
+        "move": "Psychic"
+      },
+      {
+        "tm": "TM30",
+        "const": "SHADOW_BALL",
+        "move": "Shadow Ball"
+      },
+      {
+        "tm": "TM31",
+        "const": "MUD_SLAP",
+        "move": "Mud-Slap"
+      },
+      {
+        "tm": "TM32",
+        "const": "SWAGGER",
+        "move": "Swagger"
+      },
+      {
+        "tm": "TM33",
+        "const": "ICE_PUNCH",
+        "move": "Ice Punch"
+      },
+      {
+        "tm": "TM34",
+        "const": "FLASH_CANNON",
+        "move": "Flash Cannon"
+      },
+      {
+        "tm": "TM37",
+        "const": "SANDSTORM",
+        "move": "Sandstorm"
+      },
+      {
+        "tm": "TM39",
+        "const": "SWIFT",
+        "move": "Swift"
+      },
+      {
+        "tm": "TM41",
+        "const": "THUNDERPUNCH",
+        "move": "Thunder Punch"
+      },
+      {
+        "tm": "TM44",
+        "const": "REST",
+        "move": "Rest"
+      },
+      {
+        "tm": "TM50",
+        "const": "HONE_CLAWS",
+        "move": "Hone Claws"
+      },
+      {
+        "tm": "TM52",
+        "const": "ZEN_HEADBUTT",
+        "move": "Zen Headbutt"
+      },
+      {
+        "tm": "HM04",
+        "const": "STRENGTH",
+        "move": "Strength"
+      },
+      {
+        "tm": "HM05",
+        "const": "FLASH",
+        "move": "Flash"
+      }
+    ]
+  },
+  {
+    "const": "METAGROSS",
+    "name": "Metagross",
+    "number": 502,
+    "stats": {
+      "HP": 80,
+      "Attack": 135,
+      "Defense": 130,
+      "Speed": 70,
+      "Sp. Atk": 95,
+      "Sp. Def": 90
+    },
+    "types": [
+      "Steel",
+      "Psychic"
+    ],
+    "abilities": [
+      "Clear Body",
+      "Tough Claws"
+    ],
+    "ability_slots": [
+      {
+        "name": "Clear Body",
+        "slot": 1
+      },
+      {
+        "name": "Tough Claws",
+        "slot": 3
+      }
+    ],
+    "learnset": [
+      {
+        "level": 1,
+        "const": "TACKLE",
+        "move": "Tackle"
+      },
+      {
+        "level": 1,
+        "const": "TAKE_DOWN",
+        "move": "Take Down"
+      },
+      {
+        "level": 1,
+        "const": "IRON_DEFENSE",
+        "move": "Iron Defense"
+      },
+      {
+        "level": 1,
+        "const": "IRON_HEAD",
+        "move": "Iron Head"
+      },
+      {
+        "level": 20,
+        "const": "CONFUSION",
+        "move": "Confusion"
+      },
+      {
+        "level": 20,
+        "const": "METAL_CLAW",
+        "move": "Metal Claw"
+      },
+      {
+        "level": 23,
+        "const": "PURSUIT",
+        "move": "Pursuit"
+      },
+      {
+        "level": 26,
+        "const": "PSYBEAM",
+        "move": "Psybeam"
+      },
+      {
+        "level": 29,
+        "const": "ZEN_HEADBUTT",
+        "move": "Zen Headbutt"
+      },
+      {
+        "level": 32,
+        "const": "BULLET_PUNCH",
+        "move": "Bullet Punch"
+      },
+      {
+        "level": 35,
+        "const": "SCARY_FACE",
+        "move": "Scary Face"
+      },
+      {
+        "level": 38,
+        "const": "AGILITY",
+        "move": "Agility"
+      },
+      {
+        "level": 41,
+        "const": "PSYCHIC_M",
+        "move": "Psychic"
+      },
+      {
+        "level": 44,
+        "const": "METEOR_MASH",
+        "move": "Meteor Mash"
+      },
+      {
+        "level": 45,
+        "const": "HAMMER_ARM",
+        "move": "Hammer Arm"
+      },
+      {
+        "level": 60,
+        "const": "HYPER_BEAM",
+        "move": "Hyper Beam"
+      }
+    ],
+    "evolutions": [],
+    "egg_moves": [],
+    "tmhm": [
+      "HEADBUTT",
+      "ROCK_TOMB",
+      "TOXIC",
+      "ROCK_SMASH",
+      "HIDDEN_POWER",
+      "SUNNY_DAY",
+      "HYPER_BEAM",
+      "PROTECT",
+      "RAIN_DANCE",
+      "FACADE",
+      "IRON_HEAD",
+      "EARTHQUAKE",
+      "RETURN",
+      "PSYCHIC_M",
+      "SHADOW_BALL",
+      "MUD_SLAP",
+      "SWAGGER",
+      "ICE_PUNCH",
+      "FLASH_CANNON",
+      "SANDSTORM",
+      "SWIFT",
+      "THUNDERPUNCH",
+      "REST",
+      "HONE_CLAWS",
+      "ZEN_HEADBUTT",
+      "STRENGTH",
+      "FLASH"
+    ],
+    "info": {
+      "catch_rate": 3,
+      "base_exp": 255,
+      "items": [
+        "NO_ITEM",
+        "METAL_COAT"
+      ],
+      "gender": "Gender unknown",
+      "egg_cycles": 40,
+      "growth": "Slow",
+      "egg_groups": [
+        "Mineral"
+      ]
+    },
+    "sprite": "assets/pokemon/metagross.png",
+    "tutor_moves": [
+      "SUBSTITUTE",
+      "SLEEP_TALK",
+      "REFLECT",
+      "LIGHT_SCREEN"
+    ],
+    "blackthorn_tutor_moves": [
+      "AERIAL_ACE",
+      "BODY_PRESS",
+      "BODY_SLAM",
+      "BRICK_BREAK",
+      "DOUBLE_EDGE",
+      "DOUBLE_TEAM",
+      "ENDURE",
+      "EXPLOSION",
+      "FRUSTRATION",
+      "GYRO_BALL",
+      "HEAVY_SLAM",
+      "MIMIC",
+      "PSYCH_UP",
+      "ROCK_SLIDE",
+      "SNORE"
+    ],
+    "evolves_from": {
+      "const": "METANG",
+      "name": "Metang",
+      "slug": "metang",
+      "text": "Level 45"
+    },
+    "updated_types": [
+      "Steel",
+      "Psychic"
+    ],
+    "updated_stats": {
+      "HP": 80,
+      "Attack": 135,
+      "Defense": 130,
+      "Speed": 70,
+      "Sp. Atk": 95,
+      "Sp. Def": 90
+    },
+    "anim": {
+      "sheet": "assets/pokemon/metagross.sheet.png",
+      "size": 56,
+      "frames": 7,
+      "main": [
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "idle": [
+        [
+          0,
+          16
+        ]
+      ],
+      "gap": 18
+    },
+    "back_size": 48,
+    "sprite_size": 56,
+    "back": "assets/pokemon/metagross.back.png",
+    "tmhm_labeled": [
+      {
+        "tm": "TM02",
+        "const": "HEADBUTT",
+        "move": "Headbutt"
+      },
+      {
+        "tm": "TM04",
+        "const": "ROCK_TOMB",
+        "move": "Rock Tomb"
+      },
+      {
+        "tm": "TM06",
+        "const": "TOXIC",
+        "move": "Toxic"
+      },
+      {
+        "tm": "TM08",
+        "const": "ROCK_SMASH",
+        "move": "Rock Smash"
+      },
+      {
+        "tm": "TM10",
+        "const": "HIDDEN_POWER",
+        "move": "Hidden Power"
+      },
+      {
+        "tm": "TM11",
+        "const": "SUNNY_DAY",
+        "move": "Sunny Day"
+      },
+      {
+        "tm": "TM15",
+        "const": "HYPER_BEAM",
+        "move": "Hyper Beam"
+      },
+      {
+        "tm": "TM17",
+        "const": "PROTECT",
+        "move": "Protect"
+      },
+      {
+        "tm": "TM18",
+        "const": "RAIN_DANCE",
+        "move": "Rain Dance"
+      },
+      {
+        "tm": "TM21",
+        "const": "FACADE",
+        "move": "Facade"
+      },
+      {
+        "tm": "TM23",
+        "const": "IRON_HEAD",
+        "move": "Iron Head"
+      },
+      {
+        "tm": "TM26",
+        "const": "EARTHQUAKE",
+        "move": "Earthquake"
+      },
+      {
+        "tm": "TM27",
+        "const": "RETURN",
+        "move": "Return"
+      },
+      {
+        "tm": "TM29",
+        "const": "PSYCHIC_M",
+        "move": "Psychic"
+      },
+      {
+        "tm": "TM30",
+        "const": "SHADOW_BALL",
+        "move": "Shadow Ball"
+      },
+      {
+        "tm": "TM31",
+        "const": "MUD_SLAP",
+        "move": "Mud-Slap"
+      },
+      {
+        "tm": "TM32",
+        "const": "SWAGGER",
+        "move": "Swagger"
+      },
+      {
+        "tm": "TM33",
+        "const": "ICE_PUNCH",
+        "move": "Ice Punch"
+      },
+      {
+        "tm": "TM34",
+        "const": "FLASH_CANNON",
+        "move": "Flash Cannon"
+      },
+      {
+        "tm": "TM37",
+        "const": "SANDSTORM",
+        "move": "Sandstorm"
+      },
+      {
+        "tm": "TM39",
+        "const": "SWIFT",
+        "move": "Swift"
+      },
+      {
+        "tm": "TM41",
+        "const": "THUNDERPUNCH",
+        "move": "Thunder Punch"
+      },
+      {
+        "tm": "TM44",
+        "const": "REST",
+        "move": "Rest"
+      },
+      {
+        "tm": "TM50",
+        "const": "HONE_CLAWS",
+        "move": "Hone Claws"
+      },
+      {
+        "tm": "TM52",
+        "const": "ZEN_HEADBUTT",
+        "move": "Zen Headbutt"
+      },
+      {
+        "tm": "HM04",
+        "const": "STRENGTH",
+        "move": "Strength"
+      },
+      {
+        "tm": "HM05",
+        "const": "FLASH",
+        "move": "Flash"
+      }
+    ]
+  },
+  {
     "const": "JIRACHI",
     "name": "Jirachi",
-    "number": 500,
+    "number": 503,
     "stats": {
       "HP": 100,
       "Attack": 100,
