@@ -1706,6 +1706,11 @@ FollowerChooseColorSlot:
 	jr nz, .weather_ok
 	set PAL_OW_PINK, d
 .weather_ok
+	; glassy ponds mirror the clouds in the pink one (RenderPondReflections)
+	farcall IsGlassyPondMap
+	jr nc, .pond_ok
+	set PAL_OW_PINK, d
+.pond_ok
 	; The Battle Tower loads a new opponent after the map palettes are set.
 	; Keep the trainer colors available throughout the streak.
 	ld a, [wMapGroup]

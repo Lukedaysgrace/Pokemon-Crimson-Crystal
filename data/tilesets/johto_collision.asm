@@ -226,16 +226,22 @@
 	tilecoll WALL, WALL, WALL, WALL ; e1
 	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; e2
 	tilecoll WATER, WATER, WATER, WATER ; e3
-	tilecoll TALL_GRASS, TALL_GRASS, TALL_GRASS, TALL_GRASS ; e4 (safari forest grass)
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; e5 (safari bridge planks)
-	tilecoll WATER, WALL, WATER, WALL ; e6 (safari bridge: water | posts)
-	tilecoll WALL, WATER, WALL, WATER ; e7 (safari bridge: posts | water)
-	tilecoll WARP_CARPET_UP, WARP_CARPET_UP, FLOOR, FLOOR ; e8 (safari path, warp going up)
-	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WARP_CARPET_DOWN ; e9 (safari path, warp going down)
-	tilecoll WALL, WALL, WALL, WALL ; ea (safari National Park tree)
-	tilecoll WATER, WALL, WATER, WALL ; eb (safari fountain, left)
-	tilecoll WALL, WATER, WALL, WATER ; ec (safari fountain, right)
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; ed (safari cliff stairs)
-	tilecoll LONG_GRASS, LONG_GRASS, LONG_GRASS, LONG_GRASS ; ee (safari wild grass (National Park))
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; ef (safari snow stairs)
-	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; f0 (safari puddle on grass)
+	tilecoll TALL_GRASS, TALL_GRASS, TALL_GRASS, TALL_GRASS ; e4
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; e5
+	tilecoll WATER, WALL, WATER, WALL ; e6
+	tilecoll WALL, WATER, WALL, WATER ; e7
+	tilecoll WARP_CARPET_UP, WARP_CARPET_UP, FLOOR, FLOOR ; e8
+	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WARP_CARPET_DOWN ; e9
+	tilecoll WALL, WALL, WALL, WALL ; ea
+	tilecoll WATER, WALL, WATER, WALL ; eb
+	tilecoll WALL, WATER, WALL, WATER ; ec
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; ed
+	tilecoll LONG_GRASS, LONG_GRASS, LONG_GRASS, LONG_GRASS ; ee
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; ef
+	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; f0
+	tilecoll WATER, WATER, WATER, WATER ; f1
+	tilecoll WATER, WATER, WATER, WATER ; f2
+	tilecoll WATER, WATER, WATER, WATER ; f3
+	tilecoll WATER, WATER, WATER, WATER ; f4
+	tilecoll WATER, WATER, WATER, WATER ; f5
+	tilecoll WATER, WATER, WATER, WATER ; f6

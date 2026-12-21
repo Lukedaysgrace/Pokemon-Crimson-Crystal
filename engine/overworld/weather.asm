@@ -14,6 +14,8 @@ _SetCurrentWeather::
 	; at boot, and the render timers wrap themselves into range.
 	call SelectCurrentWeather
 	ldh [hCurWeather], a
+	; the player has just been placed, and stands still
+	call SetPondCamera
 	jp LoadWeatherGraphics
 
 SelectCurrentWeather:
@@ -574,7 +576,11 @@ LoadWeatherGraphics::
 	jr z, .sand
 	cp OW_WEATHER_CHERRY_BLOSSOMS
 	jr z, .blossoms
-	ret
+	call PondReflectionsShowing
+	ret nc
+	ld de, PondCloudGFX
+	ld c, (PondCloudGFXEnd - PondCloudGFX) / LEN_2BPP_TILE
+	jr .load
 
 .rain
 	ld de, RainWeatherGFX
@@ -637,6 +643,10 @@ AnimateWeatherOnIdle::
 	cp OW_WEATHER_RAIN
 	ld a, b
 	jr nc, .check_window
+	; Cloud reflections keep drifting across a glassy pond too.
+	call PondReflectionsShowing
+	ld a, b
+	jr c, .check_window
 	bit VRAMSTATE_SPEECH_TEXTBOX_F, a
 	jr z, .done
 	ld a, [wMapGroup]
@@ -848,7 +858,9 @@ _DoOverworldWeather:
 .particles
 	ldh a, [hCurWeather]
 	cp OW_WEATHER_RAIN
-	ret c ; none, harsh sun and overcast have no particles
+	; None, harsh sun and overcast have no particles, but under a clear sky a
+	; glassy pond mirrors the clouds.
+	jp c, RenderPondReflections
 	jr z, RenderRain
 	cp OW_WEATHER_THUNDERSTORM
 	jr z, .thunderstorm
@@ -1128,6 +1140,503 @@ WrapWeatherY:
 	ret c
 	sub SCREEN_HEIGHT_PX
 	ret
+
+; Cloud reflections on glassy ponds (engine/tilesets/glassy_pond.asm).
+;
+; Each pond has a schedule of cloud passes (data/maps/glassy_pond_clouds.asm,
+; planned by tools/glassy_pond_clouds.py): one cloud crossing one lane of the
+; pond, left to right, with its own start time, height, speed and facing, so
+; they come along at uneven intervals and never drift along together. The
+; schedule runs on the game clock and repeats every POND_CLOUD_CYCLE ticks.
+;
+; A cloud is drawn behind the background, so it only shows on colour 0, which
+; on a glassy pond map is the open water: it slips under the bank shadows,
+; the banks and anything standing on the water's edge. A lane runs from the
+; outer edge of the left bank to the outer edge of the right one (in map
+; pixels). A cloud comes in from under the left bank and goes out under the
+; right one, which with their shadows hide 12 pixels on each side; each
+; 8-pixel column of the cloud is left out while it would reach past a bank,
+; so it never shows on the ground beyond.
+;
+; The clouds stay put on the map as the screen scrolls, like any object.
+; Standing still, wPlayerBGMapOffset + 16 * wX/YCoord does not change; in
+; the middle of a step it is off by exactly the part of the step taken, which
+; is the scroll still to come. SetPondCamera takes it while standing still.
+DEF POND_CLOUD_TICK_FRAMES EQU 4
+DEF POND_CLOUD_CYCLE_MINUTES EQU 6
+DEF POND_CLOUD_CYCLE EQU POND_CLOUD_CYCLE_MINUTES * 60 * 60 / POND_CLOUD_TICK_FRAMES ; ticks
+DEF POND_CLOUD_MAX_TICKS EQU 512 ; no pass is longer than this
+DEF POND_CLOUD_FLIP EQU 1 << 7 ; in the speed byte: the cloud faces the other way
+DEF POND_CLOUD_SPEED_MASK EQU %11111 ; pixels every 16 ticks
+	assert 60 % POND_CLOUD_CYCLE_MINUTES == 0, "the cloud schedule must line up again every hour"
+	assert POND_CLOUD_MAX_TICKS == $200
+
+PondReflectionsShowing:
+; Carry if this is a glassy pond under a clear sky (no weather, or harsh
+; sunlight). Preserves bc and de.
+	ldh a, [hCurWeather]
+	cp OW_WEATHER_OVERCAST
+	ret nc
+	farcall IsGlassyPondMap
+	ret
+
+RenderPondReflections:
+	call PondReflectionsShowing
+	ret nc
+	call GetPondCloudPasses
+	ret nc
+	push hl
+	ld a, [wPlayerStepFlags]
+	and a
+	call z, SetPondCamera
+	call SetPondBase
+	call GetPondCloudTicks
+	pop hl
+.pass
+; pond_cloud: dw start tick, dw lane left edge x, dw cloud top y,
+; db lane width, db speed (| POND_CLOUD_FLIP)
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	and c
+	inc a
+	ret z ; dw -1: end
+	push de
+	push hl
+	; ticks since this pass started
+	ld a, e
+	sub c
+	ld l, a
+	ld a, d
+	sbc b
+	ld h, a
+	jr nc, .got_ticks
+	ld bc, POND_CLOUD_CYCLE
+	add hl, bc ; it started before the cycle came round
+.got_ticks
+	ld a, h
+	cp HIGH(POND_CLOUD_MAX_TICKS)
+	jr nc, .next ; long gone, or yet to come
+	ld b, h
+	ld c, l
+	pop hl
+	push hl
+	ld de, 5
+	add hl, de
+	ld a, [hl]
+	and POND_CLOUD_SPEED_MASK
+	ld hl, 0
+.speed
+	add hl, bc
+	dec a
+	jr nz, .speed
+	; position along the lane = ticks * speed / 16
+	srl h
+	rr l
+	srl h
+	rr l
+	srl h
+	rr l
+	srl h
+	rr l
+	ld a, h
+	and a
+	jr nz, .next
+	ld e, l
+	pop hl
+	push hl
+	inc hl
+	inc hl
+	inc hl
+	inc hl
+	ld d, [hl] ; lane width
+	ld a, d
+	sub TILE_WIDTH
+	cp e
+	jr c, .next ; gone under the right bank
+	pop hl
+	push hl
+	call .Place
+	pop hl
+	push hl
+	ld de, 5
+	add hl, de
+	ld a, [hl]
+	call .Draw
+.next
+	pop hl
+	ld de, 6
+	add hl, de
+	pop de
+	jr .pass
+
+.Place:
+; hl -> lane left edge x, cloud top y; d = lane width, e = position.
+; The cloud's left edge is 4 pixels left of the lane's at position 0.
+; hFFBF, hFFC0 = OAM x of its left and right columns, hFFC1, hFFC2 = OAM y
+; of its top and bottom rows (0: not drawn). InitSprites is done with them.
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wGlassyPondBaseX)
+	ldh [rSVBK], a
+	ld a, [hli]
+	add e
+	ld c, a
+	ld a, [hli]
+	adc 0
+	ld b, a
+	push hl
+	ld hl, -4
+	add hl, bc
+	ld a, [wGlassyPondBaseX]
+	ld c, a
+	ld a, [wGlassyPondBaseX + 1]
+	ld b, a
+	add hl, bc ; OAM x of the left column
+	xor a
+	ldh [hFFBF], a
+	ldh [hFFC0], a
+	ld a, e
+	cp 4
+	jr c, .no_left ; still reaching out past the left bank
+	call .OnScreenX
+	ldh [hFFBF], a
+.no_left
+	ld bc, TILE_WIDTH
+	add hl, bc
+	ld a, d
+	sub 12
+	cp e
+	jr c, .no_right ; reaching out past the right bank
+	call .OnScreenX
+	ldh [hFFC0], a
+.no_right
+	pop hl
+	ld a, [hli]
+	ld c, a
+	ld b, [hl]
+	ld a, [wGlassyPondBaseY]
+	add c
+	ld l, a
+	ld a, [wGlassyPondBaseY + 1]
+	adc b
+	ld h, a ; OAM y of the top row
+	call .OnScreenY
+	ldh [hFFC1], a
+	ld bc, TILE_WIDTH
+	add hl, bc
+	call .OnScreenY
+	ldh [hFFC2], a
+	pop af
+	ldh [rSVBK], a
+	ret
+
+.OnScreenX:
+; a = l if OAM x hl is on screen, else 0
+	ld a, h
+	and a
+	jr nz, .off
+	ld a, l
+	cp SCREEN_WIDTH_PX + TILE_WIDTH
+	ret c
+.off
+	xor a
+	ret
+
+.OnScreenY:
+; a = l if OAM y hl is on screen, else 0
+	ld a, h
+	and a
+	jr nz, .off
+	ld a, l
+	cp SCREEN_HEIGHT_PX + 2 * TILE_WIDTH
+	jr nc, .off
+	cp TILE_WIDTH + 1
+	jr c, .off
+	ret
+
+.Draw:
+; a = speed byte: POND_CLOUD_FLIP mirrors the cloud
+	ld e, VRAM_BANK_1 | PAL_OW_PINK | PRIORITY
+	and POND_CLOUD_FLIP
+	jr z, .facing
+	ld e, VRAM_BANK_1 | PAL_OW_PINK | PRIORITY | X_FLIP
+	ld a, 1 ; the columns swap tiles
+.facing
+	push af
+	ldh a, [hFFC1]
+	ld b, a
+	ldh a, [hFFBF]
+	ld c, a
+	pop af
+	push af
+	add WEATHER_TILE ; top left
+	call .Piece
+	ldh a, [hFFC0]
+	ld c, a
+	pop af
+	push af
+	xor 1
+	add WEATHER_TILE ; top right
+	call .Piece
+	ldh a, [hFFC2]
+	ld b, a
+	ldh a, [hFFBF]
+	ld c, a
+	pop af
+	push af
+	add WEATHER_TILE + 2 ; bottom left
+	call .Piece
+	ldh a, [hFFC0]
+	ld c, a
+	pop af
+	xor 1
+	add WEATHER_TILE + 2 ; bottom right
+	; fallthrough
+.Piece:
+; tile a at OAM y b, x c with attributes e, unless y or x is 0
+	ld d, a
+	ld a, b
+	and a
+	ret z
+	ld a, c
+	and a
+	ret z
+	ld a, d
+	ld d, e
+	jp AppendWeatherParticle
+
+SetPondCamera:
+; wGlassyPondCamera = wPlayerBGMapOffset + 16 * wX/YCoord. Call only while
+; the player stands still (see above).
+	ld a, [wXCoord]
+	swap a
+	and $f0
+	ld b, a
+	ld a, [wPlayerBGMapOffsetX]
+	add b
+	ld b, a
+	ld a, [wYCoord]
+	swap a
+	and $f0
+	ld c, a
+	ld a, [wPlayerBGMapOffsetY]
+	add c
+	ld c, a
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wGlassyPondCamera)
+	ldh [rSVBK], a
+	ld a, b
+	ld [wGlassyPondCamera], a
+	ld a, c
+	ld [wGlassyPondCamera + 1], a
+	pop af
+	ldh [rSVBK], a
+	ret
+
+SetPondBase:
+; wGlassyPondBaseX/Y = OAM x and y of map pixel (0, 0) this frame
+	ldh a, [rSVBK]
+	push af
+	ld a, [wXCoord]
+	ld d, a
+	ld a, [wPlayerBGMapOffsetX]
+	ld e, a
+	push de
+	ld a, [wYCoord]
+	ld d, a
+	ld a, [wPlayerBGMapOffsetY]
+	ld e, a
+	ld a, BANK(wGlassyPondCamera)
+	ldh [rSVBK], a
+	ld a, [wGlassyPondCamera + 1]
+	ld c, a
+	ld b, 64 + 2 * TILE_WIDTH ; OAM y of the top of the player's square
+	call .Axis
+	ld a, l
+	ld [wGlassyPondBaseY], a
+	ld a, h
+	ld [wGlassyPondBaseY + 1], a
+	pop de
+	ld a, [wGlassyPondCamera]
+	ld c, a
+	ld b, 64 + TILE_WIDTH ; OAM x of the left of the player's square
+	call .Axis
+	ld a, l
+	ld [wGlassyPondBaseX], a
+	ld a, h
+	ld [wGlassyPondBaseX + 1], a
+	pop af
+	ldh [rSVBK], a
+	ret
+
+.Axis:
+; hl = b + (e + 16 * d - c, signed: the scroll still to come) - 16 * d
+	ld a, d
+	swap a
+	and $f0
+	add e
+	sub c
+	ld l, a
+	ld h, 0
+	bit 7, a
+	jr z, .add_player
+	dec h
+.add_player
+	ld a, l
+	add b
+	ld l, a
+	ld a, h
+	adc 0
+	ld h, a
+	ld a, d
+	swap a
+	ld d, a
+	and $0f
+	ld e, a ; high byte of 16 * coord
+	ld a, d
+	and $f0 ; low byte
+	ld d, a
+	ld a, l
+	sub d
+	ld l, a
+	ld a, h
+	sbc e
+	ld h, a
+	ret
+
+GetPondCloudTicks:
+; de = ticks into the cloud cycle: the game clock's minutes and seconds into
+; the current POND_CLOUD_CYCLE_MINUTES, plus this second's frames
+	ld a, [wGameTimeMinutes]
+.minutes
+	sub POND_CLOUD_CYCLE_MINUTES
+	jr nc, .minutes
+	add POND_CLOUD_CYCLE_MINUTES
+	ld l, a
+	ld h, 0
+	ld d, h
+	ld e, l
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	add hl, hl ; * 16
+	ld a, l
+	sub e
+	ld l, a
+	ld a, h
+	sbc d
+	ld h, a ; * 15
+	add hl, hl
+	add hl, hl ; * 60
+	ld a, [wGameTimeSeconds]
+	ld e, a
+	ld d, 0
+	add hl, de ; seconds into the cycle
+	ld d, h
+	ld e, l
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	ld a, l
+	sub e
+	ld l, a
+	ld a, h
+	sbc d
+	ld h, a ; * 15 ticks a second
+	ld a, [wGameTimeFrames]
+	srl a
+	srl a ; / POND_CLOUD_TICK_FRAMES
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld d, h
+	ld e, l
+	ret
+	assert POND_CLOUD_TICK_FRAMES == 4 && 60 / POND_CLOUD_TICK_FRAMES == 15
+
+GetPondCloudPasses:
+; hl = this map's cloud passes, with carry, if it has any
+	ld a, [wMapGroup]
+	ld b, a
+	ld a, [wMapNumber]
+	ld c, a
+	ld hl, PondCloudLanes
+.loop
+	ld a, [hli]
+	cp -1
+	ret z ; nc
+	cp b
+	ld a, [hli]
+	jr nz, .skip
+	cp c
+	jr nz, .skip
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	scf
+	ret
+.skip
+	inc hl
+	inc hl
+	jr .loop
+
+ApplyPondCloudPalette:
+; Colours 1-3 of the pink OBJ palette are the cloud reflections' while they
+; show, at this time of day. Nothing else on a glassy pond map wears it
+; (FollowerChooseColorSlot keeps the follower off it).
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wTimeOfDayPal)
+	ldh [rSVBK], a
+	call PondReflectionsShowing
+	jr nc, .done
+	ld a, [wTimeOfDayPal]
+	maskbits NUM_DAYTIMES
+	ld b, a
+	add a
+	add b
+	add a ; 3 colours a time of day
+	ld e, a
+	ld d, 0
+	ld hl, PondCloudPals
+	add hl, de
+	ld a, BANK(wOBPals2)
+	ldh [rSVBK], a
+	ld de, wOBPals2 + PAL_OW_PINK * PALETTE_SIZE + 1 * PAL_COLOR_SIZE
+	ld c, 3 * PAL_COLOR_SIZE
+.loop
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .loop
+.done
+	pop af
+	ldh [rSVBK], a
+	ret
+
+PondCloudPals:
+; lit rim, body, shaded underside (it shows on top: it is a reflection)
+	RGB 28, 31, 27,  26, 26, 31,  22, 22, 31 ; morn
+	RGB 27, 31, 27,  26, 26, 31,  22, 22, 31 ; day
+	RGB 15, 15, 25,  13, 13, 24,  11, 11, 22 ; nite
+	RGB 31, 26, 22,  27, 21, 26,  22, 17, 25 ; dusk
+
+pond_cloud: MACRO
+; start tick, lane left edge x, cloud top y, lane width, speed (| POND_CLOUD_FLIP)
+	assert (\1) < POND_CLOUD_CYCLE
+	assert 12 <= (\4) && (\4) < 256
+	assert ((\5) & POND_CLOUD_SPEED_MASK) != 0
+	assert ((\4) - 8) * 16 / ((\5) & POND_CLOUD_SPEED_MASK) < POND_CLOUD_MAX_TICKS, "pond_cloud: too slow for its lane"
+	dw \1, \2, \3
+	db \4, \5
+ENDM
+
+INCLUDE "data/maps/glassy_pond_clouds.asm"
 
 AppendWeatherParticle:
 ; Input: a = tile id, b = OAM y, c = OAM x, d = attributes
@@ -1488,6 +1997,7 @@ endr
 	pop af
 	ldh [rSVBK], a
 .done
+	call ApplyPondCloudPalette
 	farcall ApplyGoldenrodStreetlightHeadPalette
 	pop hl
 	pop de
@@ -1649,6 +2159,15 @@ CherryBlossomWeatherGFX:
 CherryBlossomWeatherGFXEnd:
 	assert CherryBlossomWeatherGFXEnd - CherryBlossomWeatherGFX == NUM_PETAL_FRAMES * LEN_2BPP_TILE, "cherry_blossom.png must be NUM_PETAL_FRAMES 8x8 tiles wide"
 	assert NUM_PETAL_FRAMES <= $f8 - WEATHER_TILE, "Cherry blossom frames overflow into the emote tiles at $f8"
+; The cloud mirrored in a glassy pond (RenderPondReflections), from
+; gfx/tilesets/pond/cloud.png: 16x16, its four tiles in the order top left,
+; top right, bottom left, bottom right. Colours 1-3 are the lit rim, the
+; body and the shaded underside (PondCloudPals).
+PondCloudGFX:
+	INCBIN "gfx/tilesets/pond/cloud.2bpp"
+PondCloudGFXEnd:
+	assert PondCloudGFXEnd - PondCloudGFX == 4 * LEN_2BPP_TILE, "cloud.png must be 16x16"
+	assert 4 <= $f8 - WEATHER_TILE, "The pond cloud overflows into the emote tiles at $f8"
 
 
 ; Music keepalive for long LCD-off graphics loads, and the tileset loader

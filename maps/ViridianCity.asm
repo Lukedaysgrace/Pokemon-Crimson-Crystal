@@ -84,52 +84,68 @@ ViridianCityYoungsterScript:
 	jumptextfaceplayer ViridianCityYoungsterText
 
 ViridianCityBattlingCooltrainerMScript:
-	set_object_priority VIRIDIANCITY_BIRD, LOW_PRIORITY
 	waitsfx
 	playmusic MUSIC_JOHTO_TRAINER_BATTLE
 	opentext
 	writetext ViridianCityDragoonAttackText
 	pause 30
 	closetext
-	playsound SFX_TACKLE
-	applymovement VIRIDIANCITY_DRAGOON, ViridianCityDragoonAttacksMovement
+	scall ViridianCityDragoonLungeScript
+	faceplayer
 	opentext
 	writetext ViridianCityBattleInterruptedMText
 	waitbutton
 	closetext
-	set_object_priority VIRIDIANCITY_BIRD, 0
-	set_object_priority VIRIDIANCITY_DRAGOON, LOW_PRIORITY
-	playsound SFX_TACKLE
-	applymovement VIRIDIANCITY_BIRD, ViridianCityBirdAttacksMovement
+	turnobject VIRIDIANCITY_BATTLING_COOLTRAINER_M, RIGHT
+	scall ViridianCityBirdLungeScript
 	sjump ViridianCityBattleFinishedScript
 
 ViridianCityBattlingCooltrainerFScript:
-	set_object_priority VIRIDIANCITY_DRAGOON, LOW_PRIORITY
 	waitsfx
 	playmusic MUSIC_JOHTO_TRAINER_BATTLE
 	opentext
 	writetext ViridianCityBirdAttackText
 	pause 30
 	closetext
-	playsound SFX_TACKLE
-	applymovement VIRIDIANCITY_BIRD, ViridianCityBirdAttacksMovement
+	scall ViridianCityBirdLungeScript
+	faceplayer
 	opentext
 	writetext ViridianCityBattleInterruptedFText
 	waitbutton
 	closetext
+	turnobject VIRIDIANCITY_BATTLING_COOLTRAINER_F, LEFT
+	scall ViridianCityDragoonLungeScript
+	sjump ViridianCityBattleFinishedScript
+
+ViridianCityBattleDragoonScript:
+	scall ViridianCityDragoonLungeScript
+	scall ViridianCityBirdLungeScript
+	sjump ViridianCityBattleFinishedScript
+
+ViridianCityBattleBirdScript:
+	scall ViridianCityBirdLungeScript
+	scall ViridianCityDragoonLungeScript
+	sjump ViridianCityBattleFinishedScript
+
+ViridianCityDragoonLungeScript:
 	set_object_priority VIRIDIANCITY_DRAGOON, 0
 	set_object_priority VIRIDIANCITY_BIRD, LOW_PRIORITY
 	playsound SFX_TACKLE
 	applymovement VIRIDIANCITY_DRAGOON, ViridianCityDragoonAttacksMovement
+	end
+
+ViridianCityBirdLungeScript:
+	set_object_priority VIRIDIANCITY_BIRD, 0
+	set_object_priority VIRIDIANCITY_DRAGOON, LOW_PRIORITY
+	playsound SFX_TACKLE
+	applymovement VIRIDIANCITY_BIRD, ViridianCityBirdAttacksMovement
+	end
 
 ViridianCityBattleFinishedScript:
 	set_object_priority VIRIDIANCITY_DRAGOON, 0
 	set_object_priority VIRIDIANCITY_BIRD, 0
 	special RestartMapMusic
 	end
-
-ViridianCityBattlePokemonScript:
-	jumptext ViridianCityBattlePokemonText
 
 ViridianCityDragoonAttacksMovement:
 	fix_facing
@@ -276,39 +292,17 @@ ViridianCityDragoonAttackText:
 
 ViridianCityBirdAttackText:
 	text "Go, PIDGEOT!"
-	para "WING ATTACK!"
+	para "HURRICANE!"
 	done
 
 ViridianCityBattleInterruptedMText:
 	text "Hey! You made me"
 	line "mess up my attack!"
-
-	para "This battle could"
-	line "take a while! Go"
-	cont "check out the GYMS"
-	cont "in CELADON,"
-	cont "SAFFRON and"
-	cont "FUCHSIA!"
 	done
 
 ViridianCityBattleInterruptedFText:
 	text "Look what you did!"
 	line "I lost my focus!"
-
-	para "This battle could"
-	line "take a while! Go"
-	cont "check out the GYMS"
-	cont "in CELADON,"
-	cont "SAFFRON and"
-	cont "FUCHSIA!"
-	done
-
-ViridianCityBattlePokemonText:
-	text "CHARIZARD and"
-	line "PIDGEOT are in an"
-	cont "intense battle!"
-	para "Better stay out"
-	line "of their way!"
 	done
 
 ViridianGymSignText:
@@ -361,6 +355,6 @@ ViridianCity_MapEvents:
 	object_event  6, 23, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityNastyPlotFisher, -1
 	object_event 17, 21, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungsterScript, -1
 	object_event 27, 30, SPRITE_COOLTRAINER_M_NEW, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityBattlingCooltrainerMScript, EVENT_CINNABAR_ROCKS_CLEARED
-	object_event 28, 30, SPRITE_DRAGOON, SPRITEMOVEDATA_POKEMON_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityBattlePokemonScript, EVENT_CINNABAR_ROCKS_CLEARED
-	object_event 29, 30, SPRITE_BIRD, SPRITEMOVEDATA_POKEMON_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityBattlePokemonScript, EVENT_CINNABAR_ROCKS_CLEARED
+	object_event 28, 30, SPRITE_DRAGOON, SPRITEMOVEDATA_POKEMON_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityBattleDragoonScript, EVENT_CINNABAR_ROCKS_CLEARED
+	object_event 29, 30, SPRITE_BIRD, SPRITEMOVEDATA_POKEMON_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityBattleBirdScript, EVENT_CINNABAR_ROCKS_CLEARED
 	object_event 30, 30, SPRITE_COOLTRAINER_F_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ViridianCityBattlingCooltrainerFScript, EVENT_CINNABAR_ROCKS_CLEARED

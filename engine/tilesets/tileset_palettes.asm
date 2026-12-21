@@ -97,7 +97,7 @@ LoadSpecialMapPalette:
 	jr z, .outdoor_ok
 	cp ROUTE
 	jr z, .outdoor_ok
-	jr .do_nothing
+	jp .do_nothing
 .outdoor_ok
 ; hl = base palette; add (time of day) * 8 palettes.
 	ld a, [wTimeOfDayPal]
@@ -116,6 +116,7 @@ LoadSpecialMapPalette:
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
 	farcall ApplyOceanPalette ; open-sea maps: sand-coloured foam on the normal water palette
+	farcall ApplyGlassyPondPalette ; glassy ponds: still water in colour 0, under the cloud reflections
 	call ApplyPuddlePalettes
 	call ApplySafariNorthPlantPalette
 	farcall LoadGoldenrodStreetlightPalette
