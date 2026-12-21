@@ -58,11 +58,11 @@ OlivineFishingCove_MapEvents:
 	object_event 12, 27, SPRITE_FISHING_BOAT, SPRITEMOVEDATA_FISHING_BOAT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
 ; These five slots use the saved contest roster, or regular visitors otherwise.
 	object_event  3, 21, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveContestantScript, -1
-	object_event 33,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveContestantScript, -1
+	object_event 33,  4, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveContestantScript, -1
 	object_event  4, 28, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveContestantScript, -1
 	object_event 36, 16, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveContestantScript, -1
 	object_event 30, 28, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveContestantScript, -1
 ; Additional spectators enjoy the cove only while a contest isn't running.
 	object_event 12, 29, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveVisitorScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
-	object_event  6,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveVisitorScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
+	object_event  6,  4, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveVisitorScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	object_event 25, 30, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveVisitorScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2

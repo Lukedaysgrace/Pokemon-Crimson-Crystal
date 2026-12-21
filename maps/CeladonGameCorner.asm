@@ -285,8 +285,8 @@ CeladonGameCornerGrampsText:
 	text "Hmmm… The odds are"
 	line "surely better for"
 
-	para "PIKACHU's line,"
-	line "but… What to do?"
+	para "a GLIMMET, but"
+	line "what to do?"
 	done
 
 CeladonGameCornerPoster1Text:

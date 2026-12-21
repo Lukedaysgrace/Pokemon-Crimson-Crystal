@@ -9,13 +9,16 @@ MrPsychicsHouse_MapScripts:
 MrPsychic:
 	faceplayer
 	opentext
-	checkevent EVENT_GOT_TM52_ZEN_HEADBUTT
+	checkevent EVENT_GOT_TM29_PSYCHIC
 	iftrue .AlreadyGotItem
+	checkitem TM_PSYCHIC_M
+	iftrue .RememberGift
 	writetext MrPsychicText1
 	buttonsound
-	verbosegiveitem TM_ZEN_HEADBUTT
+	verbosegiveitem TM_PSYCHIC_M
 	iffalse .Done
-	setevent EVENT_GOT_TM52_ZEN_HEADBUTT
+.RememberGift:
+	setevent EVENT_GOT_TM29_PSYCHIC
 .AlreadyGotItem:
 	writetext MrPsychicText2
 	waitbutton
@@ -39,12 +42,10 @@ MrPsychicText1:
 	done
 
 MrPsychicText2:
-	text "TM52 is ZEN"
-	line "HEADBUTT."
+	text "TM29 is PSYCHIC."
 
-	para "A focused blow"
-	line "that may make the"
-	cont "foe flinch."
+	para "It may lower the"
+	line "target's SPCL.DEF."
 	done
 
 MrPsychicsHouse_MapEvents:

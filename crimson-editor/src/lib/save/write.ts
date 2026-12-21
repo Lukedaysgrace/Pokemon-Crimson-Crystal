@@ -155,7 +155,12 @@ export function write(m: SaveModel): Uint8Array {
     });
     b[start + m.bag[key].length * stride] = 255;
   }
-  if (!same(m.tms, old.tms)) b.set(m.tms, o('wTMsHMs'));
+  if (!same(m.tms, old.tms)) {
+    const originalSlots = o('wTMsHMsEnd') - o('wTMsHMs');
+    b.set(m.tms.slice(0, originalSlots), o('wTMsHMs'));
+    if (l.wram.wTM55Quantity !== undefined)
+      b[o('wTM55Quantity')] = m.tms[originalSlots];
+  }
   for (const kind of ['caught', 'seen'] as const)
     m.dex[kind].forEach((v, i) => {
       const p = o(kind === 'caught' ? 'wPokedexCaught' : 'wPokedexSeen') + (i >>> 3),

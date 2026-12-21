@@ -723,7 +723,10 @@ CheckPrimarySaveFile:
 	call GetSRAMBank
 	ld a, [sSaveVersion]
 	cp SAVE_FORMAT_VERSION
-	jr nz, .nope ; older/newer layout: treat as no save (clean break)
+	jr z, .valid_version
+	cp SAVE_FORMAT_BEFORE_TM55
+	jr nz, .nope
+.valid_version
 	ld a, [sCheckValue1]
 	cp SAVE_CHECK_VALUE_1
 	jr nz, .nope
@@ -747,7 +750,10 @@ CheckBackupSaveFile:
 	call GetSRAMBank
 	ld a, [sSaveVersion]
 	cp SAVE_FORMAT_VERSION
+	jr z, .valid_version
+	cp SAVE_FORMAT_BEFORE_TM55
 	jr nz, .nope
+.valid_version
 	ld a, BANK(sBackupCheckValue1) ; aka BANK(sBackupCheckValue2)
 	call GetSRAMBank
 	ld a, [sBackupCheckValue1]
@@ -780,6 +786,7 @@ LoadPlayerData:
 	ld bc, wCurMapDataEnd - wCurMapData
 	call CopyBytes
 	call CloseSRAM
+	call ClearTM55FromLegacySave
 	farcall NormalizeRetiredBerryInventories
 	call ClearRetiredSpecialPhoneCall
 	ld a, BANK(sBattleTowerChallengeState)
@@ -896,6 +903,7 @@ LoadBackupPlayerData:
 	ld bc, wCurMapDataEnd - wCurMapData
 	call CopyBytes
 	call CloseSRAM
+	call ClearTM55FromLegacySave
 	farcall NormalizeRetiredBerryInventories
 
 ClearRetiredSpecialPhoneCall:
@@ -906,6 +914,17 @@ ClearRetiredSpecialPhoneCall:
 	ld [wSpecialPhoneCallID], a
 	ld [wSpecialPhoneCallID + 1], a
 	ret
+
+ClearTM55FromLegacySave:
+	ld a, BANK(sSaveVersion)
+	call GetSRAMBank
+	ld a, [sSaveVersion]
+	cp SAVE_FORMAT_BEFORE_TM55
+	jr nz, .done
+	xor a
+	ld [wTM55Quantity], a
+.done
+	jp CloseSRAM
 
 LoadBackupPokemonData:
 	ld a, BANK(sBackupPokemonData)

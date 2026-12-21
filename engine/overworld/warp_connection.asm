@@ -390,6 +390,11 @@ ResolveSavedScreenBorder:
 DEF CONNECTION_GFX_ROOF_F EQU 6
 DEF CONNECTION_GFX_TILESET_MASK EQU %11111000
 
+; Cross-tileset connections fade through white (see LoadConnectionGraphics).
+DEF CONNECTION_FADE_OUT_FRAMES EQU 6
+DEF CONNECTION_FADE_IN_FRAMES EQU 8
+DEF CONNECTION_FADE_IN_PENDING EQU $fe
+
 LoadConnectionGraphics:
 ; The seamless path reuses the previous screen and expects its tileset in VRAM.
 ; If the graphics changed, decode a fresh viewport before showing the new map.
@@ -431,6 +436,17 @@ LoadConnectionGraphics:
 	ret
 
 .reload
+	; A different tileset (e.g. Route 45 -> Blackthorn) needs the screen off to
+	; swap its graphics. Instead of cutting straight to white and back, fade
+	; the old map out to white first, so the screen-off frames are invisible,
+	; and fade the new map in once its palettes are ready
+	; (FollowerMapSetupKeepPalettes, via CONNECTION_FADE_IN_PENDING).
+	ldh a, [hCGB]
+	and a
+	jr z, .faded_out
+	ld c, CONNECTION_FADE_OUT_FRAMES
+	call FadeToWhitePals
+.faded_out
 	farcall OceanMapBlocks
 	call GetCoordOfUpperLeftCorner
 	farcall _DecompressTilesetGFX
@@ -446,7 +462,38 @@ LoadConnectionGraphics:
 	ldh [rSCY], a
 	call BufferScreen
 	farcall _StopSoundKeepalive
+	ldh a, [hCGB]
+	and a
+	jp z, EnableLCD
+	; LoadMapTimeOfDay rebuilt the active palettes in full color. Keep the
+	; screen white until the fade-in. LoadTileset already cleared
+	; wConnectionSourceTileset, so it is free to carry the fade-in request
+	; (never a real graphics ID: those are below $80 or -1).
+	call ConnectionWhitePals
+	ld a, CONNECTION_FADE_IN_PENDING
+	ld [wConnectionSourceTileset], a
 	jp EnableLCD
+
+ConnectionWhitePals::
+; Paint the active palettes (wBGPals2/wOBPals2) white and request the upload.
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals2)
+	ldh [rSVBK], a
+	ld hl, wBGPals2
+	ld b, 2 * 8 palettes / 2 ; BG + OBJ, one color per iteration
+.white
+	ld a, LOW(PALRGB_WHITE)
+	ld [hli], a
+	ld a, HIGH(PALRGB_WHITE)
+	ld [hli], a
+	dec b
+	jr nz, .white
+	pop af
+	ldh [rSVBK], a
+	ld a, 1
+	ldh [hCGBPalUpdate], a
+	ret
 
 GetConnectionGraphicsID:
 ; Return an ID that differs whenever two maps need different VRAM graphics.

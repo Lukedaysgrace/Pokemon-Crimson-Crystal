@@ -645,3 +645,60 @@ BrightenGoldenrodStreetlightColor:
 .save_blue
 	ld b, a
 	ret
+
+UpdateGoldenrodSignRaster::
+; Every frame the map-name sign is up (PlaceMapNameSign): in Goldenrod, keep
+; the sign in its own text colors with GoldenrodSignLCD, while the streetlight
+; heads above it keep theirs.
+	call CheckGoldenrodStreetlights
+	ret nz
+	ldh a, [hLCDCPointer]
+	and a
+	jr z, .take
+	cp LCD_CUSTOM_HANDLER
+	ret nz ; another effect owns the LCD interrupt
+	call IsGoldenrodSignRaster
+	ret nz
+.take
+	; the tileset's own text colors 1-2 for this time of day
+	ld a, [wTimeOfDayPal]
+	maskbits NUM_DAYTIMES
+	ld hl, JohtoModernTilesetPalette + PAL_BG_TEXT palettes + 1 * 2
+	ld bc, 8 palettes
+	call AddNTimes
+	ld de, wGoldenrodSignPals
+	ld bc, 2 * 2
+	ld a, BANK(JohtoModernTilesetPalette)
+	call FarCopyBytes
+	ld a, LOW(GoldenrodSignLCD)
+	ldh [hLCDInterruptFunctionTargetLo], a
+	ld a, HIGH(GoldenrodSignLCD)
+	ldh [hLCDInterruptFunctionTargetHi], a
+	ld a, LCD_CUSTOM_HANDLER
+	ldh [hLCDCPointer], a
+	; next VBlank restores the lamp colors for the top of the screen
+	ld a, 1
+	ldh [hCGBPalUpdate], a
+	ret
+
+StopGoldenrodSignRaster::
+; The sign is gone: if GoldenrodSignLCD was running, have the next VBlank
+; re-upload every palette in case it stopped between its two lines.
+	ldh a, [hLCDCPointer]
+	cp LCD_CUSTOM_HANDLER
+	ret nz
+	call IsGoldenrodSignRaster
+	ret nz
+	xor a
+	ldh [hLCDCPointer], a
+	inc a
+	ldh [hCGBPalUpdate], a
+	ret
+
+IsGoldenrodSignRaster:
+	ldh a, [hLCDInterruptFunctionTargetLo]
+	cp LOW(GoldenrodSignLCD)
+	ret nz
+	ldh a, [hLCDInterruptFunctionTargetHi]
+	cp HIGH(GoldenrodSignLCD)
+	ret

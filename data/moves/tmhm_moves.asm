@@ -63,6 +63,8 @@ TMHMMoves:
 	dw FLASH
 	dw WHIRLPOOL
 	dw WATERFALL
+; TM55 follows the original HMs to keep item indices stable.
+	dw DREAM_EATER
 ; Move tutor
 	dw FLAMETHROWER
 	dw THUNDERBOLT

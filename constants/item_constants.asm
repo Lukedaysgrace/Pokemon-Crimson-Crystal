@@ -265,7 +265,7 @@ ENDM
 	add_tm ZEN_HEADBUTT
 	add_tm POWER_GEM
 	add_tm WEATHER_BALL
-NUM_TMS EQU const_value - TM01
+NUM_TMS_BEFORE_HMS EQU const_value - TM01
 
 add_hm: MACRO
 if !DEF(HM01)
@@ -284,6 +284,10 @@ ENDM
 	add_hm WHIRLPOOL    ; fd
 	add_hm WATERFALL    ; fe
 NUM_HMS EQU const_value - HM01
+
+; Use the old $ff placeholder so every existing TM and HM keeps its item index.
+	add_tm DREAM_EATER
+NUM_TMS EQU NUM_TMS_BEFORE_HMS + 1
 
 add_mt: MACRO
 	enum \1_TMNUM

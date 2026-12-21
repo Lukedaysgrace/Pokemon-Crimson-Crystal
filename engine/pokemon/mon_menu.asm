@@ -8,8 +8,11 @@ HasNoItems:
 	ld a, [wNumBalls]
 	and a
 	ret nz
+	ld a, [wTM55Quantity]
+	and a
+	ret nz
 	ld hl, wTMsHMs
-	ld b, NUM_TMS + NUM_HMS
+	ld b, NUM_TMS_BEFORE_HMS + NUM_HMS
 .loop
 	ld a, [hli]
 	and a

@@ -251,6 +251,25 @@ describe('save read/write transactions', () => {
     expect(() => container(new Uint8Array(65534))).toThrow();
     expect(container(emptySave()).trailer).toHaveLength(48);
   });
+  it('round trips TM55 in its own save byte without overwriting the original pockets', () => {
+    const profile = structuredClone(game);
+    profile.layout.wram.wTM55Quantity ??= profile.layout.wram.wLastDexMode + 1;
+    const item = profile.items.find((entry) => entry.index === 255)!;
+    item.const = 'TM_DREAM_EATER';
+    const model = parse(fixture(profile), profile);
+    const tm55 = model.tms.length - 1;
+    model.tms[0] = model.tms[tm55 - 1] = model.tms[tm55] = 1;
+    model.bag.pc = [{ item: 255, quantity: 1 }];
+    const bytes = write(model);
+    const reread = parse(bytes, profile);
+    expect(reread.tms).toEqual(model.tms);
+    expect(reread.bag.pc).toEqual(model.bag.pc);
+    expect(reread.bag.items).toEqual(model.bag.items);
+    for (const copy of [profile.layout.main, profile.layout.backup]) {
+      expect(bytes[wramOffset(profile.layout, copy, 'wTM55Quantity')]).toBe(1);
+      expect(verify(bytes, profile.layout, copy).valid).toBe(true);
+    }
+  });
   it('round trips clean data byte-for-byte without input mutation', () => {
     const b = fixture(),
       before = b.slice(),

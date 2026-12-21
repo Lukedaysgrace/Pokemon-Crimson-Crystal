@@ -266,7 +266,8 @@ export function validate(m: SaveModel): Diagnostic[] {
       add('ERROR', 'Duplicate bag stacks.', symbol, o(symbol));
     for (const stack of stacks) {
       const item = m.data.items.find((i) => i.index === stack.item);
-      if (!item || !stack.item || stack.item === 255 || (pocket !== null && item.pocket !== pocket))
+      const legacyTerminator = stack.item === 255 && item?.const !== 'TM_DREAM_EATER';
+      if (!item || !stack.item || legacyTerminator || (pocket !== null && item.pocket !== pocket))
         add('ERROR', `Invalid ${key} item ${stack.item}.`, symbol, o(symbol));
       range(stack.quantity, 1, key === 'key' ? 1 : 99, key + ' quantity', o(symbol));
     }

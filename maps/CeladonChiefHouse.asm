@@ -1,40 +1,58 @@
 	object_const_def
-	const CELADONCHIEFHOUSE_CHIEF
-	const CELADONCHIEFHOUSE_ROCKET
-	const CELADONCHIEFHOUSE_SAILOR
+	const CELADONCHIEFHOUSE_EGG_MOVE_TUTOR
+	const CELADONCHIEFHOUSE_BLASTOISE
 
 CeladonChiefHouse_MapScripts:
 	db 0 ; scene scripts
 
 	db 0 ; callbacks
 
-CeladonChiefHouseChiefScript:
-	jumptextfaceplayer CeladonChiefHouseChiefText
+EggMoveTutorScript:
+	faceplayer
+	opentext
+	checkmoney YOUR_MONEY, 5000
+	ifequal HAVE_LESS, .NotEnoughMoney
+	special EggMoveTutor
+	ifequal FALSE, .TeachMove
+	waitbutton
+	closetext
+	end
 
-CeladonChiefHouseRocketScript:
-	jumptextfaceplayer CeladonChiefHouseRocketText
+.TeachMove:
+	takemoney YOUR_MONEY, 5000
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext EggMoveTutorDoneText
+	waitbutton
+	closetext
+	end
 
-CeladonChiefHouseSailorScript:
-	jumptextfaceplayer CeladonChiefHouseSailorText
+.NotEnoughMoney:
+	writetext EggMoveTutorNotEnoughMoneyText
+	waitbutton
+	closetext
+	end
 
-CeladonChiefHouseChiefText:
-	text "Heh heh! Every"
-	line "spin of the slots"
-	cont "puts a coin in"
-	cont "my pocket!"
+EggMoveTutorDoneText:
+	text "There we go!"
+	line "That's ¥5000."
 	done
 
-CeladonChiefHouseRocketText:
-	text "CHIEF! The prizes"
-	line "just arrived!"
+EggMoveTutorNotEnoughMoneyText:
+	text "Sorry, you don't"
+	line "have enough money."
 	done
 
-CeladonChiefHouseSailorText:
-	text "That poster in"
-	line "the GAME CORNER?"
+CeladonChiefHouseBlastoiseScript:
+	opentext
+	writetext CeladonChiefHouseBlastoiseText
+	cry BLASTOISE
+	waitbutton
+	closetext
+	end
 
-	para "There's nothing"
-	line "behind it!"
+CeladonChiefHouseBlastoiseText:
+	text "BLASTOISE: Blast!"
 	done
 
 CeladonChiefHouse_MapEvents:
@@ -48,7 +66,6 @@ CeladonChiefHouse_MapEvents:
 
 	db 0 ; bg events
 
-	db 3 ; object events
-	object_event  4,  2, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeladonChiefHouseChiefScript, -1
-	object_event  1,  4, SPRITE_ROCKET, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonChiefHouseRocketScript, -1
-	object_event  5,  6, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonChiefHouseSailorScript, -1
+	db 2 ; object events
+	object_event  4,  2, SPRITE_MOVE_TUTOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, EggMoveTutorScript, -1
+	object_event  3,  2, SPRITE_BLASTOISE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonChiefHouseBlastoiseScript, -1

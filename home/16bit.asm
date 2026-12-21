@@ -86,11 +86,6 @@ GetMoveIDFromIndex::
 LockMoveID::
 	___conversion_table_homecall lock, _LockMoveID
 
-; in: a = position
-; out: a = 8-bit index; everything else preserved
-GetLockedMoveID::
-	___conversion_table_homecall_readlocked wMoveIndexTable
-
 GetItemIndexFromID::
 	___conversion_table_homecall read, _GetItemIndexFromID
 
@@ -127,6 +122,8 @@ CompareItemWithHM01::
 	and a
 	jr nz, .ordinary
 	ld a, l
+	cp TM_DREAM_EATER
+	jr z, .ordinary
 	cp HM01
 	jr .done
 .ordinary

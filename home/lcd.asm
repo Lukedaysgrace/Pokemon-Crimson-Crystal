@@ -74,3 +74,25 @@ EnableLCD::
 	set rLCDC_ENABLE, a
 	ldh [rLCDC], a
 	ret
+
+GoldenrodSignLCD::
+; LCD_CUSTOM_HANDLER while the map-name sign shows in Goldenrod City (see
+; UpdateGoldenrodSignRaster). Goldenrod gives the text palette's colors 1-2 to
+; its streetlight heads, which also turned the sign grey and pink. Entered at
+; the start of each HBlank (the default STAT mode): just above the sign, write
+; the sign's own colors 1-2 (it never draws color 0; color 3 is black in both).
+; VBlank puts the lamp colors back (UpdateGoldenrodSignRaster requests it).
+	ldh a, [rLY]
+	cp MAP_NAME_SIGN_WINDOW_Y - 2
+	jr nz, .done
+	ld hl, wGoldenrodSignPals
+	ld a, (1 << rBGPI_AUTO_INCREMENT) | (PAL_BG_TEXT palettes + 1 * 2)
+	ldh [rBGPI], a
+rept 2 * 2
+	ld a, [hli]
+	ldh [rBGPD], a
+endr
+.done
+	pop hl
+	pop af
+	reti

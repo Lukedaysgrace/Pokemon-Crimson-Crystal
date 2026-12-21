@@ -7797,7 +7797,8 @@
       "STEEL_WING",
       "ZEN_HEADBUTT",
       "FLY",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 255,
@@ -8049,6 +8050,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM02",
         "const": "FLY",
         "move": "Fly"
@@ -8244,7 +8250,8 @@
       "STEEL_WING",
       "ZEN_HEADBUTT",
       "FLY",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 90,
@@ -8495,6 +8502,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM02",
@@ -19251,7 +19263,8 @@
       "ATTRACT",
       "ZEN_HEADBUTT",
       "FLASH",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 150,
@@ -19496,6 +19509,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -19711,7 +19729,8 @@
       "FLASH",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 150,
@@ -20045,6 +20064,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM04",
         "const": "STRENGTH",
         "move": "Strength"
@@ -20285,7 +20309,8 @@
       "FLASH",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 25,
@@ -20605,6 +20630,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM04",
         "const": "STRENGTH",
         "move": "Strength"
@@ -20761,7 +20791,8 @@
       "REST",
       "ATTRACT",
       "FLASH",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 170,
@@ -21051,6 +21082,11 @@
         "move": "Attract"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -21287,7 +21323,8 @@
       "FLASH",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 170,
@@ -21632,6 +21669,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM04",
         "const": "STRENGTH",
         "move": "Strength"
@@ -21858,7 +21900,8 @@
       "FLASH",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 50,
@@ -22226,6 +22269,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM04",
         "const": "STRENGTH",
         "move": "Strength"
@@ -22433,7 +22481,8 @@
       "ATTRACT",
       "ZEN_HEADBUTT",
       "FLASH",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 190,
@@ -22680,6 +22729,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -22907,7 +22961,8 @@
       "ZEN_HEADBUTT",
       "FLY",
       "FLASH",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 75,
@@ -23181,6 +23236,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM02",
@@ -27218,7 +27278,8 @@
       "STRENGTH",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 190,
@@ -27510,6 +27571,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM04",
@@ -30441,7 +30507,8 @@
       "ATTRACT",
       "THIEF",
       "FIRE_PUNCH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 190,
@@ -30693,6 +30760,11 @@
         "move": "Fire Punch"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "Tutor",
         "const": "THUNDERBOLT",
         "move": "Thunderbolt"
@@ -30896,7 +30968,8 @@
       "ATTRACT",
       "THIEF",
       "FIRE_PUNCH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 90,
@@ -31143,6 +31216,11 @@
         "move": "Fire Punch"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "Tutor",
         "const": "THUNDERBOLT",
         "move": "Thunderbolt"
@@ -31364,7 +31442,8 @@
       "THIEF",
       "FIRE_PUNCH",
       "STRENGTH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -31673,6 +31752,11 @@
         "tm": "TM48",
         "const": "FIRE_PUNCH",
         "move": "Fire Punch"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM04",
@@ -40459,7 +40543,8 @@
       "WHIRLPOOL",
       "WATERFALL",
       "FLAMETHROWER",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 190,
@@ -40689,6 +40774,11 @@
         "tm": "TM54",
         "const": "WEATHER_BALL",
         "move": "Weather Ball"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM03",
@@ -40965,7 +41055,8 @@
       "WHIRLPOOL",
       "WATERFALL",
       "FLAMETHROWER",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 75,
@@ -41283,6 +41374,11 @@
         "move": "Weather Ball"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM03",
         "const": "SURF",
         "move": "Surf"
@@ -41581,7 +41677,8 @@
       "WHIRLPOOL",
       "WATERFALL",
       "FLAMETHROWER",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 70,
@@ -41899,6 +41996,11 @@
         "tm": "TM54",
         "const": "WEATHER_BALL",
         "move": "Weather Ball"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM03",
@@ -43829,7 +43931,8 @@
       "THIEF",
       "FIRE_PUNCH",
       "ZEN_HEADBUTT",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 190,
@@ -44141,6 +44244,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -44360,7 +44468,8 @@
       "THIEF",
       "FIRE_PUNCH",
       "ZEN_HEADBUTT",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 75,
@@ -44645,6 +44754,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -44776,7 +44890,8 @@
       "THIEF",
       "FIRE_PUNCH",
       "ZEN_HEADBUTT",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 200,
@@ -45052,6 +45167,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -45234,7 +45354,8 @@
       "THIEF",
       "FIRE_PUNCH",
       "ZEN_HEADBUTT",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 100,
@@ -45525,6 +45646,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -45718,7 +45844,8 @@
       "THIEF",
       "FIRE_PUNCH",
       "ZEN_HEADBUTT",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 50,
@@ -45995,6 +46122,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM05",
@@ -51761,7 +51893,8 @@
       "THIEF",
       "ZEN_HEADBUTT",
       "STRENGTH",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 90,
@@ -52014,6 +52147,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM04",
         "const": "STRENGTH",
         "move": "Strength"
@@ -52258,7 +52396,8 @@
       "THIEF",
       "ZEN_HEADBUTT",
       "STRENGTH",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -52513,6 +52652,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM04",
@@ -61001,7 +61145,8 @@
       "HONE_CLAWS",
       "CUT",
       "STRENGTH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -61272,6 +61417,11 @@
         "tm": "TM50",
         "const": "HONE_CLAWS",
         "move": "Hone Claws"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM01",
@@ -64784,7 +64934,8 @@
       "THIEF",
       "ZEN_HEADBUTT",
       "FLASH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -65046,6 +65197,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM05",
@@ -69590,7 +69746,8 @@
       "POWER_GEM",
       "CUT",
       "FLASH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 255,
@@ -69846,6 +70003,11 @@
         "move": "Power Gem"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM01",
         "const": "CUT",
         "move": "Cut"
@@ -70055,7 +70217,8 @@
       "POWER_GEM",
       "CUT",
       "FLASH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 90,
@@ -70355,6 +70518,11 @@
         "tm": "TM53",
         "const": "POWER_GEM",
         "move": "Power Gem"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM01",
@@ -74903,7 +75071,8 @@
       "ZEN_HEADBUTT",
       "STRENGTH",
       "FLASH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 60,
@@ -75178,6 +75347,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM04",
@@ -78325,7 +78499,8 @@
       "THIEF",
       "ZEN_HEADBUTT",
       "FLASH",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -78546,6 +78721,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM05",
@@ -78777,7 +78957,8 @@
       "THIEF",
       "ZEN_HEADBUTT",
       "FLASH",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -79075,6 +79256,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM05",
@@ -81388,7 +81574,8 @@
       "THIEF",
       "ZEN_HEADBUTT",
       "FLASH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 145,
@@ -81633,6 +81820,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -81860,7 +82052,8 @@
       "FIRE_PUNCH",
       "ZEN_HEADBUTT",
       "FLASH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -82156,6 +82349,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -82403,7 +82601,8 @@
       "ZEN_HEADBUTT",
       "FLASH",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -82732,6 +82931,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM05",
@@ -84121,7 +84325,8 @@
       "THIEF",
       "STEEL_WING",
       "ZEN_HEADBUTT",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 190,
@@ -84320,6 +84525,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -84491,7 +84701,8 @@
       "STEEL_WING",
       "ZEN_HEADBUTT",
       "FLY",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 120,
@@ -84727,6 +84938,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM02",
         "const": "FLY",
         "move": "Fly"
@@ -84934,7 +85150,8 @@
       "STEEL_WING",
       "ZEN_HEADBUTT",
       "FLY",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 75,
@@ -85185,6 +85402,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM02",
@@ -88985,7 +89207,8 @@
       "WHIRLPOOL",
       "WATERFALL",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 60,
@@ -89279,6 +89502,11 @@
         "tm": "TM53",
         "const": "POWER_GEM",
         "move": "Power Gem"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM03",
@@ -95163,7 +95391,8 @@
       "WHIRLPOOL",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -95450,6 +95679,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM01",
@@ -98904,7 +99138,8 @@
       "POWER_GEM",
       "WEATHER_BALL",
       "CUT",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -99162,6 +99397,11 @@
         "move": "Weather Ball"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM01",
         "const": "CUT",
         "move": "Cut"
@@ -99372,7 +99612,8 @@
       "THIEF",
       "WEATHER_BALL",
       "CUT",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -99631,6 +99872,11 @@
         "tm": "TM54",
         "const": "WEATHER_BALL",
         "move": "Weather Ball"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM01",
@@ -115011,7 +115257,8 @@
       "THIEF",
       "STEEL_WING",
       "NIGHT_SLASH",
-      "FLY"
+      "FLY",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 30,
@@ -115243,6 +115490,11 @@
         "move": "Night Slash"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM02",
         "const": "FLY",
         "move": "Fly"
@@ -115453,7 +115705,8 @@
       "THIEF",
       "STEEL_WING",
       "NIGHT_SLASH",
-      "FLY"
+      "FLY",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 30,
@@ -115678,6 +115931,11 @@
         "tm": "TM51",
         "const": "NIGHT_SLASH",
         "move": "Night Slash"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM02",
@@ -122551,7 +122809,8 @@
       "THIEF",
       "POWER_GEM",
       "FLASH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -122800,6 +123059,11 @@
         "tm": "TM53",
         "const": "POWER_GEM",
         "move": "Power Gem"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM05",
@@ -123479,7 +123743,8 @@
       "THIEF",
       "HONE_CLAWS",
       "NIGHT_SLASH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -123706,6 +123971,11 @@
         "move": "Night Slash"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "Tutor",
         "const": "THUNDERBOLT",
         "move": "Thunderbolt"
@@ -123877,7 +124147,8 @@
       "ZEN_HEADBUTT",
       "FLASH",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -124126,6 +124397,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -124311,7 +124587,8 @@
       "ZEN_HEADBUTT",
       "FLASH",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -124532,6 +124809,11 @@
         "tm": "TM52",
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM05",
@@ -126343,7 +126625,8 @@
       "SURF",
       "STRENGTH",
       "WHIRLPOOL",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 60,
@@ -126586,6 +126869,11 @@
         "tm": "TM50",
         "const": "HONE_CLAWS",
         "move": "Hone Claws"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM01",
@@ -146445,7 +146733,8 @@
       "REST",
       "ATTRACT",
       "THIEF",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 120,
@@ -146716,6 +147005,11 @@
         "move": "Thief"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "Tutor",
         "const": "FLAMETHROWER",
         "move": "Flamethrower"
@@ -146926,7 +147220,8 @@
       "ATTRACT",
       "THIEF",
       "STRENGTH",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -147212,6 +147507,11 @@
         "tm": "TM46",
         "const": "THIEF",
         "move": "Thief"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM04",
@@ -148171,7 +148471,8 @@
       "ATTRACT",
       "ZEN_HEADBUTT",
       "FLASH",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 130,
@@ -148413,6 +148714,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -148604,7 +148910,8 @@
       "FLASH",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 30,
@@ -148928,6 +149235,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM04",
         "const": "STRENGTH",
         "move": "Strength"
@@ -149123,7 +149435,8 @@
       "FLASH",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 30,
@@ -149441,6 +149754,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM04",
         "const": "STRENGTH",
         "move": "Strength"
@@ -149668,7 +149986,8 @@
       "WHIRLPOOL",
       "WATERFALL",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -149926,6 +150245,11 @@
         "tm": "TM54",
         "const": "WEATHER_BALL",
         "move": "Weather Ball"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM03",
@@ -172685,7 +173009,8 @@
       "WHIRLPOOL",
       "WATERFALL",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 40,
@@ -172980,6 +173305,11 @@
         "move": "Weather Ball"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM02",
         "const": "FLY",
         "move": "Fly"
@@ -173208,7 +173538,8 @@
       "STRENGTH",
       "FLASH",
       "FLAMETHROWER",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 40,
@@ -173530,6 +173861,11 @@
         "move": "Weather Ball"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM02",
         "const": "FLY",
         "move": "Fly"
@@ -173756,7 +174092,8 @@
       "FLASH",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 40,
@@ -174173,6 +174510,11 @@
         "move": "Weather Ball"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM04",
         "const": "STRENGTH",
         "move": "Strength"
@@ -174414,7 +174756,8 @@
       "WATERFALL",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 25,
@@ -175001,6 +175344,11 @@
         "move": "Weather Ball"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM01",
         "const": "CUT",
         "move": "Cut"
@@ -175220,7 +175568,8 @@
       "ZEN_HEADBUTT",
       "WEATHER_BALL",
       "CUT",
-      "FLASH"
+      "FLASH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 25,
@@ -175507,6 +175856,11 @@
         "tm": "TM54",
         "const": "WEATHER_BALL",
         "move": "Weather Ball"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM01",
@@ -201757,7 +202111,8 @@
       "ATTRACT",
       "ZEN_HEADBUTT",
       "WEATHER_BALL",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 75,
@@ -201989,6 +202344,11 @@
         "tm": "TM54",
         "const": "WEATHER_BALL",
         "move": "Weather Ball"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "Tutor",
@@ -203040,7 +203400,8 @@
       "NIGHT_SLASH",
       "POWER_GEM",
       "CUT",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 255,
@@ -203282,6 +203643,11 @@
         "move": "Power Gem"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM01",
         "const": "CUT",
         "move": "Cut"
@@ -203481,7 +203847,8 @@
       "NIGHT_SLASH",
       "POWER_GEM",
       "CUT",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 90,
@@ -203748,6 +204115,11 @@
         "tm": "TM53",
         "const": "POWER_GEM",
         "move": "Power Gem"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM01",
@@ -206366,7 +206738,8 @@
       "ZEN_HEADBUTT",
       "STRENGTH",
       "FLASH",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -206634,6 +207007,11 @@
         "move": "Zen Headbutt"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM04",
         "const": "STRENGTH",
         "move": "Strength"
@@ -206867,7 +207245,8 @@
       "STRENGTH",
       "FLAMETHROWER",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 75,
@@ -207197,6 +207576,11 @@
         "tm": "TM48",
         "const": "FIRE_PUNCH",
         "move": "Fire Punch"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM04",
@@ -209120,7 +209504,8 @@
       "WHIRLPOOL",
       "WATERFALL",
       "FLAMETHROWER",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 190,
@@ -209368,6 +209753,11 @@
         "tm": "TM54",
         "const": "WEATHER_BALL",
         "move": "Weather Ball"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM03",
@@ -209644,7 +210034,8 @@
       "WHIRLPOOL",
       "WATERFALL",
       "FLAMETHROWER",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 75,
@@ -209967,6 +210358,11 @@
         "move": "Weather Ball"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM03",
         "const": "SURF",
         "move": "Surf"
@@ -210233,7 +210629,8 @@
       "WHIRLPOOL",
       "WATERFALL",
       "FLAMETHROWER",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 70,
@@ -210544,6 +210941,11 @@
         "tm": "TM54",
         "const": "WEATHER_BALL",
         "move": "Weather Ball"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM03",
@@ -213608,7 +214010,8 @@
       "HONE_CLAWS",
       "NIGHT_SLASH",
       "CUT",
-      "STRENGTH"
+      "STRENGTH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 60,
@@ -213920,6 +214323,11 @@
         "move": "Night Slash"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM01",
         "const": "CUT",
         "move": "Cut"
@@ -214184,7 +214592,8 @@
       "HONE_CLAWS",
       "NIGHT_SLASH",
       "CUT",
-      "STRENGTH"
+      "STRENGTH",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -214459,6 +214868,11 @@
         "tm": "TM51",
         "const": "NIGHT_SLASH",
         "move": "Night Slash"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM01",
@@ -221092,7 +221506,8 @@
       "ATTRACT",
       "THIEF",
       "FLASH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 225,
@@ -221344,6 +221759,11 @@
         "move": "Thief"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -221536,7 +221956,8 @@
       "ATTRACT",
       "THIEF",
       "FLASH",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -221802,6 +222223,11 @@
         "tm": "TM46",
         "const": "THIEF",
         "move": "Thief"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM05",
@@ -223838,7 +224264,8 @@
       "ATTRACT",
       "THIEF",
       "FLASH",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 190,
@@ -224043,6 +224470,11 @@
         "move": "Thief"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -224235,7 +224667,8 @@
       "ATTRACT",
       "THIEF",
       "FLASH",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 90,
@@ -224458,6 +224891,11 @@
         "move": "Thief"
       },
       {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
+      },
+      {
         "tm": "HM05",
         "const": "FLASH",
         "move": "Flash"
@@ -224645,7 +225083,8 @@
       "ATTRACT",
       "THIEF",
       "FLASH",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "DREAM_EATER"
     ],
     "info": {
       "catch_rate": 45,
@@ -224914,6 +225353,11 @@
         "tm": "TM46",
         "const": "THIEF",
         "move": "Thief"
+      },
+      {
+        "tm": "TM55",
+        "const": "DREAM_EATER",
+        "move": "Dream Eater"
       },
       {
         "tm": "HM05",

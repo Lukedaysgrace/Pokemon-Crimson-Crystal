@@ -8,12 +8,10 @@ TMHMPocket:
 	call PlaceHollowCursor
 	call WaitBGMap
 	ld a, [wCurItem]
+	ld c, a
 	dec a
 	ld [wCurItemQuantity], a
-	ld hl, wTMsHMs
-	ld c, a
-	ld b, 0
-	add hl, bc
+	call GetTMHMQuantityAddress
 	ld a, [hl]
 	ld [wItemQuantityBuffer], a
 	call .ConvertItemToTMHMNumber
@@ -281,8 +279,7 @@ TMHM_CheckHoveringOverCancel:
 	ld a, c
 	cp NUM_TMS + NUM_HMS + 1
 	jr nc, .okay
-	ld a, [hli]
-	and a
+	call TMHM_ReadQuantity
 	jr z, .loop
 	dec b
 	jr nz, .loop
@@ -324,8 +321,7 @@ TMHM_ScrollPocket:
 	ld a, c
 	cp NUM_TMS + NUM_HMS + 1
 	jp nc, TMHM_JoypadLoop
-	ld a, [hli]
-	and a
+	call TMHM_ReadQuantity
 	jr z, .loop
 	dec b
 	jr nz, .loop
@@ -350,8 +346,7 @@ TMHM_DisplayPocketItems:
 	ld a, c
 	cp NUM_TMS + NUM_HMS + 1
 	jr nc, .NotTMHM
-	ld a, [hli]
-	and a
+	call TMHM_ReadQuantity
 	jr z, .loop2
 	ld b, a
 	ld a, c
@@ -362,7 +357,9 @@ TMHM_DisplayPocketItems:
 	call TMHMPocket_GetCurrentLineCoord
 	push hl
 	ld a, [wTempTMHM]
-	cp NUM_TMS + 1
+	push af
+	call GetTMHMDisplayNumber
+	ld [wTempTMHM], a
 	jr nc, .HM
 	ld de, wTempTMHM
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
@@ -370,9 +367,6 @@ TMHM_DisplayPocketItems:
 	jr .okay
 
 .HM:
-	push af
-	sub NUM_TMS
-	ld [wTempTMHM], a
 	ld [hl], "H"
 	inc hl
 	ld [hl], "M"
@@ -380,9 +374,9 @@ TMHM_DisplayPocketItems:
 	ld de, wTempTMHM
 	lb bc, PRINTNUM_RIGHTALIGN | 1, 1
 	call PrintNum
+.okay
 	pop af
 	ld [wTempTMHM], a
-.okay
 	predef GetTMHMMove
 	ld a, [wNamedObjectIndexBuffer]
 	ld [wPutativeTMHMMove], a
@@ -396,7 +390,7 @@ TMHM_DisplayPocketItems:
 	pop bc
 	ld a, c
 	push bc
-	cp NUM_TMS + 1
+	call GetTMHMDisplayNumber
 	jr nc, .hm2
 	ld bc, SCREEN_WIDTH + 9
 	add hl, bc
@@ -460,20 +454,53 @@ TMHM_String_Cancel:
 	db "CANCEL@"
 
 TMHM_GetCurrentPocketPosition:
-	ld hl, wTMsHMs
 	ld a, [wTMHMPocketScrollPosition]
 	ld b, a
 	inc b
 	ld c, 0
 .loop
 	inc c
-	ld a, [hli]
-	and a
+	ld a, c
+	cp NUM_TMS + NUM_HMS + 1
+	jr nc, .done
+	call TMHM_ReadQuantity
 	jr z, .loop
 	dec b
 	jr nz, .loop
-	dec hl
+.done
 	dec c
+	ret
+
+GetTMHMQuantityAddress::
+; c is the one-based pocket slot. TM55 uses a separate saved byte.
+	ld hl, wTM55Quantity
+	ld a, c
+	cp DREAM_EATER_TMNUM
+	ret z
+	ld hl, wTMsHMs - 1
+	ld b, 0
+	add hl, bc
+	ret
+
+GetTMHMDisplayNumber::
+; a is the pocket slot. Return the printed number, with carry set for TMs.
+	cp DREAM_EATER_TMNUM
+	jr z, .tm55
+	cp NUM_TMS_BEFORE_HMS + 1
+	ret c
+	sub NUM_TMS_BEFORE_HMS
+	ret
+.tm55
+	ld a, NUM_TMS
+	scf
+	ret
+
+TMHM_ReadQuantity:
+	push bc
+	call GetTMHMQuantityAddress
+	pop bc
+	ld a, [hl]
+	and a
 	ret
 
 Tutorial_TMHMPocket:
@@ -512,11 +539,8 @@ Unreferenced_Function2cadf:
 
 .CheckHaveRoomForTMHM:
 	ld a, [wTempTMHM]
-	dec a
-	ld hl, wTMsHMs
-	ld b, 0
 	ld c, a
-	add hl, bc
+	call GetTMHMQuantityAddress
 	ld a, [hl]
 	inc a
 	cp NUM_TMS * 2
@@ -527,11 +551,8 @@ Unreferenced_Function2cadf:
 ConsumeTM:
 	call ConvertCurItemIntoCurTMHM
 	ld a, [wTempTMHM]
-	dec a
-	ld hl, wTMsHMs
-	ld b, 0
 	ld c, a
-	add hl, bc
+	call GetTMHMQuantityAddress
 	ld a, [hl]
 	and a
 	ret z
@@ -547,7 +568,12 @@ ConsumeTM:
 
 CountTMsHMs:
 	ld b, 0
-	ld c, NUM_TMS + NUM_HMS
+	ld a, [wTM55Quantity]
+	and a
+	jr z, .count_original
+	inc b
+.count_original
+	ld c, NUM_TMS_BEFORE_HMS + NUM_HMS
 	ld hl, wTMsHMs
 .loop
 	ld a, [hli]
