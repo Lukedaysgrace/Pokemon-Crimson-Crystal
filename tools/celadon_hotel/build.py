@@ -71,6 +71,28 @@ LEGEND = {
     'v': (0x31, 2, None),   # chair facing down
 }
 
+# Carpet restyle: Polished Crystal's pink carpet ($03), exit mat ($04) and
+# runner edge ($13) are redrawn as a sage diamond lattice on BG palette 6
+# (the hotel's otherwise-unused roof slot; see gfx/tilesets/hotel.pal).
+# Shades: 0 pale sage, 1 sage, 2 deep sage, 3 darkest.
+CARPET_PAL = 6
+def _carpet_px(x, y):
+    d = abs(x - 3.5) + abs(y - 3.5)
+    return 2 if d == 4 else 0 if d == 1 else 1
+CARPET_TILES = {
+    0x03: [''.join(str(_carpet_px(x, y)) for x in range(8)) for y in range(8)],
+    0x04: ['22222222', '33333333', '33333333', '32323232', '23232323', '33333333', '33333333', '22222222'],
+    0x13: ['302' + ''.join(str(_carpet_px(x, y)) for x in range(3, 8)) for y in range(8)],
+}
+
+def restyle_carpet(t, a):
+    """Move carpet tiles to the sage palette; mirror the runner's right edge."""
+    for i in range(16):
+        if t[i] in CARPET_TILES and not a[i] & 0x08:
+            a[i] = (a[i] & ~7) | CARPET_PAL
+            if t[i] == 0x13 and i % 2 == 1:
+                a[i] |= 0x20
+
 # Tiles added to Polished Crystal's graphics (free slots from $74 up).
 WOOD = 0x74  # plain wood tabletop
 EXTRA_TILES = {
@@ -269,6 +291,7 @@ def load_base():
         for q in range(4):  # Crimson convention: stairs are STAIRCASE, not DOOR
             if c[q] == 'DOOR' and quad_tiles(t, q)[0] in STAIR_TILES:
                 c[q] = 'STAIRCASE'
+        restyle_carpet(t, a)
         blocks.append((t, a, c))
     return blocks
 
@@ -374,7 +397,7 @@ def write_png():
         for y in range(8):
             for x in range(8):
                 im.putpixel(((t % 16) * 8 + x, (t // 16) * 8 + y), can[(q // 2) * 8 + y][(q % 2) * 8 + x])
-    for t, rows in EXTRA_TILES.items():
+    for t, rows in list(EXTRA_TILES.items()) + list(CARPET_TILES.items()):
         for y, row in enumerate(rows):
             for x, ch in enumerate(row):
                 im.putpixel(((t % 16) * 8 + x, (t // 16) * 8 + y), 255 - 85 * int(ch))

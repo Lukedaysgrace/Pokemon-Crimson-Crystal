@@ -3,6 +3,7 @@
 
 	object_const_def
 	const CELADONHOTEL4F_POKEFAN_F
+	const CELADONHOTEL4F_BELLHOP
 
 CeladonHotel4F_MapScripts:
 	db 0 ; scene scripts
@@ -17,6 +18,9 @@ CeladonHotel4FPlaque2:
 
 CeladonHotel4FPokefanFScript:
 	jumptextfaceplayer CeladonHotel4FPokefanFText
+
+CeladonHotel4FBellhopScript:
+	jumptextfaceplayer CeladonHotel4FBellhopText
 
 CeladonHotel4FPlaque1Text:
 	text "ROOM 401"
@@ -35,6 +39,16 @@ CeladonHotel4FPokefanFText:
 	line "without an invite!"
 	done
 
+CeladonHotel4FBellhopText:
+	text "I'm the only one"
+	line "allowed to bring"
+	cont "the PENTHOUSE its"
+	cont "breakfast."
+
+	para "The tips up here"
+	line "are amazing!"
+	done
+
 CeladonHotel4F_MapEvents:
 	db 0, 0 ; filler
 
@@ -49,5 +63,6 @@ CeladonHotel4F_MapEvents:
 	bg_event  5,  0, BGEVENT_READ, CeladonHotel4FPlaque1
 	bg_event 13,  0, BGEVENT_READ, CeladonHotel4FPlaque2
 
-	db 1 ; object events
+	db 2 ; object events
 	object_event 11,  5, SPRITE_POKEFAN_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotel4FPokefanFScript, -1
+	object_event 16,  4, SPRITE_BELLHOP, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotel4FBellhopScript, -1

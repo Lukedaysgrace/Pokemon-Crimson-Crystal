@@ -165,6 +165,7 @@ SPRITE_FOSSIL EQU SPRITE_PAPER ; reuse the otherwise-unused paper sprite slot
 	const SPRITE_DUELIST
 	const SPRITE_PSYCHIC_F ; Saffron Gym's female psychics
 	const SPRITE_SCHOOL_BOY ; School Boy trainers (and the boy of each School Kids pair)
+	const SPRITE_BELLHOP ; Celadon Hotel bellhops
 
 ; SpriteMons indexes (see data/sprites/sprite_mons.asm)
 ; (shifted up to make room for new NPC sprites; hex comments below are stale)
@@ -192,7 +193,7 @@ SPRITE_POKEMON EQU const_value
 	const SPRITE_JIGGLYPUFF ; 94
 	const SPRITE_GRIMER ; 95
 	const SPRITE_BLASTOISE ; 96; was SPRITE_EKANS (never placed). Celadon Chief House
-	const SPRITE_PARAS ; 97
+; SPRITE_PARAS was never placed on a map; its slot went to SPRITE_BELLHOP.
 	const SPRITE_TENTACOOL ; 98
 	const SPRITE_TAUROS ; 99
 	const SPRITE_MACHOP ; 9a
