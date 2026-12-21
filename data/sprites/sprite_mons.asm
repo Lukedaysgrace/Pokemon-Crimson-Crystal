@@ -20,7 +20,6 @@ SpriteMons:
 	dw JIGGLYPUFF
 	dw GRIMER
 	dw BLASTOISE
-	dw PARAS
 	dw TENTACOOL
 	dw TAUROS
 	dw MACHOP

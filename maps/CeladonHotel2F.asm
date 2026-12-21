@@ -2,7 +2,7 @@
 ; bins, bookshelves and dressers make good hidden item spots.
 
 	object_const_def
-	const CELADONHOTEL2F_YOUNGSTER
+	const CELADONHOTEL2F_BELLHOP
 
 CeladonHotel2F_MapScripts:
 	db 0 ; scene scripts
@@ -18,8 +18,8 @@ CeladonHotel2FPlaque2:
 CeladonHotel2FPlaque3:
 	jumptext CeladonHotel2FPlaque3Text
 
-CeladonHotel2FYoungsterScript:
-	jumptextfaceplayer CeladonHotel2FYoungsterText
+CeladonHotel2FBellhopScript:
+	jumptextfaceplayer CeladonHotel2FBellhopText
 
 CeladonHotel2FPlaque1Text:
 	text "ROOM 201"
@@ -33,7 +33,7 @@ CeladonHotel2FPlaque3Text:
 	text "ROOM 203"
 	done
 
-CeladonHotel2FYoungsterText:
+CeladonHotel2FBellhopText:
 	text "I'm the bellhop!"
 	line "Need a hand with"
 	cont "your bags?"
@@ -57,4 +57,4 @@ CeladonHotel2F_MapEvents:
 	bg_event 10,  0, BGEVENT_READ, CeladonHotel2FPlaque3
 
 	db 1 ; object events
-	object_event  8,  3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotel2FYoungsterScript, -1
+	object_event  8,  3, SPRITE_BELLHOP, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotel2FBellhopScript, -1

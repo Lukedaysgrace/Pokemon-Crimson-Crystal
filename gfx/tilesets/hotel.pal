@@ -1,10 +1,12 @@
 ; Celadon Hotel (TILESET_HOTEL). The indoor set from bg_tiles.pal, with
-; Polished Crystal's hotel colors for yellow, brown and roof.
+; Polished Crystal's hotel colors for yellow and brown. The carpet (tiles $03,
+; $04, $13) uses the sage slot; the upholstery slot shares its base color so
+; chairs and potted plants sit seamlessly on the carpet.
 	RGB 30,28,26, 19,19,19, 13,13,13, 07,07,07 ; gray
-	RGB 30,28,26, 31,19,24, 30,10,06, 07,07,07 ; red
+	RGB 30,28,26, 14,20,18, 10,15,14, 07,07,07 ; upholstery (was red)
 	RGB 18,24,09, 15,20,01, 09,13,00, 07,07,07 ; green
 	RGB 30,28,26, 15,16,31, 09,09,31, 07,07,07 ; water
 	RGB 30,28,26, 31,26,07, 31,17,05, 07,07,07 ; yellow
 	RGB 26,24,17, 21,17,07, 16,13,03, 07,07,07 ; brown
-	RGB 30,28,26, 19,26,31, 10,18,24, 07,07,07 ; roof
+	RGB 21,26,23, 14,20,18, 10,15,14, 05,09,09 ; sage carpet (unused roof slot)
 	RGB 31,31,16, 31,31,16, 14,09,00, 00,00,00 ; text

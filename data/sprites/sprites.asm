@@ -171,6 +171,7 @@ OverworldSprites:
 	overworld_sprite DuelistSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite PsychicFSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED ; SPRITE_PSYCHIC_F (Saffron Gym uses PAL_NPC_PSYCHIC_F)
 	overworld_sprite SchoolBoySpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE ; SPRITE_SCHOOL_BOY
+	overworld_sprite BellhopSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED ; SPRITE_BELLHOP
 
 ExtendedNPCSprites:
 	overworld_sprite GamblerSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BROWN

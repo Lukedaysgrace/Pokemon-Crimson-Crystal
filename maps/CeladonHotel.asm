@@ -2,6 +2,7 @@
 	const CELADONHOTEL_RECEPTIONIST
 	const CELADONHOTEL_BEAUTY
 	const CELADONHOTEL_SUPER_NERD
+	const CELADONHOTEL_BELLHOP
 
 CeladonHotel_MapScripts:
 	db 0 ; scene scripts
@@ -16,6 +17,9 @@ CeladonHotelBeautyScript:
 
 CeladonHotelSuperNerdScript:
 	jumptextfaceplayer CeladonHotelSuperNerdText
+
+CeladonHotelBellhopScript:
+	jumptextfaceplayer CeladonHotelBellhopText
 
 CeladonHotelSign:
 	jumptext CeladonHotelSignText
@@ -51,6 +55,15 @@ CeladonHotelSuperNerdText:
 	text "I thought it was"
 	line "just the two of"
 	cont "us…"
+	done
+
+CeladonHotelBellhopText:
+	text "Welcome to the"
+	line "CELADON HOTEL!"
+
+	para "Oh, no luggage?"
+	line "Then I'll just"
+	cont "keep looking busy."
 	done
 
 CeladonHotelSignText:
@@ -95,7 +108,8 @@ CeladonHotel_MapEvents:
 	bg_event  2,  0, BGEVENT_READ, CeladonHotelShelf
 	bg_event  3,  0, BGEVENT_READ, CeladonHotelKitchenSign
 
-	db 3 ; object events
+	db 4 ; object events
 	object_event  9,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotelReceptionistScript, -1
 	object_event  3,  7, SPRITE_BUENA, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonHotelBeautyScript, -1
 	object_event 15,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonHotelSuperNerdScript, -1
+	object_event 12,  6, SPRITE_BELLHOP, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotelBellhopScript, -1

@@ -3,6 +3,7 @@
 
 	object_const_def
 	const CELADONHOTEL3F_FISHER
+	const CELADONHOTEL3F_BELLHOP
 
 CeladonHotel3F_MapScripts:
 	db 0 ; scene scripts
@@ -20,6 +21,9 @@ CeladonHotel3FPlaque3:
 
 CeladonHotel3FFisherScript:
 	jumptextfaceplayer CeladonHotel3FFisherText
+
+CeladonHotel3FBellhopScript:
+	jumptextfaceplayer CeladonHotel3FBellhopText
 
 CeladonHotel3FPlaque1Text:
 	text "ROOM 301"
@@ -41,6 +45,15 @@ CeladonHotel3FFisherText:
 	cont "all day…"
 	done
 
+CeladonHotel3FBellhopText:
+	text "Room service for"
+	line "303! Or was it"
+	cont "302…"
+
+	para "I'd better knock"
+	line "on both."
+	done
+
 CeladonHotel3F_MapEvents:
 	db 0, 0 ; filler
 
@@ -58,5 +71,6 @@ CeladonHotel3F_MapEvents:
 	bg_event  9,  0, BGEVENT_READ, CeladonHotel3FPlaque2
 	bg_event 13,  0, BGEVENT_READ, CeladonHotel3FPlaque3
 
-	db 1 ; object events
+	db 2 ; object events
 	object_event  3,  4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonHotel3FFisherScript, -1
+	object_event 13,  3, SPRITE_BELLHOP, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotel3FBellhopScript, -1
