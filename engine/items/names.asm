@@ -44,7 +44,6 @@ _GetTMHMName::
 
 ; TM/HM prefix
 	call CompareItemWithHM01
-	push af
 	jr c, .TM
 
 	ld hl, .HMText
@@ -66,12 +65,8 @@ _GetTMHMName::
 	callfar GetTMHMNumber
 	pop de
 
-; HM numbers follow the last TM, but are displayed starting from 1
-	pop af
 	ld a, c
-	jr c, .asm_34b9
-	sub NUM_TMS
-.asm_34b9
+	farcall_a GetTMHMDisplayNumber
 
 ; Divide and mod by 10 to get the top and bottom digits respectively
 	ld b, "0"

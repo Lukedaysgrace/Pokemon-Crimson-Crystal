@@ -2105,15 +2105,15 @@
 	const EVENT_BEAT_COSPLAYER_PEARL
 	const EVENT_BEAT_COSPLAYER_PIXIE
 	const EVENT_GOT_STOUT_CHARM ; reuses unused EVENT_UNUSED_BEAT_AGATHA slot; preserve save layout
-	const EVENT_UNUSED_BEAT_LORELEI ; reserved former Mt. Silver event
+	const EVENT_GOT_TM55_DREAM_EATER ; reuses the retired Mt. Silver Lorelei flag
 	const EVENT_BEAT_RED2
 	const EVENT_BEAT_BLUE_CLOAK
 	const EVENT_BEAT_GREEN
 	const EVENT_BLUE_CLOAK_IN_CINNABAR
 	const EVENT_GREEN_IN_ROUTE20
 	const EVENT_RED2_IN_PALLET
-	const EVENT_UNUSED_SILVER_CAVE_OUTSIDE_AGATHA
-	const EVENT_UNUSED_SILVER_CAVE_OUTSIDE_LORELEI
+	const EVENT_GOT_TM29_PSYCHIC ; reuses the retired outside Agatha flag
+	const EVENT_ROCK_TUNNEL_1F_TM_SWAGGER ; reuses the retired outside Lorelei flag
 ; Reuse the retired rooftop seller bit; the shop callback refreshes old saves.
 	const EVENT_MAHOGANY_MART_ROCKETS
 ; Retired rooftop granny bit: reserve the ID for existing saves.

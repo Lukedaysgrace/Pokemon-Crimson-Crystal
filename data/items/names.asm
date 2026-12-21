@@ -253,7 +253,7 @@ ItemNames::
 	db "HM05@"
 	db "HM06@"
 	db "HM07@"
-	db "TERU-SAMA@"
+	db "TM55@"
 	db "?@"
 	db "TINYMUSHROOM@"
 	db "BIG MUSHROOM@"

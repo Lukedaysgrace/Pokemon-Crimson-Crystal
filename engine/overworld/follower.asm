@@ -3150,12 +3150,31 @@ FollowerMapSetupKeepPalettes::
 	ldh [hOAMUpdate], a
 	call FollowerRepaintKeptOAM
 	farcall _UpdateTimePals ; what map_keep_palettes does
+	; A cross-tileset connection faded out to white (LoadConnectionGraphics):
+	; hold white through this VBlank instead of popping the new colors in.
+	ld a, [wConnectionSourceTileset]
+	cp CONNECTION_FADE_IN_PENDING
+	jr nz, .no_fade
+	farcall ConnectionWhitePals
+.no_fade
 	pop af
 	ldh [hOAMUpdate], a
 	; Let that VBlank happen here. Once the setup returns, the overworld
 	; loop starts rebuilding OAM, and a VBlank landing mid-rebuild would
 	; skip the OAM transfer but still upload the new palettes.
-	jp DelayFrame
+	call DelayFrame
+	ld a, [wConnectionSourceTileset]
+	cp CONNECTION_FADE_IN_PENDING
+	ret nz
+	xor a
+	ld [wConnectionSourceTileset], a
+	; Same steps as FadeInSmooth (door/warp fade-ins), just quicker.
+	ld c, CONNECTION_FADE_IN_FRAMES
+	call FadePalettes
+	farcall ApplyWeatherTint
+	ld a, 1
+	ldh [hCGBPalUpdate], a
+	ret
 
 DEF FOLLOWER_OAM_TILES EQU 12 ; walking sprite tiles (GetFollowerSprite)
 

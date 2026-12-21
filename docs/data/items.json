@@ -1,10 +1,10 @@
 {
   "counts": {
-    "total": 286,
-    "tms": 54,
+    "total": 287,
+    "tms": 55,
     "hms": 7,
     "held_items": 70,
-    "acquisition_rows": 1628,
+    "acquisition_rows": 1629,
     "no_sources": [
       "BIG_ROOT",
       "CLEAR_AMULET",
@@ -12,7 +12,8 @@
       "LIGHT_CLAY",
       "METRONOME_ITEM",
       "PUNCHING_GLOVE",
-      "SAFETY_GOGGLES"
+      "SAFETY_GOGGLES",
+      "TM_ZEN_HEADBUTT"
     ]
   },
   "items": [
@@ -671,11 +672,11 @@
       "category": "TM",
       "sources": [
         {
-          "location": "Celadon Game Corner Prize Room",
-          "method": "Coin prize",
-          "details": "TM prize counter; 3,500 coins and a Coin Case.",
-          "source": "maps/CeladonGameCornerPrizeRoom.asm",
-          "line": 58
+          "location": "Mr. Psychic\u2019s House (Saffron City)",
+          "method": "Gift / reward",
+          "details": "Talk to Mr. Psychic. Tile (5, 3).",
+          "source": "maps/MrPsychicsHouse.asm",
+          "line": 18
         }
       ],
       "availability": "World sources",
@@ -722,11 +723,11 @@
       "category": "TM",
       "sources": [
         {
-          "location": "Celadon Game Corner Prize Room",
-          "method": "Coin prize",
-          "details": "TM prize counter; 1,500 coins and a Coin Case.",
-          "source": "maps/CeladonGameCornerPrizeRoom.asm",
-          "line": 47
+          "location": "Rock Tunnel 1F",
+          "method": "Ground pickup",
+          "details": "Collect the item ball. Tile (10, 15).",
+          "source": "maps/RockTunnel1F.asm",
+          "line": 14
         }
       ],
       "availability": "World sources",
@@ -905,11 +906,11 @@
       "category": "TM",
       "sources": [
         {
-          "location": "Viridian City",
-          "method": "Gift / reward",
-          "details": "Fisher in the southwest area; one-time gift. Tile (6, 23).",
-          "source": "maps/ViridianCity.asm",
-          "line": 73
+          "location": "Celadon Game Corner Prize Room",
+          "method": "Coin prize",
+          "details": "TM prize counter; 3,500 coins and a Coin Case.",
+          "source": "maps/CeladonGameCornerPrizeRoom.asm",
+          "line": 58
         }
       ],
       "availability": "World sources",
@@ -1075,16 +1076,8 @@
       "const": "TM_ZEN_HEADBUTT",
       "name": "TM52 \u2014 Zen Headbutt",
       "category": "TM",
-      "sources": [
-        {
-          "location": "Mr. Psychic\u2019s House (Saffron City)",
-          "method": "Gift / reward",
-          "details": "Mr. Psychic in Saffron City; talk to him. Tile (5, 3).",
-          "source": "maps/MrPsychicsHouse.asm",
-          "line": 16
-        }
-      ],
-      "availability": "World sources",
+      "sources": [],
+      "availability": "No source found",
       "notes": "",
       "description": ""
     },
@@ -1094,11 +1087,11 @@
       "category": "TM",
       "sources": [
         {
-          "location": "Rock Tunnel 1F",
-          "method": "Ground pickup",
-          "details": "Collect the item ball. Tile (10, 15).",
-          "source": "maps/RockTunnel1F.asm",
-          "line": 14
+          "location": "Celadon Game Corner Prize Room",
+          "method": "Coin prize",
+          "details": "TM prize counter; 1,500 coins and a Coin Case.",
+          "source": "maps/CeladonGameCornerPrizeRoom.asm",
+          "line": 47
         }
       ],
       "availability": "World sources",
@@ -1116,6 +1109,23 @@
           "details": "Weather-loving old man; talk to him for a one-time gift. Tile (15, 28).",
           "source": "maps/CianwoodCity.asm",
           "line": 213
+        }
+      ],
+      "availability": "World sources",
+      "notes": "",
+      "description": ""
+    },
+    {
+      "const": "TM_DREAM_EATER",
+      "name": "TM55 \u2014 Dream Eater",
+      "category": "TM",
+      "sources": [
+        {
+          "location": "Viridian City",
+          "method": "Gift / reward",
+          "details": "Talk to the man in the southwest area. Tile (6, 23).",
+          "source": "maps/ViridianCity.asm",
+          "line": 73
         }
       ],
       "availability": "World sources",

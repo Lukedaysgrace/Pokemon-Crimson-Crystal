@@ -3,7 +3,7 @@ GOLDENRODGAMECORNER_TM14_COINS EQU 5500
 GOLDENRODGAMECORNER_TM38_COINS EQU 5500
 GOLDENRODGAMECORNER_BAGON_COINS     EQU 3500
 GOLDENRODGAMECORNER_DEINO_COINS     EQU 4000
-GOLDENRODGAMECORNER_MUNCHLAX_COINS  EQU 1500
+GOLDENRODGAMECORNER_MIENFOO_COINS   EQU 1500
 GOLDENRODGAMECORNER_DRATINI_COINS   EQU 3000
 GOLDENRODGAMECORNER_PORYGON_COINS   EQU 7000
 
@@ -174,7 +174,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	closewindow
 	ifequal 1, .Bagon
 	ifequal 2, .Deino
-	ifequal 3, .Munchlax
+	ifequal 3, .Mienfoo
 	ifequal 4, .Dratini
 	ifequal 5, .Porygon
 	sjump GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
@@ -215,22 +215,22 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	takecoins GOLDENRODGAMECORNER_DEINO_COINS
 	sjump .loop
 
-.Munchlax:
-	checkcoins GOLDENRODGAMECORNER_MUNCHLAX_COINS
+.Mienfoo:
+	checkcoins GOLDENRODGAMECORNER_MIENFOO_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	getmonname STRING_BUFFER_3, MUNCHLAX
+	getmonname STRING_BUFFER_3, MIENFOO
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	loadmonindex 3, MUNCHLAX
+	loadmonindex 3, MIENFOO
 	special GameCornerPrizeMonCheckDex
-	givepoke MUNCHLAX, 15
-	takecoins GOLDENRODGAMECORNER_MUNCHLAX_COINS
+	givepoke MIENFOO, 15
+	takecoins GOLDENRODGAMECORNER_MIENFOO_COINS
 	sjump .loop
 
 .Dratini:
@@ -280,7 +280,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	db 5 ; items
 	db "BAGON      3500@"
 	db "DEINO      4000@"
-	db "MUNCHLAX   1500@"
+	db "MIENFOO    1500@"
 	db "DRATINI    3000@"
 	db "PORYGON    7000@"
 

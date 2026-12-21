@@ -33,6 +33,7 @@ ReturnFromMapSetupScript::
 
 	call .CheckMovingWithinLandmark
 	jr z, .dont_do_map_sign
+	farcall StopGoldenrodSignRaster
 	ld a, [wCurLandmark]
 	ld [wPrevLandmark], a
 
@@ -145,12 +146,14 @@ PlaceMapNameSign::
 	farcall HDMATransfer_OnlyTopFourRows
 
 .graphics_ok
+	farcall UpdateGoldenrodSignRaster
 	ld a, MAP_NAME_SIGN_WINDOW_Y ; weather particles clip to this (weather.asm)
 	ldh [rWY], a
 	ldh [hWY], a
 	ret
 
 .disappear
+	farcall StopGoldenrodSignRaster
 	ld a, $90
 	ldh [rWY], a
 	ldh [hWY], a

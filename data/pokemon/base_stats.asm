@@ -8,7 +8,7 @@ tmhm: MACRO
 ; used in data/pokemon/base_stats/*.asm
 _tms1 = 0 ; TM01-TM24 (24)
 _tms2 = 0 ; TM25-TM48 (24)
-_tms3 = 0 ; TM49-TM54 + HM01-HM07 + MT01-MT03 (16/16)
+_tms3 = 0 ; TM49-TM54 + HM01-HM07 + TM55 + MT01-MT03
 rept _NARG
 	if DEF(\1_TMNUM)
 	if \1_TMNUM < 24 + 1
@@ -31,7 +31,7 @@ rept 3 ; TM25-TM48 (24/24)
 	db _tms2 & $ff
 _tms2 = _tms2 >> 8
 endr
-rept 2 ; TM49-TM54 + HM01-HM07 + MT01-MT03 (16/16)
+rept (NUM_TM_HM_TUTOR + 7) / 8 - 6
 	db _tms3 & $ff
 _tms3 = _tms3 >> 8
 endr
@@ -41,9 +41,9 @@ BaseData::
 	; the parameter to indirect_table must be a compile-time constant, and BASE_DATA_SIZE is not
 	if ((__RGBDS_MAJOR__ << 24) | (__RGBDS_MINOR__ << 8) | __RGBDS_PATCH__) >= $400
 		; if this version of RGBDS supports asserts, just assert that the size is correct
-		assert $20 == BASE_DATA_SIZE, "Please adjust the table size (and this assertion) to match BASE_DATA_SIZE"
+		assert $21 == BASE_DATA_SIZE, "Please adjust the table size (and this assertion) to match BASE_DATA_SIZE"
 	endc
-	indirect_table $20, 1
+	indirect_table $21, 1
 	indirect_entries MEW, BaseData1
 	indirect_entries NUM_POKEMON, BaseData2
 	indirect_table_end

@@ -159,7 +159,10 @@ export function parse(input: Uint8Array, data: GameData): SaveModel {
       blueCard: b[o('wBlueCardBalance')],
     },
     bag,
-    tms: Array.from(b.slice(o('wTMsHMs'), o('wTMsHMsEnd'))),
+    tms: [
+      ...b.slice(o('wTMsHMs'), o('wTMsHMsEnd')),
+      ...(l.wram.wTM55Quantity === undefined ? [] : [b[o('wTM55Quantity')]]),
+    ],
     dex: { caught: bitArray('wPokedexCaught'), seen: bitArray('wPokedexSeen') },
     rules: hasGameplayRules(l) ? b[o('wGameplayRules')] : 0,
     badges: be16(b, o('wJohtoBadges')),

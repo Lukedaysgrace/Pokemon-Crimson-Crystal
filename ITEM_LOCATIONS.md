@@ -1,6 +1,6 @@
 # Crimson Crystal — TM and held-item locations
 
-Locations for all 54 TMs and 71 held items. Most ground items and gifts are one-time rewards.
+Locations for all 55 TMs and 71 held items. Most ground items and gifts are one-time rewards.
 
 Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their held items. Trick swaps items; use it to take Air Balloon before a damaging hit pops it.
 
@@ -36,10 +36,10 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 | [TM26 — Earthquake](#tm_earthquake) | Ground pickup |
 | [TM27 — Return](#tm_return) | Gift / reward |
 | [TM28 — Dig](#tm_dig) | Ground pickup |
-| [TM29 — Psychic](#tm_psychic_m) | Coin prize |
+| [TM29 — Psychic](#tm_psychic_m) | Gift / reward |
 | [TM30 — Shadow Ball](#tm_shadow_ball) | Gift / reward |
 | [TM31 — Mud-Slap](#tm_mud_slap) | Gift / reward |
-| [TM32 — Swagger](#tm_swagger) | Coin prize |
+| [TM32 — Swagger](#tm_swagger) | Ground pickup |
 | [TM33 — Ice Punch](#tm_ice_punch) | Shop |
 | [TM34 — Flash Cannon](#tm_flash_cannon) | Ground pickup |
 | [TM35 — Knock Off](#tm_knock_off) | Ground pickup |
@@ -49,7 +49,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 | [TM39 — Swift](#tm_swift) | Ground pickup |
 | [TM40 — Bulk Up](#tm_bulk_up) | Ground pickup |
 | [TM41 — Thunder Punch](#tm_thunderpunch) | Shop |
-| [TM42 — Nasty Plot](#tm_nasty_plot) | Gift / reward |
+| [TM42 — Nasty Plot](#tm_nasty_plot) | Coin prize |
 | [TM43 — Dragon Dance](#tm_dragon_dance) | Ground pickup |
 | [TM44 — Rest](#tm_rest) | Ground pickup |
 | [TM45 — Attract](#tm_attract) | Gift / reward |
@@ -59,9 +59,10 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 | [TM49 — Fury Cutter](#tm_fury_cutter) | Gift / reward |
 | [TM50 — Hone Claws](#tm_hone_claws) | Gift / reward |
 | [TM51 — Night Slash](#tm_night_slash) | Ground pickup |
-| [TM52 — Zen Headbutt](#tm_zen_headbutt) | Gift / reward |
-| [TM53 — Power Gem](#tm_power_gem) | Ground pickup |
+| [TM52 — Zen Headbutt](#tm_zen_headbutt) | No known source |
+| [TM53 — Power Gem](#tm_power_gem) | Coin prize |
 | [TM54 — Weather Ball](#tm_weather_ball) | Gift / reward |
+| [TM55 — Dream Eater](#tm_dream_eater) | Gift / reward |
 | [Air Balloon](#air_balloon) | Battle Tower prize, Gift / reward, Trainer item |
 | [Amulet Coin](#amulet_coin) | Ground pickup, Wild Pokémon |
 | [Assault Vest](#assault_vest) | Battle Tower prize, Gift / reward, Trainer item |
@@ -342,7 +343,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 
 | Location | How to obtain |
 | --- | --- |
-| Celadon Game Corner Prize Room | **Coin prize** — TM prize counter; 3,500 coins and a Coin Case. |
+| Mr. Psychic’s House (Saffron City) | **Gift / reward** — Talk to Mr. Psychic. Tile (5, 3). |
 
 <a id="tm_shadow_ball"></a>
 ## TM30 — Shadow Ball
@@ -363,7 +364,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 
 | Location | How to obtain |
 | --- | --- |
-| Celadon Game Corner Prize Room | **Coin prize** — TM prize counter; 1,500 coins and a Coin Case. |
+| Rock Tunnel 1F | **Ground pickup** — Collect the item ball. Tile (10, 15). |
 
 <a id="tm_ice_punch"></a>
 ## TM33 — Ice Punch
@@ -434,7 +435,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 
 | Location | How to obtain |
 | --- | --- |
-| Viridian City | **Gift / reward** — Fisher in the southwest area; one-time gift. Tile (6, 23). |
+| Celadon Game Corner Prize Room | **Coin prize** — TM prize counter; 3,500 coins and a Coin Case. |
 
 <a id="tm_dragon_dance"></a>
 ## TM43 — Dragon Dance
@@ -502,16 +503,14 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 <a id="tm_zen_headbutt"></a>
 ## TM52 — Zen Headbutt
 
-| Location | How to obtain |
-| --- | --- |
-| Mr. Psychic’s House (Saffron City) | **Gift / reward** — Mr. Psychic in Saffron City; talk to him. Tile (5, 3). |
+No current acquisition source. Existing copies still work.
 
 <a id="tm_power_gem"></a>
 ## TM53 — Power Gem
 
 | Location | How to obtain |
 | --- | --- |
-| Rock Tunnel 1F | **Ground pickup** — Collect the item ball. Tile (10, 15). |
+| Celadon Game Corner Prize Room | **Coin prize** — TM prize counter; 1,500 coins and a Coin Case. |
 
 <a id="tm_weather_ball"></a>
 ## TM54 — Weather Ball
@@ -519,6 +518,13 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 | Location | How to obtain |
 | --- | --- |
 | Cianwood City | **Gift / reward** — Weather-loving old man; talk to him for a one-time gift. Tile (15, 28). |
+
+<a id="tm_dream_eater"></a>
+## TM55 — Dream Eater
+
+| Location | How to obtain |
+| --- | --- |
+| Viridian City | **Gift / reward** — Talk to the man in the southwest area. Tile (6, 23). |
 
 <a id="air_balloon"></a>
 ## Air Balloon

@@ -19,7 +19,7 @@ SpriteMons:
 	dw BULBASAUR
 	dw JIGGLYPUFF
 	dw GRIMER
-	dw EKANS
+	dw BLASTOISE
 	dw PARAS
 	dw TENTACOOL
 	dw TAUROS

@@ -63,20 +63,20 @@ ViridianCityGrampsNearGym:
 	closetext
 	end
 
-ViridianCityNastyPlotFisher:
+ViridianCityDreamEaterFisher:
 	faceplayer
 	opentext
-	checkevent EVENT_GOT_TM42_NASTY_PLOT
-	iftrue .GotNastyPlot
-	writetext ViridianCityNastyPlotFisherText
+	checkevent EVENT_GOT_TM55_DREAM_EATER
+	iftrue .GotDreamEater
+	writetext ViridianCityDreamEaterFisherText
 	buttonsound
-	verbosegiveitem TM_NASTY_PLOT
-	iffalse .NoRoomForNastyPlot
-	setevent EVENT_GOT_TM42_NASTY_PLOT
-.GotNastyPlot:
-	writetext ViridianCityNastyPlotFisherGotNastyPlotText
+	verbosegiveitem TM_DREAM_EATER
+	iffalse .NoRoomForDreamEater
+	setevent EVENT_GOT_TM55_DREAM_EATER
+.GotDreamEater:
+	writetext ViridianCityDreamEaterFisherGotDreamEaterText
 	waitbutton
-.NoRoomForNastyPlot:
+.NoRoomForDreamEater:
 	closetext
 	end
 
@@ -236,21 +236,17 @@ ViridianCityGrampsNearGymBlueReturnedText:
 	line "You'll need it."
 	done
 
-ViridianCityNastyPlotFisherText:
+ViridianCityDreamEaterFisherText:
 	text "Yawn!"
 
 	para "I must have dozed"
 	line "off in the sun."
 
 	para "…I had this dream"
-	line "where somebody was"
+	line "about a DROWZEE"
 
-	para "whispering, cook-"
-	line "ing up some nasty"
-	cont "little scheme."
-
-	para "Gave me chills, it"
-	line "did."
+	para "eating my dream."
+	line "Weird, huh?"
 
 	para "Huh?"
 	line "What's this?"
@@ -263,9 +259,9 @@ ViridianCityNastyPlotFisherText:
 	cont "this TM."
 	done
 
-ViridianCityNastyPlotFisherGotNastyPlotText:
-	text "TM42 contains"
-	line "NASTY PLOT…"
+ViridianCityDreamEaterFisherGotDreamEaterText:
+	text "TM55 contains"
+	line "DREAM EATER…"
 
 	para "…Zzzzz…"
 	done
@@ -352,7 +348,7 @@ ViridianCity_MapEvents:
 	db 8 ; object events
 	object_event 18,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityCoffeeGramps, -1
 	object_event 30,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, -1
-	object_event  6, 23, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityNastyPlotFisher, -1
+	object_event  6, 23, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityDreamEaterFisher, -1
 	object_event 17, 21, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungsterScript, -1
 	object_event 27, 30, SPRITE_COOLTRAINER_M_NEW, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityBattlingCooltrainerMScript, EVENT_CINNABAR_ROCKS_CLEARED
 	object_event 28, 30, SPRITE_DRAGOON, SPRITEMOVEDATA_POKEMON_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityBattleDragoonScript, EVENT_CINNABAR_ROCKS_CLEARED

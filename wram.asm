@@ -1393,6 +1393,14 @@ wccb5:: ds 3
 wccb8:: ds 1
 wccb9:: ds 1
 wccba:: ds 102
+
+NEXTU ; c800
+; Goldenrod map-name sign raster palettes (GoldenrodSignLCD, home/lcd.asm).
+; Past the end of the largest overworld map buffer, so free on the overworld;
+; only the credits / Mystery Gift branches above reach this far.
+	ds wOverworldMapBlocksEnd - wOverworldMapBlocks
+wGoldenrodSignPals:: ds 2 * 2 ; the sign's text palette colors 1-2
+wGoldenrodSignPalsEnd::
 ENDU ; cd20
 
 
@@ -2694,7 +2702,7 @@ wReceiveCallDelay_StartTime:: ds 3 ; d466
 	ds 3
 wBugContestMinsRemaining:: db ; d46c
 wBugContestSecsRemaining:: db ; d46d
-	ds 2
+	ds 1 ; the extra TM compatibility byte uses the other byte of scratch padding
 wMapStatusEnd:: ; d470
 
 wCrystalData::
@@ -2859,7 +2867,7 @@ wBadges::
 wJohtoBadges:: flag_array NUM_JOHTO_BADGES ; d857
 wKantoBadges:: flag_array NUM_KANTO_BADGES ; d858
 
-wTMsHMs:: ds NUM_TMS + NUM_HMS ; d859
+wTMsHMs:: ds NUM_TMS_BEFORE_HMS + NUM_HMS ; d859
 wTMsHMsEnd::
 
 wNumItems:: db ; d892
@@ -2887,7 +2895,7 @@ wPokegearFlags::
 	db
 wRadioTuningKnob:: db
 wLastDexMode:: db
-	ds 1
+wTM55Quantity:: db ; formerly padding, so existing bag data stays in place
 wWhichRegisteredItem:: db ; d95b
 wRegisteredItem:: db ; d95c
 

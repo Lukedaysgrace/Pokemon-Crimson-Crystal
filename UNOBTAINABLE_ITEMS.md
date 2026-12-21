@@ -10,6 +10,7 @@ These implemented items currently have no player acquisition route:
 | ELEMENTAL_SPHERE | Elemental Sphere (Route 19 bird islands removed; slot kept for reuse) |
 | METRONOME_ITEM | Metronome |
 | PUNCHING_GLOVE | Punching Glove |
+| TM_ZEN_HEADBUTT | TM52 — Zen Headbutt |
 
 Custap Berry, Salac Berry, Black Sludge, BrightPowder, Red Card, Heavy-Duty
 Boots, Blunder Policy and Eject Button were removed at the user's request.

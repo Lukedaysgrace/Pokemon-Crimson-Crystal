@@ -191,7 +191,7 @@ SPRITE_POKEMON EQU const_value
 	const SPRITE_BULBASAUR ; 93
 	const SPRITE_JIGGLYPUFF ; 94
 	const SPRITE_GRIMER ; 95
-	const SPRITE_EKANS ; 96
+	const SPRITE_BLASTOISE ; 96; was SPRITE_EKANS (never placed). Celadon Chief House
 	const SPRITE_PARAS ; 97
 	const SPRITE_TENTACOOL ; 98
 	const SPRITE_TAUROS ; 99

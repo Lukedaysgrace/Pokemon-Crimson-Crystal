@@ -416,10 +416,7 @@ CheckKeyItems:
 	ret
 
 ReceiveTMHM:
-	dec c
-	ld b, 0
-	ld hl, wTMsHMs
-	add hl, bc
+	farcall GetTMHMQuantityAddress
 	ld a, [wItemQuantityChangeBuffer]
 	add [hl]
 	cp 100
@@ -433,10 +430,7 @@ ReceiveTMHM:
 	ret
 
 TossTMHM:
-	dec c
-	ld b, 0
-	ld hl, wTMsHMs
-	add hl, bc
+	farcall GetTMHMQuantityAddress
 	ld a, [wItemQuantityChangeBuffer]
 	ld b, a
 	ld a, [hl]
@@ -460,10 +454,7 @@ TossTMHM:
 	ret
 
 CheckTMHM:
-	dec c
-	ld b, $0
-	ld hl, wTMsHMs
-	add hl, bc
+	farcall GetTMHMQuantityAddress
 	ld a, [hl]
 	and a
 	ret z
