@@ -3219,7 +3219,7 @@ wBackupWarpNumber:: db ; dcad
 wBackupMapGroup::   db ; dcae
 wBackupMapNumber::  db ; dcaf
 
-	ds 3
+	ds 1 ; was 3; 2 bytes reclaimed when the Beldum line grew the Pokedex flag arrays
 
 wLastSpawnMapGroup:: db
 wLastSpawnMapNumber:: db

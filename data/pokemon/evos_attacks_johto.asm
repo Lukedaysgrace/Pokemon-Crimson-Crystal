@@ -3022,6 +3022,9 @@ EvosAttacksPointers2C::
 	dw SphealEvosAttacks
 	dw SealeoEvosAttacks
 	dw WalreinEvosAttacks
+	dw BeldumEvosAttacks
+	dw MetangEvosAttacks
+	dw MetagrossEvosAttacks
 
 ; Spheal line restored from the pre-swap learnsets.
 SphealEvosAttacks:
@@ -3110,6 +3113,56 @@ WalreinEvosAttacks:
 	dbw 50, BLIZZARD
 	dbw 56, HYDRO_PUMP
 	db 0 ; no more level-up moves
+; Beldum line.
+BeldumEvosAttacks:
+	dbbw EVOLVE_LEVEL, 20, METANG
+	db 0 ; no more evolutions
+	dbw 1, TACKLE
+	dbw 1, TAKE_DOWN
+	dbw 1, IRON_DEFENSE
+	dbw 1, IRON_HEAD
+	db 0 ; no more level-up moves
+
+MetangEvosAttacks:
+	dbbw EVOLVE_LEVEL, 45, METAGROSS
+	db 0 ; no more evolutions
+	dbw 1, TACKLE
+	dbw 1, TAKE_DOWN
+	dbw 1, IRON_DEFENSE
+	dbw 1, IRON_HEAD
+	dbw 20, CONFUSION
+	dbw 20, METAL_CLAW
+	dbw 23, PURSUIT
+	dbw 26, PSYBEAM
+	dbw 29, ZEN_HEADBUTT
+	dbw 32, BULLET_PUNCH
+	dbw 35, SCARY_FACE
+	dbw 38, AGILITY
+	dbw 41, PSYCHIC_M
+	dbw 44, METEOR_MASH
+	dbw 50, HYPER_BEAM
+	db 0 ; no more level-up moves
+
+MetagrossEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, TACKLE
+	dbw 1, TAKE_DOWN
+	dbw 1, IRON_DEFENSE
+	dbw 1, IRON_HEAD
+	dbw 20, CONFUSION
+	dbw 20, METAL_CLAW
+	dbw 23, PURSUIT
+	dbw 26, PSYBEAM
+	dbw 29, ZEN_HEADBUTT
+	dbw 32, BULLET_PUNCH
+	dbw 35, SCARY_FACE
+	dbw 38, AGILITY
+	dbw 41, PSYCHIC_M
+	dbw 44, METEOR_MASH
+	dbw 45, HAMMER_ARM
+	dbw 60, HYPER_BEAM
+	db 0 ; no more level-up moves
+
 
 ZangooseScarredEvosAttacks:
 	db 0 ; no more evolutions

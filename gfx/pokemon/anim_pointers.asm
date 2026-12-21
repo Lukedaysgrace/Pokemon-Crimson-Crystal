@@ -501,6 +501,9 @@ AnimationPointers:
 	dba SphealAnimation
 	dba SealeoAnimation
 	dba WalreinAnimation
+	dba BeldumAnimation
+	dba MetangAnimation
+	dba MetagrossAnimation
 ; Gender appearance forms (graphics-only rows past the last species)
 ButterfreeFemaleAnimationPointer:
 	assert ButterfreeFemaleAnimationPointer == AnimationPointers + (BUTTERFREE_FEMALE_FORM - 1) * 3

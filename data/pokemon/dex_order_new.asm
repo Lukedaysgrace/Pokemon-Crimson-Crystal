@@ -503,4 +503,7 @@ NewPokedexOrder:
 	dw SABLEYE
 	dw FINIZEN
 	dw PALAFIN
+	dw BELDUM
+	dw METANG
+	dw METAGROSS
 	dw JIRACHI

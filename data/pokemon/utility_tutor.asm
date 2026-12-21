@@ -504,5 +504,8 @@ UtilityTutorCompatibility:
 	db %00000011 ; SPHEAL
 	db %00000011 ; SEALEO
 	db %00000011 ; WALREIN
+	db %00000000 ; BELDUM
+	db %00001111 ; METANG
+	db %00001111 ; METAGROSS
 UtilityTutorCompatibilityEnd:
 	assert UtilityTutorCompatibilityEnd - UtilityTutorCompatibility == NUM_POKEMON

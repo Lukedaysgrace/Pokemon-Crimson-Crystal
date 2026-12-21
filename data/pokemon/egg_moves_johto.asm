@@ -352,6 +352,9 @@ EggMovePointers2::
 	dw CanonicalSPHEALEggMoves ; SPHEAL
 	dw NoEggMoves2 ; SEALEO
 	dw NoEggMoves2 ; WALREIN
+	dw NoEggMoves2 ; BELDUM
+	dw NoEggMoves2 ; METANG
+	dw NoEggMoves2 ; METAGROSS
 
 CanonicalSPHEALEggMoves:
 	dw FISSURE

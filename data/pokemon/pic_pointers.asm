@@ -1017,6 +1017,12 @@ PokemonPicPointers::
 	dba SealeoBackpic
 	dba WalreinFrontpic
 	dba WalreinBackpic
+	dba BeldumFrontpic
+	dba BeldumBackpic
+	dba MetangFrontpic
+	dba MetangBackpic
+	dba MetagrossFrontpic
+	dba MetagrossBackpic
 ; Gender appearance forms (graphics-only rows past the last species)
 ButterfreeFemalePicPointers:
 	assert ButterfreeFemalePicPointers == PokemonPicPointers + BUTTERFREE_FEMALE_FORM * 6

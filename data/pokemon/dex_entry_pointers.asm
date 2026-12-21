@@ -502,3 +502,6 @@ PokedexDataPointerTable:
 	dba SphealPokedexEntry
 	dba SealeoPokedexEntry
 	dba WalreinPokedexEntry
+	dba BeldumPokedexEntry
+	dba MetangPokedexEntry
+	dba MetagrossPokedexEntry
