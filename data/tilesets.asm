@@ -72,3 +72,17 @@ Tilesets::
 	tileset TilesetCeladonGym
 	tileset TilesetFuchsiaGym
 	tileset TilesetHotel
+	tileset TilesetTcgMasonLaboratory
+	tileset TilesetTcgEntrance
+	tileset TilesetTcgRockClub
+	tileset TilesetTcgGrassClub
+	tileset TilesetTcgLightningClub
+	tileset TilesetTcgPsychicClub
+	tileset TilesetTcgWaterClub
+	tileset TilesetTcgFightingClub
+	tileset TilesetTcgScienceClub
+	tileset TilesetTcgFireClub
+	tileset TilesetTcgChallengeHall
+	tileset TilesetTcgPokemonDomeEntrance
+	tileset TilesetTcgPokemonDome
+	tileset TilesetTcgHallOfHonor

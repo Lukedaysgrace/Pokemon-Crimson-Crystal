@@ -4,7 +4,7 @@
 	const CHERRYGROVEPOKECENTER1F_GENTLEMAN
 	const CHERRYGROVEPOKECENTER1F_TEACHER
 	const CHERRYGROVEPOKECENTER1F_CHANSEY
-	const CHERRYGROVEPOKECENTER1F_CARD_DUEL_TEST
+	const CHERRYGROVEPOKECENTER1F_CARD_GUIDE
 
 CherrygrovePokecenter1F_MapScripts:
 	db 0 ; scene scripts
@@ -39,130 +39,130 @@ CherrygrovePokecenter1FTeacherScript:
 	closetext
 	end
 
-; Temporary, for trying the card game (docs/tcg-port-progress.md)
-CherrygrovePokecenter1FCardDuelTestScript:
+; Temporary: the way to the card clubs, until the towns have doors for them
+; (docs/tcg-port-progress.md)
+CherrygrovePokecenter1FCardGuideScript:
 	faceplayer
 	opentext
-	special CheckCardCollection
-	iftrue .GotDeck
-	writetext CherrygrovePokecenter1FCardDuelTestStarterText
-	loadmenu .StarterMenuHeader
+	writetext CherrygrovePokecenter1FCardGuideText
+	buttonsound
+	writetext CherrygrovePokecenter1FCardGuideWhereText
+	loadmenu .Menu1Header
 	verticalmenu
 	closewindow
-	ifequal 0, .No
-	ifequal 4, .No
-	addval -1 ; TCG_STARTER_*
-	special CardStarterDeck
-	verbosegiveitem DUEL_CASE
-	writetext CherrygrovePokecenter1FCardDuelTestCaseText
-	buttonsound
-.GotDeck:
-	writetext CherrygrovePokecenter1FCardDuelTestText
-	loadmenu .MenuHeader
+	ifequal 1, .MasonLaboratory
+	ifequal 2, .RockClubEntrance
+	ifequal 3, .GrassClubEntrance
+	ifequal 4, .LightningClubEntrance
+	ifequal 5, .PsychicClubEntrance
+	ifequal 6, .WaterClubEntrance
+	ifequal 7, .More
+.Cancel:
+	closetext
+	end
+
+.More:
+	loadmenu .Menu2Header
 	verticalmenu
 	closewindow
-	ifequal 1, .Sam
-	ifequal 2, .Aaron
-	ifequal 3, .Matthew
-	ifequal 4, .Gene
-	ifequal 5, .Ronald
-.No:
-	writetext CherrygrovePokecenter1FCardDuelTestNoText
-	waitbutton
+	ifequal 1, .FightingClubEntrance
+	ifequal 2, .ScienceClubEntrance
+	ifequal 3, .FireClubEntrance
+	ifequal 4, .ChallengeHall
+	ifequal 5, .PokemonDomeEntrance
+	sjump .Cancel
+
+.MasonLaboratory:
 	closetext
+	warpfacing UP, TCG_MASON_LABORATORY, 7, 13
+	end
+.RockClubEntrance:
+	closetext
+	warpfacing UP, TCG_ROCK_CLUB_ENTRANCE, 4, 7
+	end
+.GrassClubEntrance:
+	closetext
+	warpfacing UP, TCG_GRASS_CLUB_ENTRANCE, 4, 7
+	end
+.LightningClubEntrance:
+	closetext
+	warpfacing UP, TCG_LIGHTNING_CLUB_ENTRANCE, 4, 7
+	end
+.PsychicClubEntrance:
+	closetext
+	warpfacing UP, TCG_PSYCHIC_CLUB_ENTRANCE, 4, 7
+	end
+.WaterClubEntrance:
+	closetext
+	warpfacing UP, TCG_WATER_CLUB_ENTRANCE, 4, 7
+	end
+.FightingClubEntrance:
+	closetext
+	warpfacing UP, TCG_FIGHTING_CLUB_ENTRANCE, 4, 7
+	end
+.ScienceClubEntrance:
+	closetext
+	warpfacing UP, TCG_SCIENCE_CLUB_ENTRANCE, 4, 7
+	end
+.FireClubEntrance:
+	closetext
+	warpfacing UP, TCG_FIRE_CLUB_ENTRANCE, 4, 7
+	end
+.ChallengeHall:
+	closetext
+	warpfacing UP, TCG_CHALLENGE_HALL, 7, 14
+	end
+.PokemonDomeEntrance:
+	closetext
+	warpfacing UP, TCG_POKEMON_DOME_ENTRANCE, 7, 7
 	end
 
-card_duel_test: MACRO
-	setval \1
-	special CardDuel
-	iffalse .Lost
-	writetext CherrygrovePokecenter1FCardDuelTestWonText
-	buttonsound
-	setval \1
-	special CardBoosters
-	closetext
-	end
-ENDM
-
-.Sam:
-	setval TCG_SAMS_PRACTICE_DECK ; a guided duel, with decks of its own
-	special CardDuel
-	closetext
-	end
-.Aaron:
-	card_duel_test TCG_LIGHTNING_AND_FIRE_DECK
-.Matthew:
-	card_duel_test TCG_HARD_POKEMON_DECK
-.Gene:
-	card_duel_test TCG_ROCK_CRUSHER_DECK
-.Ronald:
-	card_duel_test TCG_IM_RONALD_DECK
-
-.Lost:
-	writetext CherrygrovePokecenter1FCardDuelTestLostText
-	waitbutton
-	closetext
-	end
-
-.StarterMenuHeader:
+.Menu1Header:
 	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 13, 11
-	dw .StarterMenuData
+	menu_coords 0, 0, 17, 15
+	dw .Menu1Data
 	db 1
 
-.StarterMenuData:
+.Menu1Data:
 	db STATICMENU_CURSOR
-	db 4
-	db "CHARMANDER@"
-	db "SQUIRTLE@"
-	db "BULBASAUR@"
+	db 7
+	db "MASON'S LAB@"
+	db "ROCK CLUB@"
+	db "GRASS CLUB@"
+	db "LIGHTNING CLUB@"
+	db "PSYCHIC CLUB@"
+	db "WATER CLUB@"
+	db "MORE@"
+
+.Menu2Header:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 17, 13
+	dw .Menu2Data
+	db 1
+
+.Menu2Data:
+	db STATICMENU_CURSOR
+	db 6
+	db "FIGHTING CLUB@"
+	db "SCIENCE CLUB@"
+	db "FIRE CLUB@"
+	db "CHALLENGE HALL@"
+	db "#MON DOME@"
 	db "CANCEL@"
 
-.MenuHeader:
-	db MENU_BACKUP_TILES
-	menu_coords 0, 0, 11, 11
-	dw .MenuData
-	db 1
+CherrygrovePokecenter1FCardGuideText:
+	text "The CARD CLUBS"
+	line "have no doors in"
+	cont "town yet, but I"
+	cont "can take you."
 
-.MenuData:
-	db STATICMENU_CURSOR
-	db 5
-	db "PRACTICE@"
-	db "AARON@"
-	db "MATTHEW@"
-	db "GENE@"
-	db "RONALD@"
-
-CherrygrovePokecenter1FCardDuelTestStarterText:
-	text "I'm testing the"
-	line "card game."
-
-	para "Which starter deck"
-	line "would you like?"
+	para "Start with DR."
+	line "MASON if you need"
+	cont "a deck!"
 	done
 
-CherrygrovePokecenter1FCardDuelTestCaseText:
-	text "Your decks and"
-	line "your card album"
-	cont "are in there."
-	done
-
-CherrygrovePokecenter1FCardDuelTestText:
-	text "Who do you want"
-	line "to duel?"
-	done
-
-CherrygrovePokecenter1FCardDuelTestNoText:
-	text "Another time."
-	done
-
-CherrygrovePokecenter1FCardDuelTestWonText:
-	text "You won the duel!"
-	line "Here, some cards."
-	done
-
-CherrygrovePokecenter1FCardDuelTestLostText:
-	text "You lost the duel."
+CherrygrovePokecenter1FCardGuideWhereText:
+	text "Where to?"
 	done
 
 CherrygrovePokecenter1FFisherText:
@@ -215,4 +215,4 @@ CherrygrovePokecenter1F_MapEvents:
 	object_event  8,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FGentlemanScript, -1
 	object_event  1,  6, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FTeacherScript, -1
 	object_event  4,  1, SPRITE_NURSE_CHANSEY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FChanseyScript, -1
-	object_event  6,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FCardDuelTestScript, -1
+	object_event  6,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FCardGuideScript, -1

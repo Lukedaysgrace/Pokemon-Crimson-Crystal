@@ -579,3 +579,49 @@ INCLUDE "maps/CeladonHotelRoom303.asm"
 INCLUDE "maps/CeladonHotelRoom401.asm"
 INCLUDE "maps/CeladonHotelPenthouse.asm"
 INCLUDE "maps/CeladonHotelKitchen.asm"
+
+
+SECTION "Card Club Scripts 1", ROMX
+
+INCLUDE "maps/TcgMasonLaboratory.asm"
+INCLUDE "maps/TcgDeckMachineRoom.asm"
+
+
+SECTION "Card Club Scripts 2", ROMX
+
+INCLUDE "maps/TcgRockClubEntrance.asm"
+INCLUDE "maps/TcgRockClub.asm"
+INCLUDE "maps/TcgGrassClubEntrance.asm"
+INCLUDE "maps/TcgGrassClub.asm"
+
+
+SECTION "Card Club Scripts 3", ROMX
+
+INCLUDE "maps/TcgLightningClubEntrance.asm"
+INCLUDE "maps/TcgLightningClub.asm"
+INCLUDE "maps/TcgPsychicClubEntrance.asm"
+INCLUDE "maps/TcgPsychicClub.asm"
+
+
+SECTION "Card Club Scripts 4", ROMX
+
+INCLUDE "maps/TcgWaterClubEntrance.asm"
+INCLUDE "maps/TcgWaterClub.asm"
+INCLUDE "maps/TcgFightingClubEntrance.asm"
+INCLUDE "maps/TcgFightingClub.asm"
+
+
+SECTION "Card Club Scripts 5", ROMX
+
+INCLUDE "maps/TcgScienceClubEntrance.asm"
+INCLUDE "maps/TcgScienceClub.asm"
+INCLUDE "maps/TcgFireClubEntrance.asm"
+INCLUDE "maps/TcgFireClub.asm"
+
+
+SECTION "Card Club Scripts 6", ROMX
+
+INCLUDE "maps/TcgChallengeHall.asm"
+INCLUDE "maps/TcgPokemonDomeEntrance.asm"
+INCLUDE "maps/TcgPokemonDome.asm"
+INCLUDE "maps/TcgHallOfHonor.asm"

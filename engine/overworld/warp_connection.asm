@@ -501,7 +501,7 @@ GetConnectionGraphicsID:
 ; Roof tilesets also swap in their map group's roof (see _CopyTilesetGFX):
 ; those return 1, tileset bit, roof index (01ttt rrr), above every plain
 ; tileset ID. A group without a roof keeps the plain tileset ID.
-	assert TILESET_FUCHSIA_GYM < 1 << CONNECTION_GFX_ROOF_F ; last tileset
+	assert TILESET_FUCHSIA_GYM < 1 << CONNECTION_GFX_ROOF_F ; those above are for indoor maps, without connections
 	assert TILESET_JOHTO < 8 && TILESET_JOHTO_MODERN < 8 && TILESET_BATTLE_TOWER_OUTSIDE < 8
 	farcall CheckRoute42TilesetVariant
 	ld a, -1

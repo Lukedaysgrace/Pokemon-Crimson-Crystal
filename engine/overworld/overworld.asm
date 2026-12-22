@@ -236,6 +236,14 @@ GetSprite:
 	ret c
 	call GetCustomPlayerSprite
 	ret c
+	ld c, a
+	ld a, [wMapGroup]
+	cp GROUP_TCG_ROCK_CLUB
+	jr nz, .not_card_club
+	farcall GetCardClubSprite
+	ret c
+.not_card_club
+	ld a, c
 
 	call GetNPCSpriteData
 	; load the address into de

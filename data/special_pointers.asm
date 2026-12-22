@@ -209,3 +209,6 @@ SpecialsPointers::
 	add_special CardStarterDeck
 	add_special CardDeckMachine
 	add_special CheckCardCollection
+	add_special CheckCardDeck
+	add_special CheckCardWin
+	add_special CountCardMedals

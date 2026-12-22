@@ -4,6 +4,7 @@
     swap_checks.py junk   [ROUNDS]   the swap alone: fill all the memory the card game
                                      may touch with random bytes and return at once
     swap_checks.py duels  [ROUNDS]   real duels, played to the end by the game's own AI
+    swap_checks.py hour              one duel, with an hour of nothing in the middle
     swap_checks.py save              save after both, turn the game off, and Continue
 
 Rounds go around five maps with different weather and music, with a follower out.
@@ -45,6 +46,7 @@ class Checks:
         c.hook('RunTCG', self.on_enter)
         c.hook('RestartMapMusic', self.on_leave)  # the last thing the swap does
         self.skip = False
+        self.idle = 0  # frames to do nothing for, in the middle of a duel
         c.hook('EnterTCG', self.on_tcg, tcg=True)
         c.hook('HandleDuelSetup', self.on_setup, tcg=True)
         self.names = sorted((address, name, bank) for name, (bank, address) in c.sym.items()
@@ -149,6 +151,8 @@ class Checks:
         while c.in_card_game:
             c.press('a', 3, 17)
             presses += 1
+            if presses == 60:
+                c.tick(self.idle)
             if presses > 12000:
                 raise RuntimeError(f'the duel against {opponent} never ended')
         c.finish_script()
@@ -319,6 +323,8 @@ def main():
         sys.exit(not check_save())
     rounds = int(sys.argv[2]) if len(sys.argv) > 2 else (50 if mode == 'junk' else 20)
     checks = Checks(mode == 'junk')
+    if mode == 'hour':
+        checks.idle, rounds = 60 * 60 * 60, 1
     passed = sum(checks.round(number) for number in range(rounds))
     checks.c.close()
     print(f'{passed} of {rounds} rounds ok')

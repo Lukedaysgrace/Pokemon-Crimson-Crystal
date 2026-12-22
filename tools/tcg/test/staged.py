@@ -216,12 +216,31 @@ class Stage:
             active = self.line(card)[0] if card.pokemon and card.stage else rnd.choice(pokemon)
             if not active.pokemon:
                 active = rnd.choice(pokemon)
+        foe = rnd.choice(pokemon)
+        if how == 'foe':
+            active, foe = foe, card
         poke = self.side('wPlayer', active, rnd, hand)
-        poke.update(self.side('wOpponent', rnd.choice(pokemon), rnd,
+        poke.update(self.side('wOpponent', foe, rnd,
                               [rnd.choice(self.cards[1:]) for _ in range(6)]))
+        poke.update(self.ending(rnd))
         for g in self.games:
             for address, value in poke.items():
                 g.pb.memory[address] = value
+
+    def ending(self, rnd):
+        """--end: a table where this turn, or the next, is the last."""
+        at = lambda prefix, name: self.osym[prefix + name][1]
+        weak = {at(p, 'ArenaCardHP'): 10 for p in ('wPlayer', 'wOpponent')}
+        one = {at(p, 'Prizes'): 1 for p in ('wPlayer', 'wOpponent')}
+        alone = {}
+        for prefix in ('wPlayer', 'wOpponent'):
+            alone[at(prefix, 'NumberOfPokemonInPlayArea')] = 1
+            alone[at(prefix, 'Bench')] = 0xff
+            for n in range(5):
+                alone[at(prefix, 'ArenaCardHP') + 1 + n] = 0
+        empty = lambda prefix: {at(prefix, 'NumberOfCardsNotInDeck'): 60}
+        return {None: {}, 'prizes': weak | one, 'alone': weak | alone,
+                'out': empty('wOpponent'), 'both-out': empty('wOpponent') | empty('wPlayer')}[self.args.end]
 
     # playing ------------------------------------------------------------------
 
@@ -232,7 +251,9 @@ class Stage:
     def same(self):
         places = [g.wait() for g in self.games]
         problems = compare(*self.games)
-        if places[0] != places[1] and not self.old.places & self.new.places:
+        # the name of the place is worked out from what is on the stack, leftovers
+        # included. what is on the screen is better evidence
+        if places[0] != places[1] and not self.old.places & self.new.places and not self.same_picture():
             problems.append('original is at %s, port at %s' % tuple(places))
         return problems, places[0]
 
@@ -250,7 +271,8 @@ class Stage:
         return int((np.abs(a.astype(int) - b).max(axis=2) > 8).sum())
 
     def use(self, card, how, seed, presses):
-        """how: 0 or 1 for an attack, 'power', 'trainer', or 'play' to put a Pokemon down.
+        """how: 0 or 1 for an attack, 'power', 'trainer', 'play' to put a Pokemon down,
+        or 'foe' to let the AI have it.
         A button can be too early for one game and in time for the other, which says
         nothing about the rules: before believing a difference, try again unhurried."""
         for settle in (26, 80):
@@ -270,14 +292,21 @@ class Stage:
             keys = ['right', 'down', 'a', 'a', 'left', 'a']
         if how in ('trainer', 'play'):
             keys = ['a', 'a', 'a']
-        done = []
+        if how == 'foe':  # Done, and watch
+            keys = ['left', 'down', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a']
+        done, self.endings = [], set()
         for n in range(presses):
             signal.alarm(180)
             problems, where = self.same()
-            if not problems and not self.same_picture():
+            if not problems and where != 'finished' and not self.same_picture():
                 problems = ['the picture']
             if problems:
                 return 'DIFFERENT after %s (%s): %s' % (' '.join(done[-14:]), where, '; '.join(problems))
+            finished = [g.read('wDuelFinished') for g in self.games]
+            if finished[0]:
+                self.endings.add({1: 'won', 2: 'lost', 3: 'a draw'}.get(finished[0], str(finished[0])))
+            if self.args.end and self.old.read('wDuelInitialPrizes') == 1:
+                self.endings.add('sudden death')
             if where == 'finished':
                 break
             if where.startswith('stuck'):
@@ -298,14 +327,13 @@ class Stage:
     def pages(self, card):
         """Look at every page of a card from the hand."""
         self.restore(card.number)
-        trainers = [c for c in self.cards[1:] if c.type == 0x10]
         rnd = random.Random(card.number)
-        poke = self.side('wPlayer', self.cards[8], rnd, [card, trainers[0]])
+        poke = self.side('wPlayer', self.cards[8], rnd, [card])
         for g in self.games:
             for address, value in poke.items():
                 g.pb.memory[address] = value
         seen = 0
-        for key in ['a', 'a', 'down', 'a'] + ['a'] * 8:
+        for n, key in enumerate(['a', 'a', 'down', 'a'] + ['a'] * 6):
             signal.alarm(120)
             self.step(key)
             problems, where = self.same()
@@ -314,7 +342,10 @@ class Stage:
             if not self.same_picture():
                 return seen, 'the picture'
             seen += 'DisplayCardPage' in self.old.callers() or 'OpenCardPage' in self.old.callers()
-        return seen, None
+            shown = self.old.read('wLoadedCard1ID')
+            if n == 3 and shown != card.number:
+                return seen, 'this is card %d' % shown
+        return seen, None if seen else 'never got to see it'
 
 
 def main():
@@ -331,6 +362,10 @@ def main():
     ap.add_argument('--presses', type=int, default=34)
     ap.add_argument('--coverage')
     ap.add_argument('--pages', action='store_true')
+    ap.add_argument('--end', choices=('prizes', 'alone', 'out', 'both-out'),
+                    help='both sides one prize from winning, without a Bench, or without cards to draw. With an '
+                         'attack like Selfdestruct, the first two end in a draw and a sudden death match')
+    ap.add_argument('--how', help='only this: 0, 1, power, play, trainer, or foe, to give the card to the AI')
     args = ap.parse_args()
     stage = Stage(args)
     bad = runs = 0
@@ -347,13 +382,16 @@ def main():
         ways = ['power' if a[2] & POWER else n for n, a in enumerate(card.attacks) if a[0]] or ['trainer']
         if 'power' in ways:
             ways.append('play')
+        if args.how:
+            ways = [int(args.how) if args.how in '01' else args.how]
         for how in ways:
             for seed in range(args.first_seed, args.first_seed + args.seeds):
                 problem = stage.use(card, how, seed, args.presses)
                 runs += 1
                 bad += bool(problem)
-                print('card %3d %-7s seed %d: %s' % (number, how, seed, problem or 'same, %d effect steps, %d animations' % (
-                    len(stage.effects), len(stage.animations))), flush=True)
+                print('card %3d %-7s seed %d: %s' % (number, how, seed, problem or 'same, %d effect steps, %d animations%s' % (
+                    len(stage.effects), len(stage.animations),
+                    ', then ' + ', '.join(sorted(stage.endings)) if args.end else '')), flush=True)
                 if args.coverage and not problem:
                     with open(args.coverage, 'a') as f:
                         f.write(json.dumps({'deck': number, 'player': str(how), 'seed': seed, 'ok': True,
