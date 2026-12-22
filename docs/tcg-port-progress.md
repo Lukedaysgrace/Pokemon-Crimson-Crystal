@@ -14,32 +14,35 @@ only. `poketcg-master` is read only.
 | M3 every card, effect and animation | done |
 | M4 collection, decks, boosters, saves | done |
 | M5 the 40 opponents with sprites and dialogue | done (textbox portraits left out, see Decisions) |
-| M6 the clubs | 22 rooms done. **Town doors wait for the owner's approval** of the sign and the first building |
-| M7 progression | done inside the clubs. In the towns, with M6 |
-| M8 final checks | done as far as an emulator without MBC30 goes. To do again after the towns |
+| M6 the clubs | done: 22 rooms, 10 buildings in 9 towns, the Dome at Indigo Plateau |
+| M7 progression | done |
+| M8 final checks | done as far as an emulator without MBC30 goes |
 
-**Try it:** talk to the scientist beside the counter in the Cherrygrove Pokémon Center. He
-takes you to any of the eleven places; the way out of each leads back there. Start with
-Dr. Mason, who gives a deck and the Duel Case. He is temporary.
+**Try it:** Dr. Mason's laboratory is the building left of the Cherrygrove Mart. He gives a
+deck and the Duel Case.
 
 ## Next
 
-1. The owner looks at `docs/assets/tcg-sign-preview.png`: the TCG sign and Dr. Mason's
-   laboratory left of the Cherrygrove Mart. Nothing of it is in the game.
-2. The owner looks at `docs/assets/tcg-towns-preview.png` too: the same sign in the other
-   towns. Two-storey buildings are 2x2 blocks, copied from the town's Mart, Pokémon Center or
-   house, with the door in the lower left block. Lower left block (x, y) in each map: Violet 13,12;
-   Azalea 12,3; Ecruteak 15,7; Olivine 0,9; Cianwood 7,15; Blackthorn 12,14; Cherrygrove 9,1. One storey:
-   Mahogany 1,2; Goldenrod Lightning Club 14,7. The Challenge Hall is the house without a
-   door at 12,7. They replace trees, that house, another one without a door, and in Blackthorn and
-   Cianwood open ground.
-   Then: the sign's three tiles in `TILESET_JOHTO` and `TILESET_JOHTO_MODERN`, the blocks
-   with their collision, and the doors. Each club needs a `warp_event` in its town and its
-   line of `card_club_town` in `constants/tcg_constants.asm`.
-3. Indigo Plateau: Route 23 has no room beside the path to the League building. Suggested:
-   a door with the sign inside `IndigoPlateauPokecenter1F`, the lobby of that building, so that the Dome is
-   a wing of it. The owner has not been asked yet.
-4. Remove the scientist (`CherrygrovePokecenter1FCardGuideScript`).
+A second emulator with MBC30 support, see below. Everything else in the plan is there.
+
+## The towns
+
+`tools/tcg/towns.py` put the buildings in (`--check` lists the doors). The owner approved the
+previews on 2026-12-22. What differs from them:
+
+- **Violet**: the Rock Club stands two blocks further left. The way north passes through
+  what looked like trees in the preview.
+- **Cianwood**: the Fighting Club is above the Pokémon Center. The weather man lives where the
+  preview had it.
+- **Olivine**: the fence below the Water Club has a gap, and trees close off the empty
+  strip behind it.
+- **Mahogany**: one block of snow instead of ice, or everybody would slide past the door.
+- **Indigo Plateau**: the way to the Dome is a doorway in the League building's lobby.
+
+`TILESET_JOHTO` had no free tile. The sign took the place of three mirror images, which are
+drawn with the flip attribute now; one brick of block $94 changed by a pixel. The set is
+**full** now: with the shore blocks that `tools/ocean_water/build.py` adds it has 256 blocks.
+Nine more tiles could be found the same way if need be, but not one more block.
 
 ## Not done or not known
 
@@ -138,6 +141,7 @@ looks at the ROM.
 | Power loss at every step of a save | always all of the old game or all of the new one |
 | Existing tests: follower, save menu, save recovery, PC storage, gameplay rules, UI | the same results as before the port (`gameplay_rules_checks` has 2 failures, there before) |
 | Every door of the 22 rooms, both ways | 31 of 31 |
+| `town_checks.py`: on foot from each town's Pokémon Center to the club's door, in, and out again; and everything that could be reached in the towns before still can | 11 of 11 |
 | Everybody in the clubs, with a follower out: without cards; saying no; losing; winning; again. Trades with the card missing, only in a deck, there. Ronald, Imakuni?, the Challenge Cup and the Dome with every way to lose | as they should be |
 | `card_sources.py` | all 228 cards can be had |
 | `playthrough.py`: starter deck, 8 clubs, Ronald, Cup, saving and loading twice, with real duels (the computer plays both sides), from a new game and from the owner's save with 16 badges | 8 medals after 35 duels, 185 different cards. Every opponent was dueled for real, and one who won was beaten by decree the next time. The Cup, Dome and Hall of Honor were then run again from the 8 medals, because the first try gave up at the Dome after 20 losses: done, 0 failures. The party is as before |

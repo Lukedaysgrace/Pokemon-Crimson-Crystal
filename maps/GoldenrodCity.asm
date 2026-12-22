@@ -835,10 +835,16 @@ UnknownText_0x1991cf:
 	text_start
 	done
 
+GoldenrodCityTownSignChallengeHall:
+	farsjump TcgTownSignChallengeHall
+
+GoldenrodCityTownSignLightningClub:
+	farsjump TcgTownSignLightningClub
+
 GoldenrodCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 17 ; warp events
+	db 19 ; warp events
 	warp_event 24,  7, GOLDENROD_GYM, 1
 	warp_event 29, 29, GOLDENROD_BIKE_SHOP, 1
 	warp_event 31, 21, GOLDENROD_HAPPINESS_RATER, 1
@@ -856,10 +862,12 @@ GoldenrodCity_MapEvents:
 	warp_event 15, 27, GOLDENROD_POKECENTER_1F, 1
 	warp_event  8, 21, SHUCKS, 1
 	warp_event 25, 27, GOLDENROD_DEPT_STORE_1F, 2
+	warp_event 25, 15, TCG_CHALLENGE_HALL, 1
+	warp_event 29, 15, TCG_LIGHTNING_CLUB_ENTRANCE, 1
 
 	db 0 ; coord events
 
-	db 19 ; bg events
+	db 21 ; bg events
 	bg_event 10, 14, BGEVENT_READ, GoldenrodCityStationSign
 	bg_event  4, 17, BGEVENT_READ, GoldenrodCityRadioTowerSign
 	bg_event 26, 27, BGEVENT_READ, GoldenrodDeptStoreSign
@@ -879,6 +887,8 @@ GoldenrodCity_MapEvents:
 	bg_event 11, 31, BGEVENT_READ, GoldenrodCityFriendBallTrashCan
 	bg_event  6,  6, BGEVENT_READ, GoldenrodCityHyperPotionTrashCan
 	bg_event 36, 26, BGEVENT_READ, GoldenrodCityFudgeTrashCan
+	bg_event 26, 15, BGEVENT_READ, GoldenrodCityTownSignChallengeHall
+	bg_event 30, 15, BGEVENT_READ, GoldenrodCityTownSignLightningClub
 
 	db 16 ; object events
 	object_event  8, 17, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityPokefanMScript, EVENT_GOLDENROD_CITY_CIVILIANS

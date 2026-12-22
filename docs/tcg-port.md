@@ -78,7 +78,9 @@ that are gone.
 
 Where a club's exit leads is one line in `constants/tcg_constants.asm`:
 `card_club_town ROCK_CLUB, VIOLET_CITY, 8` is warp 8 of Violet City. That town needs a
-`warp_event` back to `TCG_ROCK_CLUB_ENTRANCE, 1`. The town name shown for the club is its landmark in
+`warp_event` back to `TCG_ROCK_CLUB_ENTRANCE, 1`. The buildings were made by
+`tools/tcg/towns.py`; blocks with the sign are $f8-$fb in `TILESET_JOHTO` and $b4-$b6 in
+`TILESET_JOHTO_MODERN`. What the signs say is in `engine/tcg/town_signs.asm`. The town name shown for the club is its landmark in
 `data/maps/maps.asm`.
 
 ### Special scenes
@@ -107,6 +109,7 @@ In `tools/tcg/test/`, with PyBoy. Those marked * compare with the original ROM a
 | `swap_checks.py junk`, `duels`, `save` | does Crimson come back exactly as it was |
 | `collection_checks.py` | cards, starter decks, saving, power loss |
 | `club_checks.py` | every door, person, trade, the Cup and the Dome |
+| `town_checks.py` | on foot to every club's door and back out |
 | `playthrough.py` | from the starter deck to the Hall of Honor, really dueling |
 | `card_sources.py` | can every card be had (`--list` says where) |
 | `lockstep.py` *, `staged.py` *, `practice.py` * | is the card game still the original |

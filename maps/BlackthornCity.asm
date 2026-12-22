@@ -319,10 +319,13 @@ BlackthornCityTrainerTipsText:
 	cont "problem."
 	done
 
+BlackthornCityTownSignFireClub:
+	farsjump TcgTownSignFireClub
+
 BlackthornCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	db 9 ; warp events
 	warp_event 18, 11, BLACKTHORN_GYM_1F, 1
 	warp_event 13, 21, BLACKTHORN_DRAGON_SPEECH_HOUSE, 1
 	warp_event 29, 23, BLACKTHORN_EMYS_HOUSE, 1
@@ -331,12 +334,13 @@ BlackthornCity_MapEvents:
 	warp_event  9, 31, MOVE_DELETERS_HOUSE, 1
 	warp_event 37,  9, ICE_PATH_1F, 2
 	warp_event 21,  1, DRAGONS_DEN_1F, 1
+	warp_event 25, 29, TCG_FIRE_CLUB_ENTRANCE, 1
 
 	db 2 ; coord events
 	coord_event 18, 11, -1, BlackthornCityBillStatRelayCallScript
 	coord_event 18, 12, -1, BlackthornCityBillStatRelayCallScript
 
-	db 7 ; bg events
+	db 8 ; bg events
 	bg_event 34, 24, BGEVENT_READ, BlackthornCitySign
 	bg_event 17, 13, BGEVENT_READ, BlackthornGymSign
 	bg_event  7, 31, BGEVENT_READ, MoveDeletersHouseSign
@@ -344,6 +348,7 @@ BlackthornCity_MapEvents:
 	bg_event  5, 25, BGEVENT_READ, BlackthornCityTrainerTips
 	bg_event 16, 29, BGEVENT_READ, BlackthornCityMartSign
 	bg_event 22, 29, BGEVENT_READ, BlackthornCityPokecenterSign
+	bg_event 26, 29, BGEVENT_READ, BlackthornCityTownSignFireClub
 
 	db 9 ; object events
 	object_event 18, 12, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornSuperNerdScript, EVENT_BLACKTHORN_CITY_SUPER_NERD_BLOCKS_GYM

@@ -583,6 +583,7 @@ INCLUDE "maps/CeladonHotelKitchen.asm"
 
 SECTION "Card Club Scripts 1", ROMX
 
+INCLUDE "engine/tcg/town_signs.asm"
 INCLUDE "maps/TcgMasonLaboratory.asm"
 INCLUDE "maps/TcgDeckMachineRoom.asm"
 

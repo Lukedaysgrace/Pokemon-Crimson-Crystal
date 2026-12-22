@@ -32,3 +32,4 @@
 	tilecoll WALL, WALL, FLOOR, WALL ; 1f
 	tilecoll PC, WALL, FLOOR, WALL ; 20
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 21
+	tilecoll WALL, DOOR, FLOOR, FLOOR ; 22

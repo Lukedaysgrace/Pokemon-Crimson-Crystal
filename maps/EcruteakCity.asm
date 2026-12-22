@@ -777,10 +777,13 @@ EcruteakCitySweepyText:
 	cont "when they leave."
 	done
 
+EcruteakCityTownSignPsychicClub:
+	farsjump TcgTownSignPsychicClub
+
 EcruteakCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 15 ; warp events
+	db 16 ; warp events
 	warp_event 35, 26, ROUTE_42_ECRUTEAK_GATE, 1
 	warp_event 35, 27, ROUTE_42_ECRUTEAK_GATE, 2
 	warp_event 18, 11, ECRUTEAK_TIN_TOWER_ENTRANCE, 1
@@ -796,11 +799,12 @@ EcruteakCity_MapEvents:
 	warp_event  5,  5, BURNED_TOWER_1F, 1
 	warp_event  0, 18, ROUTE_38_ECRUTEAK_GATE, 3
 	warp_event  0, 19, ROUTE_38_ECRUTEAK_GATE, 4
+	warp_event 31, 15, TCG_PSYCHIC_CLUB_ENTRANCE, 1
 
 	db 1 ; coord events
 	coord_event 36, 9, -1, EcruteakCityEusineTrigger
 
-	db 9 ; bg events
+	db 10 ; bg events
 	bg_event 15, 21, BGEVENT_READ, EcruteakCitySign
 	bg_event 38, 10, BGEVENT_READ, TinTowerSign
 	bg_event  8, 28, BGEVENT_READ, EcruteakGymSign
@@ -810,6 +814,7 @@ EcruteakCity_MapEvents:
 	bg_event 30, 21, BGEVENT_READ, EcruteakCityMartSign
 	bg_event 23, 14, BGEVENT_ITEM, EcruteakCityHiddenHyperPotion
 	bg_event 25,  8, BGEVENT_READ, EcruteakCityWishingWell
+	bg_event 32, 15, BGEVENT_READ, EcruteakCityTownSignPsychicClub
 
 	db 11 ; object events
 	object_event 18, 15, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps1Script, -1

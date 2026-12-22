@@ -239,24 +239,23 @@ TCG_CARD_SUPER_ENERGY_RETRIEVAL    EQU 206
 
 NUM_CARD_MEDALS EQU 8
 
-; Where the way out of each club leads: a map and one of its warps. Until the towns
-; have doors for them, that is the Cherrygrove Pokemon Center.
+; Where the way out of each club leads: a map and one of its warps.
 card_club_town: MACRO
 GROUP_TCG_\1_TOWN EQU GROUP_\2
 MAP_TCG_\1_TOWN EQU MAP_\2
 TCG_\1_DOOR EQU \3
 ENDM
-	card_club_town MASON_LABORATORY, CHERRYGROVE_POKECENTER_1F, 1
-	card_club_town ROCK_CLUB, CHERRYGROVE_POKECENTER_1F, 1
-	card_club_town GRASS_CLUB, CHERRYGROVE_POKECENTER_1F, 1
-	card_club_town LIGHTNING_CLUB, CHERRYGROVE_POKECENTER_1F, 1
-	card_club_town PSYCHIC_CLUB, CHERRYGROVE_POKECENTER_1F, 1
-	card_club_town WATER_CLUB, CHERRYGROVE_POKECENTER_1F, 1
-	card_club_town FIGHTING_CLUB, CHERRYGROVE_POKECENTER_1F, 1
-	card_club_town SCIENCE_CLUB, CHERRYGROVE_POKECENTER_1F, 1
-	card_club_town FIRE_CLUB, CHERRYGROVE_POKECENTER_1F, 1
-	card_club_town CHALLENGE_HALL, CHERRYGROVE_POKECENTER_1F, 1
-	card_club_town POKEMON_DOME, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town MASON_LABORATORY, CHERRYGROVE_CITY, 6
+	card_club_town ROCK_CLUB, VIOLET_CITY, 10
+	card_club_town GRASS_CLUB, AZALEA_TOWN, 9
+	card_club_town LIGHTNING_CLUB, GOLDENROD_CITY, 19
+	card_club_town PSYCHIC_CLUB, ECRUTEAK_CITY, 16
+	card_club_town WATER_CLUB, OLIVINE_CITY, 13
+	card_club_town FIGHTING_CLUB, CIANWOOD_CITY, 8
+	card_club_town SCIENCE_CLUB, MAHOGANY_TOWN, 6
+	card_club_town FIRE_CLUB, BLACKTHORN_CITY, 9
+	card_club_town CHALLENGE_HALL, GOLDENROD_CITY, 18
+	card_club_town POKEMON_DOME, INDIGO_PLATEAU_POKECENTER_1F, 5
 
 ; the object in TCG_CHALLENGE_HALL that can look like any club member
 CUP_OPPONENT_OBJECT EQU 6
