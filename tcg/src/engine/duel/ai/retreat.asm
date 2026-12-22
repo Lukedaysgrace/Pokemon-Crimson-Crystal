@@ -664,7 +664,7 @@ AIDecideBenchPokemonToSwitchTo:
 	or a
 	jr nz, .add_hp_score
 	ld [wAIScore], a
-	jr .store_score
+	jp .store_score
 
 ; AI score += floor(HP/40)
 .add_hp_score
@@ -685,9 +685,11 @@ AIDecideBenchPokemonToSwitchTo:
 	jr z, .raise_score
 	cp MEW_LV8
 	jr nz, .check_if_has_bench_utility
+	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
-	call GetNonTurnDuelistVariable
+	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer2_FromDeckIndex
+	call SwapTurn
 	ld a, [wLoadedCard2Stage]
 	or a
 	jr z, .check_if_has_bench_utility
@@ -699,7 +701,7 @@ AIDecideBenchPokemonToSwitchTo:
 ; lower AI score
 .check_if_has_bench_utility
 	ld a, [wLoadedCard1AIInfo]
-	; bug, should mask out HAS_EVOLUTION flag first
+	and ~HAS_EVOLUTION & $ff
 	cp AI_INFO_BENCH_UTILITY
 	jr nz, .mysterious_fossil_or_clefairy_doll
 	ld a, 2
@@ -718,6 +720,7 @@ AIDecideBenchPokemonToSwitchTo:
 	call AIDiscourage
 
 .ai_score_bonus
+	ld a, [wLoadedCard1ID]
 	ld b, a
 	ld a, [wAICardListRetreatBonus + 1]
 	or a
@@ -766,6 +769,15 @@ AIDecideBenchPokemonToSwitchTo:
 	ld [wAIRetreatScore], a
 	jp FindHighestBenchScore
 
+; return carry if the Arena card may not retreat this turn, because
+; it's Asleep or Paralyzed or because of Victreebel's Acid.
+; (Mysterious Fossil and Clefairy Doll can still be discarded)
+AICheckIfRetreatIsPrevented:
+	call CheckUnableToRetreatDueToEffect
+	ret c
+	bank1call CheckIfActiveCardParalyzedOrAsleep
+	ret
+
 ; handles AI action of retreating Arena Pokémon
 ; and chooses which energy cards to discard.
 ; if card can't discard, return carry.
@@ -783,14 +795,8 @@ AITryToRetreat:
 ; from the hand in order to provide
 ; the necessary energy for retreat cost
 
-; check status
-	ld a, DUELVARS_ARENA_CARD_STATUS
-	call GetTurnDuelistVariable
-	and CNF_SLP_PRZ
-	cp ASLEEP
-	jp z, .check_id
-	cp PARALYZED
-	jp z, .check_id
+	call AICheckIfRetreatIsPrevented
+	jp c, .check_id
 
 ; if an energy card hasn't been played yet,
 ; checks if the Pokémon needs just one more energy to retreat
@@ -832,19 +838,14 @@ AITryToRetreat:
 	cp CLEFAIRY_DOLL
 	jp z, .mysterious_fossil_or_clefairy_doll
 
-; if card is Asleep or Paralyzed, set carry and exit
+; if card is Asleep, Paralyzed or under the effect of Acid, set carry and exit
 ; else, load the status in hTemp_ffa0
 	pop af
 	ldh [hTempPlayAreaLocation_ffa1], a
+	call AICheckIfRetreatIsPrevented
+	ret c
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
-	ld b, a
-	and CNF_SLP_PRZ
-	cp ASLEEP
-	jp z, .set_carry
-	cp PARALYZED
-	jp z, .set_carry
-	ld a, b
 	ldh [hTemp_ffa0], a
 	ld a, $ff
 	ldh [hTempRetreatCostCards], a

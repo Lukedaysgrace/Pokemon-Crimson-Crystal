@@ -483,7 +483,9 @@ ApplyAndAnimateHPRecovery:
 	ld a, ATK_ANIM_HEAL
 	ld [wLoadedAttackAnimation], a
 	lb bc, PLAY_AREA_ARENA, $1 ; arrow
-	; bug, h needs to be set to hWhoseTurn
+	; PlayAttackAnimation uses h to choose which side of the arena to heal.
+	ldh a, [hWhoseTurn]
+	ld h, a
 	bank1call PlayAttackAnimation
 
 ; compare HP to be restored with max HP
@@ -1525,15 +1527,31 @@ VictreebelLure_GetBenchPokemonWithLowestHP:
 ; Defending Pokemon is swapped out for the one with the PLAY_AREA_* at hTemp_ffa0
 ; unless Mew's Neutralizing Shield or Haunter's Transparency prevents it.
 VictreebelLure_SwitchDefendingPokemon:
+;	fallthrough
+
+; both Lures are residual attacks, for which nothing has looked yet whether the
+; Defending Pokemon is protected from the effects of attacks (Agility, Barrier, Fly...)
+Lure_SwitchDefendingPokemon:
 	call SwapTurn
+	call HandleNoDamageOrEffectSubstatus
+	jr c, .no_effect
+	xor a ; PLAY_AREA_ARENA
+	ld [wTempPlayAreaLocation_cceb], a
+	call HandleTransparency
+	jr c, .no_effect
 	ldh a, [hTemp_ffa0]
 	ld e, a
 	call HandleNShieldAndTransparency
 	call nc, SwapArenaWithBenchPokemon
+.done
 	call SwapTurn
 	xor a
 	ld [wDuelDisplayedScreen], a
 	ret
+
+.no_effect
+	call DrawWideTextBox_WaitForInput
+	jr .done
 
 ; If heads, defending Pokemon can't retreat next turn
 AcidEffect:
@@ -3677,15 +3695,7 @@ NinetalesLure_AISelectEffect:
 	ret
 
 NinetalesLure_SwitchEffect:
-	call SwapTurn
-	ldh a, [hTemp_ffa0]
-	ld e, a
-	call HandleNShieldAndTransparency
-	call nc, SwapArenaWithBenchPokemon
-	call SwapTurn
-	xor a
-	ld [wDuelDisplayedScreen], a
-	ret
+	jp Lure_SwitchDefendingPokemon
 
 ; return carry if no Fire energy cards
 FireBlast_CheckEnergy:
@@ -9010,7 +9020,7 @@ ImakuniEffect:
 EnergyRemoval_EnergyCheck:
 	call SwapTurn
 	call CheckIfThereAreAnyEnergyCardsAttached
-	ldtx hl, NoEnergyAttachedToOpponentsActiveText
+	ldtx hl, NoEnergyCardsAttachedToPokemonInOppPlayAreaText
 	call SwapTurn
 	ret
 

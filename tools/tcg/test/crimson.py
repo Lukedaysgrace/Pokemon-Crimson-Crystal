@@ -158,11 +158,14 @@ class Crimson:
                 code += [step[0] & 0xFF, step[0] >> 8]
             else:
                 code.append(step)
-        for offset, value in enumerate(code):
-            self.mem[SCRIPT_AT + offset] = value
+        self.write_script(code)
         self.start_script(0, SCRIPT_AT)
         if wait:
             self.finish_script(limit)
+
+    def write_script(self, code):
+        for offset, value in enumerate(code):
+            self.mem[SCRIPT_AT + offset] = value
 
     def start_script(self, bank, address):
         self.write('wScriptBank', bank)

@@ -153,6 +153,13 @@ AIDecideEvolution:
 	ld a, b
 	ld [wTempAI], a
 	ldh [hTempPlayAreaLocation_ff9d], a
+
+; store how much HP the card gains by evolving
+	ld a, [wLoadedCard1HP] ; evolution card
+	ld hl, wLoadedCard2HP ; pre-evolution card
+	sub [hl]
+	ld [wEvolutionHPDifference], a
+
 	ld a, $80
 	ld [wAIScore], a
 	call AIDecideSpecialEvolutions
@@ -248,9 +255,21 @@ AIDecideEvolution:
 	ld a, [wTempAI]
 	or a
 	jr nz, .check_mr_mime
+; check with the HP it would have after evolving
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	push af
+	push hl
+	ld b, a
+	ld a, [wEvolutionHPDifference]
+	add b
+	ld [hl], a
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 	call CheckIfDefendingPokemonCanKnockOut
+	pop hl
+	pop bc
+	ld [hl], b
 	jr nc, .check_mr_mime
 	ld a, 5
 	call AIDiscourage
@@ -331,7 +350,7 @@ AIDecideEvolution:
 	cp MYSTERIOUS_FOSSIL
 	jr z, .mysterious_fossil
 	ld a, [wLoadedCard1AIInfo]
-	; bug, should mask out HAS_EVOLUTION flag first
+	and ~HAS_EVOLUTION & $ff
 	cp AI_INFO_ENCOURAGE_EVO
 	jr nz, .pikachu_deck
 	ld a, 2
@@ -371,6 +390,11 @@ AIDecideEvolution:
 	ldh [hTemp_ffa0], a
 	ld a, OPPACTION_EVOLVE_PKMN
 	bank1call AIMakeDecision
+; if the Arena card evolved, the attack that PlusPower was played for
+; is not there any more (it may even be a Pkmn Power now), so pick again.
+	ld a, [wTempAI]
+	or a
+	call z, AIForgetPlusPowerAttack
 	pop bc
 	jr .done_hand_card
 

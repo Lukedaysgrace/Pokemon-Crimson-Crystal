@@ -9,10 +9,12 @@ be able to start a collection. Everything runs in memory; no save file is touche
 
 import argparse
 import random
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 
-from crimson import Crimson
+from crimson import ROOT, Crimson
 
 BLOCK, SIZE = 0xB800, 0x400
 DECKS, ALBUM, GLOSSARY, SETTINGS = 1, 2, 3, 4
@@ -91,6 +93,65 @@ class Player(Crimson):
                 self.tick(30)
                 return self
         raise RuntimeError('Continue never reached the overworld')
+
+
+def constants():
+    """The numbers in constants/tcg_constants.asm that a `const` gives."""
+    out, n = {}, 0
+    for line in (ROOT / 'constants/tcg_constants.asm').read_text().splitlines():
+        m = re.match(r'\s*const_def(?:\s+(\d+))?|\s*const (\w+)', line)
+        if m and m[2]:
+            out[m[2]] = n
+            n += 1
+        elif m:
+            n = int(m[1] or 0)
+    return out
+
+
+# in the order of the page, from the left
+MASTERS = ('FLOWER_POWER', 'WONDERS_OF_SCIENCE', 'FIRE_CHARGE', 'GO_GO_RAIN_DANCE',
+           'ZAPPING_SELFDESTRUCT', 'STRANGE_PSYSHOCK', 'ROCK_CRUSHER', 'FIRST_STRIKE')
+
+
+def medal_checks(d, check):
+    """The trainer card's page: which medals are on it, and when there is one."""
+    number, wins = constants(), d.tcg_sym['sCrimsonProgress'][1]
+    base = d.save_state()
+    name = ''
+    for i in range(8):
+        letter = d.read('wPlayerName', i)
+        if not 0x80 <= letter < 0x9A:
+            break
+        name += chr(letter - 0x80 + 65)
+
+    def page(won, kanto):
+        d.load_state(base)
+        for master in won:
+            n = number[f'TCG_{master}_DECK']
+            d.mem[7, wins + n // 8] = d.mem[7, wins + n // 8] | 1 << n % 8
+        d.write('wKantoBadges', kanto)
+        d.press('start', 4, 40)
+        for _ in range(9):
+            if name and d.cursor_text().startswith(name):
+                break
+            d.press('down', 4, 12)
+        d.press('a', 4, 100)
+        for _ in range(3 if kanto else 2):
+            d.press('right', 4, 50)
+        state = d.read('wJumptableIndex')
+        shown = [m for i, m in enumerate(MASTERS)
+                 if d.read('wTileMap', (9 + i // 4 * 4) * 20 + 2 + i % 4 * 4) == i * 16
+                 and d.read('wAttrMap', (9 + i // 4 * 4) * 20 + 2 + i % 4 * 4) & 8]
+        d.press('b', 4, 120)
+        d.press('b', 4, 60)
+        return state, shown
+
+    for kanto in (0, 0xFF):
+        for won in ([], [MASTERS[0]], [MASTERS[3], MASTERS[6]], list(MASTERS)):
+            state, shown = page(won, kanto)
+            last = 7 if won else 5 if kanto else 3  # TRAINERCARDSTATE_PAGE4, 3 or 2_JOYPAD
+            check(state == last and shown == won,
+                  f'trainer card: {len(won)} medals{" after the Kanto badges" if kanto else ""}')
 
 
 def main():
@@ -201,6 +262,53 @@ def main():
     check(not wrong and old and new, f'power loss at {old + new + wrong} moments of a save: {old} times the old '
                                      f'game, {new} times the new one, {wrong} times a mixture')
     c.close()
+
+    # A pre-fix champion has the Hall of Honor event, but a stale AI byte.
+    d = Player(sram=moments[-1]).to_overworld()
+    flag = d.tcg_sym['sReceivedLegendaryCards'][1]
+    check(not d.mem[7, flag], 'ordinary collection uses the pre-champion AI')
+    d.start_script(*d.sym['TcgLegendaryCards'])
+    d.finish_script(6000)
+    check(d.mem[7, flag] == 1, 'collecting the Legendary Cards switches the duel AI')
+    d.mem[7, flag] = 0
+    d.save()
+    e = Player(sram=d.sram).to_overworld()
+    check(e.mem[7, flag] == 1, 'loading repairs a pre-fix champion collection')
+    d.close()
+    e.close()
+
+    d = Player(sram=moments[-1]).to_overworld()
+    medal_checks(d, check)
+    d.close()
+
+    # Build the first recipe at every machine from a full stock of loose cards.
+    # Loading the same snapshot keeps the other slots free between machines.
+    d = Player(sram=moments[-1]).to_overworld()
+    for card in range(1, 229):
+        d.mem[7, BLOCK + card] = 60
+    base = d.save_state()
+    for machine in range(10):
+        d.load_state(base)
+        before = d.cards
+        d.script('refreshscreen', 0, 'setval', machine, 'special',
+                 (d.special_number('CardDeckMachine'),), 'closetext', wait=False)
+        d.tick(160)
+        recipes = d.tcg_sym['sAutoDecks'][1]
+        recipe = d.block(7, recipes + 24, recipes + 83)
+        slot = d.tcg_sym['sDeck2Cards'][1]
+        for _ in range(30):
+            d.press('a', 3, 24)
+            if d.mem[7, slot]:
+                break
+        d.finish_script(1500)
+        built = d.block(7, slot, slot + 59)
+        spent = Counter(recipe)
+        after = d.cards
+        check(built == recipe and all(1 <= n <= 228 for n in built)
+              and before[256:340] == after[256:340]
+              and all(before[i] - after[i] == spent[i] for i in range(1, 229)),
+              f'machine {machine} builds 60 cards in slot 2 and charges exactly those cards')
+    d.close()
 
     if args.old_rom:
         o = Player(rom=args.old_rom)

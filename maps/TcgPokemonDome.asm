@@ -494,10 +494,11 @@ TcgCourtneyYesText:
 TcgCourtneyWonText:
 	text "Hmm-hmm-hmm… I"
 	line "lose. But that's"
-	cont "no suprise, seeing"
-	cont "as how you've come"
-	cont "this far. Your"
-	cont "next opponent is"
+	cont "no surprise,"
+	cont "seeing as how"
+	cont "you've come this"
+	cont "far. Your next"
+	cont "opponent is"
 	cont "waiting for you!"
 	done
 

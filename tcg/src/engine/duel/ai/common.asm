@@ -433,7 +433,7 @@ ClearMemory_Bank8:
 ;	a = number of energy cards found
 CountOppEnergyCardsInHand:
 	farcall CreateEnergyCardListFromHand
-	ret c
+	jr c, .none
 	ld b, -1
 	ld hl, wDuelTempList
 .loop
@@ -443,6 +443,10 @@ CountOppEnergyCardsInHand:
 	jr nz, .loop
 	ld a, b
 	or a
+	ret
+.none
+	xor a
+	scf
 	ret
 
 ; converts an HP value or amount of damage to the number of equivalent damage counters

@@ -33,6 +33,9 @@ HandleDoubleDamageSubstatus::
 ; damage is given in de as input and the possibly updated damage is also returned in de.
 HandleDamageReduction::
 	call HandleDamageReductionExceptSubstatus2
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	ret z ; these are about the attacks of the Pokemon in the Arena
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS2
 	call GetNonTurnDuelistVariable
 	or a
@@ -77,12 +80,18 @@ HandleDamageReductionExceptSubstatus2::
 	jr z, .no_damage
 	cp SUBSTATUS1_NO_DAMAGE_SCRUNCH
 	jr z, .no_damage
+	cp SUBSTATUS1_PREVENT_LESS_THAN_40
+	jr z, .prevent_less_than_40_damage
+; the others only reduce what attacks do
+	ld l, a
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	ret z
+	ld a, l
 	cp SUBSTATUS1_REDUCE_BY_10
 	jr z, .reduce_damage_by_10
 	cp SUBSTATUS1_REDUCE_BY_20
 	jr z, .reduce_damage_by_20
-	cp SUBSTATUS1_PREVENT_LESS_THAN_40
-	jr z, .prevent_less_than_40_damage
 	cp SUBSTATUS1_HALVE_DAMAGE
 	jr z, .halve_damage
 
@@ -126,7 +135,8 @@ HandleDamageReductionExceptSubstatus2::
 	ret
 
 .halve_damage
-	sla d ; bug, should be sra d
+	; Halve the entire signed damage word, then round down to tens.
+	sra d
 	rr e
 	bit 0, e
 	ret z
@@ -147,15 +157,7 @@ HandleDamageReductionExceptSubstatus2::
 	ret
 
 .kabuto_armor
-	sla d ; bug, should be sra d
-	rr e
-	bit 0, e
-	ret z
-	ld hl, -5
-	add hl, de
-	ld e, l
-	ld d, h
-	ret
+	jr .halve_damage
 
 ; check for Invisible Wall, Kabuto Armor, NShield, or Transparency, in order to
 ; possibly reduce or make zero the damage at de.
@@ -243,6 +245,10 @@ HandleStrikesBack_AgainstDamagingAttack::
 ; return carry if NShield or Transparency activate (if MEW_LV8 or HAUNTER_LV17 is
 ; the turn holder's arena Pokemon), and print their corresponding text if so
 HandleNShieldAndTransparency::
+	ld a, MUK
+	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	ccf
+	ret nc ; Toxic Gas
 	push de
 	ld a, DUELVARS_ARENA_CARD
 	add e

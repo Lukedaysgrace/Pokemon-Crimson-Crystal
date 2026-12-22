@@ -1576,8 +1576,9 @@ AnimFrameTable29::
 	db -28, -41, 41, $0
 
 .data_ab5fd
-	db 28 ; size
-	db -72, -8, 0, OAM_XFLIP
+	db 29 ; size
+	db -72, 0, 0, OAM_XFLIP
+	db -72, -8, 1, OAM_XFLIP
 	db -16, 32, 27, $0
 	db -16, 40, 28, $0
 	db -8, 32, 29, $0

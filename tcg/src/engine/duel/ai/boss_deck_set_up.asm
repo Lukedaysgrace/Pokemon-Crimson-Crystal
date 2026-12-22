@@ -131,9 +131,7 @@ SetUpBossStartingHandAndDeck:
 	jr nz, .draw_loop
 	ret
 
-; expectation: return carry if card ID corresponding
-; to the input deck index is listed in wAICardListAvoidPrize;
-; reality: always returns no carry
+; Return carry if the card should be kept out of the boss's prizes.
 ; input:
 ;	- a = deck index of card to check
 .CheckIfIDIsInList
@@ -149,8 +147,9 @@ SetUpBossStartingHandAndDeck:
 	ld a, b
 	call GetCardIDFromDeckIndex
 .loop_id_list
-	ld a, [hli] ; if the bug below is ever fixed, use ReadAIList_HL
-	cp a ; bug, should be 'or a'
+	call ReadAIList_HL
+	inc hl
+	or a
 	jr z, .false
 	cp e
 	jr nz, .loop_id_list
