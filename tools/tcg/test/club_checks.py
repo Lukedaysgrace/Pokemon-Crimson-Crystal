@@ -286,7 +286,9 @@ def doors(c):
                 if c.map != towns[constant]:
                     break
             c.tick(60)
-            want = towns[to] if to in towns else towns['CHERRYGROVE_POKECENTER_1F']
+            if to not in towns:  # TCG_*_TOWN: constants/tcg_constants.asm says which it is
+                to = re.search(rf'card_club_town {to[4:-5]}, (\w+),', (ROOT / 'constants/tcg_constants.asm').read_text())[1]
+            want = towns[to]
             there = Room(to) if to in Room.names else None
             ok = c.map == want
             if ok and there:

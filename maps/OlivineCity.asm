@@ -297,10 +297,13 @@ OlivineCityBattleTowerSignText_NotYetOpen:
 	text "BATTLE TOWER AHEAD"
 	done
 
+OlivineCityTownSignWaterClub:
+	farsjump TcgTownSignWaterClub
+
 OlivineCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 12 ; warp events
+	db 13 ; warp events
 	warp_event 13, 21, OLIVINE_POKECENTER_1F, 1
 	warp_event 10, 11, OLIVINE_GYM, 1
 	warp_event 25, 11, OLIVINE_TIMS_HOUSE, 1
@@ -313,12 +316,13 @@ OlivineCity_MapEvents:
 	warp_event 19, 27, OLIVINE_PORT_PASSAGE, 1
 	warp_event 20, 27, OLIVINE_PORT_PASSAGE, 2
 	warp_event 35, 15, OLIVINE_FISHING_COVE_GATE, 3
+	warp_event  1, 19, TCG_WATER_CLUB_ENTRANCE, 1
 
 	db 2 ; coord events
 	coord_event 13, 12, SCENE_DEFAULT, OlivineCityRivalSceneTop
 	coord_event 13, 13, SCENE_DEFAULT, OlivineCityRivalSceneBottom
 
-	db 8 ; bg events
+	db 9 ; bg events
 	bg_event 17, 11, BGEVENT_READ, OlivineCitySign
 	bg_event 20, 24, BGEVENT_READ, OlivineCityPortSign
 	bg_event  7, 11, BGEVENT_READ, OlivineGymSign
@@ -327,6 +331,7 @@ OlivineCity_MapEvents:
 	bg_event 14, 21, BGEVENT_READ, OlivineCityPokecenterSign
 	bg_event 20, 17, BGEVENT_READ, OlivineCityMartSign
 	bg_event 36, 16, BGEVENT_READ, OlivineCityFishingCoveSign
+	bg_event  2, 19, BGEVENT_READ, OlivineCityTownSignWaterClub
 
 	db 4 ; object events
 	object_event 26, 27, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor1Script, -1

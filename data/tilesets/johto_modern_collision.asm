@@ -178,3 +178,6 @@
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; b1
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b2
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; b3
+	tilecoll WALL, WALL, WALL, WALL ; b4
+	tilecoll WALL, WALL, WALL, WALL ; b5
+	tilecoll WALL, WALL, WALL, WALL ; b6
