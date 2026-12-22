@@ -3775,6 +3775,20 @@ wPortraitHeader::      ds PORTRAIT_HEADER_SIZE
 wPortraitBackupTiles:: ds PORTRAIT_FRAME_SIZE * PORTRAIT_FRAME_SIZE
 wPortraitBackupAttrs:: ds PORTRAIT_FRAME_SIZE * PORTRAIT_FRAME_SIZE
 
+SECTION "TCG Swap", WRAMX, BANK[4]
+; What Crimson needs to get back while the card game has the machine
+; (engine/tcg/swap.asm). TCG never maps this bank.
+wTCGSwapSP::         dw
+wTCGSwapIE::         db
+wTCGSwapSTAT::       db
+wTCGSwapLYC::        db
+wTCGSwapLCDC::       db
+wTCGSwapTAC::        db
+wTCGSwapResult::     db
+wTCGSwapParameters:: ds 32
+wTCGSwapHRAM::       ds $7f
+
+
 INCLUDE "sram.asm"
 
 INCLUDE "hram.asm"

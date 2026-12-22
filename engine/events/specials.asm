@@ -238,6 +238,11 @@ MemoryGame:
 	ld hl, _MemoryGame
 	jp StartGameCornerGame
 
+CardDuel:
+	ld a, BANK(_CardDuel)
+	ld hl, _CardDuel
+	; fallthrough
+
 StartGameCornerGame:
 	call FarQueueScript
 	call FadeToMenu

@@ -61,3 +61,4 @@ INCLUDE "constants/16_bit_locking_constants.asm" ; MUST come after the translati
 
 INCLUDE "constants/legacy_item_save_constants.asm"
 INCLUDE "constants/follower_constants.asm"
+INCLUDE "constants/tcg_constants.asm"

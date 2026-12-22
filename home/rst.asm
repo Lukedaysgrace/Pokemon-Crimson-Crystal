@@ -15,8 +15,8 @@ SECTION "rst10", ROM0 ; rst Bankswitch
 SECTION "rst18", ROM0
 	rst $38
 
-SECTION "rst20", ROM0
-	rst $38
+SECTION "rst20", ROM0 ; the card game's far call. only valid while it is running
+	jp TCG_KernelFarCall
 
 SECTION "rst28", ROM0 ; rst JumpTable
 	push de

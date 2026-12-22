@@ -1113,3 +1113,8 @@ INCLUDE "data/follower/sprite_gfx.asm"
 SECTION "Follower Colors", ROMX
 
 INCLUDE "data/follower/colors.asm"
+
+
+SECTION "Card Game Swap", ROMX
+
+INCLUDE "engine/tcg/swap.asm"

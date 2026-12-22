@@ -3,6 +3,8 @@
 	const CHERRYGROVEPOKECENTER1F_FISHER
 	const CHERRYGROVEPOKECENTER1F_GENTLEMAN
 	const CHERRYGROVEPOKECENTER1F_TEACHER
+	const CHERRYGROVEPOKECENTER1F_CHANSEY
+	const CHERRYGROVEPOKECENTER1F_CARD_DUEL_TEST
 
 CherrygrovePokecenter1F_MapScripts:
 	db 0 ; scene scripts
@@ -36,6 +38,86 @@ CherrygrovePokecenter1FTeacherScript:
 	waitbutton
 	closetext
 	end
+
+; Temporary, for trying the card game (docs/tcg-port-progress.md). The player has
+; a fixed deck: Charmander and Friends.
+CherrygrovePokecenter1FCardDuelTestScript:
+	faceplayer
+	opentext
+	writetext CherrygrovePokecenter1FCardDuelTestText
+	loadmenu .MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .Aaron
+	ifequal 2, .Matthew
+	ifequal 3, .Gene
+	ifequal 4, .Ronald
+	writetext CherrygrovePokecenter1FCardDuelTestNoText
+	waitbutton
+	closetext
+	end
+
+.Aaron:
+	setval TCG_LIGHTNING_AND_FIRE_DECK
+	sjump .Duel
+
+.Matthew:
+	setval TCG_HARD_POKEMON_DECK
+	sjump .Duel
+
+.Gene:
+	setval TCG_ROCK_CRUSHER_DECK
+	sjump .Duel
+
+.Ronald:
+	setval TCG_IM_RONALD_DECK
+.Duel:
+	special CardDuel
+	iffalse .Lost
+	writetext CherrygrovePokecenter1FCardDuelTestWonText
+	waitbutton
+	closetext
+	end
+
+.Lost:
+	writetext CherrygrovePokecenter1FCardDuelTestLostText
+	waitbutton
+	closetext
+	end
+
+.MenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 11, 11
+	dw .MenuData
+	db 1
+
+.MenuData:
+	db STATICMENU_CURSOR
+	db 4
+	db "AARON@"
+	db "MATTHEW@"
+	db "GENE@"
+	db "RONALD@"
+
+CherrygrovePokecenter1FCardDuelTestText:
+	text "I'm testing the"
+	line "card game."
+
+	para "Who do you want"
+	line "to duel?"
+	done
+
+CherrygrovePokecenter1FCardDuelTestNoText:
+	text "Another time."
+	done
+
+CherrygrovePokecenter1FCardDuelTestWonText:
+	text "You won the duel!"
+	done
+
+CherrygrovePokecenter1FCardDuelTestLostText:
+	text "You lost the duel."
+	done
 
 CherrygrovePokecenter1FFisherText:
 	text "It's great. I can"
@@ -81,9 +163,10 @@ CherrygrovePokecenter1F_MapEvents:
 
 	db 0 ; bg events
 
-	db 5 ; object events
+	db 6 ; object events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FNurseScript, -1
 	object_event  2,  3, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FFisherScript, -1
 	object_event  8,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FGentlemanScript, -1
 	object_event  1,  6, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FTeacherScript, -1
 	object_event  4,  1, SPRITE_NURSE_CHANSEY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FChanseyScript, -1
+	object_event  6,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygrovePokecenter1FCardDuelTestScript, -1
