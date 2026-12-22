@@ -1,0 +1,4 @@
+/build/
+
+# its addresses, for the tests in tools/tcg/test
+!/bin/tcg.sym

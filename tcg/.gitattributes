@@ -1,0 +1,2 @@
+# Crimson's own .pal files are text, but the card game's are raw colors
+*.pal binary

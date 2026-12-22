@@ -1,0 +1,9 @@
+# Sources that tools/tcg/sectionize.py splits into relocatable pieces.
+# Directories stand for every .asm file in them.
+home
+engine
+crimson
+data
+gfx.asm
+crimson/kernel.asm whole
+crimson/decompress.asm whole

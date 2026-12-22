@@ -1,0 +1,47 @@
+Bank  used  free  contents
+common block: 7084 bytes (120 of stubs), in each of 10 code banks
+ $c0 16384     0  code: Duel 1 (57 stubs), BoosterOAMPal, AnimFrameTable56
+ $c1 16376     8  code: Duel 2 (19 stubs), AnimFrameTable77
+ $c2 16382     2  code: AI 1 (24 stubs), AnimFrameTable41
+ $c3 16384     0  code: AI 2 (23 stubs), Colosseum2Gfx, AnimData103
+ $c4 16382     2  code: AI 3 (27 stubs), AnimFrameTable64
+ $c5 16384     0  code: Effects 1 (13 stubs), AnimFrameTable59
+ $c6 16384     0  code: Effects 2 (59 stubs), Colosseum1Gfx, AnimData98
+ $c7 16384     0  code: Menus (4 stubs), Mystery1Gfx, Laboratory1Gfx, DuelResultGfx and 1 more
+ $c8 16384     0  code: Graphics (1 stubs), AnimFrameTable26, DefaultDmgPal
+ $c9 16378     6  code: Tables (6 stubs), DuelFlameGfx, AnimFrameTable32
+ $ca 16384     0  Text 1
+ $cb 16384     0  Text 2
+ $cc 16384     0  Text 3
+ $cd 16384     0  Text 4
+ $ce 16384     0  Text 5
+ $cf 16384     0  Text 6
+ $d0 16384     0  Text 7
+ $d1 16384     0  Text 8
+ $d2 16384     0  Text 9
+ $d3 16384     0  Text 10
+ $d4 16384     0  Text 11
+ $d5 16384     0  Text 12
+ $d6 16382     2  CardPointers, BulbasaurCard, IvysaurCard and 229 more
+ $d7 16384     0  Gfx 1
+ $d8 16384     0  Evolution2Gfx, Mystery2Gfx, Laboratory2Gfx and 8 more
+ $d9 16384     0  Card Gfx 1
+ $da 16384     0  Card Gfx 2
+ $db 16384     0  Card Gfx 3
+ $dc 16384     0  Card Gfx 4
+ $dd 16384     0  Card Gfx 5
+ $de 16384     0  Card Gfx 6
+ $df 16384     0  Card Gfx 7
+ $e0 16384     0  Card Gfx 8
+ $e1 16384     0  Card Gfx 9
+ $e2 16384     0  Card Gfx 10
+ $e3 16384     0  Evolution1Gfx, AnimFrameTable65, LinkOppPicPal and 1 more
+ $e4 16381     3  DuelDamageGfx, AnimData102, Audio 1
+ $e5 16382     2  AnimFrameTable36, Audio 2
+ $e6 16377     7  AnimFrameTable61, Audio 3
+ $e7 16381     3  PlayerGfx, RonaldGfx, SamGfx and 21 more
+ $e8 16382     2  MurrayGfx, CourtneyGfx, SteveGfx and 26 more
+ $e9 16376     8  StephanieGfx, AaronGfx, DuelFireSpinGfx and 36 more
+ $ea 16380     4  ColosseumTilemap, ColosseumCGBTilemap, EvolutionTilemap and 161 more
+ $eb  1152 15232  AnimData93, AnimData166, AnimData170 and 105 more
+44 banks, 15281 bytes free in them
