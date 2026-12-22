@@ -309,3 +309,4 @@ ItemNames::
 	db "STOUT CHARM@"
 	db "?@" ; retired $0135
 	db "MOOMOO FUDGE@"
+	db "DUEL CASE@"

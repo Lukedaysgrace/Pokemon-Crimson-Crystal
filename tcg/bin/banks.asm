@@ -86,3 +86,7 @@ SECTION "TCG ea", ROMX, BANK[$ea]
 INCBIN "tcg/bin/bank_ea.bin"
 SECTION "TCG eb", ROMX, BANK[$eb]
 INCBIN "tcg/bin/bank_eb.bin"
+SECTION "TCG ec", ROMX, BANK[$ec]
+INCBIN "tcg/bin/bank_ec.bin"
+SECTION "TCG ed", ROMX, BANK[$ed]
+INCBIN "tcg/bin/bank_ed.bin"

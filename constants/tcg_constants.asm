@@ -10,12 +10,83 @@ TCG_OWNS_TIMER EQU $80
 ; first character of a name in TCG's half-width font
 TCG_TX_HALFWIDTH EQU $06
 
-; tcg/src/crimson/constants.asm
+; What to run: the same as in tcg/src/crimson/constants.asm.
 	const_def
 	const TCG_MODE_DUEL
+; for the CardGameScreen special
+	const TCG_MODE_DECKS
+	const TCG_MODE_ALBUM
+	const TCG_MODE_GLOSSARY
+	const TCG_MODE_SETTINGS
+; these have specials of their own
+	const TCG_MODE_BOOSTERS
+	const TCG_MODE_CARDS
+	const TCG_MODE_STARTER_DECK
+	const TCG_MODE_DECK_MACHINE
 
-; the player's deck until there is a deck builder: CHARMANDER_AND_FRIENDS_DECK
-TCG_TEST_DECK EQU 5
+TCG_MAX_REWARDS EQU 4
+
+; the card collection, live and in the save file: tcg/src/sram.asm
+CARD_BLOCK_SIZE EQU TCG_sCardBlockEnd - TCG_sCardBlock
+
+; wTCGPlayerDeck: the deck chosen in the deck builder
+TCG_PLAYERS_OWN_DECK EQU $ff
+; lent to a player without one: CHARMANDER_AND_FRIENDS_DECK
+TCG_LOAN_DECK EQU 5
+
+TCG_DECK_SIZE EQU 60
+TCG_NUM_DECKS EQU 4
+
+; for the CardStarterDeck special
+	const_def
+	const TCG_STARTER_CHARMANDER
+	const TCG_STARTER_SQUIRTLE
+	const TCG_STARTER_BULBASAUR
+
+; for the CardDeckMachine special
+	const_def
+	const TCG_FIGHTING_MACHINE
+	const TCG_ROCK_MACHINE
+	const TCG_WATER_MACHINE
+	const TCG_LIGHTNING_MACHINE
+	const TCG_GRASS_MACHINE
+	const TCG_PSYCHIC_MACHINE
+	const TCG_SCIENCE_MACHINE
+	const TCG_FIRE_MACHINE
+	const TCG_AUTO_MACHINE
+	const TCG_LEGENDARY_MACHINE
+
+; booster packs: tcg/src/constants/booster_constants.asm
+	const_def
+	const TCG_BOOSTER_COLOSSEUM_NEUTRAL
+	const TCG_BOOSTER_COLOSSEUM_GRASS
+	const TCG_BOOSTER_COLOSSEUM_FIRE
+	const TCG_BOOSTER_COLOSSEUM_WATER
+	const TCG_BOOSTER_COLOSSEUM_LIGHTNING
+	const TCG_BOOSTER_COLOSSEUM_FIGHTING
+	const TCG_BOOSTER_COLOSSEUM_TRAINER
+	const TCG_BOOSTER_EVOLUTION_NEUTRAL
+	const TCG_BOOSTER_EVOLUTION_GRASS
+	const TCG_BOOSTER_EVOLUTION_FIRE
+	const TCG_BOOSTER_EVOLUTION_WATER
+	const TCG_BOOSTER_EVOLUTION_FIGHTING
+	const TCG_BOOSTER_EVOLUTION_PSYCHIC
+	const TCG_BOOSTER_EVOLUTION_TRAINER
+	const TCG_BOOSTER_MYSTERY_NEUTRAL
+	const TCG_BOOSTER_MYSTERY_GRASS_COLORLESS
+	const TCG_BOOSTER_MYSTERY_WATER_COLORLESS
+	const TCG_BOOSTER_MYSTERY_LIGHTNING_COLORLESS
+	const TCG_BOOSTER_MYSTERY_FIGHTING_COLORLESS
+	const TCG_BOOSTER_MYSTERY_TRAINER_COLORLESS
+	const TCG_BOOSTER_LABORATORY_NEUTRAL
+	const TCG_BOOSTER_LABORATORY_GRASS
+	const TCG_BOOSTER_LABORATORY_WATER
+	const TCG_BOOSTER_LABORATORY_PSYCHIC
+	const TCG_BOOSTER_LABORATORY_TRAINER
+	const TCG_BOOSTER_ENERGY_LIGHTNING_FIRE
+	const TCG_BOOSTER_ENERGY_WATER_FIGHTING
+	const TCG_BOOSTER_ENERGY_GRASS_PSYCHIC
+	const TCG_BOOSTER_ENERGY_RANDOM
 
 ; The opponents: what to put in wScriptVar for the CardDuel special.
 ; The same numbers as *_DECK_ID in tcg/src/constants/deck_constants.asm.

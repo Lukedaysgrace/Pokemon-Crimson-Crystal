@@ -11,10 +11,13 @@ only. `poketcg-master` is read only.
 | M0 baseline, swap proof | done |
 | M1 card game as a program of its own | done |
 | M2 a duel inside Crimson | done |
-| M3 every card, effect and animation | next |
+| M3 every card, effect and animation | in progress: comparing each card with the original |
+| M4 collection, decks, boosters, saves | done, but for where every card comes from (with M7) |
 
-**Try it:** the scientist beside the counter in the Cherrygrove Pokémon Center offers
-four opponents. He is temporary. Your deck is fixed: Charmander and Friends.
+**Try it:** talk to the scientist beside the counter in the Cherrygrove Pokémon Center.
+He gives a starter deck and the Duel Case (a key item: deck builder, album, glossary,
+settings), then offers a guided practice duel and four opponents. Wins give the
+original's booster packs. He is temporary.
 
 ## Not done or not known
 
@@ -25,7 +28,8 @@ four opponents. He is temporary. Your deck is fixed: Charmander and Friends.
   writes the cartridge's $4000-$5fff in one place, always with 7, and never writes the
   latch at $6000-$7fff, so the clock keeps running underneath.
 - The play time does not advance during a duel.
-- The practice duel and the deck builder are built in but have not been run.
+- Building a deck at a deck machine and naming a deck have been opened but not gone
+  through step by step against the original.
 - Nobody has listened to the sound. It is the original's code and data, unchanged.
 
 ## How it works
@@ -59,14 +63,25 @@ needs nothing new.
   reachable code there only writes zeros, at $AA47-$AA8D and $BE46 (Battle Tower desk,
   clock reset); the code that reads that bank is in unreferenced mobile scripts.
 
+- **Saving.** What the card game works on is the live card block, `sCardBlock` ($B800-$BBFF,
+  bank 7). It counts only once Crimson saves: `engine/tcg/save.asm` copies it to
+  `sCardSave` and `sBackupCardSave` in bank 2, along with Crimson's own main and backup
+  copies, each with a magic number, version and checksum. Loading copies it back. A save
+  from before the card game has something else there, which means no cards. `SAVE_FORMAT_VERSION`
+  is unchanged. The block has $100 bytes for Crimson's own use (`sCrimsonProgress`: who has been
+  beaten and so on, for M7) and room after that.
+- **Specials** (`engine/tcg/specials.asm`): CardDuel, CardGameScreen, CardBoosters, CardBooster,
+  ReceiveCard, CardStarterDeck, CardDeckMachine, CheckCardCollection.
+
 ### Space
 
 | | Before | Now |
 |---|---|---|
-| Free ROM banks | 68 ($BC-$FF) | 20, with 44 for TCG at $C0-$EB (limit 52) |
+| Free ROM banks | 68 ($BC-$FF) | 18, with 46 for TCG at $C0-$ED (limit 52) |
 | ROM0 free | 69 bytes | 72 bytes (`AskTimer`, which nothing called, went) |
 | HRAM free | 8 bytes | 8 bytes |
-| SRAM labels moved | | none of 2141 |
+| SRAM bank 2 free | 4490 bytes | 2432 bytes |
+| SRAM and RAM labels moved | | none |
 
 ## What was tested
 
@@ -87,6 +102,11 @@ needs nothing new.
 the editor's generated profile is for save format 8 and the lock is for 9. It never
 looks at the ROM.
 
+| The practice duel, following every instruction, side by side with the original | won in 14 turns, 284 pictures the same |
+| New game on a junk-filled cartridge; each starter deck; a booster; resetting without saving; New Game over an old file, saved and not saved | as they should be |
+| Power loss at every step of a save | always all of the old game or all of the new one |
+| Existing tests: follower, save menu, save recovery, PC storage, gameplay rules, UI | the same results as before the port (`gameplay_rules_checks` has 2 failures, there before) |
+
 Draws have not come up by themselves in a test yet; sudden death is the original's code.
 
 Run them (PyBoy needed):
@@ -94,9 +114,12 @@ Run them (PyBoy needed):
     python3 tools/tcg/test/swap_checks.py junk
     python3 tools/tcg/test/swap_checks.py duels
     python3 tools/tcg/test/swap_checks.py save
+    python3 tools/tcg/test/collection_checks.py [--old-rom A_BUILD_FROM_BEFORE.gbc]
     make tcg-standalone
     python3 tools/tcg/test/lockstep.py ORIGINAL.gbc ORIGINAL.sym --port tcg_standalone.gbc \
         --port-sym tcg/bin/tcg.sym --deck 12 --seed 1 [--ai]
+    python3 tools/tcg/test/staged.py ORIGINAL.gbc ORIGINAL.sym [--cards 1 228] [--pages]
+    python3 tools/tcg/test/practice.py ORIGINAL.gbc ORIGINAL.sym
 
 ## Changing the card game
 
@@ -120,5 +143,9 @@ say where in `local.mk`: `TCG_RGBDS := $(HOME)/opt/rgbds-1.0.0/`.
 - Mid-duel saving is removed. Turning off during a duel loses only the duel.
 - The soft reset buttons in a duel restart Crimson.
 - Losing costs nothing.
+- The Duel Case is a new item at the end of the list. It does nothing in the Battle Tower.
+- The Deck Save Machine (60 decks in storage) is left out: it would need 5 KB of save space.
+  The four deck slots and the auto deck machines are in.
+- Dueling without a collection lends Charmander and Friends.
 - The rgbds 0.5.2 archive in `rgbds/` is damaged (line ending conversion, 13 bytes
   short). The official download was used. The file was left alone.

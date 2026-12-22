@@ -3021,6 +3021,9 @@ wTCGSeed::
 ; TX_HALFWIDTH, up to 10 ASCII characters, TX_END
 wTCGPlayerName::
 	ds 12
+; what the mode gives the player: see TCG_MODE_*. ends with $ff if there are fewer
+wTCGRewards::
+	ds TCG_MAX_REWARDS
 wTCGParametersEnd::
 
 ; the tile DrawSpriteAnimationFrame is working on

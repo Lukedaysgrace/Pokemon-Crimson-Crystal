@@ -15,7 +15,9 @@ export
 	wTCGParameters, wTCGParametersEnd
 	wTCGMode, wTCGOpponentDeckID, wTCGPrizes, wTCGMatchStartTheme
 	wTCGPlayerDeck, wTCGTextSpeed, wTCGAnimationsDisabled, wTCGSeed
-	wTCGPlayerName
+	wTCGPlayerName, wTCGRewards, sCardBlock, sCardBlockEnd, sCrimsonProgress
+	sCollectionStarted, sReceivedLegendaryCards, sCurrentlySelectedDeck
+	sDeck1Cards, sDeck2Cards
 
 # TCG's home bank: in every code bank, at the same address
 common
@@ -85,8 +87,24 @@ code Effects 2
 	Effect Functions 2
 	Peek_OncePerTurnCheck .. HealPlayAreaCardHP
 
+code Collection
+	Collection
+	# with input_name because it passes pointers to it
+	InputCurDeckName
+	modes@, starter_deck@, promotional_card@, input_name@, auto_deck_machines@
+	booster_packs@, menus/booster_pack@, menus/give_booster_pack@
+	menus/pc_glossary@
+	data/auto_deck_card_lists@, data/auto_deck_machines@, data/booster_packs@
+
+code Deck Menus
+	menus/deck_configuration@, menus/deck_selection@, menus/deck_machine@
+	menus/card_album@
+
 code Menus
 	Menus 1, Menus 4
+	scenes@, data/scenes@, data/portraits@
+	# only read by YourOrOppPlayAreaScreen_HandleInput, which is here
+	DeckConfigurationMenu_TransitionTable
 	menus/, copy_card_name@, data/glossary_menu_transitions@
 	Func_2325, Func_235e, GenerateTextTile, CreateFullWidthFontTile
 	CreateFullWidthFontTile_ConvertToTileDataAddress, CreateHalfWidthFontTile
@@ -95,7 +113,7 @@ code Menus
 
 code Graphics
 	Color, Animation Commands, Duel Animations, Load Gfx, Gfx Tables
-	gfx/, scenes@, data/scenes@, data/portraits@, animations/
+	gfx/, animations/
 	data/animations/attack_animations@, data/animations/duel_animations@
 	data/sprite_animation_pointers@, data/palette_pointers@
 	DrawSpriteAnimationFrame, GetAnimationFramePointer
@@ -106,6 +124,8 @@ code Tables
 	Effect Commands, Duel Configurations, Decks
 	effect_commands@, duel_configuration@, data/duel_configurations@
 	menus/duel_init@, menus/init_menu@, menus/labels@, data/decks@
+	# with labels because it passes pointers to it
+	menus/config@
 
 # only ever read by code that maps the bank they are in
 anywhere
@@ -138,3 +158,5 @@ free
 	gfx@, data/cards@, Cards
 	data/animations/anims, data/palettes1@, data/palettes2@
 	Gfx , Anims , Palettes1, Palettes2
+
+far DeckBuildingParams -> DeckConfigurationMenu_TransitionTable

@@ -405,6 +405,7 @@ SaveOptions:
 	jp CloseSRAM
 
 SavePlayerData:
+	farcall SaveCardBlock
 	ld a, BANK(sPlayerData)
 	call GetSRAMBank
 	ld hl, wPlayerData
@@ -512,6 +513,7 @@ SaveBackupOptions:
 	ret
 
 SaveBackupPlayerData:
+	farcall SaveBackupCardBlock
 	ld a, BANK(sBackupPlayerData)
 	call GetSRAMBank
 	ld hl, wPlayerData
@@ -772,6 +774,7 @@ CheckBackupSaveFile:
 	ret
 
 LoadPlayerData:
+	farcall LoadCardBlock
 	ld a, BANK(sPlayerData)
 	call GetSRAMBank
 	ld hl, sPlayerData
@@ -888,6 +891,7 @@ VerifyChecksum:
 	ret
 
 LoadBackupPlayerData:
+	farcall LoadBackupCardBlock
 	ld a, BANK(sBackupPlayerData)
 	call GetSRAMBank
 	ld hl, sBackupPlayerData

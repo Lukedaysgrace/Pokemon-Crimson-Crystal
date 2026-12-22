@@ -311,6 +311,11 @@ ItemDescriptions:
 	dw STOUT_CHARMDesc
 	dw QuestionMarkDesc ; retired $0135
 	dw MoomooFudgeDesc
+	dw DuelCaseDesc
+
+DuelCaseDesc:
+	db   "Holds your decks"
+	next "and card album.@"
 
 MoomooFudgeDesc:
 	db   "Sweet farm fudge."

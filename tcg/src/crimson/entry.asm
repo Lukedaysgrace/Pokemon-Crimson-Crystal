@@ -36,10 +36,7 @@ EnterTCG::
 	ldh [hWhoseTurn], a
 	ld a, TRUE
 	ld [wUppercaseHalfWidthLetters], a
-	ld a, [wTCGTextSpeed]
-	ld [wTextSpeed], a
-	ld a, [wTCGAnimationsDisabled]
-	ld [wAnimationsDisabled], a
+	call LoadCardGameSettings
 	ld hl, wTCGSeed
 	ld de, wRNGVars
 	ld bc, RNGVARS_SIZE
@@ -76,6 +73,14 @@ EnterTCG::
 TCGModes:
 	table_width 2
 	dw TCGMode_Duel
+	dw TCGMode_Decks
+	dw TCGMode_Album
+	dw TCGMode_Glossary
+	dw TCGMode_Settings
+	dw TCGMode_Boosters
+	dw TCGMode_Cards
+	dw TCGMode_StarterDeck
+	dw TCGMode_DeckMachine
 	assert_table_length NUM_TCG_MODES
 
 ; returns a = 0 for a win, 1 for a loss (DUEL_WIN and DUEL_LOSS)
@@ -109,4 +114,24 @@ TCGMode_Duel:
 	farcall Func_12871
 	farcall StartDuel_VSAIOpp
 	ld a, [wDuelResult]
+	ret
+
+; the settings screen's choices, or the given ones if there is no collection yet
+LoadCardGameSettings:
+	ld a, [wTCGTextSpeed]
+	ld [wTextSpeed], a
+	ld a, [wTCGAnimationsDisabled]
+	ld [wAnimationsDisabled], a
+	call EnableSRAM
+	ld a, [sCollectionStarted]
+	cp TRUE
+	jr nz, .done
+	ld a, [sTextSpeed]
+	ld [wTextSpeed], a
+	ld a, [sAnimationsDisabled]
+	ld [wAnimationsDisabled], a
+	ld a, [sSkipDelayAllowed]
+	ld [wSkipDelayAllowed], a
+.done
+	call DisableSRAM
 	ret

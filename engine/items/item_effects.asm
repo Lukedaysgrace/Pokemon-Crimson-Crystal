@@ -273,6 +273,7 @@ ItemEffects:
 	dw NoEffect ; STOUT_CHARM
 	dw NoEffect ; retired $0135
 	dw RestoreHPEffect ; MOOMOO_FUDGE
+	dw DuelCaseEffect ; DUEL_CASE
 
 PokeBallEffect:
 	ld a, [wBattleMode]
@@ -2681,6 +2682,11 @@ CoinCaseEffect:
 .coincasetext
 	text_far UnknownText_0x1c5c7b
 	text_end
+
+DuelCaseEffect:
+	ld a, BANK(DuelCaseScript)
+	ld hl, DuelCaseScript
+	jp FarQueueScript
 
 OldRodEffect:
 	ld e, $0
