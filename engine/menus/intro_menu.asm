@@ -65,6 +65,7 @@ NewGame:
 	xor a
 	ld [wDebugFlags], a
 	call ResetWRAM
+	farcall ClearCardBlock
 	call NewGame_ClearTileMapEtc
 	farcall InitNewGameOptions
 	farcall UpdateLevelCap

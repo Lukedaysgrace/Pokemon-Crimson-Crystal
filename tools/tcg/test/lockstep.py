@@ -62,6 +62,7 @@ class Game:
         for l in self.by_bank.values():
             l.sort()
         self.frames = 0
+        self.settle = 26  # frames without a change that mean it is waiting
         self.returns = {}
         self.names = {a: n for n, (b, a) in sym.items() if n.endswith('EffectCommands')}
 
@@ -90,7 +91,7 @@ class Game:
         for b in [bank] + ([] if w < 0x4000 or w < getattr(self, '_end', 0) else list(banks)):
             if self.is_return_address(b, w):
                 f = self.function(b, w - 1)
-                if b == bank or f in WAITING or f in IGNORED:
+                if b == bank or f in WAITING + SHALLOW + IGNORED:
                     return f
         return None
 
@@ -107,23 +108,32 @@ class Game:
     def wait(self, limit=60 * 60 * 3):
         """Run until the game has been in the same place long enough that it
         must be waiting for a button. Returns that place."""
-        last, same, places = None, 0, set()
+        last, same, away, places, still = None, 0, 0, set(), 0
         for _ in range(limit):
             self.tick()
             if self.finished():
                 self.places = {'finished'}
                 return 'finished'
             now, where = self.state(), self.place()
+            still = still + 1 if now == last else 0
+            if still > 200 and where is None and '_TossCoin' in self.callers()[:4]:
+                # several coins in a row wait for a button in the same loop as the
+                # flipping coin, which takes less time than this
+                self.places = {'_TossCoin'}
+                return '_TossCoin'
             if now == last and where is not None:
                 same += 1
+                away = 0
                 places.add(where)
+            elif now == last and same and away < 3:
+                away += 1  # an interrupt
             else:
                 same, places = 0, set()
             last = now
-            if same >= 26:
+            if same >= self.settle:
                 # callers() can see leftovers on the stack, so keep them all
                 self.places = places
-                return min(places, key=WAITING.index)
+                return min(places, key=(WAITING + SHALLOW).index)
         self.places = {'stuck'}
         return 'stuck in %s' % (where or self.callers(),)
 
@@ -155,12 +165,23 @@ WAITING = ('WaitForButtonAorB', 'HandleMenuInput', 'HandleDuelMenuInput', 'Handl
            'WaitForWideTextBoxInput', 'WaitForPlayerToAdvanceText', 'HandleYesOrNoMenu',
            'PrintDuelMenuAndHandleInput', 'OpenAttackPage', 'DisplayCardPage', 'OpenCardPage',
            'DisplayCardDetailScreen', 'WaitForWideTextBoxInput', 'HandleDPadInput',
-           'YesOrNoMenuWithText_LeftAligned', 'DuelMenu_Attack', 'DisplayCardList',
+           'YesOrNoMenuWithText_LeftAligned', 'DisplayCardList',
            'DisplayPlayAreaScreen', '_DisplayPlayAreaScreen', 'HandleEnergyDiscardMenuInput',
            'YourOrOppPlayAreaScreen_HandleInput', 'OpenDuelCheckMenu', 'HandleCheckMenuInput',
            'OpenInPlayAreaScreen', 'AIPeekScreen', 'HandlePeekSelection', 'SelectPrizeCards', '_SelectPrizeCards',
            'HandleColorChangeScreen', 'OpenGlossaryScreen',
            'DisplayPlayAreaScreenToUsePkmnPower', 'OpenPlayAreaScreenForSelection', 'OpenPlayAreaScreenForViewing')
+# These wait by themselves, but also stay on the stack for all that they lead to
+SHALLOW = ('DuelMenu_Attack', 'EnergyTrans_TransferEffect', 'Curse_PlayerSelectEffect',
+           'DamageSwap_SelectAndSwapEffect', 'StrangeBehavior_SelectAndSwapEffect',
+           'Gigashock_PlayerSelectEffect', 'HandleDefendingPokemonAttackSelection',
+           'SelectingBenchPokemonMenu', 'CardListItemSelectionMenu')
+# what a waiting loop calls
+SMALL = {'DoFrame', 'IncrementPlayTimeCounter', 'WaitForVBlank', 'DrawCursor', 'HblankWriteByteToBGMap0',
+         'TimerHandler', 'VBlankHandler',
+         # the sprites that go on moving meanwhile. (the third is next to code that has no name)
+         'UpdateQueuedAnimations', 'HandleAllSpriteAnimations', 'DisableInt_LYCoincidence',
+         '_HandleAllSpriteAnimations'}
 IGNORED = ('AIMakeDecision', 'WaitForSongToFinish', '_TossCoin')
 
 
@@ -304,11 +325,11 @@ class Original(Game):
 
 
 def place(callers):
-    for n in callers:
+    for i, n in enumerate(callers):
         if n in IGNORED:
             return None
-        if n in WAITING:
-            return n
+        if n in WAITING or n in SHALLOW and set(callers[:i]) <= SMALL:
+            return 'DisplayCardPage' if n == 'OpenCardPage' else n  # which one is chance
     return None
 
 

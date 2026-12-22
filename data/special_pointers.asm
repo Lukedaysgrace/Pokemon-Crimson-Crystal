@@ -202,3 +202,10 @@ SpecialsPointers::
 	add_special CopycatUsePlayerPalette
 	add_special CopycatUseOwnPalette
 	add_special CardDuel
+	add_special CardGameScreen
+	add_special CardBoosters
+	add_special CardBooster
+	add_special ReceiveCard
+	add_special CardStarterDeck
+	add_special CardDeckMachine
+	add_special CheckCardCollection

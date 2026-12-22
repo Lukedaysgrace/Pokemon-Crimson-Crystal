@@ -28,6 +28,9 @@ SECTION "Duel Configurations", ROMX
 INCLUDE "engine/duel_configuration.asm"
 INCLUDE "engine/menus/duel_init.asm"
 INCLUDE "engine/menus/init_menu.asm"
+INCLUDE "engine/menus/give_booster_pack.asm"
+INCLUDE "engine/menus/pc_glossary.asm"
+INCLUDE "engine/menus/config.asm"
 INCLUDE "engine/menus/labels.asm"
 
 SECTION "Decks", ROMX
@@ -49,6 +52,15 @@ SECTION "Menus 4", ROMX
 INCLUDE "engine/copy_card_name.asm"
 INCLUDE "engine/menus/play_area.asm"
 INCLUDE "engine/menus/glossary.asm"
+
+SECTION "Collection", ROMX
+INCLUDE "engine/modes.asm"
+INCLUDE "engine/starter_deck.asm"
+INCLUDE "engine/promotional_card.asm"
+INCLUDE "engine/menus/booster_pack.asm"
+INCLUDE "engine/input_name.asm"
+INCLUDE "engine/auto_deck_machines.asm"
+INCLUDE "engine/booster_packs.asm"
 
 ; graphics
 SECTION "Color", ROMX

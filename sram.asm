@@ -406,7 +406,17 @@ s5_b2f9:: db ; b2f9
 s5_b2fa:: db ; b2fa
 s5_b2fb:: db ; b2fb
 
-	ds $b49
+	ds $504
+
+; The card game (tcg/) has the use of this bank: up to here as scratch space,
+; which nothing that still runs above minds, and from here on to keep the cards.
+; This is the live copy. What counts is in "Card game saves".
+sCardBlock:: ; b800
+	ds CARD_BLOCK_SIZE
+sCardBlockEnd:: ; bc00
+	assert sCardBlock == TCG_sCardBlock
+
+	ds $245 ; the decks at a deck machine (sAutoDecks in tcg/src/sram.asm)
 
 s5_be45:: db ; be45
 s5_be46:: db ; be46
@@ -420,3 +430,8 @@ sBackupItemIndexChecksum:: dw
 sBackupItemIndexMagic:: dw
 ; Parallel high bytes keep all existing PokeDB record addresses stable.
 sPokeDBItemHigh:: ds 2 * MONDB_ENTRIES
+
+SECTION "Card game saves", SRAM, BANK[2]
+; engine/tcg/save.asm: magic number, version, checksum, and the card block
+sCardSave::       ds 5 + CARD_BLOCK_SIZE
+sBackupCardSave:: ds 5 + CARD_BLOCK_SIZE

@@ -18,26 +18,11 @@
 
 TCG_STACK_TOP EQU $e000
 
-_CardDuel::
-; For the CardDuel special, with the screen faded out.
-; [wScriptVar] = the opponent, a TCG_*_DECK (constants/tcg_constants.asm).
-; Returns [wScriptVar] = TRUE if the player won, or FALSE.
-	ld a, [wScriptVar]
-	ld b, a
-	ld c, TCG_MODE_DUEL
-	call RunTCG
-	and a ; 0 is a win over there
-	ld a, TRUE
-	jr z, .got_result
-	xor a
-.got_result
-	ld [wScriptVar], a
-	ret
-
 TCG_PARAMETERS_SIZE EQU TCG_wTCGParametersEnd - TCG_wTCGParameters
 
 RunTCG:
-; Run the card game in mode c (TCG_MODE_*) with opponent b.
+; Run the card game in mode c (TCG_MODE_*) with opponent b, and up to
+; TCG_MAX_REWARDS bytes at de, ended with -1, for the modes that want some.
 ; The screen has to be faded out already. Returns TCG's answer in a.
 	ldh a, [rSVBK]
 	push af
@@ -271,8 +256,9 @@ ClearVRAMForSwap:
 	jp ByteFill
 
 BuildTCGParameters:
-; Write TCG_PARAMETERS_SIZE bytes to hl for mode c and opponent b, in the order
-; of wTCGParameters in tcg/src/wram.asm.
+; Write TCG_PARAMETERS_SIZE bytes to hl for mode c, opponent b and rewards de, in
+; the order of wTCGParameters in tcg/src/wram.asm.
+	push de
 	ld a, c
 	ld [hli], a ; wTCGMode
 	ld a, b
@@ -280,7 +266,9 @@ BuildTCGParameters:
 	xor a
 	ld [hli], a ; wTCGPrizes: what the opponent usually plays for
 	ld [hli], a ; wTCGMatchStartTheme: the usual one
-	ld a, TCG_TEST_DECK
+	push hl
+	call GetCardDuelDeck
+	pop hl
 	ld [hli], a ; wTCGPlayerDeck
 	ld a, 1
 	ld [hli], a ; wTCGTextSpeed
@@ -315,6 +303,16 @@ BuildTCGParameters:
 	ld [hli], a
 	dec b
 	jr nz, .fill
+
+	; wTCGRewards
+	pop de
+	ld b, TCG_MAX_REWARDS
+.rewards
+	ld a, [de]
+	ld [hli], a
+	inc de
+	dec b
+	jr nz, .rewards
 	ret
 
 .ToASCII:

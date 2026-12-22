@@ -9,7 +9,7 @@
 INCLUDE "constants/hardware.inc"
 INCLUDE "../bin/entry.asm"
 
-DEF PARAMETERS_SIZE EQU 22
+DEF PARAMETERS_SIZE EQU 26
 
 SECTION "rst10", ROM0[$10]
 	ldh [$ff9d], a

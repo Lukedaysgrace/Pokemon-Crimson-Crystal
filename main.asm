@@ -1118,3 +1118,6 @@ INCLUDE "data/follower/colors.asm"
 SECTION "Card Game Swap", ROMX
 
 INCLUDE "engine/tcg/swap.asm"
+INCLUDE "engine/tcg/specials.asm"
+INCLUDE "engine/tcg/save.asm"
+INCLUDE "engine/tcg/duel_case.asm"

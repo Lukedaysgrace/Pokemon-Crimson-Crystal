@@ -39,45 +39,64 @@ CherrygrovePokecenter1FTeacherScript:
 	closetext
 	end
 
-; Temporary, for trying the card game (docs/tcg-port-progress.md). The player has
-; a fixed deck: Charmander and Friends.
+; Temporary, for trying the card game (docs/tcg-port-progress.md)
 CherrygrovePokecenter1FCardDuelTestScript:
 	faceplayer
 	opentext
+	special CheckCardCollection
+	iftrue .GotDeck
+	writetext CherrygrovePokecenter1FCardDuelTestStarterText
+	loadmenu .StarterMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 0, .No
+	ifequal 4, .No
+	addval -1 ; TCG_STARTER_*
+	special CardStarterDeck
+	verbosegiveitem DUEL_CASE
+	writetext CherrygrovePokecenter1FCardDuelTestCaseText
+	buttonsound
+.GotDeck:
 	writetext CherrygrovePokecenter1FCardDuelTestText
 	loadmenu .MenuHeader
 	verticalmenu
 	closewindow
-	ifequal 1, .Aaron
-	ifequal 2, .Matthew
-	ifequal 3, .Gene
-	ifequal 4, .Ronald
+	ifequal 1, .Sam
+	ifequal 2, .Aaron
+	ifequal 3, .Matthew
+	ifequal 4, .Gene
+	ifequal 5, .Ronald
+.No:
 	writetext CherrygrovePokecenter1FCardDuelTestNoText
 	waitbutton
 	closetext
 	end
 
-.Aaron:
-	setval TCG_LIGHTNING_AND_FIRE_DECK
-	sjump .Duel
-
-.Matthew:
-	setval TCG_HARD_POKEMON_DECK
-	sjump .Duel
-
-.Gene:
-	setval TCG_ROCK_CRUSHER_DECK
-	sjump .Duel
-
-.Ronald:
-	setval TCG_IM_RONALD_DECK
-.Duel:
+card_duel_test: MACRO
+	setval \1
 	special CardDuel
 	iffalse .Lost
 	writetext CherrygrovePokecenter1FCardDuelTestWonText
-	waitbutton
+	buttonsound
+	setval \1
+	special CardBoosters
 	closetext
 	end
+ENDM
+
+.Sam:
+	setval TCG_SAMS_PRACTICE_DECK ; a guided duel, with decks of its own
+	special CardDuel
+	closetext
+	end
+.Aaron:
+	card_duel_test TCG_LIGHTNING_AND_FIRE_DECK
+.Matthew:
+	card_duel_test TCG_HARD_POKEMON_DECK
+.Gene:
+	card_duel_test TCG_ROCK_CRUSHER_DECK
+.Ronald:
+	card_duel_test TCG_IM_RONALD_DECK
 
 .Lost:
 	writetext CherrygrovePokecenter1FCardDuelTestLostText
@@ -85,25 +104,51 @@ CherrygrovePokecenter1FCardDuelTestScript:
 	closetext
 	end
 
+.StarterMenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 13, 11
+	dw .StarterMenuData
+	db 1
+
+.StarterMenuData:
+	db STATICMENU_CURSOR
+	db 4
+	db "CHARMANDER@"
+	db "SQUIRTLE@"
+	db "BULBASAUR@"
+	db "CANCEL@"
+
 .MenuHeader:
 	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 11, 11
+	menu_coords 0, 0, 11, 11
 	dw .MenuData
 	db 1
 
 .MenuData:
 	db STATICMENU_CURSOR
-	db 4
+	db 5
+	db "PRACTICE@"
 	db "AARON@"
 	db "MATTHEW@"
 	db "GENE@"
 	db "RONALD@"
 
-CherrygrovePokecenter1FCardDuelTestText:
+CherrygrovePokecenter1FCardDuelTestStarterText:
 	text "I'm testing the"
 	line "card game."
 
-	para "Who do you want"
+	para "Which starter deck"
+	line "would you like?"
+	done
+
+CherrygrovePokecenter1FCardDuelTestCaseText:
+	text "Your decks and"
+	line "your card album"
+	cont "are in there."
+	done
+
+CherrygrovePokecenter1FCardDuelTestText:
+	text "Who do you want"
 	line "to duel?"
 	done
 
@@ -113,6 +158,7 @@ CherrygrovePokecenter1FCardDuelTestNoText:
 
 CherrygrovePokecenter1FCardDuelTestWonText:
 	text "You won the duel!"
+	line "Here, some cards."
 	done
 
 CherrygrovePokecenter1FCardDuelTestLostText:
