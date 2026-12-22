@@ -54,11 +54,11 @@ BlackthornSuperNerdScript:
 	closetext
 	end
 
-BlackthornCityBillGSBallCallScript:
+BlackthornCityBillStatRelayCallScript:
 	checkevent EVENT_BEAT_CLAIR
 	iffalse .Done
 	readmem wSpecialPhoneCallID
-	ifnotequal SPECIALCALL_BILL_GS_BALL, .Done
+	ifnotequal SPECIALCALL_BILL_STAT_RELAY, .Done
 	farsjump Script_SpecialBillCall
 .Done:
 	end
@@ -333,8 +333,8 @@ BlackthornCity_MapEvents:
 	warp_event 21,  1, DRAGONS_DEN_1F, 1
 
 	db 2 ; coord events
-	coord_event 18, 11, -1, BlackthornCityBillGSBallCallScript
-	coord_event 18, 12, -1, BlackthornCityBillGSBallCallScript
+	coord_event 18, 11, -1, BlackthornCityBillStatRelayCallScript
+	coord_event 18, 12, -1, BlackthornCityBillStatRelayCallScript
 
 	db 7 ; bg events
 	bg_event 34, 24, BGEVENT_READ, BlackthornCitySign

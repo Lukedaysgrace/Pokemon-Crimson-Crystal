@@ -81,7 +81,7 @@ Route25MistyDate1Script:
 	clearevent EVENT_TRAINERS_IN_CERULEAN_GYM
 	setscene SCENE_ROUTE25_NOTHING
 	special RestartMapMusic
-	end
+	sjump Route25BillGSBallCallScript
 
 Route25MistyDate2Script:
 	showemote EMOTE_HEART, ROUTE25_MISTY, 15
@@ -107,6 +107,16 @@ Route25MistyDate2Script:
 	clearevent EVENT_TRAINERS_IN_CERULEAN_GYM
 	setscene SCENE_ROUTE25_NOTHING
 	special RestartMapMusic
+	sjump Route25BillGSBallCallScript
+
+Route25BillGSBallCallScript:
+; Bill rings about the GS BALL as soon as MISTY has stormed off.
+	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
+	iftrue .Done
+	pause 30
+	specialphonecall SPECIALCALL_BILL_GS_BALL
+	farsjump Script_SpecialBillCall
+.Done:
 	end
 
 Route25MewAppearsScript:

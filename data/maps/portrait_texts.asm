@@ -721,6 +721,8 @@ PortraitTexts:
 	db 0
 	dba EcruteakPokecenter1FPokefanMTextMobile
 	db 0
+	dba EcruteakPokecenter1F_BillAlreadyMetText
+	db PORTRAIT_BILL
 	dba EcruteakPokecenter1F_BillText1
 	db PORTRAIT_BILL
 	dba EcruteakPokecenter1F_BillText2
@@ -938,6 +940,16 @@ PortraitTexts:
 	db PORTRAIT_BILL
 	dba GoldenrodPokecenter1FAskGiveAwayAnEonMailText
 	db 0
+	dba GoldenrodPokecenter1FBillGivesNumberText
+	db PORTRAIT_BILL
+	dba GoldenrodPokecenter1FBillGoodbyeText
+	db PORTRAIT_BILL
+	dba GoldenrodPokecenter1FBillHasNumberText
+	db PORTRAIT_BILL
+	dba GoldenrodPokecenter1FBillIntroText
+	db PORTRAIT_BILL
+	dba GoldenrodPokecenter1FBillPhoneFullText
+	db PORTRAIT_BILL
 	dba GoldenrodPokecenter1FFeebasSalesmanNoMoneyText
 	db 0
 	dba GoldenrodPokecenter1FFeebasSalesmanNoRoomText
@@ -970,9 +982,17 @@ PortraitTexts:
 	db 0
 	dba GoldenrodPokecenter1FPokefanFTooBadText
 	db 0
+	dba GoldenrodPokecenter1FRecordedBillsNumberText
+	db 0
+	dba GoldenrodPokecenter1FRelayAttendantMaintenanceText
+	db 0
 	dba GoldenrodPokecenter1FRelayAttendantText
 	db 0
+	dba GoldenrodPokecenter1FRelayTerminal.MaintenanceText
+	db 0
 	dba GoldenrodPokecenter1FRelayTerminal.UseRelayText
+	db 0
+	dba GoldenrodPokecenter1FRelayVisitorMaintenanceText
 	db 0
 	dba GoldenrodPokecenter1FRelayVisitorText
 	db 0

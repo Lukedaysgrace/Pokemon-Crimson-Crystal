@@ -37,11 +37,17 @@ EcruteakPokecenter1F_MapScripts:
 	turnobject ECRUTEAKPOKECENTER1F_BILL, DOWN
 	pause 10
 	opentext
+	; Still SCENE_DEFAULT if the player hasn't met Bill in Goldenrod.
+	checkmapscene GOLDENROD_POKECENTER_1F
+	iftrue .AlreadyMet
 	writetext EcruteakPokecenter1F_BillText1
 	buttonsound
-	sjump .PointlessJump
+	sjump .TimeCapsule
 
-.PointlessJump:
+.AlreadyMet:
+	writetext EcruteakPokecenter1F_BillAlreadyMetText
+	buttonsound
+.TimeCapsule:
 	writetext EcruteakPokecenter1F_BillText2
 	waitbutton
 	closetext
@@ -107,6 +113,21 @@ EcruteakPokecenter1F_BillText1:
 	para "Hmm, <PLAYER>, huh?"
 	line "You've come at the"
 	cont "right time."
+	done
+
+EcruteakPokecenter1F_BillAlreadyMetText:
+	text "Hey, <PLAYER>!"
+	line "Good to see you"
+	cont "again!"
+
+	para "Sorry I had to run"
+	line "off on you back in"
+	cont "GOLDENROD. This is"
+	cont "the work I had to"
+	cont "get to."
+
+	para "You've come at the"
+	line "right time!"
 	done
 
 EcruteakPokecenter1F_BillText2:
