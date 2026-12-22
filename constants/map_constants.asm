@@ -526,3 +526,30 @@ ENDM
 	map_const ROUTE_30_BERRY_HOUSE,                         4,  4 ;  9
 	map_const MR_POKEMONS_HOUSE,                            4,  4 ; 10
 	map_const ROUTE_31_VIOLET_GATE,                         5,  4 ; 11
+
+	newgroup                                                      ; 27
+
+	map_const TCG_MASON_LABORATORY,                     7,  8 ;  1
+	map_const TCG_DECK_MACHINE_ROOM,                    6,  8 ;  2
+	map_const TCG_ROCK_CLUB_ENTRANCE,                   5,  5 ;  3
+	map_const TCG_ROCK_CLUB,                            7,  8 ;  4
+	map_const TCG_GRASS_CLUB_ENTRANCE,                  5,  5 ;  5
+	map_const TCG_GRASS_CLUB,                           7,  8 ;  6
+	map_const TCG_LIGHTNING_CLUB_ENTRANCE,              5,  5 ;  7
+	map_const TCG_LIGHTNING_CLUB,                       7,  8 ;  8
+	map_const TCG_PSYCHIC_CLUB_ENTRANCE,                5,  5 ;  9
+	map_const TCG_PSYCHIC_CLUB,                         7,  7 ; 10
+	map_const TCG_WATER_CLUB_ENTRANCE,                  5,  5 ; 11
+	map_const TCG_WATER_CLUB,                           7,  8 ; 12
+	map_const TCG_FIGHTING_CLUB_ENTRANCE,               5,  5 ; 13
+	map_const TCG_FIGHTING_CLUB,                        6,  5 ; 14
+	map_const TCG_SCIENCE_CLUB_ENTRANCE,                5,  5 ; 15
+	map_const TCG_SCIENCE_CLUB,                         7,  8 ; 16
+	map_const TCG_FIRE_CLUB_ENTRANCE,                   5,  5 ; 17
+	map_const TCG_FIRE_CLUB,                            7,  8 ; 18
+	map_const TCG_CHALLENGE_HALL,                       8,  8 ; 19
+	map_const TCG_POKEMON_DOME_ENTRANCE,                8,  5 ; 20
+	map_const TCG_POKEMON_DOME,                         8,  8 ; 21
+	map_const TCG_HALL_OF_HONOR,                        6,  7 ; 22
+
+NUM_CARD_CLUB_MAPS EQU MAP_TCG_HALL_OF_HONOR

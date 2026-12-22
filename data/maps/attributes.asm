@@ -741,3 +741,25 @@ ENDM
 	map_attributes Route30BerryHouse, ROUTE_30_BERRY_HOUSE, $00, 0
 	map_attributes MrPokemonsHouse, MR_POKEMONS_HOUSE, $00, 0
 	map_attributes Route31VioletGate, ROUTE_31_VIOLET_GATE, $00, 0
+	map_attributes TcgMasonLaboratory, TCG_MASON_LABORATORY, $00, 0
+	map_attributes TcgDeckMachineRoom, TCG_DECK_MACHINE_ROOM, $00, 0
+	map_attributes TcgRockClubEntrance, TCG_ROCK_CLUB_ENTRANCE, $00, 0
+	map_attributes TcgRockClub, TCG_ROCK_CLUB, $00, 0
+	map_attributes TcgGrassClubEntrance, TCG_GRASS_CLUB_ENTRANCE, $00, 0
+	map_attributes TcgGrassClub, TCG_GRASS_CLUB, $00, 0
+	map_attributes TcgLightningClubEntrance, TCG_LIGHTNING_CLUB_ENTRANCE, $00, 0
+	map_attributes TcgLightningClub, TCG_LIGHTNING_CLUB, $00, 0
+	map_attributes TcgPsychicClubEntrance, TCG_PSYCHIC_CLUB_ENTRANCE, $00, 0
+	map_attributes TcgPsychicClub, TCG_PSYCHIC_CLUB, $00, 0
+	map_attributes TcgWaterClubEntrance, TCG_WATER_CLUB_ENTRANCE, $00, 0
+	map_attributes TcgWaterClub, TCG_WATER_CLUB, $00, 0
+	map_attributes TcgFightingClubEntrance, TCG_FIGHTING_CLUB_ENTRANCE, $00, 0
+	map_attributes TcgFightingClub, TCG_FIGHTING_CLUB, $00, 0
+	map_attributes TcgScienceClubEntrance, TCG_SCIENCE_CLUB_ENTRANCE, $00, 0
+	map_attributes TcgScienceClub, TCG_SCIENCE_CLUB, $00, 0
+	map_attributes TcgFireClubEntrance, TCG_FIRE_CLUB_ENTRANCE, $00, 0
+	map_attributes TcgFireClub, TCG_FIRE_CLUB, $00, 0
+	map_attributes TcgChallengeHall, TCG_CHALLENGE_HALL, $00, 0
+	map_attributes TcgPokemonDomeEntrance, TCG_POKEMON_DOME_ENTRANCE, $00, 0
+	map_attributes TcgPokemonDome, TCG_POKEMON_DOME, $00, 0
+	map_attributes TcgHallOfHonor, TCG_HALL_OF_HONOR, $00, 0

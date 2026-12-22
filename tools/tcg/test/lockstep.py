@@ -186,10 +186,9 @@ IGNORED = ('AIMakeDecision', 'WaitForSongToFinish', '_TossCoin')
 
 
 class Port(Game):
-    BANKS = range(0xc0, 0xca)
-
     def __init__(self, rom, sym, args, deck):
         super().__init__(rom, sym)
+        self.BANKS = range(0xc0, sym['TCGModes'][0] + 1)  # the code banks; that one is the last
         self.common_end = max(a for a, n in self.by_bank[0xc0] if a < 0x5c00)
         p = [0, args.deck, args.prizes, args.theme, args.player, 0, 0, *args.rng] + NAME
         for i, b in enumerate(p):
@@ -326,7 +325,7 @@ class Original(Game):
 
 def place(callers):
     for i, n in enumerate(callers):
-        if n in IGNORED:
+        if n in IGNORED and 'PrintDuelMenuAndHandleInput' not in callers[i:i + 2]:
             return None
         if n in WAITING or n in SHALLOW and set(callers[:i]) <= SMALL:
             return 'DisplayCardPage' if n == 'OpenCardPage' else n  # which one is chance

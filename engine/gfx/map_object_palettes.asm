@@ -26,7 +26,7 @@ LoadHotelKitchenObjectPalette:
 ; (PAL_NPC_ROCK) get skin and gray uniforms, which no stock slot has together.
 	ld a, [wMapGroup]
 	cp GROUP_CELADON_HOTEL_KITCHEN
-	ret nz
+	jr nz, LoadCardClubObjectPalette
 	ld a, [wMapNumber]
 	cp MAP_CELADON_HOTEL_KITCHEN
 	ret nz
@@ -35,6 +35,20 @@ LoadHotelKitchenObjectPalette:
 	ld bc, 1 palettes
 	ld a, BANK(wOBPals1)
 	jp FarCopyWRAM
+
+LoadCardClubObjectPalette:
+; Nor have the card clubs: TCG's characters in white (PAL_NPC_ROCK) get skin.
+	ld a, [wMapGroup]
+	cp GROUP_TCG_ROCK_CLUB
+	ret nz
+	ld hl, CardClubWhitePalette
+	ld de, wOBPals1 palette PAL_OW_ROCK
+	ld bc, 1 palettes
+	ld a, BANK(wOBPals1)
+	jp FarCopyWRAM
+
+CardClubWhitePalette:
+	RGB 31,31,31, 31,19,10, 27,27,29, 00,00,00
 
 HotelKitchenChefPalette:
 	RGB 31,31,31, 31,19,10, 21,21,21, 00,00,00

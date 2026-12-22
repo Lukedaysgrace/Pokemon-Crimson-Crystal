@@ -145,3 +145,119 @@ TCG_NUM_DECKS EQU 4
 	const TCG_RESHUFFLE_DECK
 	const TCG_IMAKUNI_DECK
 NUM_TCG_OPPONENTS EQU const_value
+
+; CheckCardDeck results
+	const_def
+	const CARD_DECK_OK
+	const CARD_DECK_NO_CARDS ; no collection yet
+	const CARD_DECK_NONE     ; no 60-card deck chosen
+
+; What the player has done, at TCG_sCrimsonProgress (engine/tcg/progress.asm)
+CARD_PROGRESS_WINS     EQU 0  ; one bit for each TCG_*_DECK beaten
+CARD_PROGRESS_EVENTS   EQU 8  ; one bit for each CARD_EVENT_*
+CARD_PROGRESS_COUNTERS EQU 16 ; one byte for each CARD_COUNTER_*
+CARD_PROGRESS_CUP      EQU 24 ; the decks met in this Challenge Cup
+CARD_CUP_ROUNDS        EQU 3
+
+	const_def
+	const CARD_EVENT_MET_RONALD
+	const CARD_EVENT_LEGENDARY_CARDS ; been through the Hall of Honor
+	const CARD_EVENT_MET_GRAND_MASTERS
+	const CARD_EVENT_MASON_PACKS_1 ; Dr. Mason's packs for 2, 5 and 8 medals
+	const CARD_EVENT_MASON_PACKS_2
+	const CARD_EVENT_MASON_PACKS_3
+	const CARD_EVENT_TRADED_CLEFABLE ; Mr. Ishihara
+	const CARD_EVENT_TRADED_DITTO
+	const CARD_EVENT_TRADED_CHANSEY
+	const CARD_EVENT_TRADED_ODDISH ; Grass Club
+	const CARD_EVENT_TRADED_CLEFAIRY
+	const CARD_EVENT_TRADED_CHARIZARD
+	const CARD_EVENT_TRADED_ELECTABUZZ ; Lightning Club
+	const CARD_EVENT_TRADED_LAPRAS ; Water Club
+	const CARD_EVENT_GAVE_ENERGY ; Fire Club
+	const CARD_EVENT_GOT_PIKACHU ; Fighting Club
+	const CARD_EVENT_GOT_MEWTWO ; Psychic Club
+NUM_CARD_EVENTS EQU const_value
+	assert NUM_CARD_EVENTS <= 8 * (CARD_PROGRESS_COUNTERS - CARD_PROGRESS_EVENTS)
+
+	const_def
+	const CARD_COUNTER_CUPS    ; Challenge Cups won
+	const CARD_COUNTER_IMAKUNI ; duels won against him
+	const CARD_COUNTER_GIFTS   ; cards given to the collector in the Fighting Club
+
+; CheckCardToTrade results
+	const_def
+	const CARD_TO_TRADE_NONE
+	const CARD_TO_TRADE_LOOSE
+	const CARD_TO_TRADE_IN_DECK ; only in a deck
+
+; PickClubVisitor results
+	const_def
+	const CLUB_VISITOR_NONE
+	const CLUB_VISITOR_RONALD
+	const CLUB_VISITOR_IMAKUNI
+
+; the cards that scripts name (tcg/src/constants/card_constants.asm has them all;
+; tools/tcg/test/collection_checks.py makes sure that these agree)
+TCG_CARD_GRASS_ENERGY              EQU 1
+TCG_CARD_DOUBLE_COLORLESS_ENERGY   EQU 7
+TCG_CARD_VENUSAUR_LV64             EQU 10
+TCG_CARD_ODDISH                    EQU 28
+TCG_CARD_VILEPLUME                 EQU 30
+TCG_CARD_PARASECT                  EQU 32
+TCG_CARD_WEEZING                   EQU 43
+TCG_CARD_CHARIZARD                 EQU 50
+TCG_CARD_ARCANINE_LV34             EQU 55
+TCG_CARD_RAPIDASH                  EQU 58
+TCG_CARD_MOLTRES_LV37              EQU 64
+TCG_CARD_BLASTOISE                 EQU 67
+TCG_CARD_LAPRAS                    EQU 89
+TCG_CARD_OMASTAR                   EQU 93
+TCG_CARD_ARTICUNO_LV37             EQU 95
+TCG_CARD_PIKACHU_LV16              EQU 98
+TCG_CARD_PIKACHU_ALT_LV16          EQU 99
+TCG_CARD_FLYING_PIKACHU            EQU 100
+TCG_CARD_SURFING_PIKACHU_LV13      EQU 101
+TCG_CARD_SURFING_PIKACHU_ALT_LV13  EQU 102
+TCG_CARD_ELECTABUZZ_LV20           EQU 112
+TCG_CARD_ELECTABUZZ_LV35           EQU 113
+TCG_CARD_ZAPDOS_LV68               EQU 118
+TCG_CARD_GRAVELER                  EQU 129
+TCG_CARD_SLOWPOKE_LV9              EQU 145
+TCG_CARD_MEWTWO_LV60               EQU 158
+TCG_CARD_MEWTWO_ALT_LV60           EQU 159
+TCG_CARD_MEW_LV8                   EQU 160
+TCG_CARD_MEW_LV15                  EQU 161
+TCG_CARD_CLEFAIRY                  EQU 171
+TCG_CARD_CLEFABLE                  EQU 172
+TCG_CARD_JIGGLYPUFF_LV12           EQU 173
+TCG_CARD_CHANSEY                   EQU 184
+TCG_CARD_DITTO                     EQU 187
+TCG_CARD_DRAGONITE_LV41            EQU 193
+TCG_CARD_IMAKUNI                   EQU 200
+TCG_CARD_SUPER_ENERGY_RETRIEVAL    EQU 206
+
+NUM_CARD_MEDALS EQU 8
+
+; Where the way out of each club leads: a map and one of its warps. Until the towns
+; have doors for them, that is the Cherrygrove Pokemon Center.
+card_club_town: MACRO
+GROUP_TCG_\1_TOWN EQU GROUP_\2
+MAP_TCG_\1_TOWN EQU MAP_\2
+TCG_\1_DOOR EQU \3
+ENDM
+	card_club_town MASON_LABORATORY, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town ROCK_CLUB, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town GRASS_CLUB, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town LIGHTNING_CLUB, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town PSYCHIC_CLUB, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town WATER_CLUB, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town FIGHTING_CLUB, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town SCIENCE_CLUB, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town FIRE_CLUB, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town CHALLENGE_HALL, CHERRYGROVE_POKECENTER_1F, 1
+	card_club_town POKEMON_DOME, CHERRYGROVE_POKECENTER_1F, 1
+
+; the object in TCG_CHALLENGE_HALL that can look like any club member
+CUP_OPPONENT_OBJECT EQU 6
+CUP_NAME_LENGTH     EQU 10

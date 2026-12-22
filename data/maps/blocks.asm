@@ -1162,3 +1162,72 @@ CeladonHotelPenthouse_Blocks:
 
 CeladonHotelKitchen_Blocks:
 	INCBIN "maps/CeladonHotelKitchen.ablk"
+
+
+SECTION "Card Club Blocks", ROMX
+
+TcgMasonLaboratory_Blocks:
+	INCBIN "maps/TcgMasonLaboratory.ablk"
+
+TcgDeckMachineRoom_Blocks:
+	INCBIN "maps/TcgDeckMachineRoom.ablk"
+
+TcgRockClubEntrance_Blocks:
+	INCBIN "maps/TcgRockClubEntrance.ablk"
+
+TcgRockClub_Blocks:
+	INCBIN "maps/TcgRockClub.ablk"
+
+TcgGrassClubEntrance_Blocks:
+	INCBIN "maps/TcgGrassClubEntrance.ablk"
+
+TcgGrassClub_Blocks:
+	INCBIN "maps/TcgGrassClub.ablk"
+
+TcgLightningClubEntrance_Blocks:
+	INCBIN "maps/TcgLightningClubEntrance.ablk"
+
+TcgLightningClub_Blocks:
+	INCBIN "maps/TcgLightningClub.ablk"
+
+TcgPsychicClubEntrance_Blocks:
+	INCBIN "maps/TcgPsychicClubEntrance.ablk"
+
+TcgPsychicClub_Blocks:
+	INCBIN "maps/TcgPsychicClub.ablk"
+
+TcgWaterClubEntrance_Blocks:
+	INCBIN "maps/TcgWaterClubEntrance.ablk"
+
+TcgWaterClub_Blocks:
+	INCBIN "maps/TcgWaterClub.ablk"
+
+TcgFightingClubEntrance_Blocks:
+	INCBIN "maps/TcgFightingClubEntrance.ablk"
+
+TcgFightingClub_Blocks:
+	INCBIN "maps/TcgFightingClub.ablk"
+
+TcgScienceClubEntrance_Blocks:
+	INCBIN "maps/TcgScienceClubEntrance.ablk"
+
+TcgScienceClub_Blocks:
+	INCBIN "maps/TcgScienceClub.ablk"
+
+TcgFireClubEntrance_Blocks:
+	INCBIN "maps/TcgFireClubEntrance.ablk"
+
+TcgFireClub_Blocks:
+	INCBIN "maps/TcgFireClub.ablk"
+
+TcgChallengeHall_Blocks:
+	INCBIN "maps/TcgChallengeHall.ablk"
+
+TcgPokemonDomeEntrance_Blocks:
+	INCBIN "maps/TcgPokemonDomeEntrance.ablk"
+
+TcgPokemonDome_Blocks:
+	INCBIN "maps/TcgPokemonDome.ablk"
+
+TcgHallOfHonor_Blocks:
+	INCBIN "maps/TcgHallOfHonor.ablk"

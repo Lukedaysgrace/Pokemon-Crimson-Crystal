@@ -372,3 +372,5 @@ SECTION "Celadon Hotel Kitchen Sprites", ROMX
 ; Waitress: Polished Crystal.
 HotelChefSpriteGFX::     INCBIN "gfx/sprites/hotel_chef.2bpp"
 HotelWaitressSpriteGFX:: INCBIN "gfx/sprites/hotel_waitress.2bpp"
+
+INCLUDE "data/tcg/character_gfx.asm"

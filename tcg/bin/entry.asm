@@ -26,6 +26,7 @@ DEF TCG_sCardBlock EQU $b800
 DEF TCG_sCardBlockEnd EQU $bc00
 DEF TCG_sCrimsonProgress EQU $ba59
 DEF TCG_sCollectionStarted EQU $ba58
+DEF TCG_sCardCollection EQU $b800
 DEF TCG_sReceivedLegendaryCards EQU $ba54
 DEF TCG_sCurrentlySelectedDeck EQU $ba50
 DEF TCG_sDeck1Cards EQU $b918

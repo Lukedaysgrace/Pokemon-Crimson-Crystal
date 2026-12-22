@@ -183,3 +183,11 @@ To build **pokecrystal.gbc**:
 ```bash
 make
 ```
+
+The card game in **tcg/** is already built, and `make` just includes it. Only to change it, get [**rgbds 1.0.0**](https://github.com/gbdev/rgbds/releases/tag/v1.0.0) in a folder of its own, beside the old version that the rest needs, and run this before `make`:
+
+```bash
+make tcg TCG_RGBDS=/path/to/rgbds-1.0.0/
+```
+
+See [docs/tcg-port.md](docs/tcg-port.md).

@@ -12,8 +12,11 @@ CardDuel::
 	ld de, NoCardRewards
 	call RunTCG
 	and a ; 0 is a win over there
+	jr nz, .lost
+	call RecordCardWin
 	ld a, TRUE
-	jr z, .got_result
+	jr .got_result
+.lost
 	xor a
 .got_result
 	ld [wScriptVar], a

@@ -374,6 +374,20 @@ TilesetVermilionGymAnim:
 TilesetSaffronGymAnim:
 TilesetFuchsiaGymAnim:
 TilesetHotelAnim:
+TilesetTcgMasonLaboratoryAnim:
+TilesetTcgEntranceAnim:
+TilesetTcgRockClubAnim:
+TilesetTcgGrassClubAnim:
+TilesetTcgLightningClubAnim:
+TilesetTcgPsychicClubAnim:
+TilesetTcgWaterClubAnim:
+TilesetTcgFightingClubAnim:
+TilesetTcgScienceClubAnim:
+TilesetTcgFireClubAnim:
+TilesetTcgChallengeHallAnim:
+TilesetTcgPokemonDomeEntranceAnim:
+TilesetTcgPokemonDomeAnim:
+TilesetTcgHallOfHonorAnim:
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation

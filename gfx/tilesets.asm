@@ -657,6 +657,7 @@ INCLUDE "data/tilesets/seafoam.asm"
 INCLUDE "data/tilesets/volcano_gym.asm"
 INCLUDE "data/tilesets/themed_gyms.asm"
 INCLUDE "data/tilesets/hotel.asm"
+INCLUDE "data/tilesets/tcg_clubs.asm"
 
 ; Battle Tower Outside used to share johto_modern's graphics. It keeps its own
 ; copy now so johto_modern's spare tiles can hold the Magnet Train station.

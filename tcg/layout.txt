@@ -16,7 +16,7 @@ export
 	wTCGMode, wTCGOpponentDeckID, wTCGPrizes, wTCGMatchStartTheme
 	wTCGPlayerDeck, wTCGTextSpeed, wTCGAnimationsDisabled, wTCGSeed
 	wTCGPlayerName, wTCGRewards, sCardBlock, sCardBlockEnd, sCrimsonProgress
-	sCollectionStarted, sReceivedLegendaryCards, sCurrentlySelectedDeck
+	sCollectionStarted, sCardCollection, sReceivedLegendaryCards, sCurrentlySelectedDeck
 	sDeck1Cards, sDeck2Cards
 
 # TCG's home bank: in every code bank, at the same address

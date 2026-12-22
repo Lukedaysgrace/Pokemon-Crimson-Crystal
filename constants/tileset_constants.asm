@@ -61,6 +61,20 @@
 	const TILESET_CELADON_GYM
 	const TILESET_FUCHSIA_GYM
 	const TILESET_HOTEL               ; Celadon Hotel (tools/celadon_hotel/build.py)
+	const TILESET_TCG_MASON_LABORATORY ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_ENTRANCE        ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_ROCK_CLUB       ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_GRASS_CLUB      ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_LIGHTNING_CLUB  ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_PSYCHIC_CLUB    ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_WATER_CLUB      ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_FIGHTING_CLUB   ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_SCIENCE_CLUB    ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_FIRE_CLUB       ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_CHALLENGE_HALL  ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_POKEMON_DOME_ENTRANCE ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_POKEMON_DOME    ; card clubs (tools/tcg/clubs.py)
+	const TILESET_TCG_HALL_OF_HONOR   ; card clubs (tools/tcg/clubs.py)
 FIRST_THEMED_GYM_TILESET EQU TILESET_VIOLET_GYM
 LAST_THEMED_GYM_TILESET EQU TILESET_FUCHSIA_GYM
 INCLUDE "data/tilesets/themed_gym_blocks.inc" ; block ids for map scripts
