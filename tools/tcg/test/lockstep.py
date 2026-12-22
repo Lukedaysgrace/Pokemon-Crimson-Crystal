@@ -142,7 +142,10 @@ class Game:
         bank, address = self.sym['HandleDuelSetup']
 
         def hook(_):
-            self.pb.memory[self.sym['wPlayerDuelistType'][1]] = 0x80
+            m = self.pb.memory
+            m[self.sym['wPlayerDuelistType'][1]] = 0x80
+            # not the practice duel, which this would be in a sudden death match
+            m[self.sym['wDuelType'][1]] = m[self.sym['wOpponentDuelistType'][1]]
         self.pb.hook_register(bank, address, hook, None)
 
     def press(self, key):
@@ -344,7 +347,7 @@ def deck_cards(sym_path, rom, deck):
     while data[p]:
         cards += [data[p + 1]] * data[p]
         p += 2
-    if len(cards) != 60:  # Imakuni?'s has 63
+    if len(cards) != 60:  # Reshuffle has 63
         raise SystemExit('deck %d has %d cards, so the player cannot use it' % (deck, len(cards)))
     return cards
 
@@ -379,6 +382,7 @@ def run_ai(g, limit):
         bank, address = g.sym[name]
         for b in g.hook_banks(bank, address):
             g.pb.hook_register(b, address, hook, None)
+    last, unchanged = None, 0
     for n in range(limit):
         signal.alarm(120)
         where = g.wait()
@@ -386,7 +390,12 @@ def run_ai(g, limit):
             return log + [('result', g.result())]
         if where.startswith('stuck'):
             return log + [(where,)]
-        g.press('a')
+        # A opens card details in some AI inspection screens. Back out if
+        # repeated confirmations haven't advanced the duel or its effects.
+        progress = (len(log), g.state())
+        unchanged = unchanged + 1 if progress == last else 0
+        last = progress
+        g.press('b' if unchanged >= 10 and unchanged % 12 in (10, 11) else 'a')
     return log + [('not over after %d presses' % limit,)]
 
 
@@ -467,7 +476,7 @@ def play(args):
             print('deck %d seed %d: same to the end, %s, %d presses, %d turns, result %s, pictures %d compared %d differ, frames %d/%d' %
                   (args.deck, args.seed, places[0], n, old.read('wDuelTurns'), result, pictures, picture_misses,
                    old.frames, new.frames))
-            return places[0] == 'finished' and result[0] == result[1]
+            return places[0] == 'finished' and result[0] == result[1] and not picture_misses
         a, b = old.picture(), new.picture()
         pictures += 1
         # cursors blink and backgrounds may be a frame apart

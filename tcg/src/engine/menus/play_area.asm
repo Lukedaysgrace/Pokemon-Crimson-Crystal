@@ -511,10 +511,11 @@ OpenInPlayAreaScreen_HandleInput:
 	xor a
 	ld [wCheckMenuCursorBlinkCounter], a
 .check_button
-	; bug, it's not guaranteed that [wInPlayAreaCurPosition]
-	; is in a valid Play Area item here
-	; in fact, pressing Down+A under some circumstances
-	; allows the "Duel Escape" glitch to occur
+	; Moving past either Bench opens its overview in the caller. These
+	; positions have no cursor or jump table entry, even if A was pressed.
+	ld a, [wInPlayAreaCurPosition]
+	cp NUM_INPLAYAREA_POSITIONS
+	jr nc, .overview
 	ldh a, [hKeysPressed]
 	and PAD_A | PAD_B
 	jr z, .no_a_or_b_btn
@@ -534,6 +535,12 @@ OpenInPlayAreaScreen_HandleInput:
 	farcall PlaySFXConfirmOrCancel
 	ld a, [wInPlayAreaCurPosition]
 	scf
+	ret
+
+.overview
+	ld a, [wMenuInputSFX]
+	call PlaySFX
+	or a
 	ret
 
 .no_a_or_b_btn

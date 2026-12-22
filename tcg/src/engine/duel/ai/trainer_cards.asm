@@ -674,6 +674,9 @@ AIDecide_Defender_Phase13:
 .subtract
 	ld a, [wDamage]
 	sub 20
+	jr nc, .got_damage
+	xor a ; Defender prevents all of it
+.got_damage
 	ld d, a
 	ld a, DUELVARS_ARENA_CARD_HP
 	call GetTurnDuelistVariable
@@ -748,6 +751,15 @@ AIDecide_Defender_Phase14:
 	or a
 	jr z, .no_carry
 	sub 20
+	jr nc, .got_recoil
+; Defender prevents all of it, which is only worth it to survive
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp d
+	jr nz, .no_carry
+	scf
+	ret
+.got_recoil
 	ld d, a
 	ld a, DUELVARS_ARENA_CARD_HP
 	call GetTurnDuelistVariable
@@ -860,6 +872,8 @@ AIDecide_PlusPower_Phase13:
 	jr c, .no_carry
 	jr z, .no_carry
 	ld a, [hl]
+	or a
+	ret z ; PlusPower does nothing for an attack that does no damage
 	add 10 ; add PlusPower boost
 	ld c, a
 	ld a, b
@@ -1084,13 +1098,15 @@ AIDecide_GustOfWind:
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 	call .CheckIfNoAttackDealsDamage
+	push af
+	call GetArenaCardColor
+	call TranslateColorToWR
+	ld b, a
+	pop af
 	jr c, .check_bench_energy
 
 	; skip if current arena card's color is
 	; the defending card's weakness
-	call GetArenaCardColor
-	call TranslateColorToWR
-	ld b, a
 	call SwapTurn
 	call GetArenaCardWeakness
 	call SwapTurn
@@ -1180,12 +1196,8 @@ AIDecide_GustOfWind:
 	ret
 
 .check_can_damage
-	push bc
-	push hl
-	xor a ; PLAY_AREA_ARENA
-	farcall CheckIfCanDamageDefendingPokemon
-	pop hl
-	pop bc
+	ld e, c
+	call .CheckIfCanDamageBenchedCard
 	jr nc, .loop_3
 	ld a, c
 	scf
@@ -1508,6 +1520,7 @@ AIDecide_EnergyRemoval:
 	ld a, [wce0f]
 	or a
 	jr nz, .check_bench_damage ; not active card
+	ld e, a ; PLAY_AREA_ARENA
 	call .CheckIfCardHasEnergyAttached
 	jr c, .pick_energy
 
@@ -2258,6 +2271,7 @@ AIDecide_PokemonBreeder:
 ; with 5, if less than that, set carry
 	ld e, PLAY_AREA_ARENA
 	call GetCardDamageAndMaxHP
+	call ConvertHPToDamageCounters_Bank8
 	cp 5
 	jr c, .set_carry
 
@@ -2376,11 +2390,11 @@ AIDecide_ProfessorOak:
 	cp $ff
 	jr z, .check_evolutions
 
-	; skip card if it's an Energy card
+	; Only Pokemon have a stage field.
 	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, [wLoadedCard1Type]
 	cp TYPE_ENERGY
-	jr c, .loop_hand ; bug, should be jr nc
+	jr nc, .loop_hand
 
 	; skip card if it's not Basic
 	ld a, [wLoadedCard1Stage]
@@ -2640,9 +2654,11 @@ AIDecide_EnergyRetrieval:
 	jp nc, .no_carry
 
 .start
-; find duplicate cards in hand
+; find duplicate cards in hand, other than the card being played
 	call CreateHandCardList
 	ld hl, wDuelTempList
+	ld a, [wAITrainerCardToPlay]
+	call FindAndRemoveCardFromList
 	call FindDuplicateCards
 	jp c, .no_carry
 
@@ -2902,9 +2918,11 @@ AIDecide_SuperEnergyRetrieval:
 	jp nc, .no_carry
 
 .start
-; find duplicate cards in hand
+; find duplicate cards in hand, other than the card being played
 	call CreateHandCardList
 	ld hl, wDuelTempList
+	ld a, [wAITrainerCardToPlay]
+	call FindAndRemoveCardFromList
 	call FindDuplicateCards
 	jp c, .no_carry
 
@@ -3273,14 +3291,12 @@ AIDecide_EnergySearch:
 	scf
 	ret
 
-; this subroutine has a bug.
-; it was supposed to use the .CheckUsefulGrassEnergy subroutine
-; but uses .CheckUsefulFireOrLightningEnergy instead.
+; Wonders of Science needs Grass Energy for Grimer and Koffing.
 .wonders_of_science
 	ld a, CARD_LOCATION_DECK
 	call FindBasicEnergyCardsInLocation
 	jr c, .no_carry
-	call .CheckUsefulFireOrLightningEnergy
+	call .CheckUsefulGrassEnergy
 	jr c, .no_carry
 	scf
 	ret
@@ -3402,7 +3418,6 @@ AIDecide_EnergySearch:
 ; only for Grass type Pokemon cards
 ; in Play Area. If none found, return carry.
 .CheckUsefulGrassEnergy:
-; unreferenced
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
 	ld d, a
@@ -3500,18 +3515,15 @@ AIDecide_Pokedex:
 	ret
 
 .pick_cards
-; the following comparison is disregarded
-; the Wonders of Science deck was probably intended
-; to use PickPokedexCards_Unreferenced instead
 	ld a, [wOpponentDeckID]
 	cp WONDERS_OF_SCIENCE_DECK_ID
-	jp PickPokedexCards ; bug, should be jp nz
+	jp nz, PickPokedexCards
+	; fallthrough
 
 ; picks order of the cards in deck from the effects of Pokedex.
 ; prioritizes Pokemon cards, then Trainer cards, then energy cards.
 ; stores the resulting order in wce1a.
-PickPokedexCards_Unreferenced:
-; unreferenced
+PickPokedexCards_WondersOfScience:
 	xor a
 	ld [wAIPokedexCounter], a ; reset counter
 
@@ -3797,20 +3809,21 @@ AIDecide_FullHeal:
 	ret
 
 .asleep
-; set carry if any of the following
-; cards are in own Play Area.
-; bug, should be checking player's Play Area instead
+; Check the opposing play area for Dream Eater threats.
+	call SwapTurn
 	ld a, GASTLY_LV8
 	ld b, PLAY_AREA_ARENA
 	call LookForCardIDInPlayArea_Bank8
-	jr c, .set_carry
+	jr c, .checked_sleep
 	ld a, GASTLY_LV17
 	ld b, PLAY_AREA_ARENA
 	call LookForCardIDInPlayArea_Bank8
-	jr c, .set_carry
+	jr c, .checked_sleep
 	ld a, HAUNTER_LV22
 	ld b, PLAY_AREA_ARENA
 	call LookForCardIDInPlayArea_Bank8
+.checked_sleep
+	call SwapTurn
 	jr c, .set_carry
 
 ; otherwise fallthrough
@@ -3824,24 +3837,23 @@ AIDecide_FullHeal:
 	jr c, .no_carry
 
 .no_scoop_up_prz
-; return no carry if Arena card
-; cannot damage the defending Pokémon
-
-; this is a bug, since CheckIfCanDamageDefendingPokemon
-; also takes into account whether card is paralyzed
+; Play it if the card could then damage the Defending Pokémon, or if the AI
+; would then retreat it. Judge both without the status: a Paralyzed or
+; Sleeping card can do neither.
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	push hl
+	push af
 	xor a ; PLAY_AREA_ARENA
+	ld [hl], a
 	farcall CheckIfCanDamageDefendingPokemon
-	jr nc, .no_carry
-
-; if it can play an energy card to retreat, set carry.
-	ld a, [wAIPlayEnergyCardForRetreat]
-	or a
-	jr nz, .set_carry
-
-; if not, check whether it's a card it would rather retreat,
-; and if it isn't, set carry.
+	jr c, .decided
 	farcall AIDecideWhetherToRetreat
-	jr nc, .set_carry
+.decided
+	pop bc
+	pop hl
+	ld [hl], b
+	jr c, .set_carry
 
 .no_carry
 	or a
@@ -4656,9 +4668,9 @@ AIDecide_Revive:
 	cp HITMONLEE
 	jr z, .set_carry
 	cp TAUROS
-	jr nz, .loop_discard_pile ; bug, these two lines should be swapped
+	jr z, .set_carry
 	cp KANGASKHAN
-	jr z, .set_carry ; bug, these two lines should be swapped
+	jr nz, .loop_discard_pile
 
 .set_carry
 	ld a, b
@@ -5911,8 +5923,7 @@ AIDecide_PokemonTrader_PowerGenerator:
 	ld a, MAGNEMITE_LV13
 	ld b, MAGNETON_LV28
 	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	; bug, missing jr .no_carry
+	ret nc ; no valid trade target
 
 ; a card in deck was found to look for,
 ; check if there are duplicates in hand to trade with.

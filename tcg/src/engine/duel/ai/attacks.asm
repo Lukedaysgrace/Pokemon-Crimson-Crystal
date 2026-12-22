@@ -40,6 +40,14 @@ RetrievePlayAreaAIScoreFromBackup2:
 	pop af
 	ret
 
+; PlusPower was played for an attack of a card that is no longer in the Arena
+; preserves all registers except af
+AIForgetPlusPowerAttack:
+	ld a, [wPreviousAIFlags]
+	and ~AI_FLAG_USED_PLUSPOWER & $ff
+	ld [wPreviousAIFlags], a
+	ret
+
 ; have AI choose and execute an attack.
 ; return carry if an attack was chosen and attempted.
 AIProcessAndTryToUseAttack:
@@ -58,7 +66,10 @@ AIProcessAttacks:
 	jr z, .no_pluspower
 	ld a, [wAIPlusPowerAttack]
 	ld [wSelectedAttack], a
-	jr .attack_chosen
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	call CheckIfSelectedAttackIsUnusable
+	jr nc, .attack_chosen
 
 .no_pluspower
 ; if Player is running MewtwoLv53 mill deck,

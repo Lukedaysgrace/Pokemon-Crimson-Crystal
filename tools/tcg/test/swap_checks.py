@@ -4,6 +4,7 @@
     swap_checks.py junk   [ROUNDS]   the swap alone: fill all the memory the card game
                                      may touch with random bytes and return at once
     swap_checks.py duels  [ROUNDS]   real duels, played to the end by the game's own AI
+    swap_checks.py opponents         Sam's normal duel and each opponent deck from 9 to 52
     swap_checks.py hour              one duel, with an hour of nothing in the middle
     swap_checks.py save              save after both, turn the game off, and Continue
 
@@ -23,6 +24,7 @@ from crimson import Crimson, map_ids
 MAPS = [('OLIVINE_CITY', 14, 22), ('CHERRYGROVE_CITY', 25, 10), ('MAHOGANY_TOWN', 11, 8),
         ('AZALEA_TOWN', 15, 10), ('UNION_CAVE_1F', 10, 20)]
 OPPONENTS = [0x0E + n for n in range(30)]
+ALL_OPPONENTS = [2, *range(9, 53)]  # practice has its own driver, 3-8 are starter decks
 
 # Lent to the card game: C000-CFFF is kept here meanwhile, this is its other half, and
 # this SRAM bank holds its cards.
@@ -34,8 +36,9 @@ TICKING = ('hVBlankCounter', 'hRandom', 'hRandomSub', 'hROMBankBackup', 'wGameTi
 
 
 class Checks:
-    def __init__(self, junk):
+    def __init__(self, junk, all_opponents=False):
         self.c = c = Crimson()
+        self.opponents = ALL_OPPONENTS if all_opponents else OPPONENTS
         self.junk, self.random = junk, random.Random(1)
         self.before = None
         self.differences = []
@@ -133,7 +136,11 @@ class Checks:
 
     def on_setup(self):
         """Let the AI play the player's side as well."""
-        self.c.mem[self.c.tcg_sym['wPlayerDuelistType'][1]] = 0x80
+        c = self.c
+        c.mem[c.tcg_sym['wPlayerDuelistType'][1]] = 0x80
+        # In a sudden death match the kind of duel is worked out again, from the player's
+        # type. $80 is the practice duel there: nobody shuffles, and it may never begin.
+        c.mem[c.tcg_sym['wDuelType'][1]] = c.mem[c.tcg_sym['wOpponentDuelistType'][1]]
 
     # rounds ---------------------------------------------------------------------
 
@@ -149,8 +156,10 @@ class Checks:
         entered = c.frames
         presses = 0
         while c.in_card_game:
-            c.press('a', 3, 17)
             presses += 1
+            # A can loop forever inspecting a card when an AI reveals a hand.
+            back = not self.junk and presses % 12 in (10, 11)
+            c.press('b' if back else 'a', 3, 17)
             if presses == 60:
                 c.tick(self.idle)
             if presses > 12000:
@@ -184,7 +193,7 @@ class Checks:
         c = self.c
         c.warp(name, x, y)
         c.press('down', 16, 20)
-        opponent = OPPONENTS[number % len(OPPONENTS)]
+        opponent = self.opponents[number % len(self.opponents)]
         state = c.save_state()
         self.skip, self.start = True, self.swaps
         self.play(opponent)
@@ -211,7 +220,11 @@ class Checks:
                         continue
                     label += f' {sorted(moved)[:8]}'
                 problems.append(f'{label} differ')
-        if c.read('wMusicID') != c.read('wMapMusic'):
+        # wMusicID is also scratch space for cries and sound effects (e.g. thunder).
+        # The first four channels retain the IDs of the actual song.
+        playing = {c.read(f'wChannel{i}MusicID') for i in range(1, 5)
+                   if c.read(f'wChannel{i}Flags1') & 1}
+        if not c.read('wMusicPlaying') or c.read('wMapMusic') not in playing:
             problems.append('the map music is not playing')
         won = 'junk' if self.junk else ('won' if c.read('wScriptVar') else 'lost')
         print(f'{number + 1:3} {name:18} weather {c.read("hCurWeather")} music {c.read("wMapMusic"):3} '
@@ -256,7 +269,7 @@ def check_save():
     """Duel, save from the START menu, turn off, and Continue."""
     checks = Checks(junk=False)
     c = checks.c
-    checks.round(0)
+    duel_ok = checks.round(0)
 
     c.press('start', 4, 40)
     for _ in range(8):
@@ -287,7 +300,7 @@ def check_save():
     again.picture().save('/tmp/continued.png')
     again.close()
     print('save after a duel, then Continue:', 'ok' if not problems else f'{problems} differ')
-    return not problems
+    return duel_ok and not problems
 
 
 def row_of_cursor(c):
@@ -322,7 +335,9 @@ def main():
     if mode == 'save':
         sys.exit(not check_save())
     rounds = int(sys.argv[2]) if len(sys.argv) > 2 else (50 if mode == 'junk' else 20)
-    checks = Checks(mode == 'junk')
+    if mode == 'opponents':
+        rounds = len(ALL_OPPONENTS)
+    checks = Checks(mode == 'junk', all_opponents=mode == 'opponents')
     if mode == 'hour':
         checks.idle, rounds = 60 * 60 * 60, 1
     passed = sum(checks.round(number) for number in range(rounds))

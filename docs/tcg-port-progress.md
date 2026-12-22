@@ -16,14 +16,159 @@ only. `poketcg-master` is read only.
 | M5 the 40 opponents with sprites and dialogue | done (textbox portraits left out, see Decisions) |
 | M6 the clubs | done: 22 rooms, 10 buildings in 9 towns, the Dome at Indigo Plateau |
 | M7 progression | done |
-| M8 final checks | done as far as an emulator without MBC30 goes |
+| M8 final checks | PyBoy and SameBoy, including an MBC30 duel across midnight |
 
 **Try it:** Dr. Mason's laboratory is the building left of the Cherrygrove Mart. He gives a
 deck and the Duel Case.
 
-## Next
+## Follow-up audit
 
-A second emulator with MBC30 support, see below. Everything else in the plan is there.
+The reference was [pret/poketcg at 3054a44](https://github.com/pret/poketcg/tree/3054a4465938cfd744bab6f976c090884561d433).
+Its build passed the upstream checksum test. A forced source rebuild of the port
+reproduced all 46 original banks before the fixes. An ordinary `make tcg` can
+reuse current banks. Use `make -B -C tcg TCG_RGBDS=/path/to/bin/` for a forced rebuild.
+
+The port still uses the TCG game's deck-specific AI. The following fixes can
+change decisions and RNG use relative to the reference.
+
+- Boss decks read their prize exclusion lists from the correct bank. Evolution
+  and retreat scores ignore the separate flag for having an evolution.
+- Professor Oak recognizes Basic Pokémon. Revive recognizes Kangaskhan. The Power
+  Generator deck needs a valid Pokémon Trader target. Wonders of Science searches
+  for Grass Energy. Full Heal considers the other side's sleep threats and checks
+  attacks with the status temporarily cleared.
+- Earthquake counts vulnerable Benched Pokémon against the other duelist's
+  remaining prizes. Shift treats in-play Trainers as Colorless. Cowardice stops
+  if no replacement is available.
+- The Hall of Honor event now updates the AI's separate Legendary Cards byte.
+  Loading a pre-fix collection also restores that byte without a save format change.
+- Light Screen and Kabuto Armor halve the whole damage word. Healing animations
+  target the recovering side. Duel setup preserves the option to skip waits with B.
+- Moving past either Bench while pressing A opens the play area overview. The
+  two overview positions used to index beyond the cursor and jump tables.
+- The AI now checks the only attack on a single-attack Pokémon when judging
+  readiness, both in the Arena and on the Bench. Energy scoring still considers
+  attack costs and boss adjustments at the deck's Energy target. Wonders of
+  Science uses its Pokémon-first Pokédex ordering.
+
+### Second audit
+
+Read all of the AI, checked upstream's
+[list of bugs](https://github.com/pret/poketcg/blob/master/bugs_and_glitches.md) against
+it, and tried every attack against the text on its card. Everything on that list that
+concerns this port is fixed now. `*` marks what is on the list; the others were found here.
+
+The AI broke the rules, or acted without sense:
+
+- `*` It retreated in spite of Victreebel's Acid, and used Cowardice in the turn Tentacool
+  was played.
+- `*` After playing PlusPower and then evolving, it could attack with a Pokémon Power (Doduo
+  and Dodrio). The choice is forgotten when the Arena card changes, and checked before use.
+- Energy Retrieval and Super Energy Retrieval could be paid for with the card being played.
+- `*` Energy Trans for a retreat came after the retreat. It comes before now, and not if the
+  card can't retreat anyway.
+
+The AI judged wrongly:
+
+- `*` The retreat lists of 15 decks were never read. `*` Mew Lv8 looked up the other side's
+  card in its own deck. `*` Sam compared a deck index with a card ID.
+- `*` Evolving did not count the HP gained. `*` Energy that lets a Benched card knock out
+  counts now, with more for the Arena card.
+- `*` Shift counts types that Pokémon have changed to. Cowardice was not found behind a
+  Pokémon with a lower card ID.
+- `*` Full Heal is for a card that could then attack, or that the AI would then retreat.
+- Defender was never used against 10 damage. PlusPower was played for attacks without any.
+- Energy Removal looked for the Active Pokémon's Energy in an empty place. Gust of Wind tried
+  its attacks on the wrong card.
+- "Energy needed in the hand" was found for attacks that needed none.
+- The Legendary Articuno deck took no Energy in the hand for 255 and kept Professor Oak.
+  Pokémon Breeder compared Dragonite's damage in HP with a number of counters.
+
+What one sees:
+
+- `*` Big Lightning and Dive Bomb have their missing and misplaced tiles. `*` Misspelled
+  texts, on cards and in duels.
+- `*` The medals in the clubs' entrances. `*` Under the Water Club, and six other rooms, the
+  darkness had two colours. Both are in `clubs.py`.
+- The TCG signs in Goldenrod had a pink line from Cherrygrove's bricks.
+- Moving past a Bench in the play area made no sound since the fix above.
+
+### Third audit: Trainers, Pokémon Powers and what happens between turns
+
+Every Trainer card and every Power was read against the text on its card, and played on
+random tables with real buttons and a lot of backing out. That and the rules between turns
+found these, all of them the original's:
+
+- PlusPower added to Zapdos's Peal of Thunder, which is a Power and not an attack; Growl,
+  Pounce, Snivel and Minimize reduced it. Defender was already left out.
+- Lure (Victreebel, Ninetales) switched a Pokémon that Agility, Fly, Barrier, Neutralizing
+  Shield or Transparency protects from all effects of attacks. Whirlwind never did.
+- Lure could not get a benched Mew Lv8 or Haunter Lv17 even under Toxic Gas.
+- PlusPower added 10 to an attack that Resistance had brought down to nothing.
+- Energy Removal said that the opponent's *Active* Pokémon had no Energy when nobody had.
+
+The trainer card has a page with the medals now (`engine/tcg/medals_page.asm`, pictures by
+`tools/tcg/medals.py`), after the badges and from the first medal on.
+
+### Coverage
+
+| Check | Result |
+|---|---|
+| Linked card data and CPU effect lookup | 228 records matched. All 629 entries in 316 distinct card-referenced lists resolved to the expected functions. This checks dispatch, not every function path. |
+| Deck loading | 55 table entries loaded on both sides, including the three 30-card starter extras. The original Reshuffle list has three unused cards beyond its playable 60. |
+| Visual comparisons | The final build matched all 2,280 RGB screen comparisons covering 228 cards. Two required frame alignment. All 284 practice duel screenshots passed through turn 14. |
+| AI regression cases | For decks 46 and 47 with seed 1, all turn states, 272 animation events and both results matched. Strict event traces differ by three extra AI checks for Pidgey's Whirlwind and Meowth's Pay Day, both single-attack cards. |
+| Full matches | Sam's normal deck and decks 9 through 52 all finished in the updated Crimson ROM with the game's AI on both sides. The player side won 19 and lost 26. All 45 post-duel checks passed across the five test maps, including tiles, palettes and memory. |
+| Player controls | Four separate normal matches used button inputs on the player side with no forced outcomes. Decks 2, 9, 17 and 46 finished with losses and returned control to the player. All 400 aligned screen comparisons matched under the conditions below. |
+| Towns and clubs | 11 town entrances and 31 reported door checks passed. All 22 room layouts, palettes, collision data and decoded tilesets matched a fresh conversion. The live VRAM and palette checks passed in all 22 rooms. |
+| Collection | The first recipe at each of the ten deck machines built in slot two with exact deductions. Both new and previously saved Hall of Honor progress activated the AI flag. |
+| Saves | 185 layout and recovery checks passed. Interrupting saves at 11 sampled points always recovered a consistent state. A new save from the immediate pre-port commit `228b68478` loaded and kept new cards. Version 7 saves were rejected by both that commit and the port. |
+| Attacks against their text | `card_effects.py`: 573 attacks used, none wrong, with every coin heads, tails and heads then tails. Damage, conditions, Energy, both Benches, hand and recoil are what the cards say. Devolution Beam is in `staged.py` only, and Mystery Attack only has to end the turn. |
+| Trainers | `trainer_checks.py`: all 34 on random tables, 2,040 plays with a lot of backing out |
+| Powers, evolving, Energy, retreating | `power_checks.py`: all 26 Powers, with Toxic Gas and conditions, and discarding Dolls and Fossils |
+| Protection from attacks | `defence_checks.py`: 413 uses of attacks against each of 24 protections |
+| Between turns | `turn_checks.py`: poison, sleep, paralysis, PlusPower, Defender, Knock Outs and the end of the duel |
+| Special cases | `odd_cases.py`: Lure, Peal of Thunder, Energy Burn, Destiny Bond, Mirror Move, and both Metronomes with every attack |
+| Players who press anything | `monkey.py`: a whole duel against each of 44 decks |
+| AI decisions | `ai_logic.py`: 70 questions, one table each. 32 of them have the wrong answer in the build from before the second audit. |
+| Integration | 20 baseline duel returns, 50 memory stress rounds and five post-fix duel returns across different maps passed. The story test with `--tries 0` scripted duel wins through the Hall of Honor and used real rewards and save reloads. Separate tests played full duels. |
+| MBC30 | Before the cursor and AI follow-up, SameBoy ran the original cartridge header with a cycle-based RTC. A 34-turn duel rolled into the next day and returned to the club with the deck intact. |
+
+The four button replays used the integrated CardDuel special and a fresh game.
+The player selected an Active Pokémon, skipped the initial Bench, opened the
+play area with Select and pressed Down+A. The reference received Down alone
+to avoid its menu bug. Gene's reference instance also had the prize exclusion
+comparison corrected in memory to align his opening hand. The other three used
+the original AI. The comparison waited for prompts to settle and aligned cursor
+blinks. It sampled the screens at input points, so transient frames between
+inputs remain outside this check.
+
+This follow-up covered part of the long two-seed staged run and part of the AI
+campaign. The tables below describing the initial port are historical.
+
+Additional checks to run after building the ROM and its graphics in the same tree
+
+    python3 tools/tcg/test/card_logic.py ORIGINAL.gbc ORIGINAL.sym
+    python3 tools/tcg/test/ai_logic.py
+    python3 tools/tcg/test/card_effects.py          # after make tcg-standalone
+    python3 tools/tcg/test/ai_duels.py              # likewise, and the next six
+    python3 tools/tcg/test/trainer_checks.py
+    python3 tools/tcg/test/power_checks.py
+    python3 tools/tcg/test/defence_checks.py        # takes an hour. --only CASE
+    python3 tools/tcg/test/turn_checks.py
+    python3 tools/tcg/test/odd_cases.py
+    python3 tools/tcg/test/monkey.py
+    python3 tools/tcg/test/staged.py ORIGINAL.gbc ORIGINAL.sym --pages --exact
+    python3 tools/tcg/test/staged.py ORIGINAL.gbc ORIGINAL.sym --turn   # the AI's turn differs now
+    python3 tools/tcg/test/swap_checks.py opponents
+    python3 tools/tcg/test/room_checks.py
+    python3 tools/tcg/test/town_checks.py
+    python3 tools/tcg/test/mbc30.py /path/to/SameBoy/build
+
+The SameBoy test uses the Linux shared library and CGB boot ROM from
+[SameBoy](https://github.com/LIJI32/SameBoy/tree/ea667ad79aa28409f034b1fd6da7304e1844750d).
+With the GCC release build on this machine, `LD_PRELOAD=libmvec.so.1` was needed
+for the library's vector math symbols.
 
 ## The towns
 
@@ -46,16 +191,10 @@ Nine more tiles could be found the same way if need be, but not one more block.
 
 ## Not done or not known
 
-- Only PyBoy has run this, with the header changed to MBC5 (it can't do 256-bank
-  MBC3 cartridges). **Nothing has run on a second emulator with real MBC30 support or
-  on hardware.** SameBoy was planned; building it needs the owner's permission.
-- PyBoy's MBC5 copy has no clock, so the clock is argued, not measured: the card game
-  writes the cartridge's $4000-$5fff in one place, always with 7, and never writes the
-  latch at $6000-$7fff, so the clock keeps running underneath. A duel across midnight has
-  not been tried for the same reason.
+- Physical cartridge hardware has not been tested. PyBoy still uses a temporary
+  MBC5 header for its runs. Only the SameBoy test checks the real-time clock.
 - The play time does not advance during a duel.
-- Building a deck at a deck machine and naming a deck have been opened but not gone
-  through step by step against the original.
+- Manual deck naming and every possible recipe have not been compared step by step.
 - Nobody has listened to the sound. It is the original's code and data, unchanged.
 - The clubs play Crimson's gym and town music. TCG's club music would have to be rewritten.
 
@@ -112,7 +251,7 @@ needs nothing new.
 | SRAM bank 2 free | 4490 bytes | 2432 bytes |
 | SRAM and RAM labels moved | | none |
 
-## What was tested
+## Original port test results
 
 | Test | Result |
 |---|---|

@@ -170,17 +170,21 @@ AIProcessRetreat:
 	ld a, [wPreviousAIFlags]
 	and AI_FLAG_USED_SWITCH
 	jr nz, .used_switch
-; ... else try retreating normally.
+; ... else try retreating normally, letting Energy Trans
+; pay for it if the Arena card is short of Energy.
+	call AICheckIfRetreatIsPrevented
+	jr c, .retreat
+	ld a, AI_ENERGY_TRANS_RETREAT
+	farcall HandleAIEnergyTrans
+.retreat
 	ld a, [wAIPlayAreaCardToSwitch]
 	call AITryToRetreat
-	ret
+	ret c ; didn't retreat
+	jp AIForgetPlusPowerAttack
 
 .used_switch
 ; if AI used switch, unset its AI flag
 	ld a, [wPreviousAIFlags]
 	and ~AI_FLAG_USED_SWITCH ; clear Switch flag
 	ld [wPreviousAIFlags], a
-
-	ld a, AI_ENERGY_TRANS_RETREAT
-	farcall HandleAIEnergyTrans
-	ret
+	jp AIForgetPlusPowerAttack

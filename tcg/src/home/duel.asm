@@ -1924,8 +1924,14 @@ ApplyDamageModifiers_DamageToSelf::
 	ld de, 0
 	ret
 
-; increases de by 10 points for each PlusPower found in location b
+; increases de by 10 points for each PlusPower found in location b, unless de is 0 or less
 ApplyAttachedPlusPower::
+; PlusPower only adds to an attack that does damage (after Weakness and Resistance)
+	bit 7, d
+	ret nz
+	ld a, e
+	or d
+	ret z
 	push de
 	call GetTurnDuelistVariable
 	ld de, PLUSPOWER
@@ -2066,6 +2072,9 @@ DealDamageToPlayAreaPokemon::
 	ld a, e
 	ld [wTempNonTurnDuelistCardID], a
 	pop de
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	jr z, .skip_defender ; PlusPower and Defender are for attacks
 	ld a, [wTempPlayAreaLocation_cceb]
 	or a ; cp PLAY_AREA_ARENA
 	jr nz, .next
@@ -2081,9 +2090,6 @@ DealDamageToPlayAreaPokemon::
 	call ApplyAttachedPlusPower
 	call SwapTurn
 .next
-	ld a, [wLoadedAttackCategory]
-	cp POKEMON_POWER
-	jr z, .skip_defender
 	ld a, [wTempPlayAreaLocation_cceb]
 	or CARD_LOCATION_PLAY_AREA
 	ld b, a

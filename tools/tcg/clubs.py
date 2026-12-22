@@ -68,6 +68,43 @@ def direction(room, x, y):
     return 'RIGHT' if x >= room.width // 2 - 1 else 'DOWN'
 
 
+# The last row of the medal on the floor of each entrance (the Grass Club's third one
+# too). The original repeats another club's tiles there, although it has the right ones:
+# https://github.com/pret/poketcg/blob/master/bugs_and_glitches.md
+MEDALS = {
+    'lightning': {3: 'BC B9 CA BF'}, 'rock': {3: 'BC B9 DA BF'}, 'psychic': {3: 'BC C9 CA BF'},
+    'fire': {3: 'BC C9 CA BF'}, 'science': {3: 'BC BD C4 BF'}, 'water': {3: 'BC C9 CA BF'},
+    'grass': {2: 'AC B6 B7 B8', 3: 'BC B9 BA BF'},
+}
+
+
+def right_medal(room):
+    tiles, w = bytearray(room.tiles), room.width
+    at = tiles.index(bytes.fromhex('8C8D8E8F'))
+    for row, numbers in MEDALS.get(room.name.split('_')[0], {}).items():
+        tiles[at + row * w:at + row * w + 4] = bytes.fromhex(numbers)
+    room.tiles = bytes(tiles)
+
+
+def luminance(colour):
+    """Roughly. Dark blues count for more than they should, or they'd win from brown."""
+    return colour[0] * 30 + colour[1] * 60 + colour[2] * 26
+
+
+def outside(room):
+    """The steps below the walls that show nothing. In some rooms the original draws them
+    in several dark colours. There the screen ends with the room, but here it doesn't, so
+    they have to be the same as what is outside the map."""
+    empty = lambda i: set(room.picture[room.index(room.tiles[i], room.attributes[i])].get_flattened_data()) == {3}
+    w, found = room.width, set()
+    for x in range(w):
+        i = (room.height - 1) * w + x
+        while i >= 0 and empty(i):
+            found.add(i)
+            i -= w
+    return found
+
+
 def without_lobby(room):
     """Close the way to the lobby, which is not here: make the left wall of a club's
     entrance like the right one."""
@@ -138,10 +175,11 @@ class Tileset:
         numbers, colours = seven_palettes(room)
         if not self.black:
             # below the room, and as block 0 what is outside the map
-            darkest = min(range(7), key=lambda n: sum(colours[n][3]))
+            darkest = min(range(7), key=lambda n: luminance(colours[n][3]))
             tile, bank = self.tile(Image.new('L', (8, 8), 3))
             self.black = tile, bank | darkest
             self.block([tile] * 16, [bank | darkest] * 16, ['WALL'] * 4)
+        void = outside(room)
         carpets = {(x, y): 'WARP_CARPET_' + direction(room, x, y) for x, y, *_ in warps}
         # the doors that only open for a champion are signs with a script here
         carpets.update({(x, y): 'WALL' for x, y, to, *_ in warps
@@ -153,8 +191,8 @@ class Tileset:
                 tiles, attributes, collision = [], [], []
                 for y in range(by * 4, by * 4 + 4):
                     for x in range(bx * 4, bx * 4 + 4):
-                        if x < room.width and y < room.height:
-                            i = y * room.width + x
+                        i = y * room.width + x
+                        if x < room.width and y < room.height and i not in void:
                             old = room.attributes[i]
                             tile, bank = self.tile(room.picture[room.index(room.tiles[i], old)])
                             tiles.append(tile)
@@ -207,6 +245,7 @@ def main():
         warps = warps_of(args.source, label)
         if tileset == 'entrance':
             without_lobby(room)
+            right_medal(room)
             warps = [w for w in warps if not w[2].endswith('LOBBY')]
         tileset = tilesets.setdefault(tileset, Tileset(tileset))
         across, down, blocks, colours = tileset.add(room, warps)

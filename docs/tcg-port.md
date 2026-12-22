@@ -52,7 +52,7 @@ All sprite IDs are taken, so in the clubs' map group some IDs show other people:
 `data/tcg/characters.asm`. Palette slot "rock" is skin and white there.
 
 The art and the club members' maps were made from the original by scripts in `tools/tcg/`
-(`clubs.py`, `characters.py`, `duelists.py`). They overwrite what they made, so change
+(`clubs.py`, `characters.py`, `duelists.py`, and `medals.py` for the trainer card). They overwrite what they made, so change
 either the script or the result, not both. `duelists.py --characters` leaves the maps alone.
 
 ### Add a duelist
@@ -111,5 +111,12 @@ In `tools/tcg/test/`, with PyBoy. Those marked * compare with the original ROM a
 | `club_checks.py` | every door, person, trade, the Cup and the Dome |
 | `town_checks.py` | on foot to every club's door and back out |
 | `playthrough.py` | from the starter deck to the Hall of Honor, really dueling |
+| `card_logic.py` *, `ai_logic.py` | single routines: effects found, damage, the AI's decisions |
+| `card_effects.py` | does every attack do what its card says |
+| `trainer_checks.py`, `power_checks.py` | every Trainer and Power on random tables, against its text, and backing out |
+| `defence_checks.py`, `turn_checks.py`, `odd_cases.py` | attacks against protections, what happens between turns, special cases |
+| `monkey.py` | whole duels with random buttons |
+| `ai_duels.py` | the AI against itself with every deck, with each action checked against the rules |
+| `room_checks.py` | are the clubs' tiles and colours in video memory the ones in the files |
 | `card_sources.py` | can every card be had (`--list` says where) |
 | `lockstep.py` *, `staged.py` *, `practice.py` * | is the card game still the original |

@@ -675,15 +675,18 @@ HandleAIShift:
 	ld b, a
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
+	ld c, PLAY_AREA_ARENA
 .loop_play_area
 	ld a, [hli]
 	cp $ff
 	jr z, .false
+; this accounts for Shift, and for Clefairy Doll and Mysterious Fossil
 	push bc
-	call GetCardIDFromDeckIndex
-	call GetCardType ; bug, this could be a Trainer card
+	ld a, c
+	call GetPlayAreaCardColor
 	call TranslateColorToWR
 	pop bc
+	inc c
 	and b
 	jr z, .loop_play_area
 ; true
@@ -973,7 +976,8 @@ HandleAICowardice:
 	call GetCardIDFromDeckIndex
 	ld a, e
 	push bc
-	cp TENTACOOL
+	sub TENTACOOL
+	or a ; no carry
 	call z, .CheckWhetherToUseCowardice
 	pop bc
 	jr nc, .next
@@ -1000,8 +1004,11 @@ HandleAICowardice:
 	ld a, c
 	ldh [hTemp_ffa0], a
 	ld e, a
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	and CAN_EVOLVE_THIS_TURN
+	ret z ; return if was played this turn
 	call GetCardDamageAndMaxHP
-.asm_22678
 	or a
 	ret z ; return if has no damage counters
 
@@ -1009,12 +1016,10 @@ HandleAICowardice:
 	or a
 	jr nz, .is_benched
 
-	; this part is buggy if AIDecideBenchPokemonToSwitchTo returns carry
-	; but since this was already checked beforehand, this never happens.
-	; so jr c, .asm_22678 can be safely removed.
 	farcall AIDecideBenchPokemonToSwitchTo
-	jr c, .asm_22678 ; bug, this jumps in the middle of damage checking
-	jr .use_cowardice
+	jr nc, .use_cowardice
+	or a ; no replacement
+	ret
 .is_benched
 	ld a, $ff
 .use_cowardice

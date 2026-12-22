@@ -344,35 +344,25 @@ HandleSpecialAIAttacks:
 ; be KOd is greater than or equal to the number
 ; of prize cards left for player.
 .Earthquake:
-	ld a, DUELVARS_BENCH
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
-
-	lb de, 0, PLAY_AREA_BENCH_1 - 1
+	ld e, a
+	ld d, 0
+	ld l, DUELVARS_BENCH1_CARD_HP
 .loop_earthquake
-	inc e
-	ld a, [hli]
-	cp $ff
+	dec e ; skip the active Pokemon
 	jr z, .count_prizes
-	ld a, e
-	add DUELVARS_ARENA_CARD_HP
-	; bug, GetTurnDuelistVariable clobbers hl
-	; uncomment the following lines to preserve hl
-	; push hl
-	call GetTurnDuelistVariable
-	; pop hl
+	ld a, [hli]
 	cp 20
 	jr nc, .loop_earthquake
 	inc d
 	jr .loop_earthquake
 
 .count_prizes
-	; bug, this is supposed to count the player's prize cards
-	; not the opponent's, missing calls to SwapTurn
-	push de
-	; call SwapTurn
+	; The other duelist takes prizes for these knockouts.
+	call SwapTurn
 	call CountPrizes
-	; call SwapTurn
-	pop de
+	call SwapTurn
 	cp d
 	jp c, .zero_score
 	jp z, .zero_score

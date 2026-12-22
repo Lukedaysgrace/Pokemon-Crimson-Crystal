@@ -1419,6 +1419,7 @@ LookForEnergyNeededInHand:
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
 	ld [wSelectedAttack], a
 	call CheckEnergyNeededForAttack
+	jr nc, .second_attack ; needs no more energy
 	ld a, b
 	add c
 	cp 1
@@ -1433,6 +1434,7 @@ LookForEnergyNeededInHand:
 	ld a, SECOND_ATTACK
 	ld [wSelectedAttack], a
 	call CheckEnergyNeededForAttack
+	jr nc, .no_carry ; needs no more energy
 	ld a, b
 	add c
 	cp 1
@@ -1479,6 +1481,7 @@ LookForEnergyNeededInHand:
 ;	[wSelectedAttack]         = selected attack to examine
 LookForEnergyNeededForAttackInHand:
 	call CheckEnergyNeededForAttack
+	ret nc ; needs no more energy
 	ld a, b
 	add c
 	cp 1
@@ -1887,9 +1890,9 @@ LookForCardThatIsKnockedOutOnDevolution:
 	ret
 
 ; returns carry if the following conditions are met:
-;	- arena card HP >= half max HP
+;	- arena card HP > half max HP
 ;	- arena card cannot potentially evolve
-;	- arena card can use second attack
+;	- arena card can use its last attack
 CheckIfArenaCardIsFullyPowered:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
@@ -1907,18 +1910,16 @@ CheckIfArenaCardIsFullyPowered:
 
 	ld a, [wLoadedCard1AIInfo]
 	and HAS_EVOLUTION
-	jr z, .check_second_attack
+	jr z, .check_attack
 	ld a, d
 	call CheckCardEvolutionInHandOrDeck
 	jr c, .no_carry
 
-.check_second_attack
+.check_attack
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
 	push hl
-	call CheckIfSelectedAttackIsUnusable
+	call CheckIfLastAttackIsUnusable
 	pop hl
 	jr c, .no_carry
 	scf
@@ -1927,12 +1928,28 @@ CheckIfArenaCardIsFullyPowered:
 	or a
 	ret
 
+; Check the second attack when present, otherwise the only attack.
+; Evolution checks may have replaced the contents of card buffer 1.
+CheckIfLastAttackIsUnusable:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call LoadCardDataToBuffer1_FromDeckIndex
+	ld hl, wLoadedCard1Atk2Name
+	ld a, [hli]
+	or [hl]
+	jr z, .selected ; FIRST_ATTACK_OR_PKMN_POWER
+	ld a, SECOND_ATTACK
+.selected
+	ld [wSelectedAttack], a
+	jp CheckIfSelectedAttackIsUnusable
+
 ; count Pokemon in the Bench that
 ; meet the following conditions:
 ;	- card HP > half max HP
 ;	- card Unknown2's 4 bit is not set or
 ;	  is set but there's no evolution of card in hand/deck
-;	- card can use second attack
+;	- card can use its last attack
 ; Outputs the number of Pokémon in bench
 ; that meet these requirements in a
 ; and returns carry if at least one is found
@@ -1978,24 +1995,19 @@ CountNumberOfSetUpBenchPokemon:
 
 	ld a, [wLoadedCard1AIInfo]
 	and HAS_EVOLUTION
-	jr z, .check_second_attack
+	jr z, .check_attack
 	ld a, d
 	push bc
 	call CheckCardEvolutionInHandOrDeck
 	pop bc
 	jr c, .next
 
-.check_second_attack
+.check_attack
 	ld a, c
 	ldh [hTempPlayAreaLocation_ff9d], a
-	; bug, there is an assumption that the card
-	; has a second attack, but it may be the case
-	; that it doesn't, which will return carry
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
 	push bc
 	push hl
-	call CheckIfSelectedAttackIsUnusable
+	call CheckIfLastAttackIsUnusable
 	pop hl
 	pop bc
 	jr c, .next

@@ -32,6 +32,8 @@ SIGN = '''
 .#....#...#..#....#..#..
 ..####....#...###..###..
 '''.split()
+# the first row goes on with the bricks above it. Goldenrod's walls have no bricks
+SIGNS = {'johto': SIGN, 'johto_modern': ['.' * 24] + SIGN[1:]}
 SHADES = {'.': 255, '-': 170, '+': 85, '#': 0}
 SIGN_PALETTE = 1  # red, like the Mart's sign
 FLIP_X, BANK_1 = 0x20, 0x08
@@ -101,7 +103,7 @@ class Tileset:
                 if self.meta[i] & 0x7f | (0x80 if self.attr[i] & BANK_1 else 0) == gone:
                     self.meta[i] = mirror & 0x7f
                     self.attr[i] = (self.attr[i] ^ FLIP_X) & ~BANK_1 | (BANK_1 if mirror & 0x80 else 0)
-            for y, row in enumerate(SIGN):
+            for y, row in enumerate(SIGNS[self.name]):
                 for x in range(8):
                     self.image.putpixel((gone % 16 * 8 + x, gone // 16 * 8 + y), SHADES[row[number * 8 + x]])
 
@@ -157,7 +159,7 @@ def add_dome_door():
 def is_there(tileset):
     tile = next(iter(MIRRORED[tileset.name]))
     return all(tileset.image.getpixel((tile % 16 * 8 + x, tile // 16 * 8 + y)) == SHADES[row[x]]
-               for y, row in enumerate(SIGN) for x in range(8))
+               for y, row in enumerate(SIGNS[tileset.name]) for x in range(8))
 
 
 def main():

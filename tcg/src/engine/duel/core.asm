@@ -6095,7 +6095,7 @@ LoadPlayerDeck:
 	ret
 
 ; returns carry if wSkipDelayAllowed is non-0 and B is being held in order to branch
-; out of the caller's wait frames loop. probably only used for debugging.
+; out of the caller's wait frames loop.
 CheckSkipDelayAllowed:
 	ld a, [wSkipDelayAllowed]
 	or a
@@ -7540,8 +7540,7 @@ InitVariablesToBeginDuel:
 	ld [wUnused_cc0f], a
 	ld [wPlayerAttackingCardIndex], a
 	ld [wPlayerAttackingAttackIndex], a
-	xor a ; the original read a debugging option here
-	ld [wSkipDelayAllowed], a
+	; LoadCardGameSettings already loaded the Duel Case animation preference.
 	ld a, [wPlayerDuelistType]
 	cp DUELIST_TYPE_LINK_OPP
 	jr z, .set_duel_type

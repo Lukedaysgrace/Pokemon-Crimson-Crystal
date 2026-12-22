@@ -14,6 +14,9 @@ After every button both games must agree on all duel variables, the random numbe
 the picture, and at the end on every effect and animation.
 
 --pages looks at all the pages of each card instead, comparing the pictures.
+--turn stops at the end of the player's turn. The AI is not the original's any more, so
+what it does afterwards differs. Everything the player's card did is still compared.
+--exact requires matching RGB pixels, including cursors, after frame alignment.
 """
 
 import argparse
@@ -88,7 +91,7 @@ class Stage:
             stream = io.BytesIO()
             g.pb.save_state(stream)
             self.states.append(stream.getvalue())
-            g.log = []
+            g.log, g.over = [], None
             self.watch(g)
 
     def watch(self, g):
@@ -108,7 +111,10 @@ class Stage:
         def matching(_):
             g.log.append(('effect', g.names.get(g.pb.register_file.HL, '%04x' % g.pb.register_file.HL),
                           g.pb.register_file.A))
-        for name, hook in (('CheckMatchingCommand', matching), ('PlayDuelAnimation', animation)):
+        def over(_):
+            if g.over is None:
+                g.over = len(g.log), g.state()[:4]
+        for name, hook in (('HandleBetweenTurnsEvents', over), ('CheckMatchingCommand', matching), ('PlayDuelAnimation', animation)):
             bank, address = g.sym[name]
             for b in g.hook_banks(bank, address):
                 g.pb.hook_register(b, address, hook, None)
@@ -119,7 +125,7 @@ class Stage:
         for g, state in zip(self.games, self.states):
             g.pb.load_state(io.BytesIO(state))
             g.log.clear()
-            g.done = False
+            g.done, g.over = False, None
             for name, value in zip(('wRNG1', 'wRNG2', 'wRNGCounter'), noise):
                 g.pb.memory[g.sym[name][1]] = value
         return rnd
@@ -258,6 +264,14 @@ class Stage:
         return problems, places[0]
 
     def same_picture(self):
+        if getattr(self.args, 'exact', False):
+            if np.array_equal(self.old.picture(), self.new.picture()):
+                return True
+            for _ in range(5):
+                a = self.old.picture()
+                if any(np.array_equal(a, self.new.picture()) for _ in range(3)):
+                    return True
+            return False
         off = self.difference(self.old.picture(), self.new.picture())
         for _ in range(12):
             if off <= 96:
@@ -275,7 +289,9 @@ class Stage:
         or 'foe' to let the AI have it.
         A button can be too early for one game and in time for the other, which says
         nothing about the rules: before believing a difference, try again unhurried."""
-        for settle in (26, 80):
+        # Multi-target animations can pause for more than 80 frames while
+        # the stack still contains a text prompt (e.g. Seaking, seed 1).
+        for settle in (26, 80, 180):
             for g in self.games:
                 g.settle = settle
             problem = self.try_use(card, how, seed, presses)
@@ -298,6 +314,10 @@ class Stage:
         for n in range(presses):
             signal.alarm(180)
             problems, where = self.same()
+            if self.args.turn and self.old.over and self.new.over:
+                if self.old.over[1] != self.new.over[1]:
+                    return 'DIFFERENT at the end of the turn after %s' % ' '.join(done[-14:])
+                break
             if not problems and where != 'finished' and not self.same_picture():
                 problems = ['the picture']
             if problems:
@@ -314,6 +334,10 @@ class Stage:
             key = keys[n] if n < len(keys) else rnd.choice(['a'] * 11 + ['down'] * 4 + ['b', 'up', 'right', 'left'])
             done.append(key)
             self.step(key)
+        if self.args.turn:
+            for g in self.games:
+                if g.over:
+                    del g.log[g.over[0]:]
         a, b = [[e for i, e in enumerate(g.log) if not i or e != g.log[i - 1]] for g in self.games]
         # the last press may have got further in one than in the other
         short = min(len(a), len(b))
@@ -362,6 +386,8 @@ def main():
     ap.add_argument('--presses', type=int, default=34)
     ap.add_argument('--coverage')
     ap.add_argument('--pages', action='store_true')
+    ap.add_argument('--turn', action='store_true', help="only the player's turn")
+    ap.add_argument('--exact', action='store_true')
     ap.add_argument('--end', choices=('prizes', 'alone', 'out', 'both-out'),
                     help='both sides one prize from winning, without a Bench, or without cards to draw. With an '
                          'attack like Selfdestruct, the first two end in a draw and a sudden death match')

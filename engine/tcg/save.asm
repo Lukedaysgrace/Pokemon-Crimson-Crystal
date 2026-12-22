@@ -134,6 +134,7 @@ ReadCardSave:
 	jr nz, .bad
 	ld de, sCardBlock
 	copy_card_block d, BANK(sCardSave), BANK(sCardBlock)
+	call SyncLegendaryCardFlag
 	call CloseSRAM
 	and a
 	ret

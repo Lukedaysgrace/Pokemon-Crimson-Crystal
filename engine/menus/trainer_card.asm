@@ -6,7 +6,9 @@
 	const TRAINERCARDSTATE_PAGE2_JOYPAD  ; 3
 	const TRAINERCARDSTATE_PAGE3_LOADGFX ; 4
 	const TRAINERCARDSTATE_PAGE3_JOYPAD  ; 5
-	const TRAINERCARDSTATE_QUIT          ; 6
+	const TRAINERCARDSTATE_PAGE4_LOADGFX ; 6
+	const TRAINERCARDSTATE_PAGE4_JOYPAD  ; 7
+	const TRAINERCARDSTATE_QUIT          ; 8
 
 TrainerCard:
 	ld a, [wVramState]
@@ -88,6 +90,8 @@ TrainerCard:
 	dw TrainerCard_Page2_Joypad
 	dw TrainerCard_Page3_LoadGFX
 	dw TrainerCard_Page3_Joypad
+	dw TrainerCard_Page4_LoadGFX
+	dw TrainerCard_Page4_Joypad
 	dw TrainerCard_Quit
 
 TrainerCard_IncrementJumptable:
@@ -175,21 +179,26 @@ TrainerCard_Page2_Joypad:
 .pressed_right
 	ld a, [wKantoBadges]
 	and a
-	ret z
-	ld a, TRAINERCARDSTATE_PAGE3_LOADGFX
+	jr nz, .page3
+	farcall CheckCardMedalsPage
+	ret nc
+.page4
+	ld a, TRAINERCARDSTATE_PAGE4_LOADGFX
 	ld [wJumptableIndex], a
 	ret
 
 .pressed_a
 	ld a, [wKantoBadges]
 	and a
-	jr z, .Quit
-	ld a, TRAINERCARDSTATE_PAGE3_LOADGFX
+	jr nz, .page3
+	farcall CheckCardMedalsPage
+	jr c, .page4
+	ld a, TRAINERCARDSTATE_QUIT
 	ld [wJumptableIndex], a
 	ret
 
-.Quit:
-	ld a, TRAINERCARDSTATE_QUIT
+.page3
+	ld a, TRAINERCARDSTATE_PAGE3_LOADGFX
 	ld [wJumptableIndex], a
 	ret
 
@@ -220,15 +229,55 @@ TrainerCard_Page3_Joypad:
 	call TrainerCard_Page2_3_AnimateBadges
 	ld hl, hJoyLast
 	ld a, [hl]
+	and D_RIGHT | A_BUTTON
+	jr nz, .pressed_right_a
+	ld a, [hl]
+	and D_LEFT
+	ret z
+	ld a, TRAINERCARDSTATE_PAGE2_LOADGFX
+	ld [wJumptableIndex], a
+	ret
+
+.pressed_right_a
+	and A_BUTTON
+	push af
+	farcall CheckCardMedalsPage
+	jr c, .page4
+	pop af
+	ret z ; nothing more to the right
+	ld a, TRAINERCARDSTATE_QUIT
+	ld [wJumptableIndex], a
+	ret
+
+.page4
+	pop af
+	ld a, TRAINERCARDSTATE_PAGE4_LOADGFX
+	ld [wJumptableIndex], a
+	ret
+
+TrainerCard_Page4_LoadGFX:
+; the card game's medals
+	call ClearSprites
+	hlcoord 0, 8
+	ld d, 6
+	call TrainerCard_InitBorder
+	farcall LoadCardMedalsPage
+	jp TrainerCard_IncrementJumptable
+
+TrainerCard_Page4_Joypad:
+	ld hl, hJoyLast
+	ld a, [hl]
 	and A_BUTTON
 	jr nz, .Quit
 	ld a, [hl]
 	and D_LEFT
-	jr nz, .d_left
-	ret
-
-.d_left
+	ret z
+	ld a, [wKantoBadges]
+	and a
+	ld a, TRAINERCARDSTATE_PAGE3_LOADGFX
+	jr nz, .got_page
 	ld a, TRAINERCARDSTATE_PAGE2_LOADGFX
+.got_page
 	ld [wJumptableIndex], a
 	ret
 

@@ -870,7 +870,7 @@ wNoEffectFromWhichStatus:: ; ccf1
 	ds $1
 
 ; when non-0, allows the player to skip some delays during a duel by pressing B.
-; value read from sSkipDelayAllowed. probably only used for debugging.
+; Allow B to skip waits when the Duel Case animation setting allows it.
 wSkipDelayAllowed:: ; ccf2
 	ds $1
 
@@ -1254,7 +1254,12 @@ wTempAIPokemonCard:: ; cdf3
 wCurCardCanKO:: ; cdf4
 	ds $1
 
-	ds $4
+	ds $3
+
+; stores HP difference between a pre-evolution
+; and its evolution, for AI damage calculations
+wEvolutionHPDifference:: ; cdf8
+	ds $1
 
 wSamePokemonCardID:: ; cdf9
 	ds $1

@@ -41,7 +41,21 @@ SetCardBit:
 	call FindCardBit
 	or [hl]
 	ld [hl], a
+	call SyncLegendaryCardFlag
 	jp CloseSRAM
+
+SyncLegendaryCardFlag:
+; The duel AI checks its own byte. Keep the Hall of Honor event authoritative,
+; including when loading a collection saved before this byte was set.
+; The live card bank must already be open.
+	ld hl, TCG_sCrimsonProgress + CARD_PROGRESS_EVENTS + CARD_EVENT_LEGENDARY_CARDS / 8
+	xor a
+	bit CARD_EVENT_LEGENDARY_CARDS % 8, [hl]
+	jr z, .store
+	inc a
+.store
+	ld [TCG_sReceivedLegendaryCards], a
+	ret
 
 FindCardBit:
 ; Open the cards' SRAM. hl = the byte and a = the bit for number [wScriptVar] in the

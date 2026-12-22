@@ -1123,3 +1123,7 @@ INCLUDE "engine/tcg/progress.asm"
 INCLUDE "engine/tcg/characters.asm"
 INCLUDE "engine/tcg/save.asm"
 INCLUDE "engine/tcg/duel_case.asm"
+
+SECTION "Card Game Medals Page", ROMX
+
+INCLUDE "engine/tcg/medals_page.asm"
