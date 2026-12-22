@@ -54,7 +54,7 @@ VBlank::
 	dw VBlank4
 	dw VBlank5
 	dw VBlank6
-	dw VBlank0 ; just in case
+	dw TCG_KernelVBlank ; VBLANK_TCG: the card game is running. does not return here
 
 VBlank0::
 ; normal operation

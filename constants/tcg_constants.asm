@@ -1,0 +1,76 @@
+; The card game (tcg/). Addresses in it come from the linker.
+INCLUDE "tcg/bin/entry.asm"
+
+; [hVBlank]: the last entry of the table in home/vblank.asm
+VBLANK_TCG EQU 7
+
+; [hMobile]: anything but this and 0 is for the mobile adapter
+TCG_OWNS_TIMER EQU $80
+
+; first character of a name in TCG's half-width font
+TCG_TX_HALFWIDTH EQU $06
+
+; tcg/src/crimson/constants.asm
+	const_def
+	const TCG_MODE_DUEL
+
+; the player's deck until there is a deck builder: CHARMANDER_AND_FRIENDS_DECK
+TCG_TEST_DECK EQU 5
+
+; The opponents: what to put in wScriptVar for the CardDuel special.
+; The same numbers as *_DECK_ID in tcg/src/constants/deck_constants.asm.
+	const_def
+	const TCG_SAMS_PRACTICE_DECK
+	const TCG_PRACTICE_PLAYER_DECK
+	const TCG_SAMS_NORMAL_DECK
+	const TCG_CHARMANDER_AND_FRIENDS_DECK
+	const TCG_CHARMANDER_EXTRA_DECK
+	const TCG_SQUIRTLE_AND_FRIENDS_DECK
+	const TCG_SQUIRTLE_EXTRA_DECK
+	const TCG_BULBASAUR_AND_FRIENDS_DECK
+	const TCG_BULBASAUR_EXTRA_DECK
+	const TCG_LIGHTNING_AND_FIRE_DECK
+	const TCG_WATER_AND_FIGHTING_DECK
+	const TCG_GRASS_AND_PSYCHIC_DECK
+	const TCG_LEGENDARY_MOLTRES_DECK
+	const TCG_LEGENDARY_ZAPDOS_DECK
+	const TCG_LEGENDARY_ARTICUNO_DECK
+	const TCG_LEGENDARY_DRAGONITE_DECK
+	const TCG_FIRST_STRIKE_DECK
+	const TCG_ROCK_CRUSHER_DECK
+	const TCG_GO_GO_RAIN_DANCE_DECK
+	const TCG_ZAPPING_SELFDESTRUCT_DECK
+	const TCG_FLOWER_POWER_DECK
+	const TCG_STRANGE_PSYSHOCK_DECK
+	const TCG_WONDERS_OF_SCIENCE_DECK
+	const TCG_FIRE_CHARGE_DECK
+	const TCG_IM_RONALD_DECK
+	const TCG_POWERFUL_RONALD_DECK
+	const TCG_INVINCIBLE_RONALD_DECK
+	const TCG_LEGENDARY_RONALD_DECK
+	const TCG_MUSCLES_FOR_BRAINS_DECK
+	const TCG_HEATED_BATTLE_DECK
+	const TCG_LOVE_TO_BATTLE_DECK
+	const TCG_EXCAVATION_DECK
+	const TCG_BLISTERING_POKEMON_DECK
+	const TCG_HARD_POKEMON_DECK
+	const TCG_WATERFRONT_POKEMON_DECK
+	const TCG_LONELY_FRIENDS_DECK
+	const TCG_SOUND_OF_THE_WAVES_DECK
+	const TCG_PIKACHU_DECK
+	const TCG_BOOM_BOOM_SELFDESTRUCT_DECK
+	const TCG_POWER_GENERATOR_DECK
+	const TCG_ETCETERA_DECK
+	const TCG_FLOWER_GARDEN_DECK
+	const TCG_KALEIDOSCOPE_DECK
+	const TCG_GHOST_DECK
+	const TCG_NAP_TIME_DECK
+	const TCG_STRANGE_POWER_DECK
+	const TCG_FLYIN_POKEMON_DECK
+	const TCG_LOVELY_NIDORAN_DECK
+	const TCG_POISON_DECK
+	const TCG_ANGER_DECK
+	const TCG_FLAMETHROWER_DECK
+	const TCG_RESHUFFLE_DECK
+	const TCG_IMAKUNI_DECK
+NUM_TCG_OPPONENTS EQU const_value

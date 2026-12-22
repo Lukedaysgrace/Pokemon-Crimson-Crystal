@@ -75,6 +75,9 @@ Timer::
 	and a
 	jr z, .pop_ret
 
+	cp TCG_OWNS_TIMER
+	jp z, TCG_KernelTimer
+
 	xor a
 	ldh [rTAC], a
 

@@ -19,7 +19,8 @@ engine/movie/credits.o \
 engine/overworld/events.o \
 gfx/pics.o \
 gfx/sprites.o \
-lib/mobile/main.o
+lib/mobile/main.o \
+tcg_banks.o
 
 ### Build tools
 
@@ -49,7 +50,7 @@ crystal_debug_obj := $(crystal_obj:%.o=%_debug.o)
 ### Build targets
 
 .SUFFIXES:
-.PHONY: all clean tidy tools debug
+.PHONY: all clean tidy tools debug tcg tcg-standalone
 .SECONDEXPANSION:
 .PRECIOUS:
 .SECONDARY:
@@ -80,6 +81,16 @@ tidy:
 
 tools:
 	$(MAKE) -C tools/
+
+# The card game, a separate program that needs rgbds 1.0.x (docs/tcg-port-progress.md).
+# Its banks are committed in tcg/bin/, so this is only for after changing tcg/.
+tcg:
+	$(MAKE) -C tcg
+	rm -f main.o main_debug.o tcg_banks.o tcg_banks_debug.o
+
+# The card game alone, with a small test menu: for comparing it with the original
+tcg-standalone: tcg
+	python3 tools/tcg/standalone.py $(TCG_RGBDS) tcg_standalone.gbc
 
 
 $(crystal_obj): RGBASMFLAGS =
