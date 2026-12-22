@@ -40,6 +40,8 @@ OlivineGymJasmineScript:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_JASMINE
+	setevent EVENT_BEAT_LASS_DANIELLE
+	setevent EVENT_BEAT_LASS_ELISE
 	opentext
 	writetext Text_ReceivedMineralBadge
 	playsound SFX_GET_BADGE

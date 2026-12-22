@@ -58,6 +58,12 @@ DB_SPREAD_DARTS_RETRY EQU 3 ; a missed second dart goes into the first foe
 DB_SPREAD_NUMERATOR EQU 3
 DB_SPREAD_DENOMINATOR EQU 4
 
+; wDBMoveEndPending: what a spread move's user is still due once its last
+; target was hit. In singles these follow the only hit at once.
+DB_MOVEEND_LIFE_ORB_F EQU 0 ; Life Orb recoil
+DB_MOVEEND_SPRAY_F    EQU 1 ; Throat Spray (it must not boost the later hits)
+DB_MOVEEND_KO         EQU $10 ; added per target knocked out (Moxie)
+
 ; wDBSourcePass is normally 1 for a residual effect. A delayed hit may
 ; need a working area even though its original user is no longer out.
 DB_FUTURE_NO_USER EQU 2

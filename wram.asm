@@ -887,7 +887,7 @@ wDBAIAltScore::  db ; best alternative so far
 wDBAIAltSlot::   db ; its slot
 wDBStatusBuf::   ds 2 ; HUD status condition for PlaceNonFaintStatus
 wDBFaintScanHits:: db ; DB_CheckAllFaints: a battler fainted this scan
-wDBLifeOrbPending:: db ; a spread move dealt damage: Life Orb recoil after its last target
+wDBMoveEndPending:: db ; once-per-move effects of a spread move, due after its last target (DB_MOVEEND_*)
 wDBTrapUser::    db ; DB_Check*Trapped: the battler leaving, its foe before,
 wDBTrapFoe::     db ; and the foe being checked
 wDBTrapCheck::   db
@@ -3932,6 +3932,11 @@ wDBCounterSrc::  ds 4 ; last direct attacker this turn, retained during Bide ($f
 wDBSeedSrc::     ds 4 ; position that Leech Seeded this battler ($ff = none)
 wDBWrapSrc::     ds 4 ; position whose binding move holds this battler
 wDBWrapSrcIdx::  ds 4 ; ... and that battler's party index (it must still be there)
+; Who infatuated, took aim at (Lock-On) or trapped (Mean Look) this battler,
+; each followed by its party slot (double_battle_links.asm).
+wDBLoveSrc::     ds 4 * 2
+wDBAimSrc::      ds 4 * 2
+wDBTrapSrc::     ds 4 * 2
 ; Future Sight belongs to the target position, even across replacements.
 wDBFutureSource:: ds 4
 wDBFutureParty::  ds 4 ; party slot of the caster

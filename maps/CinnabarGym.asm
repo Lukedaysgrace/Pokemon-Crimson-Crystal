@@ -31,6 +31,10 @@ CinnabarGymBlaineScript:
 .ReturnAfterBattle:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_BLAINE
+	setevent EVENT_BEAT_BURGLAR_MORTON
+	setevent EVENT_BEAT_BURGLAR_VANCE
+	setevent EVENT_BEAT_FIREBREATHER_SCORCH
+	setevent EVENT_BEAT_FIREBREATHER_TORCH
 	opentext
 	writetext ReceivedVolcanoBadgeText
 	playsound SFX_GET_BADGE

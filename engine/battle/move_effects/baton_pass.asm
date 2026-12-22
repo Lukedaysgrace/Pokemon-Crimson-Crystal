@@ -155,6 +155,7 @@ ResetBatonPassStatus:
 	call GetBattleVarAddr
 	res SUBSTATUS_NIGHTMARE, [hl]
 	res SUBSTATUS_IDENTIFIED, [hl]
+	res SUBSTATUS_IN_LOVE, [hl]
 	ld a, BATTLE_VARS_SUBSTATUS2
 	call GetBattleVarAddr
 	res SUBSTATUS_CURLED, [hl]
@@ -162,14 +163,19 @@ ResetBatonPassStatus:
 	call ResetActorDisable
 
 	; Attraction, Mean Look and Lock-On end when either battler leaves.
-	ld hl, wPlayerSubStatus1
-	res SUBSTATUS_IN_LOVE, [hl]
-	ld hl, wEnemySubStatus1
+	; In doubles the opponent's may come from the passer's partner:
+	; DB_ValidateLinks ends those that came from the passer.
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .links_done
+	ld a, BATTLE_VARS_SUBSTATUS1_OPP
+	call GetBattleVarAddr
 	res SUBSTATUS_IN_LOVE, [hl]
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
 	call GetBattleVarAddr
 	res SUBSTATUS_CANT_RUN, [hl]
 	res SUBSTATUS_LOCK_ON, [hl]
+.links_done
 	ld a, BATTLE_VARS_SUBSTATUS5
 	call GetBattleVarAddr
 	res SUBSTATUS_CANT_RUN, [hl]
@@ -214,6 +220,9 @@ ResetBatonPassStatus:
 	ret
 
 CheckAnyOtherAlivePartyMons:
+	ld e, 0
+	farcall DB_BenchHook
+	ret c
 	ld a, [wCurBattleMon]
 	ld e, a
 CheckPlayerPartyExceptE:
@@ -221,6 +230,9 @@ CheckPlayerPartyExceptE:
 	jr CheckAnyOtherAliveMons
 
 CheckAnyOtherAliveEnemyMons:
+	ld e, 1
+	farcall DB_BenchHook
+	ret c
 	ld a, [wCurOTMon]
 	ld e, a
 	ld hl, wOTPartyCount

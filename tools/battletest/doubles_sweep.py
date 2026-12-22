@@ -55,7 +55,7 @@ def run_batch(batch):
                                    all(-6 <= stage <= 6 for stage in pos.stat_levels)):
                 failed.append((test["name"], str(pos)))
         for name in ("wDBMirror", "wDBSpread", "wDBSpreadHit", "wDBSpreadAnimated",
-                     "wDBLifeOrbPending", "wDBPendKind", "wInAbility"):
+                     "wDBMoveEndPending", "wDBPendKind", "wInAbility"):
             value = env["wram"](name)
             if value:
                 failed.append((test["name"], f"{name}={value}"))

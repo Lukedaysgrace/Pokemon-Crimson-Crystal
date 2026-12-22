@@ -42,6 +42,11 @@ LearnMove:
 	ld a, [wBattleMode]
 	and a
 	jr z, .not_disabled
+	ld a, [wCurPartyMon] ; (wDisabledMove is the battler's)
+	ld c, a
+	ld a, [wCurBattleMon]
+	cp c
+	jr nz, .not_disabled
 	ld a, [wDisabledMove]
 	cp b
 	jr nz, .not_disabled
@@ -78,8 +83,10 @@ LearnMove:
 	ld b, a
 	ld a, [wCurBattleMon]
 	cp b
-	jp nz, .learned
-
+	jr z, .active
+	farcall DB_SyncLearnedMoves ; doubles: the partner may be out too
+	jp .learned
+.active
 	ld a, [wPlayerSubStatus5]
 	bit SUBSTATUS_TRANSFORMED, a
 	jp nz, .learned
@@ -131,6 +138,7 @@ ForgetMove:
 	push hl
 	ld hl, Text_ForgetWhich
 	call PrintText
+	farcall DB_HoldTilemap ; double battles: the list is sent whole
 	hlcoord 5, 2
 	ld b, NUM_MOVES * 2
 	ld c, MOVE_NAME_LENGTH
@@ -139,6 +147,7 @@ ForgetMove:
 	ld a, SCREEN_WIDTH * 2
 	ld [wBuffer1], a
 	predef ListMoves
+	farcall DB_ApplyTilemap
 	; w2DMenuData
 	ld a, $4
 	ld [w2DMenuCursorInitY], a
@@ -161,7 +170,7 @@ ForgetMove:
 	ld [w2DMenuCursorOffsets], a
 	call StaticMenuJoypad
 	push af
-	call Call_LoadTempTileMapToTileMap
+	farcall DB_CloseBox
 	pop af
 	pop hl
 	bit 1, a
@@ -189,7 +198,7 @@ ForgetMove:
 	ld hl, Text_CantForgetHM
 	call PrintText
 	pop hl
-	jr .loop
+	jp .loop
 
 .cancel
 	scf

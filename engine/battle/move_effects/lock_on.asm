@@ -8,9 +8,7 @@ BattleCommand_LockOn:
 	and a
 	jr nz, .fail
 
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
-	call GetBattleVarAddr
-	set SUBSTATUS_LOCK_ON, [hl]
+	farcall DB_AimAtOpponent
 	call AnimateCurrentMove
 
 	ld hl, TookAimText

@@ -95,15 +95,16 @@ CeladonHotel_MapEvents:
 
 	db 4 ; warp events
 	warp_event  9,  9, CELADON_CITY, 12
-	warp_event 10,  9, CELADON_CITY, 12
+	warp_event 10,  9, CELADON_CITY, 13
 	warp_event 18,  0, CELADON_HOTEL_2F, 1
 	warp_event  4,  0, CELADON_HOTEL_KITCHEN, 1
 
 	db 0 ; coord events
 
 	db 5 ; bg events
-	bg_event 10,  0, BGEVENT_READ, CeladonHotelSign
-	bg_event  8,  0, BGEVENT_READ, CeladonHotelPicture
+	; These hang behind the front desk, so they are read across the counter.
+	bg_event 10,  2, BGEVENT_READ, CeladonHotelSign
+	bg_event  8,  2, BGEVENT_READ, CeladonHotelPicture
 	bg_event  1,  0, BGEVENT_READ, CeladonHotelShelf
 	bg_event  2,  0, BGEVENT_READ, CeladonHotelShelf
 	bg_event  3,  0, BGEVENT_READ, CeladonHotelKitchenSign

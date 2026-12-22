@@ -335,7 +335,7 @@ BugContestResultsScript:
 	clearevent EVENT_CONTEST_OFFICER_HAS_SUN_STONE
 	clearevent EVENT_CONTEST_OFFICER_HAS_STONE
 	clearevent EVENT_CONTEST_OFFICER_HAS_PP_UP
-	clearevent EVENT_CONTEST_OFFICER_HAS_APRICORN
+	clearevent EVENT_CONTEST_OFFICER_HAS_BERRY
 	opentext
 	farwritetext ContestResults_ReadyToJudgeText
 	waitbutton
@@ -347,8 +347,8 @@ BugContestResultsScript:
 	farwritetext ContestResults_ConsolationPrizeText
 	buttonsound
 	waitsfx
-	verbosegiveitem WHT_APRICORN
-	iffalse BugContestResults_NoRoomForApricorn
+	verbosegiveitem BERRY
+	iffalse BugContestResults_NoRoomForBerry
 
 BugContestResults_DidNotWin:
 	farwritetext ContestResults_DidNotWinText
@@ -499,10 +499,10 @@ BugContestResults_NoRoomForPPUp:
 	setevent EVENT_CONTEST_OFFICER_HAS_PP_UP
 	sjump BugContestResults_ReturnAfterWinnersPrize
 
-BugContestResults_NoRoomForApricorn:
+BugContestResults_NoRoomForBerry:
 	farwritetext BugContestPrizeNoRoomText
 	buttonsound
-	setevent EVENT_CONTEST_OFFICER_HAS_APRICORN
+	setevent EVENT_CONTEST_OFFICER_HAS_BERRY
 	sjump BugContestResults_DidNotWin
 
 BugContestResults_CopyContestantsToResults:

@@ -1817,7 +1817,10 @@ EndTurnAbilities:
 RunWeatherResidualAbilitiesBoth::
 ; Each holder's weather chip/healing precedes Wish, Leftovers and status chip.
 ; Resolve living holders by effective Speed (reversed under Trick Room).
-	call PlayPerTurnWeatherAnim
+; Doubles run this once per pair, so DB_EndOfTurn plays the animation.
+	ld a, [wDoubleBattle]
+	and a
+	call z, PlayPerTurnWeatherAnim
 	ldh a, [hBattleTurn]
 	push af
 	call GetResidualFirstSide
@@ -4498,10 +4501,8 @@ TargetEvadesTryHitAbilities:
 .reachability
 	; Lock-On reaches a semi-invulnerable target, except that Earthquake &
 	; co. still can't reach one in the sky (checkhit's Gen II rule).
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
-	call GetBattleVar
-	bit SUBSTATUS_LOCK_ON, a
-	jr z, .no_lock_on
+	farcall DB_AimedAtOpponent
+	jr nz, .no_lock_on
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
 	bit SUBSTATUS_FLYING, a
@@ -5248,9 +5249,34 @@ LifeOrbRecoil::
 	ld a, [wDBSpread]
 	and a
 	jr z, LifeOrbRecoil_Apply
-	ld a, 1
-	ld [wDBLifeOrbPending], a
+	ld hl, wDBMoveEndPending
+	set DB_MOVEEND_LIFE_ORB_F, [hl]
 	ret
+
+RunSpreadMoveEnd::
+; Double battles: b = DB_MOVEEND_* a spread move's user is due, now that
+; every target was hit (the singles order of RunAfterMoveAbilities_Core).
+	push bc
+	bit DB_MOVEEND_SPRAY_F, b
+	jr z, .no_spray
+	farcall ModernThroatSpray_Apply
+.no_spray
+	pop bc
+	push bc
+	bit DB_MOVEEND_LIFE_ORB_F, b
+	call nz, LifeOrbRecoil_Apply
+	pop bc
+	ld a, b
+	swap a
+	and $f ; targets knocked out (1-3)
+	ret z
+	dec a
+	swap a ; $10: two stages, $20: three (RaiseStat)
+	ld b, a
+	assert ATTACK == 0
+	call UserHasFainted
+	ret z
+	jp MoxieBoost
 
 LifeOrbRecoil_Apply::
 	callfar GetUserItem
@@ -6382,9 +6408,7 @@ TryAttractOpponent:
 	call AbilityPreventsAttraction
 	ret c
 	call ShowAbilityBannerBrief
-	ld a, BATTLE_VARS_SUBSTATUS1_OPP
-	call GetBattleVarAddr
-	set SUBSTATUS_IN_LOVE, [hl]
+	farcall DB_InfatuateOpponent
 	ld hl, FellInLoveText
 	call StdBattleTextbox
 	jp EndAbility
@@ -6404,9 +6428,7 @@ CuteCharmAbility:
 	call AbilityPreventsAttraction
 	ret c
 	call ShowAbilityBannerBrief
-	ld a, BATTLE_VARS_SUBSTATUS1_OPP
-	call GetBattleVarAddr
-	set SUBSTATUS_IN_LOVE, [hl]
+	farcall DB_InfatuateOpponent
 	ld hl, FellInLoveText
 	call StdBattleTextbox
 	jp EndAbility
@@ -6806,11 +6828,28 @@ RunMoveKOAbilities:
 	ret z
 	call OppHasFainted
 	ret nz ; opponent alive; the fainter was the user's side
+	; Double battles: the boost of a spread move's KO comes after its last
+	; target, or it would strengthen the hits still to come.
+	ld b, ATTACK
+	ld a, [wDBSpread]
+	and a
+	jr z, MoxieBoost
+	ld hl, wDBMoveEndPending
+	ld a, [hl]
+	add DB_MOVEEND_KO
+	ld [hl], a
+	ret
+
+MoxieBoost:
+; b = Attack, with RaiseStat's flag for more than one stage
+	push bc
 	call GetTrueUserAbility
+	pop bc
 	cp MOXIE
 	ret nz
+	push bc
 	call BeginAbility
-	ld b, ATTACK
+	pop bc
 	call StatUpAbility
 	jp EndAbility
 
@@ -7126,6 +7165,8 @@ DisguisePresentation:
 	ld hl, DisguiseDecoyText
 	call StdBattleTextbox
 	call LoadBrokenDisguisePic
+	ld a, 1
+	ldh [hBGMapMode], a
 	ld hl, DisguiseBustedText
 	call StdBattleTextbox
 	jp SwitchTurn
@@ -7161,6 +7202,17 @@ GetDisguiseFlag:
 	pop bc
 	ret
 
+ReapplyBrokenDisguiseIn::
+; b = area (0 player, 1 enemy) whose battler's pic was just reloaded.
+	ldh a, [hBattleTurn]
+	push af
+	ld a, b
+	ldh [hBattleTurn], a
+	call ReapplyBrokenDisguise
+	pop af
+	ldh [hBattleTurn], a
+	ret
+
 ReapplyBrokenDisguise:
 ; If the entering turn holder is a Mimikyu whose disguise busted earlier
 ; this battle, restore the broken sprite (the switch-in loaded the normal
@@ -7184,13 +7236,18 @@ ReapplyBrokenDisguise:
 	; fallthrough
 
 LoadBrokenDisguisePic:
-; Load the broken-disguise pic for the current turn holder's side.
-; Enemy: animated 5x5 frontpic padded to 7x7 at vTiles2 $00 (+ animation
+; Load the broken-disguise pic for the current turn holder.
+; Foe: animated 5x5 frontpic padded to 7x7 at vTiles2 $00 (+ animation
 ; tiles in VRAM bank 1, mirroring GetAnimatedFrontpic's layout).
-; Player: 6x6 backpic at vTiles2 $31.
+; Player's: 6x6 backpic at vTiles2 $31.
+; Double battles: a right-hand battler has its own slot in VRAM bank 1, a
+; partner hit by its ally sits in the other side's area, and the animation
+; tiles' place in bank 1 belongs to the HUDs and banners.
 	push hl
 	push de
 	push bc
+	ldh a, [hBGMapMode]
+	push af
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wDecompressScratch)
@@ -7198,8 +7255,8 @@ LoadBrokenDisguisePic:
 	xor a
 	ldh [hBGMapMode], a
 	ldh a, [hBattleTurn]
-	and a
-	jr z, .backpic
+	farcall_a DB_AreaHoldsPlayerMon
+	jr nz, .backpic
 	; enemy frontpic
 	ld a, BANK(MimikyuBrokenFrontpic)
 	ld hl, MimikyuBrokenFrontpic
@@ -7208,12 +7265,16 @@ LoadBrokenDisguisePic:
 	ld de, wDecompressScratch
 	ld hl, wDecompressScratch + 50 tiles
 	call .Pad5x5To7x7
-	ld hl, vTiles2
+	ld de, vTiles2
+	call .pic_dest
 	ld de, wDecompressScratch + 50 tiles
 	ld c, 7 * 7
 	ldh a, [hROMBank]
 	ld b, a
 	call Get2bpp
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .reset_vbk
 	; animation frames -> VRAM bank 1, after the padded base pic
 	ld a, BANK(vTiles3)
 	ldh [rVBK], a
@@ -7223,28 +7284,42 @@ LoadBrokenDisguisePic:
 	ldh a, [hROMBank]
 	ld b, a
 	call Get2bpp
-	xor a
-	ldh [rVBK], a
-	jr .done
+	jr .reset_vbk
 .backpic
 	ld a, BANK(MimikyuBrokenBackpic)
 	ld hl, MimikyuBrokenBackpic
 	ld de, wDecompressScratch
 	call FarDecompress
-	ld hl, vTiles2 tile $31
+	ld de, vTiles2 tile $31
+	call .pic_dest
 	ld de, wDecompressScratch
 	ld c, 6 * 6
 	ldh a, [hROMBank]
 	ld b, a
 	call Get2bpp
-.done
+.reset_vbk
+	xor a
+	ldh [rVBK], a
 	pop af
 	ldh [rSVBK], a
-	ld a, $1
+	pop af
 	ldh [hBGMapMode], a
 	pop bc
 	pop de
 	pop hl
+	ret
+
+.pic_dest:
+; de = the singles address of the turn holder's pic -> hl = where it is
+; (double battles: rVBK = 1 for a right-hand battler)
+	ld h, d
+	ld l, e
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	ldh a, [hBattleTurn]
+	ld b, a
+	farcall DB_PicDestFor
 	ret
 
 .Pad5x5To7x7:
@@ -7862,8 +7937,7 @@ CheckPlayerIsTrapped_One::
 	ld a, [wPlayerWrapCount]
 	and a
 	jr nz, .trapped
-	ld a, [wEnemySubStatus5]
-	bit SUBSTATUS_CANT_RUN, a
+	farcall DB_EnemyHoldsPlayer ; Mean Look, Jaw Lock
 	jr z, CheckOpponentTrapAbility
 .trapped
 	scf
@@ -8376,18 +8450,21 @@ RunResidualStatusAbilities::
 	scf
 	ret
 
-CheckGenderMatchup:
+CheckGenderMatchup::
 ; For the two active battlers: a = 0 if same gender, 1 if opposite
-; genders, 2 if either is genderless/unknown. (Same setup as
-; CheckOppositeGender in attract.asm, which lives in another bank.)
+; genders, 2 if either is genderless/unknown.
+; Double battles: when a battler targets its partner, the partner sits in the
+; other side's area (wDBMirror), so read its gender from its own party.
 	ld a, MON_SPECIES
 	call BattlePartyAttr
 	ld a, [hl]
 	ld [wCurPartySpecies], a
 	ld a, [wCurBattleMon]
 	ld [wCurPartyMon], a
-	xor a
-	ld [wMonType], a
+	ld a, [wDBMirror]
+	and 1 << DB_MIRROR_PLAYER_AREA_F
+	assert PARTYMON == 0 && OTPARTYMON == 1
+	ld [wMonType], a ; PARTYMON, or OTPARTYMON for a foe in the player area
 	farcall GetGender
 	jr c, .genderless
 	ld b, 1
@@ -8395,12 +8472,25 @@ CheckGenderMatchup:
 	dec b
 .got_gender
 	push bc
+	ld a, [wDBMirror]
+	bit DB_MIRROR_ENEMY_AREA_F, a
+	jr z, .enemy_gender
+	ld a, MON_SPECIES
+	call OTPartyAttr
+	ld a, [hl]
+	ld [wCurPartySpecies], a
+	ld a, [wCurOTMon]
+	ld [wCurPartyMon], a
+	xor a ; PARTYMON
+	jr .got_type
+.enemy_gender
 	ld a, [wTempEnemyMonSpecies]
 	ld [wCurPartySpecies], a
 	; The enemy's gender lives in wEnemyMonShinyGenderFlags (wild and trainer
 	; mons alike), which is what the WILDMON path of GetGender reads. The old
 	; TEMPMON path read a stale wTempMonUnused byte instead.
 	ld a, WILDMON
+.got_type
 	ld [wMonType], a
 	farcall GetGender
 	pop bc

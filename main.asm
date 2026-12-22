@@ -938,6 +938,8 @@ INCLUDE "engine/battle/double_battle_turn.asm"
 INCLUDE "engine/battle/double_battle_ui.asm"
 INCLUDE "engine/battle/double_battle_gfx.asm"
 INCLUDE "engine/battle/double_battle_font.asm"
+INCLUDE "engine/battle/double_battle_links.asm"
+INCLUDE "engine/battle/double_battle_boxes.asm"
 
 SECTION "Mobile Link Record", ROMX
 INCLUDE "engine/battle/link_record_mobile.asm"

@@ -17,11 +17,11 @@ opens the floor's original shop.
 | --- | --- |
 | Goldenrod Department Store 3F | TinyMushroom, Big Mushroom, Big Pearl, Polkadot Bow, Surf Mail, LiteBlueMail, PortraitMail |
 | Goldenrod Department Store 4F | Lovely Mail, Morph Mail, BlueSky Mail, Music Mail, Mirage Mail, Silver Leaf, Gold Leaf |
-| Celadon Department Store 3F | Normal Box, Gorgeous Box |
 | Celadon Department Store 4F | Rare Bone, Balm Mushroom, Comet Shard, Big Nugget, Pearl String |
 
 The first sixteen entries restore removed items. Normal/Gorgeous Box award
-the silver/gold trophy decorations and are consumed. Polkadot Bow provides
+the silver/gold trophy decorations and are consumed. They are no longer sold:
+the Mt. Moon gift shop sells each trophy once instead. Polkadot Bow provides
 a 20% Fairy-type held boost; Pink Bow remains the 20% Normal booster. All ten
 Mail designs work, including their original artwork and palette ordering.
 

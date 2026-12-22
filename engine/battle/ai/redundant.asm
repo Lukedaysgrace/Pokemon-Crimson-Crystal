@@ -114,8 +114,7 @@ AI_Redundant:
 	jp .NotRedundant
 
 .MeanLook:
-	ld a, [wEnemySubStatus5]
-	bit SUBSTATUS_CANT_RUN, a
+	farcall DB_EnemyHoldsPlayer
 	ret
 
 .Nightmare:

@@ -13,10 +13,7 @@ BattleCommand_Attract:
 	farcall AbilityPreventsAttraction
 	jr c, .failed
 
-	; re-fetch the address: the farcall macro clobbers hl
-	ld a, BATTLE_VARS_SUBSTATUS1_OPP
-	call GetBattleVarAddr
-	set SUBSTATUS_IN_LOVE, [hl]
+	farcall DB_InfatuateOpponent
 	call AnimateCurrentMove
 
 ; 'fell in love!'
@@ -27,47 +24,9 @@ BattleCommand_Attract:
 	jp FailMove
 
 CheckOppositeGender::
-	ld a, MON_SPECIES
-	call BattlePartyAttr
-	ld a, [hl]
-	ld [wCurPartySpecies], a
-
-	ld a, [wCurBattleMon]
-	ld [wCurPartyMon], a
-	xor a
-	ld [wMonType], a
-
-	farcall GetGender
-	jr c, .genderless_samegender
-
-	ld b, 1
-	jr nz, .got_gender
-	dec b
-
-.got_gender
-	push bc
-	ld a, [wTempEnemyMonSpecies]
-	ld [wCurPartySpecies], a
-	; The enemy's gender lives in wEnemyMonShinyGenderFlags (wild and trainer
-	; mons alike), which is what the WILDMON path of GetGender reads. The old
-	; TEMPMON path read a stale wTempMonUnused byte instead.
-	ld a, WILDMON
-	ld [wMonType], a
-	farcall GetGender
-	pop bc
-	jr c, .genderless_samegender
-
-	ld a, 1
-	jr nz, .got_enemy_gender
-	dec a
-
-.got_enemy_gender
-	xor b
-	jr z, .genderless_samegender
-
-	and a
-	ret
-
-.genderless_samegender
+; Carry unless the two active battlers are of opposite genders.
+	farcall CheckGenderMatchup ; 0 same, 1 opposite, 2 unknown
+	cp 1
+	ret z
 	scf
 	ret
