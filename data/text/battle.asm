@@ -598,7 +598,24 @@ EnduredText:
 InLoveWithText:
 	text "<USER>"
 	line "is in love with"
-	cont "<TARGET>!"
+	cont "@"
+	text_asm
+	; doubles: not always the Pokemon it is aiming at
+	ld hl, .Target
+	ld a, [wDoubleBattle]
+	and a
+	ret z
+	push bc
+	farcall DB_BufferLoveSource
+	pop bc
+	ld hl, .Source
+	ret
+.Target:
+	text "<TARGET>!"
+	prompt
+.Source:
+	text_ram wBattleDynamicNameBuffer
+	text "!"
 	prompt
 
 InfatuationText:

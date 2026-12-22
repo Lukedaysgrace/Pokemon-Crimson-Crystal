@@ -115,13 +115,13 @@ CeladonHotelKitchen_MapEvents:
 
 	db 3 ; bg events
 	bg_event  5,  0, BGEVENT_READ, CeladonHotelKitchenMenu
-	bg_event 10,  0, BGEVENT_READ, CeladonHotelKitchenPicture
+	bg_event 10,  1, BGEVENT_READ, CeladonHotelKitchenPicture
 	bg_event  7,  1, BGEVENT_ITEM, CeladonHotelKitchenHiddenFullRestore
 
 	db 6 ; object events
 	object_event  6,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, CeladonHotelKitchenHeadChefScript, -1
 	object_event  1,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, CeladonHotelKitchenChefStoveScript, -1
-	object_event 10,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, CeladonHotelKitchenChefSinkScript, -1
+	object_event 11,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, CeladonHotelKitchenChefSinkScript, -1
 	object_event  4,  4, SPRITE_CLERK, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, CeladonHotelKitchenChefRunnerScript, -1
 	object_event 13,  6, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, CeladonHotelKitchenChefPlatingScript, -1
 	object_event  8,  7, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotelKitchenWaitressScript, -1

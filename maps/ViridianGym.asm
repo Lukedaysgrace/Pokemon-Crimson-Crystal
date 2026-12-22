@@ -43,6 +43,9 @@ ViridianGymBlueScript:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_BLUE
+	setevent EVENT_BEAT_COOLTRAINERM_LARRY
+	setevent EVENT_BEAT_COOLTRAINERM_SNOW
+	setevent EVENT_BEAT_COOLTRAINERM_CYANIDE
 	opentext
 	writetext Text_ReceivedEarthBadge
 	playsound SFX_GET_BADGE

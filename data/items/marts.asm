@@ -37,7 +37,6 @@ Marts:
 	dw MartMahoganyHeldItems
 	dw MartExpanded0
 	dw MartExpanded1
-	dw MartExpanded2
 	dw MartExpanded3
 	dw MartShucks
 .End
@@ -432,12 +431,6 @@ MartExpanded1:
 	dw MIRAGE_MAIL
 	dw SILVER_LEAF
 	dw GOLD_LEAF
-	dw -1
-
-MartExpanded2:
-	db 2
-	dw NORMAL_BOX
-	dw GORGEOUS_BOX
 	dw -1
 
 MartExpanded3:

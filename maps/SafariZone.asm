@@ -37,57 +37,6 @@ SafariZoneHiddenNugget:
 SafariZoneHiddenPPUp:
 	hiddenitem PP_UP, EVENT_SAFARI_ZONE_HIDDEN_PP_UP
 
-SafariZoneEntranceSign:
-	jumptext SafariZoneEntranceSignText
-
-SafariZoneLakeSign:
-	jumptext SafariZoneLakeSignText
-
-SafariZoneWoodsSign:
-	jumptext SafariZoneWoodsSignText
-
-SafariZoneRockyHillsSign:
-	jumptext SafariZoneRockyHillsSignText
-
-SafariZoneEntranceSignText:
-	text "SAFARI ZONE"
-
-	para "Every area is home"
-	line "to different #-"
-	cont "MON. Explore them"
-	cont "all!"
-
-	para "Cross the bridge"
-	line "over the lake to"
-	cont "reach the SAFARI"
-	cont "ZONE NORTH."
-	done
-
-SafariZoneLakeSignText:
-	text "LAKE AREA"
-
-	para "Water-loving #-"
-	line "MON splash around"
-	cont "in the mud and the"
-	cont "puddles."
-	done
-
-SafariZoneWoodsSignText:
-	text "THE WOODS"
-
-	para "Bug #MON hide in"
-	line "the tall grass"
-	cont "under the trees."
-	done
-
-SafariZoneRockyHillsSignText:
-	text "ROCKY HILLS"
-
-	para "#MON burrow in"
-	line "the bare dirt."
-	cont "Watch your step!"
-	done
-
 SafariZone_MapEvents:
 	db 0, 0 ; filler
 
@@ -98,11 +47,7 @@ SafariZone_MapEvents:
 
 	db 0 ; coord events
 
-	db 7 ; bg events
-	bg_event 28, 45, BGEVENT_READ, SafariZoneEntranceSign
-	bg_event 25,  5, BGEVENT_READ, SafariZoneLakeSign
-	bg_event 43, 43, BGEVENT_READ, SafariZoneWoodsSign
-	bg_event 17, 35, BGEVENT_READ, SafariZoneRockyHillsSign
+	db 3 ; bg events
 	bg_event  8, 12, BGEVENT_ITEM, SafariZoneHiddenRareCandy
 	bg_event 19, 25, BGEVENT_ITEM, SafariZoneHiddenNugget
 	bg_event 31, 18, BGEVENT_ITEM, SafariZoneHiddenPPUp

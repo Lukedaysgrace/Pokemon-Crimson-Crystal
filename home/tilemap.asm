@@ -43,11 +43,11 @@ ApplyTilemap::
 	jr CopyTilemapAtOnce
 
 .dmg
-; WaitBGMap
-	ld a, 1
-	ldh [hBGMapMode], a
-	ld c, 4
-	jp DelayFrames
+	push hl
+	farcall DB_ApplyTilemap ; doubles need the attributes too
+	pop hl
+	ret c
+	jr WaitBGMap
 
 CGBOnly_CopyTilemapAtOnce::
 	ldh a, [hCGB]

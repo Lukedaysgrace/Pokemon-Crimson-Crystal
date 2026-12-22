@@ -1624,6 +1624,7 @@ WebEntryLowerSpeed:
 	jr nz, .known_source
 	dec a ; $ff marks a web with no known setter; never reflect at a bystander
 .known_source
+	farcall_a DB_FaceWebSetter
 	ld [wEntryWebStatDrop], a
 	; Entry effects must neither inherit stale move failures nor leave them
 	; behind when Clear Body, Contrary, the stage floor, etc. stop a drop.
@@ -2177,11 +2178,8 @@ BattleJawLock_Core:
 ; Trap the target: set the user's flag.
 	call .TargetIsGhost
 	jr z, .trap_user
-	ld a, BATTLE_VARS_SUBSTATUS5
-	call GetBattleVarAddr
-	bit SUBSTATUS_CANT_RUN, [hl]
-	jr nz, .trap_user
-	set SUBSTATUS_CANT_RUN, [hl]
+	farcall DB_TrapOpponent
+	jr c, .trap_user
 	ld hl, JawLockTargetTrappedText
 	call StdBattleTextbox
 
@@ -2189,11 +2187,10 @@ BattleJawLock_Core:
 ; Trap the user: set the target's flag.
 	call .UserIsGhost
 	ret z
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
-	call GetBattleVarAddr
-	bit SUBSTATUS_CANT_RUN, [hl]
-	ret nz
-	set SUBSTATUS_CANT_RUN, [hl]
+	farcall SwitchTurn
+	farcall DB_TrapOpponent
+	farcall SwitchTurn ; (preserves the flags)
+	ret c
 	ld hl, JawLockUserTrappedText
 	jp StdBattleTextbox
 

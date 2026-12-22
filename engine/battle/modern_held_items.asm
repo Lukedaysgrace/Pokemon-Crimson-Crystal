@@ -361,9 +361,8 @@ ModernQuickPowder_Core::
 	and a
 	ld a, [wTempEnemyMonSpecies]
 	jr nz, .species
-	ld hl, wPartyMon1Species
-	ld a, [wCurBattleMon]
-	call GetPartyLocation
+	ld a, MON_SPECIES
+	call BattlePartyAttr
 	ld a, [hl]
 .species
 	call GetPokemonIndexFromID
@@ -583,6 +582,23 @@ ModernThroatSpray_Core::
 	and a
 	ret nz
 .used
+	; Double battles: not before a spread move has hit its last target.
+	ld a, [wDBSpread]
+	and a
+	jr z, ModernThroatSpray_Boost
+	ld hl, wDBMoveEndPending
+	set DB_MOVEEND_SPRAY_F, [hl]
+	ret
+
+ModernThroatSpray_Apply::
+; RunSpreadMoveEnd: a spread sound move has landed.
+	farcall UserHasFainted
+	ret z
+	callfar GetUserItem
+	ld a, b
+	cp HELD_THROAT_SPRAY
+	ret nz
+ModernThroatSpray_Boost:
 	; A successful sound move uses the item even if its boost is capped.
 	; Contrary may lower Special Attack from +6, so the ordinary stat
 	; command must resolve the direction and cap after consumption.

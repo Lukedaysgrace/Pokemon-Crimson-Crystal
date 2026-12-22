@@ -1,0 +1,162 @@
+# Effects that tie one battler to another, state that belongs to a position,
+# and things the partner or its reserves must not be mistaken for.
+- name: A Wish belongs to its position, not to the partner's replacement
+  rng: forced_low
+  turns: 2
+  player:  {species: CHANSEY, ability: NO_ABILITY, moves: [WISH, SPLASH], hp: 50}
+  player2: {species: SUNKERN, level: 2, ability: NO_ABILITY, moves: [SPLASH], hp: 1}
+  player3: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH], hp: 10}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SWIFT]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: [1, 2]
+  assert: ["pr.species == 'SNORLAX'", "pr.hp <= pr.maxhp // 10 + 1"]
+
+- name: A fainted user's Wish heals its replacement
+  rng: forced_low
+  turns: 2
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: CHANSEY, ability: NO_ABILITY, moves: [WISH, SPLASH], hp: 2}
+  player3: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH], hp: 10}
+  enemy:   {species: SHUCKLE, ability: NO_ABILITY, moves: [SWIFT]}
+  enemy2:  {species: SHUCKLE, ability: NO_ABILITY, moves: [SPLASH]}
+  assert: ["pr.species == 'SNORLAX'", "pr.hp > pr.maxhp // 5"]
+
+- name: A sleeping Pokemon with no target left just sleeps
+  rng: forced_high
+  player:  {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [TACKLE], status_byte: 3}
+  player2: {species: ELECTRODE, level: 100, ability: NO_ABILITY, moves: [SWIFT]}
+  enemy:   {species: SUNKERN, level: 2, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SUNKERN, level: 2, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy3:  {species: SUNKERN, level: 2, ability: NO_ABILITY, moves: [SPLASH]}
+  assert: ["pl.pp[0] == 35", "pl.status == 2", "not textbox_seen('DBText_NoTarget')"]
+
+- name: Attraction ends when the attractor leaves
+  rng: forced_low
+  turns: 2
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: CHANSEY, ability: NO_ABILITY, moves: [ATTRACT]}
+  player3: {species: CHANSEY, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script2: [1, "switch:3"]
+  target_script2: [el]
+  assert: ["pr.party_index == 2", "el.substatus[0] & 128 == 0"]
+
+- name: Attraction stays when only the attractor's partner leaves
+  rng: forced_low
+  turns: 2
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: CHANSEY, ability: NO_ABILITY, moves: [ATTRACT, SPLASH]}
+  player3: {species: CHANSEY, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: [1, "switch:3"]
+  move_script2: [1, 2]
+  target_script2: [el]
+  assert: ["pl.party_index == 2", "el.substatus[0] & 128 != 0"]
+
+- name: Mean Look holds the battler it hit (the foe picks the right one here)
+  rng: forced_low
+  turns: 2
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SUNKERN, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [MEAN_LOOK]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: [1, 1]
+  move_script2: [1, "switch:3"]
+  assert: ["pr.species == 'SUNKERN'", "wram('wDebugSwitchBlocked') == 1"]
+
+- name: Mean Look doesn't hold its target's partner
+  rng: forced_low
+  turns: 2
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SUNKERN, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [MEAN_LOOK]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: [1, "switch:3"]
+  assert: ["pl.species == 'MEW'", "pr.species == 'SUNKERN'", "wram('wDebugSwitchBlocked') == 0"]
+
+- name: The partner's attack doesn't use up a Lock-On
+  rng: forced_low
+  turns: 2
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [TACKLE]}
+  player2: {species: SHUCKLE, ability: NO_ABILITY, moves: [LOCK_ON, SPLASH]}
+  enemy:   {species: SHUCKLE, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SHUCKLE, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [el, el]
+  target_script2: [el]
+  move_script2: [1, 2]
+  assert: ["el.substatus[4] & 32 != 0", "el.hp < el.maxhp"]
+
+- name: A move learned by the battler outside the working pair is usable at once
+  # (doubles_frames.py also replays this one: the level-up and move boxes)
+  boxes_over_field: true
+  rng: forced_low
+  turns: 2
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  player2: {species: PIDGEY, level: 5, ability: NO_ABILITY, moves: [SPLASH, GROWL, LEER, TAIL_WHIP]}
+  enemy:   {species: CHANSEY, level: 30, ability: NO_ABILITY, moves: [SPLASH], hp: 5}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy3:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  assert:
+    - pr.level > 5 and pr.moves[0] != wram('wPartyMon1Moves')
+    - pr.moves[0] == wram('wPartyMon2Moves', 0) and pr.moves[1] == wram('wPartyMon2Moves', 1)
+    - pr.moves[2] == wram('wPartyMon2Moves', 2) and pr.moves[3] == wram('wPartyMon2Moves', 3)
+
+- name: Moxie doesn't strengthen the later hits of the same spread move
+  rng: forced_low
+  player:  {species: PINSIR, ability: MOXIE, moves: [ROCK_SLIDE]}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SUNKERN, level: 2, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  assert: ["pl.stat_levels[0] == 1", "0 < er.maxhp - er.hp < 50"]
+
+- name: Throat Spray works once, after every target was hit
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [HYPER_VOICE], item: THROAT_SPRAY}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  assert: ["er.hp == el.hp < el.maxhp", "pl.stat_levels[3] == 1", "pl.item == 0"]
+
+- name: Two foes never choose the same reserve
+  rng: forced_low
+  player:  {species: GOLDUCK, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: GOLDUCK, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: ARCANINE, ability: NO_ABILITY, moves: [EMBER]}
+  enemy2:  {species: ARCANINE, ability: NO_ABILITY, moves: [EMBER]}
+  enemy3:  {species: VAPOREON, ability: WATER_ABSORB, moves: [THUNDERBOLT]}
+  enemy4:  {species: SNORLAX, ability: NO_ABILITY, moves: [THUNDERBOLT]}
+  assert: ["el.species == 'VAPOREON'", "er.species == 'SNORLAX'"]
+
+- name: Pickpocket works on Circle Throw when only the partner is left
+  rng: forced_low
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [CIRCLE_THROW], item: MYSTIC_WATER}
+  player2: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, ability: PICKPOCKET, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [el]
+  assert: ["pl.item == 0 and el.item != 0"]
+
+- name: Mirror Armor sends a web's Speed drop back to a right-hand setter
+  rng: forced_low
+  turns: 3
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, ability: MIRROR_ARMOR, moves: [SPLASH]}
+  player3: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEW, ability: NO_ABILITY, moves: [STICKY_WEB]}
+  move_script2: ["switch:3", 1, "switch:2"]
+  assert: ["pr.party_index == 1", "er.stat_levels[2] == -1", "el.stat_levels[2] == pr.stat_levels[2] == 0"]
+- name: Mirror Armor sends a web's Speed drop back to a left-hand setter
+  rng: forced_low
+  turns: 3
+  player:  {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, ability: MIRROR_ARMOR, moves: [SPLASH]}
+  player3: {species: SNORLAX, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: MEW, ability: NO_ABILITY, moves: [STICKY_WEB]}
+  enemy2:  {species: MEW, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script2: ["switch:3", 1, "switch:2"]
+  assert: ["pr.party_index == 1", "el.stat_levels[2] == -1", "er.stat_levels[2] == pr.stat_levels[2] == 0"]

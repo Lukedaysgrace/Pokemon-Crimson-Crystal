@@ -7,8 +7,7 @@ AI_EnemyIsTrapped::
 	ld a, [wEnemyMonType2]
 	cp GHOST
 	jr z, .ability
-	ld a, [wPlayerSubStatus5]
-	bit SUBSTATUS_CANT_RUN, a
+	farcall DB_PlayerHoldsEnemy
 	jr nz, .trapped
 	ld a, [wEnemyWrapCount]
 	and a
@@ -42,8 +41,7 @@ AI_SwitchOrTryItem:
 	ld a, [wEnemyMonType2]
 	cp GHOST
 	jr z, .check_trap_ability
-	ld a, [wPlayerSubStatus5]
-	bit SUBSTATUS_CANT_RUN, a
+	farcall DB_PlayerHoldsEnemy
 	jr nz, DontSwitch
 
 	ld a, [wEnemyWrapCount]

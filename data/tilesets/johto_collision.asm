@@ -245,3 +245,4 @@
 	tilecoll WATER, WATER, WATER, WATER ; f4
 	tilecoll WATER, WATER, WATER, WATER ; f5
 	tilecoll WATER, WATER, WATER, WATER ; f6
+	tilecoll FLOOR, FLOOR, FLOOR, HEADBUTT_TREE ; f7

@@ -1315,6 +1315,9 @@ DB_GfxLoadPicNoSub:
 .done
 	xor a
 	ldh [rVBK], a
+	ld a, [wDBGfxTmp + 3]
+	ld b, a
+	farcall ReapplyBrokenDisguiseIn
 	pop af
 	ld [wCurPartySpecies], a
 	ret

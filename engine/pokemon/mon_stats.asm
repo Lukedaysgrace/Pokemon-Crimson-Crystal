@@ -216,6 +216,7 @@ PrintStatDifferences:
 	ret
 
 .PrintStatDisplay:
+	farcall DB_HoldTilemap ; double battles: the box is sent whole
 	push de
 	push bc
 	call .PrintStatNames
@@ -223,7 +224,9 @@ PrintStatDifferences:
 	add hl, bc
 	pop bc
 	pop de
-	jp .PrintStats
+	call .PrintStats
+	farcall DB_ApplyTilemap
+	ret
 
 .PrintStatNames:
 ; Draws the box and places the six stat names single-spaced, returning hl at the

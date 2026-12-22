@@ -14,6 +14,7 @@ CutTreeBlockPointers:
 	db $5f, $3d, 0 ; tree
 	db $63, $3f, 0 ; tree
 	db $67, $3e, 0 ; tree
+	db $9a, $f7, 0 ; tree (Route 42)
 	db -1 ; end
 
 .johto_modern:

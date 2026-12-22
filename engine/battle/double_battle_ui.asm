@@ -538,7 +538,8 @@ DB_PickEnemyReplacement:
 
 DB_AIHideExcluded:
 ; Hide (HP 0) the OT party slots the battler at [wDBAIPos] may not bring in:
-; the other trainer's in a tag battle, and its partner's active Pokemon.
+; the other trainer's in a tag battle, its partner's active Pokemon, and the
+; one its partner chose to switch to this turn.
 	xor a
 	ld [wDBHiddenMask], a
 	ld c, 0
@@ -665,6 +666,22 @@ DB_AIExcluded:
 	cp c
 	jr z, .yes
 .no_partner
+	; the reserve the partner is about to switch to
+	ld a, b
+	ld hl, wDBActed
+	call DB_ReadVar
+	and a
+	jr nz, .no_switch
+	ld a, b
+	call DB_GetAction
+	cp DBACTION_SWITCH
+	jr nz, .no_switch
+	ld a, b
+	ld hl, wDBActionParam
+	call DB_ReadVar
+	cp c
+	jr z, .yes
+.no_switch
 	; tag battle: the other trainer's team
 	push bc
 	ld hl, wDBTagSplit

@@ -12,6 +12,7 @@ and checks every frame of VRAM while the doubles screen is up:
             either bank.
   layout    inside a pic rectangle, a font glyph (bank 0 $80+) or a HUD
             tile (bank 1 $80-$a8): the attribute map itself is wrong.
+            Skipped for a test with `boxes_over_field: true`.
 
 Usage:
     python3 tools/battletest/doubles_frames.py [-k filter] [file.yaml ...]
@@ -137,6 +138,9 @@ def main():
             # an intro frame draws the singles text box before the doubles
             # one; row 12 box-drawing tiles there are not a pic problem
             layout = [e for e in layout if not (e[2][2] == 12 and 0xBA <= e[2][3][0] <= 0xC4)]
+            # the level-up and move boxes are meant to cover the pics
+            if test.get("boxes_over_field"):
+                layout = []
             # a small single-frame mixed event is an animation frame drawn
             # between two map states; count lasting or large ones
             bad_mixed = []

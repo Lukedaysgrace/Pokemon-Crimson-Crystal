@@ -211,12 +211,18 @@ DB_SetupPlayerBattler:
 	call DB_Unmirror
 	ld c, 0
 	call DB_UnloadArea
+	; As in singles, the newcomer takes over from whoever held this position,
+	; so what belongs to the position (a pending Wish) carries over. The area
+	; may have held the partner, whose state must not be inherited.
+	pop af
+	push af
+	ld c, 0
+	call DB_LoadToArea
 	ld a, [wCurPartyMon]
 	ld [wCurBattleMon], a
 	farcall InitBattleMon
 	farcall ResetPlayerStatLevels
 	farcall NewBattleMonStatus
-	farcall BreakAttraction
 	xor a
 	ld [wPlayerIsSwitching], a
 	ld [wPlayerSubstituteHP], a
@@ -229,6 +235,8 @@ DB_SetupPlayerBattler:
 	ld [wCurPlayerMove], a
 	pop af
 	ld [wDBLoadedPlayer], a
+	farcall_a DB_ClearLinks
+	ld a, [wDBLoadedPlayer]
 	ld b, 1
 	call DB_SetActive
 	ld c, 0
@@ -245,12 +253,17 @@ DB_SetupEnemyBattler:
 	ld c, 1
 	call DB_UnloadArea
 	pop bc
+	pop af
+	push af
+	push bc
+	ld c, 1
+	call DB_LoadToArea ; (see DB_SetupPlayerBattler)
+	pop bc
 	farcall LoadEnemyMonToSwitchTo
 	ld a, [wCurPartyMon]
 	ld [wCurOTMon], a
 	farcall NewEnemyMonStatus
 	farcall ResetEnemyStatLevels
-	farcall BreakAttraction
 	farcall ToxicRestoreEnemy_Core
 	xor a
 	ld [wEnemyIsSwitching], a
@@ -265,6 +278,8 @@ DB_SetupEnemyBattler:
 	pop af
 	ld [wDBLoadedEnemy], a
 	push af
+	farcall_a DB_ClearLinks
+	ld a, [wDBLoadedEnemy]
 	ld b, 1
 	call DB_SetActive
 	ld c, 1
@@ -512,6 +527,54 @@ DB_IntroEntryEffects:
 	ld a, BANK(wDBOrder)
 	call FarCopyWRAM
 	jp DB_RunSendQueue
+
+DB_SortSendQueue:
+; Pokemon sent out together: their entry effects run fastest first.
+	ld a, [wDBQueueLen]
+	cp 2
+	ret c
+	; e = the queued positions, a bit each
+	ld e, 0
+	ld c, 0
+.collect
+	ld a, c
+	ld hl, wDBSendQueue
+	call DB_ReadVar
+	call DB_PartyBit
+	or e
+	ld e, a
+	inc c
+	ld a, [wDBQueueLen]
+	cp c
+	jr nz, .collect
+	push de
+	call DB_SpeedOrder
+	pop de
+	; the queue again, in that order
+	ld d, 0
+	ld c, 0
+.sort
+	ld a, c
+	ld hl, wDBOrder
+	call DB_ReadVar
+	cp DB_NO_POSITION
+	ret z
+	push af
+	call DB_PartyBit
+	pop hl
+	and e
+	jr z, .next
+	ld b, h ; the position
+	ld a, d
+	ld hl, wDBSendQueue
+	call DB_WriteVar
+	inc d
+.next
+	inc c
+	ld a, c
+	cp NUM_DB_POSITIONS
+	jr c, .sort
+	ret
 
 DB_RunSendQueue:
 ; Run entry effects for each position in wDBSendQueue ($ff-terminated).
@@ -792,6 +855,7 @@ DB_StartOfTurn:
 	; per-battler resets, done in the blocks
 	call DB_UnloadAll
 	call DB_ValidateBinds
+	farcall DB_ValidateLinks
 	xor a
 .reset
 	ld [wDBTmpIndex], a
@@ -1401,6 +1465,8 @@ DB_ExecuteActions:
 	ld a, [wBattleEnded]
 	and a
 	jr nz, .done
+	call DB_UnloadAll
+	farcall DB_ValidateLinks ; whoever left or fainted lets go
 .next
 	; this position's turn is over (it moved, switched, couldn't, or left)
 	ld a, [wDBActing]
@@ -1598,16 +1664,17 @@ DB_DoMove:
 	cp [hl]
 	jp c, .target_loop
 .post
-	; once-per-move user effects of a spread move (Life Orb)
+	; once-per-move user effects of a spread move (Life Orb, Moxie...)
 	xor a
 	ld [wDBSpread], a
-	ld a, [wDBLifeOrbPending]
+	ld a, [wDBMoveEndPending]
 	and a
-	jr z, .no_life_orb
+	jr z, .none_pending
+	ld b, a
 	xor a
-	ld [wDBLifeOrbPending], a
-	farcall LifeOrbRecoil_Apply
-.no_life_orb
+	ld [wDBMoveEndPending], a
+	farcall RunSpreadMoveEnd
+.none_pending
 	farcall RunPostActionAbilityUpdates
 .finish
 	xor a
@@ -1615,7 +1682,7 @@ DB_DoMove:
 	ld [wDBSpreadHit], a
 	ld [wDBSpreadParam], a
 	ld [wDBSpreadAnimated], a
-	ld [wDBLifeOrbPending], a
+	ld [wDBMoveEndPending], a
 	jp DB_RunPendingSwitch
 
 DB_DartsMissRedirect:
@@ -1846,6 +1913,18 @@ DB_NoTarget:
 ; user isn't left in the air.
 	ld a, [wDBTmpPos]
 	call DB_LoadSelf
+	farcall EndUserDestinyBond
+	; It may not get as far as missing its target: recharging, sleep,
+	; flinching, confusion and paralysis come first, as always.
+	xor a
+	ld [wTurnEnded], a
+	farcall CheckTurn
+	ld a, [wTurnEnded]
+	and a
+	jr z, .can_move
+	farcall ModernMetronomeLostTurn_Core
+	ret
+.can_move
 	call DB_NoTargetUnlock ; nz: was a continuing move
 	call z, DB_NoTargetSpendPP
 	ld hl, DBText_NoTarget
@@ -2485,7 +2564,9 @@ DB_RunPendingSwitch:
 	ld a, [wDBPendPos]
 	ld [wDBTmpPos], a
 	push bc
-	call DB_IsActive
+	call DB_StoreLoaded
+	ld a, [wDBTmpPos]
+	call DB_LiveAt
 	pop bc
 	ret z ; fainted meanwhile
 	ld a, b
@@ -3315,6 +3396,7 @@ DB_EndOfTurn:
 	farcall HandleWeather
 	call .ended
 	ret nz
+	farcall PlayPerTurnWeatherAnim ; (rain, sun) once, not once per pair
 	ld hl, .PairRoutines1
 	call .run_list
 	ret nz
@@ -3850,6 +3932,7 @@ DB_Replacements:
 	ld [hl], a
 	pop af
 	ldh [rSVBK], a
+	call DB_SortSendQueue
 	call DB_RunSendQueue
 	call DB_CheckAllFaints
 	ld a, [wBattleEnded]
@@ -4040,10 +4123,8 @@ DB_ResolveFoeTarget:
 	call GetBattleVar
 	bit SUBSTATUS_PROTECT, a
 	jr nz, .blocked
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
-	call GetBattleVar
-	bit SUBSTATUS_LOCK_ON, a
-	jr nz, .reachable
+	farcall DB_AimedAtOpponent
+	jr z, .reachable
 	farcall SemiInvulnerableMiss_Core ; includes No Guard and Gas
 	pop bc
 	ret

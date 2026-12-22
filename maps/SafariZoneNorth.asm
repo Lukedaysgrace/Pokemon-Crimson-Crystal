@@ -41,52 +41,6 @@ SafariZoneNorthHiddenRareCandy:
 SafariZoneNorthHiddenMaxEther:
 	hiddenitem MAX_ETHER, EVENT_SAFARI_ZONE_NORTH_HIDDEN_MAX_ETHER
 
-SafariZoneNorthSign:
-	jumptext SafariZoneNorthSignText
-
-SafariZoneNorthFrostedFieldSign:
-	jumptext SafariZoneNorthFrostedFieldSignText
-
-SafariZoneNorthForestSign:
-	jumptext SafariZoneNorthForestSignText
-
-SafariZoneNorthMountainSign:
-	jumptext SafariZoneNorthMountainSignText
-
-SafariZoneNorthSignText:
-	text "SAFARI ZONE NORTH"
-
-	para "Deep forest, open"
-	line "meadow, mountains"
-	cont "and a frosted"
-	cont "field!"
-	done
-
-SafariZoneNorthFrostedFieldSignText:
-	text "FROSTED FIELD"
-
-	para "Icy #MON live"
-	line "in the snowy grass."
-
-	para "Careful, the ice"
-	line "is slippery!"
-	done
-
-SafariZoneNorthForestSignText:
-	text "DEEP FOREST"
-
-	para "Don't get lost"
-	line "among the trees!"
-	done
-
-SafariZoneNorthMountainSignText:
-	text "MOUNTAIN PASS"
-
-	para "#MON lurk on the"
-	line "bare ground"
-	cont "between the cliffs."
-	done
-
 SafariZoneNorth_MapEvents:
 	db 0, 0 ; filler
 
@@ -96,11 +50,7 @@ SafariZoneNorth_MapEvents:
 
 	db 0 ; coord events
 
-	db 7 ; bg events
-	bg_event 28, 41, BGEVENT_READ, SafariZoneNorthSign
-	bg_event 25, 25, BGEVENT_READ, SafariZoneNorthFrostedFieldSign
-	bg_event 17, 31, BGEVENT_READ, SafariZoneNorthForestSign
-	bg_event 37, 27, BGEVENT_READ, SafariZoneNorthMountainSign
+	db 3 ; bg events
 	bg_event 38, 36, BGEVENT_ITEM, SafariZoneNorthHiddenStarPiece
 	bg_event 50, 18, BGEVENT_ITEM, SafariZoneNorthHiddenRareCandy
 	bg_event  6, 30, BGEVENT_ITEM, SafariZoneNorthHiddenMaxEther

@@ -3908,17 +3908,18 @@ ResetSharedSwitchState:
 	xor a
 	ld [wLastPlayerCounterMove], a
 	ld [wLastEnemyCounterMove], a
-	; In doubles the loaded foe may be bound by the partner. The entrant
-	; resets its own count and DB_ValidateBinds checks the actual binder.
+	; In doubles the loaded foe may be bound, aimed at or trapping the
+	; partner. The entrant resets its own state, and DB_ValidateBinds and
+	; DB_ValidateLinks check the actual source of the others'.
 	ld a, [wDoubleBattle]
 	and a
 	jr nz, .doubles
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a
-.doubles
-	xor a
 	res SUBSTATUS_CANT_RUN, [hl]
 	res SUBSTATUS_LOCK_ON, [hl]
+.doubles
+	xor a
 	ret
 
 NewEnemyMonStatus:
@@ -7838,7 +7839,7 @@ GiveExperiencePoints:
 	ld [wMonType], a
 	predef CopyMonToTempMon
 	callfar PrintStatDifferences
-	call Call_LoadTempTileMapToTileMap
+	farcall DB_CloseBox
 	; The stat box's Textbox painted its area with the text palette; restoring
 	; the tilemap doesn't undo that, so rebuild the battle attribute map.
 	call RestoreBattleAttrMapAfterLevelUp
@@ -8477,9 +8478,8 @@ DropPlayerSub:
 	predef GetUnownLetter
 	ld de, vTiles2 tile $31
 	predef GetMonBackpic
-	pop af
-	ld [wCurPartySpecies], a
-	ret
+	ld b, 0
+	jr ReloadedMonPic
 
 GetBattleMonBackpic_DoAnim:
 	ldh a, [hBattleTurn]
@@ -8521,6 +8521,10 @@ DropEnemySub:
 	predef GetUnownLetter
 	ld de, vTiles2
 	predef GetAnimatedFrontpic
+	ld b, 1
+ReloadedMonPic:
+; b = side; [sp] = the caller's wCurPartySpecies
+	farcall ReapplyBrokenDisguiseIn ; a busted Mimikyu stays busted
 	pop af
 	ld [wCurPartySpecies], a
 	ret

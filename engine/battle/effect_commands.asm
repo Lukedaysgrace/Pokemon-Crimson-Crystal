@@ -1961,10 +1961,7 @@ BattleCommand_CheckHit:
 .LockOn:
 ; Return nz if we are locked-on and aren't trying to use Earthquake,
 ; Fissure or Magnitude on a monster that is flying.
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
-	call GetBattleVarAddr
-	bit SUBSTATUS_LOCK_ON, [hl]
-	res SUBSTATUS_LOCK_ON, [hl]
+	farcall DB_SpendAim
 	ret z
 
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
@@ -6595,14 +6592,8 @@ BattleCommand_ArenaTrap:
 
 	; Switching, fleeing and Teleport all check the opposing trapper's
 	; flag. Store it on the user, including when Magic Bounce reflects it.
-	ld a, BATTLE_VARS_SUBSTATUS5
-	call GetBattleVarAddr
-	bit SUBSTATUS_CANT_RUN, [hl]
-	jr nz, .failed
-
-; Otherwise trap the opponent.
-
-	set SUBSTATUS_CANT_RUN, [hl]
+	farcall DB_TrapOpponent
+	jr c, .failed
 	call AnimateCurrentMove
 	ld hl, CantEscapeNowText
 	jp StdBattleTextbox
@@ -6895,10 +6886,9 @@ BattleCommand_Burn:
 CheckHiddenOpponent:
 	; Lock-On/Mind Reader also bypass semi-invulnerability for secondary
 	; commands that call this helper instead of BattleCommand_CheckHit.
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
-	call GetBattleVar
-	cpl
-	and 1 << SUBSTATUS_LOCK_ON
+	push hl
+	farcall DB_AimedAtOpponent
+	pop hl
 	ret z
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar

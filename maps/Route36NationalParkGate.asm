@@ -238,8 +238,8 @@ Route36Officer_ContestHasConcluded:
 	iftrue .Stone
 	checkevent EVENT_CONTEST_OFFICER_HAS_PP_UP
 	iftrue .PPUp
-	checkevent EVENT_CONTEST_OFFICER_HAS_APRICORN
-	iftrue .Apricorn
+	checkevent EVENT_CONTEST_OFFICER_HAS_BERRY
+	iftrue .Berry
 	writetext Route36NationalParkGateOfficer1ContestIsOverText
 	waitbutton
 	closetext
@@ -332,12 +332,12 @@ Route36Officer_ContestHasConcluded:
 	closetext
 	end
 
-.Apricorn:
+.Berry:
 	writetext Route36NationalParkGateOfficer1HeresThePrizeText
 	buttonsound
-	verbosegiveitem WHT_APRICORN
+	verbosegiveitem BERRY
 	iffalse .BagFull
-	clearevent EVENT_CONTEST_OFFICER_HAS_APRICORN
+	clearevent EVENT_CONTEST_OFFICER_HAS_BERRY
 	closetext
 	end
 
