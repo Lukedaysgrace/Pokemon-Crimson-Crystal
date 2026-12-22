@@ -363,8 +363,6 @@ TilesetKabutoWordRoomAnim:
 TilesetOmanyteWordRoomAnim:
 TilesetAerodactylWordRoomAnim:
 TilesetShucksAnim:
-TilesetTriadLoungeAnim:
-TilesetTriadVaultAnim:
 TilesetVioletGymAnim:
 TilesetGoldenrodGymAnim:
 TilesetMahoganyGymAnim:

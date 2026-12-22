@@ -62,9 +62,8 @@
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 3d
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 3e
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 3f
-	tilecoll WALL, DOOR, FLOOR, FLOOR ; 40
 ; Celadon Hotel reception counter and split entrance mat
-	tilecoll COUNTER, COUNTER, FLOOR, FLOOR ; 41
-	tilecoll FLOOR, FLOOR, FLOOR, WARP_CARPET_DOWN ; 42
-	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, FLOOR ; 43
-	tilecoll WALL, FLOOR, WALL, FLOOR ; 44 Celadon Hotel bench with seated child
+	tilecoll COUNTER, COUNTER, FLOOR, FLOOR ; 40
+	tilecoll FLOOR, FLOOR, FLOOR, WARP_CARPET_DOWN ; 41
+	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, FLOOR ; 42
+	tilecoll WALL, FLOOR, WALL, FLOOR ; 43 Celadon Hotel bench with seated child

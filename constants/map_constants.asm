@@ -285,7 +285,6 @@ ENDM
 	map_const ROUTE_34_ILEX_FOREST_GATE,                    5,  4 ; 23
 	map_const DAY_CARE,                                     5,  4 ; 24
 	map_const SHUCKS,                                      10,  8 ; 25
-	map_const GOLDENROD_TRIAD_LOUNGE,                       8,  6 ; 26
 
 	newgroup                                                      ; 12
 
@@ -426,7 +425,7 @@ ENDM
 	map_const ROUTE_16_GATE,                                5,  4 ; 24
 	map_const ROUTE_7_SAFFRON_GATE,                         5,  4 ; 25
 	map_const ROUTE_17_ROUTE_18_GATE,                       5,  4 ; 26
-	map_const CELADON_TRIAD_VAULT,                          8,  6 ; 27
+	map_const CELADON_HOTEL_KITCHEN,                          8,  5 ; 27 (keeps the later rooms' saved map numbers)
 	map_const CELADON_CHIEF_HOUSE,                          4,  4 ; 28
 	map_const CELADON_HOTEL,                               10,  5 ; 29
 	map_const CELADON_HOTEL_2F,                              10,  3 ; 30
@@ -440,7 +439,6 @@ ENDM
 	map_const CELADON_HOTEL_ROOM_303,                         5,  4 ; 38
 	map_const CELADON_HOTEL_ROOM_401,                         6,  4 ; 39
 	map_const CELADON_HOTEL_PENTHOUSE,                        8,  5 ; 40
-	map_const CELADON_HOTEL_KITCHEN,                          8,  5 ; 41
 
 	newgroup                                                      ; 22
 

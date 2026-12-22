@@ -55,8 +55,6 @@ Tilesets::
 	tileset TilesetLancesRoom
 	tileset TilesetCeruleanGym
 	tileset TilesetShucks
-	tileset TilesetTriadLounge
-	tileset TilesetTriadVault
 	tileset TilesetSeafoam
 	tileset TilesetVolcanoGym
 	tileset TilesetVioletGym

@@ -307,5 +307,5 @@ ItemNames::
 	db "SHUCK'S SPC.@"
 	db "SHUCK'S RSV.@"
 	db "STOUT CHARM@"
-	db "CARD CASE@"
+	db "?@" ; retired $0135
 	db "MOOMOO FUDGE@"

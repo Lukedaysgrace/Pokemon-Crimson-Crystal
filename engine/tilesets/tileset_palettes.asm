@@ -32,10 +32,6 @@ LoadSpecialMapPalette:
 	jp z, .kanto
 	cp TILESET_SHUCKS
 	jp z, .shucks
-	cp TILESET_TRIAD_LOUNGE
-	jp z, .triad_club
-	cp TILESET_TRIAD_VAULT
-	jp z, .triad_club
 	cp TILESET_VOLCANO_GYM
 	jp z, .volcano_gym
 	cp TILESET_HOTEL
@@ -159,11 +155,6 @@ LoadSpecialMapPalette:
 
 .shucks
 	farcall LoadShucksPalette
-	scf
-	ret
-
-.triad_club
-	farcall LoadTriadClubPalette
 	scf
 	ret
 

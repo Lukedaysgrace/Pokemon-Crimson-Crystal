@@ -555,12 +555,6 @@ SECTION "Celadon City Scripts", ROMX
 
 INCLUDE "maps/CeladonCity.asm"
 
-SECTION "Beast Triad Club Map Scripts", ROMX
-
-INCLUDE "maps/GoldenrodTriadLounge.asm"
-INCLUDE "maps/CeladonTriadVault.asm"
-
-
 SECTION "Map Scripts Seafoam Islands", ROMX
 
 INCLUDE "maps/SeafoamIslands1F.asm"

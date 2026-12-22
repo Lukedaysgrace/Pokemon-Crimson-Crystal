@@ -60,6 +60,4 @@ INCLUDE "constants/16_bit_translation_constants.asm"
 INCLUDE "constants/16_bit_locking_constants.asm" ; MUST come after the translation constants file!
 
 INCLUDE "constants/legacy_item_save_constants.asm"
-INCLUDE "constants/beast_triad_constants.asm"
-INCLUDE "constants/beast_triad_club_constants.asm"
 INCLUDE "constants/follower_constants.asm"

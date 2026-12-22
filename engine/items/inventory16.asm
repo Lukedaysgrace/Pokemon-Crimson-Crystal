@@ -106,7 +106,8 @@ PUSHS
 SECTION "Saved Key Item Cleanup", ROMX
 
 NormalizeLoadedKeyItems:
-; The old Exp. Relay was stored as a runtime ID in the Key Items pocket.
+; The old Exp. Relay and Card Case were stored as runtime IDs in the Key
+; Items pocket.
 	ld a, [wNumKeyItems]
 	and a
 	ret z

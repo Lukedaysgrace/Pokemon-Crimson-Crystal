@@ -164,6 +164,8 @@ NormalizeRetiredBerryIndex::
 	jr z, .removed
 	cp LOW(RETIRED_EXP_RELAY)
 	jr z, .removed
+	cp LOW(RETIRED_CARD_CASE)
+	jr z, .removed
 	cp $2d ; retired Sitrus Berry from the first held-item expansion
 	jr nz, .status_berries
 	ld hl, GOLD_BERRY
