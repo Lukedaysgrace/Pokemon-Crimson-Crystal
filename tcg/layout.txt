@@ -1,0 +1,140 @@
+# Where the pieces of tcg/ go. Read by tools/tcg/link.py; see its docstring.
+# A name here is a piece ("file@Label" or just "Label"), the start of one
+# ("home/duel@" is everything in home/duel.asm), or a range in source order
+# ("core@A .. B", A and B included).
+
+banks c0-ff
+
+roots
+	EnterTCG
+
+# addresses the main game is told about, in tcg/bin/entry.asm
+export
+	EnterTCG, KernelImage, KernelStart, KernelEnd, KernelVBlank, KernelTimer
+	KernelLCD, KernelFarCall
+	wTCGParameters, wTCGParametersEnd
+	wTCGMode, wTCGOpponentDeckID, wTCGPrizes, wTCGMatchStartTheme
+	wTCGPlayerDeck, wTCGTextSpeed, wTCGAnimationsDisabled, wTCGSeed
+	wTCGPlayerName
+
+# TCG's home bank: in every code bank, at the same address
+common
+	Common, home/, crimson/
+	# menu parameters used by effects in both of their banks
+	BenchSelectionMenuParameters
+
+# home code that is far called instead, because few banks use it and it takes no
+# pointers into the caller's bank. where it goes is under "code" below
+banked
+	Entry, Kernel image, EnterTCG, TCGModes, TCGMode_
+	SetupPalettes, InitialPalette, SetupVRAM, FillTileMap, CopyDMAFunction, DMA
+	home/substatus@
+	ApplyAttachedDefender, ApplyAttachedPlusPower
+	ApplyDamageModifiers_DamageToSelf, ApplyDamageModifiers_DamageToTarget
+	ApplyTransparencyIfApplicable, CheckSelfConfusionDamage
+	DealDamageToPlayAreaPokemon_RegularAnim, DealRecoilDamageToSelf
+	DisplayUsePokemonPowerScreen_WaitForInput
+	DrawDuelMainScene_PrintPokemonsAttackText
+	Func_17ed, Func_1bb4, HandleConfusionDamageToSelf
+	PlayTrainerCard, PrintFailedEffectText, PrintKnockedOutIfHLZero
+	PrintPlayAreaCardKnockedOutIfNoHP, ProcessPlayedPokemonCard
+	SendAttackDataToLinkOpponent
+	UseAttackOrPokemonPower, UsePokemonPower
+	EvolvePokemonCardIfPossible, SwapArenaWithBenchPokemon
+	UpdateArenaCardIDsAndClearTwoTurnDuelVars, PutHandPokemonCardInPlayArea
+	CheckIfCanEvolveInto, CheckIfCanEvolveInto_BasicToStage2
+	SortCardsInListByID, SortCardsInDuelTempListByID, LoadOpponentDeck
+	HandleDuelMenuInput, DuelMenuCursorCoords
+	home/tiles@Load
+	Func_2325, Func_235e, GenerateTextTile, CreateFullWidthFontTile
+	CreateFullWidthFontTile_ConvertToTileDataAddress, CreateHalfWidthFontTile
+	CopyHalfWidthCharacterToDE, GetFullWidthFontTileOffset
+	CaseHalfWidthLetter
+	DrawSpriteAnimationFrame, GetAnimationFramePointer
+
+# one bank each
+
+code Duel 1
+	Duel Core
+	StartDuel_VSAIOpp .. HasAlivePokemonInPlayArea
+	menus/common@
+	HandleDuelMenuInput, DuelMenuCursorCoords
+
+code Duel 2
+	OpenPlayAreaScreenForViewing .. DecideLinkDuelVariables
+	core@
+	home/
+
+code AI 1
+	AI Logic 1
+	data/deck_ai_pointers@
+	ai/
+
+code AI 2
+	ai/core@ClearMemory_Bank5 .. HandleLegendaryArticunoEnergyScoring
+
+code AI 3
+	AI Logic 2
+	ai/trainer_cards@, data/ai_trainer_card_logic@
+
+code Effects 1
+	Effect Functions
+	effect_functions@
+
+code Effects 2
+	Effect Functions 2
+	Peek_OncePerTurnCheck .. HealPlayAreaCardHP
+
+code Menus
+	Menus 1, Menus 4
+	menus/, copy_card_name@, data/glossary_menu_transitions@
+	Func_2325, Func_235e, GenerateTextTile, CreateFullWidthFontTile
+	CreateFullWidthFontTile_ConvertToTileDataAddress, CreateHalfWidthFontTile
+	CopyHalfWidthCharacterToDE, GetFullWidthFontTileOffset
+	CaseHalfWidthLetter
+
+code Graphics
+	Color, Animation Commands, Duel Animations, Load Gfx, Gfx Tables
+	gfx/, scenes@, data/scenes@, data/portraits@, animations/
+	data/animations/attack_animations@, data/animations/duel_animations@
+	data/sprite_animation_pointers@, data/palette_pointers@
+	DrawSpriteAnimationFrame, GetAnimationFramePointer
+
+code Tables
+	Entry, Kernel image, EnterTCG, TCGModes, TCGMode_
+	SetupPalettes, InitialPalette, SetupVRAM, FillTileMap, CopyDMAFunction, DMA
+	Effect Commands, Duel Configurations, Decks
+	effect_commands@, duel_configuration@, data/duel_configurations@
+	menus/duel_init@, menus/init_menu@, menus/labels@, data/decks@
+
+# only ever read by code that maps the bank they are in
+anywhere
+	effect_commands@, data/decks@
+	Gfx 1, Gfx 2, Audio 3
+
+# the functions in these lists are called with "Effect Functions" mapped, or
+# "Effect Functions 2" if bit 15 of the pointer is set (CheckMatchingCommand)
+pointers effect_commands@ -> Effect Functions, Effect Functions 2
+
+# read through the kernel by code that works out the bank from the address,
+# so these have to stay in order in consecutive banks
+
+block text
+	Text 1, Text 2, Text 3, Text 4, Text 5, Text 6, Text 7, Text 8, Text 9
+	Text 10, Text 11, Text 12, Text 13
+
+block fonts and duel graphics
+	Gfx 1, Gfx 2
+
+block card art
+	Card Gfx 1, Card Gfx 2, Card Gfx 3, Card Gfx 4, Card Gfx 5, Card Gfx 6
+	Card Gfx 7, Card Gfx 8, Card Gfx 9, Card Gfx 10, Card Gfx 11
+
+block audio
+	Audio 1, Audio 2, Audio 3
+
+# read through the kernel with an explicit bank: these can go anywhere
+free
+	gfx@, data/cards@, Cards
+	data/animations/anims, data/palettes1@, data/palettes2@
+	Gfx , Anims , Palettes1, Palettes2
