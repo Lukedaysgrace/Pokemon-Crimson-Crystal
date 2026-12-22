@@ -12,7 +12,7 @@
 	const SHUCKS_GAMBLER
 	const SHUCKS_COUNTER_COOLTRAINER
 	const SHUCKS_WAITRESS_ELEKTRA ; ELEKTRA, waiting tables on weekdays
-	const SHUCKS_CARD_PLAYER_A    ; the two BEAST TRIAD players at the card table
+	const SHUCKS_CARD_PLAYER_A    ; the two regulars at the card table
 	const SHUCKS_CARD_PLAYER_B
 	const SHUCKS_CAFE_ROCKER
 	const SHUCKS_CAFE_SEAT_SAVER  ; weekdays only: her seat is the Friday crowd's
@@ -396,80 +396,19 @@ ShucksWaitressElektraScript:
 
 ShucksCardPlayerAScript:
 	faceplayer
-	opentext
 	callasm ShucksCheckFridayNight
 	iftrue .Friday
-	writetext ShucksCardPlayerAText
-	yesorno
-	iffalse .Declined
-	scall ShucksPlayBeastTriad
-	iffalse ShucksCardTableNoCaseScript
-	jumptext ShucksCardPlayerAAfterText
-
-.Declined:
-	writetext ShucksCardPlayerADeclinedText
-	sjump ShucksCardTableCloseScript
-
+	jumptext ShucksCardPlayerAText
 .Friday:
-	writetext ShucksCardPlayerAFridayText
-	yesorno
-	iffalse .FridayDeclined
-	scall ShucksPlayBeastTriad
-	iffalse ShucksCardTableNoCaseScript
-	jumptext ShucksCardPlayerAFridayAfterText
-
-.FridayDeclined:
-	writetext ShucksCardPlayerAFridayDeclinedText
-	sjump ShucksCardTableCloseScript
+	jumptext ShucksCardPlayerAFridayText
 
 ShucksCardPlayerBScript:
 	faceplayer
-	opentext
 	callasm ShucksCheckFridayNight
 	iftrue .Friday
-	writetext ShucksCardPlayerBText
-	yesorno
-	iffalse .Declined
-	scall ShucksPlayBeastTriad
-	iffalse ShucksCardTableNoCaseScript
-	jumptext ShucksCardPlayerBAfterText
-
-.Declined:
-	writetext ShucksCardPlayerBDeclinedText
-	sjump ShucksCardTableCloseScript
-
+	jumptext ShucksCardPlayerBText
 .Friday:
-	writetext ShucksCardPlayerBFridayText
-	yesorno
-	iffalse .FridayDeclined
-	scall ShucksPlayBeastTriad
-	iffalse ShucksCardTableNoCaseScript
-	jumptext ShucksCardPlayerBFridayAfterText
-
-.FridayDeclined:
-	writetext ShucksCardPlayerBFridayDeclinedText
-	sjump ShucksCardTableCloseScript
-
-ShucksPlayBeastTriad:
-; Returns FALSE in wScriptVar (with the text box still open) if the player
-; has no CARD CASE; otherwise plays a hand and returns TRUE.
-	checkitem CARD_CASE
-	iffalse .done
-	closetext
-	refreshscreen
-	setval BEAST_TRIAD_TIER_STANDARD
-	special BeastTriadTiered
-	closetext
-	setval TRUE
-.done
-	end
-
-ShucksCardTableNoCaseScript:
-	writetext ShucksCardTableNoCaseText
-ShucksCardTableCloseScript:
-	waitbutton
-	closetext
-	end
+	jumptext ShucksCardPlayerBFridayText
 
 ShucksCafePatronBScript:
 	faceplayer
@@ -1299,24 +1238,9 @@ ShucksCardPlayerAText:
 	text "This table's my"
 	line "second home."
 
-	para "Up for a round of"
-	line "BEAST TRIAD?"
-	done
-
-ShucksCardPlayerAAfterText:
-	text "Good game! Pull up"
-	line "a chair any time."
-	done
-
-ShucksCardPlayerADeclinedText:
-	text "Suit yourself."
-	line "Seat's still warm."
-	done
-
-ShucksCardTableNoCaseText:
-	text "No CARD CASE? Ask"
-	line "the TRIAD LOUNGE"
-	cont "host in GOLDENROD."
+	para "She deals, I win."
+	line "What could be"
+	cont "better?"
 	done
 
 ShucksCardPlayerAFridayText:
@@ -1324,19 +1248,6 @@ ShucksCardPlayerAFridayText:
 	line "are on the stage,"
 	cont "so the table's all"
 	cont "ours!"
-
-	para "Play a hand?"
-	done
-
-ShucksCardPlayerAFridayAfterText:
-	text "Ha! That was more"
-	line "fun than the show!"
-	done
-
-ShucksCardPlayerAFridayDeclinedText:
-	text "Go enjoy the show."
-	line "I'll keep a seat"
-	cont "warm for you."
 	done
 
 ShucksCafePatronBText:
@@ -1362,48 +1273,21 @@ ShucksCafePatronCText:
 	done
 
 ShucksCardPlayerBText:
-	text "Hey, you play"
-	line "BEAST TRIAD?"
+	text "She keeps beating"
+	line "me at cards."
 
-	para "She keeps beating"
-	line "me. I could use a"
-	cont "new opponent!"
-
-	para "Play a hand with"
-	line "me?"
-	done
-
-ShucksCardPlayerBAfterText:
-	text "Good game! You"
-	line "know, they say the"
-	cont "best card players"
-	cont "meet behind a"
-	cont "poster in CELADON…"
-	done
-
-ShucksCardPlayerBDeclinedText:
-	text "Aw, OK. I'll just"
-	line "keep shuffling."
+	para "I'll just keep"
+	line "shuffling till my"
+	cont "luck turns!"
 	done
 
 ShucksCardPlayerBFridayText:
 	text "Friday night and"
 	line "I'm on a streak!"
 
-	para "Wanna test your"
-	line "luck? One hand?"
-	done
-
-ShucksCardPlayerBFridayAfterText:
-	text "What a game! The"
-	line "crowd even turned"
-	cont "around to watch!"
-	done
-
-ShucksCardPlayerBFridayDeclinedText:
-	text "Your loss! My"
-	line "streak's staying"
-	cont "red-hot tonight."
+	para "She hasn't won a"
+	line "single hand since"
+	cont "the show started."
 	done
 
 Shucks_MapEvents:

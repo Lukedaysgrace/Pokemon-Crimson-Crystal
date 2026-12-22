@@ -1,27 +1,23 @@
 #!/usr/bin/env python3
-"""Paint the Beast Triad additions into existing tilesets.
+"""Paint the poker-rail card table into the Shucks tileset.
 
-* Game Corner: a doorway block for the back wall (Goldenrod 9,0 always open;
-  Celadon 15,0 once the poster switch at 9,0 is pressed).
-* Shucks: a poker-rail card table at 2,13-3,14 with empty chairs on both
-  sides. The people at Shucks are all object_events in maps/Shucks.asm. The people at Shucks are all object_events in maps/Shucks.asm.
+The table sits at 2,13-3,14 with empty chairs on both sides. The people at
+Shucks are all object_events in maps/Shucks.asm.
 
 Re-running is safe: every changed block is re-derived from the HEAD art plus
 these paint steps, and new tiles/blocks are only appended when they differ.
-Writes the block IDs the map scripts need to tools/triad_club/block_ids.txt.
 
-    python3 tools/triad_club/shucks_and_corners.py
+    python3 tools/shucks_table/build.py
 """
 
 import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kit import ROOT, Canvas, TilesetPatch, parse_pal, WALL, FLOOR, DOOR  # noqa: E402
-from PIL import Image  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tileset_kit'))
+from kit import ROOT, TilesetPatch, parse_pal, WALL  # noqa: E402
 
-OUT = ROOT / '_artifacts/triad_club'
+OUT = ROOT / '_artifacts/shucks_table'
 
 
 def git_head(path):
@@ -32,51 +28,6 @@ def restore_head(*paths):
     """Start from the committed tileset so re-runs do not stack changes."""
     for p in paths:
         (ROOT / p).write_bytes(git_head(p))
-
-
-# -- Game Corner ----------------------------------------------------------------
-
-def game_corner_door():
-    restore_head('gfx/tilesets/game_corner.png', 'data/tilesets/game_corner_metatiles.bin',
-                 'data/tilesets/game_corner_attributes.bin', 'data/tilesets/game_corner_collision.asm')
-    day = parse_pal(ROOT / 'gfx/tilesets/bg_tiles.pal', 8)
-    patch = TilesetPatch('game_corner', day, None)
-    # Block $02 is the plain back wall over floor; the door replaces its
-    # top-right step (x 9 of Goldenrod's block 4, x 15 of Celadon's block 7).
-    cv = patch.canvas_for(bytes([0x02]), 1)
-    L, M, D, K = day[5]  # brown: light, wood, dark wood, black
-    # A recessed doorway seen from above: the lintel's lit face and dark
-    # underside, the lit inner left jamb, darkness beyond and the passage
-    # floor running in from the threshold.
-    door = [
-        'KKKKKKKKKKKKKKKK',
-        'KLLLLLLLLLLLLLMK',
-        'KLMMMMMMMMMMMMDK',
-        'KLMKKKKKKKKKKKDK',
-        'KLMDKKKKKKKKKKDK',
-        'KLMDKKKKKKKKKKDK',
-        'KLMDDKKKKKKKKKDK',
-        'KLMDDKKKKKKKKKDK',
-        'KLMDDKKKKKKKKKDK',
-        'KLMDDKDKDKDKDKDK',
-        'KLMDDDKDKDKDKDDK',
-        'KLMDDDDDDDDDDDDK',
-        'KLMDMDMDMDMDMDDK',
-        'KLMMMMMMMMMMMMDK',
-        'KLLLLLLLLLLLLLDK',
-        'KLMMMMMMMMMMMMDK',
-    ]
-    cv.stamp(16, 0, door, {'K': K, 'L': L, 'M': M, 'D': D})
-    cv.coll[0][1] = DOOR
-    door_block = patch.block_id(cv, 0, 0, {})
-    patch.write()
-    # Goldenrod's doorway is always open: block 4 of the top row (steps 8-9).
-    restore_head('maps/GoldenrodGameCorner.ablk')
-    blk = bytearray((ROOT / 'maps/GoldenrodGameCorner.ablk').read_bytes())
-    assert blk[4] == 0x02
-    blk[4] = door_block
-    (ROOT / 'maps/GoldenrodGameCorner.ablk').write_bytes(bytes(blk))
-    return {'GAME_CORNER_DOORWAY_BLOCK': door_block}
 
 
 # -- Shucks ---------------------------------------------------------------------
@@ -162,7 +113,6 @@ def shucks():
         cv.paste(sx * 16, sy * 16, chair)
         cv.coll[sy][sx] = WALL
 
-    ids = {}
     before = patch.canvas_for(orig_blk, 10)
     for by in range(8):
         for bx in range(10):
@@ -177,12 +127,7 @@ def shucks():
     patch.write()
     cv.save_preview(OUT / 'shucks.png', scale=3, grid=True)
     print('shucks blocks:', len(patch.blocks), 'tiles used:', len(patch.store.slots))
-    return ids
 
 
 if __name__ == '__main__':
-    ids = {}
-    ids.update(game_corner_door())
-    ids.update(shucks())
-    for k, v in ids.items():
-        print(f'{k} EQU ${v:02x}')
+    shucks()

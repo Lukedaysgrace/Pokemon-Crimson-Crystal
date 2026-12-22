@@ -30,7 +30,7 @@ from pathlib import Path
 
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'triad_club'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tileset_kit'))
 from kit import (ROOT, Canvas, TileStore, TILE_SLOTS, encode_room,  # noqa: E402
                  write_tileset, write_palette, load_png_tiles, WALL, FLOOR, WARP_DOWN)
 

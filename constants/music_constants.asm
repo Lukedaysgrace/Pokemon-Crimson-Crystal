@@ -125,32 +125,27 @@
 	const MUSIC_MEET_BLUE_CLOAK                ; 74
 	const MUSIC_ARCHER_BATTLE                  ; 75
 	const MUSIC_HOSTESS_BATTLE                 ; 76
-	const MUSIC_BEAST_TRIAD_DUEL               ; 77 Pokemon TCG Duel Theme 1
-	const MUSIC_BEAST_TRIAD_BOSS               ; 78 Pokemon TCG Duel Theme 3
-	const MUSIC_BEAST_TRIAD_VICTORY            ; 79 Pokemon TCG Match Victory
-	const MUSIC_BEAST_TRIAD_LOSS               ; 7a Pokemon TCG Match Loss
-	const MUSIC_BEAST_TRIAD_DRAW               ; 7b Pokemon TCG Match Draw
 
 ; night versions of overworld music (see data/maps/night_music.asm)
-	const MUSIC_NEW_BARK_TOWN_NIGHT         ; 7c
-	const MUSIC_ROUTE_29_NIGHT              ; 7d
-	const MUSIC_CHERRYGROVE_CITY_NIGHT      ; 7e
-	const MUSIC_ROUTE_30_NIGHT              ; 7f
-	const MUSIC_VIOLET_CITY_NIGHT           ; 80
-	const MUSIC_AZALEA_TOWN_NIGHT           ; 81
-	const MUSIC_ROUTE_36_NIGHT              ; 82
-	const MUSIC_ECRUTEAK_CITY_NIGHT         ; 83
-	const MUSIC_ROUTE_37_NIGHT              ; 84
-	const MUSIC_LAKE_OF_RAGE_NIGHT          ; 85
-	const MUSIC_ROUTE_26_NIGHT              ; 86
-	const MUSIC_PALLET_TOWN_NIGHT           ; 87
-	const MUSIC_ROUTE_1_NIGHT               ; 88
-	const MUSIC_VIRIDIAN_CITY_NIGHT         ; 89
-	const MUSIC_ROUTE_3_NIGHT               ; 8a
-	const MUSIC_ROUTE_12_NIGHT              ; 8b
-	const MUSIC_VERMILION_CITY_NIGHT        ; 8c
-	const MUSIC_CELADON_CITY_NIGHT          ; 8d
-	const MUSIC_LAVENDER_TOWN_NIGHT         ; 8e
+	const MUSIC_NEW_BARK_TOWN_NIGHT         ; 77
+	const MUSIC_ROUTE_29_NIGHT              ; 78
+	const MUSIC_CHERRYGROVE_CITY_NIGHT      ; 79
+	const MUSIC_ROUTE_30_NIGHT              ; 7a
+	const MUSIC_VIOLET_CITY_NIGHT           ; 7b
+	const MUSIC_AZALEA_TOWN_NIGHT           ; 7c
+	const MUSIC_ROUTE_36_NIGHT              ; 7d
+	const MUSIC_ECRUTEAK_CITY_NIGHT         ; 7e
+	const MUSIC_ROUTE_37_NIGHT              ; 7f
+	const MUSIC_LAKE_OF_RAGE_NIGHT          ; 80
+	const MUSIC_ROUTE_26_NIGHT              ; 81
+	const MUSIC_PALLET_TOWN_NIGHT           ; 82
+	const MUSIC_ROUTE_1_NIGHT               ; 83
+	const MUSIC_VIRIDIAN_CITY_NIGHT         ; 84
+	const MUSIC_ROUTE_3_NIGHT               ; 85
+	const MUSIC_ROUTE_12_NIGHT              ; 86
+	const MUSIC_VERMILION_CITY_NIGHT        ; 87
+	const MUSIC_CELADON_CITY_NIGHT          ; 88
+	const MUSIC_LAVENDER_TOWN_NIGHT         ; 89
 
 ; GetMapMusic picks music for this value (see home/map.asm)
 MUSIC_MAHOGANY_MART EQU $64

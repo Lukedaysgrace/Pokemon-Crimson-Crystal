@@ -355,7 +355,7 @@ FULL_HEAL_RED  EQU $34 ; X_SPEED
 	const SHUCKS_SPECIAL
 	const SHUCKS_RESERVE
 	const STOUT_CHARM ; Shucks' Friday hostess challenge prize
-	const CARD_CASE
+	const RETIRED_CARD_CASE
 	const MOOMOO_FUDGE
 NUM_ITEM_INDEXES EQU const_value - 1
 	assert NUM_ITEM_INDEXES < $ff00

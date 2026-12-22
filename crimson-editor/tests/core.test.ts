@@ -136,7 +136,7 @@ describe('save read/write transactions', () => {
     model.boxes[0].slots[0]!.item = held;
     model.bag.items = [{ item: item('SHUCKS_SPECIAL'), quantity: 2 }];
     model.bag.pc = [{ item: item('WHITE_HERB'), quantity: 3 }];
-    model.bag.key = [{ item: item('CARD_CASE'), quantity: 1 }];
+    model.bag.key = [{ item: item('COIN_CASE'), quantity: 1 }];
     const bytes = write(model);
     const reread = parse(bytes, game);
     expect(reread.party[0].item).toBe(held);

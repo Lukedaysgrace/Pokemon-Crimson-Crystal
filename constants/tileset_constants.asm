@@ -44,8 +44,6 @@
 	const TILESET_LANCES_ROOM
 	const TILESET_CERULEAN_GYM         ; TCG swimming pool (tools/build_cerulean_gym.py)
 	const TILESET_SHUCKS
-	const TILESET_TRIAD_LOUNGE         ; Beast Triad card clubs (tools/triad_club/rooms.py)
-	const TILESET_TRIAD_VAULT
 	const TILESET_SEAFOAM              ; Seafoam Islands: cave graphics (tools/seafoam/build.py)
 	const TILESET_VOLCANO_GYM          ; Blaine's lava bowl (tools/volcano_gym/build.py)
 	const TILESET_VIOLET_GYM             ; type-themed gyms (tools/gym_themes/build.py)

@@ -842,7 +842,7 @@ Music_ViridianCity_Night_loop: ; f4246
 	callchannel Music_ViridianCity_branch_f42a2
 	note E_, 4
 	vibrato $18, $15
-	intensity $1D ; wave $d: soft night wave ;dn 2, 3, 4, 4, 5, 6, 6, 7, 8, 9, 11, 11, 12, 12, 13, 7, 7, 13, 12, 12, 11, 11, 9, 8, 7, 6, 6, 5, 4, 4, 3, 2
+	intensity $1C ; wave $c: soft night wave ;dn 2, 3, 4, 4, 5, 6, 6, 7, 8, 9, 11, 11, 12, 12, 13, 7, 7, 13, 12, 12, 11, 11, 9, 8, 7, 6, 6, 5, 4, 4, 3, 2
 	callchannel Music_ViridianCity_Ch3_Branch1
 	loopchannel 0, Music_ViridianCity_Night_loop
 

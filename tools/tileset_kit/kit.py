@@ -1,4 +1,4 @@
-"""Pixel-art kit for the Beast Triad card clubs and the Shucks card table.
+"""Pixel-art kit shared by the gym and Shucks card table builders.
 
 A room is painted at native resolution on an RGB canvas (5-bit GBC colours),
 together with a collision value for every 16x16 step.  `encode_room` then
