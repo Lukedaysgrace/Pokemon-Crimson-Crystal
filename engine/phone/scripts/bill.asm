@@ -38,11 +38,17 @@ BillPhoneCalleeScript:
 BillPhoneCallerScript:
 	readmem wSpecialPhoneCallID
 	ifequal SPECIALCALL_BILL_GS_BALL, .GSBall
+	ifequal SPECIALCALL_BILL_STAT_RELAY, .StatRelay
 	farwritetext BillPhoneNewlyFullText
 	waitbutton
 	end
 
 .GSBall:
 	farwritetext BillPhoneGSBallInvitationText
+	specialphonecall SPECIALCALL_NONE
+	end
+
+.StatRelay:
+	farwritetext BillPhoneStatRelayText
 	specialphonecall SPECIALCALL_NONE
 	end

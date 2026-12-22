@@ -41,7 +41,7 @@ BlackthornGymClairScript:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_CLAIR
-	specialphonecall SPECIALCALL_BILL_GS_BALL
+	specialphonecall SPECIALCALL_BILL_STAT_RELAY
 	opentext
 	writetext ClairText_GoToDragonsDen
 	waitbutton

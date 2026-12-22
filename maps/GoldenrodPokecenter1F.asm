@@ -10,9 +10,74 @@ GOLDENRODPOKECENTER1F_FEEBAS_LEVEL EQU 10
 	const GOLDENRODPOKECENTER1F_FEEBAS_SALESMAN
 
 GoldenrodPokecenter1F_MapScripts:
-	db 0 ; scene scripts
+	db 2 ; scene scripts
+	scene_script .MeetBill ; SCENE_DEFAULT
+	scene_script .DummyScene ; SCENE_FINISHED
 
 	db 0 ; callbacks
+
+.MeetBill:
+	; Once Bill has finished in Ecruteak he is home with his folks, so a
+	; player who went there first (or an older save) skips this meeting. So
+	; does one who has already beaten Clair, since the Stat Relay is running.
+	checkevent EVENT_MET_BILL
+	iffalse .SkipMeeting
+	checkevent EVENT_BEAT_CLAIR
+	iftrue .SkipMeeting
+	; Only from the front door: older saves can load anywhere in the building.
+	readvar VAR_YCOORD
+	ifnotequal 15, .DummyScene
+	readvar VAR_XCOORD
+	ifnotequal 6, .DummyScene
+	prioritysjump GoldenrodPokecenter1FMeetBillScript
+	end
+
+.SkipMeeting:
+	setscene SCENE_FINISHED
+.DummyScene:
+	end
+
+GoldenrodPokecenter1FMeetBillScript:
+	pause 20
+	moveobject GOLDENRODPOKECENTER1F_BILL, 12, 13
+	disappear GOLDENRODPOKECENTER1F_BILL
+	appear GOLDENRODPOKECENTER1F_BILL
+	playmusic MUSIC_SHOW_ME_AROUND
+	applymovement GOLDENRODPOKECENTER1F_BILL, GoldenrodPokecenter1FBillMeetsPlayerMovement
+	opentext
+	writetext GoldenrodPokecenter1FBillIntroText
+	buttonsound
+	checkcellnum PHONE_BILL
+	iftrue .HasNumber
+	writetext GoldenrodPokecenter1FBillGivesNumberText
+	buttonsound
+	addcellnum PHONE_BILL
+	iftrue .PhoneFull
+	writetext GoldenrodPokecenter1FRecordedBillsNumberText
+	playsound SFX_REGISTER_PHONE_NUMBER
+	waitsfx
+	buttonsound
+	sjump .Goodbye
+
+.HasNumber:
+	writetext GoldenrodPokecenter1FBillHasNumberText
+	buttonsound
+	sjump .Goodbye
+
+.PhoneFull:
+	writetext GoldenrodPokecenter1FBillPhoneFullText
+	buttonsound
+.Goodbye:
+	writetext GoldenrodPokecenter1FBillGoodbyeText
+	waitbutton
+	closetext
+	applymovement GOLDENRODPOKECENTER1F_BILL, GoldenrodPokecenter1FBillLeavesMovement
+	playsound SFX_EXIT_BUILDING
+	disappear GOLDENRODPOKECENTER1F_BILL
+	setscene SCENE_FINISHED
+	waitsfx
+	special RestartMapMusic
+	end
 
 GoldenrodPokecenter1FNurseScript:
 	jumpstd pokecenternurse
@@ -21,6 +86,9 @@ GoldenrodPokecenter1FChanseyScript:
 	jumpstd pokecenterchansey
 
 GoldenrodPokecenter1FRelayTerminal:
+	; Bill calls to say it's running as the player leaves Clair's gym.
+	checkevent EVENT_BEAT_CLAIR
+	iffalse .Maintenance
 	opentext
 	writetext .UseRelayText
 	yesorno
@@ -34,9 +102,18 @@ GoldenrodPokecenter1FRelayTerminal:
 	closetext
 	end
 
+.Maintenance:
+	jumptext .MaintenanceText
+
 .UseRelayText:
 	text "Use the STAT"
 	line "RELAY?"
+	done
+
+.MaintenanceText:
+	text "The screen says"
+	line "“DOWN FOR"
+	cont "MAINTENANCE.”"
 	done
 
 GoldenrodPokecenter1FOfficeVisitor:
@@ -49,19 +126,32 @@ GoldenrodPokecenter1FWaitingTrainer:
 	jumptextfaceplayer GoldenrodPokecenter1FWaitingTrainerText
 
 GoldenrodPokecenter1FRelayAttendant:
+	checkevent EVENT_BEAT_CLAIR
+	iffalse .Maintenance
 	jumptextfaceplayer GoldenrodPokecenter1FRelayAttendantText
 
+.Maintenance:
+	jumptextfaceplayer GoldenrodPokecenter1FRelayAttendantMaintenanceText
+
 GoldenrodPokecenter1FRelayVisitor:
+	checkevent EVENT_BEAT_CLAIR
+	iffalse .Maintenance
 	jumptextfaceplayer GoldenrodPokecenter1FRelayVisitorText
 
+.Maintenance:
+	jumptextfaceplayer GoldenrodPokecenter1FRelayVisitorMaintenanceText
+
 GoldenrodPokecenter1F_GSBallSceneLeft:
-	; Unlock immediately after the battle, before the Dragon's Den ceremony.
-	checkevent EVENT_BEAT_CLAIR
-	iffalse .cancel
+	; Bill calls about it once Misty's date on Route 25 has been interrupted,
+	; which is also what brings her and her trainers back to their gym.
+	checkevent EVENT_TRAINERS_IN_CERULEAN_GYM
+	iftrue .cancel
 	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
 	iftrue .cancel
 	playsound SFX_EXIT_BUILDING
-	moveobject GOLDENRODPOKECENTER1F_BILL, 0, 14
+	; One tile past the screen edge: any further and he is unloaded, which
+	; would hang applymovement.
+	moveobject GOLDENRODPOKECENTER1F_BILL, 1, 13
 	disappear GOLDENRODPOKECENTER1F_BILL
 	appear GOLDENRODPOKECENTER1F_BILL
 	playmusic MUSIC_SHOW_ME_AROUND
@@ -86,12 +176,13 @@ GoldenrodPokecenter1F_GSBallSceneLeft:
 	end
 
 GoldenrodPokecenter1F_GSBallSceneRight:
-	checkevent EVENT_BEAT_CLAIR
-	iffalse .cancel
+	checkevent EVENT_TRAINERS_IN_CERULEAN_GYM
+	iftrue .cancel
 	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
 	iftrue .cancel
 	playsound SFX_EXIT_BUILDING
-	moveobject GOLDENRODPOKECENTER1F_BILL, 0, 14
+	; One tile past the screen edge, as above.
+	moveobject GOLDENRODPOKECENTER1F_BILL, 2, 13
 	disappear GOLDENRODPOKECENTER1F_BILL
 	appear GOLDENRODPOKECENTER1F_BILL
 	playmusic MUSIC_SHOW_ME_AROUND
@@ -241,9 +332,22 @@ GoldenrodPokecenter1FFeebasSalesmanLeavesDownFirstMovement:
 	big_step DOWN
 	step_end
 
+GoldenrodPokecenter1FBillMeetsPlayerMovement:
+	step LEFT
+	step LEFT
+	step LEFT
+	step LEFT
+	step LEFT
+	step LEFT
+	step DOWN
+	step_end
+
+GoldenrodPokecenter1FBillLeavesMovement:
+	big_step RIGHT
+	big_step DOWN
+	step_end
+
 GoldenrodPokeCenter1FBillApproachPlayerAtLeftDoorwayTileMovement:
-	step UP
-	step RIGHT
 	step RIGHT
 	step RIGHT
 	step RIGHT
@@ -258,14 +362,9 @@ GoldenrodPokeCenter1FBillWalkToStairsFromLeftDoorwayTileMovement:
 	step LEFT
 	step LEFT
 	step LEFT
-	step LEFT
-	step DOWN
 	step_end
 
 GoldenrodPokeCenter1FBillApproachPlayerAtRightDoorwayTileMovement:
-	step UP
-	step RIGHT
-	step RIGHT
 	step RIGHT
 	step RIGHT
 	step RIGHT
@@ -280,10 +379,75 @@ GoldenrodPokeCenter1FBillWalkToStairsFromRightDoorwayTileMovement:
 	step LEFT
 	step LEFT
 	step LEFT
-	step LEFT
-	step LEFT
-	step DOWN
 	step_end
+
+GoldenrodPokecenter1FBillIntroText:
+	text "Hi there! I'm"
+	line "BILL. And who"
+	cont "might you be?"
+
+	para "<PLAYER>, huh?"
+	line "Nice to meet you!"
+
+	para "I was just in the"
+	line "back, working on"
+	cont "the STAT RELAY."
+
+	para "It's a machine"
+	line "that moves Stat"
+	cont "EXP between"
+	cont "#MON."
+
+	para "It'll still be"
+	line "some time before"
+	cont "it's up and"
+	cont "running, though."
+	done
+
+GoldenrodPokecenter1FBillGivesNumberText:
+	text "Tell you what!"
+	line "Here's my phone"
+	cont "number."
+	done
+
+GoldenrodPokecenter1FRecordedBillsNumberText:
+	text "<PLAYER> recorded"
+	line "BILL's number."
+	done
+
+GoldenrodPokecenter1FBillHasNumberText:
+	text "Oh? You've already"
+	line "got my number? My"
+	cont "sister must have"
+	cont "given it to you!"
+	done
+
+GoldenrodPokecenter1FBillPhoneFullText:
+	text "Oh, your phone's"
+	line "memory is full!"
+
+	para "My sister here in"
+	line "town can give you"
+	cont "my number later."
+	done
+
+GoldenrodPokecenter1FBillGoodbyeText:
+	text "I'll call you as"
+	line "soon as the RELAY"
+	cont "is ready to go."
+
+	para "Whoa, look at the"
+	line "time! I've gotta"
+	cont "run!"
+
+	para "I have work to do"
+	line "at the #MON"
+	cont "CENTER over in"
+	cont "ECRUTEAK CITY."
+
+	para "See you around,"
+	line "<PLAYER>!"
+	done
 
 GoldenrodPokecenter1FGameboyKidText:
 	text "I like checking"
@@ -321,6 +485,27 @@ GoldenrodPokecenter1FRelayAttendantText:
 	line "giving its Stat"
 	cont "EXP, then pick the"
 	cont "one receiving it."
+	done
+
+GoldenrodPokecenter1FRelayAttendantMaintenanceText:
+	text "The STAT RELAY in"
+	line "the back is down"
+	cont "for maintenance."
+
+	para "BILL says it needs"
+	line "more work before"
+	cont "anyone can use it."
+	done
+
+GoldenrodPokecenter1FRelayVisitorMaintenanceText:
+	text "I caught a #MON"
+	line "to fill a gap in"
+	cont "my team."
+
+	para "Once the RELAY is"
+	line "running, it could"
+	cont "catch up on some"
+	cont "training."
 	done
 
 GoldenrodPokecenter1FRelayVisitorText:
@@ -502,15 +687,15 @@ GoldenrodPokecenter1F_MapEvents:
 
 	db 2 ; coord events
 	; Keep these inside the doorway so the exit warp cannot take priority.
-	coord_event  6, 14, SCENE_DEFAULT, GoldenrodPokecenter1F_GSBallSceneLeft
-	coord_event  7, 14, SCENE_DEFAULT, GoldenrodPokecenter1F_GSBallSceneRight
+	coord_event  6, 14, SCENE_FINISHED, GoldenrodPokecenter1F_GSBallSceneLeft
+	coord_event  7, 14, SCENE_FINISHED, GoldenrodPokecenter1F_GSBallSceneRight
 
 	db 1 ; bg events
 	bg_event 21,  3, BGEVENT_UP, GoldenrodPokecenter1FRelayTerminal
 
 	db 12 ; object events
 	object_event  7,  7, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FNurseScript, -1
-	; Bill waits off the bottom of the map until the GS Ball scene moves him in.
+	; Bill waits off the bottom of the map until one of his scenes moves him in.
 	object_event  0, 24, SPRITE_BILL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
 	object_event 11, 12, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FGameboyKidScript, -1
 	object_event  4, 11, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FLassScript, -1

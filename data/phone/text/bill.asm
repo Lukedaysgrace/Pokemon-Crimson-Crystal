@@ -12,6 +12,23 @@ BillPhoneGSBallInvitationText:
 	cont "show you. See ya!"
 	done
 
+BillPhoneStatRelayText:
+	text "Hey, <PLAYER>!"
+	line "It's me, BILL!"
+
+	para "The STAT RELAY"
+	line "I've been working"
+	cont "on is finally up"
+	cont "and running!"
+
+	para "Stop by the"
+	line "#MON CENTER in"
+	cont "GOLDENROD and give"
+	cont "it a try!"
+
+	para "See ya!"
+	done
+
 BillPhoneMornGreetingText:
 	text "Good morning!"
 

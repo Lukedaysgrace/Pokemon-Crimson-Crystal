@@ -56,6 +56,7 @@
 	const SPECIALCALL_CRYSTAL_CAPE
 	const SPECIALCALL_BILL_GS_BALL
 	const RETIRED_SPECIALCALL_EXP_RELAY ; legacy save cleanup only
+	const SPECIALCALL_BILL_STAT_RELAY
 
 ; phone struct members
 	const_def
