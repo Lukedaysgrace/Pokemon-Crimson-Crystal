@@ -876,7 +876,7 @@ BattleEerieSpell_Core:
 	push bc
 	push hl
 	ld bc, STRUGGLE
-	callfar CompareMove
+	farcall_a CompareMove
 	pop hl
 	pop bc
 	ret z

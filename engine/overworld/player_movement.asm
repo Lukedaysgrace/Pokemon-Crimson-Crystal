@@ -372,6 +372,24 @@ DoPlayerMovement::
 	and [hl]
 	jr z, .DontJump
 
+	; Never land inside something solid: there may be no way out of it.
+	ld a, [wPlayerStandingMapX]
+	ld d, a
+	ld a, [wWalkingX]
+	add a
+	add d
+	ld d, a
+	ld a, [wPlayerStandingMapY]
+	ld e, a
+	ld a, [wWalkingY]
+	add a
+	add e
+	ld e, a
+	call GetCoordTile
+	call GetTileCollision
+	cp WALLTILE
+	jr z, .DontJump
+
 	ld de, SFX_JUMP_OVER_LEDGE
 	call PlaySFX
 	ld a, STEP_LEDGE
