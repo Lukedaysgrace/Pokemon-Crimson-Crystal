@@ -2028,8 +2028,8 @@ DB_NoTargetSpendPP:
 	ret
 
 DBText_NoTarget:
-	text "<USER> has no"
-	line "target!"
+	text "<USER>"
+	line "has no target!"
 	prompt
 
 DB_GetMoveTarget::

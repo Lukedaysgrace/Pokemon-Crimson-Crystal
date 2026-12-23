@@ -1767,10 +1767,18 @@ Pokedex_GetSelectedMon:
 	ret
 
 Pokedex_CheckSeen:
+; Returns nz if the selected Pokémon has been seen.
 	push de
 	push hl
+	; An empty listing only holds the $ffff terminator. Its "seen" flag would be
+	; read from unrelated memory, and A could open an entry for no species.
+	ld hl, wDexListingEnd
+	ld a, [hli]
+	or [hl]
+	jr z, .done
 	ld a, [wTempSpecies]
 	call CheckSeenMon
+.done
 	pop hl
 	pop de
 	ret
@@ -1810,8 +1818,10 @@ Pokedex_OrderMonsByMode:
 	ret
 
 .nothing_seen
-	ld [hli], a
-	ld [hl], a
+	; Blank the whole list: the main screen prints every visible row, so rows
+	; left holding old data would be drawn as garbage names.
+	ld bc, (NUM_POKEMON + 1) * 2
+	call ByteFill
 	xor a
 	ld hl, wDexListingEnd
 	ld [hli], a

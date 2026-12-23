@@ -33,7 +33,8 @@ SafariZoneNorthTartApple:
 	itemball TART_APPLE
 
 SafariZoneNorthHiddenStarPiece:
-	hiddenitem STAR_PIECE, EVENT_SAFARI_ZONE_NORTH_HIDDEN_STAR_PIECE
+	; Not a STAR_PIECE: that is a Key Item of the Jirachi quest now.
+	hiddenitem STARDUST, EVENT_SAFARI_ZONE_NORTH_HIDDEN_STAR_PIECE
 
 SafariZoneNorthHiddenRareCandy:
 	hiddenitem RARE_CANDY, EVENT_SAFARI_ZONE_NORTH_HIDDEN_RARE_CANDY

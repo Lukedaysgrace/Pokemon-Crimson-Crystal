@@ -223,7 +223,7 @@ def main():
                 continue
             st = h.run_double(test)
             env = h.env()
-            problems = []
+            problems = list(h.text_overflows) # text drawn outside the textbox, as in runner.py
             if st != STATE_WAIT and not test.get("expect_end"):
                 problems.append(f"state={st} ({h.where(40)})")
             for expr in test.get("assert", []):

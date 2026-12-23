@@ -346,3 +346,12 @@
   enemy: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["KINGS_SHIELD"]}
   enemy2: {"species":"SNORLAX","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
   assert: ["el.hp==el.maxhp"]
+
+- name: "F54 A foe with no target left keeps its text inside the box"
+  rng: "forced_low"
+  player: {"species":"CATERPIE","level":5,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player2: {"species":"WEEDLE","level":5,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  player3: {"species":"MEW","level":50,"ability":"NO_ABILITY","moves":["SPLASH"]}
+  enemy: {"species":"SHUCKLE","level":50,"ability":"NO_ABILITY","moves":["TACKLE"]}
+  enemy2: {"species":"MEW","level":100,"ability":"NO_ABILITY","moves":["ROCK_SLIDE"]}
+  assert: ["textbox_seen('DBText_NoTarget')"]
