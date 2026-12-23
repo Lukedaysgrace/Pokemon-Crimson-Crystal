@@ -177,6 +177,8 @@ previews on 2026-12-22. What differs from them:
 
 - **Violet**: the Rock Club stands two blocks further left. The way north passes through
   what looked like trees in the preview.
+  The trees cleared for its door shared a block with the roof of the house below, which
+  lost its corner. Block $c7 (blank before) is grass above that roof now.
 - **Cianwood**: the Fighting Club is above the Pokémon Center. The weather man lives where the
   preview had it.
 - **Olivine**: the fence below the Water Club has a gap, and trees close off the empty
@@ -187,7 +189,8 @@ previews on 2026-12-22. What differs from them:
 `TILESET_JOHTO` had no free tile. The sign took the place of three mirror images, which are
 drawn with the flip attribute now; one brick of block $94 changed by a pixel. The set is
 **full** now: with the shore blocks that `tools/ocean_water/build.py` adds it has 256 blocks.
-Nine more tiles could be found the same way if need be, but not one more block.
+Nine more tiles could be found the same way if need be. No block can be added, but $c8, $c9
+and $ca are still blank.
 
 ## Not done or not known
 

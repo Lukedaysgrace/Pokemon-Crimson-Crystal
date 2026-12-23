@@ -58,10 +58,14 @@ TOWNS = {
 }
 # other blocks: petals below the trees that made room in Cherrygrove, and the way to a door
 OTHER_BLOCKS = {'CherrygroveCity': {(9, 2): 0x01, (10, 2): 0x01},
-                'VioletCity': {(11, 13): 0x02, (12, 13): 0x02},  # trees
+                # trees. The left ones are in one block with the roof of the house below, which stays
+                'VioletCity': {(11, 13): 0xc7, (12, 13): 0x02},
                 'MahoganyTown': {(1, 3): 0x89},  # snow in place of ice, or nobody could stop at the door
                 # a gap in the fence, and trees to the strip behind it
                 'OlivineCity': {(0, 10): 0x01, (1, 10): 0x05}}
+
+# blank blocks put to use: the upper half of one block above the lower half of another
+HALVES = {'johto': {0xc7: (0x02, 0x2d)}}  # grass, and the right side of a roof
 
 
 # The way to the Pokemon Dome, inside the League building on Indigo Plateau, whose
@@ -106,6 +110,15 @@ class Tileset:
             for y, row in enumerate(SIGNS[self.name]):
                 for x in range(8):
                     self.image.putpixel((gone % 16 * 8 + x, gone // 16 * 8 + y), SHADES[row[number * 8 + x]])
+
+    def add_halves(self):
+        for block, (upper, lower) in HALVES.get(self.name, {}).items():
+            for data in (self.meta, self.attr):
+                assert not any(data[block * 16:block * 16 + 16]), 'block in use'
+                data[block * 16:block * 16 + 16] = data[upper * 16:upper * 16 + 8] + data[lower * 16 + 8:lower * 16 + 16]
+            rows = re.findall(r'tilecoll (.*?) ;', self.collision)
+            new = ', '.join(rows[upper].split(', ')[:2] + rows[lower].split(', ')[2:])
+            self.collision = re.sub(r'tilecoll .* ; %02x\b' % block, 'tilecoll %s ; %02x' % (new, block), self.collision)
 
     def wall_with_sign(self, wall):
         """Copy a wall block and hang the sign on it. Returns the new block."""
@@ -172,6 +185,7 @@ def main():
         return
     for tileset in tilesets.values():
         tileset.add_sign()
+        tileset.add_halves()
     maps = (ROOT / 'data/maps/maps.asm').read_text()
     sizes = (ROOT / 'constants/map_constants.asm').read_text()
     for town, buildings in TOWNS.items():
