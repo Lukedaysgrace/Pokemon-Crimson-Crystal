@@ -18,51 +18,6 @@ BattleAnim_Sonicboom_SourApple:
 	anim_wait 16
 	anim_ret
 
-BattleAnim_Tackle_SourApple:
-	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_HIT
-	anim_battlergfx_1row
-	anim_bgeffect ANIM_BG_BATTLEROBJ_2ROW, $0, $0, $0
-	anim_wait 1
-	anim_bgeffect ANIM_BG_SHAKE_MON_X, $0, $11, $4
-.loop
-	anim_sound 0, 0, SFX_SQUEAK
-	anim_wait 8
-	anim_loop 3, .loop
-	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
-	anim_incbgeffect ANIM_BG_SHAKE_MON_X
-	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
-	anim_obj ANIM_OBJ_SPEED_LINE, 32, 88, $1
-	anim_obj ANIM_OBJ_SPEED_LINE, 40, 88, $0
-	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
-	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
-	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
-	anim_wait 12
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
-	anim_wait 12
-	anim_clearobjs
-	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $0, $0
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_HIT_YFIX, 140, 44, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_HIT_YFIX, 124, 60, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_HIT_YFIX, 140, 60, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_HIT_YFIX, 132, 52, $0
-	anim_wait 8
-	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $a, $0
-	anim_wait 8
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
-	anim_wait 16
-	anim_ret
-
 BattleAnim_Whirlwind_SourApple:
 	anim_1gfx ANIM_GFX_WIND
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GRAY
@@ -586,51 +541,6 @@ BattleAnim_Defog_SourApple:
 	anim_wait 12
 	anim_ret
 
-BattleAnim_TrickRoom_SourApple:
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PSYCHO_BOOST_2
-	anim_1gfx ANIM_GFX_TRICK_ROOM
-	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $6, $0
-	anim_bgeffect ANIM_BG_PSYCHIC, $0, $0, $0
-	anim_sound 0, 0, SFX_PSYBEAM
-.loop
-	anim_obj ANIM_OBJ_TRICK_ROOM, 80, 72, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 156, 36, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 40, 24, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 140, 100, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 164, 64, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 48, 66, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 96, 24, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 60, 96, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 102, 86, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 150, 14, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 26, 80, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 12, 50, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 72, 30, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 110, 62, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 170, 94, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_TRICK_ROOM, 80, 104, $0
-	anim_wait 3
-	anim_loop 2, .loop
-	anim_wait 32
-	anim_incbgeffect ANIM_BG_PSYCHIC
-	anim_wait 4
-	anim_ret
-
 BattleAnim_Discharge_SourApple:
 	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_EXPLOSION
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $6, $0
@@ -899,32 +809,6 @@ BattleAnim_Poison_Bubble_branch_short_3_SourApple:
 	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
 	anim_wait 48
-	anim_ret
-
-; User-requested Slack Off: the complete current Swagger sequence,
-; followed by Slack Off's existing recovery sparkles.
-BattleAnim_SlackOff_Custom:
-	anim_2gfx ANIM_GFX_MISC, ANIM_GFX_WIND
-.swagger
-	anim_sound 0, 0, SFX_MENU
-	anim_obj ANIM_OBJ_SWAGGER, 72, 88, $44
-	anim_wait 32
-	anim_loop 2, .swagger
-	anim_wait 32
-	anim_sound 0, 1, SFX_KINESIS_2
-	anim_obj ANIM_OBJ_ANGER, 104, 40, $0
-	anim_wait 40
-	anim_clearobjs
-	anim_wait 1
-	anim_1gfx ANIM_GFX_SHINE
-	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
-	anim_sound 0, 0, SFX_METRONOME
-	anim_obj ANIM_OBJ_GLIMMER, 44, 64, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER, 24, 96, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER, 56, 104, $0
-	anim_wait 21
 	anim_ret
 
 ; Two deep Crush Claw strikes: violet gashes and bubbles, then mirrored

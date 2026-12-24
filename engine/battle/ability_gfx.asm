@@ -919,27 +919,6 @@ ApplyAbilityTiles:
 	jr c, .tile_loop
 	ret
 
-SafeCopyVRAMToWRAM:
-; de = VRAM src, hl = WRAM dest, c = byte count. LCD-safe.
-.loop
-	di
-	call WaitFreshHBlank
-	ld a, [de]
-	ld [hli], a
-	inc de
-	dec c
-	jr z, .done
-	ld a, [de]
-	ld [hli], a
-	inc de
-	ei
-	dec c
-	jr nz, .loop
-	ret
-.done
-	ei
-	ret
-
 SafeCopyWRAMToVRAM:
 ; de = WRAM src, hl = VRAM dest in bank 1, c = byte count. LCD-safe.
 ; rVBK is only set inside the di window so interrupt handlers never run
@@ -1258,21 +1237,6 @@ WriteBGCellAtomic:
 	call WaitFreshHBlank
 	ld a, b
 	ld [de], a
-	ld a, 1
-	ldh [rVBK], a
-	ld a, c
-	ld [de], a
-	xor a
-	ldh [rVBK], a
-	ei
-	pop af
-	ret
-
-WriteBGAttrAtomic:
-; Write attribute c to BGMap address de. Preserves all registers.
-	push af
-	di
-	call WaitFreshHBlank
 	ld a, 1
 	ldh [rVBK], a
 	ld a, c

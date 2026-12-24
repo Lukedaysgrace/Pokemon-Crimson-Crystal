@@ -159,12 +159,6 @@ GetItemName::
 	pop hl
 	ret
 
-GetTMHMName::
-	push hl
-	farcall _GetTMHMName
-	pop hl
-	ret
-
 INCLUDE "home/hm_moves.asm"
 
 GetMoveName::

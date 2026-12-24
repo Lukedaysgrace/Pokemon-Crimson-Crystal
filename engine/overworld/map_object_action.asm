@@ -334,12 +334,6 @@ SetFacingApricornFrame:
 	ld [hl], 4
 	ret
 
-SetFacingSnorlaxStill:
-	ld hl, OBJECT_FACING_STEP
-	add hl, bc
-	ld [hl], FACING_SNORLAX_STILL
-	ret
-
 SetFacingBounce:
 	ld hl, OBJECT_SPRITE
 	add hl, bc

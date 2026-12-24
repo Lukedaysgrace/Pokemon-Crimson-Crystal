@@ -530,11 +530,7 @@ LYRA EQU __enum__
 	const DOJO_RIKU
 	const DOJO_MASARU
 
-	trainerclass EXECUTIVEM ; 33
-	const EXECUTIVEM_1
-	const EXECUTIVEM_2
-	const EXECUTIVEM_3
-	const EXECUTIVEM_4
+	trainerclass EXECUTIVEM ; 33 (unused)
 
 	trainerclass PSYCHIC_T ; 34
 	const NATHAN
@@ -589,9 +585,7 @@ LYRA EQU __enum__
 	const TODD5
 	const QUENTIN
 
-	trainerclass EXECUTIVEF ; 37
-	const EXECUTIVEF_1
-	const EXECUTIVEF_2
+	trainerclass EXECUTIVEF ; 37 (unused)
 
 	trainerclass SAGE ; 38
 	const CHOW

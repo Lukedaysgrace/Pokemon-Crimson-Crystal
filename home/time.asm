@@ -232,16 +232,6 @@ SetClock::
 ; cleanup
 	jp CloseSRAM ; unlatch clock, disable clock r/w
 
-ClearRTCStatus::
-; clear sRTCStatusFlags
-	xor a
-	push af
-	ld a, BANK(sRTCStatusFlags)
-	call GetSRAMBank
-	pop af
-	ld [sRTCStatusFlags], a
-	jp CloseSRAM
-
 RecordRTCStatus::
 ; append flags to sRTCStatusFlags
 	ld hl, sRTCStatusFlags

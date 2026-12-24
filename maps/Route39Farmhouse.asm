@@ -217,11 +217,6 @@ FarmerFText_HealedMiltank:
 	line "fer your trouble."
 	done
 
-Text_ReceivedTM13:
-	text "<PLAYER> received"
-	line "TM13."
-	done
-
 FarmerFText_WorkUpSpeech:
 	text "That there's"
 	line "WORK UP."

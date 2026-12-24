@@ -186,23 +186,6 @@ HiddenPowerPatchOTPartyMoveStruct::
 	pop hl
 	ret
 
-HiddenPowerCounterCategory::
-; Counter / Mirror Coat: wStringBuffer1 holds the move data of the opponent's
-; last move. If that move is Hidden Power, its category is the one the
-; opponent's stats picked when it was used this turn, which its move struct
-; still holds - use that instead of the move table's fixed category.
-	ld a, [wStringBuffer1 + MOVE_EFFECT]
-	cp EFFECT_HIDDEN_POWER
-	ret nz
-	ldh a, [hBattleTurn]
-	and a
-	ld a, [wEnemyMoveStructCategory] ; the player is countering the enemy
-	jr z, .got_category
-	ld a, [wPlayerMoveStructCategory]
-.got_category
-	ld [wStringBuffer1 + MOVE_CATEGORY], a
-	ret
-
 HiddenPowerPatchPlayerLastMoveCategory::
 ; AI_Smart_Counter / AI_Smart_MirrorCoat load the PLAYER's last move into
 ; wEnemyMoveStruct (through AIGetEnemyMove, which patches Hidden Power with

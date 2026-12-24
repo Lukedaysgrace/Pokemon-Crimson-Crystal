@@ -310,23 +310,6 @@ ClearActorHud:
 .clear
 	jp ClearBox
 
-Unreferenced_Functioncc220:
-	xor a
-	ldh [hBGMapMode], a
-	ld a, LOW(vBGMap0 tile $28)
-	ldh [hBGMapAddress], a
-	ld a, HIGH(vBGMap0 tile $28)
-	ldh [hBGMapAddress + 1], a
-	call WaitBGMap2
-	ld a, $60
-	ldh [hWY], a
-	xor a ; LOW(vBGMap0)
-	ldh [hBGMapAddress], a
-	ld a, HIGH(vBGMap0)
-	ldh [hBGMapAddress + 1], a
-	call BattleAnimDelayFrame
-	ret
-
 BattleAnim_ClearOAM:
 	ld a, [wBattleAnimFlags]
 	bit BATTLEANIM_KEEPSPRITES_F, a
@@ -1215,9 +1198,6 @@ BattleAnimCmd_CheckPokeball:
 	callfar GetPokeBallWobble
 	ld a, c
 	ld [wBattleAnimVar], a
-	ret
-
-BattleAnimCmd_E7:
 	ret
 
 BattleAnimCmd_Transform:

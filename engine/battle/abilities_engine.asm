@@ -1330,8 +1330,6 @@ AbilityLowerOppStatSelfInflicted:
 
 ; ==== Status heal / prevention ============================================
 
-RunEnemyStatusHealAbilities::
-	call StackCallOpponentTurn
 RunStatusHealAbilities::
 	call CheckPartnerVeilHeal
 	ld hl, StatusHealAbilities
@@ -3990,32 +3988,6 @@ DamageX0_75:
 	ld h, a
 	jr HalveDamage.store_min1
 
-DamageX0_69:
-; x11/16: half + eighth + sixteenth
-	push hl
-	push de
-	ld hl, wCurDamage
-	ld a, [hli]
-	ld l, [hl]
-	ld h, a
-	ld d, h
-	ld e, l
-	srl d
-	rr e ; 1/2
-	push de
-	srl d
-	rr e
-	srl d
-	rr e ; 1/8
-	ld h, d
-	ld l, e
-	srl d
-	rr e ; 1/16
-	add hl, de
-	pop de
-	add hl, de
-	jr HalveDamage.store_min1
-
 HalveDamage:
 	push hl
 	push de
@@ -6396,21 +6368,6 @@ TryConfuseOpponent:
 	ld hl, BecameConfusedText
 	call StdBattleTextbox
 	farcall UseConfusionHealingItem
-	jp EndAbility
-
-TryAttractOpponent:
-; Infatuates the turn holder's opponent (Magic Bounce reflection of Attract;
-; the genders already passed the original move's compatibility check).
-	ld a, BATTLE_VARS_SUBSTATUS1_OPP
-	call GetBattleVar
-	bit SUBSTATUS_IN_LOVE, a
-	ret nz
-	call AbilityPreventsAttraction
-	ret c
-	call ShowAbilityBannerBrief
-	farcall DB_InfatuateOpponent
-	ld hl, FellInLoveText
-	call StdBattleTextbox
 	jp EndAbility
 
 CuteCharmAbility:

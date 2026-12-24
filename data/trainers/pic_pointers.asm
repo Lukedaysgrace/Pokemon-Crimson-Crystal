@@ -52,11 +52,11 @@ TrainerPicPointers::
 	dba FirebreatherPic
 	dba JugglerPic
 	dba BlackbeltTPic
-	dba ExecutivemPic
+	dba ArcherPic ; EXECUTIVEM: unused class
 	dba PsychicTPic
 	dba PicnickerPic
 	dba CamperPic
-	dba ExecutivefPic
+	dba ArianaPic ; EXECUTIVEF: unused class
 	dba SagePic
 	dba MediumPic
 	dba BoarderPic

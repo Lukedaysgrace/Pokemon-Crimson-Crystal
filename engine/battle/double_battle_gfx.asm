@@ -2385,52 +2385,6 @@ DB_WriteDecimal:
 	add "0"
 	jp DB_WriteString
 
-DB_WriteDecimal16:
-; hl = 0-999: digits via DB_WriteString
-	ld a, h
-	and a
-	jr nz, .big
-	ld a, l
-	jp DB_WriteDecimal
-.big
-	; hundreds
-	ld c, 0
-.h
-	ld a, l
-	sub 100
-	ld l, a
-	ld a, h
-	sbc 0
-	ld h, a
-	inc c
-	ld a, h
-	and a
-	jr nz, .h
-	ld a, l
-	cp 100
-	jr nc, .h
-	ld a, c
-	add "0"
-	push hl
-	call DB_WriteString
-	pop hl
-	ld a, l
-	ld c, 0
-.t
-	cp 10
-	jr c, .tdone
-	sub 10
-	inc c
-	jr .t
-.tdone
-	push af
-	ld a, c
-	add "0"
-	call DB_WriteString
-	pop af
-	add "0"
-	jp DB_WriteString
-
 DB_RenderNarrow:
 ; Render the string at de (bank 5, "@" ends it) into c tiles at hl (bank 5),
 ; two 4-pixel glyphs per tile. (The font and renderer live in their own

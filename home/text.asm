@@ -645,13 +645,6 @@ FarString::
 	rst Bankswitch
 	ret
 
-PokeFluteTerminatorCharacter::
-	ld hl, .stop
-	ret
-
-.stop:
-	text_end
-
 PlaceHLTextAtBC::
 	ld a, [wTextboxFlags]
 	push af

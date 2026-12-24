@@ -205,31 +205,10 @@ UnknownText_0x1c460d::
 	line "corrupted!"
 	prompt
 
-UnknownText_0x1c462a::
-	text "When you change a"
-	line "#MON BOX, data"
-	cont "will be saved. OK?"
-	done
-
-UnknownText_0x1c465f::
-	text "Each time you move"
-	line "a #MON, data"
-	cont "will be saved. OK?"
-	done
-
-UnknownText_0x1c4693::
-	text "The window save"
-	line "area was exceeded."
-	done
-
 UnknownText_0x1c46b7::
 	text "No windows avail-"
 	line "able for popping."
 	done
-
-UnknownText_0x1c46dc::
-	text "Corrupted event!"
-	prompt
 
 _ObjectEventText::
 	text "Object event"
@@ -894,10 +873,6 @@ UnknownText_0x1c55ca::
 	text "Thank you!"
 	done
 
-UnknownText_0x1c55d6::
-	text "  :"
-	done
-
 UnknownText_0x1c55db::
 	text "Password OK."
 	line "Select CONTINUE &"
@@ -1170,19 +1145,6 @@ _YouCantTakeAnEggText::
 	para ""
 	done
 
-UnknownText_0x1c5a5a::
-	text "It dodged the"
-	line "thrown BALL!"
-
-	para "This #MON"
-	line "can't be caught!"
-	prompt
-
-UnknownText_0x1c5a90::
-	text "You missed the"
-	line "#MON!"
-	prompt
-
 UnknownText_0x1c5aa6::
 	text "Oh no! The #MON"
 	line "broke free!"
@@ -1261,27 +1223,6 @@ Text_RepelUsedEarlierIsStillInEffect::
 	line "earlier is still"
 	cont "in effect."
 	prompt
-
-UnknownText_0x1c5bf9::
-	text "Played the #"
-	line "FLUTE."
-
-	para "Now, that's a"
-	line "catchy tune!"
-	prompt
-
-UnknownText_0x1c5c28::
-	text "All sleeping"
-	line "#MON woke up."
-	prompt
-
-UnknownText_0x1c5c44::
-	text "<PLAYER> played the"
-	line "# FLUTE.@"
-	text_waitbutton
-	text_end
-
-	text_end ; unused
 
 UnknownText_0x1c5c5e::
 	text "You now have"

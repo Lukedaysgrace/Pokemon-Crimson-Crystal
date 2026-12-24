@@ -1188,16 +1188,6 @@ LevelBallMultiplier:
 ; These two texts were carried over from gen 1.
 ; They are not used in gen 2, and are dummied out.
 
-Text_RBY_CatchMarowak:
-	; It dodged the thrown BALL! This #MON can't be caught!
-	text_far UnknownText_0x1c5a5a
-	text_end
-
-Text_RBY_NoShake:
-	; You missed the #MON!
-	text_far UnknownText_0x1c5a90
-	text_end
-
 Text_NoShake:
 	; Oh no! The #MON broke free!
 	text_far UnknownText_0x1c5aa6
@@ -1260,21 +1250,6 @@ Text_AskNicknameNewlyCaughtMon:
 
 ReturnToBattle_UseBall:
 	farcall _ReturnToBattle_UseBall
-	ret
-
-TownMapEffect:
-	call TownMapFlyFromItem
-	cp -1
-	jr z, .view_map
-	ld [wDefaultSpawnpoint], a
-	ld hl, FlyWarpScript
-	call QueueScript
-	ret
-
-.view_map
-	call FadeToMenu
-	farcall _TownMap
-	call ExitAllMenus
 	ret
 
 RelicClockEffect:
@@ -2266,20 +2241,6 @@ LoadCurHPIntoBuffer5:
 	ld [wBuffer5], a
 	ret
 
-LoadHPIntoBuffer5:
-	ld a, d
-	ld [wBuffer6], a
-	ld a, e
-	ld [wBuffer5], a
-	ret
-
-LoadHPFromBuffer5:
-	ld a, [wBuffer6]
-	ld d, a
-	ld a, [wBuffer5]
-	ld e, a
-	ret
-
 LoadCurHPToBuffer3:
 	ld a, MON_HP
 	call GetPartyParamLocation
@@ -2575,97 +2536,6 @@ XItemEffect:
 	ret
 
 INCLUDE "data/items/x_stats.asm"
-
-PokeFluteEffect:
-	ld a, [wBattleMode]
-	and a
-	jr nz, .dummy
-.dummy
-
-	xor a
-	ld [wd002], a
-
-	ld b, $ff ^ SLP
-
-	ld hl, wPartyMon1Status
-	call .CureSleep
-
-	ld a, [wBattleMode]
-	cp WILD_BATTLE
-	jr z, .skip_otrainer
-	ld hl, wOTPartyMon1Status
-	call .CureSleep
-.skip_otrainer
-
-	ld hl, wBattleMonStatus
-	ld a, [hl]
-	and b
-	ld [hl], a
-	ld hl, wEnemyMonStatus
-	ld a, [hl]
-	and b
-	ld [hl], a
-
-	ld a, [wd002]
-	and a
-	ld hl, .CatchyTune
-	jp z, PrintText
-	ld hl, .PlayedTheFlute
-	call PrintText
-
-	ld a, [wLowHealthAlarm]
-	and 1 << DANGER_ON_F
-	jr nz, .dummy2
-.dummy2
-	ld hl, .AllSleepingMonWokeUp
-	jp PrintText
-
-.CureSleep:
-	ld de, PARTYMON_STRUCT_LENGTH
-	ld c, PARTY_LENGTH
-
-.loop
-	ld a, [hl]
-	push af
-	and SLP
-	jr z, .not_asleep
-	ld a, 1
-	ld [wd002], a
-.not_asleep
-	pop af
-	and b
-	ld [hl], a
-	add hl, de
-	dec c
-	jr nz, .loop
-	ret
-
-.CatchyTune:
-	; Played the # FLUTE. Now, that's a catchy tune!
-	text_far UnknownText_0x1c5bf9
-	text_end
-
-.AllSleepingMonWokeUp:
-	; All sleeping #MON woke up.
-	text_far UnknownText_0x1c5c28
-	text_end
-
-.PlayedTheFlute:
-	; played the # FLUTE.@ @
-	text_far UnknownText_0x1c5c44
-	text_asm
-	ld a, [wBattleMode]
-	and a
-	jr nz, .battle
-
-	push de
-	ld de, SFX_POKEFLUTE
-	call WaitPlaySFX
-	call WaitSFX
-	pop de
-
-.battle
-	jp PokeFluteTerminatorCharacter
 
 BlueCardEffect:
 	ld hl, .bluecardtext
@@ -3106,17 +2976,6 @@ IsntTheTimeMessage:
 WontHaveAnyEffectMessage:
 	ld hl, WontHaveAnyEffectText
 	jr CantUseItemMessage
-
-BelongsToSomeoneElseMessage:
-	ld hl, BelongsToSomeoneElseText
-	jr CantUseItemMessage
-
-CyclingIsntAllowedMessage:
-	ld hl, CyclingIsntAllowedText
-	jr CantUseItemMessage
-
-CantGetOnYourBikeMessage:
-	ld hl, CantGetOnYourBikeText
 
 CantUseItemMessage:
 ; Item couldn't be used.

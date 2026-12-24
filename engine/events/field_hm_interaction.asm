@@ -327,34 +327,3 @@ PokegearPrepareFlyWarp:
 	xor a
 	ld [wFlySpawnpoint], a
 	jp FieldFlyPreparePartyMon
-
-FieldHMOpenFlyMap:
-; Returns spawn point in a, or -1 if fly map unavailable/cancelled.
-	call TryTownMapFlyEligibility
-	jr nc, .cancel
-	xor a
-	ldh [hMapAnims], a
-	call LoadStandardMenuHeader
-	call ClearSprites
-	farcall _FlyMap
-	ld a, e
-	cp -1
-	jr z, .cancelled
-	cp NUM_SPAWNS
-	jr nc, .cancelled
-	push af
-	call CloseWindow
-	pop af
-	ret
-
-.cancelled
-	call CloseWindow
-	call WaitBGMap
-.cancel
-	ld a, -1
-	ret
-
-TownMapFlyFromItem:
-; Returns spawn point in a, or -1 for view-only town map.
-	call FieldHMOpenFlyMap
-	ret

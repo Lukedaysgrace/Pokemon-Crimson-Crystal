@@ -120,10 +120,6 @@ OlivineLighthouseJasmineMedicineRequest:
 	closetext
 	end
 
-OlivineLighthouseUnusedDummyScript:
-; unused
-	end
-
 OlivineLighthouseAmphy:
 	faceplayer
 	opentext
@@ -239,18 +235,6 @@ JasmineCureAmphyText:
 	text "JASMINE: …Oh! Is"
 	line "that medicine for"
 	cont "AMPHY?"
-	done
-
-JasmineThankGoodnessText:
-	text "JASMINE: …Thank"
-	line "goodness!"
-
-	para "…Please, come"
-	line "inside!"
-
-	para "Meet me upstairs"
-	line "so we can give it"
-	cont "to her right away!"
 	done
 
 PlayerHandedSecretpotionText:

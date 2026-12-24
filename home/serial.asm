@@ -278,11 +278,6 @@ Serial_PrintWaitingTextAndSyncAndExchangeNybble::
 	call WaitLinkTransfer
 	jp Call_LoadTempTileMapToTileMap
 
-Serial_SyncAndExchangeNybble::
-	call LoadTileMapToTempTileMap
-	callfar PlaceWaitingText
-	jp WaitLinkTransfer
-
 ; One "giant" leap for machinekind
 
 WaitLinkTransfer::

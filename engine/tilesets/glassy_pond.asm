@@ -89,13 +89,6 @@ _GlassyPondWater:
 	scf
 	ret
 
-LoadGlassyPondTiles::
-; Seed the pond tiles with the LCD off, before the map shows (from
-; _CopyTilesetGFX, which has just put the tileset's own tiles back in the
-; slots). The water animation keeps them there afterwards, also after
-; walking in from a neighbouring map.
-	call IsGlassyPondMap
-	ret nc
 	; fallthrough
 
 _LoadGlassyPondTiles:

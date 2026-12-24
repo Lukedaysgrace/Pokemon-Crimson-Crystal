@@ -102,64 +102,6 @@ BattleAnim_Overheat_CC:
 	anim_wait 32
 	anim_ret
 
-BattleAnim_LeafStorm_CC:
-; The sky darkens as a cyclone of leaves whips up around the user,
-; hangs for a beat, then every leaf tears across the field at once.
-	anim_3gfx ANIM_GFX_PLANT, ANIM_GFX_HURRICANE, ANIM_GFX_HIT
-	anim_bgp $1b
-	anim_bgeffect ANIM_BG_WHIRLPOOL, $0, $0, $0
-	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 80, $28
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 80, $5c
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 80, $10
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 80, $e8
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 80, $9c
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 80, $d0
-	anim_wait 6
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 80, $1c
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 80, $50
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 80, $dc
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 80, $90
-	anim_wait 56
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_incobj 3
-	anim_wait 2
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_incobj 5
-	anim_wait 2
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_incobj 7
-	anim_wait 2
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_incobj 9
-	anim_wait 2
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_incobj 1
-	anim_wait 2
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_incobj 2
-	anim_wait 2
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_incobj 4
-	anim_wait 2
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_incobj 6
-	anim_wait 2
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_incobj 8
-	anim_wait 2
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_incobj 10
-	anim_wait 24
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_HURRICANE, 132, 56, $38
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
-	anim_incbgeffect ANIM_BG_WHIRLPOOL
-	anim_wait 40
-	anim_ret
-
 BattleAnim_FakeOut_CC:
 ; (mae-pokeorange) The little clapping hands snap shut right in the
 ; target's face - startle, shock lines, then the flinch-flash.
@@ -238,63 +180,6 @@ BattleAnim_IronDefense_CC:
 	anim_wait 6
 	anim_jump BattleAnim_ShowMon_0_CC
 
-BattleAnim_RockPolish_CC:
-; (mae-pokeorange) Grit sparks off the user's hide from every angle,
-; then it gleams with polished sparkles.
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GRAY
-	anim_2gfx ANIM_GFX_ROCK_POLISH, ANIM_GFX_SPEED
-	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
-	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK, $0, $1, $40
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_85DEG_R_YFLIP, 52, 88, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_5DEG_L_YFLIP, 40, 100, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_45DEG_R, 48, 96, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_5DEG_L, 56, 96, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_85DEG_L_YFLIP, 36, 84, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_45DEG_R_YFLIP, 60, 96, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_5DEG_R, 52, 88, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_85DEG_R, 40, 100, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_45DEG_L, 48, 96, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_85DEG_L, 56, 96, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_5DEG_R_YFLIP, 36, 84, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ROCK_POLISH_45DEG_L_YFLIP, 60, 96, $0
-	anim_wait 8
-	anim_sound 0, 0, SFX_METRONOME
-	anim_obj ANIM_OBJ_PULSING_SPARKLE, 32, 72, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_PULSING_SPARKLE, 64, 104, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_PULSING_SPARKLE, 32, 104, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_PULSING_SPARKLE, 64, 72, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_PULSING_SPARKLE, 48, 88, $0
-	anim_wait 5
-	anim_wait 16
-	anim_ret
-
 BattleAnim_WoodHammer_CC:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GREEN
 	anim_3gfx ANIM_GFX_WOOD_HAMMER, ANIM_GFX_PLANT, ANIM_GFX_HIT
@@ -317,53 +202,6 @@ BattleAnim_WoodHammer_CC:
 	anim_wait 4
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
 	anim_wait 60
-	anim_ret
-
-BattleAnim_HeadSmash_CC:
-; The user steels itself, then throws away its own safety in a
-; skull-first crash that levels the field.
-	anim_1gfx ANIM_GFX_SPEED
-	anim_call BattleAnim_TargetObj_1Row_CC
-	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, $1, $20
-	anim_sound 0, 0, SFX_RAGE
-	anim_obj ANIM_OBJ_FOCUS, 44, 108, $6
-	anim_wait 3
-	anim_obj ANIM_OBJ_FOCUS, 36, 108, $8
-	anim_wait 3
-	anim_obj ANIM_OBJ_FOCUS, 52, 108, $6
-	anim_wait 10
-	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
-	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_TACKLE
-	anim_wait 6
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
-	anim_clearobjs ; not before: the target's 1-row copy covers its top row until here
-	anim_wait 2
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
-	anim_clearobjs
-	; the target's 1-row copy is gone now: load the impact graphics (all
-	; four sets plus the copy's two entries overflowed the 5-entry tile list)
-	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS, ANIM_GFX_EXPLOSION
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $3, $0
-	anim_obj ANIM_OBJ_EXPLOSION2, 136, 56, $0
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 128, 56, $0
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $28
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $5c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $10
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $e8
-	anim_wait 6
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $40, $2, $20
-	anim_obj ANIM_OBJ_EXPLOSION2, 128, 64, $0
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $1c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $50
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $dc
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $90
-	anim_wait 32
-	anim_call BattleAnim_ShowMon_0_CC
 	anim_ret
 
 BattleAnim_DrillRun_CC:
@@ -391,30 +229,6 @@ BattleAnim_DrillRun_CC:
 	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $10
 	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $e8
 	anim_wait 28
-	anim_ret
-
-BattleAnim_PsychoCut_CC:
-; Psychic power ripples outward, condenses into blades, and scythes
-; across the target in two flickering arcs.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_PSYCHIC, ANIM_GFX_CUT, ANIM_GFX_HIT
-	anim_bgp $1b
-	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
-	anim_sound 0, 0, SFX_PSYCHIC
-	anim_obj ANIM_OBJ_WAVE, 44, 88, $0
-	anim_wait 20
-	anim_clearobjs
-	anim_wait 1
-	anim_sound 0, 1, SFX_CUT
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
-	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 112, 48, $0
-	anim_wait 16
-	anim_sound 0, 1, SFX_PSYBEAM
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
-	anim_wait 32
 	anim_ret
 
 BattleAnim_SacredSword_CC:
@@ -705,33 +519,6 @@ BattleAnim_AirCutter_CC:
 	anim_call BattleAnim_ShowMon_1_CC
 	anim_ret
 
-BattleAnim_CrossPoison_CC:
-; Two venom-soaked blades scissor through the target in an X, leaving
-; poison dripping from the wound.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_CUT, ANIM_GFX_POISON, ANIM_GFX_HIT
-	anim_bgp $1b
-	anim_sound 0, 1, SFX_CUT
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
-	; (the two blades had each other's coordinates, so the first one hung
-	; below and left of the target and the second was clipped off the top
-	; right corner; these are Cross Chop's positions)
-	anim_obj ANIM_OBJ_CROSS_CHOP1, -13, 0,   5, 0, $0
-	anim_wait 8
-	anim_sound 0, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CROSS_CHOP2,  15, 0,   9, 0, $0
-	anim_wait 8
-	anim_sound 0, 1, SFX_TOXIC
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
-	anim_wait 6
-	anim_obj ANIM_OBJ_POISON_DROPLET, 130, 48, $0
-	anim_obj ANIM_OBJ_POISON_DROPLET, 142, 48, $0
-	anim_obj ANIM_OBJ_SKULL, 136, 40, $0
-	anim_wait 28
-	anim_ret
-
 BattleAnim_MagicalLeaf_CC:
 ; (mae-pokeorange) Rainbow leaves swirl around the user, then every one
 ; of them homes in on the target.
@@ -935,46 +722,6 @@ BattleAnim_ShadowBone_CC:
 	anim_wait 28
 	anim_ret
 
-BattleAnim_DireClaw_CC:
-; The claws flash with a killer's edge, rake the target twice, and
-; leave poison, paralysis and drowsiness all fighting to set in.
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
-	anim_1gfx ANIM_GFX_CUT
-	anim_bgp $1b
-	anim_sound 0, 0, SFX_SWORDS_DANCE
-	anim_obj ANIM_OBJ_HONE_CLAWS_LEFT, 72, 84, $0
-	anim_obj ANIM_OBJ_HONE_CLAWS_RIGHT, 24, 84, $0
-	anim_wait 16
-	anim_clearobjs
-	anim_wait 1
-	; the claws are done; swap in the rake + status set
-	anim_4gfx ANIM_GFX_HIT_2, ANIM_GFX_TEAR, ANIM_GFX_POISON, ANIM_GFX_STATUS
-	anim_wait 1
-	anim_sound 0, 1, SFX_SCRATCH
-	anim_obj ANIM_OBJ_CLAW_TEAR, 132, 48, $0
-	anim_wait 8
-	anim_sound 0, 1, SFX_SCRATCH
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
-	anim_obj ANIM_OBJ_CLAW_TEAR, 140, 56, $0
-	anim_wait 8
-	anim_sound 0, 1, SFX_TOXIC
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
-	anim_wait 8
-	; which poison takes hold...?
-	anim_obj ANIM_OBJ_POISON_DROPLET, 126, 48, $0
-	anim_wait 6
-	anim_obj ANIM_OBJ_PARALYZED, 160, 52, $c2
-	anim_wait 6
-	anim_obj ANIM_OBJ_ASLEEP, 146, 36, $0
-	anim_wait 24
-	; ANIM_OBJ_PARALYZED never deletes itself (BattleAnimFunction_28 just
-	; oscillates forever), and nothing clears OAM between anim_ret and the
-	; HUD restore - so drop the objects here or the sparks linger over the HUD.
-	anim_clearobjs
-	anim_wait 1
-	anim_ret
-
 BattleAnim_BarbBarrage_CC:
 ; Volley after volley of venomous barbs needle into the target, and
 ; the poison already in its veins makes every one hurt worse.
@@ -999,38 +746,6 @@ BattleAnim_BarbBarrage_CC:
 	anim_obj ANIM_OBJ_POISON_DROPLET, 130, 48, $0
 	anim_obj ANIM_OBJ_POISON_DROPLET, 142, 48, $0
 	anim_wait 24
-	anim_ret
-
-BattleAnim_InfernalParade_CC:
-; A procession of ghost-lights drifts in one by one, circling the
-; target - then the whole parade ignites at once.
-	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
-	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_ANGELS
-	anim_bgp $1b
-	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
-	anim_sound 6, 2, SFX_NIGHTMARE
-	anim_obj ANIM_OBJ_EMBER,   8, 0,  12, 0, $12
-	anim_wait 8
-	anim_sound 6, 2, SFX_NIGHTMARE
-	anim_obj ANIM_OBJ_EMBER,   8, 0,  11, 0, $14
-	anim_wait 8
-	anim_sound 6, 2, SFX_NIGHTMARE
-	anim_obj ANIM_OBJ_EMBER,   8, 0,  10, 4, $13
-	anim_wait 8
-	anim_obj ANIM_OBJ_IN_NIGHTMARE, 68, 80, $0
-	anim_wait 12
-	anim_incobj 1
-	anim_incobj 2
-	anim_incobj 3
-	anim_sound 0, 1, SFX_EMBER
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
-	anim_obj ANIM_OBJ_RADIAL_FLAME_RED, 136, 56, $0
-	anim_obj ANIM_OBJ_RADIAL_FLAME_RED, 136, 56, $20
-	anim_obj ANIM_OBJ_RADIAL_FLAME_RED, 136, 56, $10
-	anim_obj ANIM_OBJ_RADIAL_FLAME_RED, 136, 56, $30
-	anim_wait 8
-	anim_obj ANIM_OBJ_IN_NIGHTMARE, 132, 40, $0
-	anim_wait 28
 	anim_ret
 
 BattleAnim_KowtowCleave_CC:
@@ -1063,30 +778,6 @@ BattleAnim_KowtowCleave_CC:
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
 	anim_wait 24
 	anim_call BattleAnim_ShowMon_0_CC
-	anim_ret
-
-BattleAnim_ArmorCannon_CC:
-; The user superheats and blasts pieces of its own armor at the
-; target - devastating, but its defenses go with them.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
-	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_ROCKS, ANIM_GFX_EXPLOSION
-	anim_sound 0, 0, SFX_EMBER
-	anim_obj ANIM_OBJ_RADIAL_FLAME_RED, 44, 88, $0
-	anim_obj ANIM_OBJ_RADIAL_FLAME_RED, 44, 88, $20
-	anim_wait 24
-	anim_clearobjs
-	; Its own armor shears off and fires. Keep this as a single bounded object
-	; sequence: the former fade + six projectiles + flash + shake composition
-	; could deadlock VBlank before the first explosion finished.
-	anim_obj ANIM_OBJ_SHELL_SMASH_DEBRIS, 48, 106, $50
-	anim_obj ANIM_OBJ_SHELL_SMASH_DEBRIS, 48, 106, $5c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 80, 80, $28
-	anim_obj ANIM_OBJ_ROCK_SMASH, 80, 80, $5c
-	anim_wait 20
-	anim_obj ANIM_OBJ_EXPLOSION2, 136, 56, $0
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $28
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $5c
-	anim_wait 32
 	anim_ret
 
 BattleAnim_ShellSideArm_CC:
@@ -1144,106 +835,6 @@ BattleAnim_GlaiveRush_CC:
 	anim_wait 8
 	anim_obj ANIM_OBJ_HIT_YFIX, 128, 60, $0
 	anim_wait 20
-	anim_ret
-
-BattleAnim_DragonDarts_CC:
-; One Dreepy winds up and streaks into the target per hit.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGON_PULSE
-	anim_2gfx ANIM_GFX_TRIANGLE, ANIM_GFX_HIT
-	anim_sound 0, 0, SFX_MENU
-	anim_obj ANIM_OBJ_SPINNING_TRIANGLE, 52, 84, $0
-	anim_wait 10
-	anim_clearobjs
-	anim_sound 6, 2, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_SHOOTING_TRIANGLE, 48, 98, $2
-	anim_wait 10
-	anim_sound 0, 1, SFX_TACKLE
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $1
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
-	anim_wait 16
-	anim_ret
-
-BattleAnim_AppleAcid_CC:
-; An apple sails over in a lazy arc, bursts on the target's head,
-; and the acid inside eats everything it touches.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GASTRO_ACID
-	anim_3gfx ANIM_GFX_PLANT, ANIM_GFX_POISON, ANIM_GFX_HIT
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_obj ANIM_OBJ_SEED_BOMB, 56, 72, $20
-	anim_wait 16
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $1
-	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_TOXIC
-	anim_obj ANIM_OBJ_ACID, 136, 48, $10
-	anim_wait 8
-	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $5c
-	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $e8
-	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $d0
-	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $50
-	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
-	anim_wait 12
-	anim_sound 0, 1, SFX_TOXIC
-	anim_obj ANIM_OBJ_ACID, 130, 56, $10
-	anim_wait 20
-	anim_ret
-
-BattleAnim_GravApple_CC:
-; Gravity itself reaches up, plucks the apple, and drives it straight
-; down through the target.
-	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_GREEN
-	anim_3gfx ANIM_GFX_HIT_2, ANIM_GFX_MISC, ANIM_GFX_ROCKS
-	anim_sound 0, 0, SFX_PSYCHIC
-	anim_obj ANIM_OBJ_KINESIS, 132, 20, $0
-	anim_wait 16
-	anim_sound 0, 0, SFX_MENU
-	anim_obj ANIM_OBJ_SMALL_ROCK, 128, 36, $30
-	anim_wait 8
-	anim_obj ANIM_OBJ_BIG_ROCK, 136, 48, $48
-	anim_wait 12
-	anim_sound 0, 1, SFX_STOMP
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $40, $2, $20
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_HIT_YFIX, 128, 64, $0
-	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
-	anim_wait 24
-	anim_ret
-
-BattleAnim_PsyshieldBash_CC:
-; Psychic energy ripples into a barrier in front of the user, and it
-; rams in behind it, shield-first.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
-	anim_2gfx ANIM_GFX_PSYCHIC, ANIM_GFX_REFLECT
-; (removed `anim_obp0 $0`: on CGB it maps the gray/yellow object palettes to
-; all-white, which threw away the purple recolor above and made the psychic
-; wave, the barrier, the hit star and the ring all draw white on white.)
-	anim_sound 0, 0, SFX_PSYCHIC
-	anim_obj ANIM_OBJ_WAVE, 44, 88, $0
-	anim_wait 16
-	anim_clearobjs
-	anim_sound 0, 0, SFX_SHINE
-	anim_obj ANIM_OBJ_SCREEN, 72, 80, $0
-	anim_wait 20
-	anim_call BattleAnim_TargetObj_1Row_CC
-	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
-	anim_wait 8
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
-	anim_wait 2
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
-	anim_clearobjs
-	; the target's 1-row copy is gone now: load the impact graphics (all
-	; four sets plus the copy's two entries overflowed the 5-entry tile list)
-	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_BIG_RINGS
-	anim_sound 0, 1, SFX_PSYBEAM
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_SHRINKING_RING_BIG, 136, 52, $0
-	anim_wait 24
 	anim_ret
 
 BattleAnim_RagingFury_CC:
@@ -1411,88 +1002,6 @@ BattleAnim_StoneAxe_CC:
 	anim_wait 20
 	anim_ret
 
-BattleAnim_QuiverDance_CC:
-; A mesmerizing, mystic dance - each turn of it shimmers a different
-; color as mind, spirit and speed all sharpen at once.
-	anim_2gfx ANIM_GFX_SHINE, ANIM_GFX_SWIRL
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SP_ATTACK
-	anim_sound 0, 0, SFX_SWEET_SCENT
-	anim_obj ANIM_OBJ_GLIMMER, 44, 80, $0
-	anim_obj ANIM_OBJ_GLIMMER, 84, 96, $0
-	anim_wait 14
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SP_DEFENSE
-	anim_sound 0, 0, SFX_SHINE
-	anim_obj ANIM_OBJ_GLIMMER, 84, 80, $0
-	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
-	anim_wait 14
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPEED
-	anim_sound 0, 0, SFX_TWINKLE
-	anim_obj ANIM_OBJ_SWIRL_SHORT, 64, 88, $0
-	anim_wait 20
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $1
-	anim_sound 0, 0, SFX_SHINE
-	anim_obj ANIM_OBJ_GLIMMER, 64, 88, $0
-	anim_wait 20
-	anim_ret
-
-BattleAnim_StealthRock_CC:
-; Jagged stones float up and drift across the field, then settle into
-; the air on the foe's side... waiting.
-	anim_2gfx ANIM_GFX_ROCKS, ANIM_GFX_SHINE
-	anim_bgp $1b
-	anim_sound 6, 2, SFX_STRENGTH
-	anim_obj ANIM_OBJ_ANCIENTPOWER, 64, 108, $20
-	anim_wait 4
-	anim_obj ANIM_OBJ_ANCIENTPOWER, 85, 97, $20
-	anim_wait 4
-	anim_obj ANIM_OBJ_ANCIENTPOWER, 106, 87, $20
-	anim_wait 4
-	anim_obj ANIM_OBJ_ANCIENTPOWER, 126, 77, $20
-	anim_wait 20
-	anim_clearobjs
-	anim_sound 0, 0, SFX_MENU
-	anim_obj ANIM_OBJ_STONE_EDGE_STILL, 116, 48, $0
-	anim_wait 6
-	anim_obj ANIM_OBJ_STONE_EDGE_STILL, 132, 40, $0
-	anim_wait 6
-	anim_obj ANIM_OBJ_STONE_EDGE_STILL, 148, 48, $0
-	anim_wait 12
-	anim_sound 0, 0, SFX_SHINE
-	anim_obj ANIM_OBJ_GLIMMER, 132, 44, $0
-	anim_wait 24
-	anim_ret
-
-BattleAnim_Defog_CC:
-; Fog blankets the field... then one great clearing gust scours the
-; whole battlefield spotless.
-	anim_4gfx ANIM_GFX_HAZE, ANIM_GFX_WIND, ANIM_GFX_WIND_BG, ANIM_GFX_SPEED
-	anim_obp0 $fc
-	anim_sound 0, 0, SFX_SURF
-	anim_obj ANIM_OBJ_HAZE, 48, 56, $0
-	anim_obj ANIM_OBJ_HAZE, 132, 16, $0
-	anim_wait 24
-	anim_clearobjs
-	anim_bgeffect ANIM_BG_WHITE_HUES, $0, $8, $0
-	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
-	anim_obj ANIM_OBJ_AGILITY, 8, 48, $2
-	anim_obj ANIM_OBJ_AGILITY, 8, 88, $8
-	anim_wait 4
-	anim_obj ANIM_OBJ_AGILITY, 8, 32, $6
-	anim_obj ANIM_OBJ_AGILITY, 8, 80, $4
-.loop
-	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_wait 6
-	anim_loop 5, .loop
-	anim_sound 0, 1, SFX_WHIRLWIND
-	anim_obj ANIM_OBJ_GUST, 136, 72, $0
-	anim_wait 24
-	anim_sound 0, 0, SFX_SHINE
-	anim_obj ANIM_OBJ_SHINY, 100, 48, $0
-	anim_wait 16
-	anim_resetobp0
-	anim_ret
-
 BattleAnim_BodyPress_CC:
 ; The user braces its whole armored bulk, then simply falls on the
 ; target - defense as offense, full weight behind it.
@@ -1597,67 +1106,6 @@ BattleAnim_Superpower_CC:
 	anim_wait 20
 	anim_loop 3, .loop2
 	anim_wait 16
-	anim_ret
-
-BattleAnim_FieryDance_CC:
-; The user dances wreathed in whirling flame, fans it over the
-; target - and draws its power back in with the final flourish.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
-	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_SHINE, ANIM_GFX_CHARGE
-	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $4, $0
-	anim_sound 6, 2, SFX_EMBER
-	anim_obj ANIM_OBJ_RADIAL_FLAME_RED, 36, 88, $8
-	anim_wait 8
-	anim_obj ANIM_OBJ_RADIAL_FLAME_RED, 52, 88, $38
-	anim_wait 8
-	anim_obj ANIM_OBJ_GLIMMER, 44, 76, $0
-	anim_wait 12
-	anim_clearobjs
-	anim_sound 6, 2, SFX_EMBER
-	anim_obj ANIM_OBJ_EMBER,   8, 0,  12, 0, $12
-	anim_wait 4
-	anim_sound 6, 2, SFX_EMBER
-	anim_obj ANIM_OBJ_EMBER,   8, 0,  10, 4, $13
-	anim_wait 10
-	; anim_clearobjs doesn't reset the object numbering: these embers are
-	; objects 4 and 5 (after the two flames and the glimmer)
-	anim_incobj 4
-	anim_incobj 5
-	anim_sound 0, 1, SFX_EMBER
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_obj ANIM_OBJ_EMBER,  15, 0,   8, 4, $30
-	anim_obj ANIM_OBJ_EMBER, -16, 4,   8, 4, $30
-	anim_wait 16
-	; the dance draws power back to the user
-	anim_sound 0, 0, SFX_SHINE
-	anim_obj ANIM_OBJ_MORNING_SUN, 16, 48, $88
-	anim_wait 24
-	anim_ret
-
-BattleAnim_FoulPlay_CC:
-; The user reads the foe's strength, mirrors it... and swings the
-; target's own power back into its face.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DARK_PULSE
-	anim_3gfx ANIM_GFX_STATUS, ANIM_GFX_TEAR, ANIM_GFX_HIT
-	anim_bgp $1b
-	; drink in the target's strength
-	anim_sound 0, 0, SFX_PSYCHIC
-	anim_obj ANIM_OBJ_PSYCH_UP, 44, 88, $0
-	anim_obj ANIM_OBJ_PSYCH_UP, 44, 88, $20
-	anim_wait 24
-	anim_clearobjs
-	anim_wait 1
-	anim_sound 0, 1, SFX_SCRATCH
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
-	anim_obj ANIM_OBJ_CLAW_TEAR, 132, 48, $0
-	anim_wait 10
-	anim_sound 0, 1, SFX_MEGA_KICK
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_HIT_YFIX, 128, 60, $0
-	anim_wait 20
 	anim_ret
 
 BattleAnim_RageFist_CC:
@@ -1936,38 +1384,6 @@ BattleAnim_Yawn_PO:
 	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_YAWN_2, 146, 46, $0
 	anim_wait 64
-	anim_ret
-
-BattleAnim_Wish_PO:
-	; Completed mae-pokeorange port, including the drifting cosmic backdrop.
-	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_COSMIC
-	anim_2gfx ANIM_GFX_STARS, ANIM_GFX_COSMIC_POWER
-	anim_clearopponenthud
-	anim_bgp $1b
-	anim_obj ANIM_OBJ_COSMIC_POWER_BG, 61, 75, $30
-	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
-	anim_bgeffect ANIM_BG_HIDE_MON, $0, $0, $0
-	anim_wait 16
-	anim_sound 0, 1, SFX_GAME_FREAK_LOGO_GS
-	anim_obj ANIM_OBJ_WISH_1, 30, 46, $42
-	anim_wait 16
-	anim_obj ANIM_OBJ_WISH_2, 50, 50, $0
-	anim_wait 16
-	anim_obj ANIM_OBJ_WISH_2, 70, 52, $0
-	anim_wait 16
-	anim_obj ANIM_OBJ_WISH_2, 90, 56, $0
-	anim_wait 16
-	anim_obj ANIM_OBJ_WISH_2, 110, 60, $0
-	anim_wait 16
-	anim_obj ANIM_OBJ_WISH_2, 130, 64, $0
-	anim_wait 80
-	anim_clearobjs
-	anim_obj ANIM_OBJ_COSMIC_POWER_BG, 61, 60, $30
-	anim_incbgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW
-	anim_bgeffect ANIM_BG_CYCLE_BGPALS_INVERTED, $0, $0, $0
-	anim_sound 0, 0, SFX_MOONLIGHT
-	anim_wait 42
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
 	anim_ret
 
 ; Weather Ball retains its corrected travel distance and removed transition flash.
