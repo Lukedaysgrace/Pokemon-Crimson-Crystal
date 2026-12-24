@@ -1,34 +1,15 @@
 INCLUDE "data/glossary_menu_transitions.asm"
 
-; copies DECK_SIZE number of cards from de to hl in SRAM
-CopyDeckFromSRAM:
-	push bc
-	call EnableSRAM
-	ld b, DECK_SIZE
-.loop
-	ld a, [de]
-	inc de
-	ld [hli], a
-	dec b
-	jr nz, .loop
-	xor a
-	ld [hl], a
-	call DisableSRAM
-	pop bc
-	ret
-
 ; clears some WRAM addresses to act as
 ; terminator bytes to wFilteredCardList and wCurDeckCards
 WriteCardListsTerminatorBytes:
 	xor a
-	ld hl, wFilteredCardList
-	ld bc, DECK_SIZE
-	add hl, bc
-	ld [hl], a ; terminator byte
-	ld hl, wCurDeckCards
-	ld bc, DECK_CONFIG_BUFFER_SIZE
-	add hl, bc
-	ld [hl], a ; terminator byte
+	ld hl, wFilteredCardList + 2 * MAX_CARD_LIST_SIZE
+	ld [hli], a
+	ld [hl], a
+	ld hl, wCurDeckCards + 2 * DECK_CONFIG_BUFFER_SIZE
+	ld [hli], a
+	ld [hl], a
 	ret
 
 ; inits some SRAM addresses
@@ -259,13 +240,8 @@ DeckSelectionSubMenu:
 	ld e, l
 	ld d, h
 	ld hl, wCurDeckCards
-	ld b, DECK_SIZE
-.asm_8ea9
-	ld a, [hli]
-	ld [de], a
-	inc de
-	dec b
-	jr nz, .asm_8ea9
+	call CopyDeckToSRAM
+	call EnableSRAM
 	call GetPointerToDeckName
 	ld d, h
 	ld e, l

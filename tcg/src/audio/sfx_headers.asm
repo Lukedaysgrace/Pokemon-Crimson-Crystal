@@ -1,5 +1,5 @@
 NumberOfSFX:
-	db NUM_SFX
+	db FIRST_GR_SFX
 
 SFXHeaderPointers:
 	table_width 2
@@ -99,7 +99,7 @@ SFXHeaderPointers:
 	dw Sfx_ReceiveCardPop
 	dw Sfx_PokemonEvolution
 	dw Sfx_Unused5f
-	assert_table_length NUM_SFX
+	assert_table_length FIRST_GR_SFX
 
 Sfx_Stop:
 	db %0000

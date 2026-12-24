@@ -18,6 +18,7 @@ DEF TCG_SRAM_BANK EQU 7
 	const TCG_MODE_CARDS        ; receive wTCGRewards, up to 4 card IDs
 	const TCG_MODE_STARTER_DECK ; start a collection. wTCGRewards = 0-2
 	const TCG_MODE_DECK_MACHINE ; wTCGRewards = 0-9
+	const TCG_MODE_NEW_CARDS    ; receive cards of the second game: IDs less FIRST_NEW_CARD
 DEF NUM_TCG_MODES EQU const_value
 
 ; wTCGPlayerDeck: play with the deck selected in the deck builder.

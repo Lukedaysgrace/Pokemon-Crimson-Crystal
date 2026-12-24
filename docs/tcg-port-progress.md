@@ -17,9 +17,55 @@ only. `poketcg-master` is read only.
 | M6 the clubs | done: 22 rooms, 10 buildings in 9 towns, the Dome at Indigo Plateau |
 | M7 progression | done |
 | M8 final checks | PyBoy and SameBoy, including an MBC30 duel across midnight |
+| M9 the second game's cards and packs | done, see "The second game's cards" |
 
 **Try it:** Dr. Mason's laboratory is the building left of the Cherrygrove Mart. He gives a
 deck and the Duel Case.
+
+## The second game's cards
+
+All 220 cards of *Pokémon Card GB2: GR Dan Sanjou!* that the first game doesn't have are in,
+with its seven booster packs. Their data, attacks, Powers, Trainers, animations and AI
+rules come from the disassembly `poketcg2-master`, the texts from its English version.
+
+- **IDs.** Cards need two bytes now. They are kept as words in the card game, and a saved
+  deck has a ninth bit for each card behind the 60 bytes it always had.
+- **Saves.** The card block grew from $400 to $500 bytes: version 2 in `engine/tcg/save.asm`.
+  A save of version 1 is converted when it is loaded (`ConvertCardSave`), main copy or backup,
+  and written as version 2 with the next save. An older build of the ROM can't read a
+  version 2 save.
+- **Packs.** Every opponent who gave two packs gives a third, one of Premier, Legends, Lost
+  Isle, Assault, Flight, Rocket and Ambition. Mason has some of them after the medals, too.
+- **Promotional cards.** The 30 cards that are in no pack come from the first win over an
+  opponent and from the Challenge Cups. That includes those that only events or Card Pop!
+  gave in the second game, and Computer Error, Hungry Snorlax and Cool Porygon.
+- **Phantom cards.** Venusaur Lv64 and Mew Lv15 are the third and fourth Cup's prizes, and the
+  second game's two, GR's Mewtwo and Lugia, the fifth and sixth's. No cable or infrared is needed.
+- **What the text says, not what the original did:** attacks that switch the Defending
+  Pokémon (Drag Off, Follow Me, Fascinate, Fox Fire, Bone Headbutt) respect Agility, Fly, Barrier
+  and Transparency, like Lure here. In the original they only ask about the Benched Pokémon.
+  Regrowth takes the effect of the Defenders it discards away, and Complete Recovery
+  discards Energy cards only, not PlusPower and Defender.
+- **Not in:** the second game's opponents, islands, coins and special duel rules.
+
+`lockstep.py`, `staged.py` and `practice.py` compare with the first game's ROM and now find
+differences that are on purpose: the damage calculation, the order of some animations and
+the AI's estimates are the second game's, and the line in the middle of the duel screen is orange.
+
+| Test | Result |
+|---|---|
+| `new_cards.py` | 291 attacks, Powers and Trainer cards of the new cards, each against its text: 0 wrong |
+| `card_effects.py` | 971 attacks used, heads and tails: 0 wrong |
+| `power_checks.py`, `trainer_checks.py` | 4,200 and 3,180 plays: 0 wrong |
+| `turn_checks.py` | 600 turns: 0 wrong |
+| `defence_checks.py` | 853 attacks (heads and tails) against each of 24 defences: 0 wrong |
+| `odd_cases.py` | 1,580 unusual situations: 0 wrong |
+| `ai_duels.py`, `--new --seeds 3` | 44 and 75 duels between two computer players: all to an end, by the rules |
+| `monkey.py`, `--new --seeds 3` | 44 and 75 duels with random buttons: all to an end |
+| `collection_checks.py`, `menu_checks.py` | all 448 cards in the collection, deck builder and album: 0 failures |
+| `reward_checks.py`, `card_sources.py` | seven new packs drawn from; no card without a source |
+| `club_checks.py`, `room_checks.py`, `town_checks.py` | 0 failures |
+| `playthrough.py --medals` | Mason, the eight clubs, Ronald, Challenge Cup, Dome, Hall of Honor, save and load: 0 failures |
 
 ## Follow-up audit
 
@@ -232,7 +278,7 @@ needs nothing new.
   reachable code there only writes zeros, at $AA47-$AA8D and $BE46 (Battle Tower desk,
   clock reset); the code that reads that bank is in unreferenced mobile scripts.
 
-- **Saving.** What the card game works on is the live card block, `sCardBlock` ($B800-$BBFF,
+- **Saving.** What the card game works on is the live card block, `sCardBlock` ($B800-$BCFF,
   bank 7). It counts only once Crimson saves: `engine/tcg/save.asm` copies it to
   `sCardSave` and `sBackupCardSave` in bank 2, along with Crimson's own main and backup
   copies, each with a magic number, version and checksum. Loading copies it back. A save
@@ -248,10 +294,10 @@ needs nothing new.
 
 | | Before | Now |
 |---|---|---|
-| Free ROM banks | 68 ($BC-$FF) | 15 ($F1-$FF), with 46 for TCG at $C0-$ED (limit 52). The clubs share out the rest |
+| Free ROM banks | 68 ($BC-$FF) | 1 ($FF). The card game has 60, $C0-$FB, with 3981 bytes free in them. Crimson's own share $FC-$FE, with 8.5 KB free |
 | ROM0 free | 69 bytes | 72 bytes (`AskTimer`, which nothing called, went) |
 | HRAM free | 8 bytes | 8 bytes |
-| SRAM bank 2 free | 4490 bytes | 2432 bytes |
+| SRAM bank 2 free | 4490 bytes | 1920 bytes |
 | SRAM and RAM labels moved | | none |
 
 ## Original port test results
@@ -331,6 +377,8 @@ say where in `local.mk`: `TCG_RGBDS := $(HOME)/opt/rgbds-1.0.0/`.
 | Mewtwo Lv60 | first Challenge Cup (3 medals) |
 | Mew Lv8 | second Challenge Cup (5 medals) |
 | Venusaur Lv64, Mew Lv15 (Card Pop! only in the original) | third and fourth Challenge Cup, after the Dome |
+| GR's Mewtwo, Lugia (the same in the second game) | fifth and sixth Challenge Cup |
+| the second game's other promotional cards | the first win over an opponent, `data/tcg/rewards.asm`, or a later Challenge Cup |
 | Mewtwo Lv60 (other picture) | old man in the Psychic Club, for beating Murray |
 | Jigglypuff Lv12, Super Energy Retrieval | Ronald, with 2 and 5 medals |
 | Imakuni? | Imakuni?, for the 1st, 3rd and 6th win |
@@ -341,7 +389,8 @@ say where in `local.mk`: `TCG_RGBDS := $(HOME)/opt/rgbds-1.0.0/`.
 | Arcanine Lv34 | woman in the Water Club, for a Lapras |
 | Slowpoke Lv9 | boy in the Fire Club, for all loose Energy cards (3 medals) |
 
-Later cups give one of eleven of these at random.
+Later cups give a promotional card of the second game that the player has never had, and once
+there is none left, one of all of these at random. `card_sources.py --list` has every card.
 
 ## Decisions
 

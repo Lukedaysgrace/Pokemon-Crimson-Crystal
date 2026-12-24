@@ -23,12 +23,13 @@ from pathlib import Path
 LABEL = re.compile(r'^([A-Za-z_][\w#$@]*)::?(?!:)(.*)$')
 END = re.compile(r'^(ret|reti|retbc|jp\s+[^,]+|jr\s+[^,]+)$')
 DATA = re.compile(r'^(d[bwln]|ds|dbw|dwb|tx|textitem|textpointer|INCBIN|cursor_transition|'
-                  r'gbpal|rgb|energy|card_item|deck_list_end|bigdw|frame_\w+|anim_\w+)\b')
+                  r'gbpal|rgb|energy|card_item|deck_list_end|bigdw|menu_params|frame_\w+|anim_\w+)\b')
 
 
 CODE = set("""adc add and bit call ccf cp cpl daa dec di ei halt inc jp jr ld ldh nop or pop push
 res ret reti rl rla rlc rlca rr rra rrc rrca rst sbc scf set sla sra srl stop sub swap xor
-farcall bank1call ldtx lb ldgbpal ldfw retbc debug_nop""".split())
+farcall bank1call ldtx lb ldgbpal ldfw retbc debug_nop get_turn_duelist_var cp16 cphl
+lda_id""".split())
 NEITHER = re.compile(r'^(IF|ELSE|ELIF|ENDC|DEF|ASSERT|table_width|REPT|ENDR|deck_list_start|vc_\w+)\b')
 
 

@@ -137,12 +137,14 @@ class Game:
         self.places = {'stuck'}
         return 'stuck in %s' % (where or self.callers(),)
 
-    def let_ai_play(self):
-        """Make the player's side an AI as well, once the duel is set up."""
+    def let_ai_play(self, more=None):
+        """Make the player's side an AI as well, once the duel is set up. more: a hook for then."""
         bank, address = self.sym['HandleDuelSetup']
 
         def hook(_):
             m = self.pb.memory
+            if more:
+                more(_)
             m[self.sym['wPlayerDuelistType'][1]] = 0x80
             # not the practice duel, which this would be in a sudden death match
             m[self.sym['wDuelType'][1]] = m[self.sym['wOpponentDuelistType'][1]]
@@ -169,7 +171,7 @@ WAITING = ('WaitForButtonAorB', 'HandleMenuInput', 'HandleDuelMenuInput', 'Handl
            'PrintDuelMenuAndHandleInput', 'OpenAttackPage', 'DisplayCardPage', 'OpenCardPage',
            'DisplayCardDetailScreen', 'WaitForWideTextBoxInput', 'HandleDPadInput',
            'YesOrNoMenuWithText_LeftAligned', 'DisplayCardList',
-           'DisplayPlayAreaScreen', '_DisplayPlayAreaScreen', 'HandleEnergyDiscardMenuInput',
+           'DisplayPlayAreaScreen', '_DisplayPlayAreaScreen', 'HandleEnergyDiscardMenuInput', 'HandleAttachedEnergyMenuInput',
            'YourOrOppPlayAreaScreen_HandleInput', 'OpenDuelCheckMenu', 'HandleCheckMenuInput',
            'OpenInPlayAreaScreen', 'AIPeekScreen', 'HandlePeekSelection', 'SelectPrizeCards', '_SelectPrizeCards',
            'HandleColorChangeScreen', 'OpenGlossaryScreen',
@@ -178,13 +180,16 @@ WAITING = ('WaitForButtonAorB', 'HandleMenuInput', 'HandleDuelMenuInput', 'Handl
 SHALLOW = ('DuelMenu_Attack', 'EnergyTrans_TransferEffect', 'Curse_PlayerSelectEffect',
            'DamageSwap_SelectAndSwapEffect', 'StrangeBehavior_SelectAndSwapEffect',
            'Gigashock_PlayerSelectEffect', 'HandleDefendingPokemonAttackSelection',
-           'SelectingBenchPokemonMenu', 'CardListItemSelectionMenu')
+           'SelectingBenchPokemonMenu', 'CardListItemSelectionMenu',
+           'BenchMultiSelectMenuPlayerSelection', 'RockBlast_PlayerSelectEffect', 'Rollout_PlayerSelectEffect',
+           'EarthWave_PlayerSelectEffect', 'HandlePlayerMetronomeEffect_GR', 'HandlePrizeCardPlayerSelection',
+           'HandleComputerErrorPlayerSelection', 'Disable_PlayerSelectEffect')
 # what a waiting loop calls
 SMALL = {'DoFrame', 'IncrementPlayTimeCounter', 'WaitForVBlank', 'DrawCursor', 'HblankWriteByteToBGMap0',
          'TimerHandler', 'VBlankHandler',
          # the sprites that go on moving meanwhile. (the third is next to code that has no name)
          'UpdateQueuedAnimations', 'HandleAllSpriteAnimations', 'DisableInt_LYCoincidence',
-         '_HandleAllSpriteAnimations'}
+         '_HandleAllSpriteAnimations', 'LoadSpriteDataForAnimationFrame', 'FlameInferno_DiscardAndDamageBoostEffect', 'ClearProfit_DrawEffect'}  # what follows the last function is the linker's stubs
 IGNORED = ('AIMakeDecision', 'WaitForSongToFinish', '_TossCoin')
 
 
@@ -426,10 +431,37 @@ def ai_duel(args, old, new):
     return ok
 
 
+def difference(a, b):
+    """How many pixels of the original's picture and the port's are not the same. The line
+    between the two sides is orange in the port instead of green."""
+    line = (a == (0, 144, 0)).all(axis=2) & (b == (208, 80, 0)).all(axis=2)
+    return int(((np.abs(a.astype(int) - b).max(axis=2) > 8) & ~line).sum())
+
+
+def layout(old, new):
+    """Where the port keeps what the original has at $c200-$c4ff: address -> address. The second
+    game's cards made it move some variables, and decks have two bytes for each card."""
+    out = {}
+    for side, page in (('wPlayer', 0xc200), ('wOpponent', 0xc300)):
+        names = {a: n for n, (_, a) in old.items() if n.startswith(side) and page <= a < page + 0x100 and n in new}
+        label = None
+        for a in range(page, page + 0xfa):
+            label = a if a in names else label
+            if label is not None:
+                out[a] = new[names[label]][1] + a - label
+        for n in range(60):
+            out[old[side + 'Deck'][1] + n] = new[side + 'Deck'][1] + 2 * n
+    return out
+
+
 def compare(a, b):
     """Names of what differs between two games' states."""
     out = []
-    sa, sb = a.state(), b.state()
+    sa, sb = [list(g.state()) for g in (a, b)]
+    if not hasattr(b, 'layout'):
+        b.layout = layout(a.sym, b.sym)
+    sa[0] = [sa[0][n] if n + 0xc200 in b.layout else 0 for n in range(0x300)]
+    sb[0] = [sb[0][b.layout[n + 0xc200] - 0xc200] if n + 0xc200 in b.layout else 0 for n in range(0x300)]
     if sa[0] != sb[0]:
         bad = [i for i in range(len(sa[0])) if sa[0][i] != sb[0][i]]
         out.append('duel RAM at ' + ' '.join('%04x' % (0xc200 + i) for i in bad[:12]))
@@ -480,12 +512,12 @@ def play(args):
         a, b = old.picture(), new.picture()
         pictures += 1
         # cursors blink and backgrounds may be a frame apart
-        off = int((np.abs(a.astype(int) - b).max(axis=2) > 8).sum())
+        off = difference(a, b)
         if off > 96:
             # a slow blink or an idle animation: try again a few times
             for _ in range(12):
                 a = old.picture()
-                off = min(off, *(int((np.abs(a.astype(int) - new.picture()).max(axis=2) > 8).sum()) for _ in range(3)))
+                off = min(off, *(difference(a, new.picture()) for _ in range(3)))
                 if off <= 96:
                     break
         if off > 96:

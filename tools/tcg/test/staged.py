@@ -27,9 +27,8 @@ import signal
 import sys
 from pathlib import Path
 
-import numpy as np
 
-from lockstep import ROOT, Original, Port, compare, configuration, deck_cards, hung, symbols
+from lockstep import ROOT, Original, Port, compare, configuration, deck_cards, difference, hung, layout, symbols
 
 ARENA, HAND, DISCARD, PRIZE, PILE = 0x10, 1, 2, 8, 0
 POWER = 4
@@ -229,9 +228,15 @@ class Stage:
         poke.update(self.side('wOpponent', foe, rnd,
                               [rnd.choice(self.cards[1:]) for _ in range(6)]))
         poke.update(self.ending(rnd))
-        for g in self.games:
-            for address, value in poke.items():
-                g.pb.memory[address] = value
+        self.poke(poke)
+
+    def poke(self, values):
+        where = layout(self.osym, self.psym)
+        for address, value in values.items():
+            self.old.pb.memory[address] = value
+            self.new.pb.memory[where[address]] = value
+            if address >= 0xc400:
+                self.new.pb.memory[where[address] + 1] = 0  # high byte of a card in a deck
 
     def ending(self, rnd):
         """--end: a table where this turn, or the next, is the last."""
@@ -265,24 +270,20 @@ class Stage:
 
     def same_picture(self):
         if getattr(self.args, 'exact', False):
-            if np.array_equal(self.old.picture(), self.new.picture()):
+            if difference(self.old.picture(), self.new.picture()) == 0:
                 return True
             for _ in range(5):
                 a = self.old.picture()
-                if any(np.array_equal(a, self.new.picture()) for _ in range(3)):
+                if any(difference(a, self.new.picture()) == 0 for _ in range(3)):
                     return True
             return False
-        off = self.difference(self.old.picture(), self.new.picture())
+        off = difference(self.old.picture(), self.new.picture())
         for _ in range(12):
             if off <= 96:
                 return True
             a = self.old.picture()
-            off = min(self.difference(a, self.new.picture()) for _ in range(3))
+            off = min(difference(a, self.new.picture()) for _ in range(3))
         return off <= 96
-
-    @staticmethod
-    def difference(a, b):
-        return int((np.abs(a.astype(int) - b).max(axis=2) > 8).sum())
 
     def use(self, card, how, seed, presses):
         """how: 0 or 1 for an attack, 'power', 'trainer', 'play' to put a Pokemon down,
@@ -353,9 +354,7 @@ class Stage:
         self.restore(card.number)
         rnd = random.Random(card.number)
         poke = self.side('wPlayer', self.cards[8], rnd, [card])
-        for g in self.games:
-            for address, value in poke.items():
-                g.pb.memory[address] = value
+        self.poke(poke)
         seen = 0
         for n, key in enumerate(['a', 'a', 'down', 'a'] + ['a'] * 6):
             signal.alarm(120)

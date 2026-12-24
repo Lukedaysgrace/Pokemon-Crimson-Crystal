@@ -90,3 +90,31 @@ SECTION "TCG ec", ROMX, BANK[$ec]
 INCBIN "tcg/bin/bank_ec.bin"
 SECTION "TCG ed", ROMX, BANK[$ed]
 INCBIN "tcg/bin/bank_ed.bin"
+SECTION "TCG ee", ROMX, BANK[$ee]
+INCBIN "tcg/bin/bank_ee.bin"
+SECTION "TCG ef", ROMX, BANK[$ef]
+INCBIN "tcg/bin/bank_ef.bin"
+SECTION "TCG f0", ROMX, BANK[$f0]
+INCBIN "tcg/bin/bank_f0.bin"
+SECTION "TCG f1", ROMX, BANK[$f1]
+INCBIN "tcg/bin/bank_f1.bin"
+SECTION "TCG f2", ROMX, BANK[$f2]
+INCBIN "tcg/bin/bank_f2.bin"
+SECTION "TCG f3", ROMX, BANK[$f3]
+INCBIN "tcg/bin/bank_f3.bin"
+SECTION "TCG f4", ROMX, BANK[$f4]
+INCBIN "tcg/bin/bank_f4.bin"
+SECTION "TCG f5", ROMX, BANK[$f5]
+INCBIN "tcg/bin/bank_f5.bin"
+SECTION "TCG f6", ROMX, BANK[$f6]
+INCBIN "tcg/bin/bank_f6.bin"
+SECTION "TCG f7", ROMX, BANK[$f7]
+INCBIN "tcg/bin/bank_f7.bin"
+SECTION "TCG f8", ROMX, BANK[$f8]
+INCBIN "tcg/bin/bank_f8.bin"
+SECTION "TCG f9", ROMX, BANK[$f9]
+INCBIN "tcg/bin/bank_f9.bin"
+SECTION "TCG fa", ROMX, BANK[$fa]
+INCBIN "tcg/bin/bank_fa.bin"
+SECTION "TCG fb", ROMX, BANK[$fb]
+INCBIN "tcg/bin/bank_fb.bin"

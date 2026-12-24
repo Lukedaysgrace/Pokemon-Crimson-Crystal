@@ -43,6 +43,24 @@ def read_texts():
     return texts
 
 
+def card_blocks():
+    """label, body, label, body... of the cards of both games."""
+    blocks = ['']
+    for name in ('data/cards.asm', 'data/cards_gr.asm'):
+        blocks += re.split(r'^(\w+)Card:$', (SRC / name).read_text(encoding='utf8'), flags=re.M)[1:]
+    return blocks
+
+
+def read_ids(memory, address):
+    """The 60 card IDs of a deck, two bytes each."""
+    b = bytes(memory[address:address + 120])
+    return [b[i] | b[i + 1] << 8 for i in range(0, 120, 2)]
+
+
+def id_bytes(ids):
+    return [b for i in ids for b in (i & 255, i >> 8)]
+
+
 def read_cards():
     texts, ids, cards, lines = read_texts(), {}, {}, None
     for name, value in re.findall(r'^\s+const (\w+)\s*; \$([0-9a-f]+)',
@@ -50,7 +68,7 @@ def read_cards():
         ids[name] = int(value, 16)
     for type_, card in ENERGY.items():
         ENERGY[type_] = ids[[n for n, i in TYPES.items() if i == type_][0] + '_ENERGY']
-    blocks = re.split(r'^(\w+)Card:$', (SRC / 'data/cards.asm').read_text(encoding='utf8'), flags=re.M)
+    blocks = card_blocks()
     for label, body in zip(blocks[1::2], blocks[2::2]):
         lines = [l.strip() for l in body.splitlines() if l.strip()]
         value = lambda l: l.split(';')[0].strip().split(None, 1)[1]
@@ -58,7 +76,7 @@ def read_cards():
         kind = value(lines[0])
         if not kind.startswith('TYPE_PKMN'):
             continue
-        number = next(ids[value(l)] for l in lines if l.startswith('db') and value(l) in ids)
+        number = next(ids[value(l)] for l in lines if l.startswith('dw') and value(l) in ids)
         attacks = []
         for i, line in enumerate(lines):
             if re.match(r'; attack \d', line):
@@ -93,6 +111,7 @@ class Expected:
         self.count = 0  # Pokemon put onto the user's Bench
         self.hand = 0
         heads = coins[0] == 'heads'
+        Expected.missed = 'tails' in coins[:2]
         for sentence in re.split(r'(?<=[.;]) ', text):
             self.sentence(sentence.strip(' .;'), heads, coins, card, attack, setup)
         if self.nothing(text, heads):
@@ -106,19 +125,72 @@ class Expected:
 
     @staticmethod
     def nothing(text, heads):
-        return not heads and re.search(r'If tails, this attack does nothing', text)
+        return not heads and re.search(r'If tails, this attack does nothing', text) or \
+            re.search(r'If at least one of them is tails, this attack does nothing', text) and Expected.missed
 
     def sentence(self, s, heads, coins, card, attack, setup):
         name = card['names']
-        m = re.match(r'(If heads|If tails|if tails)(?: and if ([^,]*))?, (.*)', s)
+        m = re.match(r'(If heads|if heads|If tails|if tails)(?:,? and if ([^,]*))?, (.*)', s)
         when = True
         if m:
-            when, s = heads == (m[1] == 'If heads'), m[3]
-        if not s or re.match(r"Flip (a|2|3|4|8) coins?$|Flip a coin until|Flip a number of coins|"
+            when, s = heads == (m[1].lower() == 'if heads'), m[3]
+        if not s or re.match(r"Flip (a|2|3|4|8|9) coins?$|If at least one of them is tails|Benching either Pokémon ends|Your opponent flips a coin$|Flip a coin until|Flip a number of coins|"
                              r"Unless all damage|You can't add more|this attack does nothing|"
                              r"Don't apply Weakness", s) and 'you may remove' not in s:
             return
         amount = lambda pattern: re.search(pattern, s)
+        m = amount(r'^this attack does (\d+) additional damage$')
+        if m:
+            self.damage += int(m[1]) * when
+            return
+        m = amount(r'^This attack does (\d+) damage plus (\d+) (?:more )?damage (?:times the number of|for each) heads$')
+        if m:
+            self.damage = int(m[1]) + int(m[2]) * sum(c == 'heads' for c in coins[:setup['tosses']])
+            return
+        m = amount(r"^Does (\d+) extra damage for each <WATER> Energy attached to this Pokémon but not used")
+        if m:
+            self.damage += int(m[1]) * min(2, setup['extra'])
+            return
+        m = amount(r'^This Pokémon does (\d+) damage to itself$')
+        if m:
+            self.recoil = int(m[1])
+            return
+        m = amount(r'^this attack does no damage to the Defending Pokémon and .* does (\d+) damage to itself$')
+        if m:
+            if when:
+                self.damage, self.recoil = 0, int(m[1])
+            return
+        if re.search(r'^Discard 1 <FIRE> Energy card in order to use this attack$', s):
+            self.discarded = 1
+            return
+        if re.match(r"If you get 2 or more heads, .* is now Confused", s):
+            self.own_status |= sum(c == 'heads' for c in coins[:setup['tosses']]) >= 2
+            return
+        if re.match(r'After dealing damage, .* is now Asleep$', s):
+            self.own_status |= 2
+            return
+        if re.match(r'the Defending Pokémon is now Asleep and this attack does 10 damage to each', s):
+            if when:
+                self.status, self.bench[1] = 2, 10
+            return
+        if re.match(r'Both the Defending Pokémon and .* are now Asleep$', s):
+            self.status = self.own_status = 2
+            return
+        if re.match(r'(this attack|This attack) does (\d+) damage plus (\d+) more damage and the Defending', s):
+            if when:  # Sticky Hands
+                self.damage, self.status = 30, 3
+            return
+        if re.search(r'switch it with the Defending Pokémon$', s) and re.match('choose 1', s):
+            self.switched['foe'] = when
+            return
+        if re.match(r'If this Pokémon has any damage counters on it, you may remove 1 of them', s):
+            self.healed = 10
+            return
+        if re.match(r'Search your deck for a <\w+> Energy card and attach it to', s):
+            self.discarded = -1
+            return
+        if re.match(r"This attack's damage isn't affected by", s):
+            return
         if re.search(r'fewer (damage counters|than 3 Benched Pokémon|Basic Pokémon)', s) or \
                 re.search(r"^Shuffle your deck|shuffles? his or her deck afterward$|^This attack can't be used if|"
                           r"^Choose a Pokémon other than|^If the Defending Pokémon isn't Colorless|"
@@ -208,7 +280,7 @@ class Expected:
         if re.match(r'Put up to 2 Energy cards from your discard pile into your hand', s):
             self.hand = 2
             return
-        m = amount(r'(?:the Defending Pokémon|The Defending Pokémon|it) is now ([\w ]+)$')
+        m = amount(r'(?:the Defending Pokémon|The Defending Pokémon|^it) is now ([\w ]+)$')
         if m:
             if when:
                 for word in m[1].split(' and '):
@@ -359,7 +431,8 @@ class Table:
         slots = list(m[at('ArenaCard'):at('ArenaCard') + 6])
         mine = slots.index(0) if 0 in slots else None
         hp = list(m[at('ArenaCardHP'):at('ArenaCardHP') + 6])
-        energy = [i for i in range(60) if m[at('Deck') + i] in ENERGY.values()]
+        ids = read_ids(m, at('Deck'))
+        energy = [i for i in range(60) if ids[i] in ENERGY.values()]
         return {'hp': None if mine is None else hp[mine], 'slot': mine,
                 'all energy': sum(places[i] >= ARENA for i in energy),
                 'status': m[at('ArenaCardStatus')] if mine == 0 else None,
@@ -367,7 +440,7 @@ class Table:
                 'bench': {i: hp[slots.index(i)] for i in (1, 2) if i in slots},
                 'sub1': m[at('ArenaCardSubstatus1')], 'sub2': m[at('ArenaCardSubstatus2')],
                 'hand': m[at('NumberOfCardsInHand')], 'count': m[at('NumberOfPokemonInPlayArea')],
-                'card': m[at('Deck') + slots[0]] if slots[0] < 60 else None,
+                'card': ids[slots[0]] if slots[0] < 60 else None,
                 'weakness': m[at('ArenaCardChangedWeakness')], 'resistance': m[at('ArenaCardChangedResistance')],
                 'sub3': m[at('ArenaCardSubstatus3')], 'deck': m[at('NumberOfCardsNotInDeck')]}
 
@@ -390,7 +463,7 @@ class Table:
         def put(name, values):
             for i, v in enumerate(values):
                 m[at(name) + i] = v
-        put('Deck', deck)
+        put('Deck', id_bytes(deck))
         put('CardLocations', place)
         put('PrizeCards', [prizes + i for i in range(4)] + [0, 0])
         put('Hand', held)
@@ -403,12 +476,12 @@ class Table:
         put('ArenaCardFlags', [0x80] * 6)
         put('ArenaCardHP', [hp] + [self.cards[c]['hp'] for c in bench] + [0] * 3)
         put('ArenaCardStage', [0] * 6)
-        put('ArenaCardChangedType', [0] * 18)
+        put('ArenaCardChangedType', [0] * 24)  # and what is attached
         put('ArenaCardSubstatus1', [0] * 5)
         put('ArenaCardStatus', [0])
         put('ArenaCardLastTurnDamage', [0] * 2)
         put('ArenaCardLastTurnStatus', [0])
-        put('ArenaCardDisabledAttackIndex', [0] * 8)
+        put('ArenaCardDisabledAttackIndex', [0] * 7)
         put('Prizes', [0x0f])
         put('NumberOfPokemonInPlayArea', [3])
 
@@ -455,10 +528,14 @@ class Table:
 
 # what is left in Expected.unknown for these is looked at here instead
 SPECIAL = [
-    (r'^prevent all damage done to', 'sub1', {0x0f, 0x10, 0x11, 0x17}, 'heads'),
-    (r'^during your opponent\'s next turn, prevent all effects', 'sub1', {0x0c, 0x0d, 0x14}, 'heads'),
+    (r'^prevent all damage done to', 'sub1', {0x0f, 0x10, 0x11, 0x17, 0x21, 0x23, 0x24}, 'heads'),
+    (r'^during your opponent\'s next turn, prevent all effects', 'sub1', {0x0c, 0x0d, 0x14, 0x26, 0x2b}, 'heads'),
     (r'^During your opponent\'s next turn, prevent all effects', 'sub1', {0x14}, None),
     (r'whenever 30 or less damage is done', 'sub1', {0x0e}, None),
+    (r'whenever 20 or less damage is done', 'sub1', {0x22}, None),
+    (r'takes an equal amount of damage$', 'sub1', {0x20}, None),
+    (r'In the opponent.s next turn, any damage', 'sub1', {0x1e}, None),
+    (r'the damage done by the attack is reduced by 10$', 'sub2', {0x12}, None),
     (r'next turn is reduced by 20$', 'sub1', {0x13}, None),
     (r'next turn, any damage done by the attack is reduced by 20$', 'sub2', {0x03}, None),
     (r'next turn, any damage done by the attack is reduced by 10$', 'sub2', {0x07, 0x12}, None),
@@ -466,13 +543,13 @@ SPECIAL = [
     (r'attack only does half the damage', 'sub1', {0x15}, None),
     (r'base damage is doubled$', 'sub1', {0x19}, None),
     (r'Knock Out that Pokémon$', 'sub1', {0x16}, None),
-    (r'tries to attack during your opponent\'s next turn', 'sub2', {0x01, 0x02}, None),
-    (r'^the Defending Pokémon can\'t retreat', 'sub2', {0x09}, 'heads'),
+    (r'tries to attack during your opponent\'s next turn', 'sub2', {0x01, 0x02, 0x0c}, None),
+    (r'^the Defending Pokémon can\'t retreat', 'sub2', {0x09, 0x0e}, 'heads'),
     (r'^the Defending Pokémon can\'t attack during', 'sub2', {0x0b}, 'heads'),
     (r'^the Defending Pokémon can\'t attack \w+', 'sub2', {0x05, 0x06, 0x07}, 'heads'),
-    (r'^That Pokémon can\'t use that attack', 'sub2', {0x04}, None),
+    (r'^That Pokémon can\'t use that attack', 'sub2', {0x04, 0x0f}, 'heads'),
 ]
-OTHER = (r'^Choose 1 of the Defending Pokémon\'s attacks$', r'^your opponent flips a coin$|^that attack does nothing$')
+OTHER = (r'^[Cc]hoose 1 of the Defending Pokémon\'s attacks$', r'^your opponent flips a coin$|^that attack does nothing$')
 
 
 def shuffled(text, me, foe, start, coins):
@@ -593,9 +670,14 @@ def main():
     cards, ids = read_cards()
     table = Table(cards, ids)
     runs = bad = 0
+    # what new_cards.py looks at
+    elsewhere = {tuple(line.split(' ', 1)) for line in Path(__file__).with_name('new_cards.txt').read_text().splitlines()}
     for number in args.card or sorted(cards):
+        if number not in cards:
+            continue  # no Pokemon
         for index, attack in enumerate(cards[number]['attacks']):
-            if not attack['name'] or attack['kind'] == 'POKEMON_POWER' or attack['name'] == 'Devolution Beam':
+            if not attack['name'] or attack['kind'] == 'POKEMON_POWER' or attack['name'] == 'Devolution Beam' \
+                    or (str(number), attack['name']) in elsewhere:
                 continue  # the last of these needs a table of its own: see staged.py
             ways = [(['heads'], 0)]
             if 'coin' in attack['text']:

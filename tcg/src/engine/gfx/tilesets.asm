@@ -94,4 +94,12 @@ Tilesets:
 	tileset JessicaGfx,                     36 ; TILESET_JESSICA
 	tileset StephanieGfx,                   36 ; TILESET_STEPHANIE
 	tileset AaronGfx,                       36 ; TILESET_AARON
+	; the second game's booster packs
+	tileset PremierPackGfx, 86
+	tileset LegendsPackGfx, 95
+	tileset LostIslePackGfx, 86
+	tileset AssaultPackGfx, 95
+	tileset FlightPackGfx, 96
+	tileset RocketPackGfx, 68
+	tileset AmbitionPackGfx, 86
 	assert_table_length NUM_TILESETS

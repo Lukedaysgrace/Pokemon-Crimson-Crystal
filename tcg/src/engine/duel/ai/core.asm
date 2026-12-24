@@ -182,7 +182,7 @@ AITryUseAttack:
 ;	[wTempCardID] = card index of Pokémon card to check
 CheckIfEnergyIsUseful:
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp DOUBLE_COLORLESS_ENERGY
 	jr z, .set_carry
@@ -296,6 +296,9 @@ AIPickPrizeCards:
 	add DUELVARS_PRIZE_CARDS
 	call GetTurnDuelistVariable
 	call AddCardToHand
+	push bc
+	call ShowPrizeCardTakenIfFaceUp
+	pop bc
 	ret
 
 .prize_flags
@@ -344,9 +347,7 @@ CheckIfSelectedAttackIsUnusable:
 	or a
 	jr nz, .bench
 
-	bank1call HandleCantAttackSubstatus
-	ret c
-	bank1call CheckIfActiveCardParalyzedOrAsleep
+	bank1call CheckIfArenaCardIsUnableToAttack
 	ret c
 
 	ld a, DUELVARS_ARENA_CARD
@@ -649,12 +650,13 @@ CreateEnergyCardListFromHand:
 
 	ld a, $ff
 	ld [de], a
+	ld a, e
+	sub LOW(wDuelTempList)
 	pop bc
 	pop de
 	pop hl
-	ld a, [wDuelTempList]
-	cp $ff
-	ccf
+	ret nz ; the number of cards
+	scf
 	ret
 
 ; looks for card ID in hand and
@@ -681,7 +683,7 @@ LookForCardIDInHand:
 
 .loop
 	ld a, [hli]
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp b
 	jr z, .no_carry
@@ -1048,7 +1050,7 @@ LookForCardIDInLocation_Bank5:
 	jr nz, .next
 	ld a, e
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp c
@@ -1123,7 +1125,7 @@ RemoveCardIDInList:
 	jr z, .no_carry
 
 	ldh [hTempCardIndex_ff98], a
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, c
 	cp e
 	jr nz, .loop_1
@@ -1347,7 +1349,7 @@ CheckDamageToMrMime:
 	ld a, DUELVARS_ARENA_CARD
 	call GetNonTurnDuelistVariable
 	call SwapTurn
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	call SwapTurn
 	ld a, e
 	cp MR_MIME
@@ -1550,7 +1552,7 @@ SortTempHandByIDList:
 	jr z, .loop_list_id
 	push bc
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	pop bc
@@ -1589,7 +1591,7 @@ CheckEnergyFlagsNeededInList:
 	cp $ff
 	jr z, .no_carry
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 
@@ -2044,7 +2046,7 @@ AISelectSpecialAttackParameters:
 .SelectAttackParameters:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp MEW_LV23
 	jr z, .DevolutionBeam
@@ -2557,7 +2559,7 @@ CheckForBenchIDAtHalfHPAndCanUseSecondAttack:
 	pop de
 	jr nc, .loop
 	; half max HP < current HP
-	ld a, [wLoadedCard1ID]
+	lda_id wLoadedCard1ID
 	ld hl, wSamePokemonCardID
 	cp [hl]
 	jr nz, .loop
@@ -2599,7 +2601,7 @@ RaiseAIScoreToAllMatchingIDsInBench:
 	cp $ff
 	ret z
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp d
@@ -2660,7 +2662,7 @@ HandleAIEnergyScoringForRepeatedBenchPokemon:
 	; store this card's ID
 	push de
 	ld a, [wSamePokemonCardID]
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	ld [wSamePokemonCardID], a
 	pop de
@@ -2676,7 +2678,7 @@ HandleAIEnergyScoringForRepeatedBenchPokemon:
 	cp $ff
 	jr z, .tally_repeated_pokemon
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, [wSamePokemonCardID]
 	cp e
 	pop de

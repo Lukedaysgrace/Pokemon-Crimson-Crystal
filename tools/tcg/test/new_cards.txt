@@ -1,0 +1,134 @@
+65 Bubble
+263 Disorderly Mess
+265 Horrid Pollen
+270 Deadly Poison
+270 Wrap
+271 Poison Vapor
+271 Stare
+273 Strength in Numbers
+274 Focus Energy
+274 Horn Rush
+275 High-Speed Thrust
+279 Flitter
+283 Scatter Spores
+285 Disable
+286 Tornado Gust
+287 Sway
+288 Dissolve
+288 Regrowth
+290 Sludge Punch
+293 Gas Explosion
+294 Mass Explosion
+295 Slashing Strike
+298 Flame Tail
+299 Fireball
+300 Fire Spin
+301 Continuous Fireball
+302 Foxfire
+303 Mislead
+303 Nine-Tail Whip
+305 Errand-Running
+307 Fireworks
+308 Ember
+309 Inferno
+310 Flame Pillar
+312 Blazing Fire
+313 Playing with Fire
+316 Pound
+316 Water Power
+319 Mirror Shell
+321 Hydrocannon
+321 Rocket Tackle
+323 Psychic
+324 Third Eye
+328 Growl
+329 Rest
+332 Double-Edged Claw
+332 Salt Water
+333 Hide
+334 Water Bomb
+335 Strange Beam
+336 Spinning Shower
+337 Rapid Evolution
+344 Corrosive Acid
+344 Tentacle Grip
+348 Recharge
+348 Thunderbolt
+349 Fly
+350 Short-Circuit
+352 Surprise Thunder
+353 Magnetism
+353 Tackle
+354 Magnetic Storm
+355 Microwave
+356 Magnetic Lines
+357 Group Spark
+359 Energy Bomb
+362 Raging Thunder
+364 Rolling Needle
+364 Sand Veil
+365 Dig Under
+367 Earth Wave
+368 Knockdown
+370 Mischief
+371 Frenzied Attack
+372 Corkscrew Punch
+372 Focus Energy
+374 Focus Blast
+376 Drag Off
+377 Explosion of Rage
+378 Fling
+379 Harden
+380 Boulder Smash
+382 Rock Blast
+384 Bone Toss
+385 Multiple Bone Hit
+386 Rolling Kick
+387 Mach Punch
+388 Mountain Break
+391 Psychic Beam
+392 Vanish
+393 Blink
+393 Psy-Panic
+395 Psy-Panic
+395 Trans Damage
+396 Teleport Blast
+397 Afternoon Nap
+398 Big Snore
+400 Frighten
+401 Grudge
+402 Poltergeist
+403 Harass
+405 Push Aside
+407 Mind Shock
+408 Bench Manipulation
+412 Energy Spike
+412 Telekinesis
+413 Psy-Crash
+414 Complete Recovery
+414 Psy-Blast
+415 Dark Power
+416 Gust
+417 Fly
+417 Twister
+424 Drill Dive
+424 Fly High
+425 Follow Me
+426 Dark Song
+428 Coin Hurl
+429 Cat Punch
+431 Fascinate
+433 Leek Slap
+433 Pot Smash
+440 Kicking and Stamping
+443 Conversion 2
+444 Conversion 1
+445 Texture Magic
+447 Eat
+447 Rollout
+452 Metronome
+473 Dry Up
+473 Fire Wing
+474 Superconductivity
+475 Clear Profit
+475 Scratch

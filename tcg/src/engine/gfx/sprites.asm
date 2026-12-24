@@ -121,4 +121,40 @@ Sprites:
 	removed_entry ; SPRITE_LIGHTNING
 	removed_entry ; SPRITE_PSYCHIC
 	removed_entry ; SPRITE_FIGHTING
+	gfx_pointer DuelSmallGlow2Gfx, 3 ; SPRITE_DUEL_SMALL_GLOW_2
+	gfx_pointer DuelFireballsGfx, 43 ; SPRITE_DUEL_FIREBALLS
+	gfx_pointer DuelBenchManipulationGfx, 12 ; SPRITE_DUEL_BENCH_MANIPULATION
+	gfx_pointer DuelPsychicBeamGfx, 49 ; SPRITE_DUEL_PSYCHIC_BEAM
+	gfx_pointer DuelPsychicBeamBenchGfx, 34 ; SPRITE_DUEL_PSYCHIC_BEAM_BENCH
+	gfx_pointer DuelRockThrow2Gfx, 67 ; SPRITE_DUEL_ROCK_THROW_2
+	gfx_pointer DuelMegaPunchGfx, 45 ; SPRITE_DUEL_MEGA_PUNCH
+	gfx_pointer DuelPsypunchGfx, 46 ; SPRITE_DUEL_PSYPUNCH
+	gfx_pointer DuelSludgePunchGfx, 49 ; SPRITE_DUEL_SLUDGE_PUNCH
+	gfx_pointer DuelIcePunchGfx, 15 ; SPRITE_DUEL_ICE_PUNCH
+	gfx_pointer DuelKickGfx, 94 ; SPRITE_DUEL_KICK
+	gfx_pointer DuelTailSlapGfx, 90 ; SPRITE_DUEL_TAIL_SLAP
+	gfx_pointer DuelTailWhipGfx, 60 ; SPRITE_DUEL_TAIL_WHIP
+	gfx_pointer DuelSlapGfx, 52 ; SPRITE_DUEL_SLAP
+	gfx_pointer DuelQuestionMarkSmallGfx, 7 ; SPRITE_DUEL_QUESTION_MARK_SMALL
+	gfx_pointer DuelSkullBashGfx, 63 ; SPRITE_DUEL_SKULL_BASH
+	gfx_pointer DuelCoinHurlGfx, 18 ; SPRITE_DUEL_COIN_HURL
+	gfx_pointer DuelTeleportGfx, 50 ; SPRITE_DUEL_TELEPORT
+	gfx_pointer DuelFollowMeGfx, 38 ; SPRITE_DUEL_FOLLOW_ME
+	gfx_pointer DuelSwiftGfx, 12 ; SPRITE_DUEL_SWIFT
+	gfx_pointer Duel3dAttackGfx, 25 ; SPRITE_DUEL_3D_ATTACK
+	gfx_pointer DuelWaterDrop2Gfx, 3 ; SPRITE_DUEL_WATER_DROP_2
+	gfx_pointer DuelFocusBlastGfx, 23 ; SPRITE_DUEL_FOCUS_BLAST
+	gfx_pointer DuelFocusBlastBenchGfx, 12 ; SPRITE_DUEL_FOCUS_BLAST_BENCH
+	gfx_pointer DuelBone2Gfx, 12 ; SPRITE_DUEL_BONE2
+	gfx_pointer DuelBigSnoreGfx, 70 ; SPRITE_DUEL_BIG_SNORE
+	gfx_pointer DuelRazorLeafGfx, 12 ; SPRITE_DUEL_RAZOR_LEAF
+	gfx_pointer DuelGuillotineGfx, 72 ; SPRITE_DUEL_GUILLOTINE
+	gfx_pointer DuelVinePullGfx, 8 ; SPRITE_DUEL_VINE_PULL
+	gfx_pointer DuelPerplexGfx, 23 ; SPRITE_DUEL_PERPLEX
+	gfx_pointer DuelNineTailsGfx, 72 ; SPRITE_DUEL_NINE_TAILS
+	gfx_pointer DuelBoneHeadbuttGfx, 22 ; SPRITE_DUEL_BONE_HEADBUTT
+	gfx_pointer DuelDrillDiveGfx, 16 ; SPRITE_DUEL_DRILL_DIVE
+	gfx_pointer DuelDarkSongGfx, 8 ; SPRITE_DUEL_DARK_SONG
+	; the second game's booster packs
+	gfx_pointer BoosterPackGROAMGfx, 23
 	assert_table_length NUM_SPRITES

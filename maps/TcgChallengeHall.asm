@@ -142,8 +142,7 @@ TcgHallClerk1Script:
 	buttonsound
 	writetext TcgHallPrizeText
 	buttonsound
-	callasm GetCupPrize
-	special ReceiveCard
+	callasm ReceiveCupPrize
 	addcardcounter CARD_COUNTER_CUPS
 	writetext TcgHallCongratulationsText
 	waitbutton

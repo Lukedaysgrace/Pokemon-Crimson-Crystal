@@ -3,55 +3,42 @@
 ; from given Card Set in register a
 ; a = CARD_SET_* constant
 CreateCardSetList:
-	push af
-	ld a, DECK_SIZE
-	ld hl, wFilteredCardList
-	call ClearMemory_Bank2
-	ld a, DECK_SIZE
-	ld hl, wOwnedCardsCountList
-	call ClearMemory_Bank2
+	ld b, a
 	xor a
 	ld [wOwnedPhantomCardFlags], a
-	pop af
-
-	ld hl, 0
-	lb de, 0, 0
-	ld b, a
+	ld l, a ; number of cards in the list
+	ld de, 0
 .loop_all_cards
-	inc e
-	call LoadCardDataToBuffer1_FromCardID
+	call GetNextCardIDInOrder
 	jr c, .done_pkmn_cards
-	ld a, [wLoadedCard1Set]
+	push bc
+	call GetCardTypeRarityAndSet
+	ld a, c
+	pop bc
 	and $f0 ; set 1
 	swap a
 	cp b
 	jr nz, .loop_all_cards
 
 ; it's same set as input
-	ld a, e
+	call CardIDToByte
+	ld c, 1 << VENUSAUR_OWNED_PHANTOM_F
 	cp VENUSAUR_LV64
-	jp z, .SetVenusaurLv64OwnedFlag
+	jr z, .phantom_card
+	ld c, 1 << MEW_OWNED_PHANTOM_F
 	cp MEW_LV15
-	jp z, .SetMewLv15OwnedFlag
+	jr z, .phantom_card
+	call .AddCard
+	jr .loop_all_cards
 
-	push bc
-	push hl
-	ld bc, wFilteredCardList
-	add hl, bc
-	ld [hl], e ; card ID
-
-	ld hl, wTempCardCollection
-	add hl, de
-	ld a, [hl]
-	pop hl
-	push hl
-	ld bc, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a ; card count in collection
-	pop hl
-
-	inc l
-	pop bc
+; the first game's phantom cards are only listed if the player has them, at the end
+.phantom_card
+	call .GetCount
+	cp CARD_NOT_OWNED
+	jr z, .loop_all_cards
+	ld a, [wOwnedPhantomCardFlags]
+	or c
+	ld [wOwnedPhantomCardFlags], a
 	jr .loop_all_cards
 
 .done_pkmn_cards
@@ -59,163 +46,69 @@ CreateCardSetList:
 ; and Double Colorless energy in Mystery
 	ld a, b
 	cp CARD_SET_MYSTERY
-	jr z, .mystery
+	ld de, DOUBLE_COLORLESS_ENERGY
+	jr z, .add_energy_cards
 	or a
 	jr nz, .skip_energy_cards
-
-; colosseum
-; places all basic energy cards in wFilteredCardList
-	lb de, 0, 0
-.loop_basic_energy_cards
-	inc e
+	ld de, GRASS_ENERGY
+.add_energy_cards
+	call .AddCard
+	inc de
 	ld a, e
 	cp DOUBLE_COLORLESS_ENERGY
-	jr z, .skip_energy_cards
-	push bc
-	push hl
-	ld bc, wFilteredCardList
-	add hl, bc
-	ld [hl], e
-	ld hl, wTempCardCollection
-	add hl, de
-	ld a, [hl]
-	pop hl
-	push hl
-	ld bc, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a
-	pop hl
-	inc l
-	pop bc
-	jr .loop_basic_energy_cards
-
-.mystery
-; places double colorless energy card in wFilteredCardList
-	lb de, 0, 0
-.loop_find_double_colorless
-	inc e
-	ld a, e
-	cp BULBASAUR
-	jr z, .skip_energy_cards
-	cp DOUBLE_COLORLESS_ENERGY
-	jr nz, .loop_find_double_colorless
-	; double colorless energy
-	push bc
-	push hl
-	ld bc, wFilteredCardList
-	add hl, bc
-	ld [hl], e
-	ld hl, wTempCardCollection
-	add hl, de
-	ld a, [hl]
-	pop hl
-	push hl
-	ld bc, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a
-	pop hl
-	inc l
-	pop bc
-	jr .loop_find_double_colorless
+	jr c, .add_energy_cards
 
 .skip_energy_cards
 	ld a, [wOwnedPhantomCardFlags]
 	bit VENUSAUR_OWNED_PHANTOM_F, a
-	jr z, .check_mew
-	call .PlaceVenusaurLv64InList
-.check_mew
+	ld de, VENUSAUR_LV64
+	call nz, .AddCard
+	ld a, [wOwnedPhantomCardFlags]
 	bit MEW_OWNED_PHANTOM_F, a
-	jr z, .find_first_owned
-	call .PlaceMewLv15InList
+	ld de, MEW_LV15
+	call nz, .AddCard
+	ld a, l
+	ld [wNumCardsInCardSet], a
 
-.find_first_owned
-	dec l
-	ld c, l
-	ld b, h
+; leave out the cards after the last one the player has
 .loop_owned_cards
-	ld hl, wOwnedCardsCountList
+	ld a, l
+	or a
+	jr z, .found_owned
+	push hl
+	ld c, l
+	ld b, 0
+	ld hl, wOwnedCardsCountList - 1
 	add hl, bc
 	ld a, [hl]
+	pop hl
 	cp CARD_NOT_OWNED
 	jr nz, .found_owned
-	dec c
+	dec l
 	jr .loop_owned_cards
 
 .found_owned
-	inc c
-	ld a, c
+	ld a, l
 	ld [wNumEntriesInCurFilter], a
-	xor a
-	ld hl, wFilteredCardList
-	add hl, bc
-	ld [hl], a
-	ld a, $ff ; terminator byte
-	ld hl, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a
-	ret
+	jp TerminateFilteredCardList
 
-.SetMewLv15OwnedFlag
-	ld a, (1 << MEW_OWNED_PHANTOM_F)
-;	fallthrough
+; puts the card with ID de in the list
+.AddCard
+	call .GetCount
+	jp AddCardToFilteredCardList
 
-.SetPhantomOwnedFlag
+.GetCount
 	push hl
-	push bc
-	ld b, a
 	ld hl, wTempCardCollection
 	add hl, de
 	ld a, [hl]
-	cp CARD_NOT_OWNED
-	jr z, .skip_set_flag
-	ld a, [wOwnedPhantomCardFlags]
-	or b
-	ld [wOwnedPhantomCardFlags], a
-.skip_set_flag
-	pop bc
 	pop hl
-	jp .loop_all_cards
-
-.SetVenusaurLv64OwnedFlag
-	ld a, (1 << VENUSAUR_OWNED_PHANTOM_F)
-	jr .SetPhantomOwnedFlag
-
-.PlaceVenusaurLv64InList
-	push af
-	push hl
-	ld e, VENUSAUR_LV64
-;	fallthrough
-
-; places card in register e directly in the list
-.PlaceCardInList
-	ld bc, wFilteredCardList
-	add hl, bc
-	ld [hl], e
-	pop hl
-	push hl
-	ld bc, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], $01
-	pop hl
-	inc l
-	pop af
 	ret
-
-.PlaceMewLv15InList
-	push af
-	push hl
-	ld e, MEW_LV15
-	jr .PlaceCardInList
 
 ; a = CARD_SET_* constant
 CreateCardSetListAndInitListCoords:
 	push af
-	ld hl, sCardCollection
-	ld de, wTempCardCollection
-	ld b, CARD_COLLECTION_SIZE - 1
-	call EnableSRAM
-	call CopyNBytesFromHLToDE
-	call DisableSRAM
+	call CopyCardCollectionToTemp
 	pop af
 
 	push af
@@ -235,6 +128,8 @@ CreateCardSetListAndInitListCoords:
 ; a = CARD_SET_* constant
 .GetEntryPrefix
 	push af
+	cp CARD_SET_PREMIER
+	jr nc, .second_game
 	cp CARD_SET_PROMOTIONAL
 	jr nz, .laboratory
 	ldfw de, "P"
@@ -264,6 +159,13 @@ CreateCardSetListAndInitListCoords:
 	ld [hl], e
 	pop af
 	ret
+
+.second_game
+	sub CARD_SET_PREMIER
+	ldfw de, "F" ; E is for energy cards
+	add e
+	ld e, a
+	jr .got_prefix
 
 ; prints the cards being shown in the Card Album screen
 ; for the corresponding Card Set
@@ -300,13 +202,15 @@ PrintCardSetListEntries:
 	ld b, a
 	ld de, wFilteredCardList
 	push hl
+	add hl, hl
 	add hl, de
-	ld a, [hl]
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
 	pop hl
 	inc l
-	or a
+	or d
 	jr z, .no_down_cursor
-	ld e, a
 	call AddCardIDToVisibleList
 	call LoadCardDataToBuffer1_FromCardID
 	push bc
@@ -354,9 +258,10 @@ PrintCardSetListEntries:
 
 .handle_down_cursor
 	ld de, wFilteredCardList
+	add hl, hl
 	add hl, de
-	ld a, [hl]
-	or a
+	ld a, [hli]
+	or [hl]
 	jr z, .no_down_cursor
 	pop de
 	xor a ; FALSE
@@ -383,10 +288,13 @@ PrintCardSetListEntries:
 .AppendCardListIndex
 	push bc
 	push de
-	ld de, wFilteredCardList
+	ld de, wFilteredCardList - 2
+	add hl, hl
 	add hl, de
-	dec hl
-	ld a, [hl]
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	call CardIDToByte
 	cp DOUBLE_COLORLESS_ENERGY + 1
 	jr c, .energy_card
 	cp VENUSAUR_LV64
@@ -491,8 +399,10 @@ HandleCardAlbumCardPage:
 	ld h, [hl]
 	ld l, a
 	add hl, bc
+	add hl, bc
 	ld e, [hl]
-	ld d, $00
+	inc hl
+	ld d, [hl]
 	push de
 	call LoadCardDataToBuffer1_FromCardID
 	lb de, $38, $9f
@@ -556,13 +466,15 @@ HandleCardAlbumCardPage:
 	ld c, a
 	ld b, $00
 	add hl, bc
+	add hl, bc
 	ld a, [wCardListVisibleOffset]
 	inc a
 	ld c, a
 	ld b, $00
 	add hl, bc
-	ld a, [hl]
-	or a
+	add hl, bc
+	ld a, [hli]
+	or [hl]
 	jr z, .open_card_page_pop_af_1
 	ld a, [wCardListVisibleOffset]
 	inc a
@@ -628,12 +540,32 @@ CardAlbum:
 	ld [hffb4], a ; should be ldh
 
 	xor a
+	ld [wCardAlbumPage], a
 .booster_pack_menu
+	push af
 	ld hl, .BoosterPackMenuParams
+	ld a, [wCardAlbumPage]
+	or a
+	jr z, .got_menu_params
+	ld hl, .BoosterPackMenuParams_2
+.got_menu_params
+	pop af
 	call InitializeMenuParameters
 	call .ShowBoosterPackMenu
 .loop_input_1
 	call DoFrame
+	; the packs of each game are on a page of their own
+	ldh a, [hDPadHeld]
+	and PAD_LEFT | PAD_RIGHT
+	jr z, .no_page_change
+	ld a, SFX_CURSOR
+	call PlaySFX
+	ld a, [wCardAlbumPage]
+	xor 1
+	ld [wCardAlbumPage], a
+	xor a
+	jr .booster_pack_menu
+.no_page_change
 	call HandleMenuInput
 	jp nc, .loop_input_1 ; can be jr
 	ldh a, [hCurMenuItem]
@@ -642,6 +574,13 @@ CardAlbum:
 
 	; ignore input if this Card Set is unavailable
 	ld c, a
+	ld a, [wCardAlbumPage]
+	or a
+	jr z, .got_card_set
+	ld a, c
+	add CARD_SET_PREMIER
+	ld c, a
+.got_card_set
 	ld b, $0
 	ld hl, wUnavailableAlbumCardSets
 	add hl, bc
@@ -756,6 +695,14 @@ CardAlbum:
 	db SYM_SPACE ; tile behind cursor
 	dw NULL ; function pointer if non-0
 
+.BoosterPackMenuParams_2:
+	db 3, 3 ; cursor x, cursor y
+	db 1 ; y displacement between items
+	db NUM_CARD_SETS - CARD_SET_PREMIER ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
+
 .BoosterPackCardsMenuParams:
 	db 1 ; x pos
 	db 4 ; y pos
@@ -771,7 +718,8 @@ CardAlbum:
 	ld b, $00
 .loop_card_ids
 	ld a, [hli]
-	or a
+	or [hl]
+	inc hl
 	jr z, .asm_aa1f
 	inc b
 	jr .loop_card_ids
@@ -801,6 +749,8 @@ CardAlbum:
 
 ; print the total number of cards that are in the Card Set
 	ld a, [wSelectedCardSet]
+	cp CARD_SET_PREMIER
+	jr nc, .second_game
 	cp CARD_SET_PROMOTIONAL
 	jr nz, .check_laboratory
 ; promotional
@@ -865,6 +815,30 @@ CardAlbum:
 	call EnableLCD
 	ret
 
+.second_game
+	sub CARD_SET_PREMIER
+	add a
+	ld c, a
+	ld b, 0
+	ld hl, .SecondGameSetNames
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [wNumCardsInCardSet]
+	ld e, a
+	jp .has_card_set_count
+
+.SecondGameSetNames
+	tx Item1PremierText
+	tx Item2LegendsText
+	tx Item3LostIsleText
+	tx Item4AssaultText
+	tx Item5FlightText
+	tx Item6RocketText
+	tx Item7AmbitionText
+	tx Item8PromotionalCardsText
+
 ; counts number of cards in wOwnedCardsCountList
 ; that is not set as CARD_NOT_OWNED
 .CountOwnedCardsInSet
@@ -907,6 +881,9 @@ CardAlbum:
 	lb de, 0, 0
 	lb bc, 20, 13
 	call DrawRegularTextBox
+	ld a, [wCardAlbumPage]
+	or a
+	jr nz, .second_page
 	ld hl, .BoosterPacksMenuData
 	call PlaceTextItems
 
@@ -926,7 +903,7 @@ CardAlbum:
 	; this is still the case by checking the collection
 	ld a, CARD_SET_PROMOTIONAL
 	call CreateCardSetListAndInitListCoords
-	ld a, [wFilteredCardList]
+	ld a, [wNumEntriesInCurFilter]
 	or a
 	jr nz, .set_has_promotional
 	; still has no promotional, print empty Card Set name
@@ -945,10 +922,30 @@ CardAlbum:
 	ld [sHasPromotionalCards], a
 	call DisableSRAM
 .has_promotional
-	ldtx hl, ViewWhichCardFileText
+	ldtx hl, ViewWhichCardFile2Text
 	call DrawWideTextBox_PrintText
 	call EnableLCD
 	ret
+
+.second_page
+	ld hl, .BoosterPacksMenuData_2
+	call PlaceTextItems
+	ld a, NUM_CARD_SETS
+	ld hl, wUnavailableAlbumCardSets
+	call ClearMemory_Bank2
+	jr .has_promotional
+
+.BoosterPacksMenuData_2
+	textitem 7,  1, BoosterPackTitleText
+	textitem 5,  3, Item1PremierText
+	textitem 5,  4, Item2LegendsText
+	textitem 5,  5, Item3LostIsleText
+	textitem 5,  6, Item4AssaultText
+	textitem 5,  7, Item5FlightText
+	textitem 5,  8, Item6RocketText
+	textitem 5,  9, Item7AmbitionText
+	textitem 5, 10, Item8PromotionalCardsText
+	db $ff
 
 .BoosterPacksMenuData
 	textitem 7,  1, BoosterPackTitleText

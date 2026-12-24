@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The card collection and Crimson's save file.
 
-    collection_checks.py [--old-rom ROM] [--pictures DIR]
+    collection_checks.py [--old-rom ROM] [--v1-rom ROM]
 
 --old-rom is a build from before the card game: a save made with it has to load and
-be able to start a collection. Everything runs in memory; no save file is touched.
+be able to start a collection. --v1-rom is one with the card game from before the
+second game's cards: everything in its saves has to come along. Everything runs in memory; no save file is touched.
 """
 
 import argparse
@@ -16,7 +17,9 @@ from pathlib import Path
 
 from crimson import ROOT, Crimson
 
-BLOCK, SIZE = 0xB800, 0x400
+BLOCK, SIZE = 0xB800, 0x500
+DECK = 0x200  # where the first deck is in it: its name, 60 cards and their high bits
+IDS = [*range(1, 229), *range(0x100, 0x1DC)]
 DECKS, ALBUM, GLOSSARY, SETTINGS = 1, 2, 3, 4
 BOOSTER_ENERGY_RANDOM = 28
 
@@ -25,7 +28,7 @@ class Player(Crimson):
     def special_number(self, name):
         return (self.sym[name + 'Special'][1] - self.sym['SpecialsPointers'][1]) // 3
 
-    def special(self, name, value, keys='ab'):
+    def special(self, name, value, keys='abb'):
         """Run a special like a script does, pressing buttons until it is over."""
         self.script('refreshscreen', 0, 'setval', value, 'special', (self.special_number(name),),
                     'closetext', wait=False)
@@ -154,9 +157,47 @@ def medal_checks(d, check):
                   f'trainer card: {len(won)} medals{" after the Kanto badges" if kanto else ""}')
 
 
+def watch_save(c):
+    """Save, and return what is in the cartridge at many moments of it."""
+    moments = []
+
+    def moment():
+        now = c.sram
+        if not moments or moments[-1] != now:
+            moments.append(now)
+    copied = [0]
+
+    def every_so_often():
+        copied[0] += 1
+        if copied[0] % 300 == 1:
+            moment()
+    for name in ('SaveCardBlock', 'SumCardBlock', 'SaveBackupCardBlock', 'SaveOptions', 'SavePlayerData',
+                 'SavePokemonData', 'SaveIndexTables', 'SetSavePhase', 'SaveChecksum', 'WriteBackupSave',
+                 'ValidateBackupSave', 'SaveBackupOptions', 'SaveBackupPlayerData', 'SaveBackupPokemonData',
+                 'SaveBackupIndexTables', 'SaveBackupChecksum', 'UpdateStackTop'):
+        c.hook(name, moment)
+    c.hook('WriteCardSave.copy', every_so_often)
+    moment()
+    c.save()
+    moment()
+    return moments
+
+
+def outcomes(moments, before, after):
+    """How often loading gives (cards, money) from before the save, from after it, and neither."""
+    old, new, wrong = 0, 0, 0
+    for sram in moments:
+        d = Player(sram=sram).to_overworld()
+        state = d.cards, d.money
+        old, new, wrong = old + (state == before), new + (state == after), wrong + (state not in (before, after))
+        d.close()
+    return old, new, wrong
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--old-rom')
+    ap.add_argument('--v1-rom')
     args = ap.parse_args()
     failures = 0
 
@@ -178,9 +219,9 @@ def main():
     for number, name in enumerate(('Charmander', 'Squirtle', 'Bulbasaur')):
         c.special('CardStarterDeck', number)
         cards = c.cards
-        owned = [n for n in range(1, 229) if cards[n] < 0x80]
-        check(cards[0x100:0x120].find(name.encode()) == 1 and sum(cards[n] for n in owned) == 30
-              and cards[0x118:0x154].count(0) == 0, f'starter deck: {name}, 60 cards and 30 more')
+        owned = [n for n in IDS if cards[n] < 0x80]
+        check(cards[DECK:DECK + 0x20].find(name.encode()) == 1 and sum(cards[n] for n in owned) == 30
+              and cards[DECK + 24:DECK + 84].count(0) == 0, f'starter deck: {name}, 60 cards and 30 more')
     c.special('CheckCardCollection', 9)
     check(c.read('wScriptVar') == 1, 'and scripts can tell')
 
@@ -195,7 +236,7 @@ def main():
     c.save()
     c.special('CardBooster', 0)
     second = c.cards
-    gained = sum((b & 0x7F) - (a & 0x7F) for a, b in zip(first[:256], second[:256]))
+    gained = sum((b & 0x7F) - (a & 0x7F) for a, b in zip(first[:DECK], second[:DECK]))
     check(gained == 10, f'a booster pack has 10 cards ({gained})')
     c.money = b'\x00\x22\x22'
     unsaved = c.sram
@@ -227,38 +268,8 @@ def main():
     d.close()
 
     # power loss while saving: cards and money must be from the same moment
-    moments = []
-
-    def moment():
-        now = c.sram
-        if not moments or moments[-1] != now:
-            moments.append(now)
-    copied = [0]
-
-    def every_so_often():
-        copied[0] += 1
-        if copied[0] % 300 == 1:
-            moment()
-    for name in ('SaveCardBlock', 'SumCardBlock', 'SaveBackupCardBlock', 'SaveOptions', 'SavePlayerData',
-                 'SavePokemonData', 'SaveIndexTables', 'SetSavePhase', 'SaveChecksum', 'WriteBackupSave',
-                 'ValidateBackupSave', 'SaveBackupOptions', 'SaveBackupPlayerData', 'SaveBackupPokemonData',
-                 'SaveBackupIndexTables', 'SaveBackupChecksum', 'UpdateStackTop'):
-        c.hook(name, moment)
-    c.hook('WriteCardSave.copy', every_so_often)
-    moment()
-    c.save()
-    moment()
-    old, new, wrong = 0, 0, 0
-    for sram in moments:
-        d = Player(sram=sram).to_overworld()
-        state = d.cards, d.money
-        if state == (first, b'\x00\x11\x11'):
-            old += 1
-        elif state == (second, b'\x00\x22\x22'):
-            new += 1
-        else:
-            wrong += 1
-        d.close()
+    moments = watch_save(c)
+    old, new, wrong = outcomes(moments, (first, b'\x00\x11\x11'), (second, b'\x00\x22\x22'))
     check(not wrong and old and new, f'power loss at {old + new + wrong} moments of a save: {old} times the old '
                                      f'game, {new} times the new one, {wrong} times a mixture')
     c.close()
@@ -284,7 +295,7 @@ def main():
     # Build the first recipe at every machine from a full stock of loose cards.
     # Loading the same snapshot keeps the other slots free between machines.
     d = Player(sram=moments[-1]).to_overworld()
-    for card in range(1, 229):
+    for card in IDS:
         d.mem[7, BLOCK + card] = 60
     base = d.save_state()
     for machine in range(10):
@@ -305,8 +316,8 @@ def main():
         spent = Counter(recipe)
         after = d.cards
         check(built == recipe and all(1 <= n <= 228 for n in built)
-              and before[256:340] == after[256:340]
-              and all(before[i] - after[i] == spent[i] for i in range(1, 229)),
+              and before[DECK:DECK + 92] == after[DECK:DECK + 92] and not any(after[DECK + 176:DECK + 184])
+              and all(before[i] - after[i] == spent[i] for i in IDS),
               f'machine {machine} builds 60 cards in slot 2 and charges exactly those cards')
     d.close()
 
@@ -324,6 +335,53 @@ def main():
         check(e.cards == cards and any(cards), 'and can start a collection and keep it')
         for p in (o, d, e):
             p.close()
+
+    if args.v1_rom:
+        o = Player(rom=args.v1_rom)
+        o.new_game()
+        o.warp('CHERRYGROVE_POKECENTER_1F', 6, 4)
+        o.special('CardStarterDeck', 2)
+        for pack in (0, 9, 28):
+            o.special('CardBooster', pack)
+        for i in range(0x40):  # what has been done so far
+            o.mem[7, 0xBA59 + i] = i * 37 & 0xFF
+        o.mem[7, 0xB96C - 24] = 65  # another deck
+        for i in range(60):
+            o.mem[7, 0xB96C + i] = 200 - i
+        o.money = b'\x00\x11\x11'
+        o.save()
+        v1 = o.block(7, BLOCK, BLOCK + 0x3FF)
+        rest = v1[0x250:0x359]
+        decks = b''.join(v1[0x100 + i * 84:0x154 + i * 84] + bytes(8) for i in range(4))
+        want = v1[:0x100] + b'\x80' * 0x100 + decks + rest
+        want += bytes(SIZE - len(want))
+
+        def same(cards):  # loading puts the duel AI's flag right in either version
+            flag = 0x374
+            return cards[:flag] == want[:flag] and cards[flag + 1:] == want[flag + 1:]
+        d = Player(sram=o.sram).to_overworld()
+        check(same(d.cards) and d.money == b'\x00\x11\x11', 'a save of version 1 keeps its cards, decks and progress')
+        main_save, backup = d.sym['sCardSave'], d.sym['sOldBackupCardSave']
+        broken = bytearray(o.sram)
+        broken[main_save[0] * 0x2000 + main_save[1] - 0xA000 + 40] ^= 1
+        e = Player(sram=bytes(broken)).to_overworld()
+        check(same(e.cards), 'and so does its backup')
+        broken[backup[0] * 0x2000 + backup[1] - 0xA000 + 40] ^= 1
+        f = Player(sram=bytes(broken)).to_overworld()
+        check(f.cards == nothing, 'and with both of them broken there are no cards')
+        f.close()
+        e.close()
+        before = d.cards
+        d.special('CardBooster', 29)
+        d.money = b'\x00\x22\x22'
+        after = d.cards
+        check(sum((b & 0x7F) - (a & 0x7F) for a, b in zip(before[:DECK], after[:DECK])) == 10
+              and before[:0x100] != after[:0x100] or before[0x100:DECK] != after[0x100:DECK], 'and can get new cards')
+        old, new, wrong = outcomes(watch_save(d), (before, b'\x00\x11\x11'), (after, b'\x00\x22\x22'))
+        check(not wrong and old and new, f'power loss at {old + new + wrong} moments of its first save: {old} times '
+                                         f'the old game, {new} times the new one, {wrong} times a mixture')
+        o.close()
+        d.close()
     print(f'{failures} failures')
     sys.exit(failures > 0)
 

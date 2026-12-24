@@ -3,19 +3,20 @@
 ; entry in sCardCollection and decrements its count
 DecrementDeckCardsInCollection:
 	push hl
-	ld b, $0
-	ld d, DECK_SIZE
+	ld b, DECK_SIZE
 .loop_deck
 	ld a, [hli]
-	or a
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
 	jr z, .done
-	ld c, a
 	push hl
 	ld hl, sCardCollection
-	add hl, bc
+	add hl, de
 	dec [hl]
 	pop hl
-	dec d
+	dec b
 	jr nz, .loop_deck
 .done
 	pop hl
@@ -30,13 +31,14 @@ DecrementDeckCardsInCollection:
 ; hl = deck configuration, with cards to add
 AddGiftCenterDeckCardsToCollection:
 	push hl
-	ld b, $0
-	ld d, DECK_SIZE
+	ld b, DECK_SIZE
 .loop_deck
 	ld a, [hli]
-	or a
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
 	jr z, .done
-	ld c, a
 	push hl
 	push de
 	push bc
@@ -45,13 +47,13 @@ AddGiftCenterDeckCardsToCollection:
 	pop bc
 	pop de
 	ld hl, wTempCardCollection
-	add hl, bc
+	add hl, de
 	ld a, [hl]
 	cp MAX_AMOUNT_OF_CARD
 	jr z, .next_card ; capped
 	call EnableSRAM ; no DisableSRAM
 	ld hl, sCardCollection
-	add hl, bc
+	add hl, de
 	ld a, [hl]
 	cp CARD_NOT_OWNED
 	jr nz, .incr
@@ -62,7 +64,7 @@ AddGiftCenterDeckCardsToCollection:
 	inc [hl]
 .next_card
 	pop hl
-	dec d
+	dec b
 	jr nz, .loop_deck
 .done
 	pop hl
@@ -70,22 +72,29 @@ AddGiftCenterDeckCardsToCollection:
 
 ; adds all cards in deck in hl to player's collection
 ; assumes SRAM is enabled
-; hl = pointer to deck cards
+; hl = pointer to deck cards in SRAM
 AddDeckToCollection:
 	push hl
-	ld b, $0
-	ld d, DECK_SIZE
+	ld d, h
+	ld e, l
+	ld hl, wTempSavedDeckCards
+	call CopyDeckFromSRAM
+	call EnableSRAM
+	ld hl, wTempSavedDeckCards
+	ld b, DECK_SIZE
 .loop_deck
 	ld a, [hli]
-	or a
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
 	jr z, .done
-	ld c, a
 	push hl
 	ld hl, sCardCollection
-	add hl, bc
+	add hl, de
 	inc [hl]
 	pop hl
-	dec d
+	dec b
 	jr nz, .loop_deck
 .done
 	pop hl
@@ -128,7 +137,7 @@ DrawDecksScreen:
 	lb de, 6, 2
 	call PrintDeckName
 .skip_name_1
-	ld hl, sDeck1Cards
+	ld hl, sDeck1Name
 	call CheckIfDeckHasCards
 	jr c, .deck_2
 	ld a, TRUE
@@ -142,7 +151,7 @@ DrawDecksScreen:
 	lb de, 6, 5
 	call PrintDeckName
 .skip_name_2
-	ld hl, sDeck2Cards
+	ld hl, sDeck2Name
 	call CheckIfDeckHasCards
 	jr c, .deck_3
 	ld a, TRUE
@@ -156,7 +165,7 @@ DrawDecksScreen:
 	lb de, 6, 8
 	call PrintDeckName
 .skip_name_3
-	ld hl, sDeck3Cards
+	ld hl, sDeck3Name
 	call CheckIfDeckHasCards
 	jr c, .deck_4
 	ld a, TRUE
@@ -170,7 +179,7 @@ DrawDecksScreen:
 	lb de, 6, 11
 	call PrintDeckName
 .skip_name_4
-	ld hl, sDeck4Cards
+	ld hl, sDeck4Name
 	call CheckIfDeckHasCards
 	jr c, .place_cursor
 	ld a, TRUE
@@ -339,23 +348,25 @@ AppendDeckName:
 
 ; returns carry if the deck in hl
 ; is not valid, that is, has no cards
-; alternatively, the direct address of the cards
-; can be used, since DECK_SIZE > DECK_NAME_SIZE
 ; hl = deck name (sDeck1Name ~ sDeck4Name)
-;   or deck cards (sDeck1Cards ~ sDeck4Cards)
 CheckIfDeckHasCards:
 	ld bc, DECK_NAME_SIZE
 	add hl, bc
 	call EnableSRAM
 	ld a, [hl]
-	call DisableSRAM
-	; being max size means last char
-	; is not TX_END, i.e. $0
 	or a
-	jr nz, .max_size
+	jr nz, .has_cards
+	; the low byte of the first card's ID is also 0 for the first of the new cards
+	; (no card is both ID 0 and not the end of the deck)
+	ld bc, DECK_SIZE
+	add hl, bc
+	bit 0, [hl]
+	jr nz, .has_cards
+	call DisableSRAM
 	scf
 	ret
-.max_size
+.has_cards
+	call DisableSRAM
 	or a
 	ret
 
@@ -735,46 +746,54 @@ CheckIfCurrentDeckWasChanged:
 
 ; copy the selected deck to wCurDeckCardChanges
 	call GetPointerToDeckCards
-	ld de, wCurDeckCardChanges
-	ld b, DECK_SIZE
-	call EnableSRAM
-	call CopyNBytesFromHLToDE
-	call DisableSRAM
+	ld d, h
+	ld e, l
+	ld hl, wCurDeckCardChanges
+	call CopyDeckFromSRAM
 
 ; loops through cards in wCurDeckCards
 ; then if that card is found in wCurDeckCardChanges
 ; overwrite it by $0
-	ld a, $ff ; terminator byte
-	ld [wCurDeckCardChanges + DECK_SIZE], a
-	ld de, wCurDeckCards
+	ld hl, wCurDeckCards
 .loop_outer
-	ld a, [de]
-	or a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
 	jr z, .check_empty
-	ld b, a
-	inc de
+	push hl
 	ld hl, wCurDeckCardChanges
+	ld b, DECK_SIZE
 .loop_inner
 	ld a, [hli]
-	cp $ff
-	jr z, .loop_outer
-	cp b
+	cp e
+	jr nz, .no_match
+	ld a, [hl]
+	cp d
+	jr z, .found
+.no_match
+	inc hl
+	dec b
 	jr nz, .loop_inner
-	; found
-	dec hl
+	jr .next_outer
+.found
 	xor a
-	ld [hli], a ; remove
+	ld [hld], a
+	ld [hl], a ; remove
+.next_outer
+	pop hl
 	jr .loop_outer
 
 .check_empty
 	ld hl, wCurDeckCardChanges
+	ld b, DECK_SIZE_BYTES
 .loop_check_empty
 	ld a, [hli]
-	cp $ff
-	jr z, .is_empty
 	or a
 	jr nz, .set_carry
-	jr .loop_check_empty
+	dec b
+	jr nz, .loop_check_empty
 
 .is_empty
 ; wCurDeckCardChanges is empty (all $0)
@@ -825,12 +844,9 @@ CheckIfHasOtherValidDecks:
 ; doesn't have at least 2 valid decks
 ; check if current deck is the only one
 ; that is valid (i.e. has cards)
-	call GetPointerToDeckCards
-	call EnableSRAM
-	ld a, [hl]
-	call DisableSRAM
-	or a
-	jr z, .no_carry ; no cards
+	call GetPointerToDeckName
+	call CheckIfDeckHasCards
+	jr c, .no_carry ; no cards
 	; has cards, is the only valid deck!
 	scf
 	ret
@@ -843,7 +859,9 @@ CheckIfThereAreAnyBasicCardsInDeck:
 .loop_cards
 	ld a, [hli]
 	ld e, a
-	or a
+	ld a, [hli]
+	ld d, a
+	or e
 	jr z, .no_carry
 	call LoadCardDataToBuffer1_FromCardID
 	jr c, .no_carry
@@ -1046,24 +1064,14 @@ CreateFilteredCardList:
 	push de
 	push hl
 
-; clear wOwnedCardsCountList and wFilteredCardList
-	push af
-	ld a, DECK_SIZE
-	ld hl, wOwnedCardsCountList
-	call ClearMemory_Bank2
-	ld a, DECK_SIZE
-	ld hl, wFilteredCardList
-	call ClearMemory_Bank2
-	pop af
-
 ; loops all cards in collection
-	ld hl, $0
-	ld de, $0
 	ld b, a ; input card type
+	ld de, 0 ; card ID
+	ld l, 0 ; number of cards in the lists
 .loop_card_ids
-	inc e
-	call GetCardType
+	call GetNextCardIDInOrder
 	jr c, .store_count
+	call GetCardType
 	ld c, a
 	ld a, b
 	cp $ff
@@ -1084,9 +1092,6 @@ CreateFilteredCardList:
 .add_card
 	push bc
 	push hl
-	ld bc, wFilteredCardList
-	add hl, bc
-	ld [hl], e
 	ld hl, wTempCardCollection
 	add hl, de
 	ld a, [hl]
@@ -1097,13 +1102,9 @@ CreateFilteredCardList:
 	jr nz, .ok ; has at least 1
 	call IsCardInAnyDeck
 	jr c, .next_card ; jump if not in any deck
+	xor a
 .ok
-	push hl
-	ld bc, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a
-	pop hl
-	inc l
+	call AddCardToFilteredCardList
 .next_card
 	pop bc
 	jr .loop_card_ids
@@ -1111,28 +1112,62 @@ CreateFilteredCardList:
 .store_count
 	ld a, l
 	ld [wNumEntriesInCurFilter], a
-; add terminator bytes in both lists
-	xor a
-	ld c, l
-	ld b, h
-	ld hl, wFilteredCardList
-	add hl, bc
-	ld [hl], a ; $00
-	ld a, $ff
-	ld hl, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a ; $ff
+	call TerminateFilteredCardList
 	pop hl
 	pop de
 	pop bc
 	pop af
 	ret
 
-; returns carry if card ID in register e is not
+; puts card ID de, of which there are a, at position l of wFilteredCardList and
+; wOwnedCardsCountList, and moves l to the next one
+AddCardToFilteredCardList:
+	push bc
+	ld c, l
+	ld b, 0
+	ld h, 0
+	add hl, hl
+	push bc
+	ld bc, wFilteredCardList
+	add hl, bc
+	pop bc
+	ld [hl], e
+	inc hl
+	ld [hl], d
+	ld hl, wOwnedCardsCountList
+	add hl, bc
+	ld [hl], a
+	ld l, c
+	pop bc
+	ld a, l
+	cp MAX_CARD_LIST_SIZE
+	ret z
+	inc l
+	ret
+
+; adds the terminators to wFilteredCardList and wOwnedCardsCountList, which have l cards
+TerminateFilteredCardList:
+	ld c, l
+	ld b, 0
+	ld hl, wOwnedCardsCountList
+	add hl, bc
+	ld [hl], $ff
+	ld h, b
+	ld l, c
+	add hl, hl
+	ld bc, wFilteredCardList
+	add hl, bc
+	xor a
+	ld [hli], a
+	ld [hl], a
+	ret
+
+; returns carry if card ID in register de is not
 ; found in any of the decks saved in SRAM
 IsCardInAnyDeck:
 	push af
 	push hl
+	push bc
 	ld hl, sDeck1Cards
 	call .FindCardInDeck
 	jr nc, .found_card
@@ -1145,34 +1180,58 @@ IsCardInAnyDeck:
 	ld hl, sDeck4Cards
 	call .FindCardInDeck
 	jr nc, .found_card
+	pop bc
 	pop hl
 	pop af
 	scf
 	ret
 .found_card
+	pop bc
 	pop hl
 	pop af
 	or a
 	ret
 
-; returns carry if input card ID in register e
+; returns carry if input card ID in register de
 ; is not found in deck given by hl
 .FindCardInDeck
-	call EnableSRAM
-	ld b, DECK_SIZE
-.loop
-	ld a, [hli]
-	cp e
-	jr z, .not_found
-	dec b
-	jr nz, .loop
-; not found
-	call DisableSRAM
+	push de
+	push hl
+	ld d, h
+	ld e, l
+	ld hl, wTempSavedDeckCards
+	call CopyDeckFromSRAM
+	pop hl
+	pop de
+	ld hl, wTempSavedDeckCards
+	call CountCardInList
+	or a
+	ret nz
 	scf
 	ret
-.not_found
-	call DisableSRAM
-	or a
+
+; returns in a the number of times that card ID de is in the list in hl
+CountCardInList:
+	push hl
+	push bc
+	ld b, 0
+.loop
+	ld a, [hli]
+	ld c, a
+	or [hl]
+	jr z, .done
+	ld a, [hli]
+	cp d
+	jr nz, .loop
+	ld a, c
+	cp e
+	jr nz, .loop
+	inc b
+	jr .loop
+.done
+	ld a, b
+	pop bc
+	pop hl
 	ret
 
 ; zeroes a bytes starting from hl.
@@ -1197,58 +1256,50 @@ ClearMemory_Bank2:
 	pop af
 	ret
 
-; returns the number of times that card e
+; returns the number of times that card de
 ; appears in wCurDeckCards
 GetCountOfCardInCurDeck:
 	push hl
 	ld hl, wCurDeckCards
-	ld d, 0
-.loop
-	ld a, [hli]
-	or a
-	jr z, .done
-	cp e
-	jr nz, .loop
-	inc d
-	jr .loop
-.done
-	ld a, d
+	call CountCardInList
 	pop hl
 	ret
 
-; returns total count of card ID e
+; returns total count of card ID de
 ; looks it up in wFilteredCardList
 ; then uses the index to retrieve the count
 ; value from wOwnedCardsCountList
 GetOwnedCardCount:
 	push hl
+	push bc
 	ld hl, wFilteredCardList
-	ld d, -1
+	ld b, -1
 .loop
-	inc d
+	inc b
 	ld a, [hli]
-	or a
+	ld c, a
+	or [hl]
 	jr z, .not_found
+	ld a, [hli]
+	cp d
+	jr nz, .loop
+	ld a, c
 	cp e
 	jr nz, .loop
 	ld hl, wOwnedCardsCountList
-	push de
-	ld e, d
-	ld d, $00
-	add hl, de
-	pop de
+	ld c, b
+	ld b, $00
+	add hl, bc
 	ld a, [hl]
-	pop hl
-	ret
 .not_found
-	xor a
+	pop bc
 	pop hl
 	ret
 
 ; appends text "X/Y", where X is the number of included cards
 ; and Y is the total number of cards in storage of a given card ID
 ; input:
-; e = card ID
+; de = card ID
 AppendOwnedCardCountAndStorageCountNumbers:
 	push af
 	push bc
@@ -1347,43 +1398,34 @@ ConvertToNumericalDigits:
 CountNumberOfCardsOfType:
 	push de
 	push hl
-	ld hl, $0
+	ld hl, wCurDeckCards
 	ld b, a
 	ld c, 0
 .loop_cards
-	push hl
-	push bc
-	ld bc, wCurDeckCards
-	add hl, bc
-	ld a, [hl]
-	pop bc
-	pop hl
-	inc l
-	or a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
 	jr z, .done ; end of card list
 
 ; get card type and compare it with input type
 ; if input is FILTER_ENERGY, run a separate comparison
 ; if it's the same type, increase the count
-	ld e, a
 	call GetCardType
 	jr c, .done
-	push hl
-	ld l, a
+	ld d, a
 	ld a, b
 	and FILTER_ENERGY
 	cp FILTER_ENERGY
+	ld a, d
 	jr z, .check_energy
-	ld a, l
-	pop hl
 	cp b
 	jr nz, .loop_cards
 	jr .incr_count
 
 ; counts all energy cards as the same
 .check_energy
-	ld a, l
-	pop hl
 	and TYPE_ENERGY
 	cp TYPE_ENERGY
 	jr nz, .loop_cards
@@ -1435,13 +1477,7 @@ PrintFilteredCardList:
 	ld a, [hl]
 	push af
 
-; copy sCardCollection to wTempCardCollection
-	call EnableSRAM
-	ld hl, sCardCollection
-	ld de, wTempCardCollection
-	ld b, CARD_COLLECTION_SIZE - 1
-	call CopyNBytesFromHLToDE
-	call DisableSRAM
+	call CopyCardCollectionToTemp
 
 	ld a, [wIncludeCardsInDeck]
 	or a
@@ -1538,6 +1574,7 @@ PrintDeckBuildingCardList:
 	ld b, $0
 	ld hl, wFilteredCardList
 	add hl, bc
+	add hl, bc
 	ld a, [wNumVisibleCardListEntries]
 .loop_filtered_cards
 	push de
@@ -1545,9 +1582,11 @@ PrintDeckBuildingCardList:
 	jr z, .exit_loop
 	ld b, a
 	ld a, [hli]
-	or a
-	jr z, .invalid_card ; card ID of 0
 	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .invalid_card ; card ID of 0
 	call AddCardIDToVisibleList
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, 13
@@ -1582,7 +1621,7 @@ PrintDeckBuildingCardList:
 
 .exit_loop
 	ld a, [hli]
-	or a
+	or [hl]
 	jr z, .cannot_scroll
 	pop de
 ; draw down cursor because
@@ -1630,11 +1669,11 @@ Text_9a36:
 	db "<SPACE>"
 	done
 
-; writes the card ID in register e to wVisibleListCardIDs
+; writes the card ID in register de to wVisibleListCardIDs
 ; given its position in the list in register b
 ; input:
 ; b = list position (starts from bottom)
-; e = card ID
+; de = card ID
 AddCardIDToVisibleList:
 	push af
 	push bc
@@ -1643,10 +1682,13 @@ AddCardIDToVisibleList:
 	ld c, b
 	ld a, [wNumVisibleCardListEntries]
 	sub c
-	ld c, a ; wNumVisibleCardListEntries - b
+	add a
+	ld c, a ; (wNumVisibleCardListEntries - b) * 2
 	ld b, $0
 	add hl, bc
 	ld [hl], e
+	inc hl
+	ld [hl], d
 	pop hl
 	pop bc
 	pop af
@@ -1987,12 +2029,15 @@ OpenCardPageFromCardList:
 	ld c, a
 	ld b, $0
 	add hl, bc
+	add hl, bc
 	ld a, [wCardListVisibleOffset]
 	ld c, a
 	ld b, $0
 	add hl, bc
+	add hl, bc
 	ld e, [hl]
-	ld d, $0
+	inc hl
+	ld d, [hl]
 	push de
 	call LoadCardDataToBuffer1_FromCardID
 	lb de, $38, $9f
@@ -2051,13 +2096,15 @@ OpenCardPageFromCardList:
 	ld c, a
 	ld b, $0
 	add hl, bc
+	add hl, bc
 	ld a, [wCardListVisibleOffset]
 	inc a
 	ld c, a
 	ld b, $0
 	add hl, bc
-	ld a, [hl]
-	or a
+	add hl, bc
+	ld a, [hli]
+	or [hl]
 	jr z, .skip_change_card
 	ld a, [wCardListVisibleOffset]
 	inc a
@@ -2092,6 +2139,7 @@ OpenCardPageFromCardList:
 Func_9ced: ; unreferenced
 	ld hl, wVisibleListCardIDs
 	ld a, [wCardListCursorPos]
+	add a
 	ld c, a
 	ld b, $00
 	add hl, bc
@@ -2106,11 +2154,11 @@ Func_9ced: ; unreferenced
 	ld [wVBlankOAMCopyToggle], a
 	ret
 
-; adds card in register e to deck configuration
+; adds card in register de to deck configuration
 ; and updates the values shown for its count
 ; in the card selection list
 ; input:
-; e = card ID
+; de = card ID
 AddCardToDeckAndUpdateCount:
 	call TryAddCardToDeck
 	ret c ; failed to add card
@@ -2123,7 +2171,7 @@ AddCardToDeckAndUpdateCount:
 	call PrintNumberValueInCursorYPos
 	ret
 
-; tries to add card ID in register e to wCurDeckCards
+; tries to add card ID in register de to wCurDeckCards
 ; fails to add card if one of the following conditions are met:
 ; - total cards are equal to wMaxNumCardsAllowed
 ; - cards with the same name as it reached the allowed limit
@@ -2131,12 +2179,12 @@ AddCardToDeckAndUpdateCount:
 ; returns carry if fails
 ; otherwise, writes card ID to first empty slot in wCurDeckCards
 ; input:
-; e = card ID
+; de = card ID
 TryAddCardToDeck:
 	ld a, [wMaxNumCardsAllowed]
-	ld d, a
+	ld b, a
 	ld a, [wTotalCardCount]
-	cp d
+	cp b
 	jr nz, .not_equal
 	; wMaxNumCardsAllowed == wTotalCardCount
 	scf
@@ -2181,31 +2229,36 @@ TryAddCardToDeck:
 	ret
 
 ; finds first empty slot in wCurDeckCards
-; then writes the value in e to it
+; then writes the value in de to it
 .AddCardToCurDeck
 	ld hl, wCurDeckCards
 .loop
-	ld a, [hl]
-	or a
-	jr z, .empty
+	ld a, [hli]
+	or [hl]
 	inc hl
-	jr .loop
-.empty
-	ld [hl], e
-	inc hl
+	jr nz, .loop
+	dec hl
+	dec hl
+	ld a, e
+	ld [hli], a
+	ld a, d
+	ld [hli], a
 	xor a
+	ld [hli], a
 	ld [hl], a
 	ret
 
-; returns carry if card ID in e cannot be
+; returns carry if card ID in de cannot be
 ; added to the current deck configuration
 ; due to having reached the maximum number
 ; of cards allowed with that same name
-; e = card id
+; de = card id
 .CheckIfCanAddCardWithSameName
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, [wLoadedCard1Type]
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
+	jr z, .double_colorless
+	cp TYPE_ENERGY_SPECIAL
 	jr z, .double_colorless
 	; basic energy cards have no limit
 	and TYPE_ENERGY
@@ -2224,10 +2277,11 @@ TryAddCardToDeck:
 	push de
 .loop_cards
 	ld a, [hli]
-	or a
-	jr z, .exit_pop_de
 	ld e, a
-	ld d, $0
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .exit_pop_de
 	call GetCardName
 	ld a, e
 	cp c
@@ -2259,10 +2313,13 @@ TryAddCardToDeck:
 GetSelectedVisibleCardID:
 	ld hl, wVisibleListCardIDs
 	ld a, [wCardListCursorPos]
+	add a
 	ld e, a
 	ld d, $00
 	add hl, de
 	ld e, [hl]
+	inc hl
+	ld d, [hl]
 	ret
 
 ; appends the digits of value in register a to wDefaultText
@@ -2287,11 +2344,11 @@ PrintNumberValueInCursorYPos:
 	call ProcessText
 	ret
 
-; removes card in register e from deck configuration
+; removes card in register de from deck configuration
 ; and updates the values shown for its count
 ; in the card selection list
 ; input:
-; e = card ID
+; de = card ID
 RemoveCardFromDeckAndUpdateCount:
 	call RemoveCardFromDeck
 	ret nc
@@ -2304,7 +2361,7 @@ RemoveCardFromDeckAndUpdateCount:
 	call PrintNumberValueInCursorYPos
 	ret
 
-; removes card ID in e from wCurDeckCards
+; removes card ID in de from wCurDeckCards
 RemoveCardFromDeck:
 	push de
 	call GetCountOfCardInCurDeck
@@ -2325,32 +2382,34 @@ RemoveCardFromDeck:
 	scf
 	ret
 
-; remove first card instance of card ID in e
+; remove first card instance of card ID in de
 ; and shift all elements up by one
 .RemoveCard
 	ld hl, wCurDeckCards
-	ld d, 0 ; unnecessary
 .loop_1
-	inc d ; unnecessary
 	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	cp d
+	jr nz, .loop_1
+	ld a, c
 	cp e
 	jr nz, .loop_1
 	ld c, l
 	ld b, h
 	dec bc
+	dec bc
 
 .loop_2
-	inc d ; unnecessary
 	ld a, [hli]
-	or a
-	jr z, .done
 	ld [bc], a
 	inc bc
-	jr .loop_2
-
-.done
-	xor a
+	ld e, a
+	ld a, [hli]
 	ld [bc], a
+	inc bc
+	or e
+	jr nz, .loop_2
 	ret
 
 UpdateConfirmationCardScreen:
@@ -2677,63 +2736,59 @@ PrintCurDeckNumberAndName:
 
 ; sorts wCurDeckCards by ID
 SortCurDeckCardsByID:
-; wOpponentDeck is used to temporarily store deck's cards
-; so that it can be later sorted by ID
-	ld hl, wCurDeckCards
-	ld de, wOpponentDeck
-	ld bc, wDuelTempList
-	ld a, -1
-	ld [bc], a
-.loop_copy
-	inc a ; incr deck index
-	push af
-	ld a, [hli]
-	ld [de], a
-	inc de
-	or a
-	jr z, .sort_cards
-	pop af
-	ld [bc], a ; store deck index
-	inc bc
-	jr .loop_copy
-
-.sort_cards
-	pop af
-	ld a, $ff ; terminator byte for wDuelTempList
-	ld [bc], a
-
-; force Opp Turn so that SortCardsInDuelTempListByID can be used
-	ldh a, [hWhoseTurn]
-	push af
-	ld a, OPPONENT_TURN
-	ldh [hWhoseTurn], a
-	call SortCardsInDuelTempListByID
-	pop af
-	ldh [hWhoseTurn], a
-
-; given the ordered cards in wOpponentDeck,
-; each entry in it corresponds to its deck index
-; (first ordered card is deck index 0, second is deck index 1, etc)
-; place these in this order in wCurDeckCards
-	ld hl, wCurDeckCards
-	ld de, wDuelTempList
-.loop_order_by_deck_index
-	ld a, [de]
-	cp $ff
-	jr z, .done
-	ld c, a
-	ld b, $0
-	push hl
-	ld hl, wOpponentDeck
-	add hl, bc
-	ld a, [hl]
-	pop hl
+; wTempCardCollection counts how many there are of each card
+	ld hl, wTempCardCollection
+	ld bc, CARD_COLLECTION_SIZE
+.loop_clear
+	xor a
 	ld [hli], a
-	inc de
-	jr .loop_order_by_deck_index
+	dec bc
+	ld a, b
+	or c
+	jr nz, .loop_clear
+
+	ld hl, wCurDeckCards
+.loop_count
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .counted
+	push hl
+	ld hl, wTempCardCollection
+	add hl, de
+	inc [hl]
+	pop hl
+	jr .loop_count
+.counted
+
+; go through all the cards in the right order
+	ld hl, wCurDeckCards
+	ld de, 0
+.loop_order
+	call GetNextCardIDInOrder
+	jr c, .done
+	push hl
+	ld hl, wTempCardCollection
+	add hl, de
+	ld b, [hl]
+	pop hl
+	inc b
+	jr .next_copy
+.loop_copies
+	ld a, e
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+.next_copy
+	dec b
+	jr nz, .loop_copies
+	jr .loop_order
 
 .done
 	xor a
+	ld [hli], a
 	ld [hl], a
 	ret
 
@@ -2742,25 +2797,41 @@ SortCurDeckCardsByID:
 ; it finds (assuming wCurDeckCards is sorted by ID)
 ; also counts the total number of the different cards
 CreateCurDeckUniqueCardList:
-	ld b, 0
-	ld c, $0
+	ld bc, 0 ; last card added
 	ld hl, wCurDeckCards
 	ld de, wUniqueDeckCardList
+	xor a
+	ld [wNumUniqueCards], a
 .loop
 	ld a, [hli]
 	cp c
-	jr z, .loop
+	jr nz, .new_card
+	ld a, [hl]
+	cp b
+	jr nz, .new_card
+	inc hl
+	or c
+	jr nz, .loop ; end of an empty list?
+	ld [de], a
+	inc de
+	ld [de], a
+	ret
+.new_card
+	dec hl
+	ld a, [hli]
 	ld c, a
 	ld [de], a
 	inc de
-	or a
-	jr z, .done
-	inc b
-	jr .loop
-.done
-	ld a, b
+	ld a, [hli]
+	ld b, a
+	ld [de], a
+	inc de
+	or c
+	ret z
+	ld a, [wNumUniqueCards]
+	inc a
 	ld [wNumUniqueCards], a
-	ret
+	jr .loop
 
 ; prints the list of cards visible in the window
 ; of the confirmation screen
@@ -2790,7 +2861,8 @@ PrintConfirmationCardList:
 	ld a, [wCardListVisibleOffset]
 	ld c, a
 	ld b, $0
-	ld hl, wOwnedCardsCountList
+	ld hl, wUniqueDeckCardList
+	add hl, bc
 	add hl, bc
 	ld a, [wNumVisibleCardListEntries]
 .loop_cards
@@ -2799,9 +2871,11 @@ PrintConfirmationCardList:
 	jr z, .exit_loop
 	ld b, a
 	ld a, [hli]
-	or a
-	jr z, .no_more_cards
 	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .no_more_cards
 	call AddCardIDToVisibleList
 	call LoadCardDataToBuffer1_FromCardID
 	; places in wDefaultText the card's name and level
@@ -2831,7 +2905,7 @@ PrintConfirmationCardList:
 
 .exit_loop
 	ld a, [hli]
-	or a
+	or [hl]
 	jr z, .no_more_cards
 	pop de
 	xor a ; FALSE
@@ -2984,9 +3058,10 @@ GetCardTypeIconPalette:
 
 ; inits WRAM vars to start creating deck configuration to send
 PrepareToBuildDeckConfigurationToSend:
+	xor a
 	ld hl, wCurDeckCards
-	ld a, wCurDeckCardsEnd - wCurDeckCards
-	call ClearMemory_Bank2
+	ld [hli], a
+	ld [hl], a
 	ld a, $ff
 	ld [wCurDeck], a
 	ld hl, .text
@@ -3053,8 +3128,9 @@ HandleSendDeckConfigurationMenu:
 	dw .CancelSendDeckConfiguration ; Cancel
 
 .SendDeckConfiguration
-	ld a, [wCurDeckCards]
-	or a
+	ld hl, wCurDeckCards
+	ld a, [hli]
+	or [hl]
 	jr z, .CancelSendDeckConfiguration
 	xor a
 	ld [wCardListVisibleOffset], a
@@ -3265,13 +3341,7 @@ PrintFilteredCardSelectionList:
 ; a = DECK_* flags for which decks to include in the collection
 CreateCardCollectionListWithDeckCards:
 	ld [hffb5], a
-; copies sCardCollection to wTempCardCollection
-	ld hl, sCardCollection
-	ld de, wTempCardCollection
-	ld b, CARD_COLLECTION_SIZE - 1
-	call EnableSRAM
-	call CopyNBytesFromHLToDE
-	call DisableSRAM
+	call CopyCardCollectionToTemp
 
 ; deck_1
 	ld a, [hffb5] ; should be ldh
@@ -3303,25 +3373,31 @@ CreateCardCollectionListWithDeckCards:
 ; and for each card ID, increments its corresponding
 ; entry in wTempCardCollection
 IncrementDeckCardsInTempCollection:
-	call EnableSRAM
-	ld bc, wTempCardCollection
-	ld h, DECK_SIZE
+	ld hl, wTempSavedDeckCards
+	call CopyDeckFromSRAM
+	ld hl, wTempSavedDeckCards
 .loop
-	ld a, [de]
-	inc de
-	or a
-	jr z, .done
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	ret z
 	push hl
-	ld h, $0
-	ld l, a
-	add hl, bc
+	ld hl, wTempCardCollection
+	add hl, de
 	inc [hl]
 	pop hl
-	dec h
-	jr nz, .loop
-.done
-	call DisableSRAM
-	ret
+	jr .loop
+
+; copies sCardCollection to wTempCardCollection
+CopyCardCollectionToTemp:
+	ld hl, sCardCollection
+	ld de, wTempCardCollection
+	ld bc, CARD_COLLECTION_SIZE
+	call EnableSRAM
+	call CopyDataHLtoDE
+	jp DisableSRAM
 
 ; prints the name, level and storage count of the cards
 ; that are visible in the list window
@@ -3353,6 +3429,7 @@ PrintCardSelectionList:
 	ld b, $0
 	ld hl, wFilteredCardList
 	add hl, bc
+	add hl, bc
 	ld a, [wNumVisibleCardListEntries]
 .loop_filtered_cards
 	push de
@@ -3360,9 +3437,11 @@ PrintCardSelectionList:
 	jr z, .exit_loop
 	ld b, a
 	ld a, [hli]
-	or a
-	jr z, .invalid_card ; card ID of 0
 	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .invalid_card ; card ID of 0
 	call AddCardIDToVisibleList
 	call LoadCardDataToBuffer1_FromCardID
 	; places in wDefaultText the card's name and level
@@ -3399,7 +3478,7 @@ PrintCardSelectionList:
 
 .exit_loop
 	ld a, [hli]
-	or a
+	or [hl]
 	jr z, .cannot_scroll
 	pop de
 ; draw down cursor because
@@ -3423,7 +3502,7 @@ PrintCardSelectionList:
 	pop bc
 	ret
 
-; appends the card count given in register e
+; appends the count of the card ID given in register de
 ; to the list in hl, in numerical form
 ; (i.e. its numeric symbol representation)
 AppendOwnedCardCountNumber:
@@ -3484,21 +3563,17 @@ PrintTotalNumberOfCardsInCollection:
 	call CreateCardCollectionListWithDeckCards
 
 ; count all the cards in collection
-	ld de, wTempCardCollection + 1
-	ld b, 0
+	ld de, wTempCardCollection
 	ld hl, 0
 .loop_all_cards
 	ld a, [de]
 	inc de
 	and $7f
-	push bc
 	ld b, $00
 	ld c, a
 	add hl, bc
-	pop bc
-	inc b
-	ld a, NUM_CARDS
-	cp b
+	ld a, d
+	cp HIGH(wTempCardCollection + CARD_COLLECTION_SIZE)
 	jr nz, .loop_all_cards
 
 ; hl = total number of cards in collection

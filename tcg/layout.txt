@@ -30,7 +30,9 @@ common
 banked
 	Entry, Kernel image, EnterTCG, TCGModes, TCGMode_
 	SetupPalettes, InitialPalette, SetupVRAM, FillTileMap, CopyDMAFunction, DMA
-	home/substatus@
+	home/substatus@, home/card_collection@
+	UpdateTempDuelistCardIDsAndClearTwoTurnDuelVars, LoadAttackingPokemonAndAttackNamesToTxRam2
+	SearchCardInDeckAndAddToHand, CreateArenaOrBenchEnergyCardList
 	ApplyAttachedDefender, ApplyAttachedPlusPower
 	ApplyDamageModifiers_DamageToSelf, ApplyDamageModifiers_DamageToTarget
 	ApplyTransparencyIfApplicable, CheckSelfConfusionDamage
@@ -43,7 +45,7 @@ banked
 	SendAttackDataToLinkOpponent
 	UseAttackOrPokemonPower, UsePokemonPower
 	EvolvePokemonCardIfPossible, SwapArenaWithBenchPokemon
-	UpdateArenaCardIDsAndClearTwoTurnDuelVars, PutHandPokemonCardInPlayArea
+	PutHandPokemonCardInPlayArea
 	CheckIfCanEvolveInto, CheckIfCanEvolveInto_BasicToStage2
 	SortCardsInListByID, SortCardsInDuelTempListByID, LoadOpponentDeck
 	HandleDuelMenuInput, DuelMenuCursorCoords
@@ -67,6 +69,14 @@ code Duel 2
 	core@
 	home/
 
+code Duel 3
+	home/substatus@, data/decks@
+
+code Duel 4
+	gr_helpers@, ai/damage_calculation@, AIDecide_ProfessorOak
+	Duel Animations, Animation Commands
+	animations/, data/animations/attack_animations@, data/animations/duel_animations@
+
 code AI 1
 	AI Logic 1
 	data/deck_ai_pointers@
@@ -85,10 +95,20 @@ code Effects 1
 
 code Effects 2
 	Effect Functions 2
-	Peek_OncePerTurnCheck .. HealPlayAreaCardHP
+	StoneBarrage_AIEffect .. HealPlayAreaCardHP
+	KickAway_CheckBench .. MaxRevive_DiscardAndPlaceInBenchEffect
+
+code Effects 3
+	Effect Functions 3
+	effect_functions_gr1@, effect_functions_mm@
+	ImposterOaksRevenge_CheckHand .. FlameInferno_DiscardAndDamageBoostEffect
+
+code Effects 4
+	Effect Functions 4
+	effect_functions_gr2@
 
 code Collection
-	Collection
+	Collection, home/card_collection@
 	# with input_name because it passes pointers to it
 	InputCurDeckName
 	modes@, starter_deck@, promotional_card@, input_name@, auto_deck_machines@
@@ -112,51 +132,54 @@ code Menus
 	CaseHalfWidthLetter
 
 code Graphics
-	Color, Animation Commands, Duel Animations, Load Gfx, Gfx Tables
-	gfx/, animations/
-	data/animations/attack_animations@, data/animations/duel_animations@
+	Color, Load Gfx, Gfx Tables
+	gfx/
 	data/sprite_animation_pointers@, data/palette_pointers@
 	DrawSpriteAnimationFrame, GetAnimationFramePointer
 
 code Tables
 	Entry, Kernel image, EnterTCG, TCGModes, TCGMode_
 	SetupPalettes, InitialPalette, SetupVRAM, FillTileMap, CopyDMAFunction, DMA
-	Effect Commands, Duel Configurations, Decks
-	effect_commands@, duel_configuration@, data/duel_configurations@
-	menus/duel_init@, menus/init_menu@, menus/labels@, data/decks@
+	Effect Commands, Duel Configurations
+	effect_commands@, effect_commands_gr@, duel_configuration@
+	data/duel_configurations@, menus/duel_init@, menus/init_menu@, menus/labels@
 	# with labels because it passes pointers to it
 	menus/config@
 
 # only ever read by code that maps the bank they are in
 anywhere
-	effect_commands@, data/decks@
-	Gfx 1, Gfx 2, Audio 3
+	effect_commands@, effect_commands_gr@, data/decks@
+	Gfx 1, Gfx 2, Audio 3, Audio 4
 
-# the functions in these lists are called with "Effect Functions" mapped, or
-# "Effect Functions 2" if bit 15 of the pointer is set (CheckMatchingCommand)
-pointers effect_commands@ -> Effect Functions, Effect Functions 2
+# the functions in these lists are called with the first of these mapped, or
+# another if bits 14 and 15 of the pointer say so (CheckMatchingCommand)
+pointers effect_commands@ -> Effect Functions, Effect Functions 2, Effect Functions 3, Effect Functions 4
+pointers effect_commands_gr@ -> Effect Functions, Effect Functions 2, Effect Functions 3, Effect Functions 4
 
 # read through the kernel by code that works out the bank from the address,
 # so these have to stay in order in consecutive banks
 
 block text
 	Text 1, Text 2, Text 3, Text 4, Text 5, Text 6, Text 7, Text 8, Text 9
-	Text 10, Text 11, Text 12, Text 13
+	Text 10
 
 block fonts and duel graphics
 	Gfx 1, Gfx 2
 
 block card art
 	Card Gfx 1, Card Gfx 2, Card Gfx 3, Card Gfx 4, Card Gfx 5, Card Gfx 6
-	Card Gfx 7, Card Gfx 8, Card Gfx 9, Card Gfx 10, Card Gfx 11
+	Card Gfx 7, Card Gfx 8, Card Gfx 9, Card Gfx 10
+	# the second game's, with three palettes each
+	Card Gfx 11, Card Gfx 12, Card Gfx 13, Card Gfx 14, Card Gfx 15, Card Gfx 16
+	Card Gfx 17, Card Gfx 18, Card Gfx 19, Card Gfx 20
 
 block audio
-	Audio 1, Audio 2, Audio 3
+	Audio 1, Audio 2, Audio 3, Audio 4
 
 # read through the kernel with an explicit bank: these can go anywhere
 free
-	gfx@, data/cards@, Cards
-	data/animations/anims, data/palettes1@, data/palettes2@
-	Gfx , Anims , Palettes1, Palettes2
+	gfx@, data/cards@, Cards, data/cards_gr@, data/card_order@, Cards 2, Card Order
+	data/animations/anims, data/palettes1@, data/palettes2@, data/palettes_gr@
+	Gfx , Anims , Palettes1, Palettes2, Palettes GR
 
 far DeckBuildingParams -> DeckConfigurationMenu_TransitionTable

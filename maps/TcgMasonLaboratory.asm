@@ -133,6 +133,8 @@ TcgMasonScript:
 	special CardBooster
 	setval TCG_BOOSTER_COLOSSEUM_TRAINER
 	special CardBooster
+	setval TCG_BOOSTER_PREMIER_PACK
+	special CardBooster
 	sjump .Advice
 
 .Packs2:
@@ -143,6 +145,8 @@ TcgMasonScript:
 	special CardBooster
 	setval TCG_BOOSTER_EVOLUTION_TRAINER
 	special CardBooster
+	setval TCG_BOOSTER_LEGENDS_PACK
+	special CardBooster
 	sjump .Advice
 
 .Packs3:
@@ -152,6 +156,8 @@ TcgMasonScript:
 	setval TCG_BOOSTER_MYSTERY_NEUTRAL
 	special CardBooster
 	setval TCG_BOOSTER_LABORATORY_TRAINER
+	special CardBooster
+	setval TCG_BOOSTER_FLIGHT_PACK
 	special CardBooster
 	sjump .Advice
 

@@ -58,7 +58,7 @@ HandleAIEnergyTrans:
 	add b
 	call GetTurnDuelistVariable
 	ldh [hTempCardIndex_ff9f], a
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp VENUSAUR_LV67
 	jr z, .use_pkmn_power
@@ -100,7 +100,7 @@ HandleAIEnergyTrans:
 
 	ld a, e
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp GRASS_ENERGY
@@ -147,7 +147,7 @@ HandleAIEnergyTrans:
 .CheckEnoughGrassEnergyCardsForAttack
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp EXEGGUTOR
 	jr z, .is_exeggutor
@@ -216,7 +216,7 @@ HandleAIEnergyTrans:
 ; is in bench
 	ld a, e
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp GRASS_ENERGY
@@ -301,7 +301,7 @@ AIEnergyTransTransferEnergyToBench:
 	call GetTurnDuelistVariable
 	ldh [hTempCardIndex_ff9f], a
 	ld [wAIVenusaurLv67DeckIndex], a
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp VENUSAUR_LV67
 	jr z, .use_pkmn_power
@@ -349,7 +349,7 @@ AIEnergyTransTransferEnergyToBench:
 
 	ld a, e
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp GRASS_ENERGY
@@ -456,7 +456,7 @@ HandleAIPkmnPowers:
 ; TryExecuteEffectCommandFunction was successful,
 ; so check what Pkmn Power this is through card's ID.
 	pop af
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	push bc
 
@@ -973,7 +973,7 @@ HandleAICowardice:
 	add c
 	call GetTurnDuelistVariable
 	ld [wce08], a
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	push bc
 	sub TENTACOOL
@@ -1059,7 +1059,7 @@ HandleAIDamageSwap:
 ; only take damage off certain cards in Arena
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp ALAKAZAM
 	jr z, .ok
@@ -1155,7 +1155,7 @@ HandleAIDamageSwap:
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp CHANSEY

@@ -58,29 +58,38 @@ ReadAutoDeckConfiguration:
 	push hl
 	push bc
 	push de
-	push de
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-	pop hl
-	ld bc, DECK_NAME_SIZE
-	add hl, bc
+	ld hl, wTempSavedDeckCards
 .loop_create_deck
 	ld a, [de]
 	inc de
 	ld b, a ; card count
 	or a
 	jr z, .done_create_deck
+.loop_card_count
 	ld a, [de]
 	inc de
-	ld c, a ; card ID
-.loop_card_count
-	ld [hl], c
-	inc hl
+	ld [hli], a
+	ld a, [de]
+	dec de
+	ld [hli], a
 	dec b
 	jr nz, .loop_card_count
+	inc de
+	inc de
 	jr .loop_create_deck
 .done_create_deck
+	pop de
+	push de
+	ld hl, DECK_NAME_SIZE
+	add hl, de
+	ld d, h
+	ld e, l
+	ld hl, wTempSavedDeckCards
+	call CopyDeckToSRAM
+	call EnableSRAM
 	pop de
 	pop bc
 	pop hl

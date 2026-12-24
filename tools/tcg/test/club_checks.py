@@ -105,7 +105,12 @@ class Clubs(Player):
         self.decks = {v: k[4:-5] for k, v in self.numbers.items() if re.fullmatch(r'TCG_\w+_DECK', k)
                       and k not in ('TCG_PLAYERS_OWN_DECK', 'TCG_LOAN_DECK')}
         self.modes = {v: k[9:] for k, v in self.numbers.items() if k.startswith('TCG_MODE_')}
-        self.cards_by_number = {v: k[9:] for k, v in self.numbers.items() if k.startswith('TCG_CARD_')}
+        text = (ROOT / 'constants/tcg_constants.asm').read_text()
+        self.cards_by_number = {int(number) + (0x100 if new else 0): name for new, name, number
+                                in re.findall(r'^TCG_(NEW_)?CARD_(\w+)\s+EQU (\d+)', text, re.M)}
+        # the card that a deck gives, once
+        text = (ROOT / 'data/tcg/rewards.asm').read_text()
+        self.promos = {deck: '+' + card for card, deck in re.findall(r'TCG_NEW_CARD_(\w+) ; (\w+)_DECK', text)}
         self.win = True
         self.asked = []
         self.ret = next(a for a in range(0x150, 0x4000) if self.mem[a] == 0xC9)
@@ -120,8 +125,8 @@ class Clubs(Player):
         mode = self.modes[read('wTCGMode')]
         if mode == 'DUEL':
             self.asked.append(self.decks[read('wTCGOpponentDeckID')])
-        elif mode == 'CARDS':
-            card = read('wTCGRewards')
+        elif mode in ('CARDS', 'NEW_CARDS'):
+            card = read('wTCGRewards') + (0x100 if mode == 'NEW_CARDS' else 0)
             self.asked.append('+' + self.cards_by_number[card])
             self.mem[7, 0xB800 + card] = self.mem[7, 0xB800 + card] % 0x80 + 1
         else:
@@ -308,6 +313,12 @@ def enter(c, constant):
     return Room(constant)
 
 
+def won(c, got, deck, first=True):
+    """Whether that was a win against a deck, with its packs and, the first time, its card."""
+    card = [c.promos[deck]] if first and deck in c.promos else []
+    return got[0] == deck and len(got) == 2 + len(card) and got[1].startswith('BOOSTERS') and got[2:] == card
+
+
 def club(c, name):
     members, master = CLUBS[name][:3], CLUBS[name][3]
     constant = f'TCG_{name}_CLUB'
@@ -321,7 +332,7 @@ def club(c, name):
     c.win = True
     for number, (script, deck) in enumerate(zip(scripts[:3], members)):
         got = c.talk(room, script)
-        c.check(len(got) == 2 and got[0] == deck and got[1].startswith('BOOSTERS'), f'{name}: beat {script[3:-6]}: {got}')
+        c.check(won(c, got, deck), f'{name}: beat {script[3:-6]}: {got}')
         if number < 2:
             c.check(c.talk(room, scripts[3]) == [], f'{name}: the Master after {number + 1} wins')
     c.win = False
@@ -329,7 +340,7 @@ def club(c, name):
     c.win = True
     for times in ('', ' again'):
         got = c.talk(room, scripts[3])
-        c.check(len(got) == 2 and got[0] == master and got[1].startswith('BOOSTERS'),
+        c.check(won(c, got, master, not times),
                 f'{name}: beat the Master{times}: {got}')
     got = c.talk(room, scripts[1])
     c.check(len(got) == 2, f'{name}: a member again: {got}')
@@ -433,7 +444,7 @@ def rest(c, args):
     # Dr. Mason's packs for medals; Aaron; the machines
     room = enter(c, 'TCG_MASON_LABORATORY')
     got = [c.talk(room, 'TcgMasonScript') for _ in range(3)]
-    c.check([len(g) for g in got] == [2, 2, 0], f'Dr. Mason: packs for 5 medals {got}')
+    c.check([len(g) for g in got] == [3, 3, 0], f'Dr. Mason: packs for 5 medals {got}')
     got = c.talk(room, 'TcgTech1Script')
     c.check(got in ([], ['BOOSTERS 28']), f'an assistant with Energy cards {got}')
     room = enter(c, 'TCG_DECK_MACHINE_ROOM')
@@ -496,7 +507,7 @@ def rest(c, args):
             wins.append(got)
             if len(wins) == 1:
                 picture('imakuni')
-    c.check([w[-1] for w in wins] == ['+IMAKUNI', 'BOOSTERS 6 13', '+IMAKUNI', 'BOOSTERS 6 13', 'BOOSTERS 6 13', '+IMAKUNI'],
+    c.check([w[-1] for w in wins] == ['+IMAKUNI', '+COMPUTER_ERROR', '+IMAKUNI', 'BOOSTERS 6 13 35', 'BOOSTERS 6 13 35', '+IMAKUNI'],
             f'Imakuni? in {visits} visits: {wins}')
 
     cups_and_dome(c, args, picture, masters, person, ronald)
@@ -607,7 +618,7 @@ def cups_and_dome(c, args, picture, masters, person, ronald):
     c.check(c.use(room, 5, 5) == [], 'the Legendary Cards: only once')
     c.check(c.use(room, 5, 1) == ['DECK_MACHINE 9'], 'the legendary machine is on')
     room, got = challenge([True] * 4)
-    c.check(got[:4] == grand[:4] and len(got) == 5 and got[4].startswith('BOOSTERS'), f'the Dome again: {got}')
+    c.check(got[:4] == grand[:4] and won(c, got[3:], 'LEGENDARY_DRAGONITE'), f'the Dome again: {got}')
 
     prizes = []
     for _ in range(4):
@@ -619,7 +630,7 @@ def cups_and_dome(c, args, picture, masters, person, ronald):
     while seen is None and visits < 100:
         visits += 1
         seen = ronald('ROCK')
-    c.check(seen == ['INVINCIBLE_RONALD', 'BOOSTERS 19 24'], f'Ronald again after {visits} visits: {seen}')
+    c.check(won(c, seen, 'INVINCIBLE_RONALD'), f'Ronald again after {visits} visits: {seen}')
 
 
 if __name__ == '__main__':

@@ -19,7 +19,8 @@ from crimson import Crimson
 
 class Playthrough(Clubs):
     def __init__(self, save=None, tries=2):
-        self.tries, self.lost, self.given = tries, {}, []
+        # the practice duel has to be played as Dr. Mason says, which the computer can't. practice.py does that
+        self.tries, self.lost, self.given = tries, {'SAMS_PRACTICE': tries}, []
         self.asked = []
         self.played, self.wins, self.packs = 0, 0, 0
         self.start = time.time()
@@ -33,6 +34,8 @@ class Playthrough(Clubs):
 
     def computer_plays(self):
         self.mem[self.tcg_sym['wPlayerDuelistType'][1]] = 0x80
+        # or a sudden death match would be the practice duel, with decks that are never shuffled
+        self.mem[self.tcg_sym['wDuelType'][1]] = self.mem[self.tcg_sym['wOpponentDuelistType'][1]]
 
     def on_enter(self):
         read = lambda name, i=0: self.mem[self.tcg_sym[name][1] + i]
@@ -81,13 +84,13 @@ class Playthrough(Clubs):
         raise RuntimeError(f'{deck} is not to be beaten: {self.asked}')
 
     def say(self, text):
-        print('%5d s  %3d duels, %3d packs, %3d of 228 cards: %s' % (
+        print('%5d s  %3d duels, %3d packs, %3d of 448 cards: %s' % (
             time.time() - self.start, self.played, self.packs, self.owned, text), flush=True)
 
     def save_and_load(self):
         """Save, and go on from the save file in a new machine."""
         enter(self, 'TCG_ROCK_CLUB_ENTRANCE')  # nobody near, for to_overworld presses A
-        before = self.block(7, 0xB800, 0xBBFF)
+        before = self.block(7, 0xB800, 0xBCFF)
         self.save()
         self.tick(60)
         sram = self.sram
@@ -95,7 +98,7 @@ class Playthrough(Clubs):
         for name in ('lost', 'given', 'played', 'wins', 'packs', 'start', 'failures'):
             setattr(again, name, getattr(self, name))
         self.close()
-        again.check(again.block(7, 0xB800, 0xBBFF) == before, 'saved and loaded: the cards are the same')
+        again.check(again.block(7, 0xB800, 0xBCFF) == before, 'saved and loaded: the cards are the same')
         return again
 
 

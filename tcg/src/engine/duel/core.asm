@@ -214,6 +214,14 @@ HandleTurn:
 	call SetAllPlayAreaPokemonCanEvolve
 .skip_let_evolve
 	call InitVariablesToBeginTurn
+	call CheckIfCannotDrawDueToPerplex
+	jr nc, .can_draw
+	call DrawWideTextBox_WaitForInput
+	ld a, [wDuelistType]
+	cp DUELIST_TYPE_PLAYER
+	jr nz, DuelMainInterface
+	jr .save_duel
+.can_draw
 	call DisplayDrawOneCardScreen
 	call DrawCardFromDeck
 	jr nc, .deck_not_empty
@@ -238,6 +246,7 @@ HandleTurn:
 ; player's turn
 .player_turn
 	call DisplayPlayerDrawCardScreen
+.save_duel
 	call SaveDuelStateToSRAM
 ;	fallthrough
 
@@ -252,6 +261,9 @@ RestartPracticeDuelTurn:
 ; the bottom text box changes depending on whether the turn belongs to the player (show the duel menu),
 ; an AI opponent (print "Waiting..." and a reduced menu) or a link opponent (print "<Duelist> is thinking").
 DuelMainInterface:
+	ld a, [wTurnEndedDueToComputerError]
+	or a
+	jp nz, DuelMenu_Done
 	call DrawDuelMainScene
 	ld a, [wDuelistType]
 	cp DUELIST_TYPE_PLAYER
@@ -353,6 +365,40 @@ DuelMenuShortcut_PlayerDiscardPile:
 	call OpenTurnHolderDiscardPileScreen
 	jp c, PrintDuelMenuAndHandleInput
 	jp DuelMainInterface
+
+; draw the screens with the Prizes, when they are face up
+OpenNonTurnHolderPrizeCardsScreen:
+	call SwapTurn
+	call OpenTurnHolderPrizeCardsScreen
+	jp SwapTurn
+
+OpenTurnHolderPrizeCardsScreen:
+	ld a, DUELVARS_PRIZES
+	call GetTurnDuelistVariable
+	ld c, a
+	ld l, DUELVARS_PRIZE_CARDS
+	ld de, wDuelTempList
+.loop_cards
+	ld b, [hl]
+	inc hl
+	rr c
+	jr nc, .next_card
+	ld a, b
+	ld [de], a
+	inc de
+.next_card
+	ld a, c
+	or a
+	jr nz, .loop_cards
+	ld a, $ff
+	ld [de], a
+	call InitAndDrawCardListScreenLayout
+	ldtx hl, ChooseTheCardYouWishToExamineText
+	ldtx de, DuelistPrizeCardsText
+	call SetCardListHeaderAndInfoText
+	ld a, PAD_START + PAD_A
+	ld [wNoItemSelectionMenuKeys], a
+	jp DisplayCardList
 
 ; draw the non-turn holder's play area screen
 OpenNonTurnHolderPlayAreaScreen:
@@ -486,7 +532,7 @@ DuelMenu_Retreat:
 	jr c, .unable_to_retreat
 	call DisplayRetreatScreen
 	jr c, .done
-	call DiscardRetreatCostCards
+	call DiscardRetreatCostCards_Preview
 	ldtx hl, SelectPkmnOnBenchToSwitchWithActiveText
 	call DrawWideTextBox_WaitForInput
 	call OpenPlayAreaScreenForSelection
@@ -541,13 +587,13 @@ OpenPlayerHandScreen:
 	bit TYPE_TRAINER_F, c
 	jr nz, .trainer_card
 	bit TYPE_ENERGY_F, c
-	jr nz, PlayEnergyCard
+	jp nz, PlayEnergyCard
 	call PlayPokemonCard
-	jr c, ReloadCardListScreen ; jump if card not played
+	jp c, ReloadCardListScreen ; jump if card not played
 	jp DuelMainInterface
 .trainer_card
 	call PlayTrainerCard
-	jr c, ReloadCardListScreen ; jump if card not played
+	jp c, ReloadCardListScreen ; jump if card not played
 	jp DuelMainInterface
 
 ; play the energy card with deck index at hTempCardIndex_ff98
@@ -580,6 +626,7 @@ PlayEnergyCard:
 	ld a, OPPACTION_PLAY_ENERGY
 	call SetOppAction_SerialSendDuelData
 	call PrintAttachedEnergyToPokemon
+	call UseAttachedEnergyCardEffect
 	jp DuelMainInterface
 
 .rain_dance_active
@@ -606,6 +653,22 @@ ReloadCardListScreen:
 	; skip doing the things that have already been done when initially opened
 	call DrawCardListScreenLayout
 	jp OpenPlayerHandScreen.handle_input
+
+; use the effect of an Energy card that does something when it's attached
+UseAttachedEnergyCardEffect:
+	ldh a, [hTempCardIndex_ff98]
+	ldh [hTempCardIndex_ff9f], a
+	call LoadNonPokemonCardEffectCommands
+	ld hl, wLoadedAttackEffectCommands
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, EFFECTCMDTYPE_PKMN_POWER_TRIGGER
+	call CheckMatchingCommand
+	ret c
+	call ResetAttackAnimationIsPlaying
+	ld a, EFFECTCMDTYPE_PKMN_POWER_TRIGGER
+	jp TryExecuteEffectCommandFunction
 
 ; place a basic Pokemon card on the arena or bench, or place an stage 1 or 2
 ; Pokemon card over a Pokemon card already in play to evolve it.
@@ -750,8 +813,6 @@ OpenVariousPlayAreaScreens_FromSelectPresses:
 CheckAbleToRetreat:
 	call CheckUnableToRetreatDueToEffect
 	ret c
-	call CheckIfActiveCardParalyzedOrAsleep
-	ret c
 	call HasAlivePokemonInBench
 	jr c, .unable_to_retreat
 	ld a, DUELVARS_ARENA_CARD
@@ -815,13 +876,13 @@ DisplayRetreatScreen:
 	ld a, LOW(hTempRetreatCostCards)
 	ld [wTempRetreatCostCardsPos], a
 	xor a ; PLAY_AREA_ARENA
-	call DisplayEnergyDiscardScreen
+	call DisplayEnergyDiscardMenu
 	ld a, [wEnergyCardsRequiredToRetreat]
-	ld [wEnergyDiscardMenuDenominator], a
+	ld [wAttachedEnergyMenuDenominator], a
 .select_energies_loop
 	ld a, [wNumRetreatEnergiesSelected]
-	ld [wEnergyDiscardMenuNumerator], a
-	call HandleEnergyDiscardMenuInput
+	ld [wAttachedEnergyMenuNumerator], a
+	call HandleAttachedEnergyMenuInput
 	ret c
 	ldh a, [hTempCardIndex_ff98]
 	call LoadCardDataToBuffer2_FromDeckIndex
@@ -848,7 +909,7 @@ DisplayRetreatScreen:
 	; not enough energies selected yet
 	ldh a, [hTempCardIndex_ff98]
 	call RemoveCardFromDuelTempList
-	call DisplayEnergyDiscardMenu
+	call UpdateAttachedEnergyMenu
 	jr .select_energies_loop
 .enough
 	; terminate hTempRetreatCostCards array with $ff
@@ -863,7 +924,16 @@ DisplayRetreatScreen:
 ; in order to retreat a Pokemon card or use an attack like Ember. includes the
 ; card's information and a menu to select the attached energy cards to discard.
 ; input: a = PLAY_AREA_* of the Pokemon trying to discard energies from.
-DisplayEnergyDiscardScreen:
+DisplayEnergyDiscardMenu:
+	ldtx de, ChooseEnergyCardToDiscardText
+;	fallthrough
+
+; the same with the text at de
+DisplayAttachedEnergyMenu:
+	ld hl, wAttachedEnergyMenuTextID
+	ld [hl], e
+	inc hl
+	ld [hl], d
 	ld [wEnergyDiscardPlayAreaLocation], a
 	call EmptyScreen
 	call LoadDuelCardSymbolTiles
@@ -874,19 +944,22 @@ DisplayEnergyDiscardScreen:
 	ld [hl], 0 ; wCurPlayAreaY
 	call PrintPlayAreaCardInformation
 	xor a
-	ld [wEnergyDiscardMenuNumerator], a
+	ld [wAttachedEnergyMenuNumerator], a
 	inc a
-	ld [wEnergyDiscardMenuDenominator], a
+	ld [wAttachedEnergyMenuDenominator], a
 ;	fallthrough
 
 ; display the menu that belongs to the energy discard screen that lets the player
 ; select energy cards attached to a Pokemon card in order to retreat it or use
 ; an attack like Ember, Flamethrower...
-DisplayEnergyDiscardMenu:
+UpdateAttachedEnergyMenu:
 	lb de, 0, 3
 	lb bc, 20, 10
 	call DrawRegularTextBox
-	ldtx hl, ChooseEnergyCardToDiscardText
+	ld hl, wAttachedEnergyMenuTextID
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
 	call DrawWideTextBox_PrintTextNoDelay
 	call EnableLCD
 	call CountCardsInDuelTempList
@@ -897,30 +970,30 @@ DisplayEnergyDiscardMenu:
 	ld [wCardListIndicatorYPosition], a
 	ret
 
-; if [wEnergyDiscardMenuDenominator] non-0:
-   ; prints "[wEnergyDiscardMenuNumerator]/[wEnergyDiscardMenuDenominator]" at 16,16
-   ; where [wEnergyDiscardMenuNumerator] is the number of energy cards already selected to discard
-   ; and [wEnergyDiscardMenuDenominator] is the total number of energies that are required to discard.
-; if [wEnergyDiscardMenuDenominator] == 0:
-	; prints only "[wEnergyDiscardMenuNumerator]"
-HandleEnergyDiscardMenuInput:
+; if [wAttachedEnergyMenuDenominator] non-0:
+   ; prints "[wAttachedEnergyMenuNumerator]/[wAttachedEnergyMenuDenominator]" at 16,16
+   ; where [wAttachedEnergyMenuNumerator] is the number of energy cards already selected to discard
+   ; and [wAttachedEnergyMenuDenominator] is the total number of energies that are required to discard.
+; if [wAttachedEnergyMenuDenominator] == 0:
+	; prints only "[wAttachedEnergyMenuNumerator]"
+HandleAttachedEnergyMenuInput:
 	lb bc, 16, 16
-	ld a, [wEnergyDiscardMenuDenominator]
+	ld a, [wAttachedEnergyMenuDenominator]
 	or a
 	jr z, .print_single_number
-	ld a, [wEnergyDiscardMenuNumerator]
+	ld a, [wAttachedEnergyMenuNumerator]
 	add SYM_0
 	call WriteByteToBGMap0
 	inc b
 	ld a, SYM_SLASH
 	call WriteByteToBGMap0
 	inc b
-	ld a, [wEnergyDiscardMenuDenominator]
+	ld a, [wAttachedEnergyMenuDenominator]
 	add SYM_0
 	call WriteByteToBGMap0
 	jr .wait_input
 .print_single_number
-	ld a, [wEnergyDiscardMenuNumerator]
+	ld a, [wAttachedEnergyMenuNumerator]
 	inc b
 	call WriteTwoDigitNumberInTxSymbol_PadSpace
 .wait_input
@@ -947,11 +1020,8 @@ EnergyDiscardCardListParameters:
 
 ; triggered by selecting the "Attack" item in the duel menu
 DuelMenu_Attack:
-	call HandleCantAttackSubstatus
-	jr c, .alert_cant_attack_and_cancel_menu
-	call CheckIfActiveCardParalyzedOrAsleep
+	call CheckIfArenaCardIsUnableToAttack
 	jr nc, .can_attack
-.alert_cant_attack_and_cancel_menu
 	call DrawWideTextBox_WaitForInput
 	jp PrintDuelMenuAndHandleInput
 
@@ -1036,13 +1106,9 @@ OpenAttackPage:
 	call FinishQueuedAnimations
 	ld de, v0Tiles1 + $20 tiles
 	call LoadLoaded1CardGfx
-	call SetOBP1OrSGB3ToCardPalette
-	call SetBGP6OrSGB3ToCardPalette
-	call FlushAllPalettesOrSendPal23Packet
-	lb de, $38, $30 ; X Position and Y Position of top-left corner
-	call PlaceCardImageOAM
+	call SetCardPalettes
 	lb de, 6, 4
-	call ApplyBGP6OrSGB3ToCardImage
+	call DrawCardImage
 	ldh a, [hCurMenuItem]
 	ld [wSelectedDuelSubMenuItem], a
 	add a
@@ -1152,8 +1218,11 @@ PrintAndLoadAttacksToDuelTempList:
 	ld c, 0
 	ld b, 13
 	ld hl, wDuelTempList
+	ld a, [wMetronomeEnergyCost]
+	push af
 	xor a
 	ld [wCardPageNumber], a
+	ld [wMetronomeEnergyCost], a
 	ld de, wLoadedCard1Atk1Name
 	call .CheckAttackSlotEmptyOrPokemonPower
 	jr c, .check_second_atk_slot
@@ -1190,6 +1259,8 @@ PrintAndLoadAttacksToDuelTempList:
 	pop hl
 
 .done
+	pop af
+	ld [wMetronomeEnergyCost], a
 	ld a, c
 	ret
 
@@ -1251,87 +1322,91 @@ CheckIfEnoughEnergiesToAttack:
 ;   wAttachedEnergies and wTotalAttachedEnergies
 ; returns: carry if not enough energy, nc if enough energy.
 CheckIfEnoughEnergiesForGivenAttack:
+	push hl
 	push de
+	push bc
+	ld a, [wAttachedEnergies + RAINBOW]
+	push af
+	call GetLoadedAttackEnergyCost
+	jr c, .done
+	ld de, wAttachedEnergies
+	ld hl, wAttackEnergyCost
+	lb bc, NUM_COLORED_TYPES, 0
+.loop
+	ld a, [de]
+	sub [hl]
+	jr nc, .cost_fulfilled
+	; not enough, check for Rainbow Energy
+	ld a, [wAttachedEnergies + RAINBOW]
+	or a
+	scf
+	jr z, .done
+	dec a
+	ld [wAttachedEnergies + RAINBOW], a
+	dec [hl]
+	jr .loop
+.cost_fulfilled
+	add c
+	ld c, a ; Energy that can be used as Colorless
+	inc hl
+	inc de
+	dec b
+	jr nz, .loop
+	ld a, [de] ; Colorless
+	add c
+	ld c, a
+	inc de
+	ld a, [de] ; Rainbow Energy that's left
+	add c
+	cp [hl]
+.done
+	pop bc
+	ld a, b
+	ld [wAttachedEnergies + RAINBOW], a ; preserves carry
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; load the energy cost of attack e of the card with deck index d to wAttackEnergyCost
+; return carry if it has no such attack
+GetLoadedAttackEnergyCost:
+	ld c, e
 	ld a, d
 	call LoadCardDataToBuffer1_FromDeckIndex
-	pop bc
-	push bc
 	ld de, wLoadedCard1Atk1EnergyCost
 	ld a, c
-	or a
+	or a ; FIRST_ATTACK_OR_PKMN_POWER
 	jr z, .got_atk
 	ld de, wLoadedCard1Atk2EnergyCost
-
 .got_atk
 	ld hl, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1_ENERGY_COST
 	add hl, de
 	ld a, [hli]
 	or [hl]
-	jr z, .not_usable_or_not_enough_energies
+	jr z, .set_carry
 	ld hl, CARD_DATA_ATTACK1_CATEGORY - CARD_DATA_ATTACK1_ENERGY_COST
 	add hl, de
 	ld a, [hl]
 	cp POKEMON_POWER
-	jr z, .not_usable_or_not_enough_energies
-	xor a
-	ld [wAttachedEnergiesAccum], a
-	ld hl, wAttachedEnergies
-	ld c, (NUM_COLORED_TYPES) / 2
-
+	jr z, .set_carry
+	ld c, NUM_TYPES / 2
+	ld hl, wAttackEnergyCost
 .next_energy_type_pair
 	ld a, [de]
 	swap a
-	call CheckIfEnoughEnergiesOfType
-	jr c, .not_usable_or_not_enough_energies
+	and $0f
+	ld [hli], a
 	ld a, [de]
-	call CheckIfEnoughEnergiesOfType
-	jr c, .not_usable_or_not_enough_energies
+	and $0f
+	ld [hli], a
 	inc de
 	dec c
 	jr nz, .next_energy_type_pair
-	ld a, [de] ; colorless energy
-	swap a
-	and $f
-	ld b, a
-	ld a, [wAttachedEnergiesAccum]
-	ld c, a
-	ld a, [wTotalAttachedEnergies]
-	sub c
-	cp b
-	jr c, .not_usable_or_not_enough_energies
 	or a
-.done
-	pop de
 	ret
-
-.not_usable_or_not_enough_energies
+.set_carry
 	scf
-	jr .done
-
-; given the amount of energies of a specific type required for an attack in the
-; lower nybble of register a, test if the pokemon card has enough energies of that type
-; to use the attack. Return carry if not enough energy, nc if enough energy.
-CheckIfEnoughEnergiesOfType:
-	and $f
-	push af
-	push hl
-	ld hl, wAttachedEnergiesAccum
-	add [hl]
-	ld [hl], a ; accumulate the amount of energies required
-	pop hl
-	pop af
-	jr z, .enough_energies ; jump if no energies of this type are required
-	cp [hl]
-	; jump if the energies required of this type are not more than the amount attached
-	jr z, .enough_energies
-	jr c, .enough_energies
-	inc hl
-	scf
-	ret
-
-.enough_energies
-	inc hl
-	or a
 	ret
 
 ; return carry and the corresponding text in hl if the turn holder's
@@ -2014,7 +2089,7 @@ ShuffleDeckAndDrawSevenCards:
 ; return nc if the card at wLoadedCard1 is a basic Pokemon card
 ; MYSTERIOUS_FOSSIL and CLEFAIRY_DOLL do count as basic Pokemon cards
 IsLoadedCard1BasicPokemon:
-	ld a, [wLoadedCard1ID]
+	lda_id wLoadedCard1ID
 	cp MYSTERIOUS_FOSSIL
 	jr z, .basic
 	cp CLEFAIRY_DOLL
@@ -2320,18 +2395,27 @@ DrawDuelMainScene::
 	call LoadSymbolsFont
 	ld a, DUEL_MAIN_SCENE
 	ld [wDuelDisplayedScreen], a
+	call SetDuelMainScenePalettes
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	ld de, v0Tiles1 + $50 tiles
 	call LoadPlayAreaCardGfx
-	call SetBGP7OrSGB2ToCardPalette
+	jr z, .no_player_pkmn
+	lb de, 0, 5
+	ld a, 2 ; to 4
+	call SetCardPalettesAndAttributes
+.no_player_pkmn
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	ld de, v0Tiles1 + $20 tiles
 	call LoadPlayAreaCardGfx
-	call SetBGP6OrSGB3ToCardPalette
-	call FlushAllPalettesOrSendPal23Packet
+	jr z, .no_opponent_pkmn
+	lb de, 12, 1
+	ld a, 5 ; to 7
+	call SetCardPalettesAndAttributes
+.no_opponent_pkmn
+	call FlushAllPalettes
 	call SwapTurn
 ; next, draw the Pokemon in the arena
 ;.place_player_arena_pkmn
@@ -2344,7 +2428,6 @@ DrawDuelMainScene::
 	lb de, 0, 5
 	lb bc, 8, 6
 	call FillRectangle
-	call ApplyBGP7OrSGB2ToCardImage
 .place_opponent_arena_pkmn
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
@@ -2356,7 +2439,6 @@ DrawDuelMainScene::
 	lb de, 12, 1
 	lb bc, 8, 6
 	call FillRectangle
-	call ApplyBGP6OrSGB3ToCardImage
 .place_other_elements
 	call SwapTurn
 	ld hl, DuelEAndHPTileData
@@ -2394,6 +2476,9 @@ DrawDuelHUDs::
 	call CheckPrintPoisoned
 	inc c
 	call CheckPrintDoublePoisoned ; if double poisoned, print a second poison icon
+	inc c
+	ld a, 1
+	call CheckPrintFoodCounters
 	call SwapTurn
 	lb de, 7, 0 ; coordinates for opponent's arena card name and info icons
 	lb bc, 3, 1 ; coordinates for opponent's attached energies and HP bar
@@ -2407,6 +2492,9 @@ DrawDuelHUDs::
 	call CheckPrintPoisoned
 	dec c
 	call CheckPrintDoublePoisoned ; if double poisoned, print a second poison icon
+	dec c
+	ld a, -1
+	call CheckPrintFoodCounters
 	call SwapTurn
 	ret
 
@@ -2555,6 +2643,11 @@ DrawDuelHorizontalSeparator:
 	ret nz
 	call BankswitchVRAM1
 	ld hl, DuelHorizontalSeparatorCGBPalData
+	ld a, [wTextBoxFrameType]
+	cp 1
+	jr nz, .got_palettes
+	ld hl, DuelMainSceneSeparatorCGBPalData
+.got_palettes
 	call WriteDataBlocksToBGMap0
 	call BankswitchVRAM0
 	ret
@@ -2572,7 +2665,7 @@ DuelHorizontalSeparatorTileData:
 	db 0, 4, $37, $37, $37, $37, $37, $37, $37, $37, $37, $31, $32, 0
 	db 9, 5, $33, $34, 0
 	db 9, 6, $33, $34, 0
-	db 9, 7, $35, $36, $37, $37, $37, $37, $37, $37, $37, $37, $37, 0
+	db 9, 7, $32, $31, $37, $37, $37, $37, $37, $37, $37, $37, $37, 0
 	db $ff
 
 DuelHorizontalSeparatorCGBPalData:
@@ -2580,7 +2673,16 @@ DuelHorizontalSeparatorCGBPalData:
 	db 0, 4, $02, $02, $02, $02, $02, $02, $02, $02, $02, $02, $02, 0
 	db 9, 5, $02, $02, 0
 	db 9, 6, $02, $02, 0
-	db 9, 7, $02, $02, $02, $02, $02, $02, $02, $02, $02, $02, $02, 0
+	db 9, 7, $62, $62, $02, $02, $02, $02, $02, $02, $02, $02, $02, 0
+	db $ff
+
+; see SetDuelMainScenePalettes
+DuelMainSceneSeparatorCGBPalData:
+; x, y, pals[], 0
+	db 0, 4, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, 0
+	db 9, 5, $01, $01, 0
+	db 9, 6, $01, $01, 0
+	db 9, 7, $61, $61, $01, $01, $01, $01, $01, $01, $01, $01, $01, 0
 	db $ff
 
 ; if this is a practice duel, execute the practice duel action at wPracticeDuelAction
@@ -3087,6 +3189,7 @@ SetDiscardPileScreenTexts:
 	call SetCardListHeaderText
 	ret
 
+SetCardListHeaderAndInfoText:
 SetCardListHeaderText:
 	ld a, e
 	ld [wCardListHeaderText], a
@@ -3152,7 +3255,6 @@ DrawCardListScreenLayout:
 	lb de, 12, 12
 	lb bc, 8, 6
 	call FillRectangle
-	call ApplyBGP6OrSGB3ToCardImage
 	call PrintSortNumberInCardList_CallFromPointer
 	ld a, [wDuelTempList]
 	cp $ff
@@ -3463,13 +3565,9 @@ OpenCardPage:
 	call LoadDuelCardSymbolTiles
 	ld de, v0Tiles1 + $20 tiles
 	call LoadLoaded1CardGfx
-	call SetOBP1OrSGB3ToCardPalette
-	call SetBGP6OrSGB3ToCardPalette
-	call FlushAllPalettesOrSendPal23Packet
-	lb de, $38, $30 ; X Position and Y Position of top-left corner
-	call PlaceCardImageOAM
+	call SetCardPalettes
 	lb de, 6, 4
-	call ApplyBGP6OrSGB3ToCardImage
+	call DrawCardImage
 	; display the initial card page for the card at wLoadedCard1
 	xor a
 	ld [wCardPageNumber], a
@@ -3595,7 +3693,9 @@ TurnDuelistTakePrizes:
 	ld [hl], d
 	ld a, e
 	cp $ff
-	call nz, AddCardToHand
+	jr z, .asm_586f
+	call AddCardToHand
+	call ShowPrizeCardTakenIfFaceUp
 
 .asm_586f
 	ld a, [wTempNumRemainingPrizeCards]
@@ -3616,6 +3716,19 @@ TurnDuelistTakePrizes:
 	ldh a, [hWhoseTurn]
 	ld h, a
 	jp DrawYourOrOppPlayAreaScreen_Bank0
+
+; show the card with deck index a that the opponent took from the Prizes if they're face up
+ShowPrizeCardTakenIfFaceUp::
+	ld e, a
+	ld a, [wPrizeCardsFaceUp]
+	or a
+	ret z
+	ld a, e
+	call LoadCardDataToBuffer1_FromDeckIndex
+	ldtx hl, DrewFromPrizesText
+	call _DisplayCardDetailScreen
+	call OpenCardPage_FromHand
+	jr TurnDuelistTakePrizes.Func_588a
 
 ; display the previous valid card page
 DisplayPreviousCardPage:
@@ -3645,10 +3758,9 @@ LoadSelectedCardGfx:
 	call LoadCardDataToBuffer1_FromCardID
 	ld de, v0Tiles1 + $20 tiles
 	call LoadLoaded1CardGfx
-	ld de, $c0c ; useless
-	call SetBGP6OrSGB3ToCardPalette
-	call FlushAllPalettesOrSendPal23Packet
-	ret
+	lb de, 12, 12
+	call SetCardPalettes
+	jp ApplyCardAttributes
 
 CardPageDisplayPointerTable:
 	dw DrawDuelMainScene
@@ -3661,7 +3773,7 @@ CardPageDisplayPointerTable:
 	dw DrawDuelMainScene
 	dw DrawDuelMainScene
 	dw DisplayCardPage_Energy ; CARDPAGE_ENERGY
-	dw DisplayCardPage_Energy ; CARDPAGE_ENERGY + 1
+	dw DisplayCardPage_EnergyPage2 ; CARDPAGE_ENERGY + 1
 	dw DrawDuelMainScene
 	dw DrawDuelMainScene
 	dw DisplayCardPage_TrainerPage1 ; CARDPAGE_TRAINER_1
@@ -3845,51 +3957,17 @@ ZeroObjectPositionsAndToggleOAMCopy:
 	ld [wVBlankOAMCopyToggle], a
 	ret
 
-; place OAM for a 8x6 image, using object size 8x16 and obj palette 1.
-; d, e: X Position and Y Position of the top-left corner.
-; starting tile number is $a0 (v0Tiles1 + $20 tiles).
-; used to draw the image of a card in the check card screens.
-PlaceCardImageOAM:
-	call Set_OBJ_8x16
-	ld l, $a0
-	ld c, 8 ; number of rows
-.next_column
-	ld b, 3 ; number of columns
-	push de
-.next_row
-	push bc
-	ld c, l ; tile number
-	ld b, 1 ; attributes (palette)
-	call SetOneObjectAttributes
-	pop bc
-	inc l
-	inc l ; next 8x16 tile
-	ld a, 16
-	add e ; Y Position += 16 (next 8x16 row)
-	ld e, a
-	dec b
-	jr nz, .next_row
-	pop de
-	ld a, 8
-	add d ; X Position += 8 (next 8x16 column)
-	ld d, a
-	dec c
-	jr nz, .next_column
-	ld a, TRUE
-	ld [wVBlankOAMCopyToggle], a
-	ret
-
 ; given the deck index of a card in the play area (i.e. -1 indicates empty)
-; load the graphics (tiles and palette) of the card to de
+; load the graphics (tiles and palettes) of the card to de. return z if there is no card
 LoadPlayAreaCardGfx:
 	cp -1
-	ret z
+	ret z ; no card
 	push de
 	call LoadCardDataToBuffer1_FromDeckIndex
 	pop de
 ;	fallthrough
 
-; load the graphics (tiles and palette) of the card loaded in wLoadedCard1 to de
+; load the graphics (tiles and palettes) of the card loaded in wLoadedCard1 to de. return nz
 LoadLoaded1CardGfx:
 	ld hl, wLoadedCard1Gfx
 	ld a, [hli]
@@ -3897,201 +3975,12 @@ LoadLoaded1CardGfx:
 	ld l, a
 	lb bc, $30, TILE_SIZE
 	call LoadCardGfx
+	or 1
 	ret
 
-SetBGP7OrSGB2ToCardPalette:
-	ld a, [wConsole]
-	or a ; CONSOLE_DMG
-	ret z
-	cp CONSOLE_SGB
-	jr z, .sgb
-	ld a, $07 ; CGB BG Palette 7
-	call CopyCGBCardPalette
-	ret
-.sgb
-	ld hl, wCardPalette
-	ld de, wTempSGBPacket + 1 ; PAL Packet color #0 (PAL23's SGB2)
-	ld b, PAL_SIZE
-.copy_pal_loop
-	ld a, [hli]
-	ld [de], a
-	inc de
-	dec b
-	jr nz, .copy_pal_loop
-	ret
-
-SetBGP6OrSGB3ToCardPalette:
-	ld a, [wConsole]
-	or a ; CONSOLE_DMG
-	ret z
-	cp CONSOLE_SGB
-	jr z, SetSGB3ToCardPalette
-	ld a, $06 ; CGB BG Palette 6
-	call CopyCGBCardPalette
-	ret
-
-SetSGB3ToCardPalette:
-	ld hl, wCardPalette + 2
-	ld de, wTempSGBPacket + 9 ; Pal Packet color #4 (PAL23's SGB3)
-	ld b, 6
-	jr SetBGP7OrSGB2ToCardPalette.copy_pal_loop
-
-SetOBP1OrSGB3ToCardPalette:
-	ldgbpal a, SHADE_WHITE, SHADE_LIGHT, SHADE_DARK, SHADE_BLACK
-	ld [wOBP0], a
-	ld a, [wConsole]
-	or a ; CONSOLE_DMG
-	ret z
-	cp CONSOLE_SGB
-	jr z, SetSGB3ToCardPalette
-	ld a, $09 ; CGB Object Palette 1
 ;	fallthrough
 
-CopyCGBCardPalette:
-	add a
-	add a
-	add a ; a *= PAL_SIZE
-	ld e, a
-	ld d, $00
-	ld hl, wBackgroundPalettesCGB ; wObjectPalettesCGB - 8 palettes
-	add hl, de
-	ld de, wCardPalette
-	ld b, PAL_SIZE
-.copy_pal_loop
-	ld a, [de]
-	inc de
-	ld [hli], a
-	dec b
-	jr nz, .copy_pal_loop
-	ret
-
-FlushAllPalettesOrSendPal23Packet:
-	ld a, [wConsole]
-	or a ; CONSOLE_DMG
-	ret z
-	cp CONSOLE_SGB
-	jr z, .sgb
-	call FlushAllPalettes
-	ret
-.sgb
-; sgb PAL23, 1 ; sgb_command, length
-; rgb 28, 28, 24
-; colors 1-7 carried over
-	ld a, PAL23 << 3 + 1
-	ld hl, wTempSGBPacket
-	ld [hli], a
-	ld a, LOW(24 << 10 | 28 << 5 | 28)
-	ld [hli], a
-	ld a, HIGH(24 << 10 | 28 << 5 | 28)
-	ld [hld], a
-	dec hl
-	xor a
-	ld [wTempSGBPacket + $f], a
-	call SendSGB
-	ret
-
-ApplyBGP6OrSGB3ToCardImage:
-	ld a, [wConsole]
-	or a ; CONSOLE_DMG
-	ret z
-	cp CONSOLE_SGB
-	jr z, .sgb
-	ld a, $06 ; CGB BG Palette 6
-	call ApplyCardCGBAttributes
-	ret
-.sgb
-	ld a, 3 << 0 + 3 << 2 ; Color Palette Designation
 ;	fallthrough
-
-SendCardAttrBlkPacket:
-	call CreateCardAttrBlkPacket
-	call SendSGB
-	ret
-
-ApplyBGP7OrSGB2ToCardImage:
-	ld a, [wConsole]
-	or a ; CONSOLE_DMG
-	ret z
-	cp CONSOLE_SGB
-	jr z, .sgb
-	ld a, $07 ; CGB BG Palette 7
-	call ApplyCardCGBAttributes
-	ret
-.sgb
-	ld a, 2 << 0 + 2 << 2 ; Color Palette Designation
-	jr SendCardAttrBlkPacket
-
-Func_5a81:
-	ld a, [wConsole]
-	or a ; CONSOLE_DMG
-	ret z
-	cp CONSOLE_SGB
-	jr z, .sgb
-	lb de, 0, 5
-	call ApplyBGP7OrSGB2ToCardImage
-	lb de, 12, 1
-	call ApplyBGP6OrSGB3ToCardImage
-	ret
-.sgb
-	ld a, 2 << 0 + 2 << 2 ; Data Set #1: Color Palette Designation
-	lb de, 0, 5 ; Data Set #1: X, Y
-	call CreateCardAttrBlkPacket
-	push hl
-	ld a, 2
-	ld [wTempSGBPacket + 1], a ; set number of data sets to 2
-	ld hl, wTempSGBPacket + 8
-	ld a, 3 << 0 + 3 << 2 ; Data Set #2: Color Palette Designation
-	lb de, 12, 1 ; Data Set #2: X, Y
-	call CreateCardAttrBlkPacket_DataSet
-	pop hl
-	call SendSGB
-	ret
-
-CreateCardAttrBlkPacket:
-; sgb ATTR_BLK, 1 ; sgb_command, length
-; db 1 ; number of data sets
-	ld hl, wTempSGBPacket
-	push hl
-	ld [hl], ATTR_BLK << 3 + 1
-	inc hl
-	ld [hl], 1
-	inc hl
-	call CreateCardAttrBlkPacket_DataSet
-	xor a
-	ld [hli], a
-	ld [hli], a
-	ld [hli], a
-	ld [hli], a
-	pop hl
-	ret
-
-CreateCardAttrBlkPacket_DataSet:
-; Control Code, Color Palette Designation, X1, Y1, X2, Y2
-; db ATTR_BLK_CTRL_INSIDE + ATTR_BLK_CTRL_LINE, a, d, e, d+7, e+5 ; data set 1
-	ld [hl], ATTR_BLK_CTRL_INSIDE + ATTR_BLK_CTRL_LINE
-	inc hl
-	ld [hl], a
-	inc hl
-	ld [hl], d
-	inc hl
-	ld [hl], e
-	inc hl
-	ld a, 7
-	add d
-	ld [hli], a
-	ld a, 5
-	add e
-	ld [hli], a
-	ret
-
-; given the 8x6 card image with coordinates at de, fill its BGMap attributes with a
-ApplyCardCGBAttributes:
-	call BankswitchVRAM1
-	lb hl, 0, 0
-	lb bc, 8, 6
-	call FillRectangle
-	call BankswitchVRAM0
-	ret
 
 ; set the default game palettes for all three systems
 ; BGP and OBP0 on DMG
@@ -4446,16 +4335,126 @@ PrintPokemonCardPageGenericInformation:
 
 ; draws the 20x18 surrounding box and also colorizes the card image
 DrawCardPageSurroundingBox:
-	ld hl, wTextBoxFrameType
-	set 7, [hl] ; colorize textbox border also on SGB (with SGB1)
-	push hl
 	lb de, 0, 0
 	lb bc, 20, 18
 	call DrawRegularTextBox
-	pop hl
-	res 7, [hl]
 	lb de, 6, 4
-	call ApplyBGP6OrSGB3ToCardImage
+;	fallthrough
+
+; draw the card image that was loaded to v0Tiles1 + $20 tiles at coordinates de
+DrawCardImage:
+	ld a, $a0
+	lb hl, 6, 1
+	lb bc, 8, 6
+	call FillRectangle
+;	fallthrough
+
+; the palettes that each tile of the card image at coordinates de uses, starting from 5
+ApplyCardAttributes:
+	ld a, 5
+	jr ApplyCardAttributes_FromPalette
+
+; load the palettes of a card to palettes 5 to 7
+SetCardPalettes:
+	push de
+	ld a, 5
+	call CopyCardPalettes
+	call FlushAllPalettes
+	pop de
+	ret
+
+; load the palettes of a card to palettes a to a + 2, and apply them to the image at de
+SetCardPalettesAndAttributes:
+	push af
+	push de
+	call CopyCardPalettes
+	pop de
+	pop af
+;	fallthrough
+
+ApplyCardAttributes_FromPalette:
+	push af
+	ld b, d
+	ld c, e
+	call BCCoordToBGMap0Address
+	pop af
+	ld c, a ; first palette
+	call BankswitchVRAM1
+	ld hl, wCardAttributes
+	ld b, 6 ; rows
+.next_row
+	push bc
+	push de
+	; the attributes of one row
+	ld de, wCardAttributesRow
+	ld b, 8
+.loop_attributes
+	ld a, [hli]
+	add c
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .loop_attributes
+	pop de
+	push hl
+	push de
+	ld hl, wCardAttributesRow
+	ld b, 8
+	call SafeCopyDataHLtoDE
+	pop hl
+	ld de, TILEMAP_WIDTH
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
+	pop bc
+	dec b
+	jr nz, .next_row
+	jp BankswitchVRAM0
+
+; copy wCardPalettes to palettes a to a + 2
+CopyCardPalettes:
+	add a
+	add a
+	add a ; a *= PAL_SIZE
+	ld e, a
+	ld d, $00
+	ld hl, wBackgroundPalettesCGB
+	add hl, de
+	ld de, wCardPalettes
+	ld b, 3 palettes
+.copy_pal_loop
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec b
+	jr nz, .copy_pal_loop
+	ret
+
+; the two cards of the main scene use six palettes, so everything else in it has
+; to use 0 and 1. RestoreDuelPalettes undoes this when the screen is emptied
+SetDuelMainScenePalettes:
+	ld a, 1
+	ld [wTextBoxFrameType], a
+	ld de, CGBDefaultPalettes + 4 palettes
+	ld hl, wBackgroundPalettesCGB + 1 palettes
+	ld c, PAL_SIZE
+	jp SetDefaultConsolePalettes.copy_de_to_hl
+
+RestoreDuelPalettes::
+	push hl
+	push de
+	push bc
+	ld a, 4
+	ld [wTextBoxFrameType], a
+	ld de, CGBDefaultPalettes + 1 palettes
+	ld hl, wBackgroundPalettesCGB + 1 palettes
+	ld c, 4 palettes
+	call SetDefaultConsolePalettes.copy_de_to_hl
+	call FlushAllPalettes
+	pop bc
+	pop de
+	pop hl
 	ret
 
 CardPageRetreatWRTextData:
@@ -4625,6 +4624,7 @@ CardRarityTextIDs:
 	tx CircleRarityText    ; CIRCLE
 	tx DiamondRarityText   ; DIAMOND
 	tx StarRarityText      ; STAR
+	tx WhitestarRarityText ; WHITESTAR
 
 DisplayCardPage_TrainerPage1:
 	xor a ; HEADER_TRAINER
@@ -4633,6 +4633,11 @@ DisplayCardPage_TrainerPage1:
 
 DisplayCardPage_TrainerPage2:
 	xor a ; HEADER_TRAINER
+	ld hl, wLoadedCard1NonPokemonDescription + 2
+	jr DisplayEnergyOrTrainerCardPage
+
+DisplayCardPage_EnergyPage2:
+	ld a, HEADER_ENERGY
 	ld hl, wLoadedCard1NonPokemonDescription + 2
 	jr DisplayEnergyOrTrainerCardPage
 
@@ -4655,9 +4660,9 @@ DisplayEnergyOrTrainerCardPage:
 	lb de, 4, 3
 	ld hl, wLoadedCard1Name
 	call InitTextPrinting_ProcessTextFromPointerToID
-	; colorize the card image
+	; draw the card image
 	lb de, 6, 4
-	call ApplyBGP6OrSGB3ToCardImage
+	call DrawCardImage
 	; display the card type header
 	ld a, $e0
 	lb hl, 1, 8
@@ -4707,12 +4712,11 @@ DrawLargePictureOfCard:
 	call LoadCardTypeHeaderTiles
 	ld de, v0Tiles1 + $20 tiles
 	call LoadLoaded1CardGfx
-	call SetBGP6OrSGB3ToCardPalette
-	call FlushAllPalettesOrSendPal23Packet
+	call SetCardPalettes
 	ld hl, LargeCardTileData
 	call WriteDataBlocksToBGMap0
 	lb de, 6, 3
-	call ApplyBGP6OrSGB3ToCardImage
+	call ApplyCardAttributes
 	ret
 
 LargeCardTileData:
@@ -5476,6 +5480,23 @@ PrintPlayAreaCardHeader:
 	add SYM_0
 	call WriteByteToBGMap0
 .not_defender
+	; and the food counters
+	ld a, [wCurPlayAreaSlot]
+	add DUELVARS_ARENA_CARD_FOOD_COUNTERS
+	call GetTurnDuelistVariable
+	or a
+	ret z
+	ld e, a
+	ld a, [wCurPlayAreaY]
+	inc a
+	ld c, a
+	ld b, 6
+.loop_food_counters
+	ld a, SYM_CHERRY
+	call WriteByteToBGMap0
+	inc c
+	dec e
+	jr nz, .loop_food_counters
 	ret
 
 FaceDownCardTileNumbers:
@@ -5526,6 +5547,27 @@ CheckPrintCnfSlpPrz:
 	;  NO_STATUS, CONFUSED,     ASLEEP,     PARALYZED
 	db SYM_SPACE, SYM_CONFUSED, SYM_ASLEEP, SYM_PARALYZED
 
+; print the food counters of the turn holder's arena card at bc, adding a to c for each
+CheckPrintFoodCounters:
+	push af
+	ld a, DUELVARS_ARENA_CARD_FOOD_COUNTERS
+	call GetTurnDuelistVariable
+	or a
+	jr z, .done
+	ld e, a
+.loop_counters
+	ld a, SYM_CHERRY
+	call WriteByteToBGMap0
+	pop af
+	push af
+	add c
+	ld c, a
+	dec e
+	jr nz, .loop_counters
+.done
+	pop af
+	ret
+
 ; print the symbols of the attached energies of a turn holder's play area card
 ; input:
 ; - e: PLAY_AREA_*
@@ -5543,6 +5585,16 @@ PrintPlayAreaCardAttachedEnergies:
 	dec c
 	jr nz, .empty_loop
 	pop hl
+	ld a, [wAttachedEnergies + RAINBOW]
+	inc a
+	ld c, a
+	jr .next_rainbow_energy
+.loop_rainbow_energies
+	ld [hl], SYM_RAINBOW
+	inc hl
+.next_rainbow_energy
+	dec c
+	jr nz, .loop_rainbow_energies
 	ld de, wAttachedEnergies
 	lb bc, SYM_FIRE, NUM_TYPES - 1
 .next_color
@@ -5719,7 +5771,36 @@ DisplayUsePokemonPowerScreen::
 	lb de, 1, 6
 	ld hl, wLoadedCard1Atk1Description
 	call PrintAttackOrCardDescription
-	ret
+	ld hl, wLoadedCard1Atk1Description + 2
+;	fallthrough
+
+; if there's a second part of the description at hl, print it at 1,6 after waiting
+PrintRestOfDescription:
+	ld a, [hli]
+	or [hl]
+	ret z
+	dec hl
+	push hl
+	ldtx hl, DescriptionContinuesText
+	call DrawWideTextBox_WaitForInput
+	pop hl
+	lb de, 1, 6
+;	fallthrough
+
+; print the description at hl to de, over another one
+PrintDescriptionOverAnother:
+	push hl
+	push de
+	xor a ; SYM_SPACE
+	ld d, 1
+	ld bc, 0
+	lb hl, 0, 0
+	lb bc, 18, 8
+	call FillRectangle
+	call DrawWideTextBox
+	pop de
+	pop hl
+	jp PrintAttackOrCardDescription
 
 ; print the description of an attack, a Pokemon power, or a trainer or energy card
 ; x,y coordinates of where to start printing the text are given at de
@@ -5742,12 +5823,25 @@ PrintAttackOrCardDescription:
 
 ; moves the cards loaded by deck index at hTempRetreatCostCards to the discard pile
 DiscardRetreatCostCards:
+	ld de, PutCardInDiscardPile
+	jr DiscardRetreatCostCards_Preview.got_function
+
+; the same, but Recycle Energy goes to the discard pile too, since they are all put back
+DiscardRetreatCostCards_Preview:
+	ld de, PutAnyCardInDiscardPile
+.got_function
 	ld hl, hTempRetreatCostCards
 .discard_loop
 	ld a, [hli]
 	cp $ff
 	ret z
-	call PutCardInDiscardPile
+	push hl
+	push de
+	ld h, d
+	ld l, e
+	call CallHL
+	pop de
+	pop hl
 	jr .discard_loop
 
 ; moves the discard pile cards that were loaded to hTempRetreatCostCards back to the active Pokemon.
@@ -5784,11 +5878,19 @@ AttemptRetreat:
 	scf
 	ret
 .success
+	xor a ; FALSE
+	ld [wConfusionRetreatCheckWasUnsuccessful], a
+	call HandleRetreatPkmnPowers
+	; its HP, as Sinkhole can knock it out
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	push af
 	ldh a, [hTempPlayAreaLocation_ffa1]
 	ld e, a
 	call SwapArenaWithBenchPokemon
-	xor a ; FALSE
-	ld [wConfusionRetreatCheckWasUnsuccessful], a
+	call HandleDestinyBondAndBetweenTurnKnockOuts
+	pop af
+	or a
 	ret
 
 ; convert one-byte number in a to TX_SYMBOL format,
@@ -5908,9 +6010,10 @@ DisplayOpponentUsedAttackScreen:
 	call EmptyScreen
 	call LoadDuelCardSymbolTiles
 	call LoadDuelFaceDownCardTiles
-	ld a, [wTempCardID_ccc2]
-	ld e, a
-	ld d, $00
+	ld hl, wTempCardID_ccc2
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, CARDPAGE_POKEMON_OVERVIEW
 	ld [wCardPageNumber], a
@@ -5925,7 +6028,17 @@ DisplayOpponentUsedAttackScreen:
 	lb de, 1, 4
 	ld hl, wLoadedAttackDescription
 	call PrintAttackOrCardDescription
-	ret
+	ld hl, wLoadedAttackDescription + 2
+	ld a, [hli]
+	or [hl]
+	ret z
+	dec hl
+	push hl
+	ldtx hl, DescriptionContinuesText
+	call DrawWideTextBox_WaitForInput
+	pop hl
+	lb de, 1, 4
+	jp PrintDescriptionOverAnother
 
 ; display card detail when a trainer card is used, and print "Used xxx"
 ; hTempCardIndex_ff9f contains the card's deck index
@@ -5951,6 +6064,18 @@ PrintUsedTrainerCardDescription:
 	ld hl, wLoadedCard1NonPokemonDescription
 	call ProcessTextFromPointerToID
 	call SetOneLineSeparation
+	ld hl, wLoadedCard1NonPokemonDescription + 2
+	ld a, [hli]
+	or [hl]
+	jr z, .done
+	push hl
+	ldtx hl, DescriptionContinuesText
+	call DrawWideTextBox_WaitForInput
+	pop hl
+	dec hl
+	lb de, 1, 3
+	call PrintDescriptionOverAnother
+.done
 	ldtx hl, UsedText
 	call DrawWideTextBox_WaitForInput
 	ret
@@ -6083,14 +6208,10 @@ LoadPlayerDeck:
 	call HtimesL
 	ld de, sDeck1Cards
 	add hl, de
-	ld de, wPlayerDeck
-	ld c, DECK_SIZE
-.copy_cards_loop
-	ld a, [hli]
-	ld [de], a
-	inc de
-	dec c
-	jr nz, .copy_cards_loop
+	ld d, h
+	ld e, l
+	ld hl, wPlayerDeck
+	call CopyDeckFromSRAM
 	call DisableSRAM
 	ret
 
@@ -6392,6 +6513,9 @@ OppActionTable:
 	dw OppAction_UseMetronomeAttack
 	dw OppAction_6b15
 	dw OppAction_DrawDuelMainScene
+	dw OppAction_ComputerErrorPrompt
+	dw OppAction_ChallengePrompt
+	dw OppAction_ChallengeAccepted
 	assert_table_length NUM_OPP_ACTIONS
 
 OppAction_DrawCard:
@@ -6402,11 +6526,13 @@ OppAction_DrawCard:
 OppAction_FinishTurnWithoutAttacking:
 	call DrawDuelMainScene
 	call ClearNonTurnTemporaryDuelvars
-	ldtx hl, FinishedTurnWithoutAttackingText
-	call DrawWideTextBox_WaitForInput
 	ld a, 1
 	ld [wOpponentTurnEnded], a
-	ret
+	ld a, [wTurnEndedDueToComputerError]
+	or a
+	ret nz
+	ldtx hl, FinishedTurnWithoutAttackingText
+	jp DrawWideTextBox_WaitForInput
 
 ; attach an energy card from hand to the arena or a benched Pokemon
 OppAction_PlayEnergyCard:
@@ -6423,6 +6549,7 @@ OppAction_PlayEnergyCard:
 	ld a, TRUE
 	ld [wAlreadyPlayedEnergy], a
 	call DrawDuelMainScene
+	call UseAttachedEnergyCardEffect
 	ret
 
 ; evolve a Pokemon card in the arena or in the bench
@@ -6465,6 +6592,8 @@ OppAction_AttemptRetreat:
 	call AttemptRetreat
 	ldtx hl, RetreatWasUnsuccessfulText
 	jr c, .failed
+	or a
+	jr z, .knocked_out
 	xor a
 	ld [wDuelDisplayedScreen], a
 	ldtx hl, RetreatedToTheBenchText
@@ -6478,6 +6607,9 @@ OppAction_AttemptRetreat:
 	pop hl
 	call DrawWideTextBox_WaitForInput_Bank1
 	ret
+.knocked_out
+	pop af
+	jp DrawDuelMainScene
 
 ; play trainer card from hand
 OppAction_PlayTrainerCard:
@@ -6511,10 +6643,11 @@ OppAction_BeginUseAttack:
 	ldh a, [hTemp_ffa0]
 	ld e, a
 	call CopyAttackDataAndDamage_FromDeckIndex
-	call UpdateArenaCardIDsAndClearTwoTurnDuelVars
+	call UpdateTempDuelistCardIDsAndClearTwoTurnDuelVars
 	ld a, $01
 	ld [wSkipDuelistIsThinkingDelay], a
-	call CheckSandAttackOrSmokescreenSubstatus
+	call ResetAttackAnimationIsPlaying
+	call CheckSandAttackSmokescreenOrLightningFlashSubstatus
 	jr c, .has_status
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
@@ -6531,7 +6664,7 @@ OppAction_BeginUseAttack:
 	call PrintPokemonsAttackText
 	call WaitForWideTextBoxInput
 	call ExchangeRNG
-	call HandleSandAttackOrSmokescreenSubstatus
+	call HandleSandAttackSmokescreenOrLightningFlashSubstatus
 	ret nc ; return if attack is successful (won the coin toss)
 	call ClearNonTurnTemporaryDuelvars
 	; end the turn if the attack fails
@@ -6589,6 +6722,8 @@ OppAction_UsePokemonPower:
 	call CopyAttackDataAndDamage_FromDeckIndex
 	ldh a, [hTemp_ffa0]
 	ldh [hTempPlayAreaLocation_ff9d], a
+	call ClearTwoTurnDuelVars
+	call ResetAttackAnimationIsPlaying
 	call DisplayUsePokemonPowerScreen
 	ldh a, [hTempCardIndex_ff9f]
 	call LoadCardNameToTxRam2
@@ -6665,7 +6800,9 @@ OppAction_UseMetronomeAttack:
 	ld [wPlayerAttackingAttackIndex], a
 	ld a, [wTempCardID_ccc2]
 	ld [wPlayerAttackingCardID], a
-	call UpdateArenaCardIDsAndClearTwoTurnDuelVars
+	ld a, [wTempCardID_ccc2 + 1]
+	ld [wPlayerAttackingCardID + 1], a
+	call UpdateTempDuelistCardIDsAndClearTwoTurnDuelVars
 	pop bc
 	ld a, c
 	ld [wMetronomeEnergyCost], a
@@ -6673,6 +6810,35 @@ OppAction_UseMetronomeAttack:
 
 OppAction_NoAction:
 	ret
+
+; ask the player how many cards to draw for Computer Error, which the opponent used
+OppAction_ComputerErrorPrompt:
+	ldh a, [hTemp_ffa0]
+	ld l, a
+	ld h, 0
+	call LoadTxRam3
+	ldtx hl, DuelistDrawCardsText
+	call DrawWideTextBox_WaitForInput
+	call SwapTurn
+	call HandleComputerErrorPlayerSelection
+	call SwapTurn
+	jp SerialSendByte
+
+; ask the player to accept Challenge!, which the opponent used
+OppAction_ChallengePrompt:
+	call SwapTurn
+	call DrawDuelMainScene
+	ldtx hl, ChallengePromptText
+	call YesOrNoMenuWithText
+	call SwapTurn
+	jp SerialSendByte
+
+OppAction_ChallengeAccepted:
+	call PrintHowManyCardsLinkOpponentChoseDueToChallenge
+	call SwapTurn
+	call HandleChallengeCardPlayerSelection
+	call SetOppAction_SerialSendDuelData
+	jp SwapTurn
 
 ; load the text ID of the card name with deck index given in a to TxRam2
 ; also loads the card to wLoadedCard1
@@ -6739,6 +6905,8 @@ HandleBetweenTurnsEvents:
 	call GetCardIDFromDeckIndex
 	ld a, e
 	ld [wTempNonTurnDuelistCardID], a
+	ld a, d
+	ld [wTempNonTurnDuelistCardID + 1], a
 	ld l, DUELVARS_ARENA_CARD_STATUS
 	ld a, [hl]
 	or a
@@ -6770,6 +6938,8 @@ HandleBetweenTurnsEvents:
 	call GetCardIDFromDeckIndex
 	ld a, e
 	ld [wTempNonTurnDuelistCardID], a
+	ld a, d
+	ld [wTempNonTurnDuelistCardID + 1], a
 	ld l, DUELVARS_ARENA_CARD_STATUS
 	ld a, [hl]
 	or a
@@ -6892,8 +7062,10 @@ PlayBetweenTurnsAnimation:
 ; prints the name of the card at wTempNonTurnDuelistCardID in a text box
 PrintCardNameFromCardIDInTextBox:
 	push hl
-	ld a, [wTempNonTurnDuelistCardID]
-	ld e, a
+	ld hl, wTempNonTurnDuelistCardID
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
 	call LoadCardDataToBuffer1_FromCardID
 	ld hl, wLoadedCard1Name
 	ld a, [hli]
@@ -6914,8 +7086,10 @@ HandleSleepCheck:
 	ret nz ; quit if not asleep
 
 	push hl
-	ld a, [wTempNonTurnDuelistCardID]
-	ld e, a
+	ld hl, wTempNonTurnDuelistCardID
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, 18
 	call CopyCardNameAndLevel
@@ -6958,14 +7132,12 @@ HandlePoisonDamage:
 
 ; load damage and text according to normal/double poison
 	push hl
-	bit DOUBLE_POISONED_F, [hl]
-	ld a, PSN_DAMAGE
+	call GetPoisonDamage ; Poison Mist can make it more
 	ldtx hl, Received10DamageDueToPoisonText
-	jr z, .not_double_poisoned
-	ld a, DBLPSN_DAMAGE
+	cp PSN_DAMAGE
+	jr z, .got_damage
 	ldtx hl, Received20DamageDueToPoisonText
-
-.not_double_poisoned
+.got_damage
 	push af
 	ld [wDuelAnimDamage + 0], a
 	xor a
@@ -7029,7 +7201,25 @@ ConvertSpecialTrainerCardToPokemon::
 	ld a, d
 	cp $00 ; CLEFAIRY_DOLL >> 8
 	ret nz
+	call CheckHypnoPuppetMaster
+	jr nc, .start_ram_data_overwrite
+	call .start_ram_data_overwrite
+	; Hypno's Puppet Master gives Clefairy Doll an attack
+	push de
+	ld bc, CARD_DATA_ATTACK2
+	add hl, bc
+	ld de, .mind_shock_attack_data
+	ld c, CARD_DATA_ATTACK2_ANIMATION - CARD_DATA_ATTACK2 + 1
+.loop_mind_shock
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec c
+	jr nz, .loop_mind_shock
+	pop de
+	ret
 .start_ram_data_overwrite
+	push hl
 	push de
 	ld [hl], TYPE_PKMN_COLORLESS
 	ld bc, CARD_DATA_HP
@@ -7043,6 +7233,7 @@ ConvertSpecialTrainerCardToPokemon::
 	dec c
 	jr nz, .loop
 	pop de
+	pop hl
 	ret
 
 .trainer_to_pkmn_data
@@ -7056,6 +7247,20 @@ ConvertSpecialTrainerCardToPokemon::
 	ds $18                ; CARD_DATA_RETREAT_COST - (CARD_DATA_ATTACK1_EFFECT_COMMANDS + 2)
 	db UNABLE_RETREAT     ; CARD_DATA_RETREAT_COST
 	ds $0d                ; PKMN_CARD_DATA_LENGTH - (CARD_DATA_RETREAT_COST + 1)
+
+.mind_shock_attack_data
+	energy 0 ; energies
+	tx ClefairyDollMindShockName ; name
+	tx ClefairyDollMindShockDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ClefairyDollMindShockEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
 
 ; this function applies all status conditions in order
 ; that have been added to the wStatusConditionQueue
@@ -7087,6 +7292,8 @@ ApplyStatusConditionQueue::
 	call ApplyStatusConditionToArenaPokemon
 	jr .apply_status_loop
 .done_apply_all
+	xor a
+	ld [wStatusConditionQueueIndex], a
 	scf
 	ret
 
@@ -7118,6 +7325,10 @@ ApplyStatusConditionQueue::
 ; apply the status condition at hl+1 to the arena Pokemon
 ; discard the arena Pokemon's status conditions contained in the bitmask at hl
 ApplyStatusConditionToArenaPokemon:
+	ld e, DUELVARS_ARENA_CARD_HP
+	ld a, [de]
+	or a
+	jr z, .no_hp
 	ld e, DUELVARS_ARENA_CARD_STATUS
 	ld a, [de]
 	and [hl]
@@ -7132,10 +7343,24 @@ ApplyStatusConditionToArenaPokemon:
 	or [hl]
 	inc hl
 	ld [de], a
+	and CNF_SLP_PRZ
+	ret z
+	; Asleep, Confused or Paralyzed Pokemon can't use their Pokemon Powers
+	push hl
+	ld h, d
+	ld l, DUELVARS_ARENA_CARD_FLAGS
+	res AFFECTED_BY_POISON_MIST_F, [hl]
+	ld l, DUELVARS_ARENA_CARD_CHANGED_TYPE
+	ld [hl], 0
+	pop hl
+	ret
+.no_hp
+	inc hl
+	inc hl
 	ret
 
 HandleDestinyBondAndBetweenTurnKnockOuts::
-	call HandleDestinyBondSubstatus
+	call HandleDestinyBondAndFinalBeam
 	; fallthrough
 
 HandleBetweenTurnKnockOuts:
@@ -7191,6 +7416,7 @@ HandleBetweenTurnKnockOuts:
 	call MoveAllTurnHolderKnockedOutPokemonToDiscardPile
 	call SwapTurn
 	call ShiftAllPokemonToFirstPlayAreaSlots
+	call HandleGasExplosionKnockOut
 	pop af
 	ret
 
@@ -7268,6 +7494,7 @@ ReplaceKnockedOutPokemon:
 	call GetTurnDuelistVariable
 	or a
 	ret nz
+	call FinishQueuedAnimations
 	call ClearAllStatusConditions
 	call HasAlivePokemonInBench
 	jr nc, .can_replace_pokemon
@@ -7429,6 +7656,12 @@ PrintThereWasNoEffectFromStatusText::
 	ldtx hl, ThereWasNoEffectFromPoisonConfusionText
 	cp POISONED | CONFUSED
 	ret z
+	ldtx hl, ThereWasNoEffectFromPoisonParalysisText
+	cp POISONED | PARALYZED
+	ret z
+	ldtx hl, ThereWasNoEffectFromPoisonSleepText
+	cp POISONED | ASLEEP
+	ret z
 	and PSN_DBLPSN
 	jr nz, .poison
 	ld a, c
@@ -7535,9 +7768,9 @@ InitVariablesToBeginDuel:
 	xor a
 	ld [wDuelFinished], a
 	ld [wDuelTurns], a
-	ld [wUnused_cce7], a
+	ld [wGoopGasAttackActiveTurns], a
+	ld [wPrizeCardsFaceUp], a
 	ld a, $ff
-	ld [wUnused_cc0f], a
 	ld [wPlayerAttackingCardIndex], a
 	ld [wPlayerAttackingAttackIndex], a
 	; LoadCardGameSettings already loaded the Duel Case animation preference.
@@ -7561,10 +7794,15 @@ InitVariablesToBeginTurn:
 	xor a
 	ld [wAlreadyPlayedEnergy], a
 	ld [wConfusionRetreatCheckWasUnsuccessful], a
-	ld [wGotHeadsFromSandAttackOrSmokescreenCheck], a
+	ld [wGotHeadsFromSandAttackSmokescreenOrLightningFlashCheck], a
+	ld [wTurnEndedDueToComputerError], a
+	ld [wEffectFailed], a
+	ld [wMetronomeEnergyCost], a
+	ld a, $ff
+	ld [wMiniMetronomeCoinTossResult], a
 	ldh a, [hWhoseTurn]
 	ld [wWhoseTurn], a
-	ret
+	jp ResetAttackAnimationIsPlaying
 
 ; make all Pokemon in the turn holder's play area able to evolve. called from the
 ; player's second turn on, in order to allow evolution of all Pokemon already played.
@@ -7574,11 +7812,22 @@ SetAllPlayAreaPokemonCanEvolve:
 	ld c, a
 	ld l, DUELVARS_ARENA_CARD_FLAGS
 .next_pkmn_loop
+	res PLAY_AREA_FLAG_UNK_2_F, [hl]
 	res USED_PKMN_POWER_THIS_TURN_F, [hl]
 	set CAN_EVOLVE_THIS_TURN_F, [hl]
 	inc l
 	dec c
 	jr nz, .next_pkmn_loop
+
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ld c, a
+	ld l, DUELVARS_ARENA_CARD_FLAGS
+.loop_non_turn_holder
+	res PLAY_AREA_FLAG_UNK_2_F, [hl]
+	inc l
+	dec c
+	jr nz, .loop_non_turn_holder
 	ret
 
 ; initializes duel variables such as cards in deck and in hand, or Pokemon in play area
@@ -7691,7 +7940,6 @@ ClearNonTurnTemporaryDuelvars::
 	ld [hli], a
 	ld [hli], a
 	ld [hli], a
-	ld [hli], a
 	ld [hl], a
 	ret
 
@@ -7705,12 +7953,12 @@ ClearNonTurnTemporaryDuelvars_CopyStatus::
 	ret
 
 ; update non-turn holder's DUELVARS_ARENA_CARD_LAST_TURN_DAMAGE
-; if wDefendingWasForcedToSwitch == 0: set to [wDealtDamage]
-; if wDefendingWasForcedToSwitch != 0: set to 0
+; if wForcedSwitchPlayAreaLocation == 0: set to [wDealtDamage]
+; if wForcedSwitchPlayAreaLocation != 0: set to 0
 UpdateArenaCardLastTurnDamage::
 	ld a, DUELVARS_ARENA_CARD_LAST_TURN_DAMAGE
 	call GetNonTurnDuelistVariable
-	ld a, [wDefendingWasForcedToSwitch]
+	ld a, [wForcedSwitchPlayAreaLocation]
 	or a
 	jr nz, .zero
 	ld a, [wDealtDamage]
@@ -8165,15 +8413,37 @@ PlayStatusConditionQueueAnimations::
 	ld d, a
 	inc hl
 	ld a, [hli] ; which condition to inflict
-	ld e, ATK_ANIM_SLEEP
 	cp ASLEEP
-	jr z, .got_anim
+	jr nz, .not_asleep
+	ld e, ATK_ANIM_SLEEP
+	ldh a, [hWhoseTurn]
+	cp d
+	jr nz, .got_anim
+	ld e, ATK_ANIM_OWN_SLEEP
+	jr .got_anim
+.not_asleep
 	ld e, ATK_ANIM_PARALYSIS
 	cp PARALYZED
 	jr z, .got_anim
-	ld e, ATK_ANIM_POISON
 	cp POISONED
+	jr nz, .not_poisoned
+	ld e, ATK_ANIM_POISON
+	; the side whose turn it is by now, and the one it really is
+	ld a, [wWhoseTurn]
+	ld c, a
+	ldh a, [hWhoseTurn]
+	cp c
+	jr z, .same_side
+	cp d
 	jr z, .got_anim
+	ld e, ATK_ANIM_OWN_POISON
+	jr .got_anim
+.same_side
+	cp d
+	jr nz, .got_anim
+	ld e, ATK_ANIM_OWN_POISON
+	jr .got_anim
+.not_poisoned
 	ld e, ATK_ANIM_POISON
 	cp DOUBLE_POISONED
 	jr z, .got_anim
@@ -8259,8 +8529,6 @@ PlayAttackAnimation::
 	ld [wDamageAnimPlayAreaLocation], a
 	ld a, [wWhoseTurn]
 	ld [wDamageAnimPlayAreaSide], a
-	ld a, [wTempNonTurnDuelistCardID]
-	ld [wDamageAnimCardID], a
 	ld hl, wDamageAnimAmount
 	ld [hl], e
 	inc hl

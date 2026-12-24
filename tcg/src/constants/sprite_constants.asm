@@ -157,5 +157,41 @@ DEF SPRITE_FRAME_OFFSET_SIZE EQU 4
 	const SPRITE_LIGHTNING          ; $6f
 	const SPRITE_PSYCHIC            ; $70
 	const SPRITE_FIGHTING           ; $71
+	const SPRITE_DUEL_SMALL_GLOW_2          ; $72
+	const SPRITE_DUEL_FIREBALLS             ; $73
+	const SPRITE_DUEL_BENCH_MANIPULATION    ; $74
+	const SPRITE_DUEL_PSYCHIC_BEAM          ; $75
+	const SPRITE_DUEL_PSYCHIC_BEAM_BENCH    ; $76
+	const SPRITE_DUEL_ROCK_THROW_2          ; $77
+	const SPRITE_DUEL_MEGA_PUNCH            ; $78
+	const SPRITE_DUEL_PSYPUNCH              ; $79
+	const SPRITE_DUEL_SLUDGE_PUNCH          ; $7a
+	const SPRITE_DUEL_ICE_PUNCH             ; $7b
+	const SPRITE_DUEL_KICK                  ; $7c
+	const SPRITE_DUEL_TAIL_SLAP             ; $7d
+	const SPRITE_DUEL_TAIL_WHIP             ; $7e
+	const SPRITE_DUEL_SLAP                  ; $7f
+	const SPRITE_DUEL_QUESTION_MARK_SMALL   ; $80
+	const SPRITE_DUEL_SKULL_BASH            ; $81
+	const SPRITE_DUEL_COIN_HURL             ; $82
+	const SPRITE_DUEL_TELEPORT              ; $83
+	const SPRITE_DUEL_FOLLOW_ME             ; $84
+	const SPRITE_DUEL_SWIFT                 ; $85
+	const SPRITE_DUEL_3D_ATTACK             ; $86
+	const SPRITE_DUEL_WATER_DROP_2          ; $87
+	const SPRITE_DUEL_FOCUS_BLAST           ; $88
+	const SPRITE_DUEL_FOCUS_BLAST_BENCH     ; $89
+	const SPRITE_DUEL_BONE2                 ; $8a
+	const SPRITE_DUEL_BIG_SNORE             ; $8b
+	const SPRITE_DUEL_RAZOR_LEAF            ; $8c
+	const SPRITE_DUEL_GUILLOTINE            ; $8d
+	const SPRITE_DUEL_VINE_PULL             ; $8e
+	const SPRITE_DUEL_PERPLEX               ; $8f
+	const SPRITE_DUEL_NINE_TAILS            ; $90
+	const SPRITE_DUEL_BONE_HEADBUTT         ; $91
+	const SPRITE_DUEL_DRILL_DIVE            ; $92
+	const SPRITE_DUEL_DARK_SONG             ; $93
+; of the second game's booster packs
+	const SPRITE_BOOSTER_PACK_GR_OAM
 
 DEF NUM_SPRITES EQU const_value

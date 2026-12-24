@@ -9,3 +9,6 @@ INCLUDE "audio/music2.asm"
 
 SECTION "Audio 3", ROMX
 INCLUDE "audio/sfx.asm"
+
+SECTION "Audio 4", ROMX
+INCLUDE "audio/sfx_gr.asm"

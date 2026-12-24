@@ -1,104 +1,139 @@
+; reads the 60 cards of a deck in SRAM at de (sDeck*Cards), 9 bits each, to hl, where
+; they are 2 bytes each and end with $0000. disables SRAM
+CopyDeckFromSRAM::
+	push bc
+	call EnableSRAM
+	push hl
+	ld b, DECK_SIZE
+.loop_low_bytes
+	ld a, [de]
+	inc de
+	ld [hli], a
+	inc hl
+	dec b
+	jr nz, .loop_low_bytes
+	xor a
+	ld [hli], a
+	ld [hl], a
+	pop hl
+	inc hl
+	ld b, DECK_SIZE
+.next_byte
+	ld a, [de]
+	inc de
+	ld c, a
+.next_bit
+	xor a
+	srl c
+	rla
+	ld [hli], a
+	inc hl
+	dec b
+	jr z, .done
+	ld a, b
+	and 7
+	cp DECK_SIZE % 8
+	jr nz, .next_bit
+	jr .next_byte
+.done
+	call DisableSRAM
+	pop bc
+	ret
+
+; the opposite: writes the 60 cards at hl to the deck in SRAM at de (sDeck*Cards).
+; if there are fewer of them, the rest must be 0. disables SRAM
+CopyDeckToSRAM::
+	push bc
+	call EnableSRAM
+	push hl
+	ld b, DECK_SIZE
+.loop_low_bytes
+	ld a, [hli]
+	inc hl
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .loop_low_bytes
+	pop hl
+	inc hl
+	ld b, DECK_SIZE + 8 - DECK_SIZE % 8
+.next_byte
+	ld c, 0
+.next_bit
+	ld a, b
+	cp 8 - DECK_SIZE % 8 + 1
+	jr c, .no_card ; carry is set
+	ld a, [hli]
+	inc hl
+	rra
+	jr .got_bit
+.no_card
+	or a
+.got_bit
+	rr c
+	dec b
+	ld a, b
+	and 7
+	jr nz, .next_bit
+	ld a, c
+	ld [de], a
+	inc de
+	ld a, b
+	or a
+	jr nz, .next_byte
+	call DisableSRAM
+	pop bc
+	ret
+
 ; return, in hl, the total amount of cards owned anywhere, including duplicates
 GetAmountOfCardsOwned::
 	push de
 	push bc
-	call EnableSRAM
-	ld hl, $0000
-	ld de, sDeck1Cards
-	ld c, NUM_DECKS
-.next_deck
-	ld a, [de]
-	or a
-	jr z, .skip_deck ; jump if deck empty
-	ld a, c
-	ld bc, DECK_SIZE
-	add hl, bc
-	ld c, a
-.skip_deck
-	ld a, sDeck2Cards - sDeck1Cards
-	add e
-	ld e, a
-	ld a, $0
-	adc d
-	ld d, a ; de = sDeck*Cards[x]
-	dec c
-	jr nz, .next_deck
-	; hl = DECK_SIZE * (no. of non-empty decks)
-	ld de, sCardCollection
+	call CreateTempCardCollection
+	ld hl, 0
+	ld de, wTempCardCollection
 .next_card
 	ld a, [de]
-	bit CARD_NOT_OWNED_F, a
-	jr nz, .skip_card
-	ld c, a ; card count in sCardCollection
-	ld b, $0
+	inc de
+	and CARD_COUNT_MASK
+	ld c, a
+	ld b, 0
 	add hl, bc
-.skip_card
-	inc e
-	jr nz, .next_card ; assumes sCardCollection is $100 bytes long (CARD_COLLECTION_SIZE)
-	call DisableSRAM
+	ld a, d
+	cp HIGH(wTempCardCollection + CARD_COLLECTION_SIZE)
+	jr nz, .next_card
 	pop bc
 	pop de
 	ret
 
 ; return carry if the count in sCardCollection plus the count in each deck (sDeck*)
-; of the card with id given in a is 0 (if card not owned).
+; of the card with id given in de is 0 (if card not owned).
 ; also return the count (total owned amount) in a.
 GetCardCountInCollectionAndDecks::
 	push hl
 	push de
 	push bc
-	call EnableSRAM
-	ld c, a
-	ld b, $0
-	ld hl, sDeck1Cards
-	ld d, NUM_DECKS
-.next_deck
-	ld a, [hl]
-	or a
-	jr z, .deck_done ; jump if deck empty
-	push hl
-	ld e, DECK_SIZE
-.next_card
-	ld a, [hli]
-	cp c
-	jr nz, .no_match
-	inc b ; this deck card matches card c
-.no_match
-	dec e
-	jr nz, .next_card
-	pop hl
-.deck_done
 	push de
-	ld de, sDeck2Cards - sDeck1Cards
-	add hl, de
+	call CreateTempCardCollection
 	pop de
-	dec d
-	jr nz, .next_deck
-	; all decks done
-	ld h, HIGH(sCardCollection)
-	ld l, c
+	ld hl, wTempCardCollection
+	add hl, de
 	ld a, [hl]
-	bit CARD_NOT_OWNED_F, a
-	jr nz, .done
-	add b ; if card seen, add b to count
-.done
-	and CARD_COUNT_MASK
-	call DisableSRAM
 	pop bc
 	pop de
 	pop hl
-	or a
+	and CARD_COUNT_MASK
 	ret nz
 	scf
 	ret
 
-; return carry if the count in sCardCollection of the card with id given in a is 0.
+; return carry if the count in sCardCollection of the card with id given in de is 0.
 ; also return the count (amount owned outside of decks) in a.
 GetCardCountInCollection::
 	push hl
 	call EnableSRAM
-	ld h, HIGH(sCardCollection)
-	ld l, a
+	ld hl, sCardCollection
+	add hl, de
 	ld a, [hl]
 	call DisableSRAM
 	pop hl
@@ -114,54 +149,51 @@ CreateTempCardCollection::
 	ld de, wTempCardCollection
 	ld bc, CARD_COLLECTION_SIZE
 	call CopyDataHLtoDE
-	ld de, sDeck1Name
+	ld de, sDeck1Cards
 	call .AddDeckCards
-	ld de, sDeck2Name
+	ld de, sDeck2Cards
 	call .AddDeckCards
-	ld de, sDeck3Name
+	ld de, sDeck3Cards
 	call .AddDeckCards
-	ld de, sDeck4Name
-	call .AddDeckCards
-	call DisableSRAM
-	ret
+	ld de, sDeck4Cards
 
-; adds the cards from a deck to wTempCardCollection given de = sDeck*Name
+; adds the cards from a deck to wTempCardCollection given de = sDeck*Cards
 .AddDeckCards:
-	ld a, [de]
-	or a
-	ret z ; return if empty name (empty deck)
-	ld hl, sDeck1Cards - sDeck1Name
-	add hl, de
-	ld e, l
-	ld d, h
-	ld h, HIGH(wTempCardCollection)
-	ld c, DECK_SIZE
+	ld hl, wTempSavedDeckCards
+	call CopyDeckFromSRAM
+	ld hl, wTempSavedDeckCards
 .next_card_loop
-	ld a, [de] ; count of current card being added
-	inc de ; move to next card for next iteration
-	ld l, a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	ret z
+	push hl
+	ld hl, wTempCardCollection
+	add hl, de
 	inc [hl] ; increment count
-	dec c
-	jr nz, .next_card_loop
-	ret
+	pop hl
+	jr .next_card_loop
 
-; add card with id given in a to sCardCollection, provided that
+; add card with id given in de to sCardCollection, provided that
 ; the player has less than MAX_AMOUNT_OF_CARD (99) of them
 AddCardToCollection::
 	push hl
 	push de
 	push bc
-	ld l, a
-	push hl
+	push de
 	call CreateTempCardCollection
-	pop hl
+	pop de
 	call EnableSRAM
-	ld h, HIGH(wTempCardCollection)
+	ld hl, wTempCardCollection
+	add hl, de
 	ld a, [hl]
 	and CARD_COUNT_MASK
 	cp MAX_AMOUNT_OF_CARD
 	jr nc, .already_max
-	ld h, HIGH(sCardCollection)
+	ld hl, sCardCollection
+	add hl, de
 	ld a, [hl]
 	and CARD_COUNT_MASK
 	inc a
@@ -173,12 +205,12 @@ AddCardToCollection::
 	pop hl
 	ret
 
-; remove a card with id given in a from sCardCollection (decrement its count if non-0)
+; remove a card with id given in de from sCardCollection (decrement its count if non-0)
 RemoveCardFromCollection::
 	push hl
 	call EnableSRAM
-	ld h, HIGH(sCardCollection)
-	ld l, a
+	ld hl, sCardCollection
+	add hl, de
 	ld a, [hl]
 	and CARD_COUNT_MASK
 	jr z, .zero
@@ -189,32 +221,33 @@ RemoveCardFromCollection::
 	pop hl
 	ret
 
-; return the amount of different cards that the player has collected in d
-; return NUM_CARDS in e, minus 1 if VENUSAUR_LV64 or MEW_LV15 has not been collected (minus 2 if neither)
+; return the amount of different cards that the player has collected in de
+; return NUM_CARDS in bc, minus 1 if VENUSAUR_LV64 or MEW_LV15 has not been collected (minus 2 if neither)
 GetCardAlbumProgress::
 	push hl
 	call EnableSRAM
-	ld e, NUM_CARDS
-	ld h, HIGH(sCardCollection)
-	ld l, VENUSAUR_LV64
-	bit CARD_NOT_OWNED_F, [hl]
+	ld bc, NUM_CARDS
+	ld a, [sCardCollection + VENUSAUR_LV64]
+	bit CARD_NOT_OWNED_F, a
 	jr z, .next1
-	dec e ; if VENUSAUR_LV64 not owned
+	dec bc ; if VENUSAUR_LV64 not owned
 .next1
-	ld l, MEW_LV15
-	bit CARD_NOT_OWNED_F, [hl]
+	ld a, [sCardCollection + MEW_LV15]
+	bit CARD_NOT_OWNED_F, a
 	jr z, .next2
-	dec e ; if MEW_LV15 not owned
+	dec bc ; if MEW_LV15 not owned
 .next2
-	ld d, LOW(sCardCollection)
-	ld l, d
+	ld de, 0
+	ld hl, sCardCollection
 .next_card
 	bit CARD_NOT_OWNED_F, [hl]
 	jr nz, .skip
-	inc d ; if this card owned
+	inc de ; if this card owned
 .skip
-	inc l
-	jr nz, .next_card ; assumes sCardCollection is $100 bytes long (CARD_COLLECTION_SIZE)
+	inc hl
+	ld a, h
+	cp HIGH(sCardCollection + CARD_COLLECTION_SIZE)
+	jr nz, .next_card
 	call DisableSRAM
 	pop hl
 	ret

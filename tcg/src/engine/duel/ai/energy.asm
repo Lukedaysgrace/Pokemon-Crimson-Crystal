@@ -267,7 +267,7 @@ AIProcessEnergyCards:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	pop hl
 
 .loop_id_list
@@ -475,7 +475,7 @@ DetermineAIScoreOfAttackEnergyRequirement:
 ; if current card is ZapdosLv64, don't add to score.
 ; if there is no surplus energy, encourage playing energy.
 .discard_energy
-	ld a, [wLoadedCard1ID]
+	lda_id wLoadedCard1ID
 	cp ZAPDOS_LV64
 	jr z, .check_evolution
 	call CheckIfNoSurplusEnergyForAttack
@@ -907,7 +907,7 @@ AITryToPlayEnergyCard:
 	cp $ff
 	jr z, .look_for_any_energy
 	ldh [hTemp_ffa0], a
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp DOUBLE_COLORLESS_ENERGY
 	jr nz, .loop_1
@@ -926,7 +926,7 @@ AITryToPlayEnergyCard:
 	call CheckIfOpponentHasBossDeckID
 	jr nc, .load_card
 	push af
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp DOUBLE_COLORLESS_ENERGY
 	pop bc
@@ -1040,6 +1040,6 @@ CheckSpecificDecksToAttachDoubleColorless:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	ret

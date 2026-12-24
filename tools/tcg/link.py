@@ -335,12 +335,12 @@ class Linker:
         need = {b: {} for b, _, _ in self.code_banks}
         for b, name, sections in self.code_banks:
             for s in sections:
-                user, second = self.pointer_user(s)
+                user, others = self.pointer_user(s)
                 for p, kind, v in self.refs[s]:
                     t = v.section
                     if t.place != 'code' or kind in ('far', 'jr'):
                         continue
-                    if user != b and t.is_data and t.bank == b or t.bank == second:
+                    if user != b and t.is_data and t.bank == b or t.bank in others:
                         continue
                     if t.bank != user and (kind == 'call' or self.is_function_pointer(s, p, v)):
                         need[user].setdefault(self.key(s, p, v))
@@ -358,13 +358,13 @@ class Linker:
                 self.error('code bank "%s" is $%x bytes too big' % (name, address - 0x8000))
 
     def pointer_user(self, s):
-        """(bank that is mapped when pointers in s are used, bank that is mapped
-        if bit 15 of the pointer is set)"""
+        """(bank that is mapped when pointers in s are used, the banks that are
+        mapped if bit 15, bit 14 or both are inverted in the pointer)"""
         for prefix, markers in self.layout.pointer_bank:
             if s.name.startswith(prefix):
                 banks = [self.p.by_name[m].bank for m in markers]
-                return banks[0], banks[1] if len(banks) > 1 else None
-        return s.bank, None
+                return banks[0], banks[1:]
+        return s.bank, []
 
     def is_function_pointer(self, s, p, v):
         return not v.section.is_data
@@ -430,11 +430,11 @@ class Linker:
             if kind == 'call':
                 return self.common_stubs[self.key(s, p, v)]
             return plain if t in s.bank_refs or self.allowed(s, v) else None
-        user, second = self.pointer_user(s)
+        user, others = self.pointer_user(s)
         if t.bank == user or t.is_data and t.bank == s.bank:
             return plain
-        if t.bank == second:
-            return plain | 0x8000
+        if t.bank in others:
+            return plain ^ (0x8000, 0x4000, 0xc000)[others.index(t.bank)]
         stub = self.stubs.get((user, self.key(s, p, v)))
         if stub is not None:
             return stub

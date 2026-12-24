@@ -413,10 +413,10 @@ s5_b2fb:: db ; b2fb
 ; This is the live copy. What counts is in "Card game saves".
 sCardBlock:: ; b800
 	ds CARD_BLOCK_SIZE
-sCardBlockEnd:: ; bc00
+sCardBlockEnd:: ; bd00
 	assert sCardBlock == TCG_sCardBlock
 
-	ds $245 ; the decks at a deck machine (sAutoDecks in tcg/src/sram.asm)
+	ds $145
 
 s5_be45:: db ; be45
 s5_be46:: db ; be46
@@ -433,5 +433,8 @@ sPokeDBItemHigh:: ds 2 * MONDB_ENTRIES
 
 SECTION "Card game saves", SRAM, BANK[2]
 ; engine/tcg/save.asm: magic number, version, checksum, and the card block
-sCardSave::       ds 5 + CARD_BLOCK_SIZE
+sCardSave::
+	ds 5 + $400
+sOldBackupCardSave:: ; where the backup was when the card block was $400 bytes
+	ds CARD_BLOCK_SIZE - $400
 sBackupCardSave:: ds 5 + CARD_BLOCK_SIZE

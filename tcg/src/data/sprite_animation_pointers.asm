@@ -223,4 +223,40 @@ SpriteAnimations:
 	removed_entry ; SPRITE_ANIM_214
 	removed_entry ; SPRITE_ANIM_215
 	removed_entry ; SPRITE_ANIM_216
+	anim_data_pointer AnimData217 ; SPRITE_ANIM_217, DUEL_ANIM_GLOW_BENCH
+	anim_data_pointer AnimData218 ; SPRITE_ANIM_218, DUEL_ANIM_FIREBALL
+	anim_data_pointer AnimData219 ; SPRITE_ANIM_219, DUEL_ANIM_CONTINUOUS_FIREBALL
+	anim_data_pointer AnimData220 ; SPRITE_ANIM_220, DUEL_ANIM_BENCH_MANIPULATION
+	anim_data_pointer AnimData221 ; SPRITE_ANIM_221, DUEL_ANIM_PSYCHIC_BEAM
+	anim_data_pointer AnimData222 ; SPRITE_ANIM_222, DUEL_ANIM_PSYCHIC_BEAM_BENCH
+	anim_data_pointer AnimData223 ; SPRITE_ANIM_223, DUEL_ANIM_BOULDER_SMASH
+	anim_data_pointer AnimData224 ; SPRITE_ANIM_224, DUEL_ANIM_MEGA_PUNCH
+	anim_data_pointer AnimData225 ; SPRITE_ANIM_225, DUEL_ANIM_PSYPUNCH
+	anim_data_pointer AnimData226 ; SPRITE_ANIM_226, DUEL_ANIM_SLUDGE_PUNCH
+	anim_data_pointer AnimData227 ; SPRITE_ANIM_227, DUEL_ANIM_ICE_PUNCH
+	anim_data_pointer AnimData228 ; SPRITE_ANIM_228, DUEL_ANIM_KICK
+	anim_data_pointer AnimData229 ; SPRITE_ANIM_229, DUEL_ANIM_TAIL_SLAP
+	anim_data_pointer AnimData230 ; SPRITE_ANIM_230, DUEL_ANIM_TAIL_WHIP
+	anim_data_pointer AnimData231 ; SPRITE_ANIM_231, DUEL_ANIM_SLAP
+	anim_data_pointer AnimData232 ; SPRITE_ANIM_232, DUEL_ANIM_QUESTION_MARK_BENCH
+	anim_data_pointer AnimData233 ; SPRITE_ANIM_233, DUEL_ANIM_SKULL_BASH
+	anim_data_pointer AnimData234 ; SPRITE_ANIM_234, DUEL_ANIM_COIN_HURL
+	anim_data_pointer AnimData235 ; SPRITE_ANIM_235, DUEL_ANIM_TELEPORT
+	anim_data_pointer AnimData236 ; SPRITE_ANIM_236, DUEL_ANIM_FOLLOW_ME
+	anim_data_pointer AnimData237 ; SPRITE_ANIM_237, DUEL_ANIM_SWIFT
+	anim_data_pointer AnimData238 ; SPRITE_ANIM_238, DUEL_ANIM_3D_ATTACK
+	anim_data_pointer AnimData239 ; SPRITE_ANIM_239, DUEL_ANIM_DRY_UP
+	anim_data_pointer AnimData240 ; SPRITE_ANIM_240, DUEL_ANIM_FOCUS_BLAST
+	anim_data_pointer AnimData241 ; SPRITE_ANIM_241, DUEL_ANIM_FOCUS_BLAST_BENCH
+	anim_data_pointer AnimData242 ; SPRITE_ANIM_242, DUEL_ANIM_BONE_TOSS_BENCH
+	anim_data_pointer AnimData243 ; SPRITE_ANIM_243, DUEL_ANIM_COIN_HURL_BENCH
+	anim_data_pointer AnimData244 ; SPRITE_ANIM_244, DUEL_ANIM_BIG_SNORE
+	anim_data_pointer AnimData245 ; SPRITE_ANIM_245, DUEL_ANIM_RAZOR_LEAF
+	anim_data_pointer AnimData246 ; SPRITE_ANIM_246, DUEL_ANIM_GUILLOTINE
+	anim_data_pointer AnimData247 ; SPRITE_ANIM_247, DUEL_ANIM_VINE_PULL
+	anim_data_pointer AnimData248 ; SPRITE_ANIM_248, DUEL_ANIM_PERPLEX
+	anim_data_pointer AnimData249 ; SPRITE_ANIM_249, DUEL_ANIM_NINE_TAILS
+	anim_data_pointer AnimData250 ; SPRITE_ANIM_250, DUEL_ANIM_BONE_HEADBUTT
+	anim_data_pointer AnimData251 ; SPRITE_ANIM_251, DUEL_ANIM_DRILL_DIVE
+	anim_data_pointer AnimData252 ; SPRITE_ANIM_252, DUEL_ANIM_DARK_SONG
 	assert_table_length NUM_SPRITE_ANIMS

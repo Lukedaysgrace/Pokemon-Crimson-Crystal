@@ -49,9 +49,9 @@ CASES = {
     'Strikes Back': ('MACHAMP', {}, {}, lambda d: d, True),
 }
 POWERS = ('Doll', 'Fossil', 'Thick Skinned', 'Neutralizing Shield', 'Transparency', 'Invisible Wall', 'Kabuto Armor', 'Strikes Back')
-# luck decides these, or they are about something other than the Defending Pokemon
+# luck decides these, or they are about something other than the Defending Pokemon (new_cards.py has those)
 LEFT_OUT = r'random|damage counters? on the Defending|was attacked last turn|Metronome|replace Ditto|' \
-           r'Unless this attack Knocks Out|any number of <FIRE>|half the Defending|reattach'
+           r'Unless this attack Knocks Out|any number of <FIRE>|half the Defending|reattach|any other effects on the Defending|shuffles his or her Active|[Ss]earch your deck for'
 
 
 class Attacks(Scenes):
@@ -79,6 +79,10 @@ class Attacks(Scenes):
             foe.sub1 = c[1, theirs['sub1']]
         if 'sub2' in mine:
             me.sub2 = c[2, mine['sub2']]
+        if re.search('<WATER> Energy cards? attached to that', attack['text']):
+            foe.mons[0].energy = ['WATER_ENERGY']
+        if 'only use this attack if' in attack['text'] and 'is Asleep' in attack['text']:
+            return None, 'needs to be Asleep'
         if 'unless the Defending Pokémon is Asleep' in attack['text'] and not self.find(target).trainer:
             foe.mons[0].status = 2
         first = [i for i, a in enumerate(card['attacks']) if a['name'] and a['kind'] != 'POKEMON_POWER']
@@ -89,12 +93,12 @@ class Attacks(Scenes):
         order = ['a', 'down', 'a', 'down', 'a', 'left', 'a']
 
         def press(n, where):
-            if order and 'HandleProphecyScreen' in self.g.callers():
+            if order and ('HandleProphecyScreen' in self.g.callers() or len(order) < 7 and where == 'HandleYesOrNoMenu'):
                 return order.pop(0)
             if where == 'DisplayCardPage' and {'DisplayCardPage', 'OpenCardPage'} & set(self.g.callers()[:4]):
                 return 'b'
-            return choose[n % len(choose)] if n < 40 else ('a', 'down', 'a', 'b')[n % 4]
-        before, after, problem = self.play(me, foe, keys, press, ['heads' if heads else 'tails'], 5, limit=100)
+            return choose[n % len(choose)] if n < 40 else ('a', 'down', 'a', 'b', 'a', 'b', 'b', 'left', 'a', 'down')[n % 10]
+        before, after, problem = self.play(me, foe, keys, press, ['heads' if heads else 'tails'], 5, limit=160)
         if problem or not self.after:
             return None, problem or 'the turn never ended'
         a, b = before[1], after[1]
@@ -146,14 +150,18 @@ def main():
                         expected, still = lambda d: d, True  # it brings the Toxic Gas along
                     elif power and target not in ('CLEFAIRY_DOLL', 'MYSTERIOUS_FOSSIL') and 'unless the Defending Pokémon is Asleep' in attack['text']:
                         expected, still = lambda d: d, True  # and has no Power then
+                    elif effects is True and 'move all damage counters from' in attack['text']:
+                        expected, still = lambda d: d, True  # Trans Damage: moving counters isn't damage
                     else:
                         expected, still = left, effects
                     if key not in plain:
                         plain[key] = table.attack(number, index, target, {}, {}, power and target not in ('CLEFAIRY_DOLL', 'MYSTERIOUS_FOSSIL'), heads)
                     a, problem = plain[key]
                     b, problem2 = table.attack(number, index, target, mine, theirs, False, heads)
+                    if problem == problem2 == 'needs to be Asleep':
+                        continue  # new_cards.py does that
                     runs += 1
-                    if problem and problem2 and power and re.search('Choose 1 of the Def|has a Weakness|if the Defending Pokémon is Asleep|unless the Defending', attack['text']):
+                    if problem and problem2 and power and re.search('[Cc]hoose 1 of the Def|has a Weakness|if the Defending Pokémon is Asleep|unless the Defending', attack['text']):
                         continue  # there is nothing to use it on
                     problems = [p for p in (problem and 'without: ' + problem, problem2) if p]
                     if not problems:
@@ -166,10 +174,13 @@ def main():
                                 should = 0
                             if b[what] != should:
                                 problems.append('%s is %s, not %s' % (what, b[what], should))
-                        if b['bench'] != a['bench'] and 'Defending' not in attack['text'].split('Bench')[0][-60:]:
+                        if mine and 'Do the damage to the new Defending Pokémon' in attack['text']:
+                            a = dict(a, bench=[d and left(d) for d in a['bench']])  # Drag Off
+                        if b['bench'] != a['bench'] and b['moved'] == a['moved'] and 'Defending' not in attack['text'].split('Bench')[0][-60:]:
                             problems.append('damage to the Bench is %s, not %s' % (b['bench'], a['bench']))
                         own = a['own']
-                        if name == 'Strikes Back' and b['damage'] and expected is left:
+                        # Stare turns the Power off before it could strike back, as in the original
+                        if name == 'Strikes Back' and b['damage'] and expected is left and attack['name'] != 'Stare':
                             own = min(a['own hp'], own + 10)
                         if name == 'PlusPower' and own:  # any Active Pokemon, the text says
                             own = min(a['own hp'], own + 10)

@@ -2,7 +2,7 @@
 ; in the card confirmation list shown
 ; when cards are missing for some deck configuration
 ; hl = deck name
-; de = deck cards
+; de = deck cards, in SRAM, or a list of card IDs in WRAM
 HandleDeckMissingCardsList:
 ; read deck name from hl and cards from de
 	push de
@@ -10,7 +10,21 @@ HandleDeckMissingCardsList:
 	call CopyListFromHLToDEInSRAM
 	pop de
 	ld hl, wCurDeckCards
+	ld a, d
+	cp HIGH($c000)
+	jr nc, .from_wram
 	call CopyDeckFromSRAM
+	jr .got_cards
+.from_wram
+	; a list made by TryBuildDeckMachineDeck
+	ld b, DECK_SIZE_BYTES + 2
+.loop_copy
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec b
+	jr nz, .loop_copy
+.got_cards
 
 	ld a, NUM_FILTERS
 	ld hl, wCardFilterCounts
@@ -1035,22 +1049,24 @@ PrintDeckMachineEntry:
 	ld bc, DECK_NAME_SIZE
 	add hl, bc
 
-	call EnableSRAM
-	ld de, wTempCardCollection
-	lb bc, 0, 0
+	ld d, h
+	ld e, l
+	ld hl, wTempSavedDeckCards
+	call CopyDeckFromSRAM
+	ld hl, wTempSavedDeckCards
+	ld c, 0
 .loop
-	inc b
-	ld a, DECK_SIZE
-	cp b
-	jr c, .done
 	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .done
 	push hl
-	ld l, a
-	ld h, $00
+	ld hl, wTempCardCollection
 	add hl, de
 	ld a, [hl]
 	and CARD_COUNT_MASK
-	or a
 	jr z, .none
 	dec a
 	ld [hl], a
@@ -1062,7 +1078,6 @@ PrintDeckMachineEntry:
 	jr .loop
 .done
 	ld a, c
-	call DisableSRAM
 	ret
 
 ; counts how many decks in sSavedDecks are not empty
@@ -1288,18 +1303,20 @@ SafelySwitchToTempSRAMBank:
 ; have enough cards to build deck pointed by hl
 ; hl = pointer to cards of deck to check
 CheckIfHasEnoughCardsToBuildDeck:
-	call EnableSRAM
-	ld de, wTempCardCollection
-	ld b, 0
+	ld d, h
+	ld e, l
+	ld hl, wTempSavedDeckCards
+	call CopyDeckFromSRAM
+	ld hl, wTempSavedDeckCards
 .loop
-	inc b
-	ld a, DECK_SIZE
-	cp b
-	jr c, .no_carry
 	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	ret z ; no carry
 	push hl
-	ld l, a
-	ld h, $00
+	ld hl, wTempCardCollection
 	add hl, de
 	ld a, [hl]
 	or a
@@ -1313,50 +1330,29 @@ CheckIfHasEnoughCardsToBuildDeck:
 
 .set_carry
 	pop hl
-	call DisableSRAM
 	scf
-	ret
-
-.no_carry
-	call DisableSRAM
-	or a
 	ret
 
 ; outputs in a the first slot that is empty to build a deck
 ; if no empty slot is found, return carry
 FindFirstEmptyDeckSlot:
-	ld hl, sDeck1Cards
-	ld a, [hl]
-	or a
-	jr nz, .check_deck_2
-	xor a
-	ret
-
-.check_deck_2
-	ld hl, sDeck2Cards
-	ld a, [hl]
-	or a
-	jr nz, .check_deck_3
-	ld a, 1
-	ret
-
-.check_deck_3
-	ld hl, sDeck3Cards
-	ld a, [hl]
-	or a
-	jr nz, .check_deck_4
-	ld a, 2
-	ret
-
-.check_deck_4
-	ld hl, sDeck4Cards
-	ld a, [hl]
-	or a
-	jr nz, .set_carry
-	ld a, 3
-	ret
-
-.set_carry
+	ld hl, sDeck1Name
+	ld b, 0
+.loop
+	push hl
+	push bc
+	call CheckIfDeckHasCards
+	pop bc
+	pop hl
+	ld a, b
+	ccf
+	ret nc ; this one is empty
+	ld de, DECK_STRUCT_SIZE
+	add hl, de
+	inc b
+	ld a, b
+	cp NUM_DECKS
+	jr nz, .loop
 	scf
 	ret
 
@@ -1565,7 +1561,11 @@ TryBuildDeckMachineDeck:
 	call CopyNBytesFromHLToDE
 
 	; remove the needed cards from collection
-	ld hl, wDeckToBuild + DECK_NAME_SIZE
+	ld de, wDeckToBuild + DECK_NAME_SIZE
+	ld hl, wTempSavedDeckCards
+	call CopyDeckFromSRAM
+	call EnableSRAM
+	ld hl, wTempSavedDeckCards
 	call SafelySwitchToSRAM0
 	call DecrementDeckCardsInCollection
 
@@ -1687,13 +1687,10 @@ TryBuildDeckMachineDeck:
 	call GetSelectedSavedDeckPtr
 	ld hl, DECK_NAME_SIZE
 	add hl, de
-	ld de, wCurDeckCards
-	ld b, DECK_SIZE
-	call EnableSRAM
-	call CopyNBytesFromHLToDE
-	call DisableSRAM
-	xor a ; terminator byte for deck
-	ld [wCurDeckCards + DECK_SIZE], a
+	ld d, h
+	ld e, l
+	ld hl, wCurDeckCards
+	call CopyDeckFromSRAM
 	call SortCurDeckCardsByID
 	call CreateCurDeckUniqueCardList
 
@@ -1710,32 +1707,39 @@ TryBuildDeckMachineDeck:
 	ld de, wFilteredCardList
 .loop_deck_configuration
 	ld a, [hli]
-	or a
-	jr z, .finish_missing_card_list
+	ld c, a
+	ld a, [hli]
 	ld b, a
-	push bc
-	push de
+	or c
+	jr z, .finish_missing_card_list
 	push hl
-	ld hl, wCurDeckCards
+	push de
+	ld d, b
+	ld e, c
 	call .CheckIfCardIsMissing
-	pop hl
 	pop de
-	pop bc
+	pop hl
 	jr nc, .loop_deck_configuration
 	; this card is missing
 	; store in wFilteredCardList this card ID
 	; a number of times equal to the amount still needed
-	ld c, a
-	ld a, b
 .loop_number_missing
+	push af
+	ld a, c
 	ld [de], a
 	inc de
-	dec c
+	ld a, b
+	ld [de], a
+	inc de
+	pop af
+	dec a
 	jr nz, .loop_number_missing
 	jr .loop_deck_configuration
 
 .finish_missing_card_list
-	xor a ; terminator byte
+	xor a ; terminator
+	ld [de], a
+	inc de
 	ld [de], a
 
 	ldtx bc, TheseCardsAreNeededToBuildThisDeckText
@@ -1752,122 +1756,32 @@ TryBuildDeckMachineDeck:
 	call HandleDeckMissingCardsList
 	jp .set_carry_and_return
 
-; checks if player has enough cards with ID given in register a
-; in the collection to build the deck and, if not, returns
-; carry set and outputs in a the difference
-; a = card ID
-; hl = deck cards
+; checks if player has enough cards with ID given in register de
+; in the collection to build the deck in wCurDeckCards and, if not,
+; returns carry set and outputs in a the difference
+; preserves bc
 .CheckIfCardIsMissing
-	call .GetCardCountFromDeck
+	push bc
+	ld hl, wCurDeckCards
+	call CountCardInList
+	ld b, a ; card count in deck
 	ld hl, wTempCardCollection
-	push de
-	call .GetCardCountFromCollection
-	ld a, e
-	pop de
-
-	; d = card count in deck
-	; a = card count in collection
-	cp d
-	jr c, .not_enough
-	or a
-	ret
-
-.not_enough
-; needs more cards than player owns in collection
-; return carry set and the number of cards needed
-	ld e, a
-	ld a, d
-	sub e
-	scf
-	ret z
-
-; returns in d the card count of card ID given in register a
-; that is found in the card list in hl
-; a = card ID
-; hl = deck cards
-.GetCardCountFromDeck
-	push af
-	ld e, a
-	ld d, 0
-.loop_deck_cards
-	ld a, [hli]
-	or a
-	jr z, .done_deck_cards
-	cp e
-	jr nz, .loop_deck_cards
-	inc d
-	jr .loop_deck_cards
-.done_deck_cards
-	pop af
-	ret
-
-; returns in e the card count of card ID given in register a
-; that is found in the card collection
-; a = card ID
-; hl = card collection
-.GetCardCountFromCollection
-	push af
-	ld e, a
-	ld d, $0
 	add hl, de
 	ld a, [hl]
 	and CARD_COUNT_MASK
-	ld e, a
-	pop af
-	ret
-
-PrinterMenu_DeckConfiguration:
-	xor a
-	ld [wCardListVisibleOffset], a
-	call ClearScreenAndDrawDeckMachineScreen
-	ld a, DECK_SIZE
-	ld [wNumDeckMachineEntries], a
-
-	xor a
-.start_selection
-	ld hl, DeckMachineSelectionParams
-	call InitCardSelectionParams
-	call DrawListScrollArrows
-	call PrintNumSavedDecks
-	ldtx hl, PleaseChooseDeckConfigurationToPrintText
-	call DrawWideTextBox_PrintText
-	ldtx de, PleaseChooseDeckConfigurationToPrintText
-	call InitDeckMachineDrawingParams
-.loop_input
-	call HandleDeckMachineSelection
-	jr c, .start_selection
-	cp MENU_CANCEL
+	ld c, a ; card count in collection
+	ld a, b
+	sub c
+	pop bc
+	jr c, .enough
 	ret z
-
-	ld b, a
-	ld a, [wCardListVisibleOffset]
-	add b
-	ld [wSelectedDeckMachineEntry], a
-	call CheckIfSelectedDeckMachineEntryIsEmpty
-	jr c, .loop_input
-	call DrawWideTextBox
-	ldtx hl, PrintThisDeckText
-	call YesOrNoMenuWithText
-	jr c, .no
-	call GetSelectedSavedDeckPtr
-	ld hl, DECK_NAME_SIZE
-	add hl, de
-	ld de, wCurDeckCards
-	ld b, DECK_SIZE
-	call EnableSRAM
-	call CopyNBytesFromHLToDE
-	call DisableSRAM
-	xor a ; terminator byte for deck
-	ld [wCurDeckCards + DECK_SIZE], a
-	call SortCurDeckCardsByID
-	ld a, [wSelectedDeckMachineEntry]
-	bank1call PrintDeckConfiguration
-	call ClearScreenAndDrawDeckMachineScreen
-
-.no
-	ld a, [wTempDeckMachineCursorPos]
-	ld [wCardListCursorPos], a
-	jp .start_selection
+; needs more cards than player owns in collection
+; return carry set and the number of cards needed
+	scf
+	ret
+.enough
+	or a
+	ret
 
 HandleAutoDeckMenu:
 	ld a, [wCurAutoDeckMachine]

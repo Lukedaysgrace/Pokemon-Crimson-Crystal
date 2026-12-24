@@ -109,7 +109,7 @@ AIDoTurn_LegendaryZapdos:
 ; go through normal AI energy attach routine.
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, VOLTORB
 	cp e
 	jr nz, .check_electabuzz

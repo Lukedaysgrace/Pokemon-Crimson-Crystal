@@ -26,7 +26,7 @@ Crimson only INCBINs (`tcg_banks.asm`). One of the two runs at a time:
 | WRAM $D000-$DFFF | bank 6, which is scratch in Crimson. Interrupts and calls between banks: $D700 |
 | HRAM, registers | the card game's. Crimson's are in the section "TCG Swap", WRAM bank 4 |
 | SRAM bank 7 $A000-$B7FF | scratch |
-| SRAM bank 7 $B800-$BBFF | the cards, `sCardBlock` |
+| SRAM bank 7 $B800-$BCFF | the cards, `sCardBlock` |
 | SRAM bank 2 | the cards as saved: `sCardSave`, `sBackupCardSave` |
 
 The Battle Tower uses WRAM bank 3, so there must be no duels in it.
@@ -43,7 +43,7 @@ on. `CARD_PROGRESS_*` in `constants/tcg_constants.asm` is their layout, and
 | `maps/Tcg*.asm` | scripts and people |
 | `macros/scripts/card_game.asm` | `card_duelist`, `card_club_master`, `card_trade` and others |
 | `engine/tcg/visitors.asm` | Ronald and Imakuni? in the entrances |
-| `data/tcg/rewards.asm` | booster packs for each opponent |
+| `data/tcg/rewards.asm` | booster packs and promotional card for each opponent |
 | `data/tcg/characters.asm` | who looks like whom |
 | `gfx/tcg/characters/`, `gfx/tilesets/tcg/`, `data/tilesets/tcg/` | the art |
 
@@ -67,6 +67,25 @@ either the script or the result, not both. `duelists.py --characters` leaves the
 The opponent's name, picture, music and number of prizes belong to the deck: they are in
 `tcg/src/data/duel/duel_configurations.asm`.
 
+### Cards
+
+There are 448 cards: the 228 of the first game ($01-$E4) and 220 of the second one ($100-$1DB,
+`tcg/src/constants/card_constants.asm`). A card ID is a word everywhere in `tcg/src/`:
+`cp16`, `cphl` and `dw`, never `cp BULBASAUR`. In Crimson's scripts a card is still a byte.
+The few cards of the second game that somebody gives have a `TCG_NEW_CARD_*` in
+`constants/tcg_constants.asm`, which is the ID less $100 (`TCG_MODE_NEW_CARDS`).
+
+| | |
+|---|---|
+| `tcg/src/data/cards_gr.asm` | the second game's cards |
+| `tcg/src/engine/duel/effect_commands_gr.asm`, `effect_functions_gr*.asm` | their attacks, Powers and Trainers |
+| `tcg/src/text/text_gr*.asm` | their texts |
+| `tcg/src/gfx/cards/gr/` | their pictures: the `.png` and a `.cardpal` with the palettes |
+| `tcg/src/data/booster_packs.asm` | what is in which pack (`SecondGameCardSets` for the first game's cards in the second game's packs) |
+
+Three cards have the name and level of another one but aren't the same: Moltres Lv37 (Dry Up),
+Magnemite Lv15 (Magnet Move) and Meowth Lv14 (Clear Profit) are the second game's, `*_GB2_*`.
+
 ### Change a deck
 
 Decks are in `tcg/src/data/decks.asm`, 60 cards each. Then `make tcg` and `make`. The AI has rules
@@ -86,7 +105,8 @@ Where a club's exit leads is one line in `constants/tcg_constants.asm`:
 ### Special scenes
 
 - `TcgChallengeHall`: three duels with random club members. `PickCupOpponent` chooses one
-  and makes the map's fifth object look like them. Prizes: `GetCupPrize`.
+  and makes the map's fifth object look like them. Prizes: `GetCupPrize`. The first four are
+  fixed, then come the promotional cards that the player has never had, and then any of them.
 - `TcgPokemonDome`: four Grand Masters and Ronald. Losing means starting over.
 
 ## Building
@@ -107,7 +127,10 @@ In `tools/tcg/test/`, with PyBoy. Those marked * compare with the original ROM a
 | | |
 |---|---|
 | `swap_checks.py junk`, `duels`, `save` | does Crimson come back exactly as it was |
-| `collection_checks.py` | cards, starter decks, saving, power loss |
+| `collection_checks.py` | cards, starter decks, saving, power loss, and with `--v1-rom` saves from before the second game's cards |
+| `menu_checks.py` | the deck builder with all cards: every card's page, and a deck with cards of both games |
+| `reward_checks.py` | what every opponent, pack and Challenge Cup gives |
+| `new_cards.py` | the second game's cards one by one, against their texts (`new_cards.txt`) |
 | `club_checks.py` | every door, person, trade, the Cup and the Dome |
 | `town_checks.py` | on foot to every club's door and back out |
 | `playthrough.py` | from the starter deck to the Hall of Honor, really dueling |
@@ -119,4 +142,4 @@ In `tools/tcg/test/`, with PyBoy. Those marked * compare with the original ROM a
 | `ai_duels.py` | the AI against itself with every deck, with each action checked against the rules |
 | `room_checks.py` | are the clubs' tiles and colours in video memory the ones in the files |
 | `card_sources.py` | can every card be had (`--list` says where) |
-| `lockstep.py` *, `staged.py` *, `practice.py` * | is the card game still the original |
+| `lockstep.py` *, `staged.py` *, `practice.py` * | is the card game still the original. Since the second game's cards came in it isn't in every byte: its damage calculation, animations and AI are the second game's |
