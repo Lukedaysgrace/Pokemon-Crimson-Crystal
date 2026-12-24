@@ -10,6 +10,7 @@ that there isn't the Energy for, one Energy card a turn, no Trainers under Heada
 turns every card has to be in one place, and the HP of everybody has to be possible.
 A duel in which nothing happens any more is reported, with what was going on.
 
+--new gives both sides decks of the second game's cards, which between them have every one.
 --champion plays as after the Hall of Honor: the AI no longer skips anything at random.
 """
 
@@ -17,8 +18,10 @@ import argparse
 import random
 import sys
 
-from card_effects import ENERGY, read_cards
+from card_effects import ENERGY, read_cards, read_ids
 from lockstep import ROOT, Port, configuration, symbols
+from new_decks import Decks, deal
+from scene import read_all
 
 DECK, HAND, DISCARD, PRIZE, ARENA = 0, 1, 2, 8, 0x10
 ACTIONS = ('OppAction_AttemptRetreat', 'OppAction_UseAttack', 'OppAction_PlayEnergyCard', 'OppAction_PlayTrainerCard',
@@ -26,14 +29,15 @@ ACTIONS = ('OppAction_AttemptRetreat', 'OppAction_UseAttack', 'OppAction_PlayEne
 
 
 class Referee:
-    def __init__(self, deck, seed, player, champion):
+    def __init__(self, deck, seed, player, champion, decks=None):
         rnd = random.Random('%s %s' % (deck, seed))
         args = argparse.Namespace(deck=deck, player=player, prizes=6, theme=0x15, rng=[rnd.randrange(256) for _ in range(3)])
         self.g = g = Port(ROOT / 'tcg_standalone.gbc', SYMBOLS, args, None)
         self.m = g.pb.memory
         self.m[7, g.sym['sReceivedLegendaryCards'][1]] = int(champion)
         self.log, self.wrong, self.energy_turn = [], [], None
-        g.let_ai_play()
+        self.decks = decks
+        g.let_ai_play(decks and deal(g, *decks))
         for name in ACTIONS:
             self.hook(name, lambda _, n=name: self.act(n))
         self.hook('HandleBetweenTurnsEvents', lambda _: self.count())
@@ -62,7 +66,7 @@ class Referee:
 
     def deck(self):
         side = 'wPlayerDeck' if self.turn()[1] == 0xc2 else 'wOpponentDeck'
-        return self.g.read(side, 60)
+        return read_ids(self.m, self.g.sym[side][1])
 
     def act(self, name):
         h = lambda n: self.m[self.g.sym[n][1]]
@@ -78,22 +82,27 @@ class Referee:
                 self.fault('retreats in spite of Acid')
         elif name == 'OppAction_UseAttack':
             index = self.g.read('wSelectedAttack')
+            if index == 0xFF and any('switch' in a['text'] for a in CARDS[arena]['attacks']):
+                # the other side has chosen who comes in, and had to know the attack from
+                # wPlayerAttackingAttackIndex, which only a real player's attack sets
+                return
             attack = CARDS[arena]['attacks'][index]
             if attack['kind'] == 'POKEMON_POWER' or not attack['name']:
                 self.fault('attacks with %s' % (attack['name'] or 'nothing'))
             places = self.at('CardLocations', 60)
-            have, count = [0] * 6, 0
+            have, count, any_type = [0] * 6, 0, 0
             for i, p in enumerate(places):
-                if p == ARENA and cards[i] <= 7:
+                if p == ARENA and ALL[cards[i]].energy:
                     count += 2 if cards[i] == 7 else 1
+                    any_type += cards[i] == RAINBOW
                     for type_, number in ENERGY.items():
                         have[type_] += type_ < 6 and cards[i] == number
-            if arena == CHARIZARD and self.g.read('wOpponentDuelistType'):  # Energy Burn
+            if arena in (CHARIZARD, IDS['CHARIZARD_ALT_LV76']) and self.g.read('wOpponentDuelistType'):  # Energy Burn
                 have[0] = count
-            if count < sum(attack['cost']) or any(have[t] < attack['cost'][t] for t in range(6)):
+            if count < sum(attack['cost']) or sum(max(0, attack['cost'][t] - have[t]) for t in range(6)) > any_type:
                 self.fault('attacks with %s without the Energy: %s' % (attack['name'], have + [count]))
         elif name == 'OppAction_PlayEnergyCard':
-            if self.energy_turn == turn and BLASTOISE not in cards:
+            if self.energy_turn == turn and BLASTOISE not in cards and IDS['BLASTOISE_ALT_LV52'] not in cards:
                 self.fault('a second Energy card')
             self.energy_turn = turn
             if self.at('CardLocations', 60)[h('hTemp_ffa0')] != HAND:
@@ -108,7 +117,7 @@ class Referee:
         """Nobody loses or gains a card."""
         for side in ('wPlayer', 'wOpponent'):
             g = lambda n, c=None: self.g.read(side + n, c)
-            places, cards = g('CardLocations', 60), g('Deck', 60)
+            places, cards = g('CardLocations', 60), read_ids(self.m, self.g.sym[side + 'Deck'][1])
             hand = g('Hand', g('NumberOfCardsInHand')) if g('NumberOfCardsInHand') else []
             if sorted(hand) != [i for i in range(60) if places[i] == HAND]:
                 self.fault('%s hand is not what is in it' % side)
@@ -153,7 +162,8 @@ class Referee:
 
 SYMBOLS = symbols(ROOT / 'tcg/bin/tcg.sym')
 CARDS, IDS = read_cards()
-CHARIZARD, BLASTOISE = IDS['CHARIZARD'], IDS['BLASTOISE']
+CHARIZARD, BLASTOISE, RAINBOW = IDS['CHARIZARD'], IDS['BLASTOISE'], IDS['RAINBOW_ENERGY']
+ALL = read_all(IDS)
 
 
 def main():
@@ -163,13 +173,23 @@ def main():
     ap.add_argument('--first-seed', type=int, default=0)
     ap.add_argument('--player', type=int, help='a *_DECK. If not given, different ones')
     ap.add_argument('--champion', action='store_true')
+    ap.add_argument('--new', action='store_true')
     ap.add_argument('--keep', help='save the state of a duel that got stuck in this folder')
     args = ap.parse_args()
     bad = 0
+    if args.new:
+        maker = Decks(ALL, CARDS)
+        groups = maker.covering()
+        if args.deck == [*range(9, 53)]:
+            args.deck = [*range(len(groups))]
     for deck in args.deck:
         for seed in range(args.first_seed, args.first_seed + args.seeds):
             player = args.player or 11 + (deck * 7 + seed * 5) % 44
-            r = Referee(deck, seed, player, args.champion)
+            decks = None
+            if args.new:
+                player = (deck + 3 + seed) % len(groups)
+                decks = maker.build(groups[player], 'p%d %d' % (deck, seed)), maker.build(groups[deck], 'o%d %d' % (deck, seed))
+            r = Referee(9 if args.new else deck, seed + deck * 100 * args.new, 9 if args.new else player, args.champion, decks)
             r.args = argparse.Namespace(keep=args.keep and (args.keep + '/%d' % deck, seed))
             presses = r.play()
             bad += bool(r.wrong)

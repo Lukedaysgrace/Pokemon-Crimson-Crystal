@@ -15,14 +15,21 @@ INCLUDE "engine/duel/ai/trainer_cards.asm"
 INCLUDE "engine/duel/ai/pkmn_powers.asm"
 INCLUDE "engine/duel/ai/common.asm"
 
-; these two mark the banks that pointers in engine/duel/effect_commands.asm
+; these four mark the banks that pointers in engine/duel/effect_commands.asm
 ; refer to. which function goes in which bank is up to layout.txt
 SECTION "Effect Functions 2", ROMX
+SECTION "Effect Functions 3", ROMX
+SECTION "Effect Functions 4", ROMX
 SECTION "Effect Functions", ROMX
 INCLUDE "engine/duel/effect_functions.asm"
+INCLUDE "engine/duel/effect_functions_mm.asm"
+INCLUDE "engine/duel/effect_functions_gr1.asm"
+INCLUDE "engine/duel/effect_functions_gr2.asm"
+INCLUDE "engine/duel/gr_helpers.asm"
 
 SECTION "Effect Commands", ROMX
 INCLUDE "engine/duel/effect_commands.asm"
+INCLUDE "engine/duel/effect_commands_gr.asm"
 
 SECTION "Duel Configurations", ROMX
 INCLUDE "engine/duel_configuration.asm"
@@ -38,6 +45,8 @@ INCLUDE "data/decks.asm"
 
 SECTION "Cards", ROMX
 INCLUDE "data/cards.asm"
+INCLUDE "data/cards_gr.asm"
+INCLUDE "data/card_order.asm"
 
 ; menus
 SECTION "Menus 1", ROMX

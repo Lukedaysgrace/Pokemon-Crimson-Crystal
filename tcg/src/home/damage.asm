@@ -4,6 +4,8 @@ AddToDamage::
 	ld hl, wDamage
 	add [hl]
 	ld [hli], a
+	ld [wAIMaxDamage], a ; in case it is the AI that is thinking about it
+	ld [wAIMinDamage], a
 	ld a, 0
 	adc [hl]
 	ld [hl], a

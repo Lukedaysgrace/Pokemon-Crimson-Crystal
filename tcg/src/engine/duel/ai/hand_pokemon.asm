@@ -346,7 +346,7 @@ AIDecideEvolution:
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld a, [wLoadedCard1ID]
+	lda_id wLoadedCard1ID
 	cp MYSTERIOUS_FOSSIL
 	jr z, .mysterious_fossil
 	ld a, [wLoadedCard1AIInfo]
@@ -366,7 +366,7 @@ AIDecideEvolution:
 	ld a, [wOpponentDeckID]
 	cp PIKACHU_DECK_ID
 	jr nz, .check_score
-	ld a, [wLoadedCard1ID]
+	lda_id wLoadedCard1ID
 	cp PIKACHU_LV12
 	jr z, .pikachu
 	cp PIKACHU_LV14
@@ -425,7 +425,7 @@ AIDecideSpecialEvolutions:
 	ret
 
 .legendary_dragonite
-	ld a, [wLoadedCard2ID]
+	lda_id wLoadedCard2ID
 	cp CHARMELEON
 	jr z, .charmeleon
 	cp MAGIKARP
@@ -471,7 +471,7 @@ AIDecideSpecialEvolutions:
 	ret
 
 .invincible_ronald
-	ld a, [wLoadedCard2ID]
+	lda_id wLoadedCard2ID
 	cp GRIMER
 	jr z, .grimer
 	ret
@@ -486,7 +486,7 @@ AIDecideSpecialEvolutions:
 	ret
 
 .legendary_ronald
-	ld a, [wLoadedCard2ID]
+	lda_id wLoadedCard2ID
 	cp DRAGONAIR
 	jr z, .dragonair
 	ret
@@ -563,7 +563,7 @@ AIDecidePlayLegendaryBirds:
 
 ; check if card applies
 .begin
-	ld a, [wLoadedCard1ID]
+	lda_id wLoadedCard1ID
 	cp ARTICUNO_LV37
 	jr z, .articuno
 	cp MOLTRES_LV37
@@ -621,7 +621,7 @@ AIDecidePlayLegendaryBirds:
 	ld a, DUELVARS_ARENA_CARD
 	call GetNonTurnDuelistVariable
 	call SwapTurn
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	call SwapTurn
 	ld a, e
 	cp SNORLAX

@@ -81,6 +81,7 @@ TCGModes:
 	dw TCGMode_Cards
 	dw TCGMode_StarterDeck
 	dw TCGMode_DeckMachine
+	dw TCGMode_NewCards
 	assert_table_length NUM_TCG_MODES
 
 ; returns a = 0 for a win, 1 for a loss (DUEL_WIN and DUEL_LOSS)

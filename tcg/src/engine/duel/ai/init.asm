@@ -37,7 +37,7 @@ InitAITurnVars:
 ; if the card is MewtwoLv53, it means the Player
 ; used its second attack, Barrier.
 	call SwapTurn
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	call SwapTurn
 	ld a, e
 	cp MEWTWO_LV53
@@ -63,7 +63,7 @@ InitAITurnVars:
 	ld a, DUELVARS_ARENA_CARD
 	call GetNonTurnDuelistVariable
 	call SwapTurn
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	call SwapTurn
 	ld a, e
 	cp MEWTWO_LV53

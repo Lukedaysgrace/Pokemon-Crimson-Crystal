@@ -207,12 +207,16 @@ GetAIScoreOfAttack:
 	call GetCardIDFromDeckIndex
 	ld a, e
 	ld [wTempTurnDuelistCardID], a
+	ld a, d
+	ld [wTempTurnDuelistCardID + 1], a
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
 	ld a, e
 	ld [wTempNonTurnDuelistCardID], a
+	ld a, d
+	ld [wTempNonTurnDuelistCardID + 1], a
 
 ; handle the case where the player has No Damage substatus.
 ; in the case the player does, check if this attack
@@ -370,7 +374,7 @@ GetAIScoreOfAttack:
 	ld b, 0
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp MAGNEMITE_LV13
 	jr z, .magnemite1
@@ -409,7 +413,7 @@ GetAIScoreOfAttack:
 .high_recoil_generic_checks
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp CHANSEY
 	jr z, .chansey
@@ -613,7 +617,7 @@ GetAIScoreOfAttack:
 	ld a, DUELVARS_ARENA_CARD
 	call GetNonTurnDuelistVariable
 	call SwapTurn
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	call SwapTurn
 	ld a, e
 	; skip if player has Snorlax

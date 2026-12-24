@@ -145,7 +145,7 @@ SetUpBossStartingHandAndDeck:
 	ld l, a
 
 	ld a, b
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 .loop_id_list
 	call ReadAIList_HL
 	inc hl

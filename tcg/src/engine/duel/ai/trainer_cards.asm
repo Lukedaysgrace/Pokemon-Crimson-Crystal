@@ -813,6 +813,8 @@ AIDecide_PlusPower_Phase13:
 	call GetCardIDFromDeckIndex
 	ld a, e
 	ld [wTempTurnDuelistCardID], a
+	ld a, d
+	ld [wTempTurnDuelistCardID + 1], a
 
 ; get defending Pokémon's info and check
 ; its No Damage or Effect substatus.
@@ -823,6 +825,8 @@ AIDecide_PlusPower_Phase13:
 	call GetCardIDFromDeckIndex
 	ld a, e
 	ld [wTempNonTurnDuelistCardID], a
+	ld a, d
+	ld [wTempNonTurnDuelistCardID + 1], a
 	bank1call HandleNoDamageOrEffectSubstatus
 	call SwapTurn
 	jr c, .no_carry
@@ -896,7 +900,7 @@ AIDecide_PlusPower_Phase13:
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	call SwapTurn
 	ld a, e
 	cp MR_MIME
@@ -936,7 +940,7 @@ AIDecide_PlusPower_Phase14:
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	call SwapTurn
 	ld a, e
 	cp MR_MIME
@@ -1085,7 +1089,7 @@ AIDecide_GustOfWind:
 	; skip if current active card is MEW_LV23 or MEWTWO_LV53
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp MEW_LV23
 	jr z, .no_carry
@@ -2226,7 +2230,7 @@ AIDecide_PokemonBreeder:
 
 ; check card ID
 	ld a, d
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp DRAGONITE_LV41
@@ -2689,7 +2693,7 @@ AIDecide_EnergyRetrieval:
 ; and this card's Type in wTempCardType
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
+	call CardIDToByte
 	ld [wTempCardID], a
 	call LoadCardDataToBuffer1_FromCardID
 	pop de
@@ -2813,7 +2817,7 @@ FindDuplicateCards:
 	ld a, [hli]
 	cp $ff
 	jr z, .check_found
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld b, e
 	push hl
 
@@ -2824,7 +2828,7 @@ FindDuplicateCards:
 	cp $ff
 	jr z, .loop_outer
 	ld c, a
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp b
 	jr nz, .loop_inner
@@ -2963,7 +2967,7 @@ AIDecide_SuperEnergyRetrieval:
 ; and this card's Type in wTempCardType
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
+	call CardIDToByte
 	ld [wTempCardID], a
 	call LoadCardDataToBuffer1_FromCardID
 	pop de
@@ -3317,7 +3321,7 @@ AIDecide_EnergySearch:
 
 ; store ID and type of card
 	call GetCardIDFromDeckIndex
-	ld a, e
+	call CardIDToByte
 	ld [wTempCardID], a
 	call LoadCardDataToBuffer1_FromCardID
 	pop de
@@ -3368,7 +3372,7 @@ AIDecide_EnergySearch:
 
 ; get card's ID and Type
 	call GetCardIDFromDeckIndex
-	ld a, e
+	call CardIDToByte
 	ld [wTempCardID], a
 	call LoadCardDataToBuffer1_FromCardID
 	pop de
@@ -3431,7 +3435,7 @@ AIDecide_EnergySearch:
 
 ; get card's ID and Type
 	call GetCardIDFromDeckIndex
-	ld a, e
+	call CardIDToByte
 	ld [wTempCardID], a
 	call LoadCardDataToBuffer1_FromCardID
 	pop de
@@ -4072,7 +4076,7 @@ AIDecide_ScoopUp:
 ; check Arena card
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp ARTICUNO_LV37
 	jr z, .articuno_or_chansey
@@ -4105,7 +4109,7 @@ AIDecide_ScoopUp:
 	ld a, DUELVARS_ARENA_CARD
 	call GetNonTurnDuelistVariable
 	call SwapTurn
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	call SwapTurn
 	ld a, e
 	cp SNORLAX
@@ -4806,7 +4810,7 @@ AIDecide_ClefairyDollOrMysteriousFossil:
 ; if the Arena card is Wigglytuff, return carry
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp WIGGLYTUFF
 	jr z, .set_carry

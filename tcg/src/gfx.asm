@@ -575,3 +575,475 @@ SECTION "Palettes1", ROMX
 SECTION "Palettes2", ROMX
 	INCLUDE "data/palettes2.asm"
 
+; duel animations of the second game
+SECTION "Gfx Duel 2", ROMX
+
+DuelSmallGlow2Gfx::
+	dw 3 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/small_glow.2bpp"
+
+DuelFireballsGfx::
+	dw 43 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/fireballs.2bpp"
+
+DuelBenchManipulationGfx::
+	dw 12 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/bench_manipulation.2bpp"
+
+DuelPsychicBeamGfx::
+	dw 49 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/psychic_beam.2bpp"
+
+DuelPsychicBeamBenchGfx::
+	dw 34 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/psychic_beam_bench.2bpp"
+
+DuelRockThrow2Gfx::
+	dw 67 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/rock_throw.2bpp"
+
+DuelMegaPunchGfx::
+	dw 45 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/mega_punch.2bpp"
+
+DuelPsypunchGfx::
+	dw 46 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/psypunch.2bpp"
+
+DuelSludgePunchGfx::
+	dw 49 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/sludge_punch.2bpp"
+
+DuelIcePunchGfx::
+	dw 15 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/ice_punch.2bpp"
+
+DuelKickGfx::
+	dw 94 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/kick.2bpp"
+
+DuelTailSlapGfx::
+	dw 90 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/tail_slap.2bpp"
+
+DuelTailWhipGfx::
+	dw 60 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/tail_whip.2bpp"
+
+DuelSlapGfx::
+	dw 52 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/slap.2bpp"
+
+DuelQuestionMarkSmallGfx::
+	dw 7 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/question_mark_small.2bpp"
+
+DuelSkullBashGfx::
+	dw 63 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/skull_bash.2bpp"
+
+DuelCoinHurlGfx::
+	dw 18 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/coin_hurl.2bpp"
+
+DuelTeleportGfx::
+	dw 50 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/teleport.2bpp"
+
+DuelFollowMeGfx::
+	dw 38 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/follow_me.2bpp"
+
+DuelSwiftGfx::
+	dw 12 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/swift.2bpp"
+
+Duel3dAttackGfx::
+	dw 25 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/3D_attack.2bpp"
+
+DuelWaterDrop2Gfx::
+	dw 3 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/water_drop.2bpp"
+
+DuelFocusBlastGfx::
+	dw 23 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/focus_blast.2bpp"
+
+DuelFocusBlastBenchGfx::
+	dw 12 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/focus_blast_bench.2bpp"
+
+DuelBone2Gfx::
+	dw 12 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/bone2.2bpp"
+
+DuelBigSnoreGfx::
+	dw 70 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/big_snore.2bpp"
+
+DuelRazorLeafGfx::
+	dw 12 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/razor_leaf.2bpp"
+
+DuelGuillotineGfx::
+	dw 72 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/guillotine.2bpp"
+
+DuelVinePullGfx::
+	dw 8 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/vine_pull.2bpp"
+
+DuelPerplexGfx::
+	dw 23 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/perplex.2bpp"
+
+DuelNineTailsGfx::
+	dw 72 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/nine_tails.2bpp"
+
+DuelBoneHeadbuttGfx::
+	dw 22 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/bone_headbutt.2bpp"
+
+DuelDrillDiveGfx::
+	dw 16 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/drill_dive.2bpp"
+
+DuelDarkSongGfx::
+	dw 8 ; number of tiles
+	INCBIN "gfx/duel/anims/gr/dark_song.2bpp"
+
+SECTION "Anims GR 1", ROMX
+	INCLUDE "data/duel/animations/anims_gr1.asm"
+
+SECTION "Anims GR 2", ROMX
+	INCLUDE "data/duel/animations/anims_gr2.asm"
+
+SECTION "Palettes GR", ROMX
+	INCLUDE "data/palettes_gr.asm"
+
+; the booster packs of the second game
+
+SECTION "Gfx GR Packs", ROMX
+
+PremierPackGfx::
+	dw 86
+	INCBIN "gfx/booster_packs/gr/premier.2bpp"
+
+LegendsPackGfx::
+	dw 95
+	INCBIN "gfx/booster_packs/gr/legends.2bpp"
+
+LostIslePackGfx::
+	dw 86
+	INCBIN "gfx/booster_packs/gr/lost_isle.2bpp"
+
+AssaultPackGfx::
+	dw 95
+	INCBIN "gfx/booster_packs/gr/assault.2bpp"
+
+FlightPackGfx::
+	dw 96
+	INCBIN "gfx/booster_packs/gr/flight.2bpp"
+
+RocketPackGfx::
+	dw 68
+	INCBIN "gfx/booster_packs/gr/rocket.2bpp"
+
+AmbitionPackGfx::
+	dw 86
+	INCBIN "gfx/booster_packs/gr/ambition.2bpp"
+
+BoosterPackGROAMGfx::
+	dw 23
+	INCBIN "gfx/booster_packs/gr/logo.2bpp"
+
+PremierPackTilemap::
+	INCBIN "data/maps/tiles/dimensions/premier_pack.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/premier_pack.bgmap.lz"
+
+LegendsPackTilemap::
+	INCBIN "data/maps/tiles/dimensions/legends_pack.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/legends_pack.bgmap.lz"
+
+LostIslePackTilemap::
+	INCBIN "data/maps/tiles/dimensions/lost_isle_pack.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/lost_isle_pack.bgmap.lz"
+
+AssaultPackTilemap::
+	INCBIN "data/maps/tiles/dimensions/assault_pack.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/assault_pack.bgmap.lz"
+
+FlightPackTilemap::
+	INCBIN "data/maps/tiles/dimensions/flight_pack.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/flight_pack.bgmap.lz"
+
+RocketPackTilemap::
+	INCBIN "data/maps/tiles/dimensions/rocket_pack.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/rocket_pack.bgmap.lz"
+
+AmbitionPackTilemap::
+	INCBIN "data/maps/tiles/dimensions/ambition_pack.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/ambition_pack.bgmap.lz"
+
+PremierPackPal::
+	db 0
+	db 6
+
+	rgb 28, 28, 28
+	rgb 11, 19,  3
+	rgb  5, 14,  3
+	rgb  0,  0,  8
+
+	rgb 28, 28, 28
+	rgb 25,  5, 22
+	rgb  5, 14,  3
+	rgb  0,  0,  8
+
+	rgb 28, 28, 28
+	rgb 15, 24, 20
+	rgb  5, 14,  3
+	rgb  0,  0,  8
+
+	rgb 28, 28, 28
+	rgb 15, 24, 20
+	rgb 14, 10,  3
+	rgb  0,  0,  8
+
+	rgb 28, 28, 28
+	rgb 15, 24, 20
+	rgb  9, 18, 12
+	rgb  0,  0,  8
+
+	rgb 31, 31, 31
+	rgb 31, 23,  0
+	rgb 24,  0,  0
+	rgb  0,  0,  8
+
+LegendsPackPal::
+	db 0
+	db 6
+
+	rgb 31, 31, 31
+	rgb 31, 20,  0
+	rgb 31,  0,  0
+	rgb  5,  0,  3
+
+	rgb 31, 31, 13
+	rgb 31, 20,  0
+	rgb 31,  0,  0
+	rgb  5,  0,  3
+
+	rgb 31, 31, 31
+	rgb 31, 12,  0
+	rgb 31,  0,  0
+	rgb  5,  0,  3
+
+	rgb 31, 20,  0
+	rgb 31, 12,  0
+	rgb 31,  0,  0
+	rgb  5,  0,  0
+
+	rgb 28, 28, 28
+	rgb  4, 12,  0
+	rgb 31, 12,  0
+	rgb  5,  0,  0
+
+	rgb 31, 27,  8
+	rgb  4, 12,  0
+	rgb 31, 12,  0
+	rgb  5,  0,  0
+
+LostIslePackPal::
+	db 0
+	db 6
+
+	rgb 22, 29, 26
+	rgb 13, 24, 20
+	rgb 10, 18, 16
+	rgb  0,  0,  6
+
+	rgb 22, 29, 26
+	rgb 29, 10,  0
+	rgb 12, 13,  6
+	rgb  0,  0,  6
+
+	rgb 22, 29, 26
+	rgb 17, 18,  8
+	rgb 12, 13,  6
+	rgb  0,  0,  6
+
+	rgb 22, 29, 26
+	rgb 13, 24, 20
+	rgb 12, 13,  6
+	rgb  0,  0,  6
+
+	rgb 22, 29, 26
+	rgb 10, 18, 16
+	rgb 12, 13,  6
+	rgb  0,  0,  6
+
+	rgb 31, 31, 31
+	rgb 13,  0, 17
+	rgb  0,  0,  3
+	rgb  0,  0,  6
+
+AssaultPackPal::
+	db 0
+	db 6
+
+	rgb 31, 31, 31
+	rgb 17, 31, 31
+	rgb 13,  0, 25
+	rgb  0,  0,  0
+
+	rgb 31, 31, 31
+	rgb 30, 12, 21
+	rgb 24,  0, 10
+	rgb  0,  0,  0
+
+	rgb 31, 31, 31
+	rgb 14,  0,  0
+	rgb 24,  0, 10
+	rgb  0,  0,  0
+
+	rgb 14,  0,  0
+	rgb 30, 12, 21
+	rgb 24,  0, 10
+	rgb  0,  0,  0
+
+	rgb 31, 31, 31
+	rgb 30, 12, 21
+	rgb 10, 10, 10
+	rgb  0,  0,  0
+
+	rgb 31, 31, 31
+	rgb 14,  0,  0
+	rgb 30, 12, 21
+	rgb  0,  0,  0
+
+FlightPackPal::
+	db 0
+	db 6
+
+	rgb 31, 31, 31
+	rgb 31, 14, 29
+	rgb  5,  0, 12
+	rgb  0,  0,  0
+
+	rgb 31, 31, 22
+	rgb 27, 21,  3
+	rgb 23,  8,  2
+	rgb  0,  0,  8
+
+	rgb 31, 31, 22
+	rgb 27, 21,  3
+	rgb 31,  4,  0
+	rgb  0,  0,  8
+
+	rgb 31, 31, 22
+	rgb 27, 21,  3
+	rgb  5, 12, 31
+	rgb  0,  0,  8
+
+	rgb 31, 31, 22
+	rgb  5, 12, 31
+	rgb 23,  8,  2
+	rgb  0,  0,  8
+
+	rgb  5, 12, 31
+	rgb 31, 31, 22
+	rgb 31,  4,  0
+	rgb  0,  0,  8
+
+RocketPackPal::
+	db 0
+	db 6
+
+	rgb 31, 31, 31
+	rgb 30, 30, 10
+	rgb 12,  0,  0
+	rgb  0,  0,  0
+
+	rgb 31, 31, 31
+	rgb 20,  0,  0
+	rgb 31,  0,  0
+	rgb  0,  0,  0
+
+	rgb 16, 16, 16
+	rgb 24, 24, 24
+	rgb 31,  0,  0
+	rgb  0,  0,  0
+
+	rgb 16, 16, 16
+	rgb 24, 24, 24
+	rgb 31, 31, 31
+	rgb  0,  0,  0
+
+	rgb  0, 16, 31
+	rgb  0,  0, 31
+	rgb 16,  0, 31
+	rgb 31,  0, 31
+
+	rgb 31,  0, 16
+	rgb 16, 16, 16
+	rgb 24, 24, 24
+	rgb 31, 31, 31
+
+AmbitionPackPal::
+	db 0
+	db 6
+
+	rgb 31, 29, 16
+	rgb  9,  7, 11
+	rgb  5,  6,  6
+	rgb  2,  2,  2
+
+	rgb 31, 29, 16
+	rgb  9,  7, 11
+	rgb 24,  0,  7
+	rgb  2,  2,  2
+
+	rgb 31, 29, 16
+	rgb 31, 20,  4
+	rgb  5,  6,  6
+	rgb  2,  2,  2
+
+	rgb 31, 29, 16
+	rgb 17,  3, 11
+	rgb  5,  6,  6
+	rgb  2,  2,  2
+
+	rgb 31, 29, 16
+	rgb 24,  0,  7
+	rgb  5,  6,  6
+	rgb  2,  2,  2
+
+	rgb 31, 31, 31
+	rgb  0,  0, 31
+	rgb  0,  0,  0
+	rgb  2,  2,  2
+
+BoosterGROAMPal::
+	db 0
+	db 1
+
+	rgb  0, 21,  0
+	rgb 31, 31, 31
+	rgb 28,  0,  0
+	rgb  4,  0,  0

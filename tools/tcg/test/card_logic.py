@@ -19,18 +19,26 @@ def word(data, index):
     return data[index] | data[index + 1] << 8
 
 
-def record(data, symbols, number):
+def record(data, symbols, number, wide=False):
+    """A card's record and where its effects are. wide: with a two-byte number, as in the port."""
     bank, base = symbols['CardPointers']
     at = offset(bank, word(data, offset(bank, base) + number * 2))
     assert data[at + 7] == number, number
-    raw = bytearray(data[at:at + (65 if data[at] < 8 else 14)])
+    raw = bytearray(data[at:at + (65 if data[at] < 8 else 14) + wide])
+    if wide:
+        assert not raw.pop(8), number
     # Art and effect addresses move. Card pages are checked visually by staged.py.
     raw[1:3] = bytes(2)
     effects = []
     for i in ([24, 43] if len(raw) == 65 else [8]):
         effects.append(word(raw, i))
         raw[i:i + 2] = bytes(2)
-    return raw, effects
+    # and the port has other numbers for its texts, as it leaves out those that nothing uses
+    texts = []
+    for i in ([3, 10, 16, 18, 20, 35, 37, 39, 53, 62] if len(raw) == 65 else [3, 10, 12]):
+        texts.append(word(raw, i))
+        raw[i:i + 2] = bytes(2)
+    return raw, effects, texts
 
 
 class Probe(Crimson):
@@ -63,6 +71,10 @@ class Probe(Crimson):
                 return
         raise AssertionError('%s does not return, and is at %04x' % (name, self.reg.PC))
 
+    def deck(self, side, cards, first=0):
+        at = self.addr(side + 'Deck') + 2 * first
+        self.mem[at:at + 2 * len(cards)] = [byte for card in cards for byte in (card & 0xff, card >> 8)]
+
     def damage(self):
         for branch in ('halve_damage', 'kabuto_armor'):
             for value in (0, 10, 20, 30, 100, 250, 260, 270, 300, 510, 520):
@@ -79,7 +91,7 @@ class Probe(Crimson):
         for prefix, side in [('wPlayer', 0xc2), ('wOpponent', 0xc3)]:
             self.mem[self.addr('hWhoseTurn')] = side
             self.mem[self.addr('wWhoseTurn')] = side
-            self.mem[self.addr(prefix + 'Deck')] = 8  # Bulbasaur, 40 HP
+            self.deck(prefix, [8])  # Bulbasaur, 40 HP
             self.mem[self.addr(prefix + 'ArenaCard')] = 0
             hp = self.addr(prefix + 'ArenaCardHP')
             self.mem[hp] = 20
@@ -131,10 +143,9 @@ class Probe(Crimson):
         bench = self.addr('wPlayerBench')
         self.mem[bench:bench + 2] = [1, 255]
         p = self.addr('wPlayerCardLocations')
-        deck = self.addr('wPlayerDeck')
         # Machop only has Low Kick. Hitmonchan needs three Energy for Special Punch.
         for card, hp, cost in ((0x7d, 50, 1), (0x88, 70, 3)):
-            self.mem[deck:deck + 60] = [card, card] + [5] * 58
+            self.deck('wPlayer', [card, card] + [5] * 58)
             for n in (0, 1, 3):
                 self.mem[p:p + 60] = [16, 17] + [16] * n + [17] * n + [2] * (58 - n * 2)
                 for health in (10, hp):
@@ -162,8 +173,7 @@ class Probe(Crimson):
         self.mem[self.addr('wTempAI')] = 255
         p = self.addr('wPlayerCardLocations')
         self.mem[p:p + 60] = [16] * 4 + [2] * 56
-        p = self.addr('wPlayerDeck')
-        self.mem[p:p + 4] = [0x88, 5, 5, 5]
+        self.deck('wPlayer', [0x88, 5, 5, 5])
         # Stop before the outer loop pops the registers of its caller.
         stop = self.tcg_sym['AIProcessEnergyCards.store_score']
         original = self.mem[stop]
@@ -180,11 +190,10 @@ class Probe(Crimson):
 
     def decisions(self):
         self.mem[self.addr('hWhoseTurn')] = 0xc2
-        deck = self.addr('wPlayerDeck')
         self.mem[self.addr('wPlayerNumberOfCardsNotInDeck')] = 0
         top = self.addr('wPlayerDeckCards')
         self.mem[top:top + 5] = [1, 0, 4, 3, 2]
-        self.mem[deck:deck + 5] = [1, 8, 0xcb, 0x7d, 2]
+        self.deck('wPlayer', [1, 8, 0xcb, 0x7d, 2])
         order = self.addr('wce1a')
         for opponent, expected in ((22, [1, 3, 2, 0, 4]), (21, [0, 4, 1, 3, 2])):
             self.mem[self.addr('wOpponentDeckID')] = opponent
@@ -196,7 +205,7 @@ class Probe(Crimson):
         p = self.addr('wAICardListAvoidPrize')
         self.mem[p:p + 2] = [table & 255, table >> 8]
         for card in (0x87, 0x88, 0xb9, 0xba, 1, 8):
-            self.mem[deck + 5] = card
+            self.deck('wPlayer', [card], 5)
             self.run('SetUpBossStartingHandAndDeck.CheckIfIDIsInList', a=5)
             assert bool(self.reg.F & 0x10) == (card in (0x87, 0x88)), ('prize', card)
             self.mem[self.addr('wPlayerNumberOfCardsInDiscardPile')] = 1
@@ -211,11 +220,11 @@ class Probe(Crimson):
 
         # Wonders of Science has Grass and Psychic Energy, no Fire or Lightning.
         self.mem[self.addr('wPlayerArenaCard')] = 0
-        self.mem[deck:deck + 60] = [8] * 60
+        self.deck('wPlayer', [8] * 60)
         places = self.addr('wPlayerCardLocations')
         self.mem[places:places + 60] = [0x10] + [0] * 59
         for energy in (1, 6):
-            self.mem[deck + 9] = energy
+            self.deck('wPlayer', [energy], 9)
             self.run('AIDecide_EnergySearch.wonders_of_science')
             assert bool(self.reg.F & 0x10) == (energy == 1), ('Energy Search', energy)
             if energy == 1:
@@ -242,15 +251,15 @@ class Probe(Crimson):
         self.mem[self.addr('wPlayerBench')] = 255
         self.mem[self.addr('wAIDefendingPokemonWeakness')] = 0x40  # Grass
         for card in (8, 0xcb, 0xcc):  # Bulbasaur, Clefairy Doll, Mysterious Fossil
-            self.mem[self.addr('wPlayerDeck')] = card
+            self.deck('wPlayer', [card])
             self.run('HandleAIShift.CheckWhetherTurnDuelistHasColor')
             assert bool(self.reg.F & 0x10) == (card == 8)
         print('Shift handles Trainers in the play area')
 
         self.mem[self.addr('wOpponentArenaCard')] = 0
         self.mem[self.addr('wOpponentBench')] = 255
-        self.mem[self.addr('wOpponentDeck')] = 0x94  # Gastly Lv8
-        self.mem[self.addr('wPlayerDeck')] = 8
+        self.deck('wOpponent', [0x94])  # Gastly Lv8
+        self.deck('wPlayer', [8])
         status = self.addr('wPlayerArenaCardStatus')
         for value in (0, 2):  # healthy, asleep
             self.mem[status] = value
@@ -261,6 +270,7 @@ class Probe(Crimson):
 
     def decks(self, original, sym):
         bank, base = sym['DeckPointers']
+        names = {}  # the port's numbers for the original's texts
         for number in range(55):
             p = offset(bank, word(original, offset(bank, base) + number * 2))
             expected = []
@@ -274,9 +284,11 @@ class Probe(Crimson):
                 self.mem[self.addr('hWhoseTurn')] = side
                 self.run('LoadDeck', a=number)
                 start = self.addr(name)
-                assert list(self.mem[start:start + count]) == expected[:count], (name, number)
-                assert self.mem[self.addr('wDeckName')] == original[p + 1]
-                assert self.mem[self.addr('wDeckName') + 1] == original[p + 2]
+                assert list(self.mem[start:start + 2 * count:2]) == expected[:count] and not any(self.mem[start + 1:start + 2 * count:2]), (name, number)
+                name = self.mem[self.addr('wDeckName')] | self.mem[self.addr('wDeckName') + 1] << 8
+                # a few lists have no name, and other bytes there, the same ones
+                there = word(original, p + 1)
+                assert name == there or names.setdefault(there, name) == name, (number, name)
         print('All 55 deck table entries loaded correctly on both sides')
 
 
@@ -284,11 +296,13 @@ def compare(c, original, sym):
     c.decks(original, sym)
     data = (ROOT / 'pokecrystal.gbc').read_bytes()
     port = c.tcg_sym
-    commands = {}
+    commands, texts = {}, {}
     for number in range(1, 229):
-        old, old_effects = record(original, sym, number)
-        new, new_effects = record(data, port, number)
+        old, old_effects, old_texts = record(original, sym, number)
+        new, new_effects, new_texts = record(data, port, number, True)
         assert old == new, ('card data', number)
+        for src, dest in zip(old_texts, new_texts):
+            assert texts.setdefault(src, dest) == dest, ('text', number, src)
         for src, dest in zip(old_effects, new_effects):
             assert bool(src) == bool(dest), ('missing effects', number)
             if src:

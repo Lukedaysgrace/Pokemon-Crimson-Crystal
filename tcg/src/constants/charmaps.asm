@@ -475,5 +475,8 @@ ENDM
 	txsymbol "SLASH"      ; $2e
 	txsymbol "CURSOR_D"   ; $2f
 	txsymbol "PRIZE"      ; $30
+	const_skip 4
+	txsymbol "RAINBOW"    ; $35
+	txsymbol "CHERRY"     ; $36
 
 SETCHARMAP main

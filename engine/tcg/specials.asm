@@ -31,22 +31,50 @@ CardGameScreen::
 	jp RunTCG
 
 CardBoosters::
-; Open the booster packs won from an opponent. [wScriptVar] = a TCG_*_DECK.
+; Open the booster packs won from an opponent, and receive the card that goes with them
+; if the player has never had it. [wScriptVar] = a TCG_*_DECK.
 	call StartCardGame
 	ld a, [wScriptVar]
-	add a
 	ld e, a
 	ld d, 0
 	ld hl, CardBoosterRewards
+rept 4
 	add hl, de
+endr
 	ld a, [hli]
-	ld h, [hl]
-	ld l, a
 	cp -1
 	ret z
-	lb de, -1, -1
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld e, a
+	ld d, -1
+	ld a, [hl] ; the card
+	push af
+	ld h, b
+	ld l, c
 	ld c, TCG_MODE_BOOSTERS
-	jr RunTCGWithRewards
+	call RunTCGWithRewards
+	pop af
+	cp -1
+	ret z
+	ld [wScriptVar], a
+	call CheckNewCardEverOwned
+	ret nz
+	; fallthrough
+
+RunTCGNewCard:
+	ld c, TCG_MODE_NEW_CARDS
+	jr RunTCGWithReward
+
+ReceiveCupPrize::
+; Receive the card for the Challenge Cup being won.
+	call StartCardGame
+	call GetCupPrize
+	jr c, RunTCGNewCard
+	ld c, TCG_MODE_CARDS
+	jr RunTCGWithReward
 
 CardBooster::
 ; Open one booster pack. [wScriptVar] = a TCG_BOOSTER_*.
@@ -136,7 +164,13 @@ GetCardDuelDeck:
 	call AddNTimes
 	ld a, [hl]
 	and a
+	jr nz, .own
+	; the first of the second game's cards is $100: see if the high bit is set
+	ld bc, TCG_DECK_SIZE
+	add hl, bc
+	bit 0, [hl]
 	jr z, .borrow
+.own
 	ld b, TCG_PLAYERS_OWN_DECK
 	jr .done
 

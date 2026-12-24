@@ -41,7 +41,7 @@ sources := $(shell find src -name '*.asm' -o -name '*.inc')
 
 # graphics named by INCBIN, less what is included as it is in the sources
 incbins := $(shell sed -n 's/^[[:space:]]*INCBIN "\([^"]*\)".*/\1/p' $(sources) | sort -u)
-graphics := $(filter %.2bpp %.1bpp %.lz %.bgmap,$(incbins))
+graphics := $(filter %.2bpp %.1bpp %.lz %.bgmap %.card,$(incbins))
 
 tools/bgmap tools/compressor: tools/bgmap.c tools/compressor.c
 	$(MAKE) -C tools bgmap compressor
@@ -60,7 +60,15 @@ bin/banks.asm: $(objects) layout.txt $(TOOLS)/link.py $(TOOLS)/rgbobj.py
 ### Graphics. The same rules as in the original's Makefile
 
 $B/src/gfx/booster_packs/%2.2bpp: GFXFLAGS = -x 10
+$B/src/gfx/booster_packs/gr/premier.2bpp: GFXFLAGS = -x 10
+$B/src/gfx/booster_packs/gr/legends.2bpp: GFXFLAGS = -x 1
+$B/src/gfx/booster_packs/gr/lost_isle.2bpp: GFXFLAGS = -x 10
+$B/src/gfx/booster_packs/gr/assault.2bpp: GFXFLAGS = -x 1
+$B/src/gfx/booster_packs/gr/rocket.2bpp: GFXFLAGS = -x 12
+$B/src/gfx/booster_packs/gr/ambition.2bpp: GFXFLAGS = -x 10
+$B/src/gfx/booster_packs/gr/logo.2bpp: GFXFLAGS = -x 9
 $B/src/gfx/cards/%.2bpp: GFXFLAGS = --columns --colors embedded --auto-palette
+$B/src/gfx/cards/gr/%.2bpp: GFXFLAGS = --columns --colors embedded
 $B/src/gfx/duel/anims/result.2bpp: GFXFLAGS = -x 10
 $B/src/gfx/duel/dmg_sgb_symbols.2bpp: GFXFLAGS = -x 7
 $B/src/gfx/duel/other.2bpp: GFXFLAGS = -x 7
@@ -73,6 +81,14 @@ $B/src/%.2bpp: src/%.png | check-rgbds
 $B/src/%.1bpp: src/%.png | check-rgbds
 	@mkdir -p $(@D)
 	$(RGBGFX) --colors dmg $(GFXFLAGS) --depth 1 -o $@ $<
+
+# the cards' pictures. the second game's have their palettes in a .cardpal, and the
+# first's are made from the .png together with the picture
+$B/src/gfx/cards/gr/%.card: $B/src/gfx/cards/gr/%.2bpp src/gfx/cards/gr/%.cardpal $(TOOLS)/card_art.py
+	$(PYTHON) $(TOOLS)/card_art.py pack $(wordlist 1,2,$^) $@
+
+$B/src/gfx/cards/%.card: $B/src/gfx/cards/%.2bpp src/gfx/cards/%.pal $(TOOLS)/card_art.py
+	$(PYTHON) $(TOOLS)/card_art.py pack $(wordlist 1,2,$^) $@
 
 maps := data/maps/tiles
 

@@ -71,8 +71,9 @@ def between(table, a, b, heads, bad):
                     bad('%s: %s has %d HP and is still there' % (who, old.card.label, old.hp))
                 if not old.card.trainer:
                     prizes[1 - n] -= 1
-                if new is None and not old.cards <= y.discard:
-                    bad('%s: cards of %s are not in the discard pile' % (who, old.card.label))
+                back = {j for j in old.cards if x.card(j).label == 'RecycleEnergy'}
+                if new is None and not (old.cards - back <= y.discard and back <= y.hand):
+                    bad('%s: %s of %s are not in the discard pile' % (who, y.names(old.cards - y.discard), old.card.label))
                 out[n] = len(x.mons) == 1
                 continue
             if new is None:

@@ -226,6 +226,42 @@ DEF ANIM_HANDLER_FUNCTION  RW
 	const SPRITE_ANIM_214 ; $d6
 	const SPRITE_ANIM_215 ; $d7
 	const SPRITE_ANIM_216 ; $d8
+	const SPRITE_ANIM_217 ; $d9
+	const SPRITE_ANIM_218 ; $da
+	const SPRITE_ANIM_219 ; $db
+	const SPRITE_ANIM_220 ; $dc
+	const SPRITE_ANIM_221 ; $dd
+	const SPRITE_ANIM_222 ; $de
+	const SPRITE_ANIM_223 ; $df
+	const SPRITE_ANIM_224 ; $e0
+	const SPRITE_ANIM_225 ; $e1
+	const SPRITE_ANIM_226 ; $e2
+	const SPRITE_ANIM_227 ; $e3
+	const SPRITE_ANIM_228 ; $e4
+	const SPRITE_ANIM_229 ; $e5
+	const SPRITE_ANIM_230 ; $e6
+	const SPRITE_ANIM_231 ; $e7
+	const SPRITE_ANIM_232 ; $e8
+	const SPRITE_ANIM_233 ; $e9
+	const SPRITE_ANIM_234 ; $ea
+	const SPRITE_ANIM_235 ; $eb
+	const SPRITE_ANIM_236 ; $ec
+	const SPRITE_ANIM_237 ; $ed
+	const SPRITE_ANIM_238 ; $ee
+	const SPRITE_ANIM_239 ; $ef
+	const SPRITE_ANIM_240 ; $f0
+	const SPRITE_ANIM_241 ; $f1
+	const SPRITE_ANIM_242 ; $f2
+	const SPRITE_ANIM_243 ; $f3
+	const SPRITE_ANIM_244 ; $f4
+	const SPRITE_ANIM_245 ; $f5
+	const SPRITE_ANIM_246 ; $f6
+	const SPRITE_ANIM_247 ; $f7
+	const SPRITE_ANIM_248 ; $f8
+	const SPRITE_ANIM_249 ; $f9
+	const SPRITE_ANIM_250 ; $fa
+	const SPRITE_ANIM_251 ; $fb
+	const SPRITE_ANIM_252 ; $fc
 
 DEF NUM_SPRITE_ANIMS EQU const_value
 
@@ -334,6 +370,43 @@ DEF NUM_SPRITE_ANIMS EQU const_value
 	const DUEL_ANIM_DUEL_LOSS             ; $5e
 	const DUEL_ANIM_DUEL_DRAW             ; $5f
 	const DUEL_ANIM_UNUSED_60             ; $60
+	; the second game's
+	const DUEL_ANIM_GLOW_BENCH            ; $61
+	const DUEL_ANIM_FIREBALL              ; $62
+	const DUEL_ANIM_CONTINUOUS_FIREBALL   ; $63
+	const DUEL_ANIM_BENCH_MANIPULATION    ; $64
+	const DUEL_ANIM_PSYCHIC_BEAM          ; $65
+	const DUEL_ANIM_PSYCHIC_BEAM_BENCH    ; $66
+	const DUEL_ANIM_BOULDER_SMASH         ; $67
+	const DUEL_ANIM_MEGA_PUNCH            ; $68
+	const DUEL_ANIM_PSYPUNCH              ; $69
+	const DUEL_ANIM_SLUDGE_PUNCH          ; $6a
+	const DUEL_ANIM_ICE_PUNCH             ; $6b
+	const DUEL_ANIM_KICK                  ; $6c
+	const DUEL_ANIM_TAIL_SLAP             ; $6d
+	const DUEL_ANIM_TAIL_WHIP             ; $6e
+	const DUEL_ANIM_SLAP                  ; $6f
+	const DUEL_ANIM_QUESTION_MARK_BENCH   ; $70
+	const DUEL_ANIM_SKULL_BASH            ; $71
+	const DUEL_ANIM_COIN_HURL             ; $72
+	const DUEL_ANIM_TELEPORT              ; $73
+	const DUEL_ANIM_FOLLOW_ME             ; $74
+	const DUEL_ANIM_SWIFT                 ; $75
+	const DUEL_ANIM_3D_ATTACK             ; $76
+	const DUEL_ANIM_DRY_UP                ; $77
+	const DUEL_ANIM_FOCUS_BLAST           ; $78
+	const DUEL_ANIM_FOCUS_BLAST_BENCH     ; $79
+	const DUEL_ANIM_BONE_TOSS_BENCH       ; $7a
+	const DUEL_ANIM_COIN_HURL_BENCH       ; $7b
+	const DUEL_ANIM_BIG_SNORE             ; $7c
+	const DUEL_ANIM_RAZOR_LEAF            ; $7d
+	const DUEL_ANIM_GUILLOTINE            ; $7e
+	const DUEL_ANIM_VINE_PULL             ; $7f
+	const DUEL_ANIM_PERPLEX               ; $80
+	const DUEL_ANIM_NINE_TAILS            ; $81
+	const DUEL_ANIM_BONE_HEADBUTT         ; $82
+	const DUEL_ANIM_DRILL_DIVE            ; $83
+	const DUEL_ANIM_DARK_SONG             ; $84
 
 DEF NUM_REGULAR_DUEL_ANIMS EQU const_value
 
@@ -341,12 +414,14 @@ DEF NUM_REGULAR_DUEL_ANIMS EQU const_value
 DEF DUEL_SPECIAL_ANIMS EQU const_value
 
 DEF DUEL_SCREEN_ANIMS EQU const_value
-	const DUEL_ANIM_SMALL_SHAKE_X      ; $61
-	const DUEL_ANIM_BIG_SHAKE_X        ; $62
-	const DUEL_ANIM_SMALL_SHAKE_Y      ; $63
-	const DUEL_ANIM_BIG_SHAKE_Y        ; $64
-	const DUEL_ANIM_FLASH              ; $65
-	const DUEL_ANIM_DISTORT            ; $66
+	const DUEL_ANIM_SMALL_SHAKE_X      ; $85
+	const DUEL_ANIM_BIG_SHAKE_X        ; $86
+	const DUEL_ANIM_SMALL_SHAKE_Y      ; $87
+	const DUEL_ANIM_BIG_SHAKE_Y        ; $88
+	const DUEL_ANIM_FLASH              ; $89
+	const DUEL_ANIM_DISTORT            ; $8a
+
+	ASSERT const_value <= $8c
 
 	; this animation is only played within DUEL_ANIM_PRINT_DAMAGE
 	const_def $8c

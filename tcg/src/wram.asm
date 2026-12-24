@@ -8,7 +8,7 @@ SECTION "WRAM", WRAM0[$c000]
 UNION
 
 wTempCardCollection:: ; c000
-	ds $100
+	ds CARD_COLLECTION_SIZE
 
 NEXTU
 
@@ -48,8 +48,6 @@ wDeckToBuild:: ; c000
 
 ENDU
 
-	ds $100
-
 SECTION "WRAM Duels 1", WRAM0[$c200]
 
 ; this union spans from c200 to c3ff
@@ -82,11 +80,11 @@ UNION
 ; temporary list of the cards drawn from a booster pack
 wBoosterCardsDrawn:: ; c400
 wBoosterTempNonEnergiesDrawn:: ; c400
-	ds $b
-wBoosterTempEnergiesDrawn:: ; c40b
-	ds $b
-wBoosterCardsDrawnEnd:: ; c416
-	ds $6a
+	ds 2 * ($a + 1)
+wBoosterTempEnergiesDrawn::
+	ds 2 * ($a + 1)
+wBoosterCardsDrawnEnd::
+	ds $80 - (@ - wBoosterCardsDrawn)
 
 NEXTU
 
@@ -132,7 +130,7 @@ NEXTU
 ; wCurDeckCards was changed from the original
 ; deck it was based on
 wCurDeckCardChanges:: ; c590
-	ds DECK_SIZE + 1
+	ds 2 * (DECK_SIZE + 1)
 
 ENDU
 
@@ -571,14 +569,12 @@ wNumCardsTryingToDraw:: ; cbe8
 wNumCardsBeingDrawn:: ; cbe9
 	ds $1
 
-	ds $3
+	ds $2
 
 ; temporarily stores 8 bytes for serial send/recv.
 ; used by SerialSend8Bytes and SerialRecv8Bytes
 wTempSerialBuf:: ; cbed
 	ds $8
-
-	ds $2
 
 ; return address for when the Link Opponent has
 ; made a decision on his turn, so that the duel continues
@@ -659,7 +655,7 @@ wDuelType:: ; cc09
 	ds $1
 
 ; set to 1 if the coin toss during the CheckSandAttackOrSmokescreenSubstatus check is heads
-wGotHeadsFromSandAttackOrSmokescreenCheck:: ; cc0a
+wGotHeadsFromSandAttackSmokescreenOrLightningFlashCheck:: ; cc0a
 	ds $1
 
 wAlreadyPlayedEnergy:: ; cc0b
@@ -678,9 +674,6 @@ wDuelistType:: ; cc0d
 wOpponentDeckID:: ; cc0e
 	ds $1
 
-wUnused_cc0f:: ; cc0f
-	ds $1
-
 ; index (0-1) of the attack or Pokemon Power being used by the player's arena card
 ; set to $ff when the duel starts and at the end of the opponent's turn
 wPlayerAttackingAttackIndex:: ; cc10
@@ -693,7 +686,7 @@ wPlayerAttackingCardIndex:: ; cc11
 
 ; ID of the player's arena card that is attacking or using a Pokemon Power
 wPlayerAttackingCardID:: ; cc12
-	ds $1
+	ds $2
 
 wIsPracticeDuel:: ; cc13
 	ds $1
@@ -755,11 +748,6 @@ wAIMinDamage:: ; ccbb
 wAIMaxDamage:: ; ccbc
 	ds $1
 
-; holds amount of HP recovered in ApplyAndAnimateHPRecovery
-; only written to, never read
-wUnused_HPRecoverAmount:: ; ccbd
-	ds $2
-
 ; damage dealt by an attack to a target
 wDealtDamage:: ; ccbf
 	ds $2
@@ -770,13 +758,13 @@ wDamageEffectiveness:: ; ccc1
 
 ; used in damage related functions
 wTempCardID_ccc2:: ; ccc2
-	ds $1
+	ds $2
 
 wTempTurnDuelistCardID:: ; ccc3
-	ds $1
+	ds $2
 
 wTempNonTurnDuelistCardID:: ; ccc4
-	ds $1
+	ds $2
 
 ; the status condition of the defending Pokemon is loaded here after an attack
 ; only written to, never read
@@ -820,10 +808,6 @@ wStatusConditionQueue:: ; ccce
 ; this is 1 (non-0) if dealing damage to self due to confusion
 ; or a self-destruct type attack
 wIsDamageToSelf:: ; cce6
-	ds $1
-
-; set to 0, never used
-wUnused_cce7:: ; cce7
 	ds $1
 
 wDuelFinishParam:: ; cce8
@@ -1116,7 +1100,7 @@ wTempLoadedAttackEnergyNeededAmount:: ; cdb7
 wTempCardRetreatCost:: ; cdb8
 	ds $1
 wTempCardID:: ; cdb9
-	ds $1
+	ds $2
 wTempCardType:: ; cdba
 	ds $1
 
@@ -1163,7 +1147,7 @@ wAIOpponentPrizeCount:: ; cdd3
 
 ; AI stores the card ID to look for here
 wTempCardIDToLook:: ; cdd4
-	ds $1
+	ds $2
 
 ; when AI decides which Bench Pokemon to switch to
 ; it stores it Play Area location here.
@@ -1262,7 +1246,7 @@ wEvolutionHPDifference:: ; cdf8
 	ds $1
 
 wSamePokemonCardID:: ; cdf9
-	ds $1
+	ds $2
 
 wSamePokemonEnergyScoreHandled:: ; cdfa
 	ds MAX_PLAY_AREA_POKEMON
@@ -1365,9 +1349,6 @@ wCurrentAIFlags:: ; ce21
 wEffectFunctionsBank:: ; ce22
 	ds $1
 
-; LoadCardGfx loads the card's palette here
-wCardPalette:: ; ce23
-	ds PAL_SIZE
 
 ; information about the text being currently processed, including font width,
 ; the rom bank, and the memory address of the next character to be printed.
@@ -1752,22 +1733,11 @@ wDecimalDigitsSymbols:: ; ceb6
 wCardFilterCounts:: ; cebb
 	ds NUM_FILTERS
 
-UNION
-
-; buffer used to show which card IDs
-; are visible in a given list
-wVisibleListCardIDs:: ; cec4
-	ds NUM_DECK_CONFIRMATION_VISIBLE_CARDS
-
-NEXTU
-
 ; whether a given Card Set is unavailable in the Card Album screen
 ; used only for CARD_SET_PROMOTIONAL, in which case
 ; if it's unavailable, will print "----------" as the Card Set name
 wUnavailableAlbumCardSets:: ; cec4
 	ds NUM_CARD_SETS
-
-ENDU
 
 ; number of visible entries
 ; when showing a list of cards
@@ -1821,33 +1791,13 @@ wCardListVisibleOffsetBackup:: ; ced8
 wNumUniqueCards:: ; ced9
 	ds $1
 
-; stores the list of all card IDs that filtered by its card type
-; (Fire, Water, ..., Energy card, Trainer card)
-wFilteredCardList:: ; ceda
-
 ; stores AI temporary hand card list
 wHandTempList:: ; ceda
 	ds DECK_SIZE + 1
 
-; holds cards for the current deck
-wCurDeckCards:: ; cf17
-	ds DECK_CONFIG_BUFFER_SIZE + 1
-
-wCurDeckCardsEnd::
-
-; list of all the different cards in a deck configuration
-wUniqueDeckCardList:: ; cf68
-
-; stores the count number of cards owned
-; can be 0 in the case that a card is not available
-; i.e. already inside a built deck
-wOwnedCardsCountList:: ; cf68
-
 ; used by _AIProcessHandTrainerCards, AI related
 wTempHandCardList:: ; cf68
-	ds DECK_SIZE
-
-	ds $15
+	ds DECK_SIZE + 1
 
 ; name of the selected deck
 wCurDeckName:: ; cfb9
@@ -2925,7 +2875,7 @@ wBoosterPackID:: ; d669
 
 ; card being currently processed by the booster pack engine functions
 wBoosterCurrentCard:: ; d66a
-	ds $1
+	ds $2
 
 ; BOOSTER_CARD_TYPE_* of the card that has just been drawn from the pack
 wBoosterJustDrawnCardType:: ; d66b
@@ -3038,7 +2988,185 @@ wSpriteFrameTile::
 	ds $d700 - @
 
 ; crimson/kernel.asm is copied here
-	ds $680
+	ds $210
+
+; one tile of a card's picture, after the last two bytes of the one before
+wCardTileBuffer::
+	ds 2 + TILE_SIZE
+	assert HIGH(wCardTileBuffer) == HIGH(@)
+
+; the original reserved everything up to dd80 without ever using it. these are lists
+; that do not fit where they were with 2 bytes for each card ID, and what is new with
+; the cards of the second game
+
+; the art of the last card loaded by LoadCardGfx: its palettes, and which of them
+; (0-2) each tile uses. CopyCGBCardPalettes turns that into attributes for the BG map
+wCardPalettes::
+	ds 3 palettes
+wCardAttributes::
+	ds CARD_GFX_TILES
+
+; stores the list of all card IDs that filtered by its card type
+; (Fire, Water, ..., Energy card, Trainer card)
+wFilteredCardList::
+	ds 2 * (MAX_CARD_LIST_SIZE + 1)
+
+; stores the count number of cards owned
+; can be 0 in the case that a card is not available
+; i.e. already inside a built deck
+wOwnedCardsCountList::
+	ds MAX_CARD_LIST_SIZE + 1
+
+; holds cards for the current deck
+wCurDeckCards::
+	ds 2 * (DECK_CONFIG_BUFFER_SIZE + 1)
+wCurDeckCardsEnd::
+
+; list of all the different cards in a deck configuration
+wUniqueDeckCardList::
+	ds 2 * (DECK_CONFIG_BUFFER_SIZE + 1)
+
+; buffer used to show which card IDs
+; are visible in a given list
+wVisibleListCardIDs::
+	ds 2 * NUM_DECK_CONFIRMATION_VISIBLE_CARDS
+
+; which page of the Card Album's list of packs is shown
+wCardAlbumPage::
+	ds $1
+
+; how many different cards there are in the set being viewed
+wNumCardsInCardSet::
+	ds $1
+
+; the deck CheckIfDeckHasCards or CheckIfCanBuildSavedDeck is looking at
+wTempSavedDeckCards::
+	ds 2 * (DECK_SIZE + 1)
+
+; ------------------------------------------------ rules of the second game
+
+; where the Pokémon using an attack or being hit by it is, if not the Arena
+wAttackerPlayAreaLocation::
+	ds $1
+
+; play area locations of the cards at wTempTurnDuelistCardID and
+; wTempNonTurnDuelistCardID
+wTempTurnDuelistPlayAreaLocation::
+	ds $1
+wTempNonTurnDuelistPlayAreaLocation::
+	ds $1
+
+; what the functions that look for Pokémon Powers in play are looking at
+wPkmnPowerCheckLocation::
+	ds $1
+
+; the defender's SUBSTATUS1 when it was attacked, in case that Knocks it Out
+wDefenderSubstatus1::
+	ds $1
+
+; ID of a text to print after the damage of an attack
+wTextIDAfterDamage::
+	ds $2
+
+; what Dark Wave adds and Darkness Veil subtracts in the current attack
+; determined in SetDarkWaveAndDarknessVeilDamageModifiers
+wDarkWaveAndDarknessVeilDamageModifiers::
+wDarkWaveDamageModifier::
+	ds $2
+wDarknessVeilDamageModifier::
+	ds $2
+
+; stores the real Retreat cost of a card
+; taking into account Pkmn Powers
+wEffectiveRetreatCost::
+	ds $1
+
+; which Benched Pokémon the Defending Pokémon was switched with due to an effect
+wForcedSwitchPlayAreaLocation::
+	ds $1
+
+; whether the Defending Pokémon was Knocked Out by Gas Explosion, which poisons the next
+wKnockedOutByGasExplosion::
+	ds $1
+
+; whether the effect of a Pokémon Power showed that it was used by itself
+wPkmnPowerAlreadyShown::
+	ds $1
+
+; if TRUE, then attack selected with Metronome/Mini-Metronome
+; does not have its requirements met in order to be used
+wMetronomeAttackCannotBeUsed::
+	ds $1
+
+; how many cards are left to choose, and how many were chosen
+wAttachedEnergyMenuDenominator::
+	ds $1
+wAttachedEnergyMenuNumerator::
+wPlayAreaMultiSelectMenuNumSelections::
+	ds $1
+
+; criteria for a card to be chosen from a list: a CARDSEARCH_* constant and what to
+; look for. wCardSearchResult is 0 if there was one and $ff if not
+wCardSearchResult::
+	ds $1
+wCardSearchFunc::
+	ds $1
+wCardSearchFuncParam::
+	ds $2
+
+; holds misc values corresponding to each Play Area card
+; (e.g. how many times each card is selected to be damaged)
+wPlayAreaListTotal::
+	ds $1
+wPlayAreaList::
+	ds MAX_PLAY_AREA_POKEMON
+
+wTempCardID_ce08::
+	ds $2
+
+; text shown by DisplayAttachedEnergyMenu
+wAttachedEnergyMenuTextID::
+	ds $2
+
+; what GetLoadedAttackEnergyCost found
+wAttackEnergyCost::
+	ds NUM_TYPES
+
+; used by ApplyCardAttributes
+wCardAttributesRow::
+	ds 8
+
+wNewDuelVars::
+
+; turns left until Goop Gas Attack ends
+wGoopGasAttackActiveTurns::
+	ds $1
+
+; what Prehistoric Dream adds to damage this turn
+wPrehistoricDreamBoost::
+	ds $1
+
+; if TRUE, then Prize Cards are turned face up
+; set to TRUE by the effects of Here Comes Team Rocket!
+wPrizeCardsFaceUp::
+	ds $1
+
+; to keep track on the result of the coin toss when using Mini-Metronome
+; -1 means the coin hasn't been tossed yet, 0 means it was tails, 1 was heads
+wMiniMetronomeCoinTossResult::
+	ds $1
+
+; set by Computer Error!
+wTurnEndedDueToComputerError::
+	ds $1
+
+wNewDuelVarsEnd::
+
+; where the code and data of the current sound effect are
+wCurSfxBank::
+	ds $1
+
+	assert @ <= $dd80
 
 SECTION "WRAM Audio", WRAM0[$dd80]
 

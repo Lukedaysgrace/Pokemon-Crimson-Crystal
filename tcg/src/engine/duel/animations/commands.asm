@@ -286,7 +286,8 @@ PrintDamageText:
 
 	ld a, [wTempNonTurnDuelistCardID]
 	ld e, a
-	ld d, $00
+	ld a, [wTempNonTurnDuelistCardID + 1]
+	ld d, a
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, 18
 	call CopyCardNameAndLevel

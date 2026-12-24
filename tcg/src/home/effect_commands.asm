@@ -69,14 +69,23 @@ CheckMatchingCommand::
 	ld h, [hl]
 	ld l, a
 	; store the bank number of the function in wEffectFunctionsBank.
-	; there are two banks of them: the linker sets bit 15 for the second
-	ld a, BANK("Effect Functions")
-	bit 7, h
-	jr z, .got_bank
-	res 7, h
-	ld a, BANK("Effect Functions 2")
-.got_bank
+	; there are four banks of them, and the linker says which one it is in bits 14
+	; and 15, as they are always %01 in the address
+	push de
+	ld a, h
+	rlca
+	rlca
+	and %11
+	add LOW(.banks)
+	ld e, a
+	ld a, 0
+	adc HIGH(.banks)
+	ld d, a
+	ld a, [de]
 	ld [wEffectFunctionsBank], a
+	pop de
+	res 7, h
+	set 6, h
 	; restore bank and return nc
 	pop af
 	call BankswitchROM
@@ -89,3 +98,9 @@ CheckMatchingCommand::
 	call BankswitchROM
 	scf
 	ret
+
+.banks
+	db BANK("Effect Functions 3")
+	db BANK("Effect Functions")
+	db BANK("Effect Functions 4")
+	db BANK("Effect Functions 2")

@@ -12,7 +12,7 @@ CheckIfPlayerHasPokemonOtherThanMewtwoLv53:
 	ld a, [wLoadedCard2Type]
 	cp TYPE_ENERGY
 	jp nc, .next ; can be a jr
-	ld a, [wLoadedCard2ID]
+	lda_id wLoadedCard2ID
 	cp MEWTWO_LV53
 	jr nz, .not_mewtwo1
 .next
@@ -101,7 +101,7 @@ FindBasicEnergyCardsInLocation:
 	ld a, e
 	push de
 	push hl
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	pop hl
 	ld a, e
 	pop de
@@ -162,7 +162,7 @@ AIPickEnergyCardToDiscard:
 	add b
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
+	call CardIDToByte
 	ld [wTempCardID], a
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, [wLoadedCard1Type]
@@ -220,7 +220,7 @@ PickAttachedEnergyCardToRemove:
 	add b
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
+	call CardIDToByte
 	ld [wTempCardID], a
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, [wLoadedCard1Type]
@@ -234,7 +234,7 @@ PickAttachedEnergyCardToRemove:
 	cp $ff
 	jr z, .check_useful
 	push hl
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp DOUBLE_COLORLESS_ENERGY
 	pop hl
@@ -298,7 +298,7 @@ PickTwoAttachedEnergyCards:
 	add b
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
+	call CardIDToByte
 	ld [wTempCardID], a
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, [wLoadedCard1Type]
@@ -315,7 +315,7 @@ PickTwoAttachedEnergyCards:
 	cp $ff
 	jr z, .check_useful
 	push hl
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp DOUBLE_COLORLESS_ENERGY
 	pop hl
@@ -520,7 +520,7 @@ LookForCardIDInLocation_Bank8:
 	jr nz, .next
 	ld a, e
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp c
@@ -929,7 +929,7 @@ FindDuplicatePokemonCards:
 	ld a, [hli]
 	cp $ff
 	jr z, .done
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld b, e
 	push hl
 
@@ -938,7 +938,7 @@ FindDuplicatePokemonCards:
 	cp $ff
 	jr z, .loop_hand_outer
 	ld c, a
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp b
 	jr nz, .loop_hand_inner

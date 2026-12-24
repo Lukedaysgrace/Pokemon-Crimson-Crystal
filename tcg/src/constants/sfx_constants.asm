@@ -95,5 +95,41 @@
 	const SFX_RECEIVE_CARD_POP     ; $5d
 	const SFX_POKEMON_EVOLUTION    ; $5e
 	const SFX_UNUSED_5F            ; $5f
+DEF FIRST_GR_SFX EQU const_value ; the second game's
+	const SFX_FIREBALL             ; $60
+	const SFX_CONTINUOUS_FIREBALL  ; $61
+	const SFX_BENCH_MANIPULATION   ; $62
+	const SFX_PSYCHIC_BEAM         ; $63
+	const SFX_PSYCHIC_BEAM_BENCH   ; $64
+	const SFX_BOULDER_SMASH        ; $65
+	const SFX_MEGA_PUNCH           ; $66
+	const SFX_PSYPUNCH             ; $67
+	const SFX_SLUDGE_PUNCH         ; $68
+	const SFX_ICE_PUNCH            ; $69
+	const SFX_KICK                 ; $6a
+	const SFX_TAIL_SLAP            ; $6b
+	const SFX_TAIL_WHIP            ; $6c
+	const SFX_SLAP                 ; $6d
+	const SFX_QUESTION_MARK_BENCH  ; $6e
+	const SFX_SKULL_BASH           ; $6f
+	const SFX_COIN_HURL            ; $70
+	const SFX_TELEPORT             ; $71
+	const SFX_FOLLOW_ME            ; $72
+	const SFX_SWIFT                ; $73
+	const SFX_3D_ATTACK            ; $74
+	const SFX_DRY_UP               ; $75
+	const SFX_FOCUS_BLAST          ; $76
+	const SFX_FOCUS_BLAST_BENCH    ; $77
+	const SFX_BONE_TOSS_BENCH      ; $78
+	const SFX_COIN_HURL_BENCH      ; $79
+	const SFX_BIG_SNORE            ; $7a
+	const SFX_RAZOR_LEAF           ; $7b
+	const SFX_GUILLOTINE           ; $7c
+	const SFX_VINE_PULL            ; $7d
+	const SFX_PERPLEX              ; $7e
+	const SFX_NINE_TAILS           ; $7f
+	const SFX_BONE_HEADBUTT        ; $80
+	const SFX_DRILL_DIVE           ; $81
+	const SFX_DARK_SONG            ; $82
 
 DEF NUM_SFX EQU const_value

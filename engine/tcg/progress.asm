@@ -197,13 +197,16 @@ CheckCardToTrade::
 	ld hl, TCG_sDeck1Cards
 	ld e, TCG_NUM_DECKS
 .deck
-	ld c, TCG_DECK_SIZE
+	ld c, 0
 .card
 	ld a, [hli]
 	cp d
+	call z, .IsOldCard
 	ld b, CARD_TO_TRADE_IN_DECK
 	jr z, .got_it
-	dec c
+	inc c
+	ld a, c
+	cp TCG_DECK_SIZE
 	jr nz, .card
 	push de
 	ld de, TCG_sDeck2Cards - TCG_sDeck1Cards - TCG_DECK_SIZE
@@ -216,6 +219,37 @@ CheckCardToTrade::
 	ld a, b
 	ld [wScriptVar], a
 	jp CloseSRAM
+
+.IsOldCard:
+; hl = just after card c of a deck. Returns z if the high bit of its number is 0. These
+; bits are after all of the cards, the first one in bit 0.
+	push hl
+	push bc
+	ld a, c
+	and 7
+	ld b, a
+	ld a, c
+	srl a
+	srl a
+	srl a
+	add TCG_DECK_SIZE - 1
+	sub c
+	ld c, a
+	ld a, b
+	ld b, 0
+	add hl, bc
+	ld b, a
+	inc b
+	ld a, [hl]
+.shift
+	rrca
+	dec b
+	jr nz, .shift
+	sbc a ; the bit that came out
+	and a
+	pop bc
+	pop hl
+	ret
 
 CountLooseEnergy::
 ; Returns [wScriptVar] = how many Energy cards are not in a deck.
@@ -462,21 +496,82 @@ GetCupOpponent:
 	ld bc, CUP_NAME_LENGTH + 2
 	jp AddNTimes
 
-GetCupPrize::
-; Returns [wScriptVar] = the TCG_CARD_* for the cup being won.
+CheckNewCardEverOwned:
+; [wScriptVar] = a TCG_NEW_CARD_*. Returns z if the player has never had one.
+	ld hl, TCG_sCardCollection + $100
+	jr CheckCardEverOwned.got_page
+
+CheckCardEverOwned:
+; [wScriptVar] = a TCG_CARD_*. Returns z if the player has never had one.
+	ld hl, TCG_sCardCollection
+.got_page
+	ld a, BANK(sCardBlock)
+	call GetSRAMBank
+	ld a, [wScriptVar]
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld a, [hl]
+	call CloseSRAM
+	cpl
+	bit 7, a
+	ret
+
+GetCupPrize:
+; What the cup being won is worth. The first ones have a prize each. After that it is a
+; card that the player has never had, or any of them once there is none left.
+; Returns [wScriptVar] = the card, with carry if it is a TCG_NEW_CARD_*.
 	ld a, CARD_COUNTER_CUPS
 	ld [wScriptVar], a
 	call ReadCardCounter
 	ld a, [wScriptVar]
-	cp .Rest - .Prizes
+	cp .Others - .Prizes
 	jr c, .got_prize
+	ld b, .NewCards - .Prizes
+	ld c, .End - .NewCards
+	call .FindNew
+	jr z, .got_prize
+	ld b, .Others - .Prizes
+	ld c, .NewCards - .Others
+	call .FindNew
+	jr z, .got_prize
 .random
 	call Random
-	and 15
-	cp .End - .Rest
+	and 63
+	cp .End - .Prizes
 	jr nc, .random
-	add .Rest - .Prizes
 .got_prize
+	call .Get
+	ld a, e
+	cp .NewCards - .Prizes
+	ccf
+	ret
+
+.FindNew:
+; Look at c prizes from number b on. Returns z and a = its number if there is one that the
+; player has never had.
+	push bc
+	ld a, b
+	call .Get
+	ld a, e
+	cp .NewCards - .Prizes
+	jr nc, .new
+	call CheckCardEverOwned
+	jr .checked
+.new
+	call CheckNewCardEverOwned
+.checked
+	pop bc
+	ld a, b
+	ret z
+	inc b
+	dec c
+	jr nz, .FindNew
+	inc c ; nz
+	ret
+
+.Get:
+; [wScriptVar] = prize number a. Returns that number in e.
 	ld e, a
 	ld d, 0
 	ld hl, .Prizes
@@ -491,11 +586,7 @@ GetCupPrize::
 	; TCG gave these two away over Card Pop! only
 	db TCG_CARD_VENUSAUR_LV64
 	db TCG_CARD_MEW_LV15
-.Rest: ; every cup after those: one of these
-	db TCG_CARD_MEWTWO_LV60
-	db TCG_CARD_MEW_LV8
-	db TCG_CARD_VENUSAUR_LV64
-	db TCG_CARD_MEW_LV15
+.Others:
 	db TCG_CARD_ARCANINE_LV34
 	db TCG_CARD_PIKACHU_LV16
 	db TCG_CARD_SURFING_PIKACHU_LV13
@@ -503,7 +594,39 @@ GetCupPrize::
 	db TCG_CARD_SLOWPOKE_LV9
 	db TCG_CARD_JIGGLYPUFF_LV12
 	db TCG_CARD_SUPER_ENERGY_RETRIEVAL
+.NewCards: ; the second game's cards that are in none of its packs
+	db TCG_NEW_CARD_GRS_MEWTWO
+	db TCG_NEW_CARD_LUGIA
+	db TCG_NEW_CARD_VENUSAUR_ALT_LV67
+	db TCG_NEW_CARD_CHARIZARD_ALT_LV76
+	db TCG_NEW_CARD_MOLTRES_LV40
+	db TCG_NEW_CARD_BLASTOISE_ALT_LV52
+	db TCG_NEW_CARD_MAGIKARP_LV10
+	db TCG_NEW_CARD_OMASTAR_LV36
+	db TCG_NEW_CARD_MARILL
+	db TCG_NEW_CARD_PIKACHU_LV13
+	db TCG_NEW_CARD_FLYING_PIKACHU_ALT_LV12
+	db TCG_NEW_CARD_DIGLETT_LV16
+	db TCG_NEW_CARD_DUGTRIO_LV40
+	db TCG_NEW_CARD_MANKEY_ALT_LV7
+	db TCG_NEW_CARD_MACHAMP_LV54
+	db TCG_NEW_CARD_GOLEM_LV37
+	db TCG_NEW_CARD_ALAKAZAM_LV45
+	db TCG_NEW_CARD_GENGAR_LV40
+	db TCG_NEW_CARD_MEWTWO_LV30
+	db TCG_NEW_CARD_DARK_PERSIAN_ALT_LV28
+	db TCG_NEW_CARD_FARFETCHD_ALT_LV20
+	db TCG_NEW_CARD_KANGASKHAN_LV38
+	db TCG_NEW_CARD_COOL_PORYGON
+	db TCG_NEW_CARD_HUNGRY_SNORLAX
+	db TCG_NEW_CARD_DRAGONITE_LV43
+	db TCG_NEW_CARD_TOGEPI
+	db TCG_NEW_CARD_COMPUTER_ERROR
+	db TCG_NEW_CARD_BILLS_COMPUTER
+	db TCG_NEW_CARD_HERE_COMES_TEAM_ROCKET
+	db TCG_NEW_CARD_MEOWTH_GB2_LV14
 .End:
+	assert .End - .Prizes <= 64
 
 CollectorsNextCard::
 ; What the collector in the Fighting Club wants next. Returns [wScriptVar] = the

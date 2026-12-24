@@ -77,9 +77,20 @@ TCGMode_Boosters::
 	xor a
 	ret
 
+; the same with cards of the second game: the rewards are their IDs - FIRST_NEW_CARD
+TCGMode_NewCards::
+	ld d, HIGH(FIRST_NEW_CARD)
+	jr ShowCardRewards
+
 TCGMode_Cards::
+	ld d, 0
+;	fallthrough
+
+ShowCardRewards:
+	push de
 	call Set_OBJ_8x8
 	farcall SetDefaultPalettes
+	pop de
 	ld hl, wTCGRewards
 	ld c, TCG_MAX_REWARDS
 .loop
@@ -88,13 +99,18 @@ TCGMode_Cards::
 	jr z, .done
 	push hl
 	push bc
-	push af
+	ld e, a
+	push de
 	call AddCardToCollection
 	call DisableLCD
 	farcall InitMenuScreen
-	pop af
+	pop de
+	push de
 	farcall _ShowPromotionalCardScreen
+	pop de
+	push de
 	call ZeroObjectPositions
+	pop de
 	ld a, TRUE
 	ld [wVBlankOAMCopyToggle], a
 	pop bc
@@ -120,10 +136,13 @@ TCGMode_StarterDeck::
 	or c
 	jr nz, .clear
 	ld hl, sCardCollection
-	ld a, CARD_NOT_OWNED
+	ld bc, CARD_COLLECTION_SIZE
 .no_cards
-	ld [hl], a
-	inc l
+	ld a, CARD_NOT_OWNED
+	ld [hli], a
+	dec bc
+	ld a, b
+	or c
 	jr nz, .no_cards
 	ld a, 1
 	ld [sUnnamedDeckCounter], a

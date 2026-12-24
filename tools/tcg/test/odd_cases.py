@@ -129,7 +129,7 @@ def metronome(t, cards):
                         return 'down' if len(pressed) <= n else 'a'
                     if where == 'DisplayCardPage' and {'DisplayCardPage', 'OpenCardPage'} & set(callers[:4]):
                         return 'b'
-                    return ('a', 'a', 'down', 'a', 'left', 'a')[k % 6] if k < 50 else ('a', 'down', 'b', 'a')[k % 4]
+                    return ('a', 'a', 'down', 'a', 'left', 'a')[k % 6] if k < 50 else ('a', 'down', 'b', 'a', 'a', 'down', 'b', 'left', 'a')[k % 9]
                 before, after, problem = t.duel(me, foe, index, ['heads', 'heads', 'heads', 'tails'], 5, choose, 120)
                 ended = not problem and t.after
                 name = '%s: %s of %s' % (user.title(), a['name'], cards[other]['names'])

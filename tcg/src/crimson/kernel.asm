@@ -233,6 +233,66 @@ KernelCopyGfxData::
 	jr nz, .next_tile
 	ret
 
+; unpack the picture of a card at [hDataBank]:hl to de in VRAM. returns hl after it.
+; for the format see tools/tcg/card_art.py
+KernelCopyCardGfx::
+	map_data_bank
+	call .unpack
+	unmap_data_bank
+	ret
+
+.unpack
+	xor a
+	ld [wCardTileBuffer + TILE_SIZE], a
+	ld [wCardTileBuffer + TILE_SIZE + 1], a
+	ld b, CARD_GFX_TILES
+.next_tile
+	push bc
+	push de
+	; the last two bytes of the tile before
+	ld de, wCardTileBuffer
+	ld a, [wCardTileBuffer + TILE_SIZE]
+	ld [de], a
+	inc e
+	ld a, [wCardTileBuffer + TILE_SIZE + 1]
+	ld [de], a
+	inc e
+	ld b, 2
+.next_half
+	push bc
+	ld a, [hli]
+	ld c, a ; which bytes are the same as the one two before
+	ld b, 8
+.next_byte
+	sla c
+	jr c, .same
+	ld a, [hli]
+	jr .got_byte
+.same
+	dec e
+	dec e
+	ld a, [de]
+	inc e
+	inc e
+.got_byte
+	ld [de], a
+	inc e
+	dec b
+	jr nz, .next_byte
+	pop bc
+	dec b
+	jr nz, .next_half
+	pop de
+	push hl
+	ld hl, wCardTileBuffer + 2
+	lb bc, 1, TILE_SIZE
+	call KernelCopyGfxData.copy
+	pop hl
+	pop bc
+	dec b
+	jr nz, .next_tile
+	ret
+
 ; Copy1bppTiles for graphics at [hDataBank]:de
 KernelCopy1bppTiles::
 	map_data_bank
@@ -282,10 +342,10 @@ KernelDecompressData::
 
 INCLUDE "crimson/decompress.asm"
 
-; jumps to "Audio 3":hl, then switches back to "Audio 1"
+; jumps to hl in the bank with the current sound effect ("Audio 3" or "Audio 4"), then switches back to "Audio 1"
 Bankswitch3dTo3f::
 	push af
-	ld a, BANK("Audio 3")
+	ld a, [wCurSfxBank]
 	rst Bankswitch
 	pop af
 	ld bc, .return

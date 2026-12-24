@@ -17,6 +17,13 @@ DEF NUM_BOOSTER_CARD_TYPES EQU const_value
 	const BOOSTER_EVOLUTION  ; $01
 	const BOOSTER_MYSTERY    ; $02
 	const BOOSTER_LABORATORY ; $03
+	const BOOSTER_PREMIER    ; $04
+	const BOOSTER_LEGENDS    ; $05
+	const BOOSTER_LOST_ISLE  ; $06
+	const BOOSTER_ASSAULT    ; $07
+	const BOOSTER_FLIGHT     ; $08
+	const BOOSTER_ROCKET     ; $09
+	const BOOSTER_AMBITION   ; $0a
 
 	const_def
 	const BOOSTER_COLOSSEUM_NEUTRAL           ; $00
@@ -48,6 +55,14 @@ DEF NUM_BOOSTER_CARD_TYPES EQU const_value
 	const BOOSTER_ENERGY_WATER_FIGHTING       ; $1a
 	const BOOSTER_ENERGY_GRASS_PSYCHIC        ; $1b
 	const BOOSTER_ENERGY_RANDOM               ; $1c
+	; the second game's
+	const BOOSTER_PREMIER_PACK                ; $1d
+	const BOOSTER_LEGENDS_PACK                ; $1e
+	const BOOSTER_LOST_ISLE_PACK              ; $1f
+	const BOOSTER_ASSAULT_PACK                ; $20
+	const BOOSTER_FLIGHT_PACK                 ; $21
+	const BOOSTER_ROCKET_PACK                 ; $22
+	const BOOSTER_AMBITION_PACK               ; $23
 
 DEF NUM_BOOSTERS EQU const_value
 DEF NO_BOOSTER EQU $ff

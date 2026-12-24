@@ -38,10 +38,6 @@ PKMNPWRText:
 	text "PKMN PWR"
 	done
 
-UnusedText000b: ; Unused (Pokemon Card)
-	textfw "ポケモンカード"
-	done
-
 LengthText:
 	text "Length"
 	done
@@ -52,10 +48,6 @@ WeightText:
 
 PokemonText:
 	text " Pokémon"
-	done
-
-MetresText:
-	textfw "m"
 	done
 
 LbsText:
@@ -78,64 +70,12 @@ StarRarityText:
 	textfw "★"
 	done
 
-AllCardsOwnedText:
-	text " All cards owned:"
-	done
-
-TotalNumberOfCardsText:
-	text "Total number of cards"
-	done
-
-TypesOfCardsText:
-	text "Types of cards"
-	done
-
-GrassPokemonText:
-	text "Grass Pokémon"
-	done
-
-FirePokemonText:
-	text "Fire Pokémon"
-	done
-
-WaterPokemonText:
-	text "Water Pokémon"
-	done
-
-LightningPokemonText:
-	text "Lightning Pokémon"
-	done
-
-FightingPokemonText:
-	text "Fighting Pokémon"
-	done
-
-PsychicPokemonText:
-	text "Psychic Pokémon"
-	done
-
-ColorlessPokemonText:
-	text "Colorless Pokémon"
-	done
-
 TrainerCardText:
 	text "Trainer Card"
 	done
 
 EnergyCardText:
 	text "Energy Card"
-	done
-
-DeckPrinterText:
-	text "Deck"
-	done
-
-UnusedText0022: ; Unused
-	text "Attack"
-	done
-
-NoPokemonOnTheBenchText:
-	text "No Pokémon on the Bench."
 	done
 
 UnableDueToSleepText:
@@ -175,10 +115,6 @@ BetweenTurnsText:
 	text "Between Turns."
 	done
 
-UnableToUseItText:
-	text "Unable to use it."
-	done
-
 NoEnergyCardsText:
 	text "No Energy cards."
 	done
@@ -199,16 +135,8 @@ IncompleteText:
 	text "Incomplete"
 	done
 
-UnusedText0032: ; Unused
-	text "Damage"
-	done
-
 UsedText:
 	text "Used <RAMTEXT>."
-	done
-
-UnusedText0034: ; Unused
-	text "Received damage"
 	done
 
 PokemonsAttackText:
@@ -344,11 +272,6 @@ ChooseEnergyCardToDiscardText:
 	line "you wish to discard."
 	done
 
-ChooseNextActivePokemonText:
-	text "The Active Pokémon was Knocked Out."
-	line "Please choose the next Pokémon."
-	done
-
 PressStartWhenReadyText:
 	text "Press START"
 	line "When you are ready."
@@ -360,11 +283,6 @@ YouPlayFirstText:
 
 YouPlaySecondText:
 	text "You play second."
-	done
-
-TransmissionErrorText:
-	text "Transmission Error."
-	line "Start again from the beginning."
 	done
 
 ChooseTheCardYouWishToExamineText:
@@ -601,10 +519,6 @@ SelectCheckText:
 	line "  Check"
 	done
 
-UnusedText0087: ; Unused
-	textfw "B<RAMNUM>S<RAMNUM>"
-	done
-
 DuelistIsThinkingText:
 	text "<RAMNAME> is thinking."
 	done
@@ -621,153 +535,8 @@ NumberOfPrizesText:
 	text "Number of Prizes"
 	done
 
-UnusedText008c: ; Unused
-	text "Random 1"
-	done
-
-UnusedText008d: ; Unused
-	text "Random 2"
-	done
-
-UnusedText008e: ; Unused
-	text "Random 3"
-	done
-
-UnusedText008f: ; Unused
-	text "Random 4"
-	done
-
-UnusedText0090: ; Unused
-	text "Training COM"
-	done
-
-UnusedText0091: ; Unused
-	text "Player 1"
-	done
-
 Player2Text:
 	text "Player 2"
-	done
-
-UnusedText0093: ; Unused
-	text "Left to Right"
-	done
-
-UnusedText0094: ; Unused
-	text "Right to Left"
-	done
-
-UnusedText0095: ; Unused
-	text "START: Change"
-	line "    A: Execute"
-	line "    B: End"
-	done
-
-UnusedText0096: ; Unused
-	text "Other"
-	line "Poison"
-	line "Sleep"
-	line "Paralysis"
-	line "Confusion"
-	line "Double Poison"
-	line "Clear"
-	line "Foul Gas"
-	line "Opponent's Hand"
-	line "Discard from Hand"
-	line "Select Deck"
-	line "Select Discard"
-	line "From Hand to Deck"
-	line "Take Prize"
-	line "Change Player"
-	line "Shuffle Deck"
-	line "Discard Bench"
-	line "Change Card"
-	done
-
-UnusedText0097: ; Unused
-	text "WIN GAME"
-	line "LOSE GAME"
-	line "DRAW GAME"
-	line "CHANGE CASE"
-	line "PAUSE MODE"
-	line "CHANGE COMPUTER OPPONENT"
-	line "CHANGE PLAYER 2 TO COM"
-	line "FLIP 20"
-	line "SAVE NOW"
-	line "LOAD FILE"
-	done
-
-UnusedText0098: ; Unused
-	text "Save File"
-	done
-
-UnusedText0099: ; Unused
-	text "Load File"
-	line "  "
-	half2full
-	textfw "0"
-	text "  Last Saved File"
-	done
-
-UnusedText009a: ; Unused
-	text "Pause Mode is ON"
-	line "Press SELECT to Pause"
-	done
-
-UnusedText009b: ; Unused
-	text "Pause Mode is OFF"
-	done
-
-UnusedText009c: ; Unused
-	text "Computer Mode is OFF"
-	done
-
-UnusedText009d: ; Unused
-	text "Computer Mode is ON"
-	done
-
-UnusedText009e: ; Unused
-	text "<GRASS> Pokémon"
-	line ""
-	text "<FIRE> Pokémon"
-	line ""
-	text "<WATER> Pokémon"
-	line ""
-	text "<LIGHTNING> Pokémon"
-	line ""
-	text "<FIGHTING> Pokémon"
-	line ""
-	text "<PSYCHIC> Pokémon"
-	line ""
-	text "<COLORLESS> Pokémon"
-	line "Trainer Card"
-	line "Energy Card"
-	done
-
-UnusedText009f: ; Unused
-	text "Card List"
-	done
-
-UnusedText00a0: ; Unused
-	text "Test Coin Flip"
-	done
-
-UnusedText00a1: ; Unused
-	text "End without Prizes?"
-	done
-
-ResetBackUpRamText:
-	text "Reset Back Up RAM?"
-	done
-
-YourDataWasDestroyedSomehowText:
-	text "Your Data was destroyed"
-	line "somehow."
-	line ""
-	line "The game cannot be continued"
-	line "in its present condition."
-	line "Please restart the game after"
-	line "the Data is reset."
 	done
 
 NoCardsInHandText:
@@ -784,10 +553,6 @@ PlayerDiscardPileText:
 
 DuelistHandText:
 	text "<RAMNAME>'s Hand"
-	done
-
-DuelistPlayAreaText:
-	text "<RAMNAME>'s Play Area"
 	done
 
 DuelistDeckText:
@@ -811,11 +576,6 @@ NoPokemonWithDamageCountersText:
 
 NoDamageCountersText:
 	text "There are no Damage Counters."
-	done
-
-NoEnergyAttachedToOpponentsActiveText:
-	text "No Energy cards are attached to"
-	line "the opponent's Active Pokémon."
 	done
 
 ThereAreNoEnergyCardsInDiscardPileText:
@@ -991,50 +751,6 @@ UnableDueToToxicGasText:
 	line "effects of Toxic Gas."
 	done
 
-UnusedText00d5: ; Unused
-	text "A Transmission Error occurred."
-	done
-
-BackUpIsBrokenText:
-	text "Back Up is broken."
-	done
-
-PrinterIsNotConnectedText:
-	text "Error No. 02:"
-	line "Printer is not connected."
-	done
-
-BatteriesHaveLostTheirChargeText:
-	text "Error No. 01:"
-	line "Batteries have lost their charge."
-	done
-
-PrinterPaperIsJammedText:
-	text "Error No. 03:"
-	line "Printer paper is jammed."
-	done
-
-CheckCableOrPrinterSwitchText:
-	text "Error No. 02:"
-	line "Check cable or printer switch."
-	done
-
-PrinterPacketErrorText:
-	text "Error No. 04:"
-	line "Printer Packet Error."
-	done
-
-PrintingWasInterruptedText:
-	text "Printing was interrupted."
-	done
-
-CardPopCannotBePlayedWithTheGameBoyText:
-	text "Card Pop! cannot be played"
-	line "with the Game Boy."
-	line "Please use a"
-	line "Game Boy Color."
-	done
-
 SandAttackCheckText:
 	text "Sand-attack check!"
 	line "If Tails, Attack is unsuccessful."
@@ -1133,10 +849,6 @@ CardCheckIfHeads8CardsIfTails1CardText:
 IfHeadsNoDamageNextTurnText:
 	text "If Heads, you will not receive"
 	line "damage during opponent's next turn!"
-	done
-
-UnusedText00f2: ; Unused
-	text "Damage check"
 	done
 
 DamageCheckIfHeadsPlusDamageText:

@@ -208,8 +208,12 @@ LoadBoosterGfx:
 	push af
 	push bc
 	ld a, e
+	push af
 	call _LoadScene
+	pop af
+	push af
 	call FlushAllPalettes
+	pop af
 	call SetBoosterLogoOAM
 	pop bc
 	pop af
@@ -219,22 +223,29 @@ LoadBoosterGfx:
 	pop hl
 	ret
 
+; a = SCENE_* constant: the packs of the second game have a logo of their own
 SetBoosterLogoOAM:
-	ld a, [wConsole]
-	cp CONSOLE_CGB
-	ret nz
 	push hl
 	push bc
 	push de
 	push bc
+	cp SCENE_PREMIER_PACK
+	ld hl, BoosterLogoOAM
+	ld a, SPRITE_BOOSTER_PACK_OAM
+	jr c, .got_logo
+	ld hl, BoosterLogoGROAM
+	ld a, SPRITE_BOOSTER_PACK_GR_OAM
+.got_logo
+	push hl
+	push af
 	xor a
 	ld [wWhichVRAMBank], a ; VRAM0
 	ld [wVRAMTileOffset], a
-	ld a, SPRITE_BOOSTER_PACK_OAM
+	pop af
 	farcall LoadSpriteGfx
-	pop bc
 	call ZeroObjectPositions
-	ld hl, BoosterLogoOAM
+	pop hl
+	pop bc
 	ld c, [hl]
 	inc hl
 .oam_loop
@@ -304,3 +315,29 @@ BoosterLogoOAM:
 	db $18, $28, $1d, $00
 	db $18, $30, $1e, $00
 	db $18, $38, $1f, $00
+
+BoosterLogoGROAM:
+	db 23
+	db $00, $00, $00, $00
+	db $00, $08, $01, $00
+	db $00, $10, $02, $00
+	db $00, $18, $03, $00
+	db $00, $20, $04, $00
+	db $00, $28, $05, $00
+	db $00, $30, $06, $00
+	db $00, $38, $07, $00
+	db $08, $00, $08, $00
+	db $08, $08, $09, $00
+	db $08, $10, $0a, $00
+	db $08, $18, $0b, $00
+	db $08, $20, $0c, $00
+	db $08, $28, $0d, $00
+	db $08, $30, $0e, $00
+	db $08, $38, $0f, $00
+	db $10, $00, $10, $00
+	db $10, $08, $11, $00
+	db $10, $10, $12, $00
+	db $10, $18, $13, $00
+	db $10, $20, $14, $00
+	db $10, $28, $15, $00
+	db $10, $30, $16, $00

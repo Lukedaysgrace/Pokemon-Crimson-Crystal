@@ -213,28 +213,37 @@ Func_2057::
 ; loads the four tiles of the card set 2 icon constant provided in register a
 ; returns carry if the specified set does not have an icon
 LoadCardSet2Tiles::
-	and $7 ; mask out PRO
+	and $f ; mask out CARD_SET_*
+	ld hl, .icons
+	add a
 	ld e, a
 	ld d, 0
-	ld hl, .tile_offsets
 	add hl, de
-	ld a, [hl]
-	cp -1
-	ccf
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	or h
+	scf
 	ret z
-	ld e, a
-	ld d, 0
-	ld hl, DuelOtherGraphics + $1d tiles
-	add hl, de
 	ld de, v0Tiles1 + $7c tiles
-	ld b, $04
+	ld b, 4
 	call CopyFontsOrDuelGraphicsTiles
 	or a
 	ret
 
-.tile_offsets
-	; PRO/NONE, JUNGLE, FOSSIL, -1, -1, -1, -1, GB
-	db -1, $0 tiles, $4 tiles, -1, -1, -1, -1, $8 tiles
+.icons
+	table_width 2
+	dw NULL ; BASE_SET
+	dw DuelOtherGraphics + $1d tiles ; JUNGLE
+	dw DuelOtherGraphics + $21 tiles ; FOSSIL
+	dw DuelSecondGameGraphics + 4 tiles ; TEAM_ROCKET
+	dw DuelSecondGameGraphics + 8 tiles ; EXPANSION_SHEET
+	dw DuelSecondGameGraphics + 12 tiles ; GYM_HEROES
+	dw DuelSecondGameGraphics + 16 tiles ; BULBASAUR_DECK
+	dw DuelOtherGraphics + $25 tiles ; GB
+	dw NULL ; PRO
+	dw DuelSecondGameGraphics + 20 tiles ; SQUIRTLE_DECK
+	assert_table_length SQUIRTLE_DECK + 1
 
 ; loads the Deck and Hand icons for the "Draw X card(s) from the deck." screen
 LoadDuelDrawCardsScreenTiles::
@@ -249,7 +258,7 @@ LoadCardOrDuelMenuBorderTiles::
 	ld hl, DuelOtherGraphics + $15 tiles
 	ld de, v0Tiles1 + $50 tiles
 	ld b, $08
-	jr CopyFontsOrDuelGraphicsTiles
+	jp CopyFontsOrDuelGraphicsTiles
 
 ; loads the graphics of a card type header, used to display a picture of a card after drawing it
 ; or placing it in the arena. register e determines which header (TRAINER, ENERGY, PoKéMoN)
@@ -324,6 +333,13 @@ LoadDeckAndDiscardPileIcons::
 .copy
 	ld de, v0Tiles1 + $50 tiles
 	ld b, $30
+	jr CopyFontsOrDuelGraphicsTiles
+
+; load the tiles of a Prize card that's face up
+LoadFaceUpPrizeTiles::
+	ld hl, DuelSecondGameGraphics
+	ld de, v0Tiles1 + $79 tiles
+	ld b, 4
 	jr CopyFontsOrDuelGraphicsTiles
 
 ; load the tiles for the [O] and [X] symbols used to display the results of a coin toss

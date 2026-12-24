@@ -105,5 +105,13 @@
 	const TILEMAP_COPYRIGHT_CGB                    ; $67
 	const TILEMAP_NINTENDO                         ; $68
 	const TILEMAP_COMPANIES                        ; $69
+; of the second game's booster packs
+	const TILEMAP_PREMIER_PACK
+	const TILEMAP_LEGENDS_PACK
+	const TILEMAP_LOST_ISLE_PACK
+	const TILEMAP_ASSAULT_PACK
+	const TILEMAP_FLIGHT_PACK
+	const TILEMAP_ROCKET_PACK
+	const TILEMAP_AMBITION_PACK
 
 DEF NUM_TILEMAPS EQU const_value

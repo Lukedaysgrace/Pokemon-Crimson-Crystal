@@ -110,7 +110,7 @@ AIDoTurn_LegendaryDragonite:
 ; otherwise run normal AI energy attach routine.
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, KANGASKHAN
 	cp e
 	jr nz, .attach_normally

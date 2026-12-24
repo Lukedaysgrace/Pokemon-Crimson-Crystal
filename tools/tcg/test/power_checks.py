@@ -20,8 +20,8 @@ import random
 import sys
 
 from card_effects import read_cards
-from scene import CAN_EVOLVE, HAND, USED_POWER, Mon, Scenes
-from trainer_checks import Dealer, Play, damaged, evolved, gone, healing_wind, swapped
+from scene import CAN_EVOLVE, HAND, USED_POWER, Mon, Scenes, Side
+from trainer_checks import Dealer, Play, basics, damaged, draws, evolved, gone, healing_wind, swapped, unshaken
 
 COLORLESS = 6
 
@@ -177,6 +177,180 @@ def discarded(p):
         p.same_side(False)
 
 
+# the second game's
+
+def spread(condition):
+    """Heads: the Defending Pokemon gets it. Tails: the Active Pokemon of whoever tried."""
+    def rule(p):
+        p.used()
+        p.moved({})
+        p.same_mons(status=False)
+        p.same_mons(False, status=False)
+        p.moved({}, False)
+        for hit, a, b in ((p.heads, p.foe, p.foe2), (not p.heads, p.me, p.me2)):
+            p.expect('condition', b.status, a.status & 0xf0 | condition if hit and not unshaken(p, a) else a.status)
+    return rule
+
+
+def used_only(p):
+    p.used()
+    nothing(p)
+
+
+def poison_mist(p):
+    new = p.me2.mons[p.slot]
+    p.expect('Poison Mist', bool(new.flags & 8), p.heads)
+    new.flags &= ~8
+    used_only(p)
+
+
+def fires(p):
+    """Fire Energy of the others."""
+    return {i for m in p.me.mons if m is not p.mon for i in m.energy if p.me.card(i).label in ('FireEnergy', 'RainbowEnergy')}
+
+
+def gather_fire(p):
+    p.used()
+    p.moved({})
+    x, y = p.same_mons(but=[m.basic for m in p.me.mons])
+    came = y[p.mon.basic].cards - p.mon.cards
+    p.expect('one Fire Energy', len(came) == 1 and came <= fires(p), True)
+    for k in x:
+        p.expect('HP', y[k].hp, x[k].hp)
+        if k != p.mon.basic:
+            p.expect('cards', y[k].cards, x[k].cards - came)
+    p.same_side(False)
+
+
+def rebirth(p):
+    there = {i for i in p.me.deck if p.me.card(i).name == 'Staryu'}
+    if not there:
+        return nothing(p)
+    p.moved({('play', 'discard'): len(p.mon.cards), ('deck', 'play'): 1})
+    new = p.me2.mons[p.slot]
+    p.expect('a Staryu', new.top in there, True)
+    p.expect('all of it', (new.damage, new.cards, new.stage), (0, {new.top}, 0))
+    if p.slot == 0:
+        p.expect('condition', p.me2.status, 0)
+    others = [m.basic for m in p.me.mons if m is not p.mon]
+    p.expect('the others', [m.basic for m in p.me2.mons if m is not new], others)
+    x, y = p.mons(p.me), p.mons(p.me2)
+    for k in others:
+        p.expect('other Pokemon', (y[k].hp, y[k].cards), (x[k].hp, x[k].cards))
+    p.same_side(False)
+
+
+def fossil_guidance(p):
+    p.used()
+    i = next(iter(p.moved({('discard', 'hand'): 1} if p.heads else {}).get(('discard', 'hand'), {None})))
+    if p.heads:
+        p.expect('it', p.me.card(i).label if i is not None else None, 'MysteriousFossil')
+    p.same_mons()
+    p.same_side(False)
+
+
+def fossilization(p):
+    if not p.heads:
+        return used_only(p)
+    p.to_hand = True
+    got = p.move()
+    evolutions = {i for i, w in got.items() if w == ('play', 'hand')}
+    owner = [m for m in p.me.mons if m.cards & evolutions]
+    if len(owner) != 1:
+        return p.bad('cards of %d Pokemon' % len(owner))
+    mon = owner[0]
+    p.expect('a fossil', p.me.card(mon.basic).label, 'MysteriousFossil')
+    p.expect('all its Evolution cards', evolutions >= {i for i in mon.cards if p.me.card(i).stage}, True)
+    left = p.mons(p.me2).get(mon.basic)
+    if mon.damage >= 10:
+        p.expect('Knocked Out', left, None)
+        p.expect('Prizes', p.foe2.Prizes, p.foe.Prizes)
+    elif left:
+        p.expect('HP', left.hp, 10)
+        p.expect('others', len(got), len(evolutions))
+
+
+def matter_exchange(p):
+    p.used()
+    got = p.moved({('hand', 'discard'): 1, ('deck', 'hand'): 1})
+    draws(p, p.me, p.me2, 1)
+    p.same_mons()
+    p.same_side(False)
+
+
+def play_tricks(p):
+    p.used()
+    p.same_mons()
+    p.moved({})
+    x, y = p.mons(p.foe), p.mons(p.foe2)
+    p.expect('nobody is gone', list(x), list(y))
+    p.expect('all damage', sum(m.damage for m in x.values()), sum(m.damage for m in y.values()))
+    for k in x:
+        p.expect('cards', y[k].cards, x[k].cards)
+
+
+def trickery(p):
+    p.used()
+    top = p.me.pile[0]
+    got = p.moved({('deck', 'prize'): 1, ('prize', 'deck'): 1})
+    p.expect('the top card', got.get(('deck', 'prize')), {top})
+    p.expect('deck', p.me2.pile[1:], p.me.pile[1:])
+    p.expect('Prizes', p.me2.Prizes, p.me.Prizes)
+    p.same_mons()
+    p.same_side(False)
+
+
+def helping_hand(p):
+    p.used()
+    p.moved({})
+    p.same_mons(status=False)
+    p.same_side(False)
+    s = p.me.status
+    one = {s & 0xf0, s & 0x0f} if s & 0xf0 and s & 0x0f else {0}
+    if p.me2.status not in (one if p.heads else {s}):
+        p.bad('condition was $%02x and is $%02x' % (s, p.me2.status))
+
+
+def evolutionary_light(p):
+    p.used()
+    there = {i for i in p.me.deck if p.me.card(i).pokemon and p.me.card(i).stage}
+    got = p.moved({('deck', 'hand'): 1 if there else 0}).get(('deck', 'hand'), set())
+    p.expect('Evolution card', got <= there, True)
+    p.same_mons()
+    p.same_side(False)
+
+
+def special_delivery(p):
+    p.used()
+    top = p.me.pile[0]
+    now = p.me2.pile
+    p.expect('deck', now[1:], p.me.pile[1:])
+    p.expect('hand and top card', p.me2.hand | {now[0]}, p.me.hand | {top})
+    p.same_mons()
+    p.same_side(False)
+
+
+def is_magnemite(p, i):
+    return p.me.card(i).name == 'Magnemite'
+
+
+def magnet(p):
+    """Heads: a Magnemite from the deck to the Bench."""
+    p.used()
+    got = p.move()
+    new = [i for i, way in got.items() if way == ('deck', 'play')]
+    p.expect('others', len(got), len(new))
+    there = any(is_magnemite(p, i) for i in p.me.deck)
+    if not p.heads or not there:
+        p.expect('cards for the Bench', len(new), 0)
+    elif len(new) != 1 or not is_magnemite(p, new[0]):
+        p.bad('it brought %s' % p.me.names(new))
+    p.expect('Pokemon', p.me2.count, p.me.count + len(new))
+    p.expect('places', [m.basic for m in p.me2.mons], [m.basic for m in p.me.mons] + new)
+    p.same_mons(order=False)
+    p.same_side(False)
+
+
 def grass(p):
     return any(p.me.card(i).label == 'GrassEnergy' for m in p.me.mons for i in m.cards)
 
@@ -192,12 +366,32 @@ POWERS = {
     'Slowbro': (lambda p: p.able() and damaged(p.me) and p.mon.hp > 10, lambda p: damage_moved(p, p.mon.basic)),
     'Gengar': (lambda p: p.able() and p.fresh() and p.foe.count > 1 and damaged(p.foe), curse),
     'DragoniteLv45': (lambda p: p.able() and p.fresh() and p.slot, step_in),
+    'VenusaurAltLv67': (lambda p: p.able() and grass(p), energy_trans),
+    'DarkGloom': (lambda p: p.able() and p.fresh(), spread(1)),
+    'WeezingLv26': (lambda p: p.able() and p.fresh(), poison_mist),
+    'CharmanderLv9': (lambda p: p.able() and p.fresh() and fires(p), gather_fire),
+    'DarkStarmie': (lambda p: p.able() and any(p.me.card(i).name == 'Staryu' for i in p.me.deck), rebirth),
+    'OmanyteLv20': (lambda p: p.able() and p.fresh(), used_only),
+    'OmanyteLv22': (lambda p: p.able() and p.fresh() and any(p.me.card(i).label == 'MysteriousFossil' for i in p.me.discard), fossil_guidance),
+    'MankeyAltLv7': (lambda p: p.able() and p.fresh(), peek),
+    'KabutoLv22': (lambda p: p.able() and p.fresh(), fossilization),
+    'DarkKadabra': (lambda p: p.able() and p.fresh() and p.me.hand and p.me.deck, matter_exchange),
+    'DarkGengar': (lambda p: p.able() and p.fresh() and p.foe.count > 1 and damaged(p.foe), play_tricks),
+    'DrowzeeLv10': (lambda p: p.able() and p.fresh(), spread(2)),
+    'RattataLv12': (lambda p: p.able() and p.fresh() and p.me.deck, trickery),
+    'WigglytuffLv40': (lambda p: p.able() and p.fresh() and p.slot and p.me.status, helping_hand),
+    'DarkDragonair': (lambda p: p.able() and p.fresh() and p.me.deck, evolutionary_light),
+    'DragoniteLv43': (lambda p: p.able() and p.fresh() and p.me.deck, special_delivery),
+    'MagnemiteGB2Lv15': (lambda p: p.able() and p.fresh() and p.me.deck and p.me.count < 6, magnet),
     'ClefairyDoll': (lambda p: p.me.count > 1, discarded),
     'MysteriousFossil': (lambda p: p.me.count > 1, discarded),
 }
 # these say when they work by themselves. The menu must not do anything with them
 PASSIVE = ('Muk', 'Charizard', 'MoltresLv37', 'Blastoise', 'Omanyte', 'ArticunoLv37', 'ZapdosLv68', 'Machamp', 'Kabuto', 'Aerodactyl',
-           'HaunterLv17', 'MrMime', 'MewLv8', 'Dodrio', 'Snorlax', 'DragoniteLv41')
+           'HaunterLv17', 'MrMime', 'MewLv8', 'Dodrio', 'Snorlax', 'DragoniteLv41',
+           'DarkIvysaur', 'MetapodLv20', 'KakunaLv20', 'DarkGolbat', 'DarkVileplume', 'DarkMuk', 'CharizardAltLv76', 'MoltresLv40', 'BlastoiseAltLv52',
+           'DarkGyarados', 'ArticunoLv34', 'DugtrioLv40', 'DarkDugtrio', 'DarkPrimeape', 'DarkSlowbro', 'GengarLv40', 'HypnoLv30', 'MrMimeLv20',
+           'GRsMewtwo', 'DarkClefable', 'SnorlaxLv35', 'DarkDragonite')
 
 
 # from the hand -------------------------------------------------------------------
@@ -227,10 +421,19 @@ def play_pokemon(p, i):
         if power:
             healing_wind(p, i)
         evolved(p, i, k, False)
-        p.same_mons(but=[k], status=k != p.me.mons[0].basic)
         p.index = i
-        p.moved({})
-        p.same_side(False)
+        came = {('deck', 'play'): range(3)} if power == 'DarkDragonite' else {('discard', 'hand'): range(4)} if power == 'DarkSlowbro' else {}
+        got = p.moved(came)
+        p.same_mons(but=[k], status=k != p.me.mons[0].basic, order=power != 'DarkDragonite')
+        for i in set().union(*got.values()) if got else ():
+            c = p.me.card(i)
+            p.expect('the right kind', bool(c.pokemon and (power == 'DarkSlowbro' or not c.stage)), True)
+        if power == 'DarkGolbat':
+            hit_by_golbat(p)
+        elif power == 'GengarLv40' and p.heads:
+            sent_home(p)
+        else:
+            p.same_side(False)
         return
     p.index = i
     new = y.get(i)
@@ -240,15 +443,14 @@ def play_pokemon(p, i):
         p.expect('places', [m.basic for m in p.me2.mons], [m.basic for m in p.me.mons] + [i])
     if new:
         p.expect('it', (new.hp, new.cards, new.stage, new.flags & CAN_EVOLVE, new.type), (card.hp, {i}, 0, 0, 0))
-    if power == 'MoltresLv37':
+    if power in ('MoltresLv37', 'MoltresLv40'):
         fire = {j for j in p.me.deck if p.me.card(j).label == 'FireEnergy'}
         got = p.moved({('deck', 'hand'): range(min(1, len(fire)), min(4, len(fire)) + 1)}).get(('deck', 'hand'), set())
         p.expect('Fire Energy', got <= fire, True)
         p.same_side(False)
     elif power == 'ArticunoLv37':
         p.moved({})
-        foe = p.foe.mons[0].card
-        immune = foe.trainer or foe.label == 'Snorlax' and not p.foe.status & 0xf
+        immune = unshaken(p, p.foe)
         p.same_mons(False, status=False)
         want = p.foe.status & 0xf0 | 3 if p.heads and not immune else p.foe.status
         p.expect("the other's condition", p.foe2.status, want)
@@ -269,18 +471,44 @@ def play_pokemon(p, i):
         p.same_side(False)
 
 
+def hit_by_golbat(p):
+    x, y = p.mons(p.foe), p.mons(p.foe2)
+    change = [x[k].hp - (y[k].hp if k in y else 0) for k in x]
+    p.expect('damage', [d for d in change if d], [10])
+    p.expect('Prizes', p.me2.Prizes.bit_count(), p.me.Prizes.bit_count() - sum(k not in y and not x[k].card.trainer for k in x))
+
+
+def sent_home(p):
+    """Power of Darkness: one of the other's Pokemon is in the hand again, with everything."""
+    mon = gone(p, False)
+    if mon:
+        p.expect('in the hand', mon.cards <= p.foe2.hand, True)
+        p.expect('and nothing else', p.foe2.hand, p.foe.hand | mon.cards)
+        p.same_mons(False, order=False, status=mon.basic != p.foe.mons[0].basic)
+        p.expect('Prizes', p.me2.Prizes, p.me.Prizes)
+
+
 def play_energy(p, i, played, played2):
     card = p.me.card(i)
     k = next((m.basic for m in p.me2.mons if i in m.cards), None)
+    p.index = i
+    if card.label == 'RainbowEnergy' and any(m.hp == 10 for m in p.me.mons) and p.me2.count < p.me.count:
+        mon = gone(p)
+        if mon:
+            p.expect('its HP', mon.hp, 10)
+            p.expect('Prizes', p.foe2.Prizes.bit_count(), p.foe.Prizes.bit_count() - (not mon.card.trainer))
+        return
     if k is None:
         return p.bad('the Energy is nowhere')
-    p.index = i
     p.moved({})
-    p.same_mons(but=[k])
+    cured = card.label == 'FullHealEnergy' and k == p.me.mons[0].basic
+    p.same_mons(but=[k], status=not cured)
+    if cured:
+        p.expect('condition', p.me2.status, 0)
     x, y = p.mons(p.me), p.mons(p.me2)
     p.expect('cards', y[k].cards, x[k].cards | {i})
-    p.expect('HP', y[k].hp, x[k].hp)
-    blastoise = not p.muk() and any(m.card.label == 'Blastoise' and (n or not p.me.status & 0xf) for n, m in enumerate(p.me.mons))
+    p.expect('HP', y[k].hp, x[k].hp + {'PotionEnergy': min(10, x[k].damage), 'RainbowEnergy': -10}.get(card.label, 0))
+    blastoise = not p.muk() and any(m.card.label in ('Blastoise', 'BlastoiseAltLv52') and (n or not p.me.status & 0xf) for n, m in enumerate(p.me.mons))
     free = blastoise and card.label == 'WaterEnergy' and colour(p.me, x[k]) == 3
     if played and not free:
         p.bad('a second Energy card')
@@ -291,7 +519,13 @@ def play_energy(p, i, played, played2):
 def retreat_cost(p):
     active = p.me.mons[0].card
     aid = 0 if p.muk() else sum(m.card.label == 'Dodrio' for m in p.me.mons[1:])
-    return max(0, active.retreat - aid)
+    goo = 2 if facing(p, 'DarkMuk') else 0
+    return max(0, active.retreat - aid + goo)
+
+
+def facing(p, label):
+    """Whether the other's Active Pokemon is that one, with its Power."""
+    return p.foe.mons[0].card.label == label and not p.foe.status & 0xf and not p.muk()
 
 
 def worth(p, some):
@@ -300,7 +534,7 @@ def worth(p, some):
 
 def can_retreat(p):
     active = p.me.mons[0]
-    return not (active.card.trainer or p.me.count < 2 or p.me.status & 0xf in (2, 3) or p.me.ArenaCardSubstatus2 == 9
+    return not (active.card.trainer or p.me.count < 2 or p.me.status & 0xf in (2, 3) or facing(p, 'SnorlaxLv35') or p.me.ArenaCardSubstatus2 == 9
                 or worth(p, active.energy) < retreat_cost(p))
 
 
@@ -317,13 +551,30 @@ def retreated(p):
         p.expect('places', [m.basic for m in p.me2.mons], [m.basic for m in p.me.mons])
         p.expect('condition', p.me2.status, p.me.status)
         p.same_mons(but=[old.basic])
+        p.expect('HP', new[old.basic].hp, old.hp)
+        p.same_side(False)
+        return
+    if old.card.label == 'DarkIvysaur' and old.basic in new:
+        new[old.basic].flags = old.flags  # Vine Pull is once a turn, and is marked
+    for i in lost:  # so that swapped finds the same cards
+        old.cards.discard(i)
+        old.energy.discard(i)
+    holes = 0 if p.muk() or p.heads else sum(m.card.label == 'DarkDugtrio' and (n or not p.foe.status & 0xf) for n, m in enumerate(p.foe.mons))
+    if holes:  # Sinkhole
+        if old.basic in new:
+            p.expect('HP after Sinkhole', new[old.basic].hp, old.hp - 20 * holes)
+            old.hp, old.damage = old.hp - 20 * holes, old.damage + 20 * holes
+            swapped(p)
+        else:
+            p.expect('Knocked Out by Sinkhole', old.hp <= 20 * holes, True)
     else:
-        for i in lost:  # so that swapped finds the same cards
-            old.cards.discard(i)
-            old.energy.discard(i)
         swapped(p)
-    p.expect('HP', new[old.basic].hp, old.hp)
-    p.same_side(False)
+        p.expect('HP', new[old.basic].hp, old.hp)
+    if old.card.label == 'DarkIvysaur' and not p.muk() and p.foe.count > 1:  # Vine Pull
+        p.expect('Vine Pull', p.foe2.mons[0].basic != p.foe.mons[0].basic, True)
+        p.same_mons(False, order=False, status=False)
+    else:
+        p.same_side(False)
 
 
 # ---------------------------------------------------------------------------------
@@ -361,12 +612,21 @@ def main():
                 mon.flags |= USED_POWER if rnd.random() < .2 else 0
                 if slot == 0 and rnd.random() < .5:
                     mon.status = 0
-                if name == 'VenusaurLv67':
+                if name == 'CharmanderLv9':
+                    rnd.choice(me.mons).energy.append(table.by_label['FireEnergy'])
+                elif name == 'KabutoLv22' and rnd.random() < .7:
+                    mon.hurt = 0
+                elif name in ('OmanyteLv22', 'DarkStarmie') and rnd.random() < .8:
+                    (me.discard if name == 'OmanyteLv22' else me.deck).append(table.by_label['MysteriousFossil' if name == 'OmanyteLv22' else 'Staryu'])
+                elif name == 'MagnemiteGB2Lv15' and rnd.random() < .8:
+                    me.deck += [table.by_label[n] for n in rnd.sample(('MagnemiteLv13', 'MagnemiteLv15', 'MagnemiteLv12', 'MagnemiteGB2Lv15', 'MagnetonLv28'), 2)]
+                if name in ('VenusaurLv67', 'VenusaurAltLv67'):
                     rnd.choice(me.mons).energy.append(table.by_label['GrassEnergy'])
             played = 0
             keys = ['a', 'a', 'a']
             if name == 'hand':
-                triggers = [table.by_label[n] for n in ('MoltresLv37', 'ArticunoLv37', 'ZapdosLv68', 'DragoniteLv41', 'Muk')]
+                triggers = [table.by_label[n] for n in (
+                    'MoltresLv37', 'ArticunoLv37', 'ZapdosLv68', 'DragoniteLv41', 'Muk', 'MoltresLv40', 'DarkGolbat', 'DarkSlowbro', 'GengarLv40', 'DarkDragonite')]
                 card = rnd.choice(triggers if rnd.random() < .4 else dealer.pokemon)
                 if card.stage and rnd.random() < .8:
                     n = rnd.randrange(len(me.mons))
@@ -376,7 +636,7 @@ def main():
                         mon.status = 0
                 me.hand.append(card)
             elif name == 'energy':
-                card = rnd.choice(dealer.energy[:6] + [table.by_label['WaterEnergy']] * 5 + dealer.energy)
+                card = rnd.choice(dealer.energy[:6] + [table.by_label['WaterEnergy']] * 5 + dealer.energy[6:] * 2)
                 if rnd.random() < .6:
                     n = rnd.randrange(len(me.mons))
                     me.mons[n] = dealer.mon(rnd, not n, table.by_label['Blastoise'])
@@ -386,6 +646,12 @@ def main():
                 if rnd.random() < .4 and len(me.mons) > 1:
                     n = rnd.randrange(1, len(me.mons))
                     me.mons[n] = dealer.mon(rnd, False, table.by_label['Dodrio'])
+                if rnd.random() < .5:  # what has a say in it
+                    foe.mons[0] = dealer.mon(rnd, True, table.by_label[rnd.choice(('DarkMuk', 'SnorlaxLv35', 'DarkDugtrio'))])
+                    if rnd.random() < .7:
+                        foe.mons[0].status = 0
+                if rnd.random() < .15:
+                    me.mons[0] = dealer.mon(rnd, True, table.by_label['DarkIvysaur'])
                 me.mons[0].energy += [rnd.choice(dealer.energy) for _ in range(rnd.randrange(3))]
                 me.sub2 = 9 if rnd.random() < .1 else 0
                 keys = ['right', 'right', 'a']
@@ -403,7 +669,16 @@ def main():
                         if where == 'HandleYesOrNoMenu' or 'HandleYesOrNoMenu' in callers[:4]:
                             return 'a' if table.pressed[-1] == 'left' or rnd.random() < .1 and not only_a else 'left'
                         return 'b' if n > 6 else 'a'
-                if only_a and n < 60:
+                if name in ('DarkDragonair', 'MagnemiteGB2Lv15', 'hand') and n > (30 if name != 'MagnemiteGB2Lv15' else 6) and 'DisplayCardList' in callers:
+                    if 'CardListItemSelectionMenu' in callers[:3] or where == 'CardListItemSelectionMenu':
+                        return 'a'
+                    there = table.g.read('wDuelTempList', 61)
+                    side = Side(table, 'wPlayer')
+                    allowed = [i for i, c in enumerate(there[:there.index(0xff)]) if side.card(c).pokemon and (name != 'DarkDragonair') != bool(side.card(c).stage)
+                               and (name != 'MagnemiteGB2Lv15' or side.card(c).name == 'Magnemite')]
+                    now = table.g.read('hCurMenuItem')
+                    return 'b' if not allowed or n % 9 == 8 else 'a' if now == allowed[0] else 'down' if now < allowed[0] else 'up'
+                if only_a and n < 100:
                     return 'a' if n < 4 else rnd.choice(('a', 'a', 'down', 'up'))
                 return rnd.choice(('b', 'a', 'down') if n > 70 else ['a'] * 10 + ['down'] * 5 + ['up'] * 2 + ['b'] * 3 + ['left', 'right'])
             table.prepare = lambda: m.__setitem__(fields['wAlreadyPlayedEnergy'], played)
@@ -437,7 +712,7 @@ def main():
                         p.bad('it was possible')
                     count['done'] += 1
                     rule(p)
-                elif can and only_a and name not in ('Mankey', 'VenusaurLv67', 'Alakazam', 'Slowbro', 'Venomoth', 'retreat', 'energy'):
+                elif can and only_a and name not in ('Mankey', 'VenusaurLv67', 'VenusaurAltLv67', 'MankeyAltLv7', 'CharmanderLv9', 'Alakazam', 'Slowbro', 'Venomoth', 'retreat', 'energy'):
                     p.bad('it was not possible')
                 else:
                     count['backed out' if can else 'not possible'] += 1

@@ -4,7 +4,7 @@ MACRO card_data_struct
 \1Name::          ds 2
 \1Rarity::        ds 1
 \1Set::           ds 1
-\1ID::            ds 1
+\1ID::            ds 2
 \1EffectCommands:: ; ds 2
 \1HP::            ds 1
 \1Stage::         ds 1
@@ -17,7 +17,7 @@ MACRO card_data_struct
 \1Resistance::    ds 1
 \1Category::      ds 2
 \1PokedexNumber:: ds 1
-ds 1
+\1Dark::          ds 1
 \1Level::         ds 1
 \1Length::        ds 2
 \1Weight::        ds 2
@@ -94,9 +94,12 @@ MACRO duel_anim_struct
 \1Bank::           ds 1
 ENDM
 
+; a deck in SRAM. the ninth bits of the card IDs are after the other eight: see
+; CopyDeckFromSRAM and CopyDeckToSRAM
 MACRO deck_struct
-\1Name::  ds DECK_NAME_SIZE
-\1Cards:: ds DECK_SIZE
+\1Name::     ds DECK_NAME_SIZE
+\1Cards::    ds DECK_SIZE
+\1HighBits:: ds DECK_HIGH_BITS_SIZE
 ENDM
 
 MACRO duel_vars
@@ -136,8 +139,11 @@ MACRO duel_vars
 \1Bench::                        ds MAX_BENCH_POKEMON + 1
 
 \1ArenaCardFlags::               ds $1
-
-	ds $5
+\1Bench1CardFlags::              ds $1
+\1Bench2CardFlags::              ds $1
+\1Bench3CardFlags::              ds $1
+\1Bench4CardFlags::              ds $1
+\1Bench5CardFlags::              ds $1
 
 \1ArenaCardHP::                  ds $1
 \1Bench1CardHP::                 ds $1
@@ -175,8 +181,14 @@ MACRO duel_vars
 \1Bench4CardAttachedPlusPower::  ds $1
 \1Bench5CardAttachedPlusPower::  ds $1
 
-	ds $1
+\1ArenaCardFoodCounters::        ds $1
+\1Bench1FoodCounters::           ds $1
+\1Bench2FoodCounters::           ds $1
+\1Bench3FoodCounters::           ds $1
+\1Bench4FoodCounters::           ds $1
+\1Bench5FoodCounters::           ds $1
 
+\1ArenaCardStatus::              ds $1
 \1ArenaCardSubstatus1::          ds $1
 \1ArenaCardSubstatus2::          ds $1
 
@@ -195,8 +207,6 @@ MACRO duel_vars
 
 ; Pokemon cards in arena + bench
 \1NumberOfPokemonInPlayArea::    ds $1
-
-\1ArenaCardStatus::              ds $1
 
 ; $00   - player
 ; $01   - link
@@ -223,5 +233,7 @@ MACRO duel_vars
 ; see LAST_TURN_EFFECT_* constants.
 \1ArenaCardLastTurnEffect::      ds $1
 
-	ds $7
+; caches an attack name's ID for use with some attack effects
+; (either to boost it or prevent its use on the next turn)
+\1AttackName::                   ds $2
 ENDM

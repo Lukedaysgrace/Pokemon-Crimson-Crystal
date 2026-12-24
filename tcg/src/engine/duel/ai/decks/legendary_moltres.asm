@@ -141,7 +141,7 @@ AIDoTurn_LegendaryMoltres:
 ; otherwise, run normal AI energy attach routine.
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, MAGMAR_LV31
 	cp e
 	jr nz, .attach_normally

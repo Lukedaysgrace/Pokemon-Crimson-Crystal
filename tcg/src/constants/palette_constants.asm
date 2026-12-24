@@ -160,5 +160,48 @@
 	const PALETTE_JESSICA_PIC               ; $9e
 	const PALETTE_STEPHANIE_PIC             ; $9f
 	const PALETTE_AARON_PIC                 ; $a0
+	const PALETTE_DUEL_110                  ; $a1
+	const PALETTE_DUEL_114                  ; $a2
+	const PALETTE_DUEL_115                  ; $a3
+	const PALETTE_DUEL_116                  ; $a4
+	const PALETTE_DUEL_117                  ; $a5
+	const PALETTE_DUEL_118                  ; $a6
+	const PALETTE_DUEL_119                  ; $a7
+	const PALETTE_DUEL_11A                  ; $a8
+	const PALETTE_DUEL_11B                  ; $a9
+	const PALETTE_DUEL_11C                  ; $aa
+	const PALETTE_DUEL_11D                  ; $ab
+	const PALETTE_DUEL_11E                  ; $ac
+	const PALETTE_DUEL_11F                  ; $ad
+	const PALETTE_DUEL_120                  ; $ae
+	const PALETTE_DUEL_121                  ; $af
+	const PALETTE_DUEL_122                  ; $b0
+	const PALETTE_DUEL_123                  ; $b1
+	const PALETTE_DUEL_124                  ; $b2
+	const PALETTE_DUEL_125                  ; $b3
+	const PALETTE_DUEL_126                  ; $b4
+	const PALETTE_DUEL_127                  ; $b5
+	const PALETTE_DUEL_0E6                  ; $b6
+	const PALETTE_DUEL_129                  ; $b7
+	const PALETTE_DUEL_12A                  ; $b8
+	const PALETTE_DUEL_12B                  ; $b9
+	const PALETTE_DUEL_12C                  ; $ba
+	const PALETTE_DUEL_12D                  ; $bb
+	const PALETTE_DUEL_12E                  ; $bc
+	const PALETTE_DUEL_12F                  ; $bd
+	const PALETTE_DUEL_130                  ; $be
+	const PALETTE_DUEL_131                  ; $bf
+	const PALETTE_DUEL_132                  ; $c0
+	const PALETTE_DUEL_133                  ; $c1
+	const PALETTE_DUEL_134                  ; $c2
+; of the second game's booster packs
+	const PALETTE_PREMIER_PACK
+	const PALETTE_LEGENDS_PACK
+	const PALETTE_LOST_ISLE_PACK
+	const PALETTE_ASSAULT_PACK
+	const PALETTE_FLIGHT_PACK
+	const PALETTE_ROCKET_PACK
+	const PALETTE_AMBITION_PACK
+	const PALETTE_BOOSTER_GR_OAM
 
 DEF NUM_PALETTES EQU const_value

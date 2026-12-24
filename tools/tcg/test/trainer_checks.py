@@ -26,6 +26,8 @@ POKEMON_IN_PLAY = ('ClefairyDoll', 'MysteriousFossil')
 class Play:
     """One use of a card, with the questions the rules below ask about it."""
 
+    to_hand = False  # everything in play goes to the hand, or may do
+
     def __init__(self, table, card, before, after, heads):
         self.t, self.card, self.heads = table, card, heads
         self.me, self.foe = before
@@ -49,7 +51,15 @@ class Play:
         """Cards that are in another kind of place than before: {card: (from, to)}."""
         a, b = (self.me, self.me2) if me else (self.foe, self.foe2)
         kind = lambda p: 'play' if p >= 0x10 else {0: 'deck', 1: 'hand', 2: 'discard', 8: 'prize'}.get(p, p)
-        return {i: (kind(a.place[i]), kind(b.place[i])) for i in range(60) if kind(a.place[i]) != kind(b.place[i])}
+        ways = {i: (kind(a.place[i]), kind(b.place[i])) for i in range(60) if kind(a.place[i]) != kind(b.place[i])}
+        if not self.to_hand:  # Recycle Energy goes to the hand when others would go to the discard pile
+            for i, way in ways.items():
+                if way[0] == 'play' and a.card(i).label == 'RecycleEnergy':
+                    if way[1] == 'discard':
+                        self.bad('Recycle Energy did not come back')
+                    elif way[1] == 'hand':
+                        ways[i] = 'play', 'discard'
+        return ways
 
     def moved(self, want, me=True):
         """want: {(from, to): number or set of numbers}. The played card itself aside. Returns the cards."""
@@ -150,6 +160,12 @@ def bill(p):
     p.same_mons()
 
 
+def unshaken(p, side):
+    """Nothing can give a condition to whoever is in the Arena."""
+    active = side.mons[0].card
+    return active.trainer or active.label == 'Snorlax' and not p.muk() and not side.status & 0xf
+
+
 def gone(p, me=True):
     """The one Pokemon that is not in play any more, and the others are in order."""
     a, b = (p.me, p.me2) if me else (p.foe, p.foe2)
@@ -183,9 +199,7 @@ def lass(p):
 def imakuni(p):
     p.same_mons(status=False)
     p.moved({})
-    active = p.me.mons[0].card
-    immune = active.trainer or active.label == 'Snorlax' and not p.muk() and not p.me.status & 0xf
-    p.expect('condition', p.me2.status, p.me.status if immune else p.me.status & 0xf0 | 1)
+    p.expect('condition', p.me2.status, p.me.status if unshaken(p, p.me) else p.me.status & 0xf0 | 1)
 
 
 def pokemon_trader(p):
@@ -544,8 +558,182 @@ RULES = {
     'Gambler': (always, gambler),
     'Recycle': (lambda p: bool(p.me.discard), recycle),
 }
+# the second game's ---------------------------------------------------------------
+
+def excavation(p):
+    way = p.move()
+    way.pop(p.index, None)
+    if len(way) > 1 or any(p.me.card(i).label != 'MysteriousFossil' or w not in (('deck', 'hand'), ('discard', 'hand')) for i, w in way.items()):
+        p.bad('moved: %s' % {p.me.card(i).label: w for i, w in way.items()})
+    if not way and any(p.me.card(i).label == 'MysteriousFossil' for i in p.me.discard) and not has_deck(p):
+        p.bad('it found nothing')
+    p.same_mons()
+
+
+def max_revive(p):
+    got = p.moved({('hand', 'discard'): 2, ('discard', 'play'): 1})
+    p.expect('Energy', all(p.me.card(i).energy for i in got.get(('hand', 'discard'), ())), True)
+    i = next(iter(got.get(('discard', 'play'), {None})))
+    if i not in basics(p.me, p.me.discard):
+        return p.bad('that is no Basic Pokemon')
+    x, y = p.same_mons(order=False)
+    p.expect('places', [m.basic for m in p.me2.mons], [m.basic for m in p.me.mons] + [i])
+    p.expect('damage', y[i].damage, 0)
+
+
+def super_scoop_up(p):
+    if not p.heads:
+        p.moved({})
+        return p.same_mons()
+    mon = gone(p)
+    if not mon:
+        return
+    p.to_hand = True
+    p.moved({('play', 'hand'): len(mon.cards)})
+    p.expect('in the hand', mon.cards <= p.me2.hand, True)
+    arena = mon.basic == p.me.mons[0].basic
+    if arena:
+        p.expect('condition', p.me2.status, 0)
+    p.same_mons(order=False, status=not arena)
+
+
+def challenge(p):
+    if len(p.me2.hand) > len(p.me.hand) - 1:  # turned down
+        return bill(p)
+    for me, a, b in ((True, p.me, p.me2), (False, p.foe, p.foe2)):
+        got = p.moved({('deck', 'play'): range(6 - a.count + 1)}, me).get(('deck', 'play'), set())
+        p.expect('Basic Pokemon', got <= basics(a, a.deck), True)
+        x, y = p.same_mons(me, order=False)
+        for i in got:
+            p.expect('damage', y[i].damage if i in y else None, 0)
+
+
+def one_from_deck(which):
+    def rule(p):
+        there = {i for i in p.me.deck if which(p, p.me.card(i))}
+        got = p.moved({('deck', 'hand'): 1 if there else 0}).get(('deck', 'hand'), set())
+        p.expect('the right kind', got <= there, True)
+        p.same_mons()
+    return rule
+
+
+def oaks_revenge(p):
+    p.moved({('hand', 'discard'): 1})
+    p.same_mons()
+    p.expect("the other's hand", len(p.foe2.hand), min(4, len(p.foe.hand | p.foe.deck)))
+    p.expect("the other's hand and deck", p.foe2.hand | p.foe2.deck, p.foe.hand | p.foe.deck)
+    p.same_mons(False)
+
+
+def sleep(p):
+    p.moved({})
+    p.same_mons()
+    p.same_mons(False, status=False)
+    p.moved({}, False)
+    p.expect('condition', p.foe2.status, p.foe.status & 0xf0 | 2 if p.heads and not unshaken(p, p.foe) else p.foe.status)
+
+
+def computer_error(p):
+    p.expect('the turn is over', p.t.after is not None, True)
+    for me, a in ((True, p.me), (False, p.foe)):
+        p.moved({('deck', 'hand'): range(min(5, len(a.deck)) + 1)}, me)
+        p.same_mons(me)
+
+
+def digger(p):
+    who = p.me if not p.heads else p.foe
+    now = p.me2 if not p.heads else p.foe2
+    hit = next((m for m in now.mons if m.basic == who.mons[0].basic), None)
+    p.expect('damage', who.mons[0].hp - (hit.hp if hit else 0), 10)
+
+
+def recall(p):
+    i = next(iter(p.moved({('discard', 'deck'): 1}).get(('discard', 'deck'), {None})))
+    p.expect('an Evolution card', bool(i is not None and p.me.card(i).pokemon and p.me.card(i).stage), True)
+    p.expect('deck', p.me2.pile, [i] + p.me.pile)
+    p.same_mons()
+
+
+def goop(p):
+    p.moved({})
+    p.same_mons(but=[m.basic for m in p.me.mons if m.type])  # a Venomoth is what it was again
+    p.expect('no Powers', p.t.g.read('wGoopGasAttackActiveTurns') != 0, True)
+
+
+def teleporter(p):
+    n = min(4, len(p.me.deck)) if p.heads else 0
+    p.moved({('deck', 'hand'): n})
+    draws(p, p.me, p.me2, n)
+    p.same_mons()
+
+
+def master_ball(p):
+    top = p.me.pile[:7]
+    there = {i for i in top if p.is_pokemon(p.me, i)}
+    got = p.moved({('deck', 'hand'): range(bool(there) + 1)}).get(('deck', 'hand'), set())
+    p.expect('from the top 7', got <= there, True)
+    p.same_mons()
+
+
+def garbage_run(p):
+    got = p.moved({('discard', 'deck'): range(4)}).get(('discard', 'deck'), set())
+    p.expect('the right kind', all(p.me.card(i).pokemon or p.me.card(i).basic_energy for i in got), True)
+    p.same_mons()
+
+
+def sneak_attack(p):
+    there = {i for i in p.foe.hand if p.foe.card(i).trainer}
+    got = p.moved({('hand', 'deck'): range(bool(there), bool(there) + 1)}, False).get(('hand', 'deck'), set())
+    p.expect('a Trainer', got <= there, True)
+    p.moved({})
+    p.same_mons()
+    p.same_mons(False)
+
+
+def here_comes(p):
+    p.moved({})
+    p.same_mons()
+
+
+def rockets_trap(p):
+    n = min(3, len(p.foe.hand)) if p.heads else 0
+    p.moved({('hand', 'deck'): n}, False)
+    p.moved({})
+    p.same_mons()
+    p.same_mons(False)
+
+
+def evolution_of(what):
+    return lambda p, c: c.pokemon and c.stage and what(c)
+
+
+COLORLESS_ONE, DARK_ONE = evolution_of(lambda c: c.type == 6), evolution_of(lambda c: c.name.startswith('Dark '))
+RULES.update({
+    'FossilExcavation': (lambda p: has_deck(p) or any(p.me.card(i).label == 'MysteriousFossil' for i in p.me.discard), excavation),
+    'MaxRevive': (lambda p: room(p) and basics(p.me, p.me.discard) and sum(p.me.card(i).energy for i in hand_others(p)) > 1, max_revive),
+    'SuperScoopUp': (bench, super_scoop_up),
+    'Challenge': (always, challenge),
+    'MoonStone': (has_deck, one_from_deck(COLORLESS_ONE)),
+    'ImposterOaksRevenge': (others(1), oaks_revenge),
+    'Sleep': (always, sleep),
+    'ComputerError': (always, computer_error),
+    'Digger': (always, digger),
+    'PokemonRecall': (lambda p: any(p.me.card(i).pokemon and p.me.card(i).stage for i in p.me.discard), recall),
+    'TheBosssWay': (has_deck, one_from_deck(DARK_ONE)),
+    'GoopGasAttack': (always, goop),
+    'BillsTeleporter': (has_deck, teleporter),
+    'BillsComputer': (lambda p: False, None),
+    'MasterBall': (has_deck, master_ball),
+    'NightlyGarbageRun': (lambda p: any(p.me.card(i).pokemon or p.me.card(i).basic_energy for i in p.me.discard), garbage_run),
+    'RocketsSneakAttack': (always, sneak_attack),
+    'HereComesTeamRocket': (always, here_comes),
+    'TheRocketsTrap': (lambda p: bool(p.foe.hand), rockets_trap),
+})
+SEARCHES = {'MoonStone': COLORLESS_ONE, 'TheBosssWay': DARK_ONE}  # what can be taken from the list
+
+
 STAYS = ('ClefairyDoll', 'MysteriousFossil', 'PlusPower', 'Defender')
-OTHER_SIDE = ('ImposterProfessorOak', 'Lass', 'EnergyRemoval', 'SuperEnergyRemoval', 'GustOfWind', 'PokemonFlute', 'DevolutionSpray')
+OTHER_SIDE = ('Challenge', 'ImposterOaksRevenge', 'Sleep', 'ComputerError', 'Digger', 'RocketsSneakAttack', 'TheRocketsTrap', 'GoopGasAttack', 'ImposterProfessorOak', 'Lass', 'EnergyRemoval', 'SuperEnergyRemoval', 'GustOfWind', 'PokemonFlute', 'DevolutionSpray')
 
 
 # tables at random -----------------------------------------------------------------
@@ -637,12 +825,23 @@ def main():
                 callers = table.g.callers()
                 if where == 'DisplayCardPage' and {'DisplayCardPage', 'OpenCardPage'} & set(callers[:4]):
                     return 'b'
+                if label == 'FossilExcavation' and only_a and 'HandleYesOrNoMenu' in callers[:4]:
+                    return 'a'  # the deck
                 if (only_a or label == 'Pokedex') and (where == 'HandleYesOrNoMenu' or 'HandleYesOrNoMenu' in callers[:4]):
                     return 'a' if table.pressed[-1] == 'left' else 'left'  # NO is what the cursor is at
-                if label in ('EnergySearch', 'PokeBall') and n > 20 and 'DisplayCardList' in callers:
+                if label in ('RocketsSneakAttack', 'MasterBall', 'PokemonTrader') and n > 40 and 'DisplayCardList' in callers:
+                    if 'CardListItemSelectionMenu' in callers[:3] or where == 'CardListItemSelectionMenu':
+                        return 'a'
+                    there = table.g.read('wDuelTempList', 61)
+                    side = Side(table, 'wOpponent' if label == 'RocketsSneakAttack' else 'wPlayer')
+                    allowed = [i for i, c in enumerate(there[:there.index(0xff)]) if (side.card(c).trainer if label == 'RocketsSneakAttack' else side.card(c).pokemon)]
+                    now = table.g.read('hCurMenuItem')
+                    return 'b' if not allowed or n % 9 == 8 else 'a' if now == allowed[0] else 'down' if now < allowed[0] else 'up'
+                if (label in ('EnergySearch', 'PokeBall') or label in SEARCHES) and n > 20 and 'DisplayCardList' in callers:
                     # a long list, and most of it is not allowed: go to the first one that is
                     side = Side(table, 'wPlayer')
-                    allowed = [i for i, c in enumerate(side.pile) if (side.card(c).basic_energy if label == 'EnergySearch' else side.card(c).pokemon)]
+                    allowed = [i for i, c in enumerate(side.pile) if (
+                        SEARCHES[label](None, side.card(c)) if label in SEARCHES else side.card(c).basic_energy if label == 'EnergySearch' else side.card(c).pokemon)]
                     if not allowed:
                         return rnd.choice(('b', 'a'))
                     if 'CardListItemSelectionMenu' in callers[:3] or where == 'CardListItemSelectionMenu':
@@ -653,14 +852,15 @@ def main():
                     return 'a' if now == allowed[0] else 'down' if now < allowed[0] else 'up'
                 if label == 'Pokedex' and n:  # each of five has to be chosen
                     return 'b' if not only_a and rnd.random() < .08 else ('up' if n // 14 % 2 else 'down') if n % 2 else 'a'
-                if only_a and (label != 'Lass' or n < 20):  # which ends by looking at a hand
+                if only_a and (label not in ('Lass', 'RocketsSneakAttack') or n < 20):  # which ends by looking at a hand
                     if n > 70:  # there may be nothing to choose
                         return rnd.choice(('a', 'b', 'down'))
                     return 'a' if n < 6 else rnd.choice(('a', 'a', 'down'))
                 if n > 90:
                     return rnd.choice(('b', 'a', 'down'))
                 return rnd.choice(['a'] * 10 + ['down'] * 4 + ['b'] * 4 + ['up', 'left', 'right'])
-            before, after, problem = table.play(me, foe, ['a', 'a', 'a'], choose, ['heads' if heads else 'tails'], seed + 1,
+            coins = ['heads', 'tails'] if label == 'Digger' and heads else ['heads' if heads else 'tails']
+            before, after, problem = table.play(me, foe, ['a', 'a', 'a'], choose, coins, seed + 1,
                                                 limit=260, animations=args.animations)
             total += 1
             problems = [problem] if problem else []
@@ -668,7 +868,8 @@ def main():
                 problems.append('THE TEST laid a wrong table: %s' % [s.wrong() for s in before])
             if not problems:
                 p = Play(table, card, before, after, heads)
-                can = bool(possible(p)) and not headache
+                hay_fever = not p.muk() and any(m.card.label == 'DarkVileplume' and (n or not s.status & 0xf) for s in before for n, m in enumerate(s.mons))
+                can = bool(possible(p)) and not headache and not hay_fever
                 was = after[0].place[p.index] != HAND
                 if was and not can:
                     p.bad('it could be played')
@@ -686,7 +887,8 @@ def main():
                         p.discarded()
                     if label not in OTHER_SIDE:
                         p.same_side(False)
-                    p.expect('Prizes', p.me2.Prizes, p.me.Prizes)
+                    if label != 'Digger':
+                        p.expect('Prizes', p.me2.Prizes, p.me.Prizes)
                 for who, side in zip(('', "the other's "), after):
                     p.problems += [who + w for w in side.wrong()]
                 problems = p.problems

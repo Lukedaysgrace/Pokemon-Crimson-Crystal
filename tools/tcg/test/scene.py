@@ -9,7 +9,7 @@ import io
 import re
 from types import SimpleNamespace
 
-from card_effects import ARENA, ENERGY, SRC, TYPES, Table, read_texts
+from card_effects import ARENA, ENERGY, SRC, TYPES, Table, card_blocks, id_bytes, read_ids, read_texts
 
 DECK, HAND, DISCARD, PRIZE = 0, 1, 2, 8
 STATUS = {'': 0, 'confused': 1, 'asleep': 2, 'paralyzed': 3, 'poisoned': 0x80, 'very poisoned': 0xc0}
@@ -19,16 +19,16 @@ CAN_EVOLVE, USED_POWER = 0x80, 0x20
 def read_all(ids):
     """Every card by number: kind, name, stage, hp and what it evolves from."""
     texts, out = read_texts(), {}
-    blocks = re.split(r'^(\w+)Card:$', (SRC / 'data/cards.asm').read_text(encoding='utf8'), flags=re.M)
+    blocks = card_blocks()
     value = lambda l: l.split(';')[0].strip().split(None, 1)[1]
     for label, body in zip(blocks[1::2], blocks[2::2]):
         lines = [l.strip() for l in body.splitlines() if l.strip()]
         kind = value(lines[0])
-        number = next(ids[value(l)] for l in lines if l.startswith('db') and value(l) in ids)
+        number = next(ids[value(l)] for l in lines if l.startswith('dw') and value(l) in ids)
         find = lambda what: next((value(l) for l in lines if l.endswith('; ' + what)), None)
         c = SimpleNamespace(number=number, label=label, name=texts[find('name')], pokemon=kind.startswith('TYPE_PKMN'),
                             energy=kind.startswith('TYPE_ENERGY'), trainer=kind == 'TYPE_TRAINER',
-                            basic_energy=kind.startswith('TYPE_ENERGY') and 'DOUBLE' not in kind,
+                            basic_energy=kind.startswith('TYPE_ENERGY') and 'DOUBLE' not in kind and 'SPECIAL' not in kind,
                             type=TYPES.get(kind.split('_')[-1], 6), stage=None, hp=0, before=None, power=None)
         if c.pokemon:
             c.hp = int(find('hp'))
@@ -73,7 +73,7 @@ class Side:
         self.table, self.prefix = table, prefix
         self.raw = bytes(m[at('CardLocations'):at('CardLocations') + 0x100])
         self.place = list(self.raw[:60])
-        self.ids = list(m[at('Deck'):at('Deck') + 60])
+        self.ids = read_ids(m, at('Deck'))
         self.hand_list = list(m[at('Hand'):at('Hand') + 60])
         self.order = list(m[at('DeckCards'):at('DeckCards') + 60])
         self.prize_cards = list(m[at('PrizeCards'):at('PrizeCards') + 6])
@@ -256,7 +256,7 @@ class Scenes(Table):
             for i, v in enumerate(values):
                 m[at(name) + i] = v
         six = lambda values: list(values) + [0] * (6 - len(mons))
-        put('Deck', deck)
+        put('Deck', id_bytes(deck))
         put('CardLocations', place)
         put('PrizeCards', prizes + [0] * (6 - len(prizes)))
         put('Hand', held + [0] * (60 - len(held)))
@@ -271,10 +271,11 @@ class Scenes(Table):
         put('ArenaCardChangedType', six(mon.type for mon in mons))
         put('ArenaCardAttachedDefender', six(mon.defender for mon in mons))
         put('ArenaCardAttachedPlusPower', six(mon.plus for mon in mons))
+        put('ArenaCardFoodCounters', [0] * 6)
         put('ArenaCardSubstatus1', [half.sub1, half.sub2, 0, 0, half.sub3])
         status = mons[0].status
         put('ArenaCardStatus', [status if isinstance(status, int) else STATUS[status]])
-        put('ArenaCardDisabledAttackIndex', [0] * 8)
+        put('ArenaCardDisabledAttackIndex', [0] * 7)
         put('Prizes', [(1 << len(prizes)) - 1])
         put('NumberOfPokemonInPlayArea', [len(mons)])
 

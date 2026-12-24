@@ -58,7 +58,7 @@ class Mind(Probe):
         while len(deck) < 60:
             left.append(add('GAMBLER', DECK))
         at = lambda n: who + n
-        self.put(at('Deck'), *deck)
+        self.put(at('Deck'), *[byte for card in deck for byte in (card & 0xff, card >> 8)])
         self.put(at('CardLocations'), *place)
         self.put(at('Hand'), *held)
         self.put(at('NumberOfCardsInHand'), len(held))
@@ -72,7 +72,7 @@ class Mind(Probe):
         self.put(at('ArenaCardFlags'), *[0x80] * 6)
         self.put(at('ArenaCardHP'), *[p[1] for p in play], *[0] * (6 - len(play)))
         self.put(at('ArenaCardStage'), *[0] * 6)
-        self.put(at('ArenaCardChangedType'), *[0] * 18)
+        self.put(at('ArenaCardChangedType'), *[0] * 24)
         self.put(at('ArenaCardSubstatus1'), *[0] * 5)
         self.put(at('ArenaCardAttachedDefender'), *[0] * 12)
         self.put(at('ArenaCardStatus'), 0)
@@ -109,7 +109,7 @@ class Mind(Probe):
         self.calls = []
         for name in names:
             bank, address = self.tcg_sym[name]
-            banks = range(0xc0, 0xcc) if name == 'AIMakeDecision' and address < 0x5c00 else [bank]
+            banks = range(0xc0, self.tcg_sym['TCGModes'][0] + 1) if name == 'AIMakeDecision' and address < 0x5c00 else [bank]
             for b in banks:
                 self.mem[b, address] = 0xb7      # or a
                 self.mem[b, address + 1] = 0xc9  # ret

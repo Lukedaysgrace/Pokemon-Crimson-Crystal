@@ -4,6 +4,9 @@ EmptyScreen::
 	call FillTileMap
 	xor a
 	ld [wDuelDisplayedScreen], a
+	ld a, [wTextBoxFrameType]
+	cp 1 ; see SetDuelMainScenePalettes
+	call z, RestoreDuelPalettes
 	ld a, [wConsole]
 	cp CONSOLE_SGB
 	ret nz

@@ -31,6 +31,7 @@ EstimateDamage_VersusDefendingCard:
 ; set wAIMinDamage and wAIMaxDamage to damage of attack
 ; these values take into account the range of damage
 ; that the attack can span (e.g. min and max number of hits)
+	call SetDarkWaveAndDarknessVeilDamageModifiers
 	ld a, [wDamage]
 	ld [wAIMinDamage], a
 	ld [wAIMaxDamage], a
@@ -100,29 +101,23 @@ CalculateDamage_VersusDefendingPokemon:
 	ld hl, wDamage
 .Calculate:
 	ld e, [hl]
-	ld d, $00
+	ld a, [wDamage + 1]
+	ld d, a
 	push hl
 
 	; load this card's data
 	ldh a, [hTempPlayAreaLocation_ff9d]
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2ID]
-	ld [wTempTurnDuelistCardID], a
+	call LoadPlayAreaCardID_ToTempTurnDuelistCardID
 
 	; load player's arena card data
 	call SwapTurn
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2ID]
-	ld [wTempNonTurnDuelistCardID], a
-	call SwapTurn
-
+	xor a
+	call LoadPlayAreaCardID_ToTempNonTurnDuelistCardID
 	push de
 	call HandleNoDamageOrEffectSubstatus
 	pop de
+	call SwapTurn
+
 	jr nc, .vulnerable
 	; invulnerable to damage
 	ld de, 0
@@ -130,7 +125,9 @@ CalculateDamage_VersusDefendingPokemon:
 .vulnerable
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
-	call z, HandleDoubleDamageSubstatus
+	jr nz, .not_arena_card
+	call HandleDamageModifiersEffects
+.not_arena_card
 	; skips the weak/res checks if unaffected.
 	bit UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
 	res UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
@@ -141,6 +138,8 @@ CalculateDamage_VersusDefendingPokemon:
 	call GetPlayAreaCardColor
 	call TranslateColorToWR
 	ld b, a
+	call CheckWhetherToApplyWeakness
+	jr c, .not_weak
 	call SwapTurn
 	call GetArenaCardWeakness
 	call SwapTurn
@@ -152,6 +151,8 @@ CalculateDamage_VersusDefendingPokemon:
 
 .not_weak
 ; handle resistance
+	call CheckWhetherToApplyResistance
+	jr c, .not_resistant
 	call SwapTurn
 	call GetArenaCardResistance
 	call SwapTurn
@@ -163,6 +164,13 @@ CalculateDamage_VersusDefendingPokemon:
 	ld d, h
 
 .not_resistant
+	ld a, e
+	or d
+	jr nz, .apply_pluspower_and_defender
+	call SwapTurn
+	jr .handle_poison
+
+.apply_pluspower_and_defender
 	; apply pluspower and defender boosts
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add CARD_LOCATION_ARENA
@@ -174,26 +182,16 @@ CalculateDamage_VersusDefendingPokemon:
 	call HandleDamageReduction
 	; test if de underflowed
 	bit 7, d
-	jr z, .no_underflow
+	jr z, .handle_poison
 	ld de, 0
 
-.no_underflow
-	ld a, DUELVARS_ARENA_CARD_STATUS
-	call GetTurnDuelistVariable
-	and DOUBLE_POISONED
-	jr z, .not_poisoned
-	ld c, 20
-	and DOUBLE_POISONED & (POISONED ^ $ff)
-	jr nz, .add_poison
-	ld c, 10
-.add_poison
-	ld a, c
+.handle_poison
+	call GetPoisonDamage
 	add e
 	ld e, a
 	ld a, $00
 	adc d
 	ld d, a
-.not_poisoned
 	call SwapTurn
 
 .done
@@ -201,6 +199,8 @@ CalculateDamage_VersusDefendingPokemon:
 	ld [hl], e
 	ld a, d
 	or a
+	ret z
+	cp $80
 	ret z
 	; cap damage
 	ld a, $ff
@@ -243,6 +243,7 @@ EstimateDamage_FromDefendingPokemon:
 ; set wAIMinDamage and wAIMaxDamage to damage of attack
 ; these values take into account the range of damage
 ; that the attack can span (e.g. min and max number of hits)
+	call SetDarkWaveAndDarknessVeilDamageModifiers
 	ld a, [wDamage]
 	ld [wAIMinDamage], a
 	ld [wAIMaxDamage], a
@@ -324,49 +325,45 @@ CalculateDamage_FromDefendingPokemon:
 
 .CalculateDamage
 	ld e, [hl]
-	ld d, $00
+	ld a, [wDamage + 1]
+	ld d, a
 	push hl
 
 	; load player active card's data
 	call SwapTurn
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2ID]
-	ld [wTempTurnDuelistCardID], a
+	xor a
+	call LoadPlayAreaCardID_ToTempTurnDuelistCardID
 	call SwapTurn
 
 	; load opponent's card data
 	ldh a, [hTempPlayAreaLocation_ff9d]
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2ID]
-	ld [wTempNonTurnDuelistCardID], a
+	call LoadPlayAreaCardID_ToTempNonTurnDuelistCardID
 
 	call SwapTurn
-	call HandleDoubleDamageSubstatus
+	call HandleDamageModifiersEffects
 	bit UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
 	res UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
-	jr nz, .not_resistant
+	jr nz, .skip_weakness_resistance
 
 ; handle weakness
 	call GetArenaCardColor
 	call TranslateColorToWR
 	ld b, a
+	call CheckWhetherToApplyWeakness
 	call SwapTurn
+	jr c, .not_weak
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
 	jr nz, .bench_weak
 	ld a, DUELVARS_ARENA_CARD_CHANGED_WEAKNESS
-	call GetTurnDuelistVariable
+	get_turn_duelist_var
 	or a
 	jr nz, .unchanged_weak
 
 .bench_weak
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
+	get_turn_duelist_var
 	call LoadCardDataToBuffer2_FromDeckIndex
 	ld a, [wLoadedCard2Weakness]
 .unchanged_weak
@@ -378,18 +375,20 @@ CalculateDamage_FromDefendingPokemon:
 
 .not_weak
 ; handle resistance
+	call CheckWhetherToApplyResistance
+	jr c, .not_resistant
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
 	jr nz, .bench_res
 	ld a, DUELVARS_ARENA_CARD_CHANGED_RESISTANCE
-	call GetTurnDuelistVariable
+	get_turn_duelist_var
 	or a
 	jr nz, .unchanged_res
 
 .bench_res
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
+	get_turn_duelist_var
 	call LoadCardDataToBuffer2_FromDeckIndex
 	ld a, [wLoadedCard2Resistance]
 .unchanged_res
@@ -401,8 +400,16 @@ CalculateDamage_FromDefendingPokemon:
 	ld d, h
 
 .not_resistant
-	; apply pluspower and defender boosts
 	call SwapTurn
+
+.skip_weakness_resistance
+	ld a, e
+	or d
+	jr nz, .apply_pluspower_and_defender
+	call SwapTurn
+	jr .no_underflow
+
+.apply_pluspower_and_defender
 	ld b, CARD_LOCATION_ARENA
 	call ApplyAttachedPlusPower
 	call SwapTurn
@@ -412,28 +419,24 @@ CalculateDamage_FromDefendingPokemon:
 	call ApplyAttachedDefender
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
-	call z, HandleDamageReduction
+	jr nz, .skip_damage_reduction
+	call HandleDamageReduction
+.skip_damage_reduction
 	bit 7, d
 	jr z, .no_underflow
-	ld de, $0
+	ld de, 0
 
 .no_underflow
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
 	jr nz, .done
-	ld a, DUELVARS_ARENA_CARD_STATUS
-	call GetTurnDuelistVariable
-	and DOUBLE_POISONED
-	jr z, .done
-	ld c, 40
-	and DOUBLE_POISONED & (POISONED ^ $ff)
-	jr nz, .add_poison
-	ld c, 20
-.add_poison
-	ld a, c
+
+	; add poison damage
+	call GetPoisonDamage
+	add a
 	add e
 	ld e, a
-	ld a, $00
+	ld a, 0
 	adc d
 	ld d, a
 

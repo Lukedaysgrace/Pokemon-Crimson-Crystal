@@ -86,5 +86,13 @@
 	const TILESET_JESSICA                     ; $54
 	const TILESET_STEPHANIE                   ; $55
 	const TILESET_AARON                       ; $56
+; of the second game's booster packs
+	const TILESET_PREMIER_PACK
+	const TILESET_LEGENDS_PACK
+	const TILESET_LOST_ISLE_PACK
+	const TILESET_ASSAULT_PACK
+	const TILESET_FLIGHT_PACK
+	const TILESET_ROCKET_PACK
+	const TILESET_AMBITION_PACK
 
 DEF NUM_TILESETS EQU const_value

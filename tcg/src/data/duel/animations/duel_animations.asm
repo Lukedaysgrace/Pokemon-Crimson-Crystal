@@ -776,4 +776,292 @@ Animations:
 	db SPRITE_ANIM_FLAG_UNSKIPPABLE | SPRITE_ANIM_FLAG_CENTERED ; anim flags
 	db SFX_STOP ; sfx id
 	db NONE ; handler function
+
+	; DUEL_ANIM_GLOW_BENCH
+	db SPRITE_DUEL_SMALL_GLOW_2 ; sprite ID
+	db PALETTE_DUEL_110 ; palette ID
+	db SPRITE_ANIM_217 ; anim ID
+	db SPRITE_ANIM_FLAG_UNSKIPPABLE ; anim flags
+	db SFX_GLOW ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_FIREBALL
+	db SPRITE_DUEL_FIREBALLS ; sprite ID
+	db PALETTE_DUEL_114 ; palette ID
+	db SPRITE_ANIM_218 ; anim ID
+	db SPRITE_ANIM_FLAG_X_INVERTED | SPRITE_ANIM_FLAG_Y_INVERTED | SPRITE_ANIM_FLAG_X_FLIP | SPRITE_ANIM_FLAG_Y_FLIP ; anim flags
+	db SFX_FIREBALL ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_CONTINUOUS_FIREBALL
+	db SPRITE_DUEL_FIREBALLS ; sprite ID
+	db PALETTE_DUEL_114 ; palette ID
+	db SPRITE_ANIM_219 ; anim ID
+	db SPRITE_ANIM_FLAG_X_INVERTED | SPRITE_ANIM_FLAG_Y_INVERTED | SPRITE_ANIM_FLAG_X_FLIP | SPRITE_ANIM_FLAG_Y_FLIP ; anim flags
+	db SFX_CONTINUOUS_FIREBALL ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_BENCH_MANIPULATION
+	db SPRITE_DUEL_BENCH_MANIPULATION ; sprite ID
+	db PALETTE_DUEL_115 ; palette ID
+	db SPRITE_ANIM_220 ; anim ID
+	db SPRITE_ANIM_FLAG_Y_INVERTED | SPRITE_ANIM_FLAG_CENTERED | SPRITE_ANIM_FLAG_Y_FLIP ; anim flags
+	db SFX_BENCH_MANIPULATION ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_PSYCHIC_BEAM
+	db SPRITE_DUEL_PSYCHIC_BEAM ; sprite ID
+	db PALETTE_DUEL_116 ; palette ID
+	db SPRITE_ANIM_221 ; anim ID
+	db SPRITE_ANIM_FLAG_Y_INVERTED | SPRITE_ANIM_FLAG_Y_FLIP ; anim flags
+	db SFX_PSYCHIC_BEAM ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_PSYCHIC_BEAM_BENCH
+	db SPRITE_DUEL_PSYCHIC_BEAM_BENCH ; sprite ID
+	db PALETTE_DUEL_117 ; palette ID
+	db SPRITE_ANIM_222 ; anim ID
+	db SPRITE_ANIM_FLAG_Y_INVERTED | SPRITE_ANIM_FLAG_3 | SPRITE_ANIM_FLAG_Y_FLIP ; anim flags
+	db SFX_PSYCHIC_BEAM_BENCH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_BOULDER_SMASH
+	db SPRITE_DUEL_ROCK_THROW_2 ; sprite ID
+	db PALETTE_DUEL_118 ; palette ID
+	db SPRITE_ANIM_223 ; anim ID
+	db NONE ; anim flags
+	db SFX_BOULDER_SMASH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_MEGA_PUNCH
+	db SPRITE_DUEL_MEGA_PUNCH ; sprite ID
+	db PALETTE_DUEL_119 ; palette ID
+	db SPRITE_ANIM_224 ; anim ID
+	db NONE ; anim flags
+	db SFX_MEGA_PUNCH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_PSYPUNCH
+	db SPRITE_DUEL_PSYPUNCH ; sprite ID
+	db PALETTE_DUEL_11A ; palette ID
+	db SPRITE_ANIM_225 ; anim ID
+	db NONE ; anim flags
+	db SFX_PSYPUNCH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_SLUDGE_PUNCH
+	db SPRITE_DUEL_SLUDGE_PUNCH ; sprite ID
+	db PALETTE_DUEL_11B ; palette ID
+	db SPRITE_ANIM_226 ; anim ID
+	db NONE ; anim flags
+	db SFX_SLUDGE_PUNCH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_ICE_PUNCH
+	db SPRITE_DUEL_ICE_PUNCH ; sprite ID
+	db PALETTE_DUEL_11C ; palette ID
+	db SPRITE_ANIM_227 ; anim ID
+	db NONE ; anim flags
+	db SFX_ICE_PUNCH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_KICK
+	db SPRITE_DUEL_KICK ; sprite ID
+	db PALETTE_DUEL_11D ; palette ID
+	db SPRITE_ANIM_228 ; anim ID
+	db NONE ; anim flags
+	db SFX_KICK ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_TAIL_SLAP
+	db SPRITE_DUEL_TAIL_SLAP ; sprite ID
+	db PALETTE_DUEL_11E ; palette ID
+	db SPRITE_ANIM_229 ; anim ID
+	db NONE ; anim flags
+	db SFX_TAIL_SLAP ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_TAIL_WHIP
+	db SPRITE_DUEL_TAIL_WHIP ; sprite ID
+	db PALETTE_DUEL_11F ; palette ID
+	db SPRITE_ANIM_230 ; anim ID
+	db SPRITE_ANIM_FLAG_X_INVERTED | SPRITE_ANIM_FLAG_X_FLIP ; anim flags
+	db SFX_TAIL_WHIP ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_SLAP
+	db SPRITE_DUEL_SLAP ; sprite ID
+	db PALETTE_DUEL_120 ; palette ID
+	db SPRITE_ANIM_231 ; anim ID
+	db NONE ; anim flags
+	db SFX_SLAP ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_QUESTION_MARK_BENCH
+	db SPRITE_DUEL_QUESTION_MARK_SMALL ; sprite ID
+	db PALETTE_DUEL_121 ; palette ID
+	db SPRITE_ANIM_232 ; anim ID
+	db NONE ; anim flags
+	db SFX_QUESTION_MARK_BENCH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_SKULL_BASH
+	db SPRITE_DUEL_SKULL_BASH ; sprite ID
+	db PALETTE_DUEL_122 ; palette ID
+	db SPRITE_ANIM_233 ; anim ID
+	db SPRITE_ANIM_FLAG_X_INVERTED | SPRITE_ANIM_FLAG_X_FLIP ; anim flags
+	db SFX_SKULL_BASH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_COIN_HURL
+	db SPRITE_DUEL_COIN_HURL ; sprite ID
+	db PALETTE_DUEL_123 ; palette ID
+	db SPRITE_ANIM_234 ; anim ID
+	db NONE ; anim flags
+	db SFX_COIN_HURL ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_TELEPORT
+	db SPRITE_DUEL_TELEPORT ; sprite ID
+	db PALETTE_DUEL_124 ; palette ID
+	db SPRITE_ANIM_235 ; anim ID
+	db NONE ; anim flags
+	db SFX_TELEPORT ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_FOLLOW_ME
+	db SPRITE_DUEL_FOLLOW_ME ; sprite ID
+	db PALETTE_DUEL_125 ; palette ID
+	db SPRITE_ANIM_236 ; anim ID
+	db NONE ; anim flags
+	db SFX_FOLLOW_ME ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_SWIFT
+	db SPRITE_DUEL_SWIFT ; sprite ID
+	db PALETTE_DUEL_126 ; palette ID
+	db SPRITE_ANIM_237 ; anim ID
+	db SPRITE_ANIM_FLAG_X_INVERTED | SPRITE_ANIM_FLAG_X_FLIP ; anim flags
+	db SFX_SWIFT ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_3D_ATTACK
+	db SPRITE_DUEL_3D_ATTACK ; sprite ID
+	db PALETTE_DUEL_127 ; palette ID
+	db SPRITE_ANIM_238 ; anim ID
+	db NONE ; anim flags
+	db SFX_3D_ATTACK ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_DRY_UP
+	db SPRITE_DUEL_WATER_DROP_2 ; sprite ID
+	db PALETTE_DUEL_0E6 ; palette ID
+	db SPRITE_ANIM_239 ; anim ID
+	db SPRITE_ANIM_FLAG_CENTERED ; anim flags
+	db SFX_DRY_UP ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_FOCUS_BLAST
+	db SPRITE_DUEL_FOCUS_BLAST ; sprite ID
+	db PALETTE_DUEL_129 ; palette ID
+	db SPRITE_ANIM_240 ; anim ID
+	db SPRITE_ANIM_FLAG_Y_INVERTED | SPRITE_ANIM_FLAG_Y_FLIP ; anim flags
+	db SFX_FOCUS_BLAST ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_FOCUS_BLAST_BENCH
+	db SPRITE_DUEL_FOCUS_BLAST_BENCH ; sprite ID
+	db PALETTE_DUEL_12A ; palette ID
+	db SPRITE_ANIM_241 ; anim ID
+	db SPRITE_ANIM_FLAG_Y_INVERTED | SPRITE_ANIM_FLAG_3 | SPRITE_ANIM_FLAG_Y_FLIP ; anim flags
+	db SFX_FOCUS_BLAST_BENCH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_BONE_TOSS_BENCH
+	db SPRITE_DUEL_BONE2 ; sprite ID
+	db PALETTE_DUEL_12B ; palette ID
+	db SPRITE_ANIM_242 ; anim ID
+	db NONE ; anim flags
+	db SFX_BONE_TOSS_BENCH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_COIN_HURL_BENCH
+	db SPRITE_DUEL_COIN_HURL ; sprite ID
+	db PALETTE_DUEL_123 ; palette ID
+	db SPRITE_ANIM_243 ; anim ID
+	db NONE ; anim flags
+	db SFX_COIN_HURL_BENCH ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_BIG_SNORE
+	db SPRITE_DUEL_BIG_SNORE ; sprite ID
+	db PALETTE_DUEL_12C ; palette ID
+	db SPRITE_ANIM_244 ; anim ID
+	db NONE ; anim flags
+	db SFX_BIG_SNORE ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_RAZOR_LEAF
+	db SPRITE_DUEL_RAZOR_LEAF ; sprite ID
+	db PALETTE_DUEL_12D ; palette ID
+	db SPRITE_ANIM_245 ; anim ID
+	db SPRITE_ANIM_FLAG_X_INVERTED | SPRITE_ANIM_FLAG_X_FLIP ; anim flags
+	db SFX_RAZOR_LEAF ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_GUILLOTINE
+	db SPRITE_DUEL_GUILLOTINE ; sprite ID
+	db PALETTE_DUEL_12E ; palette ID
+	db SPRITE_ANIM_246 ; anim ID
+	db NONE ; anim flags
+	db SFX_GUILLOTINE ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_VINE_PULL
+	db SPRITE_DUEL_VINE_PULL ; sprite ID
+	db PALETTE_DUEL_12F ; palette ID
+	db SPRITE_ANIM_247 ; anim ID
+	db SPRITE_ANIM_FLAG_X_INVERTED | SPRITE_ANIM_FLAG_Y_INVERTED | SPRITE_ANIM_FLAG_X_FLIP | SPRITE_ANIM_FLAG_Y_FLIP ; anim flags
+	db SFX_VINE_PULL ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_PERPLEX
+	db SPRITE_DUEL_PERPLEX ; sprite ID
+	db PALETTE_DUEL_130 ; palette ID
+	db SPRITE_ANIM_248 ; anim ID
+	db NONE ; anim flags
+	db SFX_PERPLEX ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_NINE_TAILS
+	db SPRITE_DUEL_NINE_TAILS ; sprite ID
+	db PALETTE_DUEL_131 ; palette ID
+	db SPRITE_ANIM_249 ; anim ID
+	db NONE ; anim flags
+	db SFX_NINE_TAILS ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_BONE_HEADBUTT
+	db SPRITE_DUEL_BONE_HEADBUTT ; sprite ID
+	db PALETTE_DUEL_132 ; palette ID
+	db SPRITE_ANIM_250 ; anim ID
+	db SPRITE_ANIM_FLAG_X_INVERTED | SPRITE_ANIM_FLAG_X_FLIP ; anim flags
+	db SFX_BONE_HEADBUTT ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_DRILL_DIVE
+	db SPRITE_DUEL_DRILL_DIVE ; sprite ID
+	db PALETTE_DUEL_133 ; palette ID
+	db SPRITE_ANIM_251 ; anim ID
+	db SPRITE_ANIM_FLAG_X_INVERTED | SPRITE_ANIM_FLAG_X_FLIP ; anim flags
+	db SFX_DRILL_DIVE ; sfx id
+	db NONE ; handler function
+
+	; DUEL_ANIM_DARK_SONG
+	db SPRITE_DUEL_DARK_SONG ; sprite ID
+	db PALETTE_DUEL_134 ; palette ID
+	db SPRITE_ANIM_252 ; anim ID
+	db SPRITE_ANIM_FLAG_X_INVERTED | SPRITE_ANIM_FLAG_X_FLIP ; anim flags
+	db SFX_DARK_SONG ; sfx id
+	db NONE ; handler function
 	assert_table_length NUM_REGULAR_DUEL_ANIMS

@@ -28,29 +28,43 @@ _AddStarterDeck:
 ; wPlayerDeck = main starter deck
 ; wOpponentDeck = extra cards
 	call EnableSRAM
-	ld h, HIGH(sCardCollection)
-	ld de, wPlayerDeck
+	ld hl, wPlayerDeck
 	ld c, DECK_SIZE
 .loop_main_cards
-	ld a, [de]
-	inc de
-	ld l, a
+	call .GetCollectionEntry
 	res CARD_NOT_OWNED_F, [hl]
+	pop hl
 	dec c
 	jr nz, .loop_main_cards
 
-	ld h, HIGH(sCardCollection)
-	ld de, wOpponentDeck
+	ld hl, wOpponentDeck
 	ld c, 30 ; number of extra cards
 .loop_extra_cards
-	ld a, [de]
-	inc de
-	ld l, a
+	call .GetCollectionEntry
 	res CARD_NOT_OWNED_F, [hl]
 	inc [hl]
+	pop hl
 	dec c
 	jr nz, .loop_extra_cards
 	call DisableSRAM
+	ret
+
+; push hl past the card ID it points to, and return in hl its place in the collection
+.GetCollectionEntry
+	pop de ; return address
+	ld a, [hli]
+	push af
+	ld a, [hli]
+	ld b, a
+	pop af
+	push hl
+	push de
+	ld de, sCardCollection
+	add e
+	ld l, a
+	ld a, b
+	adc d
+	ld h, a
 	ret
 
 .StarterCardIDs
@@ -84,15 +98,10 @@ CopyDeckNameAndCards:
 	push hl
 	ld de, DECK_NAME_SIZE
 	add hl, de
-	ld de, wPlayerDeck
-	ld c, DECK_SIZE
-.loop_write_cards
-	ld a, [de]
-	inc de
-	ld [hli], a
-	dec c
-	jr nz, .loop_write_cards
-	call DisableSRAM
+	ld d, h
+	ld e, l
+	ld hl, wPlayerDeck
+	call CopyDeckToSRAM
 	or a
 .done
 	pop hl

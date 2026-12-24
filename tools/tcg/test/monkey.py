@@ -7,6 +7,8 @@ Against each opponent's deck (9-52) in tcg_standalone.gbc (make tcg-standalone),
 buttons for the player's side: cards are looked at, played, taken back, used where they
 can't be, and turns end in every way there is. Each time the menu comes up the whole table
 has to add up (Side.wrong), and the duel has to go on to an end.
+
+--new gives both sides decks of the second game's cards.
 """
 
 import argparse
@@ -15,11 +17,12 @@ import sys
 
 from card_effects import read_cards
 from lockstep import ROOT, Port, symbols
+from new_decks import Decks, deal
 from scene import Side, read_all
 
 
 class Player:
-    def __init__(self, cards, ids, deck, player, seed):
+    def __init__(self, cards, ids, deck, player, seed, decks=None):
         self.rnd = random.Random('%s %s %s' % (deck, player, seed))
         args = argparse.Namespace(deck=deck, player=player, prizes=self.rnd.choice((2, 3, 4, 6)), theme=0x15,
                                   rng=[self.rnd.randrange(256) for _ in range(3)])
@@ -28,6 +31,9 @@ class Player:
         self.g.settle = 9
         self.all = read_all(ids)
         self.wrong, self.turn, self.used = [], 0, {}
+        if decks:
+            for b in self.g.hook_banks(*self.g.sym['HandleDuelSetup']):
+                self.g.pb.hook_register(b, self.g.sym['HandleDuelSetup'][1], deal(self.g, *decks), None)
         for name in ('MainDuelLoop', 'DuelMainInterface'):
             for b in self.g.hook_banks(*self.g.sym[name]):
                 self.g.pb.hook_register(b, self.g.sym[name][1], lambda _: self.look(), None)
@@ -66,8 +72,20 @@ class Player:
             last = state
             if still > 1200:
                 return n, 'nothing happens any more at %s, %s' % (where, g.callers()[:5])
+            if still > 400 and still // 100 % 2 and where == 'HandleMenuInput':  # a whole list in order (Pokédex), without a slip
+                g.press('a')
+                g.wait()
+                g.press(('down', 'up')[still // 10 % 2])
+                continue
             if where in ('DisplayCardPage', 'OpenGlossaryScreen') or still > 25 and rnd.random() < .5:
-                g.press('b' if where == 'DisplayCardPage' else rnd.choice(('b', 'down', 'down', 'right')))  # out of what is only for looking at
+                g.press('b' if where == 'DisplayCardPage' else rnd.choice(('b', 'down', 'up', 'right')))  # out of what is only for looking at
+                continue
+            if still > 25 and where == 'HandleYesOrNoMenu':  # 'Is this OK?' starts at No, and No starts all over
+                g.press('left')
+                g.press('a')
+                continue
+            if still > 25 and still // 80 % 2:  # something that wants several cards, and B takes them back
+                g.press(rnd.choice(('a', 'up' if still // 80 % 4 == 1 else 'down')))
                 continue
             if n % 40 == 0:
                 mood = rnd.random()
@@ -94,14 +112,21 @@ def main():
     ap.add_argument('--seeds', type=int, default=1)
     ap.add_argument('--first-seed', type=int, default=0)
     ap.add_argument('--presses', type=int, default=20000)
+    ap.add_argument('--new', action='store_true')
     args = ap.parse_args()
     cards, ids = read_cards()
+    maker = Decks(read_all(ids), cards)
+    groups = maker.covering()
     bad = runs = 0
     total = {}
-    for deck in args.deck or range(9, 53):
+    for deck in args.deck or (range(len(groups)) if args.new else range(9, 53)):
         for seed in range(args.first_seed, args.first_seed + args.seeds):
             player = args.player or random.Random('%s %s' % (deck, seed)).choice(range(9, 53))
-            p = Player(cards, ids, deck, player, seed)
+            decks = None
+            if args.new:
+                player = (deck + 5 + seed) % len(groups)
+                decks = maker.build(groups[deck], 'p%d %d' % (deck, seed)), maker.build(groups[player], 'o%d %d' % (deck, seed))
+            p = Player(cards, ids, 9 if args.new else deck, 9 if args.new else player, seed + deck * 100 * args.new, decks)
             presses, problem = p.play(args.presses)
             problems = p.wrong + ([problem] if problem else [])
             runs += 1

@@ -169,4 +169,47 @@ Palettes:
 	palette_pointer JessicaPicPal,             1, 0 ; PALETTE_JESSICA_PIC
 	palette_pointer StephaniePicPal,           1, 0 ; PALETTE_STEPHANIE_PIC
 	palette_pointer AaronPicPal,               1, 0 ; PALETTE_AARON_PIC
+	palette_pointer Duel110Pal, 1, 2 ; PALETTE_DUEL_110
+	palette_pointer Duel114Pal, 1, 2 ; PALETTE_DUEL_114
+	palette_pointer Duel115Pal, 1, 3 ; PALETTE_DUEL_115
+	palette_pointer Duel116Pal, 1, 3 ; PALETTE_DUEL_116
+	palette_pointer Duel117Pal, 1, 3 ; PALETTE_DUEL_117
+	palette_pointer Duel118Pal, 1, 3 ; PALETTE_DUEL_118
+	palette_pointer Duel119Pal, 1, 3 ; PALETTE_DUEL_119
+	palette_pointer Duel11APal, 1, 2 ; PALETTE_DUEL_11A
+	palette_pointer Duel11BPal, 1, 1 ; PALETTE_DUEL_11B
+	palette_pointer Duel11CPal, 1, 2 ; PALETTE_DUEL_11C
+	palette_pointer Duel11DPal, 1, 1 ; PALETTE_DUEL_11D
+	palette_pointer Duel11EPal, 1, 2 ; PALETTE_DUEL_11E
+	palette_pointer Duel11FPal, 1, 2 ; PALETTE_DUEL_11F
+	palette_pointer Duel120Pal, 1, 3 ; PALETTE_DUEL_120
+	palette_pointer Duel121Pal, 1, 3 ; PALETTE_DUEL_121
+	palette_pointer Duel122Pal, 1, 3 ; PALETTE_DUEL_122
+	palette_pointer Duel123Pal, 1, 3 ; PALETTE_DUEL_123
+	palette_pointer Duel124Pal, 1, 1 ; PALETTE_DUEL_124
+	palette_pointer Duel125Pal, 1, 2 ; PALETTE_DUEL_125
+	palette_pointer Duel126Pal, 1, 3 ; PALETTE_DUEL_126
+	palette_pointer Duel127Pal, 1, 3 ; PALETTE_DUEL_127
+	palette_pointer Duel0E6Pal, 1, 2 ; PALETTE_DUEL_0E6
+	palette_pointer Duel129Pal, 1, 3 ; PALETTE_DUEL_129
+	palette_pointer Duel12APal, 1, 3 ; PALETTE_DUEL_12A
+	palette_pointer Duel12BPal, 1, 3 ; PALETTE_DUEL_12B
+	palette_pointer Duel12CPal, 1, 2 ; PALETTE_DUEL_12C
+	palette_pointer Duel12DPal, 1, 2 ; PALETTE_DUEL_12D
+	palette_pointer Duel12EPal, 1, 3 ; PALETTE_DUEL_12E
+	palette_pointer Duel12FPal, 1, 1 ; PALETTE_DUEL_12F
+	palette_pointer Duel130Pal, 1, 3 ; PALETTE_DUEL_130
+	palette_pointer Duel131Pal, 1, 2 ; PALETTE_DUEL_131
+	palette_pointer Duel132Pal, 1, 2 ; PALETTE_DUEL_132
+	palette_pointer Duel133Pal, 1, 2 ; PALETTE_DUEL_133
+	palette_pointer Duel134Pal, 1, 3 ; PALETTE_DUEL_134
+	; the second game's booster packs
+	palette_pointer PremierPackPal, 6, 0
+	palette_pointer LegendsPackPal, 6, 0
+	palette_pointer LostIslePackPal, 6, 0
+	palette_pointer AssaultPackPal, 6, 0
+	palette_pointer FlightPackPal, 6, 0
+	palette_pointer RocketPackPal, 6, 0
+	palette_pointer AmbitionPackPal, 6, 0
+	palette_pointer BoosterGROAMPal, 1, 0
 	assert_table_length NUM_PALETTES

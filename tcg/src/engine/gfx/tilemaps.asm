@@ -113,4 +113,12 @@ Tilemaps:
 	removed_entry ; TILEMAP_COPYRIGHT_CGB
 	removed_entry ; TILEMAP_NINTENDO
 	removed_entry ; TILEMAP_COMPANIES
+	; the second game's booster packs
+	tilemap PremierPackTilemap, TILESET_PREMIER_PACK
+	tilemap LegendsPackTilemap, TILESET_LEGENDS_PACK
+	tilemap LostIslePackTilemap, TILESET_LOST_ISLE_PACK
+	tilemap AssaultPackTilemap, TILESET_ASSAULT_PACK
+	tilemap FlightPackTilemap, TILESET_FLIGHT_PACK
+	tilemap RocketPackTilemap, TILESET_ROCKET_PACK
+	tilemap AmbitionPackTilemap, TILESET_AMBITION_PACK
 	assert_table_length NUM_TILEMAPS

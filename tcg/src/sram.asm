@@ -13,7 +13,12 @@ sGfxBuffer1:: ; a400
 sGfxBuffer2:: ; a800
 	ds $400
 
-	ds $400
+; the decks on offer at a deck machine, made up each time. In the original this
+; was at the address of sSavedDecks in another bank
+sAutoDecks:: ; ac00
+	ds NUM_DECK_MACHINE_SLOTS * DECK_STRUCT_SIZE
+
+	ds $b000 - @
 
 ; the duel at the start of the current turn of a practice duel
 sBackupCurrentDuel:: ; b000
@@ -23,14 +28,15 @@ SECTION "SRAM Cards", SRAM[$b800], BANK[TCG_SRAM_BANK]
 
 ; the card block. Crimson copies this to and from its save file as a whole
 ; (engine/tcg/save.asm), so what is in here only becomes permanent when the
-; player saves the game. Its size is part of Crimson's save format: use up the
-; room at the end rather than moving anything
+; player saves the game. Its layout is part of Crimson's save format: use up the
+; room at the end rather than moving anything, or else give CARD_SAVE_VERSION a new
+; number and convert the old saves there
 sCardBlock::
 
-; for each card, how many (0-127) the player owns
+; for each card ID, how many (0-127) the player owns
 ; CARD_NOT_OWNED ($80) indicates that the player has not yet seen the card
 sCardCollection:: ; b800
-	ds $100
+	ds CARD_COLLECTION_SIZE
 
 sBuiltDecks::
 sDeck1:: deck_struct sDeck1
@@ -75,13 +81,8 @@ sCollectionStarted::
 sCrimsonProgress::
 	ds $100
 
-	ds $400 - (@ - sCardBlock)
+	ds $500 - (@ - sCardBlock)
 sCardBlockEnd::
-
-; the decks on offer at a deck machine, made up each time. In the original this
-; was at the address of sSavedDecks in another bank
-sAutoDecks:: ; bc00
-	ds NUM_DECK_MACHINE_SLOTS * DECK_STRUCT_SIZE
 
 	; Crimson's Battle Tower desk still writes to be45 in this bank
 	assert @ <= $be45

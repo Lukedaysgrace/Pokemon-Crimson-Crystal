@@ -47,8 +47,14 @@ DuelCheckMenu_Glossary:
 ; opens the Your Play Area submenu
 DuelCheckMenu_YourPlayArea:
 	call ResetCheckMenuCursorPositionAndBlink
-	xor a
+
+	ld a, [wPrizeCardsFaceUp]
+	or a
+	jr z, .no_here_comes_team_rocket
+	ld a, $02
+.no_here_comes_team_rocket
 	ld [wce5e], a
+
 	ldh a, [hWhoseTurn]
 .draw
 	ld h, a
@@ -65,24 +71,27 @@ DuelCheckMenu_YourPlayArea:
 	call DrawYourOrOppPlayArea_DrawArrows
 
 	call DrawWideTextBox
-
 ; reset cursor blink
 	xor a
 	ld [wCheckMenuCursorBlinkCounter], a
+; set menu data
 	ld hl, YourPlayAreaMenuData
+	ld a, [wPrizeCardsFaceUp]
+	or a
+	jr z, .print
+	ld hl, YourPlayAreaMenuData_WithPrizes
+.print
 	call PlaceTextItems
-
-.loop
+.wait_input
 	call DoFrame
 	xor a
 	call DrawYourOrOppPlayArea_RefreshArrows
 	call HandleCheckMenuInput_YourOrOppPlayArea
-	jr nc, .loop
-
+	jr nc, .wait_input
 	call DrawYourOrOppPlayArea_EraseArrows
 	cp MENU_CANCEL
 	ret z
-
+; selected, jump to the corresponding function
 	ld a, [wCheckMenuCursorYPosition]
 	sla a
 	ld b, a
@@ -96,6 +105,7 @@ DuelCheckMenu_YourPlayArea:
 	dw OpenYourOrOppPlayAreaScreen_TurnHolderPlayArea
 	dw OpenYourOrOppPlayAreaScreen_TurnHolderHand
 	dw OpenYourOrOppPlayAreaScreen_TurnHolderDiscardPile
+	dw OpenYourOrOppPlayAreaScreen_TurnHolderPrizeCards
 
 OpenYourOrOppPlayAreaScreen_TurnHolderPlayArea:
 	ldh a, [hWhoseTurn]
@@ -145,19 +155,53 @@ OpenYourOrOppPlayAreaScreen_NonTurnHolderDiscardPile:
 	ldh [hWhoseTurn], a
 	ret
 
+OpenYourOrOppPlayAreaScreen_TurnHolderPrizeCards:
+	ldh a, [hWhoseTurn]
+	push af
+	call OpenTurnHolderPrizeCardsScreen
+	pop af
+	ldh [hWhoseTurn], a
+	ret
+
+OpenYourOrOppPlayAreaScreen_NonTurnHolderPrizeCards:
+	ldh a, [hWhoseTurn]
+	push af
+	call OpenNonTurnHolderPrizeCardsScreen
+	pop af
+	ldh [hWhoseTurn], a
+	ret
+
 ; opens the Opp. Play Area submenu
 ; if clairvoyance is active, add the option to check
 ; opponent's hand
 DuelCheckMenu_OppPlayArea:
 	call ResetCheckMenuCursorPositionAndBlink
 	call IsClairvoyanceActive
-	jr c, .clairvoyance1
+	jr c, .clairvoyance_on_1
 
+	ld a, [wPrizeCardsFaceUp]
+	or a
+	jr z, .default_1
+
+; here comes team rocket on
+	ld a, $01
+	ld [wce5e], a
+	jr .begin
+
+.default_1
 	ld a, %10000000
 	ld [wce5e], a
 	jr .begin
-.clairvoyance1
-	xor a
+
+.clairvoyance_on_1
+	ld a, [wPrizeCardsFaceUp]
+	or a
+	jr z, .clairvoyance_on_here_comes_team_rocket_off_1
+
+; both on
+	ld a, $02
+
+.clairvoyance_on_here_comes_team_rocket_off_1
 	ld [wce5e], a
 
 .begin
@@ -172,53 +216,66 @@ DuelCheckMenu_OppPlayArea:
 .opponent
 	ld a, PLAYER_TURN
 	ld h, a
-
 .cursor
 	call DrawYourOrOppPlayAreaScreen
-
-; convert cursor position and
-; store it in wYourOrOppPlayAreaLastCursorPosition
+; convert and store cursor position
 	ld a, [wCheckMenuCursorYPosition]
 	sla a
 	ld b, a
 	ld a, [wCheckMenuCursorXPosition]
 	add b
-	add 3
+	add 4
 	ld [wYourOrOppPlayAreaLastCursorPosition], a
-
-; draw black arrows in the Play Area
+; draw black arrows in the play area
 	ld b, $f8 ; black arrow tile
 	call DrawYourOrOppPlayArea_DrawArrows
 	call DrawWideTextBox
-
 ; reset cursor blink
 	xor a
 	ld [wCheckMenuCursorBlinkCounter], a
 
-; place text items depending on clairvoyance
-; when active, allows to look at opp. hand
+; place text items
+; depending on clairvoyance and here comes team rocket
 	call IsClairvoyanceActive
-	jr c, .clairvoyance2
+	jr c, .clairvoyance_on_2
+	ld a, [wPrizeCardsFaceUp]
+	or a
+	jr z, .default_2
+
+; here comes team rocket on
+	ld hl, OppPlayAreaMenuData_WithPrizes
+	call PlaceTextItems
+	jr .wait_input
+
+.default_2
 	ld hl, OppPlayAreaMenuData
 	call PlaceTextItems
-	jr .loop
-.clairvoyance2
+	jr .wait_input
+
+.clairvoyance_on_2
+	ld a, [wPrizeCardsFaceUp]
+	or a
+	jr z, .clairvoyance_on_here_comes_team_rocket_off_2
+
+; both on
+	ld hl, OppPlayAreaMenuData_WithHandAndPrizes
+	call PlaceTextItems
+	jr .wait_input
+
+.clairvoyance_on_here_comes_team_rocket_off_2
 	ld hl, OppPlayAreaMenuData_WithClairvoyance
 	call PlaceTextItems
 
-; handle input
-.loop
+.wait_input
 	call DoFrame
 	ld a, 1
 	call DrawYourOrOppPlayArea_RefreshArrows
 	call HandleCheckMenuInput_YourOrOppPlayArea
-	jr nc, .loop
+	jr nc, .wait_input
 	call DrawYourOrOppPlayArea_EraseArrows
 	cp MENU_CANCEL
-	ret z ; B was pressed
-
-; A was pressed
-; jump to function corresponding to cursor position
+	ret z
+; selected, jump to the corresponding function
 	ld a, [wCheckMenuCursorYPosition]
 	sla a
 	ld b, a
@@ -232,6 +289,7 @@ DuelCheckMenu_OppPlayArea:
 	dw OpenYourOrOppPlayAreaScreen_NonTurnHolderPlayArea
 	dw OpenYourOrOppPlayAreaScreen_NonTurnHolderHand
 	dw OpenYourOrOppPlayAreaScreen_NonTurnHolderDiscardPile
+	dw OpenYourOrOppPlayAreaScreen_NonTurnHolderPrizeCards
 
 CheckMenuData:
 	textitem  2, 14, InPlayAreaText
@@ -246,6 +304,14 @@ YourPlayAreaMenuData:
 	textitem  2, 16, YourDiscardPileText2
 	db $ff
 
+; when the Prizes are face up
+YourPlayAreaMenuData_WithPrizes:
+	textitem  2, 14, YourPokemonText
+	textitem 12, 14, YourHandText
+	textitem  2, 16, YourDiscardPileText2
+	textitem 12, 16, YourPrizesText
+	db $ff
+
 OppPlayAreaMenuData:
 	textitem  2, 14, OpponentsPokemonText
 	textitem  2, 16, OpponentsDiscardPileText2
@@ -257,6 +323,19 @@ OppPlayAreaMenuData_WithClairvoyance:
 	textitem  2, 16, OpponentsDiscardPileText2
 	db $ff
 
+OppPlayAreaMenuData_WithPrizes:
+	textitem  2, 14, OpponentsPokemonText
+	textitem  2, 16, OpponentsDiscardPileText2
+	textitem 12, 16, OpponentsPrizesText
+	db $ff
+
+OppPlayAreaMenuData_WithHandAndPrizes:
+	textitem  2, 14, OpponentsPokemonText
+	textitem 12, 14, OpponentsHandText
+	textitem  2, 16, OpponentsDiscardPileText2
+	textitem 12, 16, OpponentsPrizesText
+	db $ff
+
 ; checks if arrows need to be erased in Your Play Area or Opp. Play Area
 ; and draws new arrows upon cursor position change
 ; input:
@@ -265,6 +344,7 @@ OppPlayAreaMenuData_WithClairvoyance:
 DrawYourOrOppPlayArea_RefreshArrows:
 	push af
 	ld b, a
+	add b
 	add b
 	add b
 	ld c, a
@@ -322,11 +402,24 @@ DrawYourOrOppPlayArea_DrawArrows:
 ; plus offset corresponding to a
 
 ; load hl with draw position pointer
+	ld b, 0
+	ld a, c
+	and 3 << 1
+	cp 3 << 1
+	jr nz, .not_prizes
+	set 7, b
+.not_prizes
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
 	pop de
 
+	; only as many arrows as Prizes there were
+	ld e, 8 ; more than there are of anything else
+	bit 7, b ; set below for Prizes
+	jr z, .loop
+	ld a, [wDuelInitialPrizes]
+	ld e, a
 .loop
 	ld a, [hli]
 	cp $ff
@@ -336,20 +429,22 @@ DrawYourOrOppPlayArea_DrawArrows:
 	ld c, a
 	ld a, d
 	call WriteByteToBGMap0
-	jr .loop
+	dec e
+	jr nz, .loop
 .done
 	ret
 
 YourOrOppPlayAreaArrowPositions:
-	dw YourOrOppPlayAreaArrowPositions_PlayerPokemon
-	dw YourOrOppPlayAreaArrowPositions_PlayerHand
-	dw YourOrOppPlayAreaArrowPositions_PlayerDiscardPile
-	dw YourOrOppPlayAreaArrowPositions_OpponentPokemon
-	dw YourOrOppPlayAreaArrowPositions_OpponentHand
-	dw YourOrOppPlayAreaArrowPositions_OpponentDiscardPile
+	dw .PlayerPokemon       ; PLAYAREA_PLAYER_POKEMON
+	dw .PlayerHand          ; PLAYAREA_PLAYER_HAND
+	dw .PlayerDiscardPile   ; PLAYAREA_PLAYER_DISCARD_PILE
+	dw .PlayerPrizeCards    ; PLAYAREA_PLAYER_PRIZES
+	dw .OpponentPokemon     ; PLAYAREA_OPPONENT_POKEMON
+	dw .OpponentHand        ; PLAYAREA_OPPONENT_HAND
+	dw .OpponentDiscardPile ; PLAYAREA_OPPONENT_DISCARD_PILE
+	dw .OpponentPrizeCards  ; PLAYAREA_OPPONENT_PRIZES
 
-YourOrOppPlayAreaArrowPositions_PlayerPokemon:
-; x and y coordinates to draw byte
+.PlayerPokemon:
 	db  5,  5
 	db  0, 10
 	db  4, 10
@@ -358,29 +453,47 @@ YourOrOppPlayAreaArrowPositions_PlayerPokemon:
 	db 16, 10
 	db $ff
 
-YourOrOppPlayAreaArrowPositions_PlayerHand:
+.PlayerHand:
 	db 14, 7
 	db $ff
 
-YourOrOppPlayAreaArrowPositions_PlayerDiscardPile:
+.PlayerDiscardPile:
 	db 14, 5
 	db $ff
 
-YourOrOppPlayAreaArrowPositions_OpponentPokemon:
-	db  5, 7
-	db  0, 3
-	db  4, 3
-	db  8, 3
-	db 12, 3
-	db 16, 3
+.PlayerPrizeCards:
+	db 0, 3
+	db 5, 3
+	db 0, 5
+	db 5, 5
+	db 0, 7
+	db 5, 7
 	db $ff
 
-YourOrOppPlayAreaArrowPositions_OpponentHand:
+.OpponentPokemon:
+	db  5, 7
+	db 16, 3
+	db 12, 3
+	db  8, 3
+	db  4, 3
+	db  0, 3
+	db $ff
+
+.OpponentHand:
 	db 0, 5
 	db $ff
 
-YourOrOppPlayAreaArrowPositions_OpponentDiscardPile:
+.OpponentDiscardPile:
 	db 0, 8
+	db $ff
+
+.OpponentPrizeCards:
+	db 19, 10
+	db 14, 10
+	db 19,  8
+	db 14,  8
+	db 19,  6
+	db 14,  6
 	db $ff
 
 ; loads tiles and icons to display Your Play Area / Opp. Play Area screen,
@@ -514,6 +627,7 @@ DrawInPlayAreaScreen:
 
 	ld a, CHECK_PLAY_AREA
 	ld [wDuelDisplayedScreen], a
+	call SetInPlayAreaScreenPalettes
 	call Set_OBJ_8x8
 	call LoadCursorTile
 	call LoadSymbolsFont
@@ -630,17 +744,15 @@ DrawYourOrOppPlayArea_ActiveCardGfx:
 	ld l, a
 	lb bc, $30, TILE_SIZE
 	call LoadCardGfx
-	bank1call SetBGP6OrSGB3ToCardPalette
-	bank1call FlushAllPalettesOrSendPal23Packet
 	pop de
+	call SetCardPalettes
 
 ; draw card gfx
 	ld a, $a0
 	lb hl, 6, 1
 	lb bc, 8, 6
 	call FillRectangle
-	bank1call ApplyBGP6OrSGB3ToCardImage
-	ret
+	jp ApplyCardAttributes
 
 .no_pokemon
 	pop de
@@ -672,7 +784,9 @@ DrawInPlayArea_ActiveCardGfx:
 	ld l, a
 	lb bc, $30, TILE_SIZE
 	call LoadCardGfx
-	bank1call SetBGP6OrSGB3ToCardPalette
+	lb de, 6, 9
+	ld a, 5 ; to 7
+	call SetCardPalettesAndAttributes
 
 .opponent1
 	ld a, DUELVARS_ARENA_CARD
@@ -696,7 +810,9 @@ DrawInPlayArea_ActiveCardGfx:
 	ld l, a
 	lb bc, $30, TILE_SIZE
 	call LoadCardGfx
-	bank1call SetBGP7OrSGB2ToCardPalette
+	lb de, 6, 2
+	ld a, 2 ; to 4
+	call SetCardPalettesAndAttributes
 	call SwapTurn
 
 .draw
@@ -704,7 +820,7 @@ DrawInPlayArea_ActiveCardGfx:
 	or a
 	ret z ; no arena cards in play
 
-	bank1call FlushAllPalettesOrSendPal23Packet
+	call FlushAllPalettes
 	ld a, [wArenaCardsInPlayArea]
 	and %00000001 ; test player arena card bit
 	jr z, .opponent2
@@ -715,7 +831,6 @@ DrawInPlayArea_ActiveCardGfx:
 	lb hl, 6, 1
 	lb bc, 8, 6
 	call FillRectangle
-	bank1call ApplyBGP6OrSGB3ToCardImage
 
 .opponent2
 	ld a, [wArenaCardsInPlayArea]
@@ -729,7 +844,6 @@ DrawInPlayArea_ActiveCardGfx:
 	lb hl, 6, 1
 	lb bc, 8, 6
 	call FillRectangle
-	bank1call ApplyBGP7OrSGB2ToCardImage
 	call SwapTurn
 	ret
 
@@ -763,6 +877,17 @@ DrawPlayArea_PrizeCards:
 	ld a, $e0 ; tile byte for empty slot
 	jr .draw
 .not_taken
+	ld a, [wPrizeCardsFaceUp]
+	or a
+	jr z, .face_down
+	push hl
+	push bc
+	call LoadFaceUpPrizeTiles
+	pop bc
+	pop hl
+	ld a, $f9 ; tile byte for face up card
+	jr .draw
+.face_down
 	ld a, $dc ; tile byte for card
 .draw
 	ld e, [hl]
@@ -780,6 +905,7 @@ DrawPlayArea_PrizeCards:
 	cp CONSOLE_CGB
 	jr nz, .not_cgb
 	ld a, $02 ; blue colour
+	call GetPlayAreaIconPalette
 	lb bc, 2, 2
 	lb hl, 0, 0
 	call BankswitchVRAM1
@@ -932,9 +1058,11 @@ DrawPlayArea_BenchCards:
 	jr z, .two_stage
 
 	ld a, $02 ; blue colour
+	call GetPlayAreaIconPalette
 	jr .palette
 .two_stage
 	ld a, $01 ; red colour
+	call GetPlayAreaIconPalette
 .palette
 	lb bc, 2, 2
 	lb hl, 0, 0
@@ -977,6 +1105,7 @@ DrawPlayArea_BenchCards:
 	jr nz, .not_cgb
 
 	ld a, $02 ; colour
+	call GetPlayAreaIconPalette
 	lb bc, 2, 2
 	lb hl, 0, 0
 	call BankswitchVRAM1
@@ -1061,6 +1190,7 @@ DrawPlayArea_IconWithValue:
 	jr nz, .skip
 
 	ld a, $02
+	call GetPlayAreaIconPalette
 	lb bc, 2, 2
 	lb hl, 0, 0
 	call BankswitchVRAM1
@@ -1220,46 +1350,54 @@ HandleCheckMenuInput_YourOrOppPlayArea:
 	ld a, [wCheckMenuCursorYPosition]
 	ld e, a
 
-; d = cursor x position
-; e = cursor y position
-
 	ldh a, [hDPadHeld]
 	or a
-	jr z, .skip
-
-; pad is pressed
+	jr z, .no_pad
 	ld a, [wce5e]
 	and %10000000
 	ldh a, [hDPadHeld]
 	jr nz, .check_vertical
-	bit B_PAD_LEFT, a ; test left button
+	bit B_PAD_LEFT, a
 	jr nz, .horizontal
-	bit B_PAD_RIGHT, a ; test right button
+	bit B_PAD_RIGHT, a
 	jr z, .check_vertical
 
-; handle horizontal input
+; d = x, e = y
+
 .horizontal
 	ld a, [wce5e]
 	and %01111111
-	or a
-	jr nz, .asm_86dd ; jump if wce5e's lower 7 bits aren't set
+	cp $01
+	jr z, .incr_y_wrap
+	cp $02
+	jr z, .toggle_x
+
+; if y != 0, y -= 1
 	ld a, e
 	or a
-	jr z, .flip_x ; jump if y is 0
+	jr z, .step_x_parity
+	dec e
+	jr .step_x_parity
 
-; wce5e = %10000000
-; e = 1
-	dec e ; change y position
-	jr .flip_x
-
-.asm_86dd
+; if y = 0, y += 1
+.incr_y_wrap
 	ld a, e
 	or a
-	jr nz, .flip_x ; jump if y is not 0
-	inc e ; change y position
-.flip_x
+	jr nz, .step_x_parity
+	inc e
+	jr .step_x_parity
+
+; x = 1 - x
+.toggle_x
+	ld a, 1
+	sub d
+	ld d, a
+	jr .erase
+
+; incr x if even, decr if odd
+.step_x_parity
 	ld a, d
-	xor $01 ; flip x position
+	xor 1
 	ld d, a
 	jr .erase
 
@@ -1267,17 +1405,31 @@ HandleCheckMenuInput_YourOrOppPlayArea:
 	bit B_PAD_UP, a
 	jr nz, .vertical
 	bit B_PAD_DOWN, a
-	jr z, .skip
+	jr z, .no_pad
 
-; handle vertical input
 .vertical
+	ld a, [wce5e]
+	and %01111111
+	cp $02
+	jr z, .toggle_y
+
+; if x != 0, x -= 1
 	ld a, d
 	or a
-	jr z, .flip_y ; jump if x is 0
+	jr z, .step_y_parity
 	dec d
-.flip_y
+
+; incr y if even, decr if odd
+.step_y_parity
 	ld a, e
-	xor $01 ; flip y position
+	xor 1
+	ld e, a
+	jr .erase
+
+; y = 1 - y
+.toggle_y
+	ld a, 1
+	sub e
 	ld e, a
 
 .erase
@@ -1287,52 +1439,53 @@ HandleCheckMenuInput_YourOrOppPlayArea:
 	call EraseCheckMenuCursor_YourOrOppPlayArea
 	pop de
 
-; update x and y cursor positions
+; update x, y
 	ld a, d
 	ld [wCheckMenuCursorXPosition], a
 	ld a, e
 	ld [wCheckMenuCursorYPosition], a
 
-; reset cursor blink
+; reset blink
 	xor a
 	ld [wCheckMenuCursorBlinkCounter], a
 
-.skip
+.no_pad
 	ldh a, [hKeysPressed]
 	and PAD_A | PAD_B
-	jr z, .sfx
+	jr z, .no_input
 	and PAD_A
-	jr nz, .a_pressed
+	jr nz, .a_btn_pressed
 
-; B pressed
+; b btn pressed
 	ld a, MENU_CANCEL
 	call PlaySFXConfirmOrCancel
 	scf
 	ret
 
-.a_pressed
+.a_btn_pressed
 	call DisplayCheckMenuCursor_YourOrOppPlayArea
 	ld a, MENU_CONFIRM
 	call PlaySFXConfirmOrCancel
 	scf
 	ret
 
-.sfx
+.no_input
 	ld a, [wMenuInputSFX]
 	or a
-	jr z, .draw_cursor
+	jr z, .check_blink
 	call PlaySFX
 
-.draw_cursor
+.check_blink
 	ld hl, wCheckMenuCursorBlinkCounter
 	ld a, [hl]
 	inc [hl]
 	and CURSOR_BLINK_PERIOD_MASK
 	ret nz
 
-	ld a, SYM_CURSOR_R ; cursor byte
+	ld a, SYM_CURSOR_R
 	bit B_CURSOR_BLINK_PERIOD, [hl]
 	jr z, DrawCheckMenuCursor_YourOrOppPlayArea
+; fallthrough
 ; fallthrough
 
 ; transforms cursor position into coordinates
@@ -1938,7 +2091,7 @@ _SelectPrizeCards::
 	call InitTextPrinting
 	ldtx hl, PleaseChooseAPrizeText
 	call ProcessTextFromID
-	ld de, .cursor_transition_table
+	ld de, PickPrizeCardTransitionTable
 	ld hl, wMenuInputTablePointer
 	ld [hl], e
 	inc hl
@@ -1947,6 +2100,12 @@ _SelectPrizeCards::
 	ld a, TRUE
 	ld [wVBlankOAMCopyToggle], a
 	call DoFrame
+	ldh a, [hDPadHeld]
+	and PAD_START
+	jr z, .no_start_btn
+	call OpenPrizeCardPageIfFaceUp
+	jr c, .check_prize_cards_to_select
+.no_start_btn
 	call YourOrOppPlayAreaScreen_HandleInput
 	jr nc, .loop_handle_input
 	cp $ff
@@ -2008,7 +2167,88 @@ _SelectPrizeCards::
 	ld [wYourOrOppPlayAreaCurPosition], a
 	jp .check_prize_cards_to_select
 
-.cursor_transition_table
+; carry if the page of the Prize under the cursor was shown
+OpenPrizeCardPageIfFaceUp:
+	ld a, [wPrizeCardsFaceUp]
+	or a
+	ret z ; not face up
+	ld a, [wYourOrOppPlayAreaCurPosition]
+	ld c, a
+	ld b, $1
+.loop_bitmasks
+	or a
+	jr z, .got_prize
+	sla b
+	dec a
+	jr .loop_bitmasks
+.got_prize
+	ld a, DUELVARS_PRIZES
+	call GetTurnDuelistVariable
+	and b
+	ret z ; no Prize here
+	ld a, c
+	add DUELVARS_PRIZE_CARDS
+	call GetTurnDuelistVariable
+	call LoadCardDataToBuffer1_FromDeckIndex
+	call Set_OBJ_8x16
+	call OpenCardPage_FromHand
+	scf
+	ret
+
+; choose one of the turn holder's Prizes: returns its position + $40 in a
+HandlePrizeCardPlayerSelection:
+	xor a
+	call GetFirstSetPrizeCard
+	ld [wYourOrOppPlayAreaCurPosition], a
+.draw_screen
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ld l, a
+	call DrawYourOrOppPlayAreaScreen
+	call DrawWideTextBox
+	lb de, 1, 14
+	call InitTextPrinting
+	ldtx hl, PleaseChooseAPrizeText
+	call ProcessTextFromID
+	ld de, PickPrizeCardTransitionTable
+	ld hl, wMenuInputTablePointer
+	ld [hl], e
+	inc hl
+	ld [hl], d
+.loop_input
+	ld a, TRUE
+	ld [wVBlankOAMCopyToggle], a
+	call DoFrame
+	ldh a, [hDPadHeld]
+	and PAD_START
+	jr z, .no_start_btn
+	call OpenPrizeCardPageIfFaceUp
+	jr c, .draw_screen
+.no_start_btn
+	call YourOrOppPlayAreaScreen_HandleInput
+	jr nc, .loop_input
+	cp $ff
+	jr z, .loop_input ; can't be cancelled
+	call ZeroObjectPositionsWithCopyToggleOn
+	ld a, [wYourOrOppPlayAreaCurPosition]
+	ld c, a
+	ld b, $1
+.loop_bitmasks
+	or a
+	jr z, .got_prize
+	sla b
+	dec a
+	jr .loop_bitmasks
+.got_prize
+	ld a, DUELVARS_PRIZES
+	call GetTurnDuelistVariable
+	and b
+	jr z, .loop_input ; this one was taken
+	ld a, c
+	or $40
+	ret
+
+PickPrizeCardTransitionTable:
 	cursor_transition $08, $28, $00, $04, $02, $01, $01
 	cursor_transition $30, $28, $20, $05, $03, $00, $00
 	cursor_transition $08, $38, $00, $00, $04, $03, $03
@@ -2178,4 +2418,31 @@ GetFirstSetPrizeCard:
 .got_mask
 	ld a, b
 	pop bc
+	ret
+
+; the palettes of DrawInPlayAreaScreen: the cards use 2 to 7
+SetInPlayAreaScreenPalettes:
+	ld a, 1
+	ld [wTextBoxFrameType], a ; so that EmptyScreen restores the others
+	ld hl, wBackgroundPalettesCGB + 2 palettes
+	ld de, wBackgroundPalettesCGB + 1 palettes
+	ld b, PAL_SIZE
+.loop_copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .loop_copy
+	jp FlushAllPalettes
+
+; a = the palette to use instead of a
+GetPlayAreaIconPalette:
+	push hl
+	ld l, a
+	ld a, [wTextBoxFrameType]
+	cp 1
+	ld a, l
+	pop hl
+	ret nz
+	ld a, 1
 	ret

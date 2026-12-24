@@ -180,7 +180,7 @@ AIDecideWhetherToRetreat:
 	push de
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp PORYGON
@@ -282,7 +282,7 @@ AIDecideWhetherToRetreat:
 	ld a, DUELVARS_ARENA_CARD
 	call GetNonTurnDuelistVariable
 	call SwapTurn
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	call SwapTurn
 	ld a, e
 	cp MR_MIME
@@ -367,7 +367,7 @@ AIDecideWhetherToRetreat:
 	push de
 	push hl
 	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2ID]
+	lda_id wLoadedCard2ID
 	pop hl
 	pop de
 	cp MYSTERIOUS_FOSSIL
@@ -390,7 +390,7 @@ AIDecideWhetherToRetreat:
 .check_active_id
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp MYSTERIOUS_FOSSIL
 	jr z, .mysterious_fossil_or_clefairy_doll
@@ -710,7 +710,7 @@ AIDecideBenchPokemonToSwitchTo:
 ; if card is Mysterious Fossil or Clefairy Doll,
 ; lower AI score
 .mysterious_fossil_or_clefairy_doll
-	ld a, [wLoadedCard1ID]
+	lda_id wLoadedCard1ID
 	cp MYSTERIOUS_FOSSIL
 	jr z, .lower_score_2
 	cp CLEFAIRY_DOLL
@@ -720,7 +720,7 @@ AIDecideBenchPokemonToSwitchTo:
 	call AIDiscourage
 
 .ai_score_bonus
-	ld a, [wLoadedCard1ID]
+	lda_id wLoadedCard1ID
 	ld b, a
 	ld a, [wAICardListRetreatBonus + 1]
 	or a
@@ -773,10 +773,7 @@ AIDecideBenchPokemonToSwitchTo:
 ; it's Asleep or Paralyzed or because of Victreebel's Acid.
 ; (Mysterious Fossil and Clefairy Doll can still be discarded)
 AICheckIfRetreatIsPrevented:
-	call CheckUnableToRetreatDueToEffect
-	ret c
-	bank1call CheckIfActiveCardParalyzedOrAsleep
-	ret
+	jp CheckUnableToRetreatDueToEffect
 
 ; handles AI action of retreating Arena Pokémon
 ; and chooses which energy cards to discard.
@@ -831,7 +828,7 @@ AITryToRetreat:
 .check_id
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp MYSTERIOUS_FOSSIL
 	jp z, .mysterious_fossil_or_clefairy_doll
@@ -887,7 +884,7 @@ AITryToRetreat:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
+	call CardIDToByte
 	ld [wTempCardID], a
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, [wLoadedCard1Type]
@@ -909,7 +906,7 @@ AITryToRetreat:
 	jr z, .energy_not_same_color
 	ld [de], a
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp DOUBLE_COLORLESS_ENERGY
@@ -960,7 +957,7 @@ AITryToRetreat:
 	ld [de], a
 	inc de
 	push de
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	pop de
 	cp DOUBLE_COLORLESS_ENERGY

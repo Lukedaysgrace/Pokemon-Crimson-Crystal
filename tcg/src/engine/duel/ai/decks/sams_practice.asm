@@ -173,7 +173,7 @@ AIPerformScriptedTurn:
 
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
+	call GetCardByteIDFromDeckIndex
 	ld a, e
 	cp MACHOP
 	ld a, PLAY_AREA_BENCH_1
