@@ -158,16 +158,6 @@ AzaleaTownSlowpokeScript:
 	closetext
 	end
 
-UnusedWoosterScript:
-; unused
-	faceplayer
-	opentext
-	writetext WoosterText
-	cry QUAGSIRE
-	waitbutton
-	closetext
-	end
-
 AzaleaTownCelebiScene:
 	applymovement PLAYER, AzaleaTownPlayerLeavesKurtsHouseMovement
 	opentext
@@ -403,10 +393,6 @@ AzaleaTownSlowpokeText1:
 
 AzaleaTownSlowpokeText2:
 	text "<……> <……>Yawn?"
-	done
-
-WoosterText:
-	text "WOOSTER: Gugyoo…"
 	done
 
 AzaleaTownKurtText1:

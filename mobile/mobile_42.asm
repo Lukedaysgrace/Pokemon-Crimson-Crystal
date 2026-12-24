@@ -300,14 +300,6 @@ Function108201:
 	predef GetAnimatedFrontpic
 	ret
 
-Function108219:
-	ld [wCurPartySpecies], a
-	hlcoord 7, 2
-	ld d, $0
-	ld e, ANIM_MON_TRADE
-	predef AnimateFrontpic
-	ret
-
 Function108229:
 	ld [wCurPartySpecies], a
 	hlcoord 7, 2

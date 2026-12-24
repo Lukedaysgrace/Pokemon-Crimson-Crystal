@@ -507,13 +507,6 @@ Function893ef:
 	call FarCopyBytes
 	ret
 
-Function893fe:
-	call DisableLCD
-	call Function893ef
-	call EnableLCD
-	call DelayFrame
-	ret
-
 GFX_8940b:
 INCBIN "gfx/unknown/08940b.2bpp"
 
@@ -1687,18 +1680,6 @@ Function89a57:
 
 Function89b00:
 	farcall MG_Mobile_Layout_LoadPals
-	ret
-
-Function89b07:
-	call Mobile22_SetBGMapMode0
-	call DelayFrame
-	farcall Function4a3a7
-	ret
-
-Function89b14:
-	call ClearBGPalettes
-	call Function89b07
-	call Function89b00
 	ret
 
 Function89b1e:
@@ -4233,13 +4214,6 @@ Function8adb3:
 	push af
 	call Function891de
 	pop af
-	ret
-
-Function8adbf:
-	call OpenSRAMBank4
-	ld hl, $a603
-	call Function89b45
-	call CloseSRAM
 	ret
 
 Function8adcc:

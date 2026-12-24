@@ -1471,17 +1471,6 @@ InitializeBoxes::
 
 INCLUDE "data/pc/default_box_themes.asm"
 
-ClearBackupBoxes::
-; Called when a save file is erased for a new game: invalidates the backup
-; snapshot so old records can be reclaimed.
-	ld a, BANK(sBackupNewBox1)
-	call GetSRAMBank
-	ld hl, sBackupNewBox1
-	ld bc, sBackupNewBoxEnd - sBackupNewBox1
-	xor a
-	call ByteFill
-	jp CloseSRAM
-
 SaveStorageSystem::
 ; Copies the active box metadata to the backup snapshot.
 	ld hl, sNewBox1

@@ -50,16 +50,6 @@ GoldenrodDeptStore2FUnusedText1:
 	cont "MON hold it."
 	done
 
-GoldenrodDeptStore2FUnusedText2:
-; unused
-	text "By giving #MON"
-	line "items to hold, I"
-
-	para "bet trainers will"
-	line "develop new battle"
-	cont "techniques."
-	done
-
 GoldenrodDeptStore2FYoungsterText:
 	text "#GEAR can store"
 	line "up to ten phone"

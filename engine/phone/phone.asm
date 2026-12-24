@@ -527,11 +527,6 @@ Phone_CallEnd:
 	call HangUp_Wait20Frames
 	ret
 
-Function90316:
-	ld de, SFX_SHUT_DOWN_PC
-	call PlaySFX
-	ret
-
 HangUp_Beep:
 	ld hl, UnknownText_0x9032a
 	call PrintText

@@ -310,27 +310,6 @@ EraseHallOfFame:
 	call ByteFill
 	jp CloseSRAM
 
-Unreferenced_Function14d18:
-; copy .Data to SRA4:a007
-	ld a, MOBILE_DEAD_SRAM_BANK ; MBC30 bank used by JP Crystal; kept inaccessible (SRAM disabled) now that we have 8 banks
-	call GetSRAMBank
-	ld hl, .Data
-	ld de, $a007 ; address of MBC30 bank
-	ld bc, .DataEnd - .Data
-	call CopyBytes
-	jp CloseSRAM
-
-.Data:
-	db $0d, $02, $00, $05, $00, $00
-	db $22, $02, $01, $05, $00, $00
-	db $03, $04, $05, $08, $03, $05
-	db $0e, $06, $03, $02, $00, $00
-	db $39, $07, $07, $04, $00, $05
-	db $04, $07, $01, $05, $00, $00
-	db $0f, $05, $14, $07, $05, $05
-	db $11, $0c, $0c, $06, $06, $04
-.DataEnd
-
 EraseBattleTowerStatus:
 	ld a, BANK(sBattleTowerChallengeState)
 	call GetSRAMBank
@@ -340,38 +319,6 @@ EraseBattleTowerStatus:
 
 SaveData:
 	call _SaveData
-	ret
-
-Unreferenced_Function14d6c:
-	ld a, MOBILE_DEAD_SRAM_BANK ; MBC30 bank used by JP Crystal; kept inaccessible (SRAM disabled) now that we have 8 banks
-	call GetSRAMBank
-	ld a, [$a60b] ; address of MBC30 bank
-	ld b, $0
-	and a
-	jr z, .ok
-	ld b, $2
-
-.ok
-	ld a, b
-	ld [$a60b], a ; address of MBC30 bank
-	call CloseSRAM
-	ret
-
-Unreferenced_Function14d83:
-	ld a, MOBILE_DEAD_SRAM_BANK ; MBC30 bank used by JP Crystal; kept inaccessible (SRAM disabled) now that we have 8 banks
-	call GetSRAMBank
-	xor a
-	ld [$a60c], a ; address of MBC30 bank
-	ld [$a60d], a ; address of MBC30 bank
-	call CloseSRAM
-	ret
-
-Unreferenced_Function14d93:
-	ld a, MOBILE_DEAD_SRAM_BANK ; MBC30 bank used by JP Crystal; kept inaccessible (SRAM disabled) now that we have 8 banks
-	call GetSRAMBank
-	xor a
-	ld [$a000], a ; address of MBC30 bank
-	call CloseSRAM
 	ret
 
 HallOfFame_InitSaveIfNeeded:
@@ -1061,7 +1008,6 @@ _LoadData:
 
 	jp CloseSRAM
 
-INCLUDE "engine/menus/pokedex_save_upgrade.asm"
 
 Checksum:
 	ld de, 0

@@ -4,8 +4,6 @@ SelectQuantityToToss:
 	call Toss_Sell_Loop
 	ret
 
-SelectQuantityToBuy:
-	farcall GetItemPrice
 RooftopSale_SelectQuantityToBuy:
 	ld a, d
 	ld [wBuffer1], a

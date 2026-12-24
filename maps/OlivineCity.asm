@@ -292,11 +292,6 @@ OlivineCityBattleTowerSignText:
 	line "Opening Now!"
 	done
 
-OlivineCityBattleTowerSignText_NotYetOpen:
-; unused; originally shown when the Battle Tower was closed
-	text "BATTLE TOWER AHEAD"
-	done
-
 OlivineCityTownSignWaterClub:
 	farsjump TcgTownSignWaterClub
 

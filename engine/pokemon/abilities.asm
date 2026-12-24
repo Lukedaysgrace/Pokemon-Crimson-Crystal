@@ -38,18 +38,6 @@ GetAbilityName::
 	pop hl
 	ret
 
-PlaceAbilityNameStats::
-; Print wTempMon's ability name at 8,9 for the stats screen green page.
-	ld a, [wTempMonPersonality]
-	ld b, a
-	ld a, [wTempMonSpecies]
-	ld c, a
-	call GetAbility
-	call GetAbilityName
-	ld de, wStringBuffer1
-	hlcoord 8, 9
-	jp PlaceString
-
 INCLUDE "data/abilities/names.asm"
 
 INCLUDE "engine/battle/ability_gfx.asm"

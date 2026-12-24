@@ -1709,9 +1709,6 @@ LoadStation_EvolutionRadio:
 	ld de, UnownStationName
 	ret
 
-Unreferenced_LoadStation:
-	ret
-
 RadioMusicRestartDE:
 	push de
 	ld a, e

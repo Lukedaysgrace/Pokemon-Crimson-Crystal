@@ -52,11 +52,11 @@ TrainerGroups:
 	dba FirebreatherGroup
 	dba JugglerGroup
 	dba BlackbeltGroup
-	dba ExecutiveMGroup
+	dba ArcherGroup ; EXECUTIVEM: unused class
 	dba PsychicGroup
 	dba PicnickerGroup
 	dba CamperGroup
-	dba ExecutiveFGroup
+	dba ArianaGroup ; EXECUTIVEF: unused class
 	dba SageGroup
 	dba MediumGroup
 	dba BoarderGroup

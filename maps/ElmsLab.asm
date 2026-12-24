@@ -1136,24 +1136,6 @@ TakeChikoritaText:
 	cont "grass #MON?"
 	done
 
-TakeCharmanderText:
-	text "ELM: You'll take"
-	line "CHARMANDER, the"
-	cont "fire #MON?"
-	done
-
-TakeSquirtleText:
-	text "ELM: Do you want"
-	line "SQUIRTLE, the"
-	cont "water #MON?"
-	done
-
-TakeBulbasaurText:
-	text "ELM: So, you like"
-	line "BULBASAUR, the"
-	cont "grass #MON?"
-	done
-
 AskCharmanderVersionText:
 	text "Which CHARMANDER"
 	line "will you take?"
@@ -1552,12 +1534,6 @@ ElmGiveTicketText2:
 
 	para "Give my regards to"
 	line "PROF.OAK in KANTO!"
-	done
-
-ElmsLabSignpostText_Egg:
-	text "It's the #MON"
-	line "EGG being studied"
-	cont "by PROF.ELM."
 	done
 
 AideText_GiveYouPotion:

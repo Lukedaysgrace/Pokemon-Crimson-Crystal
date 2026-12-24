@@ -1893,12 +1893,6 @@ Function17dc1f:
 	call Function17e40f
 	ret
 
-MenuData_17dc96:
-	db STATICMENU_CURSOR | STATICMENU_NO_TOP_SPACING | STATICMENU_WRAP ; flags
-	db 2
-	db "はい@"
-	db "いいえ@"
-
 Function17dc9f:
 	call IncCrashCheckPointer
 	call HlToCrashCheckPointer

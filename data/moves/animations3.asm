@@ -187,21 +187,6 @@ BattleAnimSub_QuickAttack_PC3:
 	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
 	anim_ret
 
-BattleAnimSub_SludgeShort_PC3:
-.loop
-	anim_sound 0, 1, SFX_TOXIC
-	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0
-	anim_wait 8
-	anim_sound 0, 1, SFX_TOXIC
-	anim_obj ANIM_OBJ_SLUDGE, 116, 72, $0
-	anim_wait 8
-	anim_sound 0, 1, SFX_TOXIC
-	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
-	anim_wait 8
-	anim_loop 2, .loop
-	anim_wait 48
-	anim_ret
-
 BattleAnimSub_Sound_PC3:
 	anim_obj ANIM_OBJ_SOUND,   8, 0,   9, 4, $0
 	anim_obj ANIM_OBJ_SOUND,   8, 0,  11, 0, $1
@@ -767,36 +752,6 @@ BattleAnim_BugBite_PC3:
 	anim_loop 3, .loop
 	anim_wait 32
 	anim_call BattleAnim_ShowMon_1_PC3
-	anim_ret
-
-BattleAnim_BugBuzz_PC3:
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PALE_LIME
-	anim_2gfx ANIM_GFX_MID_GLOW_CLEAR, ANIM_GFX_BUG_BUZZ
-	anim_battlergfx_2row
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $4a, $1, $0
-.loop
-	anim_obj ANIM_OBJ_MID_GLOW_SHRINKING, 48, 96, $0
-	anim_sound 6, 2, SFX_BIND
-	anim_obj ANIM_OBJ_BUG_BUZZ, 32, 84, $28
-	anim_obj ANIM_OBJ_BUG_BUZZ, 64, 84, $38
-	anim_wait 2
-	anim_sound 6, 2, SFX_BIND
-	anim_wait 2
-	anim_sound 6, 2, SFX_BIND
-	anim_obj ANIM_OBJ_BUG_BUZZ, 32, 84, $28
-	anim_obj ANIM_OBJ_BUG_BUZZ, 64, 84, $38
-	anim_wait 2
-	anim_sound 6, 2, SFX_BIND
-	anim_wait 2
-	anim_loop 6, .loop
-	anim_wait 2
-	anim_sound 6, 2, SFX_SUPERSONIC
-	anim_wait 6
-	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $1, $0
-	anim_wait 1
-	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
-	anim_wait 64
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
 	anim_ret
 
 BattleAnim_Bulldoze_PC3:
@@ -1943,19 +1898,6 @@ BattleAnim_GunkShot_PC3:
 	anim_wait 32
 	anim_ret
 
-BattleAnim_Gust_PC3:
-	anim_2gfx ANIM_GFX_WIND, ANIM_GFX_HIT
-.loop
-	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
-	anim_wait 6
-	anim_loop 9, .loop
-	anim_obj ANIM_OBJ_HIT_YFIX, -14, 0,   8, 0, $18
-	anim_wait 8
-	anim_obj ANIM_OBJ_HIT_YFIX,  16, 0,   4, 0, $18
-	anim_wait 16
-	anim_ret
-
 BattleAnim_Headbutt_PC3:
 	anim_1gfx ANIM_GFX_HIT
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
@@ -2813,44 +2755,6 @@ BattleAnim_PlayRough_PC3:
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
 	anim_ret
 
-BattleAnim_PoisonJab_PC3:
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_OBJECTS_2, ANIM_GFX_HIT, ANIM_GFX_POISON
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $2, $0
-.loop
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_POISON_JAB, 132, 56, $38
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_HIT_YFIX, 140, 44, $0
-	anim_obj ANIM_OBJ_POISON_JAB, 132, 56, $20
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_POISON_JAB, 132, 56, $8
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_HIT_YFIX, 124, 60, $0
-	anim_obj ANIM_OBJ_POISON_JAB, 132, 56, $10
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_POISON_JAB, 132, 56, $28
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_HIT_YFIX, 140, 60, $0
-	anim_obj ANIM_OBJ_POISON_JAB, 132, 56, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_POISON_JAB, 132, 56, $18
-	anim_wait 4
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
-	anim_obj ANIM_OBJ_POISON_JAB, 132, 56, $30
-	anim_wait 4
-.ok
-	anim_loop 2, .loop
-	anim_jump BattleAnimSub_SludgeShort_PC3
-
 BattleAnim_PowerGem_PC3:
 	anim_1gfx ANIM_GFX_SHINE
 	anim_bgp $1b
@@ -3375,16 +3279,6 @@ BattleAnim_Scald_PC3:
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING
 	anim_ret
 
-BattleAnim_Scratch_PC3:
-	anim_1gfx ANIM_GFX_CUT
-.hit
-	anim_sound 0, 1, SFX_SCRATCH
-	anim_obj ANIM_OBJ_CUT_DOWN_LEFT, -14, 0,   6, 0, $0
-	anim_obj ANIM_OBJ_CUT_DOWN_LEFT, -15, 4,   5, 4, $0
-	anim_obj ANIM_OBJ_CUT_DOWN_LEFT, -15, 0,   5, 0, $0
-	anim_wait 32
-	anim_ret
-
 BattleAnim_SeismicToss_PC3:
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GLOBE
 	anim_1gfx ANIM_GFX_SPEED
@@ -3415,22 +3309,6 @@ BattleAnim_SeismicToss_PC3:
 	anim_sound 0, 0, SFX_EGG_BOMB
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $4, $10
 	anim_wait 16
-	anim_ret
-
-BattleAnim_ShadowBall_PC3:
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SHADOW_BALL
-	anim_2gfx ANIM_GFX_GLOW_SHADOW, ANIM_GFX_SMOKE
-	anim_bgp $1b
-	anim_obj ANIM_OBJ_GROWING_BALL, 64, 92, $0
-.loop
-	anim_sound 6, 3, SFX_WARP_TO
-	anim_wait 8
-	anim_loop 6, .loop
-	anim_sound 6, 2, SFX_SLUDGE_BOMB
-	anim_obj ANIM_OBJ_SHADOW_BALL, 64, 92, $2
-	anim_wait 32
-	anim_obj ANIM_OBJ_BALL_POOF, 132, 56, $10
-	anim_wait 24
 	anim_ret
 
 BattleAnim_ShadowClaw_PC3:

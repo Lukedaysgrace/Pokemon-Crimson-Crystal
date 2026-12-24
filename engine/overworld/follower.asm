@@ -462,16 +462,6 @@ FollowerRelease::
 	pop af
 	ret
 
-FollowerCheckReleaseSpecial::
-; 7D:4232 - special: wScriptVar = TRUE if the follower must stay in its ball
-	xor a
-	ld [wScriptVar], a
-	call FollowerCheckCanRelease
-	ret nc
-	ld a, TRUE
-	ld [wScriptVar], a
-	ret
-
 FollowerRecheckAfterReload::
 ; 7D:427D - after a battle or a script reloads the map
 	ld a, [wFollowerState]
@@ -1192,41 +1182,6 @@ FollowerHoverSpeciesSpecial::
 	ld [wScriptVar], a
 	ret
 
-FollowerKnowsMove:
-; 7D:44E1 - de = 16-bit move index: nc if the follower knows that move,
-; carry otherwise. Party moves hold 8-bit table IDs, so each one is turned
-; back into its 16-bit index before comparing.
-	ld a, [wFollowerPartyIndex]
-	push af
-	call FollowerDecodeIndex
-	ld a, [wFollowerPartyIndex]
-	ld hl, wPartyMon1Moves
-	call GetPartyLocation
-	ld b, NUM_MOVES
-.loop
-	ld a, [hli]
-	push hl
-	call GetMoveIndexFromID ; preserves bc and de
-	ld a, h
-	cp d
-	jr nz, .compared
-	ld a, l
-	cp e
-.compared
-	pop hl
-	jr z, .found
-	dec b
-	jr nz, .loop
-	pop af
-	ld [wFollowerPartyIndex], a
-	scf
-	ret
-.found
-	pop af
-	ld [wFollowerPartyIndex], a
-	and a
-	ret
-
 FollowerInitHoverOffset::
 ; 7D:4908
 	call FollowerCheckHover
@@ -1251,16 +1206,6 @@ FollowerClearYOffset::
 	add hl, bc
 	ld [hl], 0
 	ret
-
-FollowerClearHoverIfUnderPlayer::
-; 7D:48DE - used before scenes that move the follower under the player
-	call FollowerIsOut
-	ret nc
-	call FollowerIsBelowPlayer
-	ret nc
-	call FollowerCheckHover
-	ret nc
-	jr FollowerClearYOffset
 
 FollowerIsBelowPlayer:
 ; 7D:489A - carry if the follower is south of the player
@@ -3017,35 +2962,6 @@ FollowerBuildReposition::
 	ld [wScriptVar], a
 	ld a, movement_step_end
 	jp AppendToMovementBuffer
-
-FollowerCaptureSceneDirection::
-; 7D:4DF1 - remember where the follower stands relative to the player so a
-; scene can put it back on the same side afterwards
-	xor a
-	ld [wFollowerSceneDirection], a
-	call FollowerIsOut
-	ret nc
-	call FollowerGetObjectStruct
-	ret c
-	ld hl, OBJECT_NEXT_MAP_Y
-	add hl, bc
-	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_Y]
-	cp [hl]
-	ld a, DOWN
-	jr c, .set
-	ld a, UP
-	jr nz, .set
-	dec hl
-	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_X]
-	cp [hl]
-	ld a, RIGHT
-	jr c, .set
-	ld a, LEFT
-.set
-	xor 1 ; FollowerFindFreeNeighbor starts opposite the stored direction
-	inc a
-	ld [wFollowerSceneDirection], a
-	ret
 
 ; ------------------------------------------------------------------
 ; Map setup commands

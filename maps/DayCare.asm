@@ -106,10 +106,6 @@ DayCareManText_GiveOddEgg:
 	line "yours to keep!"
 	done
 
-DayCareText_ComeAgain:
-	text "Come again."
-	done
-
 DayCareText_GotOddEgg:
 	text "<PLAYER> received"
 	line "ODD EGG!"

@@ -27,17 +27,6 @@ UnknownText_0x9f66f:
 	line "can't go in yet."
 	done
 
-UnknownText_0x9f6ba:
-	text "BATTLE TOWER has"
-	line "opened."
-
-	para "I want to go, but"
-	line "I haven't thought"
-
-	para "up a cool line for"
-	line "when I win."
-	done
-
 Route40BattleTowerGateRockerText:
 	text "Are you going to"
 	line "the BATTLE TOWER?"
@@ -47,14 +36,6 @@ Route40BattleTowerGateRockerText:
 
 	para "whole lot, you can"
 	line "win special gifts."
-	done
-
-UnknownText_0x9f783:
-	text "I'm going to train"
-	line "my #MON so I'll"
-
-	para "be all ready for"
-	line "the BATTLE TOWER."
 	done
 
 Route40BattleTowerGateTwinText:

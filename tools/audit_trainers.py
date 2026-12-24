@@ -465,6 +465,9 @@ def validate_parallel_tables(classes, items):
 		fail(path, 0, f"found {len(pics)} pic pointers for {len(actual)} classes")
 	pic_aliases = {
 		"CRYSTAL3": "CRYSTAL2",
+		# unused classes; their slots reuse named admins
+		"EXECUTIVEM": "ARCHER",
+		"EXECUTIVEF": "ARIANA",
 		"RIVAL3": "RIVAL2",
 		"FALKNER_REMATCH": "FALKNER",
 		"BUGSY_REMATCH": "BUGSY",

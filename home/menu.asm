@@ -12,10 +12,6 @@ CopyMenuHeader::
 	ld [wMenuDataBank], a
 	ret
 
-StoreTo_wMenuCursorBuffer::
-	ld [wMenuCursorBuffer], a
-	ret
-
 MenuTextbox::
 	push hl
 	call LoadMenuTextbox
@@ -95,10 +91,6 @@ CopyNameFromMenu::
 	pop bc
 	pop hl
 	ret
-
-PlaceGenericTwoOptionBox::
-	call LoadMenuHeader
-	jr InterpretTwoOptionMenu
 
 YesNoBox::
 	lb bc, SCREEN_WIDTH - 6, 7
@@ -498,12 +490,5 @@ InterpretBattleMenu::
 	ldh a, [hROMBank]
 	ld [wMenuData_2DMenuItemStringsBank], a
 	farcall _InterpretBattleMenu
-	ld a, [wMenuCursorBuffer]
-	ret
-
-InterpretMobileMenu::
-	ldh a, [hROMBank]
-	ld [wMenuData_2DMenuItemStringsBank], a
-	farcall _InterpretMobileMenu
 	ld a, [wMenuCursorBuffer]
 	ret

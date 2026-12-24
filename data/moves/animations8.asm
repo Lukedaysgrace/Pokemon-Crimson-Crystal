@@ -346,15 +346,6 @@ BattleAnim_Poltergeist:
 	anim_wait 30
 	anim_ret
 
-BattleAnimSub_Swarm_Creative:
-	anim_obj ANIM_OBJ_INFESTATION_BUG, 136, 56, $0
-	anim_obj ANIM_OBJ_INFESTATION_BUG, 136, 56, $a
-	anim_obj ANIM_OBJ_INFESTATION_BUG, 136, 56, $15
-	anim_obj ANIM_OBJ_INFESTATION_BUG, 136, 56, $20
-	anim_obj ANIM_OBJ_INFESTATION_BUG, 136, 56, $2a
-	anim_obj ANIM_OBJ_INFESTATION_BUG, 136, 56, $35
-	anim_ret
-
 BattleAnim_QuiverDance_Creative:
 ; Luminous wings beat around the user while pink, gold and blue
 ; scales drift up together for the three stats it raises.

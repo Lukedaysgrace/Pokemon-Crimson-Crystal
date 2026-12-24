@@ -513,10 +513,6 @@ IlexForestHiddenRelicClock:
 	closetext
 	end
 
-IlexForestBoulder:
-; unused
-	jumpstd strengthboulder
-
 IlexForestSignpost:
 	jumptext IlexForestSignpostText
 
@@ -526,19 +522,6 @@ IlexForestTickingScript:
 	setevent EVENT_ILEX_FOREST_HEARD_TICKING
 	opentext
 	writetext IlexForestTickingText
-	waitbutton
-	closetext
-.Done:
-	end
-
-IlexForestTickingFadesScript:
-	checkevent EVENT_ILEX_FOREST_HIDDEN_RELIC_CLOCK
-	iftrue .Done
-	checkevent EVENT_ILEX_FOREST_TICKING_FADED
-	iftrue .Done
-	setevent EVENT_ILEX_FOREST_TICKING_FADED
-	opentext
-	writetext IlexForestTickingFadesText
 	waitbutton
 	closetext
 .Done:
@@ -999,11 +982,6 @@ IlexForestFoundRelicClockText:
 
 	para "It seems to be a"
 	line "very old clock."
-	done
-
-IlexForestTickingFadesText:
-	text "The ticking fades"
-	line "away."
 	done
 
 Text_IlexForestShrine:

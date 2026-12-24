@@ -712,17 +712,6 @@ BattleAnim_Supersonic_PC4:
 	anim_wait 64
 	anim_ret
 
-BattleAnim_Tackle_PC4:
-	anim_1gfx ANIM_GFX_HIT
-	anim_call BattleAnim_TargetObj_1Row_PC4
-	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_TACKLE
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   6, 0, $0
-	anim_wait 8
-	anim_call BattleAnim_ShowMon_0_PC4
-	anim_ret
-
 BattleAnim_Toxic_PC4:
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
 	anim_1gfx ANIM_GFX_POISON

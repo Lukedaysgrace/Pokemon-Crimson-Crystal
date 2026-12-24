@@ -196,21 +196,6 @@ UnknownText_0x1c03c2::
 	text "."
 	prompt
 
-UnknownText_0x1c03fa::
-	text "You have no room"
-	line "for any more"
-	cont "@"
-	text_ram wStringBuffer1
-	text "S."
-	prompt
-
-UnknownText_0x1c0421::
-	text "You received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!"
-	prompt
-
 UnknownText_0x1c0436::
 	text "The link has been"
 	line "cancelled."
@@ -533,11 +518,6 @@ UnknownText_0x1c09dd::
 	para "Want to use CUT?"
 	done
 
-UnknownText_0x1c0a05::
-	text "This tree can be"
-	line "CUT!"
-	done
-
 UnknownText_0x1c0a1c::
 	text "<PLAYER> found"
 	line "@"
@@ -698,52 +678,6 @@ Text_AreYouABoyOrAreYouAGirl::
 
 Text_SoThisIsYou::
 	text "So, this is you?"
-	done
-
-Text_SelectDifficulty::
-	text "Select difficulty."
-	done
-
-Text_SelectDifficultyNormal::
-	text "Are you sure?"
-
-	para "Items allowed. No"
-	line "GYM level caps."
-	done
-
-Text_SelectDifficultyHard::
-	text "Are you sure?"
-
-	para "No battle items."
-	line "No switching when"
-	cont "a foe faints."
-	cont "GYM level caps."
-	done
-
-Text_SelectPokemonTyping::
-	text "Choose #MON"
-	line "typings."
-	para "Original: latest"
-	line "official types."
-	para "Enhanced: some"
-	line "#MON get new"
-	cont "Crimson typings."
-	done
-
-Text_SelectPokemonStats::
-	text "Choose #MON"
-	line "base stats."
-	para "Original: latest"
-	line "official stats."
-	para "Enhanced:"
-	line "Crimson's buffs."
-	done
-
-Text_SelectPokemonAbilities::
-	text "Turn #MON"
-	line "ABILITIES on?"
-	para "Off: battles play"
-	line "with no ABILITIES."
 	done
 
 UnknownText_0x1c0cc6::
@@ -953,29 +887,6 @@ MailMovedFromBoxText::
 	line "from the MAILBOX."
 	prompt
 
-UnknownText_0x1c0fb3::
-	text "Yes"
-	prompt
-
-UnknownText_0x1c0fb8::
-	text "No"
-	prompt
-
-UnknownText_0x1c0fbc::
-	text_decimal wcf64, 1, 3
-	text " @"
-	text_ram wStringBuffer1
-	text_start
-	line "Animation type @"
-	text_ram wStringBuffer2
-	text_end
-
-	text_end ; unused
-
-UnknownText_0x1c0fdd::
-	text "#MON number?"
-	done
-
 Text_WasSentToBillsPC::
 	text_ram wStringBuffer1
 	text " was"
@@ -985,33 +896,6 @@ Text_WasSentToBillsPC::
 UnknownText_0x1c1006::
 	text "You gotta have"
 	line "#MON to call!"
-	prompt
-
-UnknownText_0x1c1024::
-	text "What?"
-	done
-
-UnknownText_0x1c102b::
-	text "There is a #MON"
-	line "holding MAIL."
-
-	para "Please remove the"
-	line "MAIL."
-	prompt
-
-UnknownText_0x1c1062::
-	text "You don't have a"
-	line "single #MON!"
-	prompt
-
-UnknownText_0x1c1080::
-	text "You can't deposit"
-	line "your last #MON!"
-	prompt
-
-UnknownText_0x1c10a2::
-	text "You can't take any"
-	line "more #MON."
 	prompt
 
 UnknownText_0x1c10c0::
@@ -1437,35 +1321,6 @@ _OakRating19::
 _OakPCText4::
 	text "The link to PROF."
 	line "OAK's PC closed."
-	done
-
-UnknownText_0x1c19cd::
-	text "Triple-theme"
-	line "trainer ranking!"
-
-	para "The SAVE file you"
-	line "just sent might"
-	cont "make the rankings!"
-
-	para ""
-	done
-
-UnknownText_0x1c1a22::
-	text "There is no"
-	line "ranking data."
-
-	para "Link to obtain"
-	line "ranking data."
-
-	para ""
-	done
-
-UnknownText_0x1c1a5b::
-	text " , yeah!"
-	done
-
-UnknownText_0x1c1a65::
-	text "Darn…"
 	done
 
 UnknownText_0x1c1a6c::

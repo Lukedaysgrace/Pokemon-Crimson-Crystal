@@ -112,29 +112,6 @@ Unused_CheckShininess:
 
 POPS
 
-Unreferenced_Function8aa4:
-	push de
-	push bc
-	ld hl, PalPacket_9ce6
-	ld de, wSGBPals
-	ld bc, PALPACKET_LENGTH
-	call CopyBytes
-	pop bc
-	pop de
-	ld a, c
-	ld [wSGBPals + 3], a
-	ld a, b
-	ld [wSGBPals + 4], a
-	ld a, e
-	ld [wSGBPals + 5], a
-	ld a, d
-	ld [wSGBPals + 6], a
-	ld hl, wSGBPals
-	call PushSGBPals
-	ld hl, BlkPacket_9a86
-	call PushSGBPals
-	ret
-
 InitPartyMenuPalettes:
 	ld hl, PalPacket_PartyMenu + 1
 	call CopyFourPalettes
@@ -168,68 +145,6 @@ SGB_ApplyPartyMenuHPPals:
 	call AddNTimes
 	pop de
 	ld [hl], e
-	ret
-
-Unreferenced_Function8b4d:
-	call CheckCGB
-	jr nz, .cgb
-	ldh a, [hSGB]
-	and a
-	ret z
-	ld hl, PalPacket_BetaIntroVenusaur
-	jp PushSGBPals
-
-.cgb
-	ld de, wOBPals1
-	ld a, PREDEFPAL_BETA_INTRO_VENUSAUR
-	call GetPredefPal
-	jp LoadHLPaletteIntoDE
-
-Unreferenced_Function8b67:
-	call CheckCGB
-	jr nz, .cgb
-	ldh a, [hSGB]
-	and a
-	ret z
-	ld hl, PalPacket_Pack
-	jp PushSGBPals
-
-.cgb
-	ld de, wOBPals1
-	ld a, PREDEFPAL_PACK
-	call GetPredefPal
-	jp LoadHLPaletteIntoDE
-
-Unreferenced_Function8b81:
-	call CheckCGB
-	jr nz, .cgb
-	ldh a, [hSGB]
-	and a
-	ret z
-	ld a, c
-	push af
-	ld hl, PalPacket_9ce6
-	ld de, wSGBPals
-	ld bc, PALPACKET_LENGTH
-	call CopyBytes
-	pop af
-	call GetMonPalettePointer
-	ld a, [hli]
-	ld [wSGBPals + 3], a
-	ld a, [hli]
-	ld [wSGBPals + 4], a
-	ld a, [hli]
-	ld [wSGBPals + 5], a
-	ld a, [hl]
-	ld [wSGBPals + 6], a
-	ld hl, wSGBPals
-	jp PushSGBPals
-
-.cgb
-	ld de, wOBPals1
-	ld a, c
-	call GetMonPalettePointer
-	call LoadPalette_White_Col1_Col2_Black
 	ret
 
 LoadTrainerClassPaletteAsNthBGPal:
@@ -266,36 +181,6 @@ got_palette_pointer_8bd7:
 	ld d, h
 	pop hl
 	call LoadPalette_White_Col1_Col2_Black
-	ret
-
-Unreferenced_Function8bec:
-	ldh a, [hCGB]
-	and a
-	jr nz, .cgb
-	ld hl, wPlayerLightScreenCount
-	jp PushSGBPals
-
-.cgb
-	ld a, [wEnemyLightScreenCount] ; col
-	ld c, a
-	ld a, [wEnemyReflectCount] ; row
-	hlcoord 0, 0, wAttrMap
-	ld de, SCREEN_WIDTH
-.loop
-	and a
-	jr z, .done
-	add hl, de
-	dec a
-	jr .loop
-
-.done
-	ld b, $0
-	add hl, bc
-	lb bc, 6, 4
-	ld a, [wEnemySafeguardCount] ; value
-	and $3
-	call FillBoxCGB
-	call CopyTilemapAtOnce
 	ret
 
 ApplyMonOrTrainerPals:
@@ -375,30 +260,6 @@ ApplyHPBarPals:
 	lb bc, 2, 8
 	ld a, e
 	call FillBoxCGB
-	ret
-
-LoadStatsScreenPals:
-	call CheckCGB
-	ret z
-	ld hl, StatsScreenPals
-	ld b, 0
-	dec c
-	add hl, bc
-	add hl, bc
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wBGPals1)
-	ldh [rSVBK], a
-	ld a, [hli]
-	ld [wBGPals1 palette 0], a
-	ld [wBGPals1 palette 2], a
-	ld a, [hl]
-	ld [wBGPals1 palette 0 + 1], a
-	ld [wBGPals1 palette 2 + 1], a
-	pop af
-	ldh [rSVBK], a
-	call ApplyPals
-	ld a, $1
 	ret
 
 LoadMailPalettes:
@@ -764,19 +625,6 @@ LoadPartyMenuMonPals::
 	inc a
 	jr .loop
 
-SetFirstOBJPalette::
-; Copy one palette from PartyMenuOBPals + e into OBJ palette 0.
-	ld hl, PartyMenuOBPals
-	ld d, 0
-	add hl, de
-	ld de, wOBPals1
-	ld bc, 1 palettes
-	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
-	jp ApplyPals
-
 RestoreFirstOBJPalette::
 ; Reload OBJ palette 0 from the map object palettes for the current
 ; time of day. Undoes SetFirstOBJPalette after the Fly animation.
@@ -943,26 +791,6 @@ GetTrainerPalettePointer:
 
 GetMonPalettePointer:
 	jp _GetMonPalettePointer
-
-Unreferenced_Function9779:
-	ret
-	call CheckCGB
-	ret z
-	ld hl, BattleObjectPals
-	ld a, $90
-	ldh [rOBPI], a
-	ld c, 6 palettes
-.loop
-	ld a, [hli]
-	ldh [rOBPD], a
-	dec c
-	jr nz, .loop
-	ld hl, BattleObjectPals
-	ld de, wOBPals1 palette 2
-	ld bc, 2 palettes
-	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
-	ret
 
 BattleObjectPals:
 INCLUDE "gfx/battle_anims/battle_anims.pal"
@@ -1689,39 +1517,6 @@ _ApplyMoveInfoPals:
 	ld a, $1
 	ldh [hCGBPalUpdate], a
 	ret
-
-LoadStatsCategoryPal::
-; Load category a's two icon colors into colors 1-2 of BG palette 0.
-; Used by the stats screen move info view; pal 0 is the HP bar palette,
-; whose colors 1-2 are unused on the green page (no HP bar there).
-; Restore with RestoreStatsHPPal before the palette is needed again.
-	add a
-	add a ; category * 4 bytes (2 colors)
-	ld c, a
-	ld b, 0
-	ld hl, CategoryIconPals
-	add hl, bc
-	ld de, wBGPals1 palette 0 + 2
-	ld bc, 4
-	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
-	jr _ApplyMoveInfoPals
-
-RestoreStatsHPPal::
-; Undo LoadStatsCategoryPal: restore the HP bar colors (colors 1-2 of
-; BG palette 0) from the mon's current HP palette.
-	ld a, [wCurHPPal]
-	ld l, a
-	ld h, 0
-	add hl, hl
-	add hl, hl ; * 4 bytes (2 colors)
-	ld bc, HPBarPals
-	add hl, bc
-	ld de, wBGPals1 palette 0 + 2
-	ld bc, 4
-	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
-	jr _ApplyMoveInfoPals
 
 LoadMoveScreenCategoryTypePals::
 ; Party menu move screen icon palette: build BG palette 2 as

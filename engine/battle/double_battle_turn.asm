@@ -57,11 +57,6 @@ DB_GetHPNonzero::
 	pop bc
 	ret
 
-DB_PlayerSideFarcall:
-; Run the farcall at a:hl with hBattleTurn already set by DB_LoadPair.
-	rst FarCall
-	ret
-
 DB_ForEachPair::
 ; Farcall a:hl once for each pair of facing positions (0/1, then 2/3) that
 ; holds at least one battler, with that pair loaded. Fainted or empty
@@ -3099,11 +3094,6 @@ DB_CheckAllFaints::
 	ld [wDBTmpIndex], a
 	pop af
 	ld [wDBTmpPos], a
-	ret
-
-DB_FaintFromEngine::
-; The singles faint handlers return at once in doubles (Battle Core hooks):
-; the doubles loop resolves faints at safe points between engine calls.
 	ret
 
 DB_HandleFaint:

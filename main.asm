@@ -78,7 +78,6 @@ INCLUDE "engine/events/bug_contest/judging.asm"
 INCLUDE "engine/events/bug_contest/contest_2.asm"
 POPS
 INCLUDE "engine/events/pokerus/apply_pokerus_tick.asm"
-INCLUDE "engine/pokemon/correct_party_errors.asm"
 INCLUDE "engine/math/get_square_root.asm"
 
 
@@ -138,7 +137,6 @@ INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/returntobattle_useball.asm"
 INCLUDE "engine/battle/consume_held_item.asm"
 INCLUDE "data/moves/effects.asm"
-INCLUDE "engine/events/kurt_selectquantity_interpretjoypad.asm"
 
 
 SECTION "bankA", ROMX
@@ -751,7 +749,6 @@ INCLUDE "engine/events/fossil_revive_menu.asm"
 
 SECTION "bank5B", ROMX
 
-INCLUDE "mobile/mobile_5b.asm"
 INCLUDE "engine/link/link_trade.asm"
 INCLUDE "engine/link/link.asm"
 INCLUDE "engine/battle/link_result.asm"
@@ -891,11 +888,6 @@ SECTION "Battle Tower Trainer Data", ROMX
 INCLUDE "data/battle_tower/unknown.asm"
 
 
-SECTION "Mobile News Data", ROMX
-
-INCLUDE "mobile/news/news.asm"
-
-
 SECTION "Crystal Events", ROMX
 
 INCLUDE "engine/events/battle_tower/load_trainer.asm"
@@ -903,10 +895,6 @@ INCLUDE "engine/events/odd_egg.asm"
 
 INCLUDE "data/battle_tower/parties.asm"
 
-
-SECTION "Mobile Stadium 2", ROMX
-
-INCBIN "mobile/stadium/stadium2.bin"
 
 SECTION "16-bit ID stuff", ROMX
 
@@ -1048,9 +1036,6 @@ INCLUDE "engine/gfx/burned_tower_palette.asm"
 
 SECTION "Map Object Palettes", ROMX
 INCLUDE "engine/gfx/map_object_palettes.asm"
-
-SECTION "Item save upgrade", ROMX
-INCLUDE "engine/menus/item_save_upgrade.asm"
 
 SECTION "Forest Rivalry", ROMX
 INCLUDE "engine/events/forest_rivalry.asm"

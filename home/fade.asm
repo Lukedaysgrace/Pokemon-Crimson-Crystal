@@ -107,16 +107,6 @@ RotatePalettesLeft::
 	jr nz, RotatePalettesLeft
 	ret
 
-IncGradGBPalTable_00:: dc 3,3,3,3, 3,3,3,3, 3,3,3,3
-IncGradGBPalTable_01:: dc 3,3,3,2, 3,3,3,2, 3,3,3,2
-IncGradGBPalTable_02:: dc 3,3,2,1, 3,3,2,1, 3,3,2,1
-IncGradGBPalTable_03:: dc 3,2,1,0, 3,2,1,0, 3,2,1,0
-
-IncGradGBPalTable_04:: dc 3,2,1,0, 3,2,1,0, 3,2,1,0
-IncGradGBPalTable_05:: dc 2,1,0,0, 2,1,0,0, 2,1,0,0
-IncGradGBPalTable_06:: dc 1,0,0,0, 1,0,0,0, 1,0,0,0
-
-IncGradGBPalTable_07:: dc 0,0,0,0, 0,0,0,0, 0,0,0,0
 ;                           bgp      obp1     obp2
 IncGradGBPalTable_08:: dc 3,3,3,3, 3,3,3,3, 3,3,3,3
 IncGradGBPalTable_09:: dc 3,3,3,2, 3,3,3,2, 3,3,2,0

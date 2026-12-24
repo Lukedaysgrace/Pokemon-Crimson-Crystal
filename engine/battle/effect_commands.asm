@@ -2962,15 +2962,6 @@ TruncateHL_BC:
 	ld b, l
 	ret
 
-ApplyWeatherDefenseBoost:
-; Raise the defending Pokémon's defense stat in bc by 50%
-; if its type benefits from the current weather.
-; Body in Battle Effect Overflow bank (see WeatherDefenseBoost_Core).
-	push hl
-	callfar WeatherDefenseBoost_Core
-	pop hl
-	ret
-
 INCLUDE "engine/battle/move_effects/beat_up.asm"
 
 BattleCommand_ClearMissDamage:
@@ -4960,77 +4951,6 @@ BattleCommand_RestoreMiss:
 	ld [wPreStatScopeActive], a
 	ret
 
-LowerStat:
-	ld [wLoweredStat], a
-
-	ld hl, wPlayerStatLevels
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .got_target
-	ld hl, wEnemyStatLevels
-
-.got_target
-	ld a, [wLoweredStat]
-	and $f
-	ld c, a
-	ld b, 0
-	add hl, bc
-	ld b, [hl]
-	dec b
-	jr z, .cant_lower_anymore
-
-	ld a, [wLoweredStat]
-	and $f0
-	jr z, .got_num_stages
-	dec b
-	jr nz, .got_num_stages
-	inc b
-
-.got_num_stages
-	ld [hl], b
-	ld a, c
-	cp 5
-	jr nc, .accuracy_evasion
-
-	push hl
-	ld hl, wBattleMonStats + 1
-	ld de, wPlayerStats
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .got_target_2
-	ld hl, wEnemyMonStats + 1
-	ld de, wEnemyStats
-
-.got_target_2
-	call TryLowerStat
-	pop hl
-	jr z, .failed
-
-.accuracy_evasion
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .player
-
-	call CalcEnemyStats
-
-	jr .finish
-
-.player
-	call CalcPlayerStats
-
-.finish
-	xor a
-	ld [wFailedMessage], a
-	ret
-
-.failed
-	inc [hl]
-
-.cant_lower_anymore
-	ld a, 2
-	ld [wFailedMessage], a
-	ret
-
 BattleCommand_TriStatusChance:
 ; tristatuschance
 
@@ -6036,10 +5956,6 @@ BattleCommand_ShellSideArm:
 BattleCommand_RageFistPower:
 ; ragefistpower (body in the Battle Effect Overflow bank)
 	callfar BattleRageFistPower_Core
-	ret
-
-BattleCommand3c:
-; unused
 	ret
 
 BattleCommand_TrapTarget:

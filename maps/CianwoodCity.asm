@@ -220,10 +220,6 @@ CianwoodCityWeatherGramps:
 	closetext
 	end
 
-CianwoodCityUnusedScript:
-; unreferenced
-	jumptextfaceplayer CianwoodCityUnusedText
-
 CianwoodCitySign:
 	jumptext CianwoodCitySignText
 
@@ -421,17 +417,6 @@ CianwoodCityWeatherGrampsAfterText:
 
 	para "Keep an eye on"
 	line "the sky!"
-	done
-
-CianwoodCityUnusedText:
-; unused
-	text "There are several"
-	line "islands between"
-	cont "here and OLIVINE."
-
-	para "A mythical sea"
-	line "creature supposed-"
-	cont "ly lives there."
 	done
 
 EusineEnteiText:

@@ -676,15 +676,6 @@ DB_CopyToBank5:
 ; ---------------------------------------------------------------------------
 ; Small helpers
 
-DB_IsDouble::
-; nz if the current battle is a double battle (wBattleMode must be set).
-	ld a, [wBattleMode]
-	and a
-	ret z
-	ld a, [wDoubleBattle]
-	and a
-	ret
-
 DB_GetBlock::
 ; a = position -> hl = its block in wDBBattlers (WRAMX bank 5).
 	push bc
@@ -787,11 +778,6 @@ DB_IsActive::
 	call DB_ReadVar
 	pop hl
 	and a
-	ret
-
-DB_GetArea:
-; a = position -> a = 0 if it naturally lives in the player area, 1 if enemy
-	and 1
 	ret
 
 DB_UserPosition::

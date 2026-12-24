@@ -213,12 +213,6 @@ SentAllToMomText:
 	text "Sent all to MOM!"
 	prompt
 
-BattleText_0x80a4f:
-	text "<RIVAL>: Huh? I"
-	line "should've chosen"
-	cont "your #MON!"
-	prompt
-
 BattleText_MonFainted:
 	text_ram wBattleMonNick
 	text_start
@@ -228,12 +222,6 @@ BattleText_MonFainted:
 BattleText_UseNextMon:
 	text "Use next #MON?"
 	done
-
-BattleText_0x80a93:
-	text "<RIVAL>: Yes!"
-	line "I guess I chose a"
-	cont "good #MON!"
-	prompt
 
 LostAgainstText:
 	text "Lost against"
@@ -429,11 +417,6 @@ FastAsleepText:
 WokeUpText:
 	text "<USER>"
 	line "woke up!"
-	prompt
-
-FrozenSolidText:
-	text "<USER>"
-	line "is frozen solid!"
 	prompt
 
 FlinchedText:
@@ -1177,11 +1160,6 @@ StartedNightmareText:
 	cont "NIGHTMARE!"
 	prompt
 
-WasDefrostedText:
-	text "<USER>"
-	line "was defrosted!"
-	prompt
-
 PutACurseText:
 	text "<USER>"
 	line "cut its own HP and"
@@ -1326,11 +1304,6 @@ BattleText_LinkErrorBattleCanceled:
 	para "The battle has"
 	line "been canceled…"
 	prompt
-
-BattleText_0x8188e:
-	text "There is no time"
-	line "left today!"
-	done
 
 BrickBreakShatterText:
 	text "The wall"

@@ -1212,22 +1212,6 @@ BillsPC_GetMonTileAddr:
 	ld bc, 4 tiles
 	jp AddNTimes
 
-BillsPC_GetMonIconAddr:
-; hl = species list entry of slot bc.
-	ld hl, wBillsPC_PartyList
-	ld a, b
-	and a
-	jr z, .got_base
-	ld hl, wBillsPC_BoxList
-.got_base
-	ld a, c
-	dec a
-	add a
-	ld c, a
-	ld b, 0
-	add hl, bc
-	ret
-
 BillsPC_GetMonPalAddr:
 ; hl = staged HBlank palette (4 bytes) for slot bc. The list is laid out per
 ; icon row (24 bytes: 2 party + 4 box palettes): row 0 = pokepic/symbols +
