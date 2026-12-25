@@ -6,4 +6,4 @@
 	next "in driving snow."
 	page "It follows the"
 	next "tracks of its pack"
-	next "across frozen lakes.@"
+	next "over frozen lakes.@"

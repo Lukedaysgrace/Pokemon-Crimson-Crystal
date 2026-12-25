@@ -9,7 +9,7 @@ TcgPlateOfLegends:
 	jumptext TcgPlateOfLegendsText
 
 TcgPlateOfLegendsText:
-	text "”Those in search"
+	text "“Those in search"
 	line "of the Legendary"
 	cont "#MON Cards…"
 

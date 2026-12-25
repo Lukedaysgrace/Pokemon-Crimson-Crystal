@@ -5,5 +5,5 @@
 	next "moisture around"
 	next "its claws before"
 	page "striking. It will"
-	next "stand its ground"
-	next "to defend its pack.@"
+	next "hold its ground to"
+	next "defend its pack.@"

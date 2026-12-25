@@ -1141,11 +1141,17 @@ RandomPhoneMon:
 	call GetFarByte
 	inc hl
 	ld c, a
+	; Size of one party entry: level, species, then whatever ReadTrainerPartyPieces
+	; reads for this trainer type.
 	ld a, 3
 	bit TRAINERTYPE_ITEM_F, c
 	jr z, .no_item
 	inc a
 .no_item
+	bit TRAINERTYPE_ABILITY_F, c
+	jr z, .no_ability
+	inc a
+.no_ability
 	bit TRAINERTYPE_MOVES_F, c
 	jr z, .no_moves
 	add a, NUM_MOVES * 2

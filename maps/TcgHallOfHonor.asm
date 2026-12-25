@@ -38,7 +38,7 @@ TcgLegendaryCardsText:
 TcgLegendaryCardsSpeakText:
 	text "The Legendary"
 	line "#MON Cards"
-	cont "speak to you…”You"
+	cont "speak to you…“You"
 	cont "who have inherited"
 	cont "us… Great Card"
 	cont "Master! Our Master"

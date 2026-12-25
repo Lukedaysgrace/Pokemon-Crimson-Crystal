@@ -3170,6 +3170,7 @@ DB_ResolveOutcome:
 	jr z, .wild
 	farcall CheckEnemyTrainerDefeated
 	ret nz
+	call .set_win
 	call DB_StoreLoaded
 	farcall DB_GfxEndScreen
 	farcall WinTrainerBattle
@@ -3181,8 +3182,17 @@ DB_ResolveOutcome:
 	ld a, DB_ENEMY_RIGHT
 	call DB_IsActive
 	ret nz
+	call .set_win
 	ld a, 1
 	ld [wBattleEnded], a
+	ret
+
+.set_win
+; A player battler that faints after the last foe (recoil, Explosion, poison)
+; leaves LOSE here, and the won battle would end in a blackout.
+	ld a, [wBattleResult]
+	and BATTLERESULT_BITMASK
+	ld [wBattleResult], a ; WIN
 	ret
 
 DB_SideHasBattler:

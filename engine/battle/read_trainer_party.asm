@@ -19,14 +19,6 @@ ReadTrainerParty:
 	call ByteFill
 
 	ld a, [wOtherTrainerClass]
-	cp CAL
-	jr nz, .not_cal2
-	ld a, [wOtherTrainerID]
-	cp CAL2
-	jr z, .cal2
-	ld a, [wOtherTrainerClass]
-.not_cal2
-
 	dec a
 	ld c, a
 	ld b, 0
@@ -68,24 +60,13 @@ ReadTrainerParty:
 	ld e, l
 	call ReadTrainerPartyPieces
 
-.done
 	jp ComputeTrainerReward
-
-.cal2
-	ld a, BANK(sMysteryGiftTrainer)
-	call GetSRAMBank
-	ld a, TRAINERTYPE_MOVES
-	ld [wOtherTrainerType], a
-	ld de, sMysteryGiftTrainer
-	call ReadTrainerPartyPieces
-	call CloseSRAM
-	jr .done
 
 SetTrainerBattleLevel:
 ; The battle transition runs before the enemy party is built. Read the first
 ; level directly from the selected trainer record so the transition can make
-; a deterministic strength comparison. Link, Battle Tower, and CAL2 parties
-; are already external/special data, so use the strongest transition for them.
+; a deterministic strength comparison. Link and Battle Tower parties are
+; already external/special data, so use the strongest transition for them.
 	ld a, $ff
 	ld [wCurPartyLevel], a
 
@@ -98,14 +79,6 @@ SetTrainerBattleLevel:
 	ret nz
 
 	ld a, [wOtherTrainerClass]
-	cp CAL
-	jr nz, .regular_trainer
-	ld a, [wOtherTrainerID]
-	cp CAL2
-	ret z
-	ld a, [wOtherTrainerClass]
-
-.regular_trainer
 	dec a
 	ld c, a
 	ld b, 0
@@ -173,14 +146,20 @@ GetTrainerPartyID:
 ; (below 60, 60s, 70s, 80+). Shucks' hostesses add a tier chosen by the
 ; party's average level (see GetHostessTier). Every other trainer uses
 ; wOtherTrainerID. Preserves bc, de, hl.
+; CAL2, the last Mystery Gift partner, fights with the same teams under the
+; partner's name: Mystery Gift sends one byte per species and move, and those
+; are the partner's runtime IDs, which mean nothing in this game.
 	ld a, [wOtherTrainerClass]
 	cp HOSTESS
 	jr z, .hostess
 	cp CAL
 	jr nz, .default
 	ld a, [wOtherTrainerID]
+	cp CAL2
+	jr z, .trainer_house
 	cp CAL3
 	ret nz
+.trainer_house
 	push bc
 	push hl
 	ld b, 0
