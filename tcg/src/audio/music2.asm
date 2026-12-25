@@ -113,6 +113,8 @@ Music2_Init:
 	ldh [rAUDVOL], a
 	ld a, AUDTERM_1_RIGHT | AUDTERM_2_RIGHT | AUDTERM_3_RIGHT | AUDTERM_4_RIGHT | AUDTERM_1_LEFT | AUDTERM_2_LEFT | AUDTERM_3_LEFT | AUDTERM_4_LEFT
 	ldh [rAUDTERM], a
+	ld a, BANK("Audio 3")
+	ld [wCurSfxBank], a
 	ld a, BANK("Audio 1")
 	ld [wCurSongBank], a
 	ld a, $80
@@ -200,7 +202,14 @@ Music2_CheckForNewSound:
 	rla
 	jr c, .no_new_sound
 	ld a, [wCurSfxID]
-	ld hl, SFX_PlaySFX
+	cp FIRST_GR_SFX
+	ld a, BANK("Audio 3")
+	jr c, .got_sfx_bank
+	ld a, BANK("Audio 4")
+.got_sfx_bank
+	ld [wCurSfxBank], a
+	ld a, [wCurSfxID]
+	ld hl, SFX_PlaySFX ; at the same address in both banks, like SFX_UpdateSFX
 	call Bankswitch3dTo3f
 	ld a, [wCurSfxID]
 	or $80
@@ -1968,6 +1977,7 @@ Music2_SFXPriorities:
 	db $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a
 	db $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a
 	db $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a
+	ds NUM_SFX - FIRST_GR_SFX, $0a
 
 INCLUDE "audio/music2_headers.asm"
 

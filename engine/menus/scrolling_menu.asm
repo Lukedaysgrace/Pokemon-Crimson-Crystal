@@ -521,6 +521,9 @@ ScrollingMenu_GetListItemCoordAndFunctionArgs:
 	ret
 
 .word_item
+; Preserve bc: b is the number of rows in ScrollingMenu_UpdateDisplay's loop, which
+; would run on past the menu and the end of wTileMap (into wBattleMon) without it.
+	push bc
 	add hl, de
 	add hl, de
 	add hl, de
@@ -544,6 +547,7 @@ ScrollingMenu_GetListItemCoordAndFunctionArgs:
 	ld a, [wMenuData_ItemsPointerBank]
 	call GetFarByte
 	ld [wMenuSelectionQuantity], a
+	pop bc
 	pop hl
 	pop de
 	ret

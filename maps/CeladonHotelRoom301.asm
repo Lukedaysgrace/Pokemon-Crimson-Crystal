@@ -59,4 +59,4 @@ CeladonHotelRoom301_MapEvents:
 	bg_event  5,  1, BGEVENT_ITEM, CeladonHotelRoom301HiddenPPUp
 
 	db 1 ; object events
-	object_event  8,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfMargo, -1
+	object_event  8,  2, SPRITE_COOLTRAINER_F_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfMargo, -1

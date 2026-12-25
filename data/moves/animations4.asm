@@ -768,12 +768,12 @@ BattleAnim_HeldItemTrigger:
 	anim_jump .alternate
 .not_berry
 	anim_1gfx ANIM_GFX_BUBBLE
-	anim_call BattleAnim_TargetObj_1Row
+	anim_call BattleAnim_TargetObj_1Row_PC4
 	anim_sound 0, 0, SFX_FULL_HEAL
 	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
 	anim_call BattleAnim_Recover_branch_PC4
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
-	anim_call BattleAnim_ShowMon_0
+	anim_call BattleAnim_ShowMon_0_PC4
 	anim_ret
 
 .alternate
