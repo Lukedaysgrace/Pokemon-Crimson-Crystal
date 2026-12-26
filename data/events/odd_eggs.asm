@@ -124,12 +124,8 @@ OddEggs:
 	bigdw 9 ; SDef
 	db "EGG@@@@@@@@"
 
-; _GiveOddEgg indexes this table with a stride of NICKNAMED_MON_STRUCT_LENGTH and
-; copies each entry as a flat block into wOddEgg, so every entry must be exactly
-; that size. If a field is added to the mon struct without a matching byte here,
-; the copy lands short and every field from that point on is read from the wrong
-; offset - including the nickname, which is why the Egg showed up as "GG".
-;
+; _GiveOddEgg copies each entry as a whole, so it must have every field of the
+; mon struct (NICKNAMED_MON_STRUCT_LENGTH bytes).
 
 	db 0 ; Species, will be filled on load
 	db NO_ITEM

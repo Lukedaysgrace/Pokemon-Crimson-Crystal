@@ -46,8 +46,7 @@ MG_Mobile_Layout_WipeAttrMap:
 	hlcoord 0, 0, wAttrMap
 	ld bc, SCREEN_HEIGHT * SCREEN_WIDTH
 	xor a
-	call ByteFill
-	ret
+	jp ByteFill
 
 MG_Mobile_Layout_LoadPals:
 	ld de, wBGPals1
@@ -207,8 +206,7 @@ MG_Mobile_Layout02:
 	ld de, wOBPals1
 	ld bc, 1 palettes
 	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
-	ret
+	jp FarCopyWRAM
 
 .Palette_49732:
 	RGB 31, 31, 31

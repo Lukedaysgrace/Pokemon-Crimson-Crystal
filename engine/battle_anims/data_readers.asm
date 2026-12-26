@@ -132,19 +132,10 @@ BattleAnimOAMUpdate:
 	ret
 
 .SetDynamicTileData:
-; Ported from polishedcrystal (core.asm .SetDynamicTileData).
-; A few framesets ("dynamic" framesets in PC) pick their orientation at
-; runtime from BATTLEANIMSTRUCT_11 (PC's VAR3): bits 0-2 = direction octant,
-; bit 3 = BG priority. Their GFX contain three base orientations ordered
-; E (+$0 tiles), S (+$4), NE (+$8); the other five directions are produced
-; by x/y-flipping one of those. STRUCT_11 is written by RadialInit,
-; RadialMoveIn, DarkPulse and NightSlash. Without this hook Poison Jab /
-; Dark Pulse needles all render as the unflipped E sprite and Bug Buzz's
-; growing waves index the wrong tiles (offsets $fc/$f8 assume the NE +$8
-; base), so the waves never appear.
-; PC's dynamic framesets are a contiguous high range; CC's equivalents are
-; scattered, so match them explicitly. All four are object-referenced and
-; therefore < $100 (see POLISHED_ANIM_PORT_HANDOFF.md).
+; Some framesets pick their direction from BATTLEANIMSTRUCT_11: bits 0-2 =
+; octant, bit 3 = BG priority.
+; Their graphics hold E (+$0), S (+$4) and NE (+$8), flipped for the others.
+; All of these IDs are below $100. From Polished Crystal.
 	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID_HI
 	add hl, bc
 	ld a, [hl]

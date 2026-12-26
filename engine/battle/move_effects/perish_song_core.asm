@@ -1,7 +1,6 @@
 BattlePerishSong_Core::
-; Apply Perish Song to each battler that is not already perishing and is
-; not protected by Soundproof. Mold Breaker ignores the target's
-; Soundproof, but never the user's own ability.
+; Affects every battler without Soundproof. Mold Breaker ignores the target's
+; Soundproof, but not the user's.
 	ld hl, wPlayerSubStatus1
 	ld de, wEnemySubStatus1
 	bit SUBSTATUS_PERISH, [hl]
@@ -60,8 +59,7 @@ BattlePerishSong_Core::
 	ld a, c
 	and a
 	jr z, .failed
-	; Each working pair still gets its own Soundproof checks. Announce
-	; success once, and never report failure for a later immune target.
+	; Doubles: announce success once and don't report later failures.
 	ld a, [wDBSpread]
 	and a
 	jr z, .announce

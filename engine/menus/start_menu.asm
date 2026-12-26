@@ -16,12 +16,8 @@ ENDC
 StartMenu::
 	call ClearWindowData
 
-	; Pause overworld weather for as long as the start menu (or any submenu
-	; reached from it) is open. Weather particles are OAM sprites, so idle
-	; redraws would otherwise scatter them on top of the menu window; the
-	; suppress bit makes DoOverworldWeather and AnimateWeatherOnIdle no-ops.
-	; SafeUpdateSprites below rebuilds OAM without particles, hiding any
-	; that were already on screen. Cleared again on every exit path.
+	; Pause the weather while the start menu is open, as particles would cover it.
+	; Every exit clears this again.
 	ld hl, wVramState
 	set VRAMSTATE_SUPPRESS_WEATHER_F, [hl]
 
@@ -103,9 +99,7 @@ StartMenu::
 	; Back to the overworld: let the weather resume.
 	ld hl, wVramState
 	res VRAMSTATE_SUPPRESS_WEATHER_F, [hl]
-	; Restore the font and sprite sheets in-frame, as a speech textbox's
-	; closetext does. The queued copies took about a second to close the
-	; menu on maps with several bank-0 sprites (Viridian Forest).
+	; Restore the font and sprites quickly.
 	ld hl, wSpriteFlags
 	set SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 	call CloseText
@@ -118,14 +112,12 @@ StartMenu::
 ; Return carry on exit, and no-carry on selection.
 	xor a
 	ldh [hBGMapMode], a
-	; The menu font is ready now. Draw the clock with the menu text so its
-	; digits never show the blue backgrounds from the overworld font.
+	; Draw the clock once the menu font is loaded.
 	call .DrawMenuClock
 	call SetUpMenu
 .loop
 	call GetScrollingMenuJoypad
-	; Only redraw the clock when the minute actually changed, so the box
-	; doesn't blink or drag the framerate / weather down.
+	; Only redraw the clock when the minute changes.
 	ldh a, [hMinutes]
 	ld hl, wStartMenuLastClockMin
 	cp [hl]
@@ -326,8 +318,7 @@ endr
 	ld a, STARTMENUITEM_OPTION
 	call .AppendMenuList
 IF DEF(DEBUG_BATTLE)
-	; DEBUG takes EXIT's place (B still closes the menu): a ninth item would
-	; run the menu box past the bottom of the screen
+	; DEBUG replaces EXIT, as nine items wouldn't fit.
 	ld a, STARTMENUITEM_DEBUG
 	call .AppendMenuList
 ELSE
@@ -356,15 +347,14 @@ ENDC
 	ret
 
 .DrawMenuClock:
-; Small clock in the bottom-left corner (replaces the old MENU ACCOUNT box).
+; Small clock in the bottom left corner.
 	call .IsMenuClockOn
 	ret z
 	call UpdateTime
 	ldh a, [hMinutes]
 	ld [wStartMenuLastClockMin], a
 	hlcoord 0, 15
-	ld b, 1
-	ld c, 8
+	lb bc, 1, 8
 	call Textbox
 	ldh a, [hHours]
 	ld b, a
@@ -517,7 +507,7 @@ StartMenu_Pokegear:
 
 StartMenu_Pack:
 	call FadeToMenu
-	farcall Pack
+	call Pack
 	ld a, [wPackUsedItem]
 	and a
 	jr nz, .used_item

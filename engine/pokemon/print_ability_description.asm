@@ -1,12 +1,6 @@
 PrintAbilityDescriptionStats::
-; Print the description for ability b at de (two consecutive rows).
-;
-; Coords are passed in de because the farcall macro clobbers a and hl.
-;
-; AbilityDescriptions entries use the text/next/done macros, so they
-; start with TX_START and have no "@" terminator; PlaceString can't
-; render them directly. This walks the string by hand instead.
-; Lives in the same bank as AbilityDescriptions; reached via farcall.
+; Print ability b's description at de, on two rows.
+; They have no "@" terminator, so PlaceString can't print them.
 	ld l, b
 	ld h, 0
 	add hl, hl

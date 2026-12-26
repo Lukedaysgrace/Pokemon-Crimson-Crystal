@@ -4,19 +4,9 @@ INCLUDE "constants.asm"
 ; PokemonPicPointers and UnownPicPointers are assumed to start at the same
 ; address, but in different banks. This is enforced in pokecrystal.link.
 
-; The "Pics N" sections below are NOT pinned to banks in pokecrystal.link.
-; Every pic is referenced by dba (bank + address), so rgblink is free to pack
-; them into whatever banks have room.
-;
-; TO ADD A NEW SPRITE: start a NEW section at the end of this file, following
-; the "Pics 70"/"Pics 71" pattern of one section per Pokemon. Do not append to
-; an existing section, and never list it in pokecrystal.link. The two errors
-; you get for breaking those rules are:
-;
-;   "Section 'Pics N' grew too big (max size = 0x4000 ...)"  -- rgbasm; one
-;       section exceeded 16 KB. Split it into two sections.
-;   "Sections would extend past the end of ROMX"             -- rgblink; the
-;       linkerscript pinned too much into one bank. Unpin it and let it float.
+; Pics can be in any bank, so don't pin these sections in pokecrystal.link.
+; To add a new sprite, start a new section at the end of this file. A section
+; can hold at most 16 KB.
 
 SECTION "Pic Pointers", ROMX
 
@@ -834,9 +824,7 @@ DuskullFrontpic: INCBIN "gfx/pokemon/duskull/front.animated.2bpp.lz"
 DuskullBackpic:  INCBIN "gfx/pokemon/duskull/back.2bpp.lz"
 DusclopsFrontpic: INCBIN "gfx/pokemon/dusclops/front.animated.2bpp.lz"
 DusclopsBackpic:  INCBIN "gfx/pokemon/dusclops/back.2bpp.lz"
-; "Pics 25" was within 30 bytes of filling its bank, so its tail lives here.
-; Pics are reached by dba in data/pokemon/pic_pointers.asm and no "Pics"
-; section is pinned in pokecrystal.link, so this floats into any free bank.
+; "Pics 25" is full, so the rest is here.
 SECTION "Pics 25b", ROMX
 
 DusknoirFrontpic: INCBIN "gfx/pokemon/dusknoir/front.animated.2bpp.lz"

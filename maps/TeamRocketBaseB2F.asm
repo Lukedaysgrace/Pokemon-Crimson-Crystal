@@ -570,8 +570,7 @@ MovementData_0x6d283:
 	step_end
 .End:
 
-; Dragonite mirrors the same simple movement stream beside Lance. The native
-; follower slot remains available for the player walking behind Lance.
+; Dragonite moves beside Lance, as the player is already following him.
 RocketBasePairRight:
 	ld hl, MovementData_0x6d250
 	ld bc, MovementData_0x6d250.End - MovementData_0x6d250 - 1

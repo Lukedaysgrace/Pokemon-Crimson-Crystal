@@ -146,10 +146,8 @@ UpdateBGMap::
 	and a
 	ret z
 
-; Write the bank this mode needs, and leave rVBK as the interrupted code had
-; it: double battles load right-hand pics with VRAM bank 1 selected across
-; several frames, and tiles must never land in the attribute map (or
-; attributes be cut off from a pending bank-1 tile request).
+; Select the right VRAM bank and restore it afterwards, as doubles load pics
+; with bank 1 selected.
 	ldh a, [rVBK]
 	push af
 	call .go

@@ -254,8 +254,7 @@ Route36Officer_ContestHasConcluded:
 	closetext
 	end
 
-; The held stone is whichever one the cycle is currently up to. The index
-; only advances once the player actually takes it.
+; The index only advances once the player takes the stone.
 .Stone:
 	readmem wBugContestStonePrizeIndex
 	ifequal 1, .WaterStone

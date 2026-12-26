@@ -164,8 +164,7 @@ anim_beatup: MACRO
 ENDM
 
 	enum anim_clearopponenthud_command ; $e7
-; clear the opposing battler's HUD for the duration of the animation
-; (ported from polishedcrystal; formerly unused anim_0xe7)
+; clear the opposing battler's HUD during the animation
 anim_clearopponenthud: MACRO
 	db anim_clearopponenthud_command
 ENDM
@@ -190,9 +189,8 @@ ENDM
 ; anim_obj emits this automatically for object ids >= $100
 
 	enum anim_setobjpal_command ; $ec
-; overwrite an object palette slot (or the user's/target's mon palettes via
-; PAL_BATTLE_BG_USER/TARGET) with a custom palette; PAL_BTLCUSTOM_DEFAULT
-; restores defaults (ported from polishedcrystal; formerly unused anim_0xec)
+; Replace an object palette, or a mon's palette with
+; PAL_BATTLE_BG_USER/TARGET. PAL_BTLCUSTOM_DEFAULT restores it.
 anim_setobjpal: MACRO
 	db anim_setobjpal_command
 	db \1 ; palette slot
@@ -200,8 +198,7 @@ anim_setobjpal: MACRO
 ENDM
 
 	enum anim_setbgpal_command ; $ed
-; same as anim_setobjpal but for bg palette slots
-; (ported from polishedcrystal; formerly unused anim_0xed)
+; same as anim_setobjpal, but for BG palettes
 anim_setbgpal: MACRO
 	db anim_setbgpal_command
 	db \1 ; palette slot
@@ -258,10 +255,7 @@ anim_0xf5: MACRO
 	db anim_0xf5_command
 ENDM
 
-; Loads a medium-purple palette into the gray battle-anim object slot for the
-; duration of the current animation. Used to tint poison-type moves purple.
-; The gray slot is restored to its default at the start of every animation
-; (see RestoreAnimObjGrayPal), so this only affects the move that calls it.
+; Tint poison-type moves purple for the current animation.
 anim_purplepal: MACRO
 	db anim_0xf5_command
 ENDM

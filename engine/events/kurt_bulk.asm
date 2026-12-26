@@ -1,5 +1,5 @@
-; Bulk Apricorn handoff and lossless collection, including multiple stacks.
-; The existing color events identify the owed Ball type. No save offsets move.
+; Give Kurt all Apricorns of a color and collect the Balls. Each color's event
+; tells which Ball is owed.
 DEF KURT_BULK_MARKER EQU $a7
 	assert MAX_ITEMS * 99 < $10000
 
@@ -12,8 +12,7 @@ Kurt_CountAllApricorns::
 	ret
 
 Kurt_TakeAllApricorns::
-; Stable in-place compaction removes every matching stack, keeping all other
-; items in order. Store the complete quantity before returning the color.
+; Remove every matching stack, keeping the order of the other items.
 	xor a
 	ld [wKurtApricornQuantity], a
 	ld [wKurtApricornQuantityHi], a
@@ -75,7 +74,7 @@ Kurt_TakeAllApricorns::
 	ret
 
 Kurt_GetBatchQuantity::
-; bc = pending count; old saves retain their ordinary one-byte quantity.
+; bc = count. Old saves only have one byte.
 	ld a, [wKurtApricornQuantity]
 	ld c, a
 	ld b, 0
@@ -84,13 +83,13 @@ Kurt_GetBatchQuantity::
 	ret nz
 	ld a, [wKurtApricornQuantityHi]
 	cp HIGH(MAX_ITEMS * 99) + 1
-	ret nc ; ignore invalid legacy padding instead of inventing a huge batch
+	ret nc ; invalid count in an old save
 	ld b, a
 	ret
 
 Kurt_CollectCraftedBalls::
-; wScriptVar = Ball item. Return FALSE if nothing fits, TRUE when the batch
-; is exhausted, or 2 after partial collection. Uncollected Balls stay owed.
+; wScriptVar = Ball item. Returns 0 if nothing fits, 1 if all were collected,
+; 2 if some are left.
 	ld a, [wScriptVar]
 	ld [wCurItem], a
 	call Kurt_GetBatchQuantity
@@ -186,9 +185,8 @@ Kurt_BallPocketSpace:
 	dec e
 	jr .loop
 
-; Dialogue helpers. Counts are stored big-endian for text_decimal:
-; wStringBuffer5 = batch size / Balls handed over,
-; wStringBuffer5 + 2 = Balls Kurt is still holding. wScriptVar is preserved.
+; Set wStringBuffer5 to the batch size or Balls handed over, and + 2 to the
+; Balls left. Preserves wScriptVar.
 
 Kurt_LoadBatchCountText::
 	call Kurt_GetBatchQuantity

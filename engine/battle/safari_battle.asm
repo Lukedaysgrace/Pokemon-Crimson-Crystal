@@ -1,6 +1,4 @@
-; SAFARI ZONE battles, rebuilt to play like Red/Blue's: the player never
-; sends out a #MON. Each turn they throw a SAFARI BALL, BAIT or a ROCK
-; (or RUN), then the wild #MON eats or fumes, and may run off.
+; Safari Zone battles, as in Red/Blue: throw a ball, bait or a rock each turn.
 
 SafariBattleTurn::
 .loop
@@ -28,9 +26,8 @@ SafariBattleTurn::
 .balls_left
 	call HandleSafariAngerEatingStatus
 
-; Will it run? As in Red/Blue this hinges on the low byte of its Speed:
-; anything over 127 always runs; otherwise it runs if a random number is
-; below Speed * 2 (quartered while eating, doubled while angry).
+; As in Red/Blue: over 127 Speed always runs. Otherwise the chance is Speed *
+; 2, quartered while eating or doubled while angry.
 	ld a, [wEnemyMonSpeed + 1]
 	add a
 	ld b, a
@@ -57,10 +54,8 @@ SafariBattleTurn::
 	ret
 
 SafariThrowBaitOrRock::
-; BAIT halves the catch rate, but a #MON that is eating is less likely
-; to run; it also calms an angry one down. A ROCK doubles the catch
-; rate, but an angry #MON is more likely to run; it also stops one
-; from eating. Either lasts 1-5 turns, stacking with earlier throws.
+; Bait halves the catch rate, but makes it less likely to run. A rock does the
+; opposite. Each cancels the other and lasts 1-5 turns.
 	call Call_LoadTempTileMapToTileMap
 	ld a, [wBattleMenuCursorBuffer]
 	cp $3 ; THROW ROCK
@@ -114,13 +109,11 @@ SafariThrowBaitOrRock::
 	ld [wBattleAnimParam], a
 	predef PlayBattleAnim
 	ld c, 70
-	call DelayFrames
-	ret
+	jp DelayFrames
 
 HandleSafariAngerEatingStatus:
-; Red/Blue's end-of-turn message: a #MON busy eating stays put; an angry
-; one calms down a turn at a time, and its catch rate goes back to
-; normal once it has.
+; Count down eating or anger. The catch rate returns to normal once it calms
+; down.
 	ld hl, wSafariMonEating
 	ld a, [hl]
 	and a
@@ -152,10 +145,8 @@ HandleSafariAngerEatingStatus:
 	jp StdBattleTextbox
 
 SafariBallCatchCalc_Gen1::
-; Red/Blue's capture check for a SAFARI BALL, which those games treat
-; exactly like an ULTRA BALL. Uses wEnemyMonCatchRate as BAIT and ROCKs
-; left it. Returns carry if the #MON is caught; otherwise [wBuffer1] is
-; how many times the ball wobbles (0-3) before it breaks free.
+; Red/Blue's capture check, treating a Safari Ball as an Ultra Ball.
+; Carry if caught, otherwise [wBuffer1] = wobbles (0-3).
 
 ; Rand1: a random number in [0, 150]
 .rand1

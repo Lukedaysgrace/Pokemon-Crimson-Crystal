@@ -100,10 +100,8 @@ CheckCanLearnMoveTutorMove:
 	ret
 
 .CheckCompatibility:
-; Returns compatibility in c, the same way CanLearnTMHMMove does.
-; EXTREMESPEED is not a TM or HM, so it has no learnset flag to check against:
-; the Dragon Shrine elder only offers it for the Dratini line ("Shall I teach
-; it EXTREMESPEED?"), so only Dratini, Dragonair and Dragonite can learn it.
+; Returns compatibility in c, like CanLearnTMHMMove.
+; ExtremeSpeed isn't a TM, so only allow the Dratini line.
 	ld a, [wPutativeTMHMMove]
 	call GetMoveIndexFromID ; out: hl = 16-bit move index
 	ld a, l

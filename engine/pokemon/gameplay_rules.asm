@@ -1,5 +1,4 @@
-; Base-data loading and type lookups. Typing, base stats and abilities come
-; straight from data/pokemon/base_stats; there are no per-save rule variants.
+; Base data and type lookups.
 
 _GetBaseData::
 	push bc
@@ -42,8 +41,8 @@ _GetBaseData::
 	jr .done
 
 .loaded
-; Base held-item slots contain low index bytes. Padding bits 0/1 hold their
-; high bits, allowing expanded items without changing the 32-byte record.
+; Expanded items: bits 0 and 1 of the padding hold the high bits of both held
+; items.
 	call ResolveBaseHeldItemIDs
 ; Replace Pokedex number with the runtime species ID.
 	ld a, [wCurSpecies]
@@ -89,8 +88,8 @@ SetEnemyTypesBySpecies::
 	ld [wEnemyMonType2], a
 	ret
 
-; in: bc = true 16-bit Pokemon index
-; out: l = type 1, h = type 2 (0, 0 if the index has no base data)
+; in: bc = species index
+; out: l = type 1, h = type 2 (0, 0 if it has no base data)
 ; Preserves bc and de.
 GetBaseTypesByIndex::
 	push de

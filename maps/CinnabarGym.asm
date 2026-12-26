@@ -303,8 +303,8 @@ CinnabarGym_MapEvents:
 
 	db 0 ; bg events
 
-; The gym is a round bowl of rock rings around a lava lake (tools/volcano_gym/build.py).
-; One trainer waits in a nook beside each ring; Blaine stands on the dais.
+; Rings around a lava lake (tools/volcano_gym/build.py), with a trainer beside
+; each. Blaine is in the middle.
 	db 6 ; object events
 	object_event 13, 11, SPRITE_BLAINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CinnabarGymBlaineScript, -1
 	object_event 11, 22, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarGymGuyScript, EVENT_CINNABAR_GYM_GYM_GUY

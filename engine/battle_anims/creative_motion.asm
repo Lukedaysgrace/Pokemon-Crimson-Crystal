@@ -1,10 +1,6 @@
-; Shared by the Grav Apple and the Heat Crash comet.
-; Param bits 0-6: hover height above the impact point (at most 88px).
-; Param bit 7: streak straight in without the hover, and burst (vanish) on
-; impact instead of resting on the target.
-; The object eases in from 32px above its hover point, holds, lifts 4px as a
-; wind-up, then accelerates (1px/frame^2, capped at 10px/frame) into the
-; target. A resting object rebounds 4px, settles and vanishes 12 frames after impact.
+; Grav Apple and Heat Crash: hover above the target, then drop onto it.
+; Param bits 0-6: hover height (at most 88px). Bit 7: drop at once and vanish
+; on impact.
 BattleAnimFunction_HeavyDrop:
 	call BattleAnim_AnonJumptable
 .anon_dw
@@ -173,8 +169,8 @@ BattleAnimFunction_SwarmOrbit:
 	ld [hl], a
 	ret
 
-; Fiery Dance / Heat Crash: a flame circles the user's feet on a flat ellipse
-; (20px wide, 6px tall) while climbing 24px, then disappears after 48 frames.
+; Fiery Dance and Heat Crash: a flame circles the user's feet while rising
+; 24px.
 ; Param = starting angle.
 BattleAnimFunction_FlameTwirl:
 	ld hl, BATTLEANIMSTRUCT_0F
@@ -209,8 +205,8 @@ BattleAnimFunction_FlameTwirl:
 	ld [hl], a
 	ret
 
-; Apple Acid: a bubble rises 1px per frame with a gentle 3px sway.
-; Param = starting sway phase. Its frameset grows it, then pops it.
+; Apple Acid: a bubble rises with a gentle sway.
+; Param = starting phase.
 BattleAnimFunction_BubbleRise:
 	ld hl, BATTLEANIMSTRUCT_PARAM
 	add hl, bc
@@ -228,11 +224,8 @@ BattleAnimFunction_BubbleRise:
 	ret
 
 BattleAnimFunction_GhostRise:
-; Poltergeist's ghost. Rises 36px out of its portal at 1px/frame while shaking
-; side to side, bobs while
-; it hovers, then dips into the portal as it fades out. Its frameset reveals
-; the tile rows in step with the rise; the portal (created first, so drawn on
-; top) hides the cut edge of the lowest visible row.
+; Poltergeist's ghost rises 36px from its portal, bobs, then sinks back. The
+; frameset hides the rows still inside.
 	ld hl, BATTLEANIMSTRUCT_0F
 	add hl, bc
 	ld a, [hl]
@@ -245,7 +238,7 @@ BattleAnimFunction_GhostRise:
 	ret nc
 	sub 36 + 84
 	srl a
-	sub 36 ; sink 8px at 0.5px/frame while the frameset flickers it out
+	sub 36 ; sink 8px while flickering out
 	jr .set
 .rise
 	; shake side to side (3px either way, flipping every 2 frames) as it rises
@@ -276,11 +269,8 @@ BattleAnimFunction_GhostRise:
 	ret
 
 BattleAnimFunction_JawLockBite:
-; Jaw Lock's jaws. Param: bit 7 = this jaw sits on the negative side (top or
-; left), bit 6 = it moves horizontally, bits 0-5 = how far open it starts.
-; Every jaw snaps shut on frame 8, opens again on its own side (it never
-; passes through to the far side like Bite's jaws), snaps shut a second time
-; on frame 28 and then stays clamped together until the script clears it.
+; Jaw Lock's jaws snap shut on frames 8 and 28, then stay closed.
+; Param: bit 7 = top or left jaw, bit 6 = horizontal, bits 0-5 = opening.
 	ld hl, BATTLEANIMSTRUCT_10
 	add hl, bc
 	ld a, [hl]
@@ -355,8 +345,7 @@ BattleAnimFunction_JawLockBite:
 	ret
 
 BattleAnimFunction_BlockX:
-; Block's X sign, timed like Gen 3's: it drops onto the target at 10px a
-; frame, bounces twice, rests, then blinks out over six 9-frame steps.
+; Block's X drops onto the target, bounces twice, then blinks out.
 	call BattleAnim_AnonJumptable
 .anon_dw
 	dw .init

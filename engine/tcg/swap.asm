@@ -1,34 +1,24 @@
-; The door between Crimson Crystal and the card game in tcg/.
-;
-; Two separate programs share the machine, one at a time. TCG was written to own
-; all of C000-DFFF, most of HRAM and the interrupts, so to run it Crimson puts
-; its own things aside, hands over, and picks up exactly where it was:
-;
-;   C000-CFFF (stack, audio, sprites, tilemap...)  -> WRAMX bank 3
-;   HRAM and the display and interrupt registers   -> wTCGSwap*, WRAMX bank 4
-;   D000-DFFF                                         TCG gets WRAMX bank 6
-;   VRAM, OAM, palettes                               drawn again afterwards
-;
-; Banks 3 (Battle Tower RAM) and 6 (Scratch RAM) hold nothing across a map
-; script outside the Battle Tower: bank 6 is a buffer for single operations.
-;
-; Interrupts keep going through Crimson's vectors. The HRAM bytes set up in
-; .SetUpHRAM send them to TCG's own handlers; see tcg/src/hram.asm.
-; docs/tcg-port.md has the whole picture.
+; Switches between Crimson Crystal and the card game in tcg/.
+; TCG expects all of WRAM, most of HRAM and the interrupts for itself, so save
+; ours first and restore them afterwards:
+; C000-CFFF (stack, audio, sprites, tilemap...)  -> WRAMX bank 3
+; HRAM and the display and interrupt registers   -> wTCGSwap*, WRAMX bank 4
+; D000-DFFF                                         TCG gets WRAMX bank 6
+; VRAM, OAM, palettes                               drawn again afterwards
+; Banks 3 and 6 hold nothing between scripts, except in the Battle Tower.
+; See docs/tcg-port.md.
 
 TCG_STACK_TOP EQU $e000
 
 TCG_PARAMETERS_SIZE EQU TCG_wTCGParametersEnd - TCG_wTCGParameters
 
 RunTCG:
-; Run the card game in mode c (TCG_MODE_*) with opponent b, and up to
-; TCG_MAX_REWARDS bytes at de, ended with -1, for the modes that want some.
-; The screen has to be faded out already. Returns TCG's answer in a.
+; c = TCG_MODE_*, b = opponent, de = up to TCG_MAX_REWARDS bytes ended with
+; -1. The screen must already be faded out. Returns the result in a.
 	ldh a, [rSVBK]
 	push af
 
-; Parameters: put them together on the stack, since they come from different
-; banks, and leave them where they can still be found after the swap.
+; Build the parameters on the stack, as they come from different banks.
 	add sp, -TCG_PARAMETERS_SIZE
 	ld hl, sp+0
 	call BuildTCGParameters
@@ -69,9 +59,7 @@ RunTCG:
 	xor a
 	ldh [rIE], a
 	ldh [rTAC], a
-; Crimson leaves the HBlank interrupt selected here for its own LCD code. TCG
-; only ever adds the LY=LYC one to what it finds, and its screen shaking lets
-; interrupts nest: with HBlank there as well, they never stop nesting.
+; TCG's interrupts would never stop nesting with HBlank enabled.
 	ldh [rSTAT], a
 	ldh [rLYC], a
 
@@ -178,7 +166,7 @@ RunTCG:
 	ld a, [wTCGSwapSP + 1]
 	ld h, a
 	ld sp, hl
-	; hROMBank is in there: it was this bank then and is this bank now
+	; (includes hROMBank, which is this bank)
 	ld hl, wTCGSwapHRAM
 	ld de, HRAM_Begin
 	ld bc, HRAM_End - HRAM_Begin
@@ -256,8 +244,8 @@ ClearVRAMForSwap:
 	jp ByteFill
 
 BuildTCGParameters:
-; Write TCG_PARAMETERS_SIZE bytes to hl for mode c, opponent b and rewards de, in
-; the order of wTCGParameters in tcg/src/wram.asm.
+; Write the parameters to hl in the order of wTCGParameters. c = mode, b =
+; opponent, de = rewards.
 	push de
 	ld a, c
 	ld [hli], a ; wTCGMode

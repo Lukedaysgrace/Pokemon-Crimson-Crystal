@@ -1,11 +1,7 @@
 ; Pic animation arrangement.
 
-; Double battles: DB_GfxSendOut sets this bit of wDBScreenActive (whose other
-; readers only test it for nonzero) while a foe's send-out animation plays from
-; GetAnimatedFrontpicBank1's layout - the static pic unpadded (dim x dim tiles)
-; and its frames straight after it in VRAM bank 1 $00-$7f, $7f included.
-; Singles pad the static pic to 7x7 and skip $7f, which left no room for the
-; frames of Bellossom and other 5x5/6x6 pics with long animations.
+; Doubles: set while a foe's animation uses GetAnimatedFrontpicBank1's layout
+; (unpadded pic, then its frames).
 DEF DB_SCREEN_UNPADDED_ANIM_F EQU 1
 DEF DB_ANIM_BLANK_TILE EQU $a9 ; DB_TILE_BLANK1, a blank tile in VRAM bank 1
 
@@ -241,9 +237,7 @@ PokeAnim_DeinitFrames:
 	ldh [rSVBK], a
 	call PokeAnim_PlaceGraphic
 	farcall HDMATransferTileMapToWRAMBank3
-	; Double battles play a foe's animation from a static copy and its frames
-	; in VRAM bank 1; bank 0's $00-$30 is another Pokemon's pic. Stay on the
-	; copy - DB_GfxSendOut puts the pic's own slot back afterwards.
+	; Doubles: bank 0 holds another mon's pic, so stay on bank 1's copy.
 	ld a, [wDBScreenActive]
 	and a
 	jr nz, .keep_bank
@@ -846,9 +840,7 @@ PokeAnim_PlaceGraphic:
 	ret
 
 PokeAnim_PlaceUnpaddedGraphic:
-; Double battles (DB_SCREEN_UNPADDED_ANIM_F): a 5x5 or 6x6 pic's own tiles in
-; their cells of the 7x7 box, column by column from the start tile, and bank
-; 1's blank tile in the padding cells around them.
+; Doubles: place a 5x5 or 6x6 pic in the 7x7 box, with blank tiles around it.
 	ld hl, wPokeAnimCoord
 	ld a, [hli]
 	ld h, [hl]
@@ -988,9 +980,7 @@ GetMonAnimPointer:
 	pop de
 	add hl, de
 
-; c holds the bank of the pointer table itself, which is only used to read the
-; entry. The script's own bank is the first byte of the entry, so the scripts
-; can live in any bank.
+; c = bank of the pointer table. Each entry starts with its script's bank.
 	ld a, c
 	call GetFarByte
 	ld [wPokeAnimPointerBank], a
@@ -1126,9 +1116,8 @@ GetMonBitmaskPointer:
 	ret
 
 PokeAnim_GetSpeciesFormIndex:
-; a = species ID -> hl = its row in the animation tables. A gender appearance
-; form (see hMonPicFemaleForm) keeps its species ID but uses its own row.
-; Preserves bc and de.
+; a = species. Returns hl = its row in the animation tables. Gender forms have
+; their own. Preserves bc and de.
 	call GetPokemonIndexFromID
 	ld a, l
 	cp LOW(BUTTERFREE)

@@ -518,7 +518,7 @@ JOHTO_POKEMON EQU const_value
 	const HIPPOPOTAS        ; 501
 	const HIPPOWDON         ; 502
 	const ZANGOOSE_SCARRED  ; 503; one-time Viridian Forest form, shares Zangoose's Dex entry
-	const SPHEAL            ; restored after the internal forms; regional Dex order is separate
+	const SPHEAL            ; regional Dex order is separate
 	const SEALEO            ;
 	const WALREIN           ;
 	const BELDUM            ;
@@ -527,10 +527,8 @@ JOHTO_POKEMON EQU const_value
 NUM_POKEMON EQU const_value + -1
 NUM_POKEDEX_ENTRIES EQU NUM_POKEMON - 2 ; Excludes the two internal forms
 
-; Gender appearance forms are not species. A female BUTTERFREE keeps the
-; BUTTERFREE index everywhere (party, PC, Dex, saves, evolution, breeding);
-; only the picture, animation and palette lookups swap to this extra slot,
-; appended just past the last species in each graphics table.
+; Gender forms aren't species. Only pics, animations and palettes use this
+; extra slot, after the last species.
 BUTTERFREE_FEMALE_FORM EQU NUM_POKEMON + 1
 
 EGG EQU -3

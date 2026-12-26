@@ -72,8 +72,7 @@ CheckOwnMonAnywhere:
 	ret c ; found!
 
 .party
-	; A zero-member party can occur in corrupted or externally edited saves.
-	; The PC still has to be searched in that case.
+	; Even with an empty party, search the PC.
 	ld a, [wPartyCount]
 	and a
 	jr z, .current_box
@@ -112,8 +111,7 @@ CheckOwnMonAnywhere:
 	farcall GetStorageBoxSpecies ; hl = species index (0 if empty), a = flags
 	pop bc
 	pop de
-	; An Egg doesn't count as its species: the original game's box species
-	; list held EGG for them (Bad Eggs are reported as Eggs too).
+	; Eggs don't count.
 	bit SAVEMON_IS_EGG_F, a
 	jr nz, .loopboxmon
 	ld a, l

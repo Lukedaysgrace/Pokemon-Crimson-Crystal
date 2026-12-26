@@ -1,4 +1,3 @@
-; Moved out of the full Battle Core bank.
 
 ReadAndPrintLinkBattleRecord::
 	call ClearTileMap

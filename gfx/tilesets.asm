@@ -19,8 +19,7 @@ Tileset0GFX:
 TilesetJohtoGFX:
 INCBIN "gfx/tilesets/johto.2bpp.lz"
 
-; Johto's metatiles and collision are expanded to 255 blocks and live in their
-; own section ("Tileset Data 9") so they don't overflow this bank.
+; Johto's metatiles and collision are in "Tileset Data 9".
 
 TilesetIcePathGFX:
 INCBIN "gfx/tilesets/ice_path.2bpp.lz"
@@ -216,9 +215,7 @@ INCBIN "data/tilesets/johto_modern_metatiles.bin"
 TilesetJohtoModernColl:
 INCLUDE "data/tilesets/johto_modern_collision.asm"
 
-; Traditional House lives in its own floating section so "Tileset Data 5"
-; (pinned to bank $2d) has room for johto_modern growth, e.g. the SHUCKS
-; facade in Goldenrod. Each tileset pointer is a dba, so any bank works.
+; In its own section, as "Tileset Data 5" is full.
 SECTION "Tileset Data 20", ROMX
 
 TilesetTraditionalHouseGFX:
@@ -288,9 +285,8 @@ TilesetBetaWordRoomColl:
 INCLUDE "data/tilesets/beta_word_room_collision.asm"
 
 
-; The Aerodactyl, Ho-Oh, Kabuto and Omanyte word rooms add blocks $40-$41 (the
-; crumbling fossil walls), so they need their own collision tables instead of
-; sharing the beta one, which only covers blocks $00-$3f.
+; These word rooms add blocks $40-$41 (the fossil walls), so they need their
+; own collision.
 SECTION "Tileset Data 16", ROMX
 
 TilesetAerodactylWordRoomColl:
@@ -336,8 +332,7 @@ SECTION "Tileset Data 8", ROMX
 
 TilesetHoOhWordRoomMeta:
 INCBIN "data/tilesets/ho_oh_word_room_metatiles.bin"
-; $41: opened version of block $40. The left wall cell uses bank 0 tiles
-; $58 and $59 after its fossil has been exposed.
+; $41: block $40, opened
 	db $06, $06, $06, $06
 	db $58, $59, $21, $21
 	db $02, $03, $02, $03
@@ -345,8 +340,7 @@ INCBIN "data/tilesets/ho_oh_word_room_metatiles.bin"
 
 TilesetKabutoWordRoomMeta:
 INCBIN "data/tilesets/kabuto_word_room_metatiles.bin"
-; $41: opened version of block $40. The left wall cell uses bank 0 tiles
-; $58 and $59 after its fossil has been exposed.
+; $41: block $40, opened
 	db $06, $06, $06, $06
 	db $58, $59, $42, $42
 	db $02, $03, $02, $03
@@ -354,8 +348,7 @@ INCBIN "data/tilesets/kabuto_word_room_metatiles.bin"
 
 TilesetOmanyteWordRoomMeta:
 INCBIN "data/tilesets/omanyte_word_room_metatiles.bin"
-; $41: opened version of block $40. The left wall cell uses bank 0 tiles
-; $58 and $59 after its fossil has been exposed.
+; $41: block $40, opened
 	db $06, $06, $06, $06
 	db $58, $59, $45, $45
 	db $02, $03, $02, $03
@@ -363,8 +356,7 @@ INCBIN "data/tilesets/omanyte_word_room_metatiles.bin"
 
 TilesetAerodactylWordRoomMeta:
 INCBIN "data/tilesets/aerodactyl_word_room_metatiles.bin"
-; $41: opened version of block $40. The left wall cell uses bank 0 tiles
-; $58 and $59 after its fossil has been exposed.
+; $41: block $40, opened
 	db $06, $06, $06, $06
 	db $58, $59, $31, $22
 	db $02, $03, $02, $03
@@ -373,8 +365,7 @@ INCBIN "data/tilesets/aerodactyl_word_room_metatiles.bin"
 
 SECTION "Tileset Data 9", ROMX
 
-; Johto tileset expanded to 255 blocks. Kept in its own bank so the larger
-; metatile and collision data has room to grow.
+; Johto has 255 blocks, so it has its own bank.
 Tileset0Meta:
 TilesetJohtoMeta:
 INCBIN "data/tilesets/johto_metatiles.bin"
@@ -384,8 +375,7 @@ TilesetJohtoColl:
 INCLUDE "data/tilesets/johto_collision.asm"
 
 
-; Per-block attribute data for the Polished Map++ attribute system.
-; Converted from the old *_palette_map.asm files.
+; Per-block attributes, for Polished Map++.
 
 SECTION "Tileset Data 10", ROMX
 
@@ -543,8 +533,7 @@ TilesetCeruleanCaveAttr:
 	INCBIN "data/tilesets/cerulean_cave_attributes.bin"
 
 
-; Elite Four chambers: one dedicated tileset per room (see tools/e4_rooms/).
-; Each part floats in its own section so the linker can pack them.
+; Elite Four rooms (see tools/e4_rooms/).
 
 SECTION "Tileset Kogas Room GFX", ROMX
 TilesetKogasRoomGFX::
@@ -646,8 +635,8 @@ INCLUDE "data/tilesets/themed_gyms.asm"
 INCLUDE "data/tilesets/hotel.asm"
 INCLUDE "data/tilesets/tcg_clubs.asm"
 
-; Battle Tower Outside used to share johto_modern's graphics. It keeps its own
-; copy now so johto_modern's spare tiles can hold the Magnet Train station.
+; A copy of johto_modern's old graphics, which now has the Magnet Train
+; station instead.
 SECTION "Tileset Battle Tower Outside GFX", ROMX
 
 TilesetBattleTowerOutsideGFX:

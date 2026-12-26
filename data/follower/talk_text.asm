@@ -1,6 +1,5 @@
-; Follower dialogue. These are placeholder lines for Crimson Crystal; the
-; selection logic is in engine/overworld/follower_talk.asm.
-; wStringBuffer1 holds the follower's nickname.
+; Follower dialogue. See engine/overworld/follower_talk.asm.
+; wStringBuffer1 = the follower's nickname.
 
 FollowerGenericTexts:
 	dw FollowerGenericText1

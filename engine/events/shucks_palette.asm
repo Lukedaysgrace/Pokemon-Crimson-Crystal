@@ -1,9 +1,6 @@
 LoadShucksObjectPalette::
-; Elektra wears the hair and outfit colours of her battle pic, with the
-; standard skin tone from gfx/overworld/npc_sprites.pal. She uses the purple
-; slot, which the FAT_GUY dancer and a Friday COOLTRAINER_F also use.
-; Nami and Scarlet use the regular blue and red palettes, leaving the tree
-; and rock slots free for the party follower's colors.
+; Elektra uses the purple slot. Nami and Scarlet use the regular blue and red
+; ones.
 	ld a, [wMapGroup]
 	cp GROUP_SHUCKS
 	jr nz, LoadKarensRoomObjectPalette
@@ -20,8 +17,7 @@ ShucksElektraPalette:
 	RGB 31,31,31, 31,19,10, 20,01,19, 00,00,00 ; Elektra: PAL_OW_PURPLE
 
 LoadKarensRoomObjectPalette:
-; Karen's Room has no rock-paletted objects, so its OBJ rock slot holds
-; Karen's own palette: light blue hair (color 1), skin (color 2), black.
+; Karen's own colors go in the rock slot.
 	ld a, [wMapGroup]
 	cp GROUP_KARENS_ROOM
 	jr nz, LoadSaffronGymObjectPalette
@@ -38,10 +34,7 @@ LoadKarensRoomObjectPalette:
 	RGB 31,31,31, 23,24,31, 31,19,10, 00,00,00 ; light blue hair, skin
 
 LoadSaffronGymObjectPalette:
-; Saffron Gym has no rock-paletted objects, so its OBJ rock slot holds the
-; female psychics' colours from psychic_f.png: standard skin, raspberry.
-; Route 6 also has no other rock-paletted objects, so its meditating
-; psychic (Lotus) gets the same raspberry there.
+; The psychics in Saffron Gym and on Route 6 use the rock slot.
 	ld a, [wMapGroup]
 	cp GROUP_SAFFRON_GYM
 	jr nz, .check_route_6

@@ -200,8 +200,7 @@ Function24a40:
 	call ItemSwitch_GetNthItem
 	ld de, wd002
 	call ItemSwitch_ConvertItemFormatToDW
-	call CopyBytes
-	ret
+	jp CopyBytes
 
 Function24a4d:
 	call ItemSwitch_GetNthItem
@@ -209,8 +208,7 @@ Function24a4d:
 	ld e, l
 	ld hl, wd002
 	call ItemSwitch_ConvertItemFormatToDW
-	call CopyBytes
-	ret
+	jp CopyBytes
 
 ItemSwitch_GetNthItem:
 	push af

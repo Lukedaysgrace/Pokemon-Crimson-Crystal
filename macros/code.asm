@@ -106,9 +106,8 @@ endc
 ENDM
 
 fold_pokerus_strain: MACRO
-; a = PokerusStatus. Box structs keep shiny/gender in bits 6-7, so move a
-; Pokerus strain of 4 or more into strains 1-3 (keeping the days left)
-; instead of letting it be masked away. Uses only a and f.
+; a = PokerusStatus. Box structs use bits 6-7 for the shiny/gender flags, so
+; turn strains above 3 into 1-3. Only uses a and f.
 	cp $40
 	jr c, .strain_ok\@
 	and $3f

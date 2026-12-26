@@ -101,16 +101,14 @@ Copyright_GFPresents:
 	ld a, $90
 	ldh [hWY], a
 	lb de, %11100100, %11100100
-	call DmgToCgbObjPals
-	ret
+	jp DmgToCgbObjPals
 
 .StopGamefreakAnim:
 	farcall ClearSpriteAnims
 	call ClearTileMap
 	call ClearSprites
 	ld c, 16
-	call DelayFrames
-	ret
+	jp DelayFrames
 
 PlaceGameFreakPresents:
 	ld a, [wJumptableIndex]
@@ -154,8 +152,7 @@ PlaceGameFreakPresents_1:
 	call CopyBytes
 	call PlaceGameFreakPresents_AdvanceIndex
 	ld de, SFX_GAME_FREAK_PRESENTS
-	call PlaySFX
-	ret
+	jp PlaySFX
 
 .GAME_FREAK:
 	;  G  A  M  E   _  F  R  E  A  K
@@ -177,8 +174,7 @@ PlaceGameFreakPresents_2:
 	decoord 7, 11
 	ld bc, .end - .presents
 	call CopyBytes
-	call PlaceGameFreakPresents_AdvanceIndex
-	ret
+	jp PlaceGameFreakPresents_AdvanceIndex
 
 .presents
 	db 7, 8, 9, 10, 11, 12
@@ -256,8 +252,7 @@ GameFreakLogoScene2:
 	sub $30
 	ld [hl], a
 	ld de, SFX_DITTO_BOUNCE
-	call PlaySFX
-	ret
+	jp PlaySFX
 
 .asm_e4747
 	ld hl, SPRITEANIMSTRUCT_JUMPTABLE_INDEX
@@ -267,8 +262,7 @@ GameFreakLogoScene2:
 	add hl, bc
 	ld [hl], $0
 	ld de, SFX_DITTO_POP_UP
-	call PlaySFX
-	ret
+	jp PlaySFX
 
 GameFreakLogoScene3:
 	ld hl, SPRITEANIMSTRUCT_0D
@@ -287,8 +281,7 @@ GameFreakLogoScene3:
 	add hl, bc
 	ld [hl], $0
 	ld de, SFX_DITTO_TRANSFORM
-	call PlaySFX
-	ret
+	jp PlaySFX
 
 GameFreakLogoScene4:
 	ld hl, SPRITEANIMSTRUCT_0D
@@ -2085,9 +2078,7 @@ INCLUDE "gfx/intro/intro_2.pal"
 IntroCrystalUnownsGFX:
 INCBIN "gfx/intro/crystal_unowns.2bpp.lz"
 
-; The original tilemaps only cover the first two rows of crystal_unowns.png.
-; Add its second word beneath CRYSTAL, sharing palettes by letter position so
-; both words fade in together.
+; The second word appears under CRYSTAL, sharing its palettes.
 IntroCrimsonUnownAttrmap:
 	db $00, $00, $00, $01, $01, $02, $02, $03, $03, $04, $04, $05, $05, $06, $06, $07
 	db $07, $00, $00, $00, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff

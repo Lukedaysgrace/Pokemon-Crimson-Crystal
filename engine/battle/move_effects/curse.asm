@@ -21,9 +21,7 @@ BattleCommand_Curse:
 	cp GHOST
 	jp z, .ghost
 
-; Fail only when all three changes are capped in their actual direction.
-; Contrary reverses each one, and Speed can change even if the Attack and
-; Defense boosts are already capped.
+; Fail only if all three changes are capped. Contrary reverses them.
 	push bc
 	farcall GetTrueUserAbility_b
 	ld a, b
@@ -71,8 +69,7 @@ BattleCommand_Curse:
 	; One stat up anim + "ATTACK and DEFENSE rose!", then one stat down
 	; anim + "SPEED fell!".
 	call BattleCommand_DeferStatMessages
-	; savemiss scope so the deferred Speed drop is recognised as
-	; self-inflicted (no Defiant/Competitive) - audit 2026-08-28 #4
+	; mark the Speed drop as self-inflicted (for Defiant/Competitive)
 	call BattleCommand_SaveMiss
 	call BattleCommand_SwitchTurn
 	call BattleCommand_SpeedDown

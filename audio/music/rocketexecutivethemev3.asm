@@ -1,13 +1,5 @@
-; Rocket Executive Theme v3 - Crimson Crystal. Archive copy, not hooked up (same music as archerbattle.asm).
-; A minor / A Phrygian. tempo 156, notetype 12: ~123 BPM.
-; Intro 4 (swells, grunt slither + hammer) | Main 8 (deep A-G#-E theme)
-; | Lead-up 8 (climbing line, swelling arps, snare roll, one beat of silence)
-; | Drop 16: wobble (saw bass swapping wave 11/2/0 per 32nd + ch1 growl via
-; sound_duty) / toccata (16ths around an A pedal) / break it down (kick+clap,
-; chant, answers, silence) / re-drop (ch1 chases the toccata) | loop to intro bar 3.
-; Loop: 544 sixteenths, ~3978 sound updates (~66.6 s).
-; Ch1 uses sound_duty from the loop point on (constant patterns stand in for
-; dutycycle). Ch4: drumkit 6 (Rocket kit in drumkits.asm).
+; Rocket Executive Theme v3. Not used in the game (see archerbattle.asm).
+; A minor / A Phrygian, tempo 156 (~123 BPM).
 
 Music_RocketExecutiveThemeV3:
 	musicheader 4, 1, Music_RocketExecutiveThemeV3_Ch1

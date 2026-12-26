@@ -1,6 +1,4 @@
-; Zangoose and Seviper cries.
-; Authored for Crimson Crystal by tracing the official cries frame by frame
-; (1/60 s): pitch contour, loudness, hiss colour and voice formants.
+; Zangoose and Seviper cries, based on the official ones.
 
 Cry_Zangoose:
 	channel_count 3

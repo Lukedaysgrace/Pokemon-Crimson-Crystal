@@ -19,8 +19,7 @@ TrainerHouseReceptionistScript:
 	iffalse .DailyChallenge
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iffalse .DailyChallenge
-; Postgame has no new level cap or guaranteed unused route trainers.
-; Allow immediate preparation for the rematches without changing daily flags.
+; No daily limit in the postgame, to prepare for the rematches.
 	writetext TrainerHouseB1FPostgameTrainingText
 	sjump .IntroduceOpponent
 .DailyChallenge:

@@ -26,9 +26,8 @@ LCD::
 	reti
 
 .custom
-; hLCDCPointer == LCD_CUSTOM_HANDLER: jump to the handler at
-; hLCDInterruptFunctionTarget (a WRAM0 routine, e.g. the Bill's PC HBlank
-; palette code). The handler must end with "pop hl / pop af / reti".
+; LCD_CUSTOM_HANDLER: jump to hLCDInterruptFunctionTarget, in WRAM0.
+; It must end with "pop hl / pop af / reti".
 	push hl
 	ldh a, [hLCDInterruptFunctionTargetHi]
 	ld h, a
@@ -76,12 +75,8 @@ EnableLCD::
 	ret
 
 GoldenrodSignLCD::
-; LCD_CUSTOM_HANDLER while the map-name sign shows in Goldenrod City (see
-; UpdateGoldenrodSignRaster). Goldenrod gives the text palette's colors 1-2 to
-; its streetlight heads, which also turned the sign grey and pink. Entered at
-; the start of each HBlank (the default STAT mode): just above the sign, write
-; the sign's own colors 1-2 (it never draws color 0; color 3 is black in both).
-; VBlank puts the lamp colors back (UpdateGoldenrodSignRaster requests it).
+; Goldenrod's lamps use the text palette's colors 1-2, so write the map name
+; sign's own ones just above it. See UpdateGoldenrodSignRaster.
 	ldh a, [rLY]
 	cp MAP_NAME_SIGN_WINDOW_Y - 2
 	jr nz, .done

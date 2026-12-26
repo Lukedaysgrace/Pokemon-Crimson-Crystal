@@ -16,8 +16,7 @@ BattleCommand_FuryCutter:
 	farcall CheckParentalBondSecondHit_Core
 	pop hl
 	jr c, .same_use
-	; PP recovery can sustain a chain beyond 255 uses. Keep its byte at
-	; the power cap, or wraparound restarts Technician and underflows below.
+	; Cap the count so it can't wrap around.
 	ld a, [hl]
 	cp 3
 	jr nc, .same_use

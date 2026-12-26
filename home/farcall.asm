@@ -16,8 +16,8 @@ FarCall_de::
 
 FarCall_hl::
 ; Call a:hl.
-; Preserves other registers. The callee gets a = [hFarCallReturnA], so
-; farcall_a (macros/rst.asm) can pass a through; plain farcalls clobber a.
+; Preserves other registers. The callee gets a = [hFarCallReturnA] (see
+; farcall_a); plain farcalls clobber a.
 
 	ldh [hBuffer], a
 	ldh a, [hROMBank]
@@ -30,7 +30,6 @@ FarCall_hl::
 ReturnFarCall::
 ; We want to retain the contents of f and a.
 ; To do this, we can pop to bc instead of af, and park a in HRAM.
-; (Vanilla returned a = c; the storage API relies on a coming back intact.)
 
 	ldh [hFarCallReturnA], a
 	ld a, b

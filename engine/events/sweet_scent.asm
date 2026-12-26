@@ -41,8 +41,7 @@ SweetScentNothing:
 	end
 
 Route31TryWimpodSweetScent:
-; On Route 31, using the move leaves a scent until the map is reloaded.
-; The proximity scripts consume it instead of starting a random grass battle.
+; On Route 31, leave a scent until the map is reloaded, for its scripts.
 	xor a
 	ld [wScriptVar], a
 	ld a, [wMapGroup]

@@ -1,9 +1,8 @@
 PUSHS
 SECTION "Saffron Gate Drink Scripts", ROMX
 
-; Called by all four guards and their corridor triggers. Like Red/Blue,
-; automatically accept one drink and open every gate with one shared flag.
-; Return TRUE when passage is allowed, FALSE when the player is turned back.
+; All four guards share this. Takes one drink and opens every gate.
+; Returns TRUE if the player may pass.
 SaffronGateGuardDrinkScript::
 	opentext
 	checkevent EVENT_GAVE_SAFFRON_GUARDS_DRINK

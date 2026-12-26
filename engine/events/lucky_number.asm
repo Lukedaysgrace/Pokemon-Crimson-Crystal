@@ -19,8 +19,8 @@ CheckForLuckyNumberWinners:
 	pop bc
 	dec d
 	jr nz, .PartyLoop
-	; Every stored mon. wTempByteValue = box number + 1 of the best match,
-	; wCurPartySpecies = its species index (converted later).
+	; Check every stored mon. wTempByteValue = box + 1 of the best match,
+	; wCurPartySpecies = its species index.
 	ld b, 1
 .BoxesLoop:
 	ld c, 1

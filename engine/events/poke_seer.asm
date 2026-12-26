@@ -179,8 +179,7 @@ GetCaughtLevel:
 	db "???@"
 
 GetCaughtTime:
-; Stored as time of day + 1, so DUSK_F wraps around to 0 and back.
-; (Before dusk existed, 0 meant "unknown", i.e. traded from Gen 1/GS.)
+; Stored as time of day + 1, so DUSK_F wraps around to 0.
 	ld a, [wSeerCaughtData]
 	and CAUGHT_TIME_MASK
 	rlca

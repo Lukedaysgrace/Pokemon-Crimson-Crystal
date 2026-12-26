@@ -1,7 +1,7 @@
 BattleThief_Core:
 ; thief (body in the Battle Effect Overflow bank)
 	farcall UserHasFainted
-	ret z ; contact damage may have fainted the thief before this event
+	ret z ; contact damage may have knocked out the thief
 
 	ldh a, [hBattleTurn]
 	and a

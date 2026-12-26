@@ -20,8 +20,7 @@ _PlayBattleAnim:
 	dec c
 	jr nz, .wait
 
-	; Reset the poison-move object palette slots in case a previous poison
-	; move's animation tinted them purple (see anim_purplepal / BattleAnimCmd_F5).
+	; Undo anim_purplepal.
 	call RestoreAnimObjPals
 
 	call BattleAnimAssignPals
@@ -45,18 +44,14 @@ _PlayBattleAnim:
 	pop af
 	ldh [hVBlank], a
 
-	; Disarm any LCD scanline-override (STAT interrupt) left armed by a bg
-	; effect that outlived the script. Ported scripts like Volt Switch queue
-	; several VIBRATE_MON effects whose lifetimes exceed the animation, so
-	; without this the LCD handler keeps firing after the WRAM bank is
-	; restored - and it assumes bank 5 is active (see home/lcd.asm).
+	; Stop any scanline effect that outlived the script, as the LCD handler
+	; expects WRAM bank 5.
 	xor a
 	ldh [hLCDCPointer], a
 	ldh [hLYOverrideStart], a
 	ldh [hLYOverrideEnd], a
 
-	; If an anim_setobjpal/anim_setbgpal recolored any palettes, restore all
-	; default battle palettes now that the animation is over.
+	; Restore the default palettes if the animation changed any.
 	ld hl, wBattleAnimFlags
 	bit BATTLEANIM_CUSTOM_PAL_F, [hl]
 	res BATTLEANIM_CUSTOM_PAL_F, [hl]
@@ -159,8 +154,7 @@ RunBattleAnimScript:
 	ret
 
 .weatherframe
-; Advance the script, particles and background effects twice per video frame.
-; Stop after the first update if the script ended on an odd animation tick.
+; Run two animation updates per video frame, stopping if the script ends.
 	call .UpdateFrame
 	ld a, [wBattleAnimFlags]
 	bit BATTLEANIM_STOP_F, a
@@ -181,8 +175,7 @@ RunBattleAnimScript:
 	jp BattleAnimRequestPals
 
 BattleAnim_IsWeather:
-; Carry for weather moves, entry effects and between-turn weather effects.
-; Compare both bytes so negative effect IDs cannot alias ordinary moves.
+; Carry for weather and other effects that aren't moves.
 	ld a, [wFXAnimID]
 	ld e, a
 	ld a, [wFXAnimID + 1]
@@ -221,8 +214,7 @@ BattleAnimClearHud:
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
-	call WaitTop
-	ret
+	jp WaitTop
 
 BattleAnimRestoreHuds:
 	call BattleAnimDelayFrame
@@ -244,12 +236,10 @@ BattleAnimRestoreHuds:
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
-	call WaitTop
-	ret
+	jp WaitTop
 
 BattleAnimHudCommit:
-; Singles send the cleared or redrawn HUD as tiles only. Double battle HUDs
-; mix both VRAM banks, so tiles and attributes must arrive together.
+; Double battle HUDs use both VRAM banks, so send the attributes too.
 	ld a, [wDoubleBattle]
 	and a
 	jr nz, .doubles
@@ -290,9 +280,7 @@ BattleAnimDelayFrame:
 	ret
 
 ClearActorHud:
-; Singles hide the attacker's HUD during its animation, as Gen 2 does.
-; Double battles keep every HUD up: four of them blinking off and on with
-; each move is only noise.
+; Hide the attacker's HUD during its animation, but not in doubles.
 	ld a, [wDoubleBattle]
 	and a
 	ret nz
@@ -458,9 +446,7 @@ BattleAnimCmd_EB:
 	ret
 
 BattleAnimCmd_ClearOpponentHUD:
-; Use this fork's complete HUD rectangles, matching ClearActorHud and the
-; battle HUD draw routines. Vanilla coordinates leave HP/border fragments
-; visible when Cosmic Power darkens the background and hides the target.
+; The HUDs are larger than vanilla's.
 	ld a, [wDoubleBattle]
 	and a
 	jr z, .singles
@@ -485,12 +471,12 @@ BattleAnimCmd_ClearOpponentHUD:
 	jp ClearBox
 
 BattleAnimCmd_SetBgPal:
-; anim_setbgpal slot, custom_id (ported from polishedcrystal)
+; anim_setbgpal slot, custom_id
 	xor a
 	jr SetBattleAnimPal
 
 BattleAnimCmd_SetObjPal:
-; anim_setobjpal slot, custom_id (ported from polishedcrystal)
+; anim_setobjpal slot, custom_id
 	ld a, 1
 	; fallthrough
 SetBattleAnimPal:
@@ -501,7 +487,7 @@ SetBattleAnimPal:
 	call GetBattleAnimByte
 	ld e, a ; custom palette id
 
-	; flag that a custom palette was set so defaults get reloaded afterwards
+	; reload the default palettes afterwards
 	ld hl, wBattleAnimFlags
 	set BATTLEANIM_CUSTOM_PAL_F, [hl]
 
@@ -545,15 +531,10 @@ SetBattleAnimPal:
 	ret
 
 .restore_default
-; PAL_BTLCUSTOM_DEFAULT restores only the named slot, like polishedcrystal.
-; This used to reload every battle palette, which also wiped out any other
-; custom palettes the script had set earlier (e.g. Iron Head's bright shards
-; and Gyro Ball's bright spin lines turned back to brown/gray after the
-; shared Metallic subroutine restored the user's palette).
+; PAL_BTLCUSTOM_DEFAULT only restores the given slot.
 	push de
 	push bc
-	; The default palette loader reads the battlers' species/DVs from the
-	; main WRAM bank, but animations run with WRAM bank 5 active.
+	; The species and DVs are in the main WRAM bank, but animations use bank 5.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wTempBattleMonSpecies)
@@ -594,8 +575,7 @@ SetBattleAnimPal:
 	and a
 	ld a, 0
 	jr nz, .db_mon
-	; The middle of the backpic shares the move-info palette. Recolor it
-	; with the rest of the battler, as Polished Crystal does.
+	; The backpic also uses the move info palette, so change both.
 	ld d, PAL_BATTLE_BG_PLAYER
 	call .set_one
 	ld d, PAL_BATTLE_BG_TYPE_CAT
@@ -633,12 +613,8 @@ SetBattleAnimPal:
 	jp .set_one
 
 ReloadBattleAnimDefaultPals:
-; Restore all default battle palettes (mon pals, HUD pals, anim object pals).
-; Battle animations run with WRAM bank 5 active (see PlayBattleAnim), but the
-; species/DV variables the reload reads (wTempBattleMonSpecies etc.) live in
-; the main WRAM bank. Without switching banks, the species reads landed in
-; bank-5 animation RAM and both mons got reloaded with garbage (brown) colors.
-; Same pattern as BattleAnimCmd_BeatUp/BattleAnimRestoreHuds.
+; Restore all default battle palettes.
+; The species and DVs are in the main WRAM bank, but animations use bank 5.
 	push de
 	push bc
 	ldh a, [rSVBK]
@@ -703,8 +679,7 @@ BattleAnimCmd_Jump:
 	ret
 
 BattleAnimCmd_StatLoop:
-; Loops back once per stage the stat changed (ported from Polished Crystal).
-; wLoweredStat's high nibble is nonzero for "sharply" (+2/-2) changes.
+; Loop once per stage the stat changed. The high nibble is set for "sharply".
 	ld a, [wLoweredStat]
 	swap a
 	and $f
@@ -902,8 +877,7 @@ BattleAnimCmd_Obj_common:
 	ld [wBattleObjectTempYCoord], a
 	call GetBattleAnimByte
 	ld [wBattleObjectTempParam], a
-	call QueueBattleAnimation
-	ret
+	jp QueueBattleAnimation
 
 BattleAnimCmd_BGEffect:
 	call GetBattleAnimByte
@@ -985,9 +959,7 @@ BattleAnimCmd_5GFX:
 	ret
 
 .overflow
-	; Do not leave an out-of-range tile offset in the dictionary. Objects whose
-	; GFX could not be loaded will fall back to offset 0 instead of indexing the
-	; font tiles at vTiles1.
+	; The GFX didn't fit, so objects using it fall back to offset 0.
 	pop hl
 	pop bc
 	dec hl
@@ -1258,9 +1230,7 @@ BattleAnimCmd_Transform:
 	ret
 
 BattleAnimCmd_UpdateActorPic:
-	; In doubles each slot's default palette follows its battle species.
-	; Change colours with the picture, before the wave settles, instead
-	; of waiting for an unrelated animation or menu to reload them.
+	; Doubles: change the palette along with the picture.
 	ld a, [wDBScreenActive]
 	and a
 	jr z, .check_illusion
@@ -1280,8 +1250,8 @@ BattleAnimCmd_UpdateActorPic:
 	ldh [hLCDCPointer], a
 	jr .normal
 .check_illusion
-	; Illusion's Transform-style cue loads the actual holder, rather than
-	; Transform's preloaded copy of the opponent, and changes its palette.
+	; Illusion loads the real holder's pic and palette here, not Transform's copy
+	; of the opponent.
 	ld a, [wFXAnimID + 1]
 	cp HIGH(ANIM_ILLUSION_BREAK)
 	jr nz, .normal
@@ -1319,10 +1289,8 @@ DBAnimPicDest_de:
 	ret
 
 DBAnimPicDest:
-; hl = a pic's singles VRAM address (vTiles2 $00 foe / $31 player, or the
-; vTiles0 staging area) for the [hBattleTurn] side. In a double battle a
-; right-hand battler's pic lives in VRAM bank 1: returns the translated hl
-; with rVBK set (callers reset rVBK to 0 afterwards).
+; hl = singles pic address. Doubles: translate it for the battler in play and
+; set rVBK (callers must reset it to 0).
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -1570,10 +1538,8 @@ BattleAnimCmd_KeepSprites:
 	ret
 
 BattleAnimCmd_F5:
-; anim_purplepal: tint the poison-move object palette slots purple for the
-; duration of the current animation. Poison move objects use the gray slot
-; (sludge/acid/smog/etc.) or the green slot (poison powder). In doubles,
-; restore them before the next battler's effects can use the same slots.
+; anim_purplepal: tint the gray and green object palettes purple for this
+; animation. Doubles restore them between battlers.
 	ld a, [wDoubleBattle]
 	and a
 	jr z, .tint
@@ -1603,9 +1569,8 @@ CopyAnimObjPalAndFlag:
 	ret
 
 CopyAnimObjPal:
-; Copy one 4-color palette at hl into the wOBPals1 slot at de AND the matching
-; wOBPals2 slot. wOBPals2 is the buffer VBlank pushes to the CGB hardware, so
-; without it the change never reaches the screen. No-op on DMG.
+; Copy the palette at hl to wOBPals1 (de) and wOBPals2, which is the one
+; shown.
 	ldh a, [hCGB]
 	and a
 	ret z
@@ -1826,11 +1791,7 @@ BattleAnimAssignPals:
 
 ClearBattleAnims::
 ; Clear animation block
-	; Preserve the custom-palette flag across the clear. The follow-up
-	; hit/miss animation for damaging moves re-enters here, and wiping
-	; wBattleAnimFlags made _PlayBattleAnim skip the default palette
-	; reload, leaving anim_setobjpal/anim_setbgpal colors stuck on the
-	; field until the next sendout.
+; Keep the custom palette flag, so the default palettes still get reloaded.
 	ld a, [wBattleAnimFlags]
 	and 1 << BATTLEANIM_CUSTOM_PAL_F
 	push af
@@ -1846,9 +1807,7 @@ ClearBattleAnims::
 	pop af
 	ld [wBattleAnimFlags], a
 
-	; Start each script with the LCD scanline-override disarmed; a bg effect
-	; from the previous script (e.g. Volt Switch's vibrate) may have been cut
-	; off mid-life, and its wLYOverrides data was just wiped above.
+	; The last script may have left a scanline effect running.
 	xor a
 	ldh [hLCDCPointer], a
 	ldh [hLYOverrideStart], a
@@ -1908,19 +1867,15 @@ BattleAnim_SetBGPals:
 .doubles
 	ld c, 2
 	call CopyPals ; 0, 1
-	; The doubles HP bar palettes (2, 3) are also the HUD panels'. Their
-	; colours 1 and 2 are bar fills (red in colour 1), which a full remap
-	; would swap. Remap only the panel and text colours (0, 3), so the HUDs
-	; darken or fade with the rest of the screen and the bars keep colour.
+	; Doubles: colors 1 and 2 of palettes 2 and 3 are the HP bars, so only remap 0
+	; and 3.
 	ldh a, [rBGP]
 	ld b, a
 	call .hp_palette ; 2
 	call .hp_palette ; 3
 	ld c, 3
 	call CopyPals ; 4, 5, 6
-	; Doubles draw the whole scene background and the HUD panels in the
-	; text palette, so it follows too (singles keep it for the text box
-	; alone): Crunch, Night Shade and the like darken the entire screen.
+	; Doubles draw the background and HUDs in the text palette, so include it.
 	call .hp_palette ; 7
 .obj
 	ld hl, wOBPals2
@@ -1936,8 +1891,8 @@ BattleAnim_SetBGPals:
 	ret
 
 .hp_palette
-; de = source palette, hl = destination palette, b = BGP. Colours 0 and 3
-; follow b; colours 1 and 2 stay. Advances de and hl one palette.
+; de = source, hl = destination, b = BGP. Only remaps colors 0 and 3. Advances
+; both pointers.
 	push bc
 	ld a, b
 	and 3

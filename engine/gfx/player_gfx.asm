@@ -17,8 +17,7 @@ MovePlayerPicLeft:
 	; fallthrough
 
 MovePlayerPic:
-; Stage the final position in wTileMap. Keep the original picture in VRAM,
-; with blank tiles and attributes in the offscreen columns exposed by SCX.
+; Prepare the final position in wTileMap, with blank columns on the side.
 	push af
 	push hl
 	push de
@@ -51,8 +50,7 @@ MovePlayerPic:
 	ld a, LOW(rSCX)
 	ldh [hLCDCPointer], a
 
-; The STAT handler sets SCX in HBlank for the following line. Only the
-; portrait rows scroll, so the dialogue stays fixed.
+; Only the portrait's rows scroll.
 	ld c, INTRO_PLAYER_PIC_SIZE * TILE_WIDTH / INTRO_PLAYER_SLIDE_STEP - 1
 .scroll
 	push bc
@@ -69,8 +67,7 @@ MovePlayerPic:
 	jr .scroll
 
 .finish
-; Let the last scrolled portrait finish drawing before releasing its WRAM
-; bank. The next VBlank copies the destination tilemap for the final step.
+; Finish drawing the scrolled portrait before switching WRAM banks.
 .wait_visible
 	ldh a, [rLY]
 	cp LY_VBLANK
@@ -166,7 +163,7 @@ GetCardPic:
 	ld hl, LyraCardPic
 	ld b, BANK(LyraCardPic)
 .GotClass:
-	ld a, b ; bank of the card pic (must be set before bc is clobbered)
+	ld a, b ; must come before bc is clobbered
 	ld de, vTiles2 tile $00
 	ld bc, $23 tiles
 	call FarCopyBytes
@@ -196,8 +193,7 @@ GetPlayerBackpic:
 	cp PLAYERGENDER_MARK
 	jp z, GetMarkBackpic
 	bit PLAYERGENDER_FEMALE_F, a
-	jr z, GetGoldBackpic
-	jp GetLyraBackpic
+	jp nz, GetLyraBackpic
 
 GetGoldBackpic:
 	ld hl, GoldBackpic
@@ -224,25 +220,7 @@ HOF_LoadTrainerFrontpic:
 .GotClass:
 	ld a, e
 	ld [wTrainerClass], a
-	ld de, GoldPic
-	ld b, BANK(GoldPic) ; aka BANK(LyraPic)
-	ld a, [wPlayerGender]
-	cp PLAYERGENDER_MINT
-	jr nz, .CheckMarkPic
-	ld de, MintPic
-	ld b, BANK(MintPic)
-	jr .GotPic
-.CheckMarkPic
-	cp PLAYERGENDER_MARK
-	jr nz, .CheckFemalePic
-	ld de, MarkPic
-	jr .GotPic
-.CheckFemalePic
-	bit PLAYERGENDER_FEMALE_F, a
-	jr z, .GotPic
-	ld de, LyraPic
-
-.GotPic:
+	call GetPlayerFrontpic
 	ld hl, vTiles2
 	ld c, 7 * 7
 	call Get2bpp
@@ -269,24 +247,7 @@ DrawIntroPlayerPic:
 	ld [wTrainerClass], a
 
 ; Load pic
-	ld de, GoldPic
-	ld b, BANK(GoldPic) ; aka BANK(LyraPic)
-	ld a, [wPlayerGender]
-	cp PLAYERGENDER_MINT
-	jr nz, .CheckMarkPic
-	ld de, MintPic
-	ld b, BANK(MintPic)
-	jr .GotPic
-.CheckMarkPic
-	cp PLAYERGENDER_MARK
-	jr nz, .CheckFemalePic
-	ld de, MarkPic
-	jr .GotPic
-.CheckFemalePic
-	bit PLAYERGENDER_FEMALE_F, a
-	jr z, .GotPic
-	ld de, LyraPic
-.GotPic:
+	call GetPlayerFrontpic
 	ld hl, vTiles2
 	ld c, INTRO_PLAYER_PIC_SIZE * INTRO_PLAYER_PIC_SIZE
 	call Get2bpp
@@ -297,6 +258,23 @@ DrawIntroPlayerPic:
 	hlcoord INTRO_PLAYER_PIC_X, INTRO_PLAYER_PIC_Y
 	lb bc, INTRO_PLAYER_PIC_SIZE, INTRO_PLAYER_PIC_SIZE
 	predef PlaceGraphic
+	ret
+
+GetPlayerFrontpic:
+; Output: b:de = the player's front pic
+	ld a, [wPlayerGender]
+	ld de, MintPic
+	ld b, BANK(MintPic)
+	cp PLAYERGENDER_MINT
+	ret z
+	ld de, MarkPic
+	ld b, BANK(GoldPic) ; aka BANK(LyraPic) and BANK(MarkPic)
+	cp PLAYERGENDER_MARK
+	ret z
+	ld de, GoldPic
+	bit PLAYERGENDER_FEMALE_F, a
+	ret z
+	ld de, LyraPic
 	ret
 
 GoldPic:
@@ -327,6 +305,5 @@ GetMarkBackpic:
 
 GetUncompressedPlayerBackpic:
 	ld hl, vTiles2 tile $31
-	call Get2bpp
-	ret
+	jp Get2bpp
 

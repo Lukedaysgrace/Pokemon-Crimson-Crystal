@@ -40,9 +40,8 @@ ReturnFromMapSetupScript::
 	call .CheckSpecialMap
 	jr z, .dont_do_map_sign
 
-; As in Polished Crystal, wait briefly so banner loading does not overlap the
-; map-connection handoff. Then prepare the graphics, name, and tilemap in
-; separate hidden passes and display the completed sign for 59 frames.
+; Wait a bit, then prepare the graphics, name and tilemap one by one before
+; showing the sign for 59 frames.
 	ld a, SPRITE_GFX_LIST_CAPACITY
 	ld [wLandmarkSignCleanupIndex], a
 	ld a, MAP_NAME_SIGN_GFX_TIMER + MAP_NAME_SIGN_LOAD_DELAY
@@ -108,24 +107,18 @@ PlaceMapNameSign::
 	and a
 	jr z, .disappear
 	dec [hl]
-	; Keep the window hidden while the connection finishes settling. Loading
-	; immediately here causes a small player-motion hitch on map boundaries.
+	; Keep the window hidden. Loading at once would make the player stutter.
 	cp MAP_NAME_SIGN_GFX_TIMER + 1
 	ret nc
 	cp MAP_NAME_SIGN_GFX_TIMER
-	jr nz, .name_gfx
-	call LoadMapNameSignGFX
-	ret
-
-.name_gfx
+	jp z, LoadMapNameSignGFX
 	cp MAP_NAME_SIGN_GFX_TIMER - 1
 	jr nz, .finish_name_gfx
 	ld a, [wCurLandmark]
 	ld e, a
 	farcall GetLandmarkName
 	xor a
-	call LoadMapNameSignFontChunk
-	ret
+	jp LoadMapNameSignFontChunk
 
 .finish_name_gfx
 	cp MAP_NAME_SIGN_GFX_TIMER - 2
@@ -134,8 +127,7 @@ PlaceMapNameSign::
 	ld e, a
 	farcall GetLandmarkName
 	ld a, 1
-	call LoadMapNameSignFontChunk
-	ret
+	jp LoadMapNameSignFontChunk
 .draw_sign
 	cp 59
 	jr nz, .graphics_ok
@@ -161,17 +153,14 @@ PlaceMapNameSign::
 	ldh [hLCDCPointer], a
 	; Restore at most one current-map sprite per frame.  This reverses the
 	; temporary font/sprite VRAM swap without another multi-frame pause.
-	call ReloadNextMapNameSignSpriteFacing
-	ret
+	jp ReloadNextMapNameSignSpriteFacing
 
 LoadMapNameSignGFX:
-; The sign now lives at tiles $c0-$cd (formerly $60-$6d) so that $60-$7e are
-; free for map graphics. Tile IDs >= $80 read from bank 0 vTiles1 via signed
-; addressing, which "vTiles0 tile $c0" points at.
+; The sign uses tiles $c0-$cd.
 	ld de, MapEntryFrameGFX
 	ld hl, vTiles0 tile MAP_NAME_SIGN_START
 	lb bc, BANK(MapEntryFrameGFX), 14
-	jr CopyMapNameSignTiles
+	; fallthrough
 
 CopyMapNameSignTiles:
 	ldh a, [rVBK]
@@ -184,9 +173,7 @@ CopyMapNameSignTiles:
 	ret
 
 LoadMapNameSignFontChunk:
-; Copy only the glyphs used by one eight-character half of this landmark.
-; Keeping each pass short guarantees that it completes within one frame's
-; HBlank budget regardless of when HandleMapBackground begins.
+; Copy the glyphs for half of the name, so each step fits in one frame.
 	and a
 	jr nz, .second_half
 	ld hl, wStringBuffer1
@@ -280,8 +267,7 @@ endr
 	jp CopyMapNameSignTiles
 
 ReloadNextMapNameSignSpriteFacing:
-; Work backward so the highest bank-0 tiles (the ones overlapping the map
-; font at $dc-$ff) are restored first. Skip sprites not used by this map.
+; Go backward, so the tiles shared with the sign's font come first.
 .loop
 	ld a, [wLandmarkSignCleanupIndex]
 	and a
@@ -311,9 +297,7 @@ ReloadNextMapNameSignSpriteFacing:
 	set 7, [hl] ; skip the first facing
 	res 6, [hl]
 	set 5, [hl] ; load VRAM bank 0
-	; This runs once per overworld frame while the player walks. The queued
-	; Get2bpp waits out two VBlanks per sheet, so a map with several bank-0
-	; sprites stuttered for a few steps after the sign hid. Copy in-frame.
+	; The normal copy waits two VBlanks per sprite, which would stutter.
 	set SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 	farcall GetUsedSprite
 	pop af
@@ -366,8 +350,7 @@ PlaceMapNameCenterAlign:
 	call PlaceString
 	pop af
 	ld [wTextboxFlags], a
-	call RemapMapNameFont
-	ret
+	; fallthrough
 
 RemapMapNameFont::
 	hlcoord 0, 0
@@ -381,9 +364,7 @@ RemapMapNameFont::
 	add MAP_NAME_FONT_TILE_START - "A"
 	jr .write
 .punctuation
-	; A space must not use tile " " ($7f): on TILESET_JOHTO maps that tile is
-	; the animated Safari Zone fountain, which showed up between the words of
-	; every Johto sign. Use the sign's own blank interior tile instead.
+	; Tile $7f is the Safari Zone's fountain, so use the sign's own blank tile.
 	cp " "
 	ld a, MAP_NAME_SIGN_START + 13
 	jr z, .write

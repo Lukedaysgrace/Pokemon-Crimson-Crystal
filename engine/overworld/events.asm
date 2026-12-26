@@ -102,7 +102,7 @@ EnterMap:
 HandleMap:
 	call ResetOverworldDelay
 	call HandleMapTimeAndJoypad
-	farcall HandleCmdQueue ; no need to farcall
+	call HandleCmdQueue
 	call MapEvents
 
 ; Not immediately entering a connected map will cause problems.
@@ -130,14 +130,13 @@ MapEvents:
 .events
 	call PlayerEvents
 	call DisableEvents
-	farcall ScriptEvents
-	ret
+	jp ScriptEvents
 
 .no_events
 	ret
 
 MaxOverworldDelay:
-	db 1 ; 60fps: was 2 (one overworld iteration per frame)
+	db 1 ; one overworld iteration per frame
 
 ResetOverworldDelay:
 	ld a, [MaxOverworldDelay]
@@ -145,12 +144,8 @@ ResetOverworldDelay:
 	ret
 
 NextOverworldFrame:
-; 60fps: if a VBlank already elapsed while this iteration was still running,
-; the frame boundary has come and gone. Waiting for the next one would spend
-; a second frame on this single step, which reads as a hitch - the overworld
-; momentarily drops to 30fps. Skip the delay and let the loop catch back up,
-; so a heavy frame costs one dropped frame instead of two and never
-; cascades. (Ported from Polished Crystal's NextOverworldFrame.)
+; If this frame already ran past VBlank, don't wait for another one. A heavy
+; frame then costs one dropped frame instead of two.
 	ldh a, [hVBlankLeaked]
 	inc a
 	jr nz, .delay
@@ -258,7 +253,7 @@ PlayerEvents:
 
 .ok
 	push af
-	farcall EnableScriptMode
+	call EnableScriptMode
 	pop af
 
 	ld [wScriptRunning], a
@@ -322,7 +317,6 @@ CheckTileEvent:
 
 	call RandomEncounter
 	ret c
-	jr .ok ; pointless
 
 .ok
 	xor a
@@ -406,8 +400,8 @@ endr
 	ld hl, wScriptFlags
 	res 3, [hl]
 
-	farcall EnableScriptMode
-	farcall ScriptEvents
+	call EnableScriptMode
+	call ScriptEvents
 
 	ld hl, wScriptFlags
 	bit 3, [hl]
@@ -655,7 +649,6 @@ TryBGEvent:
 	jr .checkdir
 .left
 	ld b, OW_LEFT
-	jr .checkdir
 
 .checkdir
 	ld a, [wPlayerDirection]
@@ -883,8 +876,7 @@ CountStep:
 	; A walking follower gets a small bonus on top (+1 per 1024 steps).
 	farcall FollowerStepHappiness
 
-	; Advance every egg's hatch counter on the same short cycle. Happiness,
-	; poison, and Day-Care experience retain their own independent timings.
+	; Advance egg hatching more often than the other step counters.
 	ld a, [wStepCount]
 	and EGG_CYCLE_STEPS - 1
 	jr nz, .skip_egg
@@ -907,7 +899,7 @@ CountStep:
 	jr c, .doscript
 
 .skip_poison
-	farcall DoBikeStep
+	call DoBikeStep
 
 .done
 	xor a
@@ -1041,8 +1033,7 @@ RunMemScript::
 	push af
 	xor a
 	ld hl, wMapReentryScriptQueueFlag
-	; only the flag, bank and address: the padding after them was trimmed,
-	; so 8 bytes would wipe the phone call timers that follow
+	; the phone call timers follow right after the address
 	ld bc, wMapReentryScriptAddress + 2 - wMapReentryScriptQueueFlag
 	call ByteFill
 	pop af
@@ -1108,10 +1099,7 @@ TryTileCollisionEvent::
 
 .surf
 	farcall TrySurfOW
-	jr nc, .flash
-	jr .done
-
-.flash
+	jr c, .done
 	farcall TryFlashOW
 	jr nc, .noevent
 	jr .done
@@ -1168,7 +1156,6 @@ RandomEncounter::
 .ok_safari
 	ld a, BANK(SafariZoneBattleScript)
 	ld hl, SafariZoneBattleScript
-	jr .done
 
 .done
 	call CallScript
@@ -1191,7 +1178,7 @@ CanUseSweetScent::
 	cp DUNGEON
 	jr z, .ice_check
 	call CheckSafariZoneBareGround
-	jr c, .ice_check ; Safari dirt, mud and puddles work like a cave floor
+	jr c, .ice_check ; Safari dirt, mud and puddles count as a cave floor
 	farcall CheckGrassCollision
 	jr nc, .no
 
@@ -1207,9 +1194,7 @@ CanUseSweetScent::
 	ret
 
 CheckSafariZoneBareGround:
-; In the SAFARI ZONE maps, dirt, terrace tops and the marsh's mud
-; and puddles give encounters on bare ground, like a cave.
-; Returns carry if the player is standing on one of those blocks.
+; Carry if on Safari Zone ground that has encounters without grass.
 	ld a, [wMapGroup]
 	cp GROUP_SAFARI_ZONE
 	jr nz, .no
@@ -1307,8 +1292,7 @@ ChooseWildEncounter_BugContest::
 .GotLevel:
 	ld [wCurPartyLevel], a
 
-	; Start counting Park Balls over for this encounter, so ContestScore's
-	; clean catch bonus only charges you for the mon you actually keep.
+	; Reset the Park Balls used, for ContestScore's bonus.
 	xor a
 	ld [wContestBallsThisMon], a
 	ret

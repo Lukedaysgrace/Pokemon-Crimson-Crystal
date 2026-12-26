@@ -1,6 +1,4 @@
 ; Kanto Pokémon in water
-; Early overland towns/routes and the southern coast follow the main Kanto
-; badge challenge; Route 28 remains postgame.
 
 KantoWaterWildMons:
 

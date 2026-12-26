@@ -3,11 +3,8 @@ INCLUDE "constants.asm"
 
 SECTION "Egg Move Pointers", ROMX
 
-; Either non-Ditto parent may pass these moves to the hatchling. Shared
-; level-up moves are inherited separately; TM/HM compatibility is not inherited.
-; Keep project egg lists (including regional/clone forms). The roster-aware
-; audit in tools/audit_breeding_moves.py proves donor chains without the egg
-; tutor, and preserves level-up fallbacks where breeding cannot supply a move.
+; Either parent (but not Ditto) can pass these on. TM moves aren't inherited.
+; tools/audit_breeding_moves.py checks that each can be obtained.
 
 EggMovePointers::
 	indirect_table 2, 1

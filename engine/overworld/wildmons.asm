@@ -57,18 +57,13 @@ FindNest:
 	call .FindGrass
 	ld hl, JohtoWaterWildMons
 	call .FindWater
-; Roaming is disabled game-wide (see CheckEncounterRoamMon below): Raikou and
-; Suicune are static encounters at Lake of Rage and Tohjo Falls. The roam
-; structs are still written by InitRoamMons, so listing their nests here would
-; point AREA at Route 42 and Route 37, where neither beast can be found.
-; .RoamMon1 / .RoamMon2 are left in place for if roaming is ever restored.
+; Raikou and Suicune don't roam, so skip .RoamMon1 and .RoamMon2.
 ; fallthrough
 
 .StaticBeasts:
-; Show Raikou at Lake of Rage and Suicune at Tohjo Falls while they are there:
-; after the Tin Tower Entei battle and until that beast has been fought.
-; Keep in sync with the object callbacks in maps/LakeOfRage.asm and
-; maps/TohjoFalls.asm. bc = species index (preserved by .FindGrass/.FindWater).
+; Show Raikou at Lake of Rage and Suicune at Tohjo Falls after the Tin Tower
+; battle, until they are fought.
+; Keep in sync with both maps' object callbacks. bc = species index.
 	ld a, c
 	cp LOW(RAIKOU)
 	jr nz, .not_raikou
@@ -337,8 +332,6 @@ ApplyCleanseTagEffectOnEncounterRate::
 ChooseWildEncounter:
 	call LoadWildMonDataPointer
 	jp nc, .nowildbattle
-	call CheckEncounterRoamMon
-	jp c, .startwildbattle
 
 	inc hl
 	inc hl
@@ -429,8 +422,6 @@ ChooseWildEncounter:
 .done
 	call GetPokemonIDFromIndex
 	ld [wTempWildMonSpecies], a
-
-.startwildbattle
 	xor a
 	ret
 
@@ -440,8 +431,7 @@ ChooseWildEncounter:
 	ret
 
 ApplySafariBadgeEncounterGate:
-; Keep the Safari Zone's strongest standalone species out of the early game.
-; Once the player owns five Johto badges, return the selected species unchanged.
+; Keep strong Safari Zone species away until the player has five badges.
 	ld a, [wMapGroup]
 	cp GROUP_SAFARI_ZONE
 	ret nz
@@ -511,8 +501,7 @@ CheckRepelEffect::
 	jr .loop
 
 .ok
-; to PartyMonLevel (hl is at the HP low byte; Personality and
-; HiddenPowerType sit between Level and Status in this party struct)
+; to PartyMonLevel (hl is at the HP low byte)
 	ld bc, MON_LEVEL - (MON_HP + 1)
 	add hl, bc
 
@@ -546,8 +535,8 @@ _GrassWildmonLookup:
 	ret nc
 	; fallthrough: found grass data - swap tables in the SAFARI ZONE areas
 _SafariZoneAreaCheck:
-; GetSafariZoneArea: in the two SAFARI ZONE maps, the block under the player
-; picks the biome table. Plain tall grass keeps the map's own (meadow) table.
+; In the Safari Zone, the block under the player picks the table. Plain grass
+; uses the map's own.
 	ld a, [wMapGroup]
 	cp GROUP_SAFARI_ZONE
 	jr nz, .done
@@ -725,56 +714,6 @@ InitRoamMons:
 	ld [wRoamMon1HP], a
 	ld [wRoamMon2HP], a
 
-	ret
-
-CheckEncounterRoamMon:
-	push hl
-; Roaming beasts are disabled. Raikou and Suicune are now static overworld
-; encounters (Lake of Rage and Tohjo Falls), so never trigger a roam battle.
-	jr .DontEncounterRoamMon
-; Don't trigger an encounter if we're on water.
-	call CheckOnWater
-	jr z, .DontEncounterRoamMon
-; Load the current map group and number to de
-	call CopyCurrMapDE
-; Randomly select a beast.
-	call Random
-	cp 100 ; 25/64 chance
-	jr nc, .DontEncounterRoamMon
-	and %00000011 ; Of that, a 3/4 chance.  Running total: 75/256, or around 29.3%.
-	jr z, .DontEncounterRoamMon
-	dec a ; 1/3 chance that it's Suicune, 1/3 chance that it's Raikou
-; Compare its current location with yours
-	ld hl, wRoamMon1MapGroup
-	ld c, a
-	ld b, 0
-	ld a, 7 ; length of the roam_struct
-	call AddNTimes
-	ld a, d
-	cp [hl]
-	jr nz, .DontEncounterRoamMon
-	inc hl
-	ld a, e
-	cp [hl]
-	jr nz, .DontEncounterRoamMon
-; We've decided to take on a beast, so stage its information for battle.
-	dec hl
-	dec hl
-	dec hl
-	ld a, [hli]
-	ld [wTempWildMonSpecies], a
-	ld a, [hl]
-	ld [wCurPartyLevel], a
-	ld a, BATTLETYPE_ROAMING
-	ld [wBattleType], a
-
-	pop hl
-	scf
-	ret
-
-.DontEncounterRoamMon:
-	pop hl
-	and a
 	ret
 
 UpdateRoamMons:
@@ -973,7 +912,7 @@ ValidateTempWildMonSpecies:
 	ld a, l
 	cp LOW(ZANGOOSE_SCARRED)
 	jr nz, .ordinary_species
-	scf ; this individual is available only through the scripted forest event
+	scf ; only available in the scripted forest event
 	ret
 .ordinary_species
 	ld a, h

@@ -25,8 +25,7 @@ VictoryRoadGate_MapScripts:
 	iftrue .MtSilverLockDone
 	appear VICTORYROADGATE_BLACK_BELT1
 .MtSilverLockDone:
-; Once the Victory Road guards have stepped aside, show them beside the
-; doorway instead of in front of it.
+; Show the guards beside the doorway once they let the player pass.
 	checkevent EVENT_VICTORY_ROAD_GATE_GUARDS_MOVED
 	iftrue .GuardsMoved
 	setevent EVENT_VICTORY_ROAD_GATE_SIDE_GUARDS_HIDDEN

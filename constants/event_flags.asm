@@ -396,7 +396,7 @@
 	const EVENT_CELADON_HOTEL_KITCHEN_HIDDEN_FULL_RESTORE ; reused unused EVENT_177; preserve save layout
 	const EVENT_CELADON_HOTEL_ROOM_301_HIDDEN_PP_UP ; reused unused EVENT_178; preserve save layout
 	const EVENT_CELADON_HOTEL_ROOM_401_HIDDEN_MAX_REVIVE ; reused unused EVENT_179; preserve save layout
-	const EVENT_BEAT_ROCKER_JETT ; Celadon Hotel 302 tag battle (with Brody); reused unused EVENT_17A
+	const EVENT_BEAT_ROCKER_JETT ; Celadon Hotel 302 tag battle (with Brody)
 	const EVENT_17B
 	const EVENT_BEAT_GENTLEMAN_WINSTON ; reused unused EVENT_17C; preserve save layout
 	const EVENT_BEAT_COOLTRAINERF_MARGO ; reused unused EVENT_17D; preserve save layout
@@ -443,7 +443,7 @@
 	const EVENT_BEAT_DOJO_MASARU
 	const EVENT_BEAT_DOJO_KIYO
 	const EVENT_GOT_CHOICE_BAND_FROM_KIYO
-	const EVENT_GOT_MUSCLE_BAND_FROM_OLIVINE_SAILOR ; reuse unused EVENT_1A8 slot (actual bit $1ab)
+	const EVENT_GOT_MUSCLE_BAND_FROM_OLIVINE_SAILOR ; (actual bit $1ab)
 	const EVENT_1A9
 	const EVENT_1AA
 	const EVENT_1AB
@@ -1295,7 +1295,7 @@
 	const EVENT_BEAT_POKEFANM_COLIN
 	const EVENT_BEAT_POKEFANM_DEREK2
 	const EVENT_BEAT_POKEFANM_DEREK3
-	const EVENT_BEAT_POKEFANF_MILDRED ; was EVENT_BEAT_POKEFANM_ALEX; same Route 13 trainer, now Pokéfan♀ Mildred
+	const EVENT_BEAT_POKEFANF_MILDRED ; Route 13
 ; PokefanF
 	const EVENT_BEAT_POKEFANF_BEVERLY
 	const EVENT_BEAT_POKEFANF_RUTH
@@ -1711,7 +1711,7 @@
 	const EVENT_TIN_TOWER_8F_MAX_ELIXER
 	const EVENT_TIN_TOWER_8F_FULL_RESTORE
 	const EVENT_TEAM_ROCKET_BASE_B3F_ULTRA_BALL
-	const EVENT_GOLDENROD_UNDERGROUND_WAREHOUSE_TOXIC_ORB ; formerly Ultra Ball; same save bit
+	const EVENT_GOLDENROD_UNDERGROUND_WAREHOUSE_TOXIC_ORB ; same bit as the old Ultra Ball
 	const EVENT_BURNED_TOWER_1F_HP_UP
 	const EVENT_BURNED_TOWER_B1F_TM_WILL_O_WISP
 	const EVENT_NATIONAL_PARK_PARLYZ_HEAL
@@ -1806,8 +1806,8 @@
 	const EVENT_ROUTE_32_GREAT_BALL
 	const EVENT_ROUTE_32_REPEL
 	const EVENT_ROUTE_35_TM_ROCK_TOMB
-	const EVENT_ROUTE_42_HIDDEN_CARBOS ; formerly the Ultra Ball; keep the save flag
-	const EVENT_ROUTE_42_HIDDEN_PP_UP ; formerly the Super Potion; keep the save flag
+	const EVENT_ROUTE_42_HIDDEN_CARBOS ; the Ultra Ball's old flag
+	const EVENT_ROUTE_42_HIDDEN_PP_UP ; the Super Potion's old flag
 	const EVENT_ROUTE_43_MAX_ETHER
 	const EVENT_ROUTE_44_MAX_REVIVE
 	const EVENT_ROUTE_44_ULTRA_BALL
@@ -2114,7 +2114,7 @@
 	const EVENT_RED2_IN_PALLET
 	const EVENT_GOT_TM29_PSYCHIC ; reuses the retired outside Agatha flag
 	const EVENT_ROCK_TUNNEL_1F_TM_SWAGGER ; reuses the retired outside Lorelei flag
-; Reuse the retired rooftop seller bit; the shop callback refreshes old saves.
+; Uses a retired seller's flag; the shop callback refreshes old saves.
 	const EVENT_MAHOGANY_MART_ROCKETS
 ; Retired rooftop granny bit: reserve the ID for existing saves.
 	const EVENT_GOLDENROD_DEPT_STORE_ROOF_GRANNY
@@ -2127,7 +2127,7 @@
 	const EVENT_BEAT_COSPLAYER_NOELLE
 	const EVENT_BEAT_JUGGLER_SILAS
 	const EVENT_BEAT_SCHOOL_GIRL_NADIA
-	const EVENT_UNUSED_BEAT_TAMER_COLE ; Tamer Cole was removed from Route 18; reserved to preserve save layout
+	const EVENT_UNUSED_BEAT_TAMER_COLE ; Tamer Cole was removed from Route 18
 	const EVENT_BEAT_TAMER_JAX
 	const EVENT_BEAT_TAMER_RIGBY
 	const EVENT_BEAT_BATTLE_GIRL_MIHO
@@ -2159,41 +2159,36 @@
 	const EVENT_ROUTE_41_FINIZEN_FOUGHT
 	const EVENT_ROUTE_41_CAUGHT_FINIZEN
 
-; Set when ERIKA hands over the RAINBOWBADGE, cleared once CRYSTAL's call about
-; the CERULEAN coast has been delivered (see maps/CeladonCity.asm).
+; Set when Erika gives her badge, cleared after Crystal's call (see
+; maps/CeladonCity.asm).
 	const EVENT_CRYSTAL_CAPE_CALL_PENDING
 
 ; GOLDENROD UNDERGROUND thug mugging scene (see maps/GoldenrodUnderground.asm)
 	const EVENT_GOLDENROD_UNDERGROUND_THUGS_BEATEN
 	const EVENT_GOLDENROD_UNDERGROUND_GIRL_LEFT ; same saved bit as the former dice reward
 
-; Set when RED in SILVER CAVE has been beaten. Distinct from
-; EVENT_RED_IN_MT_SILVER, which is his object flag and gets cleared again by
-; the HALL OF FAME script so he can be refought.
+; Red was beaten in Silver Cave. EVENT_RED_IN_MT_SILVER is his object flag,
+; which the Hall of Fame clears.
 	const EVENT_BEAT_RED
 
-; Object flag for the GRAMPS who blocks the INDIGO PLATEAU POKECENTER doors
-; on ROUTE 23 after the first ELITE FOUR clear, until the CLAIR rematch is
-; won and SILVER's ambush inside can commence (see maps/Route23.asm)
+; Object flag for the Gramps blocking the Indigo Plateau Pokecenter until
+; Clair's rematch (see maps/Route23.asm)
 	const EVENT_ROUTE_23_POKECENTER_GRAMPS
 
-; Set when the ROUTE 25 MEW battle ends without a capture. MEW is gone for
-; good in that save; CRYSTAL says her goodbye and leaves (see maps/Route25.asm)
+; The Route 25 Mew battle ended without a capture, so it is gone for good (see
+; maps/Route25.asm)
 	const EVENT_ROUTE_25_MEW_ESCAPED
 
-; Object flag for the shady FEEBAS salesman in the GOLDENROD #MON CENTER.
-; Set once he has sold his level 10 FEEBAS and walked out (see
+; Object flag for the Feebas salesman, set once he has sold it (see
 ; maps/GoldenrodPokecenter1F.asm)
 	const EVENT_GOLDENROD_POKECENTER_FEEBAS_SALESMAN_LEFT
 
-; COOLTRAINER CHANTZ, the guy who was trying to catch the VERMILION CITY
-; SNORLAX. He picks a fight once the flute wakes it (see maps/VermilionCity.asm).
-; The second flag is his object flag: set when he storms off for good.
+; Cooltrainer Chantz at the Vermilion Snorlax (see maps/VermilionCity.asm).
+; The second flag is his object flag.
 	const EVENT_BEAT_COOLTRAINERM_CHANTZ
 	const EVENT_VERMILION_CITY_CHANTZ_LEFT
 
-; Route 19 elemental bird islands (removed; the first three flags are spare,
-; kept to preserve the save layout). Articuno now waits on Seafoam Islands B4F.
+; Route 19's bird islands were removed, so the first three flags are unused.
 	const EVENT_ROUTE_19_ELEMENTAL_SPHERE_PLACED
 	const EVENT_FOUGHT_MOLTRES
 	const EVENT_FOUGHT_ZAPDOS
@@ -2278,8 +2273,7 @@ EVENT_ROUTE_4_PARTY_MEW EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 ; Recomputed from Dick's defeat flag by the tower's object callback.
 	const EVENT_BURNED_TOWER_FIREBREATHER_DICK_ASHES
 
-; Route 31's skittish Wimpod returns after fleeing when the route is reloaded.
-; Catching or battling it completes this stationary encounter.
+; Route 31's Wimpod was caught or fought. If it only fled, it comes back.
 	const EVENT_ROUTE_31_WIMPOD_FINISHED
 EVENT_ROUTE_31_WIMPOD_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 EVENT_ROUTE_31_WIMPOD_SWEET_SCENT EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
@@ -2299,7 +2293,7 @@ EVENT_BRUNOS_ROOM_BOULDER_2_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 EVENT_BRUNOS_ROOM_BOULDER_3_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
 EVENT_BRUNOS_ROOM_BOULDER_4_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_4
 
-; The wandering Duraludon in Kiyo's old training area is a one-time encounter.
+; One-time encounter in Kiyo's old training area.
 	const EVENT_MOUNT_MORTAR_DURALUDON
 
 ; Victory Road's additional Duelist uses the last bit of the existing array.

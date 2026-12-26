@@ -1,20 +1,12 @@
-; Weight-based move power (Low Kick, Grass Knot, Heavy Slam, Heat Crash).
-; Lives in Battle Effect Overflow, shared with the AI power predictor.
-;
-; Weights come from each species' Pokedex entry, so the dex and the battle
-; engine can never disagree. The dex stores pounds x 10, which is the official
-; weight in hectograms (0.1 kg) multiplied by 2.20462 and rounded. Converting
-; back with (pounds x 10 x 29727 + 32768) >> 16 recovers the official hectogram
-; value exactly for every weight from 0.1 kg to 999.9 kg, so the thresholds and
-; ratios below match the modern games (Showdown's getWeight()) to the unit.
-; Transform copies the target's species, so a transformed user also uses the
-; copied weight, as in the modern games.
+; Weight-based move power.
+; The Pokédex stores pounds x 10. Converting that back gives the official
+; weight in hectograms.
 
 BattleLowKickPower_Core:
 ; Low Kick / Grass Knot: d = base power from the target's weight.
-;  >= 200 kg: 120, >= 100 kg: 100, >= 50 kg: 80, >= 25 kg: 60,
-;  >= 10 kg: 40, otherwise 20.
-; Preserve attack b, defense c, level e and hl.
+; >= 200 kg: 120, >= 100 kg: 100, >= 50 kg: 80, >= 25 kg: 60,
+; >= 10 kg: 40, otherwise 20.
+; Preserves b, c, e and hl.
 	push bc
 	push de
 	push hl
@@ -57,10 +49,9 @@ LowKickWeightPowers:
 	db 20
 
 BattleHeavySlamPower_Core:
-; Heavy Slam / Heat Crash: d = base power from the user's weight compared
-; with the target's weight.
-;  user >= 5x target: 120, >= 4x: 100, >= 3x: 80, >= 2x: 60, otherwise 40.
-; Preserve attack b, defense c, level e and hl.
+; Heavy Slam / Heat Crash: d = base power from the weight ratio.
+; user >= 5x target: 120, >= 4x: 100, >= 3x: 80, >= 2x: 60, otherwise 40.
+; Preserves b, c, e and hl.
 	push bc
 	push de
 	push hl
@@ -92,8 +83,7 @@ BattleHeavySlamPower_Core:
 	ret
 
 .next_multiple
-; bc += de; carry if the user's weight (hl) is below the new multiple.
-; Preserves a. Overflow past 16 bits is always above any weight.
+; bc += de. Carry if the user's weight (hl) is below bc. Preserves a.
 	push af
 	ld a, c
 	add e
@@ -192,5 +182,5 @@ GetSpeciesWeightHG:
 	ld h, a
 	or l
 	ret nz
-	inc hl ; Showdown: weight is at least 1 hectogram
+	inc hl ; at least 1 hectogram
 	ret

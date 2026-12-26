@@ -31,9 +31,8 @@ const_value = 0
 	shift_const AI_14
 	shift_const AI_15
 
-; Bit index of AI_ELITE within the 16-bit AI flags word. The word is
-; cached in wEnemyTrainerAIFlags at battle start (GetTrainerAttributes),
-; so any bank can test the high byte with bit AI_ELITE_F - 8.
+; Bit of AI_ELITE in wEnemyTrainerAIFlags (bit AI_ELITE_F - 8 of the high
+; byte).
 AI_ELITE_F EQU 11
 
 ; TRNATTR_AI_ITEM_SWITCH bit flags

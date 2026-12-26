@@ -335,7 +335,7 @@ BattleAnimOAMData:
 	dbbw $0e, 13, .OAMData_PC_GYRO_BALL_2 ; BATTLEANIMOAMSET_PC_GYRO_BALL_2
 	dbbw $1b, 14, .OAMData_PC_GYRO_BALL_3 ; BATTLEANIMOAMSET_PC_GYRO_BALL_3
 	dbbw $00,  9, .OAMData_c3 ; BATTLEANIMOAMSET_METEOR_BIG
-; mae-pokeorange ports (2026-07 move expansion animations)
+; ported from mae-pokeorange
 	dbbw $06, 16, .OAMData_big_glow_spiked ; BATTLEANIMOAMSET_BIG_GLOW_SPIKED_1
 	dbbw $00, 24, .OAMData_big_glow_spiked_2 ; BATTLEANIMOAMSET_BIG_GLOW_SPIKED_2
 	dbbw $12, 16, .OAMData_big_red_x ; BATTLEANIMOAMSET_BIG_RED_X
@@ -353,7 +353,7 @@ BattleAnimOAMData:
 ; polishedcoral ports
 	dbbw $00, 16, .OAMData_lumina_crash ; BATTLEANIMOAMSET_LUMINA_CRASH_1
 	dbbw $04, 16, .OAMData_lumina_crash ; BATTLEANIMOAMSET_LUMINA_CRASH_2
-; vanilla OAM sets whose original slots were redefined by polishedcrystal ports
+; vanilla OAM sets whose original slots were replaced
 	dbbw $08,  1, .OAMData_0f ; BATTLEANIMOAMSET_MORNING_SUN_SPARKLE (vanilla BATTLEANIMOAMSET_BD)
 	dbbw $1b,  4, .OAMData_03 ; BATTLEANIMOAMSET_TORMENT (pokeorange OAMSET_D9)
 
@@ -1549,7 +1549,7 @@ BattleAnimOAMData:
 	dsprite   1, 0,   1, 0, $00, X_FLIP | Y_FLIP
 
 
-; --- Volt Switch OAM data (ported from Polished Crystal .OAMData_VoltSwitch1..6) ---
+; --- Volt Switch (from Polished Crystal) ---
 .OAMData_VoltSwitch1:
 	dsprite  -2, 0,  -4, 0, $00, $0
 	dsprite  -2, 0,  -3, 0, $01, $0
@@ -2465,7 +2465,7 @@ BattleAnimOAMData:
 	dbsprite   0,   1, 0, 0, $0c, $0
 	dbsprite   1,   1, 0, 0, $0d, $0
 
-; mae-pokeorange ports (2026-07 move expansion animations)
+; ported from mae-pokeorange
 .OAMData_big_glow_spiked:
 	dbsprite  -2,  -3, 0, 7, $00, $0
 	dbsprite  -1,  -3, 0, 7, $01, $0
@@ -3133,9 +3133,8 @@ BattleAnimOAMData:
 	dsprite 0, 8, 0, -8, $0d, $0
 	dsprite 0, 8, 0, 0, $0e, $0
 	dsprite 0, 8, 0, 8, $0f, $0
-; Gigaton Hammer poses: steel head on the object's palette, wooden handle
-; on the next palette (BATTLEANIM_OAM_NEXT_PAL). The smash pose only uses
-; gigaton_hammer.png; the other poses also use gigaton_hammer_swing.png.
+; Gigaton Hammer: the handle uses the next palette (BATTLEANIM_OAM_NEXT_PAL).
+; The smash pose only uses gigaton_hammer.png.
 .OAMData_GIGATON_HAMMER_UP:
 	dsprite 0, -32, 0, -60, $08, $0
 	dsprite 0, -32, 0, -52, $09, $0
@@ -3306,8 +3305,7 @@ BattleAnimOAMData:
 	dsprite 0, 0, 0, 0, $03, $0
 
 .OAMData_PoltergeistGhost:
-; 32x32 ghost, top row first; drawn 4px above the anchor so a row only
-; shows once it has cleared the portal
+; 32x32 ghost, top row first, 4px above the anchor
 	dsprite -1, 4, -2, 0, $00, $0
 	dsprite -1, 4, -1, 0, $01, $0
 	dsprite -1, 4, 0, 0, $02, $0

@@ -1,6 +1,5 @@
-; CRYSTAL's dialogue for the CERULEAN CAPE MEW event (see maps/Route25.asm).
-; Kept out of the map's own bank, which has no room left for it; the map
-; script reaches these with farwritetext.
+; Crystal's text for the Mew event (see maps/Route25.asm), which has no room
+; left in its bank.
 
 Route25CrystalBeforeText::
 	text "CRYSTAL: Quiet."

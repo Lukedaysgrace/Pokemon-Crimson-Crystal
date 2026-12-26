@@ -1,6 +1,5 @@
-; One byte per species index, in pokemon_constants order.
+; One byte per species index.
 ; Bits: Substitute, Sleep Talk, Reflect, Light Screen, Thunder Wave.
-; Deliberately separate from TM/HM flags and persistent save data.
 UtilityTutorCompatibility:
 	db %00001011 ; BULBASAUR
 	db %00001011 ; IVYSAUR

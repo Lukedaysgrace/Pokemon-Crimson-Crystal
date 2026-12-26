@@ -18,7 +18,7 @@ BattleCommand_Teleport:
 	dec a
 	jr nz, .failed
 
-; Match the ordinary escape checks. Ghosts and Run Away ignore traps.
+; Ghosts and Run Away ignore traps.
 	farcall GetTrueUserAbility_b
 	ld a, b
 	cp RUN_AWAY

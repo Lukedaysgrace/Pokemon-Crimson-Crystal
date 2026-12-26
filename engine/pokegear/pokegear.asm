@@ -261,7 +261,7 @@ InitPokegearTilemap:
 
 .return_from_jumptable
 	call Pokegear_FinishTilemap
-	farcall TownMapPals
+	call TownMapPals
 	ld a, [wPokegearMapRegion]
 	and a
 	jr nz, .kanto_0
@@ -336,7 +336,7 @@ InitPokegearTilemap:
 .kanto
 	ld e, 1
 .ok
-	farcall PokegearMap
+	call PokegearMap
 	ld a, $07
 	ld bc, SCREEN_WIDTH - 2
 	hlcoord 1, 2
@@ -528,8 +528,7 @@ Pokegear_UpdateClock:
 	farcall PrintHoursMins
 	ld hl, .DayText
 	bccoord 6, 6
-	call PlaceHLTextAtBC
-	ret
+	jp PlaceHLTextAtBC
 
 	db "ごぜん@"
 	db "ごご@"
@@ -575,8 +574,7 @@ PokegearMap_KantoMap:
 	jr PokegearMap_ContinueMap
 
 PokegearMap_JohtoMap:
-	ld d, SILVER_CAVE
-	ld e, NEW_BARK_TOWN
+	lb de, SILVER_CAVE, NEW_BARK_TOWN
 PokegearMap_ContinueMap:
 	ld hl, hJoyLast
 	ld a, [hl]
@@ -746,13 +744,11 @@ TownMap_GetKantoLandmarkLimits:
 	ld a, [wJohtoBadges]
 	cp $ff
 	jr nz, .not_unlocked
-	ld d, ROUTE_28
-	ld e, PALLET_TOWN
+	lb de, ROUTE_28, PALLET_TOWN
 	ret
 
 .not_unlocked
-	ld d, ROUTE_28
-	ld e, VICTORY_ROAD
+	lb de, ROUTE_28, VICTORY_ROAD
 	ret
 
 PokegearRadio_Init:
@@ -936,7 +932,7 @@ PokegearPhone_MakePhoneCall:
 	ret
 
 .no_service
-	farcall Phone_NoSignal
+	call Phone_NoSignal
 	ld hl, .OutOfServiceArea
 	call PrintText
 	ld a, POKEGEARSTATE_PHONEJOYPAD
@@ -959,7 +955,7 @@ PokegearPhone_FinishPhoneCall:
 	ldh a, [hJoyPressed]
 	and A_BUTTON | B_BUTTON
 	ret z
-	farcall HangUp
+	call HangUp
 	ld a, POKEGEARSTATE_PHONEJOYPAD
 	ld [wJumptableIndex], a
 	ld hl, PokegearText_WhomToCall
@@ -1118,7 +1114,7 @@ PokegearPhoneContactSubmenu:
 	ld d, 0
 	add hl, de
 	ld c, [hl]
-	farcall CheckCanDeletePhoneNumber
+	call CheckCanDeletePhoneNumber
 	ld a, c
 	and a
 	jr z, .cant_delete
@@ -1465,14 +1461,6 @@ UpdateRadioStation:
 	call PlaceString
 	ld a, $1
 	ldh [hBGMapMode], a
-	ret
-
-; unused
-	ld [wPokegearRadioChannelBank], a
-	ld a, [hli]
-	ld [wPokegearRadioChannelAddr], a
-	ld a, [hli]
-	ld [wPokegearRadioChannelAddr + 1], a
 	ret
 
 RadioChannels:
@@ -1923,7 +1911,7 @@ _TownMap:
 .kanto2
 	ld e, KANTO_REGION
 .okay_tilemap
-	farcall PokegearMap
+	call PokegearMap
 	ld a, $07
 	ld bc, 6
 	hlcoord 1, 0
@@ -1944,8 +1932,7 @@ _TownMap:
 	ld [hl], $17
 	ld a, [wTownMapCursorLandmark]
 	call PokegearMap_UpdateLandmarkName
-	farcall TownMapPals
-	ret
+	jp TownMapPals
 
 PlayRadio:
 	ld hl, wOptions
@@ -2054,10 +2041,7 @@ _FlyMap:
 	ld a, [hl]
 	push af
 	ld [hl], $1
-; Turn off overworld sprite updates for the duration, exactly as _TownMap
-; does. This is a full-screen interface with its own OBJ tiles, so anything
-; that rebuilds the overworld's OAM here draws map objects out of town map
-; graphics -- stray boxes and letters in the corner.
+; Stop sprite updates, as this screen loads its own OBJ tiles.
 	ld a, [wVramState]
 	push af
 	xor a
@@ -2279,8 +2263,7 @@ HasVisitedSpawn:
 INCLUDE "data/maps/flypoints.asm"
 
 GetFlySpawnFromLandmark:
-; a = world landmark id. Returns spawn in a, carry if flypoint exists.
-; Uses the same Flypoints + 1 lookup as _FlyMap.
+; a = landmark. Returns its spawn in a, and carry if it can be flown to.
 	ld b, a
 	ld hl, Flypoints
 	xor a
@@ -2296,8 +2279,7 @@ GetFlySpawnFromLandmark:
 	inc a
 	jr .loop
 .found
-	ld a, c
-	ld l, a
+	ld l, c
 	ld h, 0
 	add hl, hl
 	ld de, Flypoints + 1
@@ -2872,132 +2854,3 @@ PokedexNestIconGFX:
 INCBIN "gfx/pokegear/dexmap_nest_icon.2bpp"
 FlyMapLabelBorderGFX:
 INCBIN "gfx/pokegear/flymap_label_border.1bpp"
-
-Unreferenced_Function92311:
-	xor a
-	ld [wTownMapPlayerIconLandmark], a
-	call ClearBGPalettes
-	call ClearTileMap
-	call ClearSprites
-	ld hl, hInMenu
-	ld a, [hl]
-	push af
-	ld [hl], $1
-	xor a
-	ldh [hBGMapMode], a
-	farcall ClearSpriteAnims
-	call LoadTownMapGFX
-	ld de, FlyMapLabelBorderGFX
-	ld hl, vTiles2 tile $30
-	lb bc, BANK(FlyMapLabelBorderGFX), 6
-	call Request1bpp
-	call FillKantoMap
-	call TownMapBubble
-	call TownMapPals
-	hlbgcoord 0, 0, vBGMap1
-	call TownMapBGUpdate
-	call FillJohtoMap
-	call TownMapBubble
-	call TownMapPals
-	hlbgcoord 0, 0
-	call TownMapBGUpdate
-	call TownMapMon
-	ld a, c
-	ld [wTownMapCursorCoordinates], a
-	ld a, b
-	ld [wTownMapCursorCoordinates + 1], a
-	ld b, SCGB_POKEGEAR_PALS
-	call GetSGBLayout
-	call SetPalettes
-.loop
-	call JoyTextDelay
-	ld hl, hJoyPressed
-	ld a, [hl]
-	and B_BUTTON
-	jr nz, .pressedB
-	ld a, [hl]
-	and A_BUTTON
-	jr nz, .pressedA
-	call .HandleDPad
-	call GetMapCursorCoordinates
-	farcall PlaySpriteAnimations
-	call DelayFrame
-	jr .loop
-
-.pressedB
-	ld a, -1
-	jr .finished_a_b
-
-.pressedA
-	ld a, [wTownMapPlayerIconLandmark]
-	ld l, a
-	ld h, 0
-	add hl, hl
-	ld de, Flypoints + 1
-	add hl, de
-	ld a, [hl]
-.finished_a_b
-	ld [wTownMapPlayerIconLandmark], a
-	pop af
-	ldh [hInMenu], a
-	call ClearBGPalettes
-	ld a, $90
-	ldh [hWY], a
-	xor a ; LOW(vBGMap0)
-	ldh [hBGMapAddress], a
-	ld a, HIGH(vBGMap0)
-	ldh [hBGMapAddress + 1], a
-	ld a, [wTownMapPlayerIconLandmark]
-	ld e, a
-	ret
-
-.HandleDPad:
-	ld hl, hJoyLast
-	ld a, [hl]
-	and D_DOWN | D_RIGHT
-	jr nz, .down_right
-	ld a, [hl]
-	and D_UP | D_LEFT
-	jr nz, .up_left
-	ret
-
-.down_right
-	ld hl, wTownMapPlayerIconLandmark
-	ld a, [hl]
-	cp FLY_INDIGO
-	jr c, .okay_dr
-	ld [hl], -1
-.okay_dr
-	inc [hl]
-	jr .continue
-
-.up_left
-	ld hl, wTownMapPlayerIconLandmark
-	ld a, [hl]
-	and a
-	jr nz, .okay_ul
-	ld [hl], FLY_INDIGO + 1
-.okay_ul
-	dec [hl]
-.continue
-	ld a, [wTownMapPlayerIconLandmark]
-	cp KANTO_FLYPOINT
-	jr c, .johto
-	call FillKantoMap
-	xor a
-	ld b, $9c
-	jr .finish
-
-.johto
-	call FillJohtoMap
-	ld a, $90
-	ld b, $98
-.finish
-	ldh [hWY], a
-	ld a, b
-	ldh [hBGMapAddress + 1], a
-	call TownMapBubble
-	call WaitBGMap
-	xor a
-	ldh [hBGMapMode], a
-	ret

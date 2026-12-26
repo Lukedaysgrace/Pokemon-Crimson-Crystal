@@ -87,8 +87,7 @@ ElmPhoneCallerScript:
 	farwritetext ElmPhoneDisasterText
 	specialphonecall SPECIALCALL_NONE
 	setevent EVENT_ELM_CALLED_ABOUT_STOLEN_POKEMON
-; the rival made off with the starter that counters yours,
-; so take its Poke Ball off the table in Elm's Lab too
+; the rival took this starter, so remove its ball
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
 	iftrue .stole_chikorita
 	checkevent EVENT_GOT_SQUIRTLE_FROM_ELM

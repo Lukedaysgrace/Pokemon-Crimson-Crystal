@@ -13,10 +13,8 @@ Route23_MapScripts:
 	return
 
 .GrampsBlock:
-; Once the ELITE FOUR have been beaten the first time they retreat to train,
-; and GRAMPS guards the POKECENTER doors until all eight Johto rematches are won --
-; the same gate that lets SILVER's ambush inside commence (see
-; PlateauRivalBattle1 in maps/IndigoPlateauPokecenter1F.asm).
+; After the first Elite Four win, Gramps blocks the Pokecenter until all eight
+; Johto rematches are won.
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iffalse .NoGramps
 	farscall CheckJohtoRematchesScript
@@ -56,8 +54,7 @@ Route23GrampsLeftDoorTrigger:
 	end
 
 Route23GrampsRightDoorTrigger:
-; The player stepped in front of the right door; GRAMPS slides over to block
-; it, sends them packing, then shuffles back to his post.
+; The player is at the right door, so Gramps moves over to block it.
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iffalse .DontBlock
 	farscall CheckJohtoRematchesScript
@@ -77,8 +74,8 @@ Route23GrampsRightDoorTrigger:
 	end
 
 Route23GrampsSideTrigger:
-; Sneaking along the wall from the east lands the player right in the
-; doorway tile itself, so GRAMPS calls them out and boots them back east.
+; The player came along the wall from the east, so Gramps sends them back that
+; way.
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iffalse .DontBlock
 	farscall CheckJohtoRematchesScript

@@ -231,8 +231,7 @@ Function15715:
 	xor a
 
 .asm_15732
-	call ExitMenu
-	ret
+	jp ExitMenu
 
 PlayersPCMenuData:
 	db MENU_BACKUP_TILES ; flags
@@ -309,7 +308,7 @@ UnknownText_0x157cc:
 
 PlayerWithdrawItemMenu:
 	call LoadStandardMenuHeader
-	farcall ClearPCItemScreen
+	call ClearPCItemScreen
 .loop
 	call PCItemsJoypad
 	jr c, .quit
@@ -385,7 +384,7 @@ PlayerWithdrawItemMenu:
 
 PlayerTossItemMenu:
 	call LoadStandardMenuHeader
-	farcall ClearPCItemScreen
+	call ClearPCItemScreen
 .loop
 	call PCItemsJoypad
 	jr c, .quit
@@ -684,5 +683,4 @@ ClearPCItemScreen::
 	lb bc, 4, 18
 	call Textbox
 	call WaitBGMap2
-	call SetPalettes ; load regular palettes?
-	ret
+	jp SetPalettes ; load regular palettes?

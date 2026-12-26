@@ -527,7 +527,7 @@ ClairGroup:
 PokemonProfGroup:
 
 WillGroup:
-	next_list_item ; WILL (1) WILL1 - retired, not placed on any map
+	next_list_item ; WILL (1) WILL1 - unused
 	db "WILL@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 67
 	dw XATU
@@ -561,7 +561,7 @@ WillGroup:
 	dw ZEN_HEADBUTT, DOUBLE_EDGE, MEGAHORN, AGILITY
 	db -1 ; end
 
-	next_list_item ; WILL (2) WILL2 - retired, not placed on any map
+	next_list_item ; WILL (2) WILL2 - unused
 	db "WILL@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 83
 	dw XATU
@@ -1735,7 +1735,7 @@ BirdKeeperGroup:
 	dw SKARMORY
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (8) HANK - unused legacy entry; replaced on Route 4 by AROMA_LADY LAVENDER
+	next_list_item ; BIRD_KEEPER (8) HANK - unused
 	db "HANK@", TRAINERTYPE_MOVES
 	db 51
 	dw ARCHEOPS
@@ -2090,7 +2090,7 @@ LassGroup:
 	dw FORRETRESS
 	db -1 ; end
 
-	next_list_item ; LASS (18) PAIGE - unused legacy entry; now DUELIST
+	next_list_item ; LASS (18) PAIGE - unused
 	db "PAIGE@", TRAINERTYPE_MOVES
 	db 51
 	dw VAPOREON
@@ -2120,7 +2120,7 @@ LassGroup:
 	dw BULLDOZE, METAL_CLAW, ROCK_TOMB, SUCKER_PUNCH
 	db -1 ; end
 
-	next_list_item ; LASS (20) KIM - Route 35 (was a School Girl)
+	next_list_item ; LASS (20) KIM - Route 35
 	db "KIM@", TRAINERTYPE_MOVES
 	db 23
 	dw KIRLIA
@@ -3304,7 +3304,7 @@ GentlemanGroup:
 	dw SLASH, THUNDERBOLT, PLAY_ROUGH, IRON_TAIL
 	db -1 ; end
 
-	next_list_item ; GENTLEMAN (3) GREGORY - unused legacy entry; now ENGINEER_GREGORY
+	next_list_item ; GENTLEMAN (3) GREGORY - unused
 	db "GREGORY@", TRAINERTYPE_MOVES
 	db 57
 	dw RAICHU
@@ -4694,7 +4694,7 @@ HikerGroup:
 	dw EARTHQUAKE, POISON_JAB, THUNDERBOLT, ICE_PUNCH
 	db -1 ; end
 
-	next_list_item ; HIKER (14) NOLAND - unused legacy entry; replaced by DUELIST_IRIS
+	next_list_item ; HIKER (14) NOLAND - unused
 	db "NOLAND@", TRAINERTYPE_MOVES
 	db 58
 	dw GOLEM
@@ -4714,7 +4714,7 @@ HikerGroup:
 	dw EARTHQUAKE, ICICLE_CRASH, ICE_SHARD, ANCIENTPOWER
 	db -1 ; end
 
-	next_list_item ; HIKER (16) KENNY - unused legacy entry; replaced on Route 13 by BATTLE_GIRL_REI
+	next_list_item ; HIKER (16) KENNY - unused
 	db "KENNY@", TRAINERTYPE_MOVES
 	db 59
 	dw ARCANINE_HISUIAN
@@ -5056,7 +5056,7 @@ JugglerGroup:
 	dw PSYCHIC_M, POWER_GEM, SHADOW_BALL, MORNING_SUN
 	db -1 ; end
 
-	next_list_item ; JUGGLER (3) HORTON - unused legacy entry; now ENGINEER_HORTON
+	next_list_item ; JUGGLER (3) HORTON - unused
 	db "HORTON@", TRAINERTYPE_MOVES
 	db 57
 	dw ELECTIVIRE
@@ -5234,7 +5234,7 @@ BlackbeltGroup:
 	dw SEED_BOMB, LOW_SWEEP, HEADBUTT, SPORE
 	db -1 ; end
 
-	next_list_item ; BLACKBELT_T (6) KIYO - legacy Mt. Mortar team, no longer placed
+	next_list_item ; BLACKBELT_T (6) KIYO - unused
 	db "KIYO@", TRAINERTYPE_MOVES
 	db 32
 	dw CROAGUNK
@@ -5330,9 +5330,7 @@ BlackbeltGroup:
 
 	end_list_items
 
-; "Enemy Trainer Parties 2" is pinned to bank $11 in pokecrystal.link and
-; filled it, so the rest of the groups live in this floating section.
-; Groups are reached by dba in party_pointers.asm, so the bank is irrelevant.
+; Bank $11 is full, so the other groups are here. They can be in any bank.
 SECTION "Enemy Trainer Parties 4", ROMX
 
 PsychicGroup:
@@ -6288,7 +6286,7 @@ PokefanMGroup:
 	dw ELECTABUZZ
 	db -1 ; end
 
-	next_list_item ; POKEFANM (12) ALEX - unused legacy entry; now POKEFANF MILDRED
+	next_list_item ; POKEFANM (12) ALEX - unused
 	db "ALEX@", TRAINERTYPE_MOVES
 	db 59
 	dw NIDOKING
@@ -6403,7 +6401,7 @@ TwinsGroup:
 	dw LEDIAN
 	dw BUG_BITE, AERIAL_ACE, MACH_PUNCH, ROOST
 	db 25
-	dw RATICATE ; was Furret (too many animation frames for doubles)
+	dw RATICATE ; (Furret can't animate in doubles)
 	dw HYPER_FANG, QUICK_ATTACK, BITE, PURSUIT
 	db -1 ; end
 
@@ -6458,7 +6456,7 @@ TwinsGroup:
 	next_list_item ; TWINS (8) MEGANDPEG2 - Fast Ship Cabins_SE_SSE_Captains Cabin
 	db "MEG & PEG@", TRAINERTYPE_MOVES
 	db 59
-	dw AMBIPOM ; was Furret (too many animation frames for doubles)
+	dw AMBIPOM ; (Furret can't animate in doubles)
 	dw FAKE_OUT, DOUBLE_EDGE, THUNDERPUNCH, U_TURN
 	db 59
 	dw AZUMARILL
@@ -7126,7 +7124,7 @@ NinjaGroup:
 	end_list_items
 
 AgathaGroup:
-	next_list_item ; AGATHA (1) AGATHA1 - retired, not placed on any map
+	next_list_item ; AGATHA (1) AGATHA1 - unused
 	db "AGATHA@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 85
 	dw GENGAR
@@ -7371,7 +7369,7 @@ BattleGirlGroup:
 	dw AURA_SPHERE, CLOSE_COMBAT, DRAGON_PULSE, CALM_MIND
 	db -1 ; end
 
-	next_list_item ; BATTLE_GIRL (3) KIRA - unused legacy entry; replaced by DUELIST_SONIA
+	next_list_item ; BATTLE_GIRL (3) KIRA - unused
 	db "KIRA@", TRAINERTYPE_MOVES_ABILITY
 	db 68
 	dw HITMONLEE
@@ -7625,9 +7623,7 @@ GruntFGroup:
 
 	end_list_items
 
-; Rival1/Rival2/Crystal moved here: their parties gained items, abilities and
-; movesets and no longer fit their original banks. Groups are reached by dba in
-; party_pointers.asm, so the bank is irrelevant.
+; These no longer fit in their original banks.
 SECTION "Enemy Trainer Parties 6", ROMX
 
 Rival1Group:
@@ -8883,15 +8879,10 @@ SlotManiacGroup:
 SECTION "Hostess Trainer Parties", ROMX
 
 HostessGroup:
-; Shucks' Friday-night stage challenge (maps/Shucks.asm). Level bytes are
-; bonuses over the player's non-Egg party average, not fixed levels: see
-; ScaleHostessPartyLevel. GetTrainerPartyID picks the tier record by average.
-; Teams grow with the tiers: Nami and Scarlet 2-3-3-4-4-5-5, Elektra
-; 3-4-4-5-5-6-6. Bonuses rise by hostess: Nami +1 (ace +2), Scarlet +2
-; (ace +3), Elektra +2/+3 (ace +4). Moves are learnable at the tier midpoint
-; plus the bonus; TM/egg/tutor attacks are capped at 70/80/95 power in the
-; first three tiers. Only each hostess' ace holds an item. Their own
-; section, since the larger tiers overflow bank 4.
+; Shucks' hostesses (maps/Shucks.asm). Levels are bonuses over the party's
+; average (ScaleHostessPartyLevel), and GetTrainerPartyID picks the tier.
+; Moves should be learnable at the tier's midpoint. Only the ace holds an
+; item.
 	next_list_item ; HOSTESS (1) HOSTESS_NAMI_1 - Shucks, Water, party average below 20, 2 Pokemon
 	db "NAMI@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 1 ; party average +1
@@ -9577,13 +9568,11 @@ PsychicFGroup:
 
 SECTION "Duo Class Trainer Parties", ROMX
 
-; Duo classes (ACE_DUO, POKEFANS, SCHOOL_KIDS, PICNIC_PALS) always fight a
-; double battle: list the pair's Pokemon here, lead two first (each party
-; needs at least two). Add `const NAME` under the class in
-; constants/trainer_constants.asm for each trainer.
+; Duo classes always fight double battles, with the first two mons in front.
+; Add each trainer's constant in constants/trainer_constants.asm.
 
 AceDuoGroup:
-	next_list_item ; ACE_DUO (1) SEANANDCAROL - Fast Ship Cabins_NNW_NNE_NE (was SEAN + CAROL)
+	next_list_item ; ACE_DUO (1) SEANANDCAROL - Fast Ship Cabins_NNW_NNE_NE
 	db "SEAN&CAROL@", TRAINERTYPE_MOVES
 	db 59
 	dw AEGISLASH
@@ -9605,7 +9594,7 @@ AceDuoGroup:
 	dw HYDRO_PUMP, BUBBLEBEAM, PLAY_ROUGH, BELLY_DRUM
 	db -1 ; end
 
-	next_list_item ; ACE_DUO (2) LOLAANDMIKE - Blackthorn Gym 1F (was LOLA + MIKE)
+	next_list_item ; ACE_DUO (2) LOLAANDMIKE - Blackthorn Gym 1F
 	db "LOLA&MIKE@", TRAINERTYPE_MOVES
 	db 41
 	dw SHELGON
@@ -9627,7 +9616,7 @@ AceDuoGroup:
 	dw DRAGON_PULSE, MOONBLAST, FLAMETHROWER, ROOST
 	db -1 ; end
 
-	next_list_item ; ACE_DUO (3) CODYANDFRAN - Blackthorn Gym 2F (was CODY + FRAN)
+	next_list_item ; ACE_DUO (3) CODYANDFRAN - Blackthorn Gym 2F
 	db "CODY&FRAN@", TRAINERTYPE_MOVES
 	db 41
 	dw SEADRA
@@ -9649,7 +9638,7 @@ AceDuoGroup:
 	dw ICE_FANG, DRAGON_TAIL, TAKE_DOWN, FOCUS_ENERGY
 	db -1 ; end
 
-	next_list_item ; ACE_DUO (4) CARAANDDARIN - Dragons Den B1F (was CARA + DARIN)
+	next_list_item ; ACE_DUO (4) CARAANDDARIN - Dragons Den B1F
 	db "CARA&DARIN@", TRAINERTYPE_MOVES
 	db 45
 	dw GYARADOS
@@ -9671,7 +9660,7 @@ AceDuoGroup:
 	dw ENERGY_BALL, DRAGON_PULSE, DRAGONBREATH, RECOVER
 	db -1 ; end
 
-	next_list_item ; ACE_DUO (5) MEGANANDBLAKE - Route 27 (was MEGAN + BLAKE)
+	next_list_item ; ACE_DUO (5) MEGANANDBLAKE - Route 27
 	db "MEG&BLAKE@", TRAINERTYPE_MOVES
 	db 47
 	dw YANMEGA
@@ -9693,7 +9682,7 @@ AceDuoGroup:
 	dw IRON_HEAD, SHADOW_CLAW, SACRED_SWORD, KINGS_SHIELD
 	db -1 ; end
 
-	next_list_item ; ACE_DUO (6) CYBILANDALLEN - Route 44 (was CYBIL + ALLEN)
+	next_list_item ; ACE_DUO (6) CYBILANDALLEN - Route 44
 	db "AL & CYBIL@", TRAINERTYPE_MOVES
 	db 40
 	dw PRIMEAPE
@@ -9705,14 +9694,14 @@ AceDuoGroup:
 	dw CORSOLA
 	dw POWER_GEM, BUBBLEBEAM, EARTH_POWER, RECOVER
 	db 41
-	dw DUSCLOPS ; was Dusknoir (too many animation frames for doubles)
+	dw DUSCLOPS ; (Dusknoir can't animate in doubles)
 	dw SHADOW_PUNCH, THUNDERPUNCH, WILL_O_WISP, TRICK_ROOM
 	db 43
 	dw SCIZOR
 	dw IRON_HEAD, X_SCISSOR, BUG_BITE, SWORDS_DANCE
 	db -1 ; end
 
-	next_list_item ; ACE_DUO (7) ADRIANANDSELENE - Victory Road (was ADRIAN + SELENE)
+	next_list_item ; ACE_DUO (7) ADRIANANDSELENE - Victory Road
 	db "ADE&SELENE@", TRAINERTYPE_MOVES_ABILITY
 	db 67
 	dw SCIZOR
@@ -9735,14 +9724,14 @@ AceDuoGroup:
 	db ABILITY_1
 	dw PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, RECOVER
 	db 70
-	dw STARMIE ; was Milotic (too many animation frames for doubles)
+	dw STARMIE ; (Milotic can't animate in doubles)
 	db ABILITY_1 ; Natural Cure
 	dw SURF, ICE_BEAM, THUNDERBOLT, RECOVER
 	db -1 ; end
 	end_list_items
 
 PokefansGroup:
-	next_list_item ; POKEFANS (1) RUTHANDDEREK - Route 39 (was RUTH + DEREK1)
+	next_list_item ; POKEFANS (1) RUTHANDDEREK - Route 39
 	db "RUTH&DEREK@", TRAINERTYPE_NORMAL
 	db 28
 	dw ELEKID
@@ -9752,7 +9741,7 @@ PokefansGroup:
 	dw GRANBULL
 	db -1 ; end
 
-	next_list_item ; POKEFANS (2) JEREMYANDGEORGIA - Fast Ship Cabins_SE_SSE_Captains Cabin (was JEREMY + GEORGIA)
+	next_list_item ; POKEFANS (2) JEREMYANDGEORGIA - Fast Ship Cabins_SE_SSE_Captains Cabin
 	db "JEREMY&GIA@", TRAINERTYPE_MOVES
 	db 57
 	dw KANGASKHAN
@@ -9764,7 +9753,7 @@ PokefansGroup:
 	dw ZANGOOSE
 	dw STRENGTH, CLOSE_COMBAT, ICE_PUNCH, QUICK_ATTACK
 	db 57
-	dw VAPOREON ; was Milotic (too many animation frames for doubles)
+	dw VAPOREON ; (Milotic can't animate in doubles)
 	dw SCALD, ICE_BEAM, WISH, CALM_MIND
 	db 59
 	dw SNORLAX
@@ -9774,7 +9763,7 @@ PokefansGroup:
 	dw TRI_ATTACK, ICE_BEAM, THUNDERBOLT, RECOVER
 	db -1 ; end
 
-	next_list_item ; POKEFANS (3) MILDREDANDJOSHUA - Route 13 (was MILDRED + JOSHUA)
+	next_list_item ; POKEFANS (3) MILDREDANDJOSHUA - Route 13
 	db "MILLY&JOSH@", TRAINERTYPE_MOVES
 	db 59
 	dw NIDOKING
@@ -9789,14 +9778,14 @@ PokefansGroup:
 	dw RAICHU
 	dw THUNDERPUNCH, THUNDERBOLT, IRON_TAIL, NASTY_PLOT
 	db 59
-	dw KINGLER ; was Kingambit (too many animation frames for doubles)
+	dw KINGLER ; (Kingambit can't animate in doubles)
 	dw CRABHAMMER, X_SCISSOR, KNOCK_OFF, SWORDS_DANCE
 	db 61
 	dw RAICHU_ALOLAN
 	dw THUNDERBOLT, PSYCHIC_M, SURF, NASTY_PLOT
 	db -1 ; end
 
-	next_list_item ; POKEFANS (4) REXANDANNA - Route 6 (was REX + ALLAN)
+	next_list_item ; POKEFANS (4) REXANDANNA - Route 6
 	db "REX & ANNA@", TRAINERTYPE_MOVES
 	db 55
 	dw PERSIAN
@@ -9812,7 +9801,7 @@ PokefansGroup:
 	dw THUNDERBOLT, SIGNAL_BEAM, SWIFT, THUNDER
 	db -1 ; end
 
-	next_list_item ; POKEFANS (5) CARTERANDIVY - Route 14 (was CARTER + TREVOR)
+	next_list_item ; POKEFANS (5) CARTERANDIVY - Route 14
 	db "CARTER&IVY@", TRAINERTYPE_MOVES
 	db 61
 	dw BLASTOISE
@@ -9836,7 +9825,7 @@ PokefansGroup:
 	end_list_items
 
 SchoolKidsGroup:
-	next_list_item ; SCHOOL_KIDS (1) NATEANDROSIE - Fast Ship B1F (was NATE + RICKY)
+	next_list_item ; SCHOOL_KIDS (1) NATEANDROSIE - Fast Ship B1F
 	db "NATE&ROSE@", TRAINERTYPE_MOVES
 	db 59
 	dw PORYGON2
@@ -9852,10 +9841,10 @@ SchoolKidsGroup:
 	dw HYPER_VOICE, ICE_BEAM, FLAMETHROWER, THUNDERBOLT
 	db -1 ; end
 
-	next_list_item ; SCHOOL_KIDS (2) KIPPANDTAMMY - Route 15 (was KIPP + TOMMY)
+	next_list_item ; SCHOOL_KIDS (2) KIPPANDTAMMY - Route 15
 	db "KIP&TAMMY@", TRAINERTYPE_MOVES
 	db 60
-	dw URSARING ; was Furret (too many animation frames for doubles)
+	dw URSARING ; (Furret can't animate in doubles)
 	dw BODY_SLAM, CRUNCH, CLOSE_COMBAT, PLAY_ROUGH
 	db 61
 	dw CHANSEY
@@ -9865,7 +9854,7 @@ SchoolKidsGroup:
 	dw MEGA_KICK, HI_JUMP_KICK, QUICK_ATTACK, DIZZY_PUNCH
 	db -1 ; end
 
-	next_list_item ; SCHOOL_KIDS (3) BILLYANDJUNE - Route 15 (was BILLY + JOHNNY)
+	next_list_item ; SCHOOL_KIDS (3) BILLYANDJUNE - Route 15
 	db "BILLY&JUN@", TRAINERTYPE_MOVES
 	db 58
 	dw FARIGIRAF
@@ -9884,7 +9873,7 @@ SchoolKidsGroup:
 	dw HURRICANE, SWIFT, ROOST, QUICK_ATTACK
 	db -1 ; end
 
-	next_list_item ; SCHOOL_KIDS (4) SHANEANDHOPE - Route 4 (was SHARON + HOPE)
+	next_list_item ; SCHOOL_KIDS (4) SHANEANDHOPE - Route 4
 	db "KENNY&JOY@", TRAINERTYPE_MOVES
 	db 51
 	dw SMEARGLE
@@ -9902,7 +9891,7 @@ SchoolKidsGroup:
 	end_list_items
 
 PicnicPalsGroup:
-	next_list_item ; PICNIC_PALS (1) BRIDGETANDCARRIE - Goldenrod Gym (was BRIDGET + CARRIE)
+	next_list_item ; PICNIC_PALS (1) BRIDGETANDCARRIE - Goldenrod Gym
 	db "BRI&CARI@", TRAINERTYPE_MOVES
 	db 18
 	dw SNUBBULL
@@ -9915,7 +9904,7 @@ PicnicPalsGroup:
 	dw BUBBLEBEAM, SLAM, AQUA_JET, DRAINING_KISS
 	db -1 ; end
 
-	next_list_item ; PICNIC_PALS (2) DANIANDKAT - Olivine Gym (was DANIELLE + KATHRYN)
+	next_list_item ; PICNIC_PALS (2) DANIANDKAT - Olivine Gym
 	db "DANI&KAT@", TRAINERTYPE_NORMAL
 	db 31
 	dw LAIRON

@@ -1,37 +1,18 @@
-; Open-sea water for the big stretches of ocean.
-;
-; Art: gfx/tilesets/ocean/water.png (open sea) and shore.png (the water
-; creeping up the sand and back), both from Polished Coral's Sunset Bay and
-; stepping together, plus rock.png (rocks in the sea, with the sea moving
-; around them). tools/ocean_water/build.py turns them, plus the normal
-; tilesets and maps, into data/ocean/ at build time. The shoreline goes on
-; beach tiles with the sea directly below them (the Olivine coast, the south
-; shores of islands), and, turned on its side so the water crashes in to the
-; left, on beach tiles with the sea directly right of them on the maps in
-; EAST_SHORE_MAPS in the build script (the Cianwood coast).
-;
-; Maps listed below keep their normal tileset (Kanto, Johto or Johto Modern)
-; but swap in, when they load:
-;   - their own block data with shoreline blocks wherever the sea runs into land
-;   - metatiles/attributes/collision where calm water and rocks use the ocean
-;     tiles (in VRAM, see OceanTileSlots), plus those shoreline blocks
-;   - an animation table that plays the ocean frames
-;   - colour 0 of the water palette set to the map's sand colour (the sea
-;     otherwise uses the tileset's own water colours, like all other water)
-; Neighbouring maps keep reading the original map files, and nothing in the
-; normal tilesets or maps is modified, so edit those as usual.
-;
-; To add or remove a map: edit the ocean_map list and the matching
-; Ocean<Map>Blocks INCBIN further down. The map must use one of the three
-; tilesets.
+; Open sea water.
+; Art: gfx/tilesets/ocean/, from Polished Coral's Sunset Bay.
+; tools/ocean_water/build.py generates data/ocean/ from it, along with the
+; shorelines.
+; The maps listed below keep their normal tileset, but load their own blocks,
+; metatiles and animation table. The original maps and tilesets aren't
+; changed.
+; To add a map, edit the ocean_map list and the matching Ocean<Map>Blocks
+; INCBIN. It must use the Kanto, Johto or Johto Modern tileset.
 
 
 SECTION "Ocean Water Trampoline", ROM0
 
 OceanWaterAnimTrampoline::
-; Jumped to from _AnimateTileset with e = OCEAN_ANIM_* (see the ocean
-; animation tables in engine/tilesets/tileset_anims.asm). Stack-based bank
-; switch, as for LeagueRoomAnimTrampoline: safe inside VBlank.
+; e = OCEAN_ANIM_*. Called from _AnimateTileset in VBlank.
 	ldh a, [hROMBank]
 	push af
 	ld a, BANK(_AnimateOceanWater)
@@ -72,8 +53,8 @@ IsOceanMap:
 	ld a, [wMapNumber]
 	ld c, a
 IsOceanMapBC:
-; Same for map group b, number c. hl points at the entry's ocean blocks
-; (dba), followed by the original blocks (dba) and the fix list (dw).
+; b, c = map group and number. Returns hl = its ocean blocks (dba), original
+; blocks (dba) and fix list (dw).
 	ld hl, OceanMaps
 .loop
 	ld a, [hli]
@@ -101,20 +82,10 @@ hOceanSrcStride EQUS "hProduct + 3"
 hOceanDir       EQUS "hProduct + 4"
 
 OceanMapBlocks::
-; Map setup (map_ocean_blocks), after the map's blocks are loaded and after
-; any SaveScreen/LoadNeighboringBlockData. Makes the blocks in
-; wOverworldMapBlocks match the open sea in two places the map loader
-; doesn't know about:
-; - Border strips: FillMapConnections reads each neighbour from its original
-;   map file. When this map and an open-sea neighbour share a tileset, take
-;   that strip from the neighbour's open-sea blocks instead, so its shoreline
-;   shows across the edge. (Any other map can't: the extra shoreline block
-;   ids only exist in the open-sea tables.)
-; - After walking through a connection, SaveScreen puts back the blocks that
-;   were on screen in the map you left, which held this map's original
-;   blocks unless both maps are open sea. Put the open-sea ones back where
-;   they differ, or those spots had no shoreline until the next full load.
-;   (The same for a saved wScreenSave from before a block changed.)
+; Called once a map's blocks are loaded. Fixes two places the map loader
+; misses:
+; - Strips of neighbors with the same tileset should use their ocean blocks.
+; - SaveScreen restores the original blocks after a map connection.
 	call IsOceanMap
 	ret nc
 	push hl
@@ -313,8 +284,8 @@ OceanTilesets:
 	assert wTilesetAnim == wTilesetBlocksBank + 9
 
 ApplyOceanTileset::
-; Called from LoadTileset after the tileset header is copied.
-; The animation table may change length here, so always restart it.
+; Called from LoadTileset. The animation table may have another length, so
+; restart it.
 	xor a
 	ldh [hTileAnimFrame], a
 	call IsOceanMap
@@ -343,12 +314,8 @@ ApplyOceanTileset::
 	ret
 
 ApplyOceanPalette::
-; Called after an outdoor tileset palette is loaded into wBGPals1.
-; The sea is drawn with the tileset's normal water palette, so it has the
-; same colours as every other body of water in the game, at every time of
-; day. Only colour 0 (foam, and the beach the surf uncovers as it pulls back)
-; is set to the map's own sand colour, so the uncovered sand matches the
-; ground exactly.
+; Called after the outdoor palettes are loaded. Water color 0 (foam and wet
+; sand) becomes the map's sand color.
 	call IsOceanMap
 	ret nc
 	ld a, [wTimeOfDayPalset]
@@ -369,11 +336,10 @@ ApplyOceanPalette::
 	ldh [rSVBK], a
 	ret
 
-; Where each tileset keeps the 9 ocean tiles in VRAM. Each segment: number
-; of tiles, VRAM bank, first VRAM tile, first tile of the step it starts at.
-; Step order: sea left/right, shoreline left/right,
-; rock top-left/top-right/bottom-left/bottom-right, shoreline facing east.
-; These must match TILESETS in tools/ocean_water/build.py.
+; Where each tileset keeps the 9 ocean tiles: number of tiles, VRAM bank,
+; first VRAM tile, first tile in the step.
+; Order: sea (2), shoreline (2), rock (4), east shoreline.
+; Must match TILESETS in tools/ocean_water/build.py.
 OceanTileSlots:
 	db TILESET_KANTO
 	db 4, 1, $49, 0
@@ -400,19 +366,13 @@ LoadOceanTiles::
 	; fallthrough
 
 _AnimateOceanWater:
-; e = OCEAN_ANIM_SEA:  copy this frame's ocean tiles into VRAM, and its sea
-;                      tile to calm water tile $14 too (rows still on screen
-;                      from a calm map you just walked from).
-; e = OCEAN_ANIM_CALM: copy the calm water frame to the first four ocean
-;                      tiles (rows still on screen from the sea you just left).
-; Uses general-purpose DMA so each group of tiles changes in one go.
+; e = OCEAN_ANIM_SEA:  copy this frame's ocean tiles, and its sea tile to $14
+; for calm water still on screen.
+; e = OCEAN_ANIM_CALM: copy the calm water to the ocean tiles, for sea still
+; on screen.
 
-; This runs in VBlank (or with the LCD off), when no HBlank DMA can be in
-; flight: the main-thread HDMA copies all start and finish (or stop) on
-; visible lines. Don't test rHDMA5 for one here. Several emulators (mGBA
-; among them) read bit 7 back as 0 after the overworld's HDMA copies stop a
-; transfer early, which made this skip every frame - e.g. after the Fly
-; landing - until the next map load ran a general DMA.
+; No HDMA can be running here. Don't check rHDMA5, as some emulators report it
+; wrong after a cancelled transfer.
 
 	ldh a, [rVBK]
 	push af
@@ -430,7 +390,7 @@ _AnimateOceanWater:
 	ld a, [wTileAnimationTimer]
 	cp OCEAN_ANIM_STEPS
 	jr c, .got_step
-	xor a ; just arrived from a calm map: its timer may be past the end
+	xor a ; the timer may be past the end after leaving a calm map
 .got_step
 	add a
 	ld e, a

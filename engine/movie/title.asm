@@ -98,10 +98,7 @@ _TitleScreen:
 	ld de, vTiles0
 	call Decompress
 
-; Blank the "space" tile.
-; The title screen fills every empty cell with " " ($7f), but nothing loaded
-; here writes that tile, so it would otherwise display whatever the previous
-; screen left in VRAM -- the stray glyphs that showed up on some boots.
+; Blank the "space" tile, as the title screen uses it for empty cells.
 	ld hl, vTiles2 tile " "
 	ld bc, 1 tiles
 	xor a
@@ -116,15 +113,13 @@ _TitleScreen:
 ; Draw Pokemon logo
 	hlcoord 0, 3
 	lb bc, 7, 20
-	ld d, $80
-	ld e, $14
+	lb de, $80, $14
 	call DrawTitleGraphic
 
 ; Draw copyright text
 	hlbgcoord 3, 0, vBGMap1
 	lb bc, 1, 13
-	ld d, $c
-	ld e, $10
+	lb de, $c, $10
 	call DrawTitleGraphic
 
 ; Initialize running Suicune?
@@ -237,7 +232,7 @@ SuicuneFrameIterator:
 .store_counter
 	ld [hl], a
 
-; Hold each title Suicune frame for 8 frames (matches vanilla Crystal).
+; Hold each Suicune frame for 8 frames.
 	ld a, c
 	and a
 	jr z, .frame0
@@ -335,8 +330,7 @@ DrawTitleGraphic:
 
 InitializeBackground:
 	ld hl, wVirtualOAMSprite00
-	ld d, -$10
-	ld e, $0
+	lb de, -$10, $0
 	ld c, 5
 .loop
 	push bc

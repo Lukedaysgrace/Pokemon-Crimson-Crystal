@@ -40,7 +40,7 @@ CeladonCity_MapScripts:
 	disappear CELADONCITY_CHOICE_SPECS
 	checkevent EVENT_BEAT_CELADON_OFFICER
 	iftrue .ObjectsDone
-; Recover saves left awaiting an officer rematch by the old loss behavior.
+; Older saves may still be waiting for a rematch.
 	scall CeladonCityResetGlassesEncounter
 .ObjectsDone:
 	return
@@ -175,7 +175,7 @@ CeladonCityResetGlassesEncounter:
 	disappear CELADONCITY_CHOICE_SPECS
 	disappear CELADONCITY_OFFICER
 	moveobject CELADONCITY_CHOICE_SPECS, 34, 10
-	end ; subroutine: `return` would stop the OBJECTS callback that calls it
+	end ; not `return`, which would stop the callback that calls this
 
 CeladonBurglarApproachMovement:
 	big_step LEFT

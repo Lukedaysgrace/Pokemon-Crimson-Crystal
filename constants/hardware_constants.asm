@@ -26,8 +26,7 @@ SRAM_DISABLE EQU $00
 SRAM_ENABLE  EQU $0a
 
 NUM_SRAM_BANKS EQU 8 ; 64 KiB SRAM (MBC30-style); rgbfix -r 5
-; Bank number handed to GetSRAMBank by dead JP-mobile code: out of range, so
-; SRAM is disabled instead of written (the same no-op it was with 4 banks).
+; An invalid bank for unused mobile code, so SRAM gets disabled.
 MOBILE_DEAD_SRAM_BANK EQU NUM_SRAM_BANKS
 
 ; hLCDCPointer value selecting hLCDInterruptFunctionTarget (see home/lcd.asm)
@@ -55,7 +54,7 @@ OAM_TILE_BANK EQU 3
 OAM_OBP_NUM   EQU 4 ; non CGB Mode Only
 OAM_X_FLIP    EQU 5
 OAM_Y_FLIP    EQU 6
-OAM_PRIORITY  EQU 7 ; 0: OBJ above BG, 1: OBJ behind BG (colors 1-3)
+OAM_PRIORITY  EQU 7 ; 1: OBJ behind BG (colors 1-3)
 
 ; BG Map attribute flags
 PALETTE_MASK EQU %111

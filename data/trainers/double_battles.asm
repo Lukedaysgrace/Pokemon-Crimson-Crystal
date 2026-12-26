@@ -1,10 +1,9 @@
-; Doubles teams may not use a Pokemon whose front-pic animation is too big to
-; play on the doubles screen (Furret, Dusknoir, Milotic, Kingambit, ...): it
-; would come out with only its cry. tools/audit_doubles_animations.py holds the
-; list, and the ROM build stops if a team below uses one.
+; Some front animations are too big for doubles (Furret, Dusknoir, Milotic,
+; Kingambit, ...). The build fails if a team here uses one
+; (tools/audit_doubles_animations.py).
 
-; Trainer classes whose every trainer fights a double battle, -1-terminated.
-; Each party needs at least two Pokemon (one works, as one against two).
+; Classes that always fight double battles, -1-terminated. Needs at least two
+; mons.
 
 DoubleBattleClasses:
 	db TWINS
@@ -14,9 +13,9 @@ DoubleBattleClasses:
 	db PICNIC_PALS
 	db -1
 
-; Trainers that always fight a double battle (class, id), -1-terminated.
-; Their party needs at least two Pokemon. See docs/double-battles.md
-; ("Creating double battles") for the other ways to start one.
+; Trainers (class, id) that always fight double battles, -1-terminated. Needs
+; at least two mons.
+; See docs/double-battles.md for other ways to start one.
 
 DoubleBattleTrainers:
 	; db CLASS, ID

@@ -8,8 +8,7 @@ Route5_MapScripts:
 	callback MAPCALLBACK_OBJECTS, .Pokefan
 
 .Pokefan:
-; Derive this blocker from both milestones, including saves where returning
-; the MACHINE PART already set the shared Route 5/6 disappearance flag.
+; Check both events, as older saves may already have the flag set.
 	checkevent EVENT_RETURNED_MACHINE_PART
 	iffalse .KeepBlocking
 	checkevent EVENT_BEAT_MISTY

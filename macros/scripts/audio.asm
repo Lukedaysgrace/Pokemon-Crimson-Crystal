@@ -277,9 +277,7 @@ endchannel: MACRO
 ENDM
 
 
-; Compatibility aliases for songs written against modern pokecrystal syntax.
-; This repo uses the older command names; these let imported .asm songs
-; assemble unmodified.
+; Modern pokecrystal names for these commands.
 
 _num_channels = 1
 
@@ -289,19 +287,16 @@ ENDM
 
 channel: MACRO
 	musicheader _num_channels, \1, \2
-; only the first header of a song carries the channel count; the rest must
-; emit 1 so bits 6-7 come out clear, as vanilla's musicheader lines do.
+; only the first header of a song has the channel count
 _num_channels = 1
 ENDM
 
-; $d9: modern "transpose a, b" is this engine's "pitchoffset", which
-; subtracts 1 from its second operand.
+; $d9: same as "pitchoffset", but the second operand isn't one-based.
 transpose: MACRO
 	pitchoffset \1, (\2) + 1
 ENDM
 
-; $dc: modern "volume_envelope volume, fade" packs into one intensity byte;
-; a negative fade sets bit 3 of the low nybble.
+; $dc: packs volume and fade into one byte. A negative fade sets bit 3.
 volume_envelope: MACRO
 if (\2) < 0
 	intensity ((\1) << 4) | 8 | (-(\2))
@@ -310,13 +305,12 @@ else
 endc
 ENDM
 
-; $e6: modern "pitch_offset" is this engine's "tone".
+; $e6: same as "tone".
 pitch_offset: MACRO
 	tone \1
 ENDM
 
-; $e3: the operand is only read when switching noise sampling on, so the
-; modern no-operand form must emit no operand.
+; $e3: only has an operand when turning noise sampling on
 toggle_noise: MACRO
 if _NARG >= 1
 	togglenoise \1
@@ -369,23 +363,19 @@ sound_ret: MACRO
 	endchannel
 ENDM
 
-; The modern no-operand toggle_perfect_pitch has no equivalent here: this
-; engine's $e2 command reads an operand and is dummied out (see MusicE2 in
-; audio/engine.asm), so emitting it would desync the channel. Emit nothing.
+; Not supported by this engine, so emit nothing.
 toggle_perfect_pitch: MACRO
 ENDM
 
-; --- modern-syntax note commands (for cries imported from Polished Coral) ---
+; --- modern note commands ---
 
-; $de: modern "duty_cycle_pattern a, b, c, d" packs the four 2-bit steps in the
-; opposite order from this engine's four-argument "sound_duty".
+; $de: packs the steps in the opposite order from "sound_duty".
 duty_cycle_pattern: MACRO
 	db sound_duty_cmd
 	db ((\1) << 6) | ((\2) << 4) | ((\3) << 2) | (\4)
 ENDM
 
-; $dd: modern "pitch_sweep length, change" is this engine's "soundinput";
-; a negative change sets bit 3 of the low nybble.
+; $dd: same as "soundinput". A negative change sets bit 3.
 pitch_sweep: MACRO
 	db soundinput_cmd
 if (\2) < 0
@@ -395,9 +385,7 @@ else
 endc
 ENDM
 
-; modern "square_note length, volume, fade, frequency": the length byte is
-; emitted raw (this engine's "sound" macro takes length + 1 and packs it with a
-; pitch nybble), and volume/fade pack into one intensity byte.
+; Unlike "sound", the length byte isn't packed. Volume and fade are.
 square_note: MACRO
 	db \1 ; length
 if (\3) < 0

@@ -227,8 +227,7 @@ Function6fa1:
 	ret
 
 CheckFacingObjectExceptSurfUser::
-; The Surf user waits in the water until the player takes another step.
-; Let A and the party menu board it again from the same shoreline tile.
+; The Surf user waits in the water, so allow boarding it again.
 	call CheckFacingObject
 	ret nc
 	ld hl, OBJECT_MOVEMENTTYPE
@@ -267,7 +266,7 @@ CheckFacingObject::
 
 .asm_6ff1
 	ld bc, wObjectStructs ; redundant
-	ld a, 0
+	xor a
 	ldh [hMapObjectIndexBuffer], a
 	call IsNPCAtCoord
 	ret nc
@@ -290,7 +289,7 @@ WillObjectBumpIntoSomeoneElse:
 	ld hl, OBJECT_NEXT_MAP_Y
 	add hl, bc
 	ld e, [hl]
-	jr IsNPCAtCoord
+	; fallthrough
 
 IsNPCAtCoord:
 	ld bc, wObjectStructs

@@ -109,8 +109,8 @@ BuildDecorationShopStock::
 	call AppendDecorationShopStock
 	jr .fixed
 .daily
-	; Four fixed daily batches cover all eleven dolls. The RTC wraps after
-	; 140 days, so this four-day cycle also stays consistent across that wrap.
+	; Four daily batches cover all eleven dolls. The RTC wraps after 140 days,
+	; which is a multiple of 4.
 	ld a, [wCurDay]
 	and 3
 	ld b, a

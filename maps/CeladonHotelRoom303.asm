@@ -1,5 +1,3 @@
-; Guests are placeholders: swap any of them for trainers, and the trash cans,
-; bins, bookshelves and dressers make good hidden item spots.
 
 	object_const_def
 	const CELADONHOTELROOM303_SCIENTIST

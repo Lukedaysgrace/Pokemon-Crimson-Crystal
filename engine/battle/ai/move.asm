@@ -95,8 +95,7 @@ AIChooseMove:
 .ApplyLayers:
 	ld hl, TrainerClassAttributes + TRNATTR_AI_MOVE_WEIGHTS
 
-	; If we have a battle in BattleTower just load the Attributes of the first trainer class in wTrainerClass (Falkner)
-	; so we have always the same AI, regardless of the loaded class of trainer
+	; Battle Tower trainers all use the first class's AI.
 	ld a, [wInBattleTowerBattle]
 	bit 0, a
 	jr nz, .battle_tower_skip
@@ -146,10 +145,7 @@ AIChooseMove:
 
 	jr .CheckLayer
 
-; Universal scoring layer, applied to ALL trainers regardless of AI flags.
-; Uses the real damage formula to prefer guaranteed KOs and the strongest
-; damaging move; elite trainers then add their board tactics
-; (AI_UniversalLayer, engine/battle/ai/elite_tactics.asm).
+; Applied to all trainers: prefer sure KOs and the strongest move.
 .UniversalLayer:
 	ld hl, AI_UniversalLayer
 	ld a, BANK(AIScoring)
@@ -222,10 +218,7 @@ AIChooseMove:
 	dec c
 	jr nz, .loop2
 
-; Randomly choose one of the moves with a score of 1.
-; Uniform over the candidates (same distribution as the old rejection
-; loop), but without re-rolling: a pinned RNG - the battle tester's forced
-; modes - would otherwise spin forever whenever slot 1 is not a candidate.
+; Randomly pick one of the moves with a score of 1.
 .ChooseMove:
 	ld hl, wBuffer1
 	ld b, NUM_MOVES

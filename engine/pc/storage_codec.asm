@@ -1,6 +1,5 @@
-; savemon_struct <-> wTempMon codec. Records are read from / written to SRAM
-; directly (hl = record address, bank already open); no WRAM staging buffer.
-; Layout: docs/pc_storage_design.md §1.
+; Converts between savemon_struct (SRAM, at hl) and wTempMon. See
+; docs/pc_storage_design.md.
 
 encode_move: MACRO
 ; \1 = move number 0-3. hl = record base (preserved).
@@ -154,8 +153,7 @@ endr
 	jp CloseSRAM
 
 .CopyNamePadded:
-; Copies up to SAVEMON_NAME_LENGTH characters from hl to de, replacing the
-; terminator and everything after it with "@" so records are deterministic.
+; Copy up to SAVEMON_NAME_LENGTH characters from hl to de, padding with "@".
 	ld c, SAVEMON_NAME_LENGTH
 .copy_loop
 	ld a, [hli]
@@ -176,7 +174,7 @@ endr
 	ret
 
 ComputeSavedMonChecksum::
-; hl = record. Returns the checksum in de. Preserves hl. Clobbers a, bc.
+; hl = record. Returns its checksum in de. Preserves hl. Clobbers a, bc.
 ; de = $7f + sum over the first SAVEMON_CHECKSUM bytes of byte[i] * (n - i).
 	push hl
 	ld a, SAVEMON_CHECKSUM
@@ -232,11 +230,9 @@ VerifySavedMonChecksum::
 	ret
 
 DecodeSavedMon::
-; Decodes the savemon_struct at hl (SRAM bank open) into wTempMon (+extension),
-; recalculating stats and restoring PP. If the checksum is invalid the Bad Egg
-; record is decoded instead and carry is returned. Closes SRAM.
-; Side effects: wCurSpecies/wCurPartySpecies/wCurPartyLevel and the base data
-; buffer describe the decoded mon afterwards.
+; Decode the record at hl into wTempMon, recalculating stats and PP. Carry and
+; a Bad Egg if the checksum is wrong. Closes SRAM.
+; Also sets wCurSpecies, wCurPartySpecies, wCurPartyLevel and the base data.
 	call VerifySavedMonChecksum
 	jr nc, .valid
 	call CloseSRAM

@@ -67,7 +67,7 @@
 	const SPRITE_BLACK_BELT ; 41
 	const SPRITE_RECEPTIONIST ; 42
 	const SPRITE_OFFICER ; 43
-	const SPRITE_APRICORN ; 44 (was the unused SPRITE_CAL) ; Sour Crystal apricorn, drawn on a fruit tree
+	const SPRITE_APRICORN ; 44 ; Sour Crystal apricorn, drawn on a fruit tree
 	const SPRITE_AMPY_SICK ; 45
 	const SPRITE_CAPTAIN ; 46
 	const SPRITE_BIG_LAPRAS ; 47
@@ -88,7 +88,7 @@
 	const SPRITE_PAPER ; 56
 SPRITE_FOSSIL EQU SPRITE_PAPER ; reuse the otherwise-unused paper sprite slot
 	const SPRITE_VIRTUAL_BOY ; 57
-	const SPRITE_DURALUDON ; 58 (unused old link receptionist slot)
+	const SPRITE_DURALUDON ; 58
 	const SPRITE_ROCK ; 59
 	const SPRITE_BOULDER ; 5a
 	const SPRITE_SNES ; 5b
@@ -142,7 +142,7 @@ SPRITE_FOSSIL EQU SPRITE_PAPER ; reuse the otherwise-unused paper sprite slot
 	const SPRITE_SUICUNE_NPC ; 8b
 	const SPRITE_MEW ; 8c
 	const SPRITE_FINIZEN ; 8d
-	const SPRITE_SWEEPY ; 8e (formerly the unused Thug sprite)
+	const SPRITE_SWEEPY ; 8e
 	const SPRITE_SCHOOL_GIRL ; 8f
 	const SPRITE_FAT_GUY ; 90
 	const SPRITE_BURGLAR ; 91
@@ -172,7 +172,7 @@ SPRITE_FOSSIL EQU SPRITE_PAPER ; reuse the otherwise-unused paper sprite slot
 SPRITE_POKEMON EQU const_value
 	const SPRITE_UNOWN ; 80
 	const SPRITE_GEODUDE ; 81
-; SPRITE_GROWLITHE was never placed on a map; its slot went to SPRITE_SHUCKLE_SIGN.
+; replaces SPRITE_GROWLITHE, which was never placed
 	const SPRITE_WEEDLE ; 83
 	const SPRITE_SHELLDER ; 84
 	const SPRITE_ODDISH ; 85
@@ -180,20 +180,20 @@ SPRITE_POKEMON EQU const_value
 	const SPRITE_ZUBAT ; 87
 	const SPRITE_MAGIKARP ; 88
 	const SPRITE_SQUIRTLE ; 89
-; SPRITE_TOGEPI was never placed on a map; its slot went to SPRITE_PSYCHIC_F.
+; replaces SPRITE_TOGEPI, which was never placed
 	const SPRITE_BUTTERFREE ; 8b
 	const SPRITE_DIGLETT ; 8c
 	const SPRITE_POLIWAG ; 8d
 	const SPRITE_PIKACHU ; 8e
 	const SPRITE_CLEFAIRY ; 8f
 	const SPRITE_CHARMANDER ; 90
-; SPRITE_JYNX was never placed on a map; its slot went to SPRITE_SCHOOL_BOY.
+; replaces SPRITE_JYNX, which was never placed
 	const SPRITE_STARMIE ; 92
 	const SPRITE_BULBASAUR ; 93
 	const SPRITE_JIGGLYPUFF ; 94
 	const SPRITE_GRIMER ; 95
-	const SPRITE_BLASTOISE ; 96; was SPRITE_EKANS (never placed). Celadon Chief House
-; SPRITE_PARAS was never placed on a map; its slot went to SPRITE_BELLHOP.
+	const SPRITE_BLASTOISE ; 96. Celadon Chief House
+; replaces SPRITE_PARAS, which was never placed
 	const SPRITE_TENTACOOL ; 98
 	const SPRITE_TAUROS ; 99
 	const SPRITE_MACHOP ; 9a
@@ -201,7 +201,7 @@ SPRITE_POKEMON EQU const_value
 	const SPRITE_LAPRAS ; 9c
 	const SPRITE_RHYDON ; 9d
 	const SPRITE_MOLTRES ; 9e
-	const SPRITE_MUNCHLAX ; c1; was SPRITE_SNORLAX (never placed). Uses MunchlaxSpriteData, not SpriteMons
+	const SPRITE_MUNCHLAX ; c1. Uses MunchlaxSpriteData, not SpriteMons
 	const SPRITE_GYARADOS ; a0
 	const SPRITE_LUGIA ; a1
 	const SPRITE_HO_OH ; a2
@@ -242,8 +242,6 @@ SPRITE_POKEMON EQU const_value
 	assert const_value <= $e7, "Pokemon sprites overlap Day-Care sprite IDs"
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)
-; SPRITE_MUNCHLAX (three authored poses) reuses an unplaced SpriteMons slot
-; above. $e6 is SPRITE_STARYU, which the Starmie Doll decoration still uses.
 
 SPRITEFLAGS_FAST_TRANSFER_F EQU 4 ; scoped to closing a scripted speech textbox
 	const_def $e7

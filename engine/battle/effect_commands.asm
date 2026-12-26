@@ -4,9 +4,8 @@ DoPlayerTurn:
 	ld a, [wBattlePlayerAction]
 	and a ; BATTLEPLAYERACTION_USEMOVE?
 	jr z, DoTurn
-	; A hard switch has already installed a fresh incoming mon, so preserve
-	; its window. Using an item (or failing to flee) spends the active mon's
-	; first opportunity just like being unable to move does.
+	; Items use up the first-turn window. Switches don't, as the new mon has its
+	; own.
 	cp BATTLEPLAYERACTION_SWITCH
 	ret z
 	xor a
@@ -56,10 +55,7 @@ DoMove:
 	xor a
 	ld [wSelfdestructGasTurn], a
 .same_move
-	; A self-drop move that missed / was Protected exits at failuretext
-	; before restoremiss, leaving wPreStatScopeActive stale; the other side's
-	; stat drops would then be treated as self-inflicted and bypass Mist,
-	; Clear Body, Substitute and the AI miss roll (audit 2026-08-28 #6).
+	; A missed self-drop move can leave this set, so clear it here.
 	xor a
 	ld [wPreStatScopeActive], a
 	ld [wHitSubstitute], a
@@ -112,8 +108,7 @@ DoMove:
 	ld a, h
 	ld [wBattleScriptBufferAddress + 1], a
 	pop af
-	; Parental Bond replays the existing hit commands, keeping every hit's
-	; abilities, items and secondary effects in the ordinary battle pipeline.
+	; Parental Bond replays the hit commands.
 	push bc
 	ld b, a
 	farcall ParentalBondCommandGate_Core
@@ -124,8 +119,7 @@ DoMove:
 ; endturn_command (-2) is used to terminate branches without ending the read cycle.
 	cp endturn_command
 	jr c, .DispatchMoveEffectCommand
-	; A committed Neutralizing Gas explosion suppresses every target,
-	; including those hit after the user has already dropped to 0 HP.
+	; A Neutralizing Gas user's Explosion still suppresses later targets.
 	ld a, [wDBSpread]
 	and a
 	jr z, .clear_gas
@@ -141,8 +135,7 @@ DoMove:
 	farcall RunAfterMoveAbilities_Core
 	ret
 .DispatchMoveEffectCommand
-	; Reflection runs the complete status move after its action commands.
-	; Keep command operands (including damage in de) across the hooks.
+	; Preserve the command's operands across the hooks.
 	push af
 	push bc
 	push de
@@ -235,9 +228,8 @@ BattleCommand_CheckTurn:
 	ld a, EFFECTIVE
 	ld [wTypeModifier], a
 
-	; A newly entered mon gets exactly one action opportunity for First
-	; Impression. Snapshot and consume that window before sleep, flinch,
-	; paralysis, or another turn check can stop the move from executing.
+	; First Impression: use up the window before sleep or a flinch can stop the
+	; move.
 	ld hl, wPlayerFirstImpressionFresh
 	ldh a, [hBattleTurn]
 	and a
@@ -294,7 +286,7 @@ CheckPlayerTurn:
 	and SLP
 	jr z, .not_asleep
 
-	; Early Bird ticks the sleep counter twice (body relocated)
+	; Early Bird ticks the sleep counter twice
 	farcall EarlyBirdPlayerSleep
 	jr z, .woke_up
 
@@ -336,8 +328,7 @@ CheckPlayerTurn:
 
 .not_asleep
 
-	; Frostbite (FRZ) no longer freezes the mon solid; it can act normally.
-	; Its chip damage and Sp. Atk drop are handled elsewhere.
+	; Frostbite doesn't stop the mon from acting.
 
 .not_frozen
 
@@ -434,8 +425,7 @@ CheckPlayerTurn:
 
 .no_disabled_move
 
-	; Taunt / Torment forbid the selected move even if it was chosen
-	; before the restriction landed this turn
+	; Taunt / Torment may have landed after the move was chosen
 	farcall CheckTauntTormentCantMove_Core
 	jr nc, .no_taunt_torment
 	call StdBattleTextbox ; hl = text from the core
@@ -526,7 +516,7 @@ CheckEnemyTurn:
 	and SLP
 	jr z, .not_asleep
 
-	; Early Bird ticks the sleep counter twice (body relocated)
+	; Early Bird ticks the sleep counter twice
 	farcall EarlyBirdEnemySleep
 	jr z, .woke_up
 
@@ -567,7 +557,7 @@ CheckEnemyTurn:
 
 .not_asleep
 
-	; Frostbite (FRZ) no longer freezes the mon solid; it can act normally.
+	; Frostbite (FRZ) doesn't stop the mon from acting.
 
 .not_frozen
 
@@ -624,8 +614,7 @@ CheckEnemyTurn:
 	ld hl, HurtItselfText
 	call StdBattleTextbox
 
-	; a confusion self-hit is never a crit; the player's branch
-	; (HitConfusion) clears this, the inline enemy one didn't (audit #19)
+	; a confusion self-hit never crits
 	xor a
 	ld [wCriticalHit], a
 
@@ -692,8 +681,7 @@ CheckEnemyTurn:
 
 .no_disabled_move
 
-	; Taunt / Torment forbid the selected move even if it was chosen
-	; before the restriction landed this turn
+	; Taunt / Torment may have landed after the move was chosen
 	farcall CheckTauntTormentCantMove_Core
 	jr nc, .no_taunt_torment
 	call StdBattleTextbox ; hl = text from the core
@@ -1212,8 +1200,7 @@ BattleCommand_DoTurn:
 	ret
 
 .wild
-	; Gen 1 Mimic: always charge the wild mon's backing PP too, even when
-	; the move in this slot was copied by Mimic.
+	; Also charge PP for moves copied by Mimic.
 	ld hl, wWildMonPP
 	call .consume_pp
 	ld a, b
@@ -1223,9 +1210,8 @@ BattleCommand_DoTurn:
 .check_target_block
 	farcall StanceChangeBeforeMove
 .target_block_only
-	; A few true foe-target status moves have no checkhit command. Run their
-	; priority-immunity gate only after every applicable PP copy is updated,
-	; then end immediately when Armor Tail / Queenly Majesty blocks them.
+	; Some status moves have no checkhit. Check priority blocks here, after the PP
+	; is spent.
 	farcall AbilityPreExecutionTargetBlock
 	ret nc
 	ld a, 1
@@ -1234,9 +1220,7 @@ BattleCommand_DoTurn:
 	jp EndMoveEffect
 
 .stance_only
-	; Called moves, Struggle and continuing attacks skip PP deduction,
-	; while retaining Stance Change and the targeting guard. Called status
-	; moves without checkhit must not bypass priority shields/Dark immunity.
+	; Called and continuing moves skip the PP, but not the block check.
 	jp .check_target_block
 
 .out_of_pp
@@ -1333,7 +1317,7 @@ BattleCommand_Critical:
 
 ; +2 critical level
 	ld c, 2
-	jr .FocusEnergy ; item stages also stack with Focus Energy and high-crit moves
+	jr .FocusEnergy ; item stages stack with these
 
 .Farfetchd:
 	ld a, l
@@ -1374,7 +1358,6 @@ BattleCommand_Critical:
 
 ; crit level 2 => 128/256 = 50% (CriticalHitChances stage +2)
 	ld c, 2
-	jr .FocusEnergy
 
 .FocusEnergy:
 	ld a, BATTLE_VARS_SUBSTATUS4
@@ -1382,7 +1365,7 @@ BattleCommand_Critical:
 	bit SUBSTATUS_FOCUS_ENERGY, a
 	jr z, .CheckCritical
 
-; Modern Focus Energy adds two critical stages.
+; Focus Energy adds two stages.
 	inc c
 	inc c
 
@@ -1391,10 +1374,7 @@ BattleCommand_Critical:
 	call GetBattleVar
 	push bc
 	call GetMoveIndexFromID
-	; IsInHalfwordArray wants the search VALUE in bc and the list in hl.
-	; The old code loaded bc with the list's own address, so high-crit
-	; moves never actually got their critical-stage bonus (found testing the
-	; Gen 7 crit table, 2026-08).
+	; IsInHalfwordArray takes bc = value, hl = list.
 	ld b, h
 	ld c, l
 	ld de, 2
@@ -1403,7 +1383,7 @@ BattleCommand_Critical:
 	pop bc
 	jr nc, .ScopeLens
 
-; Modern high-critical-hit moves add one critical stage.
+; High critical hit moves add one stage.
 	inc c
 
 .ScopeLens:
@@ -1447,9 +1427,7 @@ BattleCommand_Stab:
 	call CompareMove
 	jr nz, .not_struggle
 	call ApplyCriticalDamageMultiplier
-	; Struggle is typeless: no STAB and no type chart, but it must still
-	; go through the nullification / damage-modifier hooks (Disguise,
-	; Multiscale, Huge Power, Guts, item boosts...) - audit 2026-08-28 #17.
+	; Struggle is typeless, but abilities and items still apply.
 	ld a, [wTypeModifier]
 	and %10000000
 	or EFFECTIVE
@@ -1460,8 +1438,7 @@ BattleCommand_Stab:
 	ret
 
 .not_struggle
-	; Thunder Wave obeys Electric type immunities. Other paralysis status
-	; moves (Glare and Stun Spore) ignore the ordinary damage type chart.
+	; Only Thunder Wave checks type immunity.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_PARALYZE
@@ -1480,8 +1457,7 @@ BattleCommand_Stab:
 	call GetBattleVar
 	ld [wCurType], a
 	farcall DoWeatherModifiers
-	; Modern critical damage includes the formula's +2 and follows weather,
-	; before STAB and type effectiveness. Confusion never reaches this hook.
+	; Crits apply before STAB and type effectiveness.
 	call ApplyCriticalDamageMultiplier
 
 	ld hl, wBattleMonType1
@@ -1502,8 +1478,7 @@ BattleCommand_Stab:
 	set 7, [hl]
 
 .matchup
-	; Use the combined chart result for damage and ability checks. Applying
-	; two rows separately lost odd damage when a resistance came first.
+	; Apply both types at once, as doing it in two steps loses odd damage.
 	call BattleCheckTypeMatchup
 	ld a, [wTypeMatchup]
 	and a
@@ -1534,8 +1509,7 @@ BattleCommand_Stab:
 	ret
 
 .apply_matchup
-	; Nonzero matchups are powers of two. The chart's tenths encoding
-	; truncates a double resistance to 2, but the hit takes exactly 1/4.
+	; A double resistance is stored as 2 (0.2x), but should be 1/4.
 	cp EFFECTIVE
 	ret z
 	ld hl, wCurDamage
@@ -1577,10 +1551,7 @@ BattleCommand_Stab:
 	ret
 
 CheckTypeMatchupFar::
-; FarCall_de-able entry for the switch AI (engine/battle/ai/switch.asm),
-; which lives in another bank: b = offensive type, hl = defender's types.
-; (A separate entry because both of CheckTypeMatchup's inputs live in
-; registers the farcall macro clobbers.)
+; For farcalls: b = attacking type, hl = defender's types.
 	ld a, b
 	jp CheckTypeMatchup
 
@@ -1595,8 +1566,7 @@ BattleCheckTypeMatchup:
 	call GetBattleVar ; preserves hl, de and bc
 	; fallthrough
 CheckTypeMatchup:
-; a = offensive type, hl = defender's two types. AI callers use this entry
-; directly; BattleCheckTypeMatchup supplies the current move type above.
+; a = attacking type, hl = defender's types.
 	push hl
 	push de
 	push bc
@@ -1690,8 +1660,8 @@ CheckTypeMatchup:
 
 BattleCommand_ResetTypeMatchup:
 ; Reset the type matchup multiplier to 1.0, if the type matchup is not 0.
-; If there is immunity in play, the move automatically misses.
-	; Modern Bide's stored damage ignores type immunity.
+; If there is immunity in play, the move automatically misses, except for
+; Bide.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_BIDE
@@ -1717,8 +1687,6 @@ BattleCommand_ResetTypeMatchup:
 	ld [wTypeMatchup], a
 	ret
 
-; engine/battle/ai/switch.asm used to live here; it moved to the
-; "Enemy Trainers" section (see main.asm) when this bank filled up.
 
 INCLUDE "data/types/type_matchups.asm"
 
@@ -1837,9 +1805,7 @@ BattleCommand_CheckHit:
 	ret z ; Bide's release does not roll accuracy
 	cp EFFECT_SKILL_SWAP
 	ret z ; Always hits eligible targets; protection/priority checks ran above.
-	; Showdown `accuracy: true` status moves (Roar, Yawn, Defog, ...) and
-	; Minimize-punishing moves against a minimized target skip the roll, so
-	; neither evasion nor Wonder Skin can make them miss.
+	; Moves that never miss skip the accuracy roll.
 	farcall CurrentMoveSkipsAccuracy_Core
 	ret c
 
@@ -1980,9 +1946,8 @@ BattleCommand_CheckHit:
 	ret
 
 .FlyDigMoves:
-; Return z if the current move can hit the opponent: it isn't semi-
-; invulnerable, the move reaches it, or No Guard is on the field. The move
-; lists and rules are shared with the stab-time ability hooks.
+; Return z if the move can hit: the target isn't semi-invulnerable, the move
+; reaches it, or No Guard is active.
 	farcall SemiInvulnerableMiss_Core
 	ret
 
@@ -2037,8 +2002,7 @@ BattleCommand_CheckHit:
 	ret
 
 .StatModifiers:
-	; Return the adjusted accuracy in b. Keep the base accuracy intact
-	; so later kicks don't multiply the same stat stages a second time.
+	; Return the adjusted accuracy in b, keeping the base value for later hits.
 	ldh a, [hBattleTurn]
 	and a
 
@@ -2271,9 +2235,7 @@ BattleCommand_MoveAnimNoSub:
 	jr z, .alternate_anim
 	cp EFFECT_TRIPLE_KICK
 	jr z, .triplekick
-	; Weather Ball's animation branches on wBattleAnimParam, which is this same
-	; byte, so recompute it from the weather here instead of just clearing it.
-	; Every other move still leaves this call with the counter cleared.
+	; Weather Ball's animation parameter shares this byte.
 	farcall WeatherBallRestoreAnimParam
 
 .triplekick
@@ -2315,16 +2277,14 @@ BattleCommand_MoveAnimNoSub:
 	jp PlaySelectedFXAnim
 
 .twin_beam_anim
-	; Derive the beam from the actual loop count rather than alternating
-	; animation scratch state, so each hit plays its upstream phase.
+	; Pick the beam from the hit count.
 	ld a, [de]
 	ld [wKickCounter], a
 	jr .triplekick
 
 BattleCommand_StatUpAnim:
 BattleCommand_StatDownAnim:
-; The old wobble/flash hack is gone; the generic stat-down animation
-; (played from BattleCommand_StatDownMessage) replaces it.
+; The stat drop animation plays with the message instead.
 	ld a, [wAttackMissed]
 	and a
 	jp nz, BattleCommand_MoveDelay
@@ -2341,9 +2301,8 @@ BattleCommand_StatUpDownAnim:
 	jp PlaySelectedFXAnim
 
 CheckSpreadAnimation:
-; nz if a previous target already saw this animation. An attack that
-; missed its first target can still animate on the next one. Each Dragon
-; Darts projectile animates separately, just like a normal double hit.
+; nz if a previous target already saw this animation. Dragon Darts always
+; replays it.
 	ld a, [wDBSpreadAnimated]
 	and a
 	ret nz
@@ -2496,9 +2455,7 @@ BattleCommand_ApplyDamage_:
 	jp StdBattleTextbox
 
 .focus_band_text
-	; a = b - 1: 1 = Focus Band, 2 = Focus Sash. The Sash was consumed
-	; before damage (its slot is 0 now), so its name was buffered back in
-	; EndureFocusSashInEffect_Core; only the Band re-reads the item here.
+	; 1 = Focus Band, 2 = Focus Sash (already consumed, so its name was buffered).
 	dec a
 	jr nz, .print_hung_on
 	call GetOpponentItem
@@ -2510,8 +2467,7 @@ BattleCommand_ApplyDamage_:
 	jp StdBattleTextbox
 
 .update_damage_taken
-	; Infiltrator and sound moves route damage through a Substitute to the
-	; holder, so the hit counts for damage-taken bookkeeping and Rage Fist.
+	; Moves that bypass a Substitute count as a hit on the holder.
 	push bc
 	farcall UserMoveBypassesSubstitute_Core
 	pop bc
@@ -2593,8 +2549,7 @@ GetFailureResultText:
 	cp EFFECT_JUMP_KICK
 	ret nz
 
-	; Gen V+ (Showdown onMoveFail): any failure - a miss, Protect, or a
-	; target immune to the move - crashes for half the user's max HP.
+	; Any failure crashes for half the user's max HP.
 	farcall JumpKickCrashDamage_Core
 	ld hl, CrashedText
 	call StdBattleTextbox
@@ -2705,29 +2660,17 @@ BattleCommand_CheckFaint:
 ; checkfaint
 
 ; Faint the opponent if its HP reached zero
-;  and faint the user along with it if it used Destiny Bond.
-; Ends the move effect if the opponent faints, except for pivot moves,
-; which still have to switch their user out after scoring a KO.
+; and faint the user along with it if it used Destiny Bond.
+; Ends the move effect if the opponent faints, except for pivot moves.
 
-; Also the post-hit hook for contact abilities and the deferred Disguise
-; reveal. checkfaint (unlike kingsrock) is present in EVERY damaging move
-; script - secondary-effect scripts (PoisonHit, FlinchHit, ConfuseHit, ...)
-; have no kingsrock, which previously meant no contact procs off those
-; moves and a Mimikyu whose Disguise blocked them without ever busting.
-; It runs after applydamage/criticaltext/supereffectivetext, a text-safe
-; spot, and before faint processing (the hook guards fainted sides itself).
+; Contact abilities and Disguise. Every damaging script has checkfaint, but
+; not kingsrock.
 	farcall RunContactAbilitiesHook
-	; A committed Gas explosion still suppresses berry abilities below.
-	; Clear its marker at move completion, after the whole hit has resolved.
+	; Cleared at the end of the move.
 
 	farcall CheckTargetFaintedWithCheat
 	jr z, .fainted
-	; Modern berry timing: a mon knocked below its berry threshold eats
-	; immediately after the hit (here, after checkfaint's HP read confirms
-	; it survived), not at end of turn. This covers every damaging move,
-	; and multi-hit moves eat between hits. The end-of-turn
-	; HandleHealingItems call still covers chip damage (weather, Leech
-	; Seed, poison, ...); consuming the item here is the double-eat guard.
+	; Eat a Berry right after the hit, even between multi-hit strikes.
 	farcall CheckBerserkBerryDelay_Core
 	ret c
 	farcall HandleHPHealingItem
@@ -2828,10 +2771,7 @@ BattleCommand_CheckFaint:
 	jr .finish
 
 .u_turn_ko
-	; Skip BuildOpponentRage for a fainted target, but still perform the
-	; pivot before ending the move script. The completed move's after-move
-	; events (Life Orb recoil, Moxie, Pickpocket) belong to the attacker
-	; that scored the KO, so resolve them before it switches out.
+	; Run the after-move events before the pivot switches the user out.
 	farcall RunAfterMoveAbilities_Core
 	call BattleCommand_UTurn
 	jr .finish
@@ -2912,15 +2852,13 @@ EndMoveEffect:
 	ld [hli], a
 	ld [hli], a
 	ld [hl], a
-	; close any savemiss scope the aborted script left open (audit #6)
+	; close any savemiss scope the script left open
 	xor a
 	ld [wPreStatScopeActive], a
 	ret
 
 BattleCommand_DamageStats:
 ; damagestats
-; Body in the Battle Effect Overflow bank (relocated for bank space;
-; also implements Sacred Sword / Body Press / Foul Play stat swaps).
 	callfar BattleDamageStats_Core
 	ret
 
@@ -3025,7 +2963,7 @@ BattleCommand_DamageCalc:
 	ret z
 
 .skip_zero_damage_check
-	; Technician compares the base power this hit actually uses.
+	; Technician checks the power this hit really uses.
 	farcall RecordDamageCalcPower_Core
 	xor a
 	ld [wIsConfusionDamage], a
@@ -3115,8 +3053,7 @@ ConfusionDamageCalc:
 	cp b
 	jr nz, .DoneItem
 
-	; Struggle's move data uses Normal as a placeholder. Like STAB, a
-	; type-specific held item cannot boost the actual typeless attack.
+	; Struggle is typeless, so type-boosting items don't apply.
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
@@ -3156,7 +3093,7 @@ ConfusionDamageCalc:
 	ldh a, [hProduct]
 	ld b, a
 	ldh a, [hProduct + 1]
-	or b ; vanilla tested a dead register here (audit #26)
+	or b
 	jr nz, .Cap
 
 	ldh a, [hProduct + 2]
@@ -3224,7 +3161,7 @@ ApplyCriticalDamageMultiplier:
 	and a
 	ret z
 
-; x1.5 (modern crit multiplier): damage + (damage >> 1), truncated
+; x1.5: damage + (damage >> 1)
 	push hl
 	push de
 ; hl = damage
@@ -3314,7 +3251,6 @@ BattleCommand_ConstantDamage:
 	ld a, 0
 	jr nz, .got_power
 	ld b, 1
-	jr .got_power
 
 .got_power
 	ld hl, wCurDamage
@@ -3329,9 +3265,8 @@ BattleCommand_ConstantDamage:
 	jr z, .reversal_got_hp
 	ld hl, wEnemyMonHP
 .reversal_got_hp
-	; Compute floor(current HP * 48 / max HP) without rounding down
-	; a three-digit maximum to fit the one-byte divisor. The quotient
-	; is bounded by the HP bar length, so at most 48 subtractions.
+	; floor(HP * 48 / max HP) by repeated subtraction, so large max HP keeps its
+	; precision.
 	xor a
 	ldh [hMultiplicand + 0], a
 	ld a, [hli]
@@ -3605,8 +3540,7 @@ DoSubstituteDamage:
 	jr z, .got_hp
 	ld de, wPlayerSubstituteHP
 .got_hp
-	; Damage, draining and recoil are based on the HP actually lost by the
-	; Substitute. Preserve that damage for the move's remaining commands.
+	; Keep the damage done to the Substitute for draining and recoil.
 	ld a, [de]
 	ld b, a
 
@@ -3644,12 +3578,12 @@ DoSubstituteDamage:
 	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
 	call z, AppearUserLowerSub
 	call BattleCommand_SwitchTurn
-	; Keep the effect byte: self changes and Sheer Force/Life Orb depend on
-	; it. wHitSubstitute blocks target secondaries and held/contact reactions.
+	; Keep the effect byte for self changes and Sheer Force. wHitSubstitute blocks
+	; the rest.
 	jp RefreshBattleHuds
 
 .done
-	ret ; checkfaint now sees the retained damage and applies Life Orb once
+	ret ; checkfaint applies Life Orb
 
 UpdateMoveData:
 	ld a, BATTLE_VARS_MOVE_ANIM
@@ -3663,8 +3597,8 @@ UpdateMoveData:
 	ld [wNamedObjectIndexBuffer], a
 
 	call GetMoveData
-	; Weather Ball must resolve after turn order and earlier actions can change
-	; the weather, but before any type-sensitive ability or damage logic.
+	; The weather can change earlier in the turn, so do this just before the
+	; damage.
 	farcall WeatherBallUpdateMoveStruct
 	farcall AbilityConvertMoveType
 	; Hidden Power: the user's own type, fixed power, and the category its
@@ -3714,18 +3648,14 @@ BattleCommand_SleepTarget:
 	jp c, PrintDidntAffect2
 
 	call AnimateCurrentMove
-; Modern sleep duration: 1-3 turns (the old roll was 2-7; the Battle
-; Tower's special shorter roll is gone with it). The roll uses the upper
-; nibble's low bits (swap) so the debug harness's forced RNG values
-; ($14/$B4, whose low bits are %00) exit the reject-zero loop - see the
-; rng contract comment in tools/battletest/state.py.
+; Sleep lasts 1-3 turns.
+; swap lets the battle tester's fixed random values leave this loop.
 .random_loop
 	call BattleRandom
 	swap a
 	and %11
 	jr z, .random_loop
-	; The counter is decremented before the "still asleep?" check and the
-	; mon acts on the turn it reaches 0, so 1-3 turns of sleep need 2-4.
+	; The mon wakes on the turn the counter reaches 0, so add 1.
 	inc a
 	ld [de], a
 	call UpdateOpponentInParty
@@ -3745,31 +3675,41 @@ BattleCommand_SleepTarget:
 	pop hl
 	jp StdBattleTextbox
 
-BattleCommand_PoisonTarget:
-; poisontarget
-
+CanPoisonTarget:
+; Carry if a move's side effect can poison the opponent.
 	call CheckSubstituteOpp
-	ret nz
+	jr nz, .no
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 	and a
-	ret nz
+	jr nz, .no
 	ld a, [wTypeModifier]
 	and $7f
-	ret z
+	jr z, .no
 	call CheckIfTargetIsPoisonType
-	ret z
+	jr z, .no
 	call GetOpponentItem
 	ld a, b
 	cp HELD_PREVENT_POISON
-	ret z
+	jr z, .no
 	ld a, [wEffectFailed]
 	and a
-	ret nz
+	jr nz, .no
 	call SafeCheckSafeguard
-	ret nz
+	jr nz, .no
 	farcall AbilityPreventsPoison
-	ret c
+	ccf
+	ret
+
+.no
+	and a
+	ret
+
+BattleCommand_PoisonTarget:
+; poisontarget
+
+	call CanPoisonTarget
+	ret nc
 
 	call PoisonOpponent
 	ld de, ANIM_PSN
@@ -3786,30 +3726,8 @@ BattleCommand_PoisonTarget:
 BattleCommand_ToxicTarget:
 ; toxictarget
 
-	call CheckSubstituteOpp
-	ret nz
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVarAddr
-	and a
-	ret nz
-	ld a, [wTypeModifier]
-	and $7f
-	ret z
-	call CheckIfTargetIsPoisonType
-	ret z
-	call GetOpponentItem
-	ld a, b
-	cp HELD_PREVENT_POISON
-	ret z
-	ld a, [wEffectFailed]
-	and a
-	ret nz
-	call SafeCheckSafeguard
-	ret nz
-	; Poison Fang-style toxic secondaries must respect Immunity,
-	; Pastel Veil and Magic Bounce prevention just like regular poison.
-	farcall AbilityPreventsPoison
-	ret c
+	call CanPoisonTarget
+	ret nc
 
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
 	call GetBattleVarAddr
@@ -3880,8 +3798,7 @@ BattleCommand_Poison:
 	ld a, [wAttackMissed]
 	and a
 	jr nz, .failed
-	; ability check BEFORE applying/printing anything (previously the
-	; prevented path still printed "was poisoned!")
+	; check the ability before printing anything
 	farcall AbilityPreventsPoison
 	jp c, PrintDidntAffect2
 	call .check_toxic
@@ -3934,8 +3851,7 @@ BattleCommand_Poison:
 	ret
 
 CheckIfTargetIsPoisonType:
-	; z if the target is immune to poison by type (Poison or Steel).
-	; Corrosion ignores that typing (body relocated).
+	; z if the target's type blocks poison. Corrosion ignores this.
 	push hl
 	farcall CheckPoisonTypeImmunity_Core
 	pop hl
@@ -3970,8 +3886,8 @@ BattleCommand_EatDream:
 	jp StdBattleTextbox
 
 SapHealth:
-	; bc = HP drained: half the damage (3/4 for Draining Kiss), rounded,
-	; at least 1 (including Substitute damage). Big Root adds 30%.
+	; bc = HP drained: 1/2 of the damage (3/4 for Draining Kiss), plus 30% with
+	; Big Root.
 	farcall DrainedHPAmount_Core
 	farcall ModernBigRoot_Core
 	ld a, b
@@ -4066,7 +3982,7 @@ BattleCommand_BurnTarget:
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 	and a
-	ret nz ; Fire moves no longer thaw a frostbitten target
+	ret nz ; Fire moves don't cure frostbite
 	ld a, [wTypeModifier]
 	and $7f
 	ret z
@@ -4169,8 +4085,6 @@ BattleCommand_FreezeTarget:
 
 BattleCommand_ParalyzeTarget:
 ; paralyzetarget
-; Body in Battle Effect Overflow (adds the Limber check - secondary
-; paralysis used to bypass it - and Synchronize).
 	farcall BattleParalyzeTarget_Core
 	ret
 
@@ -4270,9 +4184,7 @@ BattleCommand_StatUp:
 	jp MinimizeDropSub
 
 BattleCommand_SwaggerBoost:
-; Resolve the targeted boost's ability before switching perspectives.
-; Mold Breaker ignores the recipient's Contrary; genuine self-raises
-; continue to use RaiseStat's ordinary Contrary hook.
+; Mold Breaker ignores the target's Contrary.
 	farcall GetOpponentIgnorableAbility_b
 	ld a, b
 	cp CONTRARY
@@ -4286,8 +4198,7 @@ BattleCommand_SwaggerBoost:
 .contrary
 	call BattleCommand_StatUp
 .finish
-	; A capped boost does not prevent Swagger's separate confusion effect.
-	; Keep the cap message, but don't let failuretext end the entire move.
+	; A capped boost doesn't stop Swagger's confusion.
 	ld a, [wFailedMessage]
 	cp 2
 	jr nz, .restore_turn
@@ -4503,17 +4414,11 @@ BattleCommand_StatDown::
 
 	ld [wLoweredStat], a
 
-	; NOTE: the label below starts a new local-label scope, so these
-	; references must be fully qualified
-	; Ability-driven drops (Intimidate, Mirror Armor, Tangling Hair;
-	; wAbilityStatDropFlag) have no move behind them - the move-effect byte
-	; is stale - so skip the self-drop shortcut and test Mist directly.
+	; Ability drops have no move behind them, so test Mist directly.
 	ld a, [wAbilityStatDropFlag]
 	and a
 	jr nz, .AbilityDrivenDrop
-	; Self-inflicted drops (Close Combat, Draco Meteor, Shell Smash) skip
-	; Mist and stat-drop-protecting abilities: you can always lower your
-	; own stats... unless Contrary inverts the drop into a raise (canon).
+	; You can always lower your own stats, unless Contrary raises them.
 	call CheckSelfInflictedStatDrop
 	jr nz, .NotSelfInflicted
 	farcall ContraryInvertsSelfDrop
@@ -4524,16 +4429,13 @@ BattleCommand_StatDown::
 	ld [wFailedMessage], a
 	ret
 .NotSelfInflicted
-	; A missed move or a failed secondary roll lowers nothing, so Clear
-	; Amulet, Clear Body, Contrary and Mirror Armor must not react to it.
+	; A miss lowers nothing, so abilities mustn't react.
 	ld a, [wAttackMissed]
 	ld b, a
 	ld a, [wEffectFailed]
 	or b
 	jp nz, StatDownSkipProtect.Failed
-	; A Substitute blocks a move's stat drop outright, before the target's
-	; abilities can react to it (Contrary/Clear Body/Mirror Armor banners
-	; must not fire behind a sub). Reflection already ran in DoMove.
+	; A Substitute blocks the drop before abilities can react.
 	call CheckSubstituteOpp
 	jp nz, StatDownSkipProtect.Failed
 .SubChecked
@@ -4543,8 +4445,7 @@ BattleCommand_StatDown::
 	jp c, StatDownSkipProtect.Failed
 	jr StatDownSkipProtect
 .AbilityDrivenDrop
-	; A Substitute also blocks Intimidate & co. outright (canon) - no
-	; Contrary/Clear Body reaction fires behind it.
+	; A Substitute also blocks Intimidate and other ability drops.
 	ld a, [wEntryWebStatDrop]
 	and a
 	jr nz, .ability_mist ; entry webs also affect a Baton Passed Substitute
@@ -4589,26 +4490,15 @@ StatDownSkipProtect::
 	ld b, 1
 
 .ComputerMiss:
-	; Consume the ability/self-drop marker. Move accuracy is the only miss
-	; roll: modern enemy stat drops have no extra 25% random failure.
-	; NOTE: hl still points at the stat-level slot and is written through
-	; at .SelfInflicted below - it must survive this marker check. Without
-	; the push/pop, every stat drop wrote its new stage into
-	; wDisguiseBusted instead of the stat-level array (found 2026-08-09 by
-	; the battle tester's Intimidate smoke test).
+	; Clear the marker. Preserve hl (stat level), used at .SelfInflicted.
 	push hl
 	ld hl, wDisguiseBusted
 	bit 6, [hl]
 	res 6, [hl]
 	pop hl
-	; Both bit-6 setters (AbilityLowerOppStat via .AbilityDrivenDrop, and
-	; ContraryCheckRaise for the holder's own raise) already resolved the
-	; Substitute question; re-checking here made a Contrary holder's own
-	; sub swallow its Swords Dance (audit 2026-08-28 #12).
+	; These already checked for a Substitute.
 	jr nz, .SelfInflicted
-	; ...and not self-inflicted drops (the user "targets" itself via
-	; switchturn, which would wrongly enable the AI miss roll for the
-	; player's own Close Combat / Draco Meteor / Shell Smash)
+	; nor for the user's own drops
 	call CheckSelfInflictedStatDrop
 	jr z, .SelfInflicted
 .DidntMiss:
@@ -4678,28 +4568,20 @@ StatDownSkipProtect::
 	ld a, 1
 	ld [wAttackMissed], a
 .ClearAbilityDropFlag:
-; An ability-driven drop (Intimidate, Mirror Armor, Tangling Hair) sets
-; bit 6 of wDisguiseBusted to skip the 25% computer-miss roll; normally
-; .ComputerMiss consumes it, but these exits can be reached first. Clear
-; it so it can't leak into the enemy's next move-based stat drop.
+; These exits can skip the code that consumes this flag, so clear it here.
 	ld hl, wDisguiseBusted
 	res 6, [hl]
 	ret
 
 CheckSelfInflictedStatDrop::
-; Returns z if the current move's stat drop hits the user itself
-; (applied through switchturn). These skip Mist, protective abilities,
-; the 25% AI miss roll and the substitute check.
-; Also farcalled by RunStatDropReaction (Defiant/Competitive must not
-; react to the user's own drops) - the self-drop scripts keep the savemiss
-; scope open across flushstatmessages for exactly this reason.
+; z if the current move's stat drop hits the user itself. Works until
+; savemiss's scope is closed.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	call .IsSelfDropEffect
 	ret z
-	; `switchturn` makes BATTLE_VARS_MOVE_EFFECT point at the other
-	; battler's move. Recover the originating effect saved by `savemiss`,
-	; but only while that scope is active and the turn has actually flipped.
+	; switchturn points to the other battler's move, so use the effect saved by
+	; savemiss.
 	ld a, [wPreStatScopeActive]
 	and a
 	jr z, .not_self
@@ -4737,9 +4619,7 @@ CheckSelfInflictedStatDrop::
 	ret
 
 CheckMist:
-	; Every opponent-inflicted drop respects Mist, including modern effects
-	; outside the original Gen 2 effect-id ranges (Snarl, Defog, ...).
-	; Infiltrator bypasses Mist just as it bypasses screens and Safeguard.
+	; Mist blocks every drop from the opponent, unless it has Infiltrator.
 	farcall GetTrueUserAbility_b
 	ld a, b
 	cp INFILTRATOR
@@ -4747,8 +4627,7 @@ CheckMist:
 	farcall OppMistSide ; (double battles: or its partner's Mist)
 	ret
 
-; The stat message implementations (and the generic stat up/down animation
-; helpers they use) live in the Battle Effect Overflow bank; this bank is full.
+; These are in the Battle Effect Overflow bank.
 BattleCommand_StatUpMessage::
 	callfar StatUpMessage_Core
 	ret
@@ -4765,8 +4644,7 @@ BattleCommand_DeferStatMessages:
 
 BattleCommand_FlushStatMessages:
 ; flushstatmessages
-; Play the stat up anim once + combined message for all recorded raises,
-; then the stat down anim once + combined message for all recorded drops.
+; One animation and message for all raises, then for all drops.
 	callfar FlushStatMessages_Core
 	ret
 
@@ -4875,9 +4753,7 @@ INCLUDE "data/battle/stat_multipliers.asm"
 
 BattleCommand_AllStatsUp:
 ; allstatsup
-	; AllStatsUp clears wAttackMissed between its individual boosts. Preserve
-	; a genuine miss from the damaging move instead of turning it into five
-	; successful boosts.
+; Keep a real miss, as AllStatsUp clears wAttackMissed between boosts.
 	ld a, [wPreStatAttackMiss]
 	and a
 	ret nz
@@ -4913,9 +4789,7 @@ BattleCommand_AllStatsUp:
 
 BattleCommand_ResetMiss:
 ; resetmiss
-; Clears the miss/failure flags between the stat changes of multi-stat
-; moves (Bulk Up, Calm Mind, Dragon Dance, Hone Claws, Shell Smash,
-; Close Combat), so one maxed/failed stat doesn't cancel the others.
+; Clear the flags between boosts, so one maxed stat doesn't stop the rest.
 	xor a
 	ld [wEffectFailed], a
 	; fallthrough
@@ -4926,9 +4800,7 @@ ResetMiss:
 
 BattleCommand_SaveMiss:
 ; savemiss
-; Preserve the move's actual hit result across a self-stat command. Stat
-; commands also use wAttackMissed as their own failure flag, so resetting it
-; afterward without this snapshot can turn a real miss into a false hit.
+; Save the move's real hit result, as stat commands reuse wAttackMissed.
 	ld a, [wAttackMissed]
 	ld [wPreStatAttackMiss], a
 	ldh a, [hBattleTurn]
@@ -4978,9 +4850,6 @@ BattleCommand_Curl:
 
 BattleCommand_TripleKick:
 ; triplekick
-; Body in Battle Effect Overflow bank (see BattleTripleKick_Core).
-; The dispatcher jumps to command handlers with this bank active, so the
-; handler itself must live here even though the body was relocated.
 	callfar BattleTripleKick_Core
 	ret
 
@@ -5145,8 +5014,7 @@ SetBattleDraw:
 BattleCommand_ForceSwitch:
 ; forceswitch
 
-	; Circle Throw / Dragon Tail only drag out a target they actually hit.
-	; A hit absorbed (or broken) by its Substitute leaves it in place.
+	; Circle Throw and Dragon Tail don't drag out a Substitute.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_CIRCLE_THROW
@@ -5220,8 +5088,7 @@ BattleCommand_ForceSwitch:
 .trainer
 	call CheckAnyOtherAliveEnemyMons
 	jp z, .fail
-	; Gen V+: phazing works even when its user acts first. The replacement
-	; then loses the action its predecessor had queued (see below).
+	; Phazing works even when its user moves first.
 	call UpdateEnemyMonInParty
 	ld a, $1
 	ld [wKickCounter], a
@@ -5254,24 +5121,18 @@ BattleCommand_ForceSwitch:
 	jr z, .random_loop_trainer
 	inc a
 	ld [wEnemySwitchMonIndex], a
-	; Forced switches still count as leaving battle for Natural Cure and
-	; Regenerator. ForceEnemySwitch bypasses EnemyMonEntrance, so run the
-	; outgoing enemy's switch-out hook explicitly.
+	; ForceEnemySwitch skips the usual switch-out abilities.
 	farcall RunEnemySwitchOutAbilities
 	callfar ForceEnemySwitch
 
 	ld hl, DraggedOutText
 	call StdBattleTextbox
 
-	; Dragged-in mons run entry abilities too (Intimidate, weather, Trace,
-	; Cloud Nine refresh...). ForceEnemySwitch left the turn on the enemy
-	; (incoming) side via ShowSetEnemyMonAndSendOutAnimation's SetEnemyTurn.
+	; The turn is on the incoming side here.
 	ld hl, SpikesDamageAndEntryAbilities
 	call CallBattleCore
-	; If the player acted first, the dragged-in mon must not carry out the
-	; move its predecessor selected: move $ff ends that turn in CheckTurn.
-	; A reflected phaze (Magic Bounce guard) drags the original user, whose
-	; action is already running, so leave its move alone.
+	; The dragged-in mon mustn't use its predecessor's move. If Magic Bounce
+	; reflected this, the action is already running, so leave it.
 	ld a, [wDisguiseBusted + 1]
 	bit 6, a
 	ret nz
@@ -5359,8 +5220,7 @@ BattleCommand_ForceSwitch:
 	jr z, .random_loop_trainer_playeristarget
 
 	ld [wCurPartyMon], a
-	; SwitchPlayerMon records wLastPlayerMon itself, but an ability lookup
-	; after it runs would see the incoming mon. Run the outgoing ability first.
+	; Must run before SwitchPlayerMon changes the active mon.
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
 	farcall RunPlayerSwitchOutAbilities
@@ -5370,12 +5230,10 @@ BattleCommand_ForceSwitch:
 	ld hl, DraggedOutText
 	call StdBattleTextbox
 
-	; Entry abilities for the dragged-in player mon. SwitchPlayerMon ->
-	; SendOutPlayerMon already ran SetPlayerTurn, so the turn holder is the
-	; incoming side here, matching every other entry-ability site.
+	; The turn is on the incoming side here.
 	ld hl, SpikesDamageAndEntryAbilities
 	call CallBattleCore
-	; Enemy acted first: cancel the action the player's previous mon queued.
+	; The enemy acted first, so cancel the last mon's action.
 	ld a, [wDisguiseBusted + 1]
 	bit 6, a
 	ret nz
@@ -5483,8 +5341,7 @@ BattleCommand_EndLoop:
 	ld [de], a
 	inc a
 	ld [bc], a
-	; Rough Skin / Iron Barbs / Rocky Helmet may already have knocked the
-	; attacker out on the first hit: then there are no more hits.
+	; Contact damage may have knocked out the attacker.
 	farcall UserHasFainted
 	jr nz, .loop_back_to_critical
 	ld a, 1
@@ -5500,12 +5357,10 @@ BattleCommand_EndLoop:
 	dec a
 	ld [de], a
 	jr z, .done_loop
-	; Rough Skin / Iron Barbs / Rocky Helmet can reduce the attacker to 0
-	; HP mid-loop; a fainted attacker must not keep hitting (audit
-	; 2026-08-28 #8).
+	; Contact damage may have knocked out the attacker.
 	farcall UserHasFainted
 	jr nz, .loop_back_to_critical
-	; "Hit N times!" should count the hits that actually landed
+	; count the hits that actually landed
 	ld a, [de]
 	ld h, a
 	ld a, [bc]
@@ -5537,8 +5392,7 @@ BattleCommand_EndLoop:
 	ret
 
 .loop_back_to_critical
-	; Triple Kick and Triple Axel roll accuracy for each strike. The
-	; ordinary hit check handles Skill Link, Loaded Dice and No Guard.
+	; Triple Kick and Triple Axel roll accuracy for each hit.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_TRIPLE_KICK
@@ -5549,8 +5403,7 @@ BattleCommand_EndLoop:
 	ld a, [wAttackMissed]
 	and a
 	jr z, .repeat_hit
-	; A later miss ends a successful attack. Report the landed hits and
-	; finish the loop normally, including Substitute and King's Rock.
+	; A later miss ends the move normally.
 	xor a
 	ld [wAttackMissed], a
 	ld a, [wKickCounter]
@@ -5574,22 +5427,20 @@ BattleCommand_EndLoop:
 	ret
 
 BattleCommand_FakeOut:
-; The old vanilla fakeout command is unused now that Fake Out is a real
-; damaging move (its script uses firstimpressioncheck + flinchtarget),
-; so this label just falls through to FlinchTarget's logic.
+; Unused, as Fake Out is now a damaging move.
 
 	; fallthrough
 
 BattleCommand_FlinchTarget:
 	call CheckSubstituteOpp
 	ret nz
-	; a user KO'd by contact recoil can't flinch anyone (audit #21)
+	; a fainted user can't flinch anyone
 	farcall UserHasFainted
 	ret z
 
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
-	and SLP ; frostbite doesn't stop the mon moving, so it can still flinch
+	and SLP ; frostbite doesn't prevent flinching
 	ret nz
 
 	call CheckOpponentWentFirst
@@ -5623,9 +5474,7 @@ CheckOpponentWentFirst:
 	ret
 
 GetMoveRestrictionDuration:
-; b = initial Taunt or Encore counter. An action that is already underway
-; (including the original move during Magic Bounce) cannot be restricted.
-; Return z if the opponent still has an action to take this turn.
+; b = Taunt or Encore turns. z if the opponent still has to act this turn.
 	ld b, 4
 	ld a, [wDisguiseBusted + 1]
 	bit 6, a
@@ -5642,7 +5491,7 @@ BattleCommand_HeldFlinch:
 	ld a, [wAttackMissed]
 	and a
 	ret nz
-	; a user KO'd by contact recoil can't flinch anyone (audit #21)
+	; a fainted user can't flinch anyone
 	farcall UserHasFainted
 	ret z
 	; A late flinch must not cancel recharge after the target already acted.
@@ -5808,7 +5657,7 @@ BattleCommand_Charge:
 	ld c, l
 	ld de, 4
 	ld hl, .move_messages
-	call IsInHalfwordArray ; hl will point to the low byte of the found item
+	call IsInHalfwordArray ; hl = low byte of the found item
 	jr c, .found_text
 	ld hl, .move_messages
 .found_text
@@ -5882,15 +5731,13 @@ BattleCommand_GigaHammerSetLock:
 	ret
 
 BattleCommand_SuckerPunchCheck:
-; Sucker Punch fails unless the target is about to use a damaging move
-; (body in the Battle Effect Overflow bank, see BattleSuckerPunch_CheckCore).
+; Fails unless the target is about to use a damaging move.
 	callfar BattleSuckerPunch_CheckCore
 	ret nc
 	jr FailMoveAndEnd
 
 BattleCommand_FirstImpressionCheck:
-; First Impression only works during the user's first action opportunity
-; after entering battle. Its PP and turn have already been consumed.
+; Only works on the user's first turn after entering battle.
 	ld a, [wFirstImpressionThisTurn]
 	and a
 	ret nz
@@ -5988,7 +5835,7 @@ BattleCommand_ConfuseTarget:
 	ret nz
 	call CheckSubstituteOpp
 	ret nz
-	; Own Tempo (secondary confusion used to bypass it)
+	; Own Tempo
 	farcall AbilityPreventsConfusion
 	ret c
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
@@ -6036,9 +5883,7 @@ BattleCommand_FinishConfusingTarget:
 	ld bc, wPlayerConfuseCount
 
 .got_confuse_count
-	; Re-fetch the target's SUBSTATUS3 address: the calls above
-	; (CheckSubstituteOpp, AbilityPreventsConfusion) clobber hl, so it can no
-	; longer be relied on to point at the opponent's status here.
+	; The calls above clobber hl.
 	push bc
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVarAddr
@@ -6237,17 +6082,16 @@ BattleCommand_Heal:
 	call CompareMove
 	jr nz, .not_rest
 
-	; Rest called by Sleep Talk fails: the user is already asleep (Gen III+).
-	; It must not refill HP or restart the sleep counter.
+	; Rest fails if called by Sleep Talk.
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVar
 	and SLP
 	jp nz, BattleEffect_ButItFailed
 
-	; Rest fails for Insomnia / Vital Spirit users (canon)
+	; Rest fails with Insomnia / Vital Spirit
 	farcall UserCantRest
 	jp c, BattleEffect_ButItFailed
-	cp a ; restore z: the pushed flags below feed .not_rest's jr z
+	cp a ; restore z for .not_rest
 
 	push hl
 	push de
@@ -6290,8 +6134,7 @@ BattleCommand_Heal:
 	ld hl, GetMaxHP
 	call CallBattleCore
 	call .finish
-	; Rest inflicted sleep on the user. Resolve its Berry before the
-	; opponent's next action or Bad Dreams, honoring Unnerve and Klutz.
+	; Cure Rest's sleep with a Berry right away.
 	call BattleCommand_SwitchTurn
 	farcall UseHeldStatusHealingItem
 	jp BattleCommand_SwitchTurn
@@ -6438,7 +6281,7 @@ PrintParalyze:
 	jp StdBattleTextbox
 
 CheckSubstituteOpp:
-; nz = a Substitute is in the way (Infiltrator ignores it; body relocated)
+; nz if a Substitute is in the way. Infiltrator ignores it.
 	push hl
 	farcall CheckSubstituteOpp_Core
 	pop hl
@@ -6506,8 +6349,7 @@ BattleCommand_ArenaTrap:
 	call CheckTargetType
 	jr z, .failed
 
-	; Switching, fleeing and Teleport all check the opposing trapper's
-	; flag. Store it on the user, including when Magic Bounce reflects it.
+	; Set on the user of the trapping move.
 	farcall DB_TrapOpponent
 	jr c, .failed
 	call AnimateCurrentMove
@@ -6523,8 +6365,7 @@ INCLUDE "engine/battle/move_effects/nightmare.asm"
 BattleCommand_Defrost:
 ; defrost
 
-; Frostbite is not cured by the user's own Fire moves (Flame Wheel, Sacred
-; Fire, etc.), so this self-thaw is now a no-op.
+; The user's Fire moves don't cure frostbite.
 	ret
 
 INCLUDE "engine/battle/move_effects/curse.asm"
@@ -6560,7 +6401,7 @@ INCLUDE "engine/battle/move_effects/frustration.asm"
 INCLUDE "engine/battle/move_effects/safeguard.asm"
 
 SafeCheckSafeguard:
-; nz = Safeguard protects (Infiltrator ignores it; body relocated)
+; nz if Safeguard protects. Infiltrator ignores it.
 	push hl
 	farcall SafeCheckSafeguard_Core
 	pop hl
@@ -6630,7 +6471,7 @@ BattleCommand_TimeBasedHealContinue:
 	jr nz, .Weather
 
 	ld a, [wTimeOfDay]
-	cp DUSK_F ; dusk counts as night, as it does for evolution and wild data
+	cp DUSK_F ; dusk counts as night
 	jr nz, .got_time_of_day
 	ld a, NITE_F
 .got_time_of_day
@@ -6800,8 +6641,7 @@ BattleCommand_Burn:
 	ret
 
 CheckHiddenOpponent:
-	; Lock-On/Mind Reader also bypass semi-invulnerability for secondary
-	; commands that call this helper instead of BattleCommand_CheckHit.
+	; Lock-On also bypasses semi-invulnerability here.
 	push hl
 	farcall DB_AimedAtOpponent
 	pop hl
@@ -6815,18 +6655,18 @@ CheckHiddenOpponent:
 	farcall NoGuardOnField_Core
 	pop hl
 	sbc a
-	inc a ; z if No Guard reaches it, nz if it is hidden
+	inc a ; z if No Guard reaches it, else nz
 	ret
 
 GetUserItem:
-; Return the effect of the user's item in bc, and its id at hl.
-; (Body relocated; a Klutz holder's item reports no effect.)
+; Return the effect of the user's item in bc, and its id at hl. Klutz disables
+; it.
 	farcall GetUserItem_Core
 	ret
 
 GetOpponentItem:
-; Return the effect of the opponent's item in bc, and its id at hl.
-; (Body relocated; a Klutz holder's item reports no effect.)
+; Return the effect of the opponent's item in bc, and its id at hl. Klutz
+; disables it.
 	farcall GetOpponentItem_Core
 	ret
 

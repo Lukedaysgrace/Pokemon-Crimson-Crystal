@@ -30,9 +30,7 @@ FindFirstAliveMonAndStartBattle:
 	call ClearTileMap
 	xor a
 	ldh [hBGMapMode], a
-	; The window still contains the overworld/transition map. Keep it hidden
-	; until InitBattleDisplay has replaced it; battle palettes would expose
-	; its old frame-edge tiles during enemy and back-picture setup.
+	; Keep the window hidden until InitBattleDisplay replaces the old map tiles.
 	ld a, SCREEN_HEIGHT_PX
 	ldh [hWY], a
 	ldh [rWY], a
@@ -108,8 +106,7 @@ PlayBattleMusic:
 	cp HOSTESS
 	jp z, .done
 
-	; Every other Team Rocket class, the other named admins included, gets the
-	; Rocket theme: vanilla left out the Executives and Scientists.
+	; All other Team Rocket classes
 	ld de, MUSIC_ROCKET_BATTLE
 	cp PROTON
 	jp z, .done

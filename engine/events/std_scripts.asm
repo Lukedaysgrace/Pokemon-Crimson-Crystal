@@ -409,9 +409,8 @@ BugContestResults_FirstPlace:
 	iffalse BugContestResults_NoRoomForSunStone
 	sjump BugContestResults_ReturnAfterWinnersPrize
 
-; Second place cycles through the elemental stones in a fixed order.
-; wBugContestStonePrizeIndex only advances once the stone is actually
-; in the player's bag, so a full bag never skips one.
+; Second place cycles through the evolution stones. The index only advances
+; once the stone is received.
 BugContestResults_SecondPlace:
 	readmem wBugContestStonePrizeIndex
 	ifequal 1, .WaterStone

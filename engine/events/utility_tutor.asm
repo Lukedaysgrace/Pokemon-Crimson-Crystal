@@ -1,51 +1,20 @@
-; Shares the family tutor's party/menu/learning flow, with explicit compatibility.
+; Teaches a few battle moves to compatible mons.
 UtilityMoveTutor:
 	ld hl, UtilityMoveTutorIntroText
 	call MoveTutorShared_RemindStart
-	jp c, EggMoveTutorCancelNoText
+	jp c, MoveTutorShared_Cancelled
 	ld hl, MoveTutorShared_WhichMonText
 	call MoveTutorShared_SelectMon
-	jp c, EggMoveTutorCancelNoText
+	jp c, MoveTutorShared_Cancelled
 	call UtilityMoveTutor_GetTeachableMoves
-	jr z, .no_moves
-	ld hl, MoveReminder_WhichMoveText
-	call PrintText
-	call JoyWaitAorB
-	call MoveTutorShared_ChooseMoveToLearn
-	jp c, EggMoveTutorSkipLearn
-	ld a, [wMenuSelection]
-	ld [wPutativeTMHMMove], a
-	ld [wNamedObjectIndexBuffer], a
-	call GetMoveName
-	call CopyName1
-	predef LearnMove
-	ld a, b
-	and a
-	jp z, EggMoveTutorSkipLearn
-	call ReturnToMapWithSpeechTextbox
-	xor a ; FALSE: the map script charges only after a successful lesson.
-	ld [wScriptVar], a
-	ret
-
-.no_moves
 	ld hl, MoveReminder_NoMovesText
-	call PrintText
-	jp EggMoveTutorCancelNoText
+	jp z, MoveTutorShared_PrintCancelled
+	ld hl, MoveReminder_WhichMoveText
+	jp MoveTutorShared_TeachMove
 
 UtilityMoveTutor_GetTeachableMoves:
-	ld hl, wMoveReminderMoveList
-	xor a
-	ld [hli], a
-	dec a
-	ld [hli], a
-	xor a
-	ld [hl], a
-
-	ld a, MON_SPECIES
-	call GetPartyParamLocation
-	ld a, [hl]
-	ld [wCurPartySpecies], a
-	; Convert the runtime ID before indexing the complete 495-species table.
+	call MoveTutorShared_InitList
+	ld a, [wCurPartySpecies]
 	call GetPokemonIndexFromID
 	dec hl
 	ld de, UtilityTutorCompatibility
@@ -54,7 +23,7 @@ UtilityMoveTutor_GetTeachableMoves:
 	ld hl, UtilityTutorMoves
 
 .loop_moves
-	push af ; compatibility bits; helper calls may overwrite all scratch registers
+	push af ; compatibility bits
 	ld a, [hli]
 	ld c, a
 	ld a, [hli]

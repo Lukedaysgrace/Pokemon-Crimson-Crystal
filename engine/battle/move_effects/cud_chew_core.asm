@@ -1,10 +1,9 @@
 CudChewFindPPMove_Core:
-; Mystery Berry's Eat effect targets the first move with the lowest current
-; PP, even above zero. Carry if it can restore PP; hl = battle PP slot,
-; b = restored packed PP, c = move slot. No writes or consumption here.
+; Mystery Berry: find the move with the lowest PP. Carry if it can be
+; restored;
+; hl = PP slot, b = new PP, c = move slot.
 	call .Pointers
-	ld b, PP_MASK + 1
-	ld c, 0
+	lb bc, PP_MASK + 1, 0
 	xor a
 	push af ; selected move slot
 .find
@@ -137,7 +136,7 @@ CudChewRestorePP_Core:
 	call GetBattleVar
 	pop bc
 	bit SUBSTATUS_TRANSFORMED, a
-	jr nz, .show ; copied moves do not belong to the original party mon
+	jr nz, .show ; copied moves aren't in the party struct
 	ld a, MON_PP
 	call BattlePartyAttr
 	ldh a, [hBattleTurn]

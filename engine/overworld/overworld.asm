@@ -13,8 +13,7 @@ _ReplacePlayerSprite::
 	ldh [hUsedSpriteIndex], a
 	ld a, [wUsedSprites + 1]
 	ldh [hUsedSpriteTile], a
-	; Surf/Bicycle sprite swaps happen mid-step: copy the tiles with HDMA in
-	; one go instead of eight tiles a frame, which froze the overworld
+	; HDMA copies the tiles in one go, without freezing the overworld.
 	ld hl, wSpriteFlags
 	bit SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 	push af
@@ -25,8 +24,7 @@ _ReplacePlayerSprite::
 	ld hl, wSpriteFlags
 	res SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 .keep_fast
-	call UpdateSprites
-	ret
+	jp UpdateSprites
 
 SetPlayerSpritePalette:
 	ld a, [wPlayerSprite]
@@ -139,7 +137,7 @@ AddMapSprites:
 	call CheckOutdoorMap
 	jr z, .outdoor
 .map_objects
-	; The cove's changing cast needs its actual sprites, like an indoor map.
+	; The cove's contestants vary, so load sprites as on an indoor map.
 	call AddIndoorSprites
 	ret
 
@@ -206,7 +204,7 @@ LoadUsedSpritesGFX:
 	ret nz
 
 	ld c, EMOTE_SHADOW
-	farcall LoadEmote
+	call LoadEmote
 	call GetMapEnvironment
 	call CheckOutdoorMap
 	jr z, .outdoor
@@ -214,14 +212,13 @@ LoadUsedSpritesGFX:
 	jr .load_emote
 
 .outdoor
-; Grass rustle goes in tile $fe and puddle splash in $ff. Boulder dust
-; needs both, so Strength boulders and puddles cannot share a map.
+; Grass uses tile $fe, puddles $ff and boulder dust both, so no map can have
+; Strength boulders and puddles.
 	ld c, EMOTE_GRASS_RUSTLE
-	farcall LoadEmote
+	call LoadEmote
 	ld c, EMOTE_PUDDLE_SPLASH
 .load_emote
-	farcall LoadEmote
-	ret
+	jp LoadEmote
 
 SafeGetSprite:
 	push hl
@@ -331,95 +328,65 @@ GetNPCSpriteData:
 	jp AddNTimes
 
 GetCustomPlayerSprite:
+; Mark and Mint use the default male and female sprite IDs with their own
+; graphics. Return carry and the graphics if a is one of those sprites.
 	ld d, a
 	ld a, [wPlayerGender]
-	cp PLAYERGENDER_MINT
-	jp z, GetMintPlayerSprite
+	ld hl, .Mark
 	cp PLAYERGENDER_MARK
-	jr nz, .not_mark
-	ld a, d
-	cp SPRITE_GOLD
-	jr z, .normal
-	cp SPRITE_GOLD_BIKE
-	jr z, .bike
-	cp SPRITE_GOLD_SURF
-	jr z, .surf
-	cp SPRITE_GOLD_SKATEBOARD
-	jr z, .skateboard
+	jr z, .loop
+	ld hl, .Mint
+	cp PLAYERGENDER_MINT
+	jr nz, .default
+.loop
+	ld a, [hli]
+	cp -1
+	jr z, .default
+	cp d
+	jr z, .found
+	inc hl
+	inc hl
+	inc hl
+	jr .loop
 
-.not_mark
-	ld a, d
-	and a
-	ret
-
-.normal
-	ld de, MarkSpriteGFX
-	ld b, BANK(MarkSpriteGFX)
-	jr .done
-
-.bike
-	ld de, MarkBikeSpriteGFX
-	ld b, BANK(MarkBikeSpriteGFX)
-	jr .done
-
-.surf
-	ld de, MarkSurfSpriteGFX
-	ld b, BANK(MarkSurfSpriteGFX)
-	jr .done
-
-.skateboard
-	ld de, MarkSkateboardSpriteGFX
-	ld b, BANK(MarkSkateboardSpriteGFX)
-
-.done
-	ld c, 12
-	ld h, b
-	ld l, WALKING_SPRITE
-	scf
-	ret
-
-GetMintPlayerSprite:
-; Mint counts as female, so she walks in off LyraStateSprites; swap in her
-; own graphics for each of Lyra's player sprites. d holds the sprite id.
-	ld a, d
-	cp SPRITE_LYRA
-	jr z, .normal
-	cp SPRITE_LYRA_BIKE
-	jr z, .bike
-	cp SPRITE_LYRA_SURF
-	jr z, .surf
-	cp SPRITE_LYRA_SKATEBOARD
-	jr z, .skateboard
-
+.default
 	ld a, d
 	and a
 	ret
 
-.normal
-	ld de, MintSpriteGFX
-	ld b, BANK(MintSpriteGFX)
-	jr .done
-
-.bike
-	ld de, MintBikeSpriteGFX
-	ld b, BANK(MintBikeSpriteGFX)
-	jr .done
-
-.surf
-	ld de, MintSurfSpriteGFX
-	ld b, BANK(MintSurfSpriteGFX)
-	jr .done
-
-.skateboard
-	ld de, MintSkateboardSpriteGFX
-	ld b, BANK(MintSkateboardSpriteGFX)
-
-.done
-	ld c, 12
+.found
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
 	ld h, b
+	ld c, 12
 	ld l, WALKING_SPRITE
 	scf
 	ret
+
+.Mark:
+	db SPRITE_GOLD
+	dba MarkSpriteGFX
+	db SPRITE_GOLD_BIKE
+	dba MarkBikeSpriteGFX
+	db SPRITE_GOLD_SURF
+	dba MarkSurfSpriteGFX
+	db SPRITE_GOLD_SKATEBOARD
+	dba MarkSkateboardSpriteGFX
+	db -1
+
+.Mint:
+	db SPRITE_LYRA
+	dba MintSpriteGFX
+	db SPRITE_LYRA_BIKE
+	dba MintBikeSpriteGFX
+	db SPRITE_LYRA_SURF
+	dba MintSurfSpriteGFX
+	db SPRITE_LYRA_SKATEBOARD
+	dba MintSkateboardSpriteGFX
+	db -1
 
 GetMonSprite:
 ; Return carry if a monster sprite was loaded.
@@ -516,7 +483,7 @@ ResolveVariableSprite::
 
 _DoesSpriteHaveFacings::
 ; Checks to see whether we can apply a facing to a sprite.
-; Carry skips the second sprite table for still/big sprites.
+; Carry if it has no second sprite table.
 	call ResolveVariableSprite
 	cp SPRITE_MUNCHLAX
 	ret z
@@ -581,11 +548,7 @@ _GetSpritePalette::
 	ld a, c
 	call GetMonSprite
 	jr c, .is_pokemon
-	; a now holds the RESOLVED sprite id (variable sprites like
-	; SPRITE_OLIVINE_RIVAL resolve to their real sprite, e.g. Silver).
-	; Keep it in b: the player checks below clobber a, and c still holds
-	; the unresolved id - reloading that indexed OverworldSprites out of
-	; bounds and painted the Olivine Gym rival barf green.
+	; a = resolved sprite ID. Keep it in b, as the checks below clobber a.
 	ld b, a
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
@@ -707,13 +670,8 @@ LoadSpriteGFX:
 	ret
 
 SortUsedSprites:
-; Bubble-sort sprites by type, swapping only adjacent entries so sprites of the
-; same type keep the order they were added in. ArrangeUsedSprites packs walkers
-; into VRAM bank 1 first-come, and the outdoor sprite lists are ordered (and
-; commented) on that basis. The original sort swapped entries across the whole
-; list, which pulled walkers from the end of a list to the front; Violet's Lass
-; landed on the textbox-frame tiles in bank 0 that way.
-; The player (entry 0) is always a walker, the lowest type, so it never moves.
+; Bubble sort by type, keeping the order of sprites of the same type, as the
+; sprite lists rely on it.
 .pass
 	ld hl, wUsedSprites
 	ld c, SPRITE_GFX_LIST_CAPACITY - 1
@@ -729,10 +687,10 @@ SortUsedSprites:
 	and a
 	jr z, .end_pass
 	inc hl ; type of entry i + 1
-	ld a, [hld] ; a = type i + 1; hl -> id of entry i + 1
+	ld a, [hld] ; a = type of entry i + 1, hl = its ID
 	dec hl ; type of entry i
 	cp [hl]
-	jr nc, .no_swap ; type i + 1 >= type i: already in order
+	jr nc, .no_swap ; already in order
 
 ; Swap the types.
 	ld d, [hl]
@@ -765,14 +723,11 @@ SortUsedSprites:
 	ret
 
 ArrangeUsedSprites:
-; Pack sprites into two independent VRAM banks. Tile ids below $80 select
-; bank 1; ids with bit 7 set select bank 0 and use the low seven bits as their
-; tile number. Keep a cursor for each bank so smaller sprites later in the
-; type-sorted list can fill space that a walking sprite could not.
+; Pack sprites into both VRAM banks: tiles below $80 are in bank 1, the rest
+; in bank 0. Each bank has its own cursor.
 	ld hl, wUsedSprites
 	ld c, SPRITE_GFX_LIST_CAPACITY
-	ld d, 0    ; next tile in VRAM bank 1
-	ld e, $80  ; bit-7-encoded next tile in VRAM bank 0
+	lb de, 0, $80 ; next tile in VRAM bank 1 and 0 (with bit 7 set)
 .next_sprite
 	ld a, [hli]
 	and a
@@ -782,9 +737,7 @@ ArrangeUsedSprites:
 	call GetSpriteLength
 	ld b, a
 
-	; Animated sprites copy their additional facings at tile id + $80 in
-	; bank 1, so their first frames must end before WEATHER_TILE. Still and
-	; big sprites have no second copy and may use the rest of the lower table.
+	; Animated sprites need tile + $80 too, so they must end before WEATHER_TILE.
 	ld a, [hl]
 	cp STILL_SPRITE
 	ld a, d
@@ -799,8 +752,7 @@ ArrangeUsedSprites:
 	add b
 	cp $80
 	jr c, .assign_bank1
-	jr z, .assign_bank1
-	jr .try_bank0
+	jr nz, .try_bank0
 
 .assign_bank1
 	ld [hl], d
@@ -808,8 +760,7 @@ ArrangeUsedSprites:
 	jr .next
 
 .try_bank0
-	; Weather and emotes use VRAM bank 1, so they do not reduce this table.
-	; e = 0 is the sentinel for an exactly full $80-tile bank.
+	; e = 0 means the bank is exactly full.
 	ld a, e
 	and a
 	jr z, .next
@@ -827,8 +778,7 @@ ArrangeUsedSprites:
 	ld e, a
 
 .next
-	; Entries that fit neither bank retain their sprite-type byte. The loaders
-	; recognize that marker and safely fall back instead of using it as a tile.
+	; No room, so leave its type here. The loaders check for this.
 	inc hl
 	dec c
 	jr nz, .next_sprite
@@ -886,9 +836,7 @@ GetUsedSprites:
 	ld a, [hli]
 	ldh [hUsedSpriteTile], a
 
-; Skip sprites that failed VRAM assignment in ArrangeUsedSprites.
-; Their tile byte is still a sprite type (1-6), which would overwrite
-; the player if loaded at tiles 1-6.
+; Skip sprites that got no tiles (this is still their type).
 	cp WALKING_SPRITE
 	jr c, .load
 	cp BOAT_SPRITE + 1
@@ -909,8 +857,7 @@ GetUsedSprites:
 	push bc
 	push hl
 	call GetUsedSprite
-	; Keep music ticking during LCD-off sprite reloads (no-op otherwise;
-	; hl and af are dead here, so the farcall clobbers are harmless).
+	; Keep the music playing while the LCD is off.
 	farcall _PollSoundKeepalive
 	pop hl
 	pop bc
@@ -997,8 +944,7 @@ GetUsedSprite::
 	ld l, c
 	ld h, $0
 	jr nz, .source_offset
-; Standing-only sheets have three facings, not a second set of walking
-; frames. Reuse their own facings rather than reading the following sprite.
+; Standing sprites have no walking frames, so repeat the standing ones.
 	ld l, 0
 .source_offset
 rept 4
@@ -1018,10 +964,7 @@ endr
 	call _DoesSpriteHaveFacings
 	jr c, .done
 
-	; Bank 0's additional sprite facings occupy the same upper VRAM tiles as
-	; the location banner. Connection setup can reach this path after the
-	; banner has streamed its font; defer the conflicting copy until the sign
-	; is fully hidden, when its incremental cleanup restores these facings.
+	; The map name sign uses these tiles, so wait until it is gone.
 	ld a, [wSpriteFlags]
 	bit 5, a
 	jr z, .copy_second_facing

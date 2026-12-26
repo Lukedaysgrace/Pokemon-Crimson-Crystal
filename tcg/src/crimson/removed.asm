@@ -1,7 +1,5 @@
-; Stand-ins for systems that were not ported: the link cable, the Super Game
-; Boy, the Game Boy Printer, Card Pop!, the overworld and its save file.
-; Callers were left as they are where the call is harmless, so that the code
-; around it still reads like the original.
+; Stand-ins for what was not ported: link cable, Super Game Boy, printer, Card
+; Pop!, overworld and save file.
 
 SECTION "Removed", ROMX
 

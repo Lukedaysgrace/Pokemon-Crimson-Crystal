@@ -9,9 +9,8 @@ LoadOverworldMonIcon:
 	ret
 
 SetMenuMonIconColor:
-; Load the menu icon colors (shiny-aware; shininess data at hl)
-; of the species in wTempIconSpecies into OBJ palette 1, and give
-; that palette to menu icon 0.
+; Load wTempIconSpecies' icon colors into OBJ palette 1 and use it for icon 0.
+; hl = shininess data.
 	push hl
 	push de
 	push bc
@@ -50,7 +49,7 @@ LoadPartyMenuMonIconColors:
 	ld hl, wVirtualOAMSprite00Attributes
 	push af
 	ldh a, [hObjectStructIndexBuffer]
-	swap a ; party mon index * 16 (4 OAM entries of 4 bytes each)
+	swap a ; party index * 16
 	ld d, 0
 	ld e, a
 	add hl, de
@@ -162,12 +161,10 @@ Mobile_InitAnimatedMonIcon:
 	call PartyMenu_InitAnimatedMonIcon
 	ld hl, SPRITEANIMSTRUCT_ANIM_SEQ_ID
 	add hl, bc
-	ld a, SPRITE_ANIM_SEQ_NULL
-	ld [hl], a
+	ld [hl], SPRITE_ANIM_SEQ_NULL
 	ld hl, SPRITEANIMSTRUCT_XCOORD
 	add hl, bc
-	ld a, 9 * 8
-	ld [hl], a
+	ld [hl], 9 * 8
 	ld hl, SPRITEANIMSTRUCT_YCOORD
 	add hl, bc
 	ld a, 9 * 8
@@ -179,16 +176,13 @@ Mobile_InitPartyMenuBGPal71:
 	call SetPartyMonIconAnimSpeed
 	ld hl, SPRITEANIMSTRUCT_ANIM_SEQ_ID
 	add hl, bc
-	ld a, SPRITE_ANIM_SEQ_NULL
-	ld [hl], a
+	ld [hl], SPRITE_ANIM_SEQ_NULL
 	ld hl, SPRITEANIMSTRUCT_XCOORD
 	add hl, bc
-	ld a, 3 * 8
-	ld [hl], a
+	ld [hl], 3 * 8
 	ld hl, SPRITEANIMSTRUCT_YCOORD
 	add hl, bc
-	ld a, 12 * 8
-	ld [hl], a
+	ld [hl], 12 * 8
 	ld a, c
 	ld [wc608], a
 	ld a, b
@@ -294,9 +288,7 @@ SetPartyMonIconAnimSpeed:
 	db $80 ; HP_RED
 
 NamingScreen_InitAnimatedMonIcon:
-	; Party mons (newly received, caught, hatched, or at the Name Rater)
-	; haven't been copied to wTempMon, so read their shininess straight
-	; from the party struct; box mons are already in wTempMon.
+	; Party mons may not be in wTempMon yet, so read the party struct.
 	ld a, [wMonType]
 	and a ; PARTYMON
 	ld hl, wTempMonDVs
@@ -327,8 +319,7 @@ MoveList_InitAnimatedMonIcon:
 	ld [wCurIcon], a
 	xor a
 	call GetIconGFX
-	ld d, 3 * 8 + 2 ; depixel 3, 4, 2, 4
-	ld e, 4 * 8 + 4
+	lb de, 3 * 8 + 2, 4 * 8 + 4 ; depixel 3, 4, 2, 4
 	ld a, SPRITE_ANIM_INDEX_PARTY_MON
 	call InitSpriteAnimStruct
 	ld hl, SPRITEANIMSTRUCT_ANIM_SEQ_ID
@@ -361,8 +352,8 @@ GetSpeciesIcon:
 
 FlyFunction_GetMonIcon:
 	push de
-	; These species share the balloon Pikachu sprite for takeoff and landing.
-	; Compare full species indices, since Gorochu is beyond the first 256.
+	; These use the balloon Pikachu sprite. Compare 16-bit IDs, as Gorochu's is
+	; above 255.
 	ld a, [wTempIconSpecies]
 	call GetPokemonIndexFromID
 	ld b, h
@@ -371,9 +362,7 @@ FlyFunction_GetMonIcon:
 	ld de, 2
 	call IsInHalfwordArray
 	jr c, .flying_pikachu
-	; Fly uses the species' overworld icon (gfx/icons), not its menu icon
-	; (gfx/menu_icons): the menu art fills its body with color 0, which is
-	; transparent on a sprite, while the overworld art is drawn for sprites.
+	; Use the overworld icon, as menu icons have transparent bodies.
 	ld a, [wTempIconSpecies]
 	call GetIconPointer ; b = bank, hl = gfx
 	ld d, h
@@ -413,15 +402,6 @@ endr
 	dw PICHU, PIKACHU, RAICHU, GOROCHU
 	dw -1
 
-Unreferenced_GetMonIcon2:
-	push de
-	ld a, [wTempIconSpecies]
-	call ReadMonMenuIcon
-	ld [wCurIcon], a
-	pop de
-	call GetIcon_de
-	ret
-
 GetMemIconGFX:
 	ld a, [wCurIconTile]
 GetIconGFX:
@@ -439,12 +419,6 @@ GetIconGFX:
 HeldItemIcons:
 INCBIN "gfx/icons/mail.2bpp"
 INCBIN "gfx/icons/item.2bpp"
-
-GetIcon_de:
-; Load icon graphics into VRAM starting from tile de.
-	ld l, e
-	ld h, d
-	jr GetIcon
 
 GetIcon_a:
 ; Load icon graphics into VRAM starting from tile a.
@@ -569,8 +543,7 @@ HoldSwitchmonIcon:
 	ret
 
 ReadMonMenuIcon:
-; Icons are per-species now: the icon id is the species id itself.
-; EGG is resolved in GetIconPointer.
+; The icon ID is the species ID. GetIconPointer handles EGG.
 	ret
 
 GetIconPointer:
@@ -599,9 +572,8 @@ GetIconPointer:
 	ret
 
 GetMenuIconPointer::
-; a = species id (or EGG)
-; Output: b = bank, hl = address of menu icon gfx
-; MenuIconPointers lives in its own bank, so read it with far accessors.
+; a = species (or EGG)
+; Returns b:hl = menu icon graphics
 	cp EGG
 	jr z, .egg
 	call GetPokemonIndexFromID
@@ -617,8 +589,7 @@ GetMenuIconPointer::
 	ld b, a ; icon gfx bank
 	inc hl
 	ld a, BANK(MenuIconPointers)
-	call GetFarHalfword ; hl = icon gfx address
-	ret
+	jp GetFarHalfword ; hl = icon gfx address
 
 .egg
 	ld b, BANK(EggMenuIcon)

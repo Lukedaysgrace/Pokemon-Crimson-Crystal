@@ -30,8 +30,7 @@ GetPartyNick:
 ; copy text from wStringBuffer2 to wStringBuffer3
 	ld de, wStringBuffer2
 	ld hl, wStringBuffer3
-	call CopyName2
-	ret
+	jp CopyName2
 
 CheckEngineFlag:
 ; Check engine flag de
@@ -295,7 +294,7 @@ OWFlash:
 .CheckUseFlash:
 ; Flash
 	ld de, ENGINE_ZEPHYRBADGE
-	farcall CheckBadge
+	call CheckBadge
 	jr c, .nozephyrbadge
 	push hl
 	farcall SpecialAerodactylChamber
@@ -645,8 +644,7 @@ FlyFunction:
 .outdoors
 	xor a
 	ldh [hMapAnims], a
-	; wCurPartyMon is the mon picked in the party menu (the only caller);
-	; keep it so the fly map icon and takeoff graphic show that mon
+	; keep wCurPartyMon, for the fly map icon and takeoff
 	call LoadStandardMenuHeader
 	call ClearSprites
 	farcall _FlyMap
@@ -710,12 +708,8 @@ FlyWarpScript:
 	call DelayFrame
 	call ReplacePlayerSprite
 	farcall LoadOverworldFont
-	; The Fly animation drew the flying mon and its leaves over bank 0 tiles
-	; $80-$8b, where NPCs keep their walking frames. ReloadBank0SpriteFacings
-	; leaves those alone while the map-name sign is pending (its letters use
-	; the same tiles), so NPCs walked around with the Fly graphics for legs
-	; until the sign went away. Put them back now, and start the sign over so
-	; it loads its frame and letters on top again.
+	; Fly drew over the walking frames in bank 0, which aren't reloaded while the
+	; map sign is up. Reload them and restart the sign.
 	ld hl, wLandmarkSignTimer
 	ld a, [hl]
 	push af
@@ -740,7 +734,7 @@ WaterfallFunction:
 .TryWaterfall:
 ; Waterfall
 	ld de, ENGINE_RISINGBADGE
-	farcall CheckBadge
+	call CheckBadge
 	ld a, $80
 	ret c
 	ld hl, WATERFALL
@@ -813,7 +807,7 @@ Script_UsedWaterfall:
 TryWaterfallOW::
 	ld hl, WATERFALL
 	call CheckFieldHMAllow
-	jr c, .failed ; show the flavor text instead of queuing no script
+	jr c, .failed ; show the text
 	call CheckMapCanWaterfall
 	jr c, .failed
 	ld a, BANK(Script_AskWaterfall)
@@ -1120,8 +1114,7 @@ SetStrengthFlag:
 	add hl, de
 	ld a, [hl]
 	ld [wBuffer6], a
-	call GetPartyNick
-	ret
+	jp GetPartyNick
 
 Script_StrengthFromMenu:
 	reloadmappart
@@ -1198,7 +1191,6 @@ TryStrengthOW:
 
 .already_using
 	ld a, 2
-	jr .done
 
 .done
 	ld [wScriptVar], a
@@ -1317,7 +1309,7 @@ DisappearWhirlpool:
 TryWhirlpoolOW::
 	ld hl, WHIRLPOOL
 	call CheckFieldHMAllow
-	jr c, .failed ; show the flavor text instead of queuing no script
+	jr c, .failed ; show the text
 	call TryWhirlpoolMenu
 	jr c, .failed
 	ld a, BANK(Script_AskWhirlpoolOW)
@@ -1550,7 +1542,6 @@ HasRockSmash:
 	jr .done
 .yes
 	xor a
-	jr .done
 .done
 	ld [wScriptVar], a
 	ret
@@ -1768,8 +1759,7 @@ PutTheRodAway:
 	ld a, $1
 	ld [wPlayerAction], a
 	call UpdateSprites
-	call ReplacePlayerSprite
-	ret
+	jp ReplacePlayerSprite
 
 UnknownText_0xd0a4:
 	; Oh! A bite!
@@ -1779,11 +1769,6 @@ UnknownText_0xd0a4:
 UnknownText_0xd0a9:
 	; Not even a nibble!
 	text_far UnknownText_0x1c0965
-	text_end
-
-UnknownText_0xd0ae: ; unused
-	; Looks like there's nothing here.
-	text_far UnknownText_0x1c0979
 	text_end
 
 BikeFunction:
@@ -1890,10 +1875,6 @@ Script_GetOnBike_Register:
 	special ReplacePlayerSprite
 	end
 
-; unused
-	nop
-	ret
-
 Script_GetOffBike:
 	reloadmappart
 	special UpdateTimePals
@@ -1941,7 +1922,7 @@ SkateboardFunction:
 	ret
 
 .TrySkateboard:
-	call .CheckEnvironment
+	call BikeFunction.CheckEnvironment
 	jr c, .CannotUseSkateboard
 	ld a, [wPlayerState]
 	cp PLAYER_NORMAL
@@ -1953,7 +1934,7 @@ SkateboardFunction:
 .GetOnSkateboard:
 	ld hl, Script_GetOnSkateboard
 	ld de, Script_GetOnSkateboard_Register
-	call .CheckIfRegistered
+	call BikeFunction.CheckIfRegistered
 	call QueueScript
 	xor a
 	ld [wMusicFade], a
@@ -1974,7 +1955,7 @@ SkateboardFunction:
 	jr nz, .CantGetOffSkateboard
 	ld hl, Script_GetOffSkateboard
 	ld de, Script_GetOffSkateboard_Register
-	call .CheckIfRegistered
+	call BikeFunction.CheckIfRegistered
 	ld a, BANK(Script_GetOffSkateboard)
 	jr .done
 
@@ -1989,35 +1970,6 @@ SkateboardFunction:
 .done
 	call QueueScript
 	ld a, $1
-	ret
-
-.CheckIfRegistered:
-	ld a, [wUsingItemWithSelect]
-	and a
-	ret z
-	ld h, d
-	ld l, e
-	ret
-
-.CheckEnvironment:
-	call GetMapEnvironment
-	call CheckOutdoorMap
-	jr z, .ok
-	cp CAVE
-	jr z, .ok
-	cp GATE
-	jr z, .ok
-	jr .nope
-
-.ok
-	call GetPlayerStandingTile
-	and WALLTILE | WATERTILE ; can't skate in a wall or on water
-	jr nz, .nope
-	xor a
-	ret
-
-.nope
-	scf
 	ret
 
 Script_GetOnSkateboard:
@@ -2081,8 +2033,7 @@ Text_FieldHMNeedHM:
 StopSurfFromField:
 	ld a, PLAYER_NORMAL
 	ld [wPlayerState], a
-	call ReplacePlayerSprite
-	ret
+	jp ReplacePlayerSprite
 
 AskStopSurfScript:
 	opentext

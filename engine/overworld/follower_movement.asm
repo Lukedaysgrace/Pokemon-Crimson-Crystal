@@ -1,6 +1,6 @@
-; Party follower movement function and reaction animations.
-; Ported from Crystal Clear 01:4DCC-01:500A and 01:5586-01:5820.
-; Crimson Crystal updates objects at 60fps, so reaction lengths are doubled.
+; Follower movement and reactions, ported from Crystal Clear 01:4DCC-01:500A
+; and 01:5586-01:5820.
+; Lengths are doubled for 60fps.
 
 PartyFollowerMovement::
 ; 01:4DEA - SPRITEMOVEFN_FOLLOWNOTEXACT for the party follower.
@@ -153,8 +153,8 @@ PartyFollowerMovement::
 	ret
 
 .LeaderJumps:
-; 01:4F32 - the player is jumping a ledge: take one slow step now and jump
-; over the ledge once the player lands
+; 01:4F32 - the player is jumping a ledge: take a slow step, then jump after
+; them
 	ld hl, OBJECT_FOLLOWER_JUMP
 	add hl, bc
 	ld [hl], 1
@@ -174,8 +174,7 @@ PartyFollowerMovement::
 
 .Jumping:
 ; 01:4F63
-; A pause, turn or other stationary script command can run as soon as the
-; player lands. Wait for a real step so the landing tile has been vacated.
+; Wait until the player steps off the landing tile.
 	ld a, [wPlayerStruct + OBJECT_STEP_TYPE]
 	cp STEP_TYPE_PLAYER_JUMP
 	jr z, .player_in_air
@@ -187,8 +186,7 @@ PartyFollowerMovement::
 	ld hl, OBJECT_FOLLOWER_REACTION
 	add hl, bc
 	ld [hl], FOLLOWER_REACT_LEDGE
-; 01:4F8A - the player has landed: jump the ledge in the facing direction,
-; fast while the player walks, faster while the player is on the Bicycle
+; 01:4F8A - jump the ledge after the player, faster on the Bicycle
 	ld a, [wPlayerStruct + OBJECT_DIRECTION_WALKING]
 	cp 2 << 2
 	ld e, 2 << 2
@@ -206,11 +204,8 @@ PartyFollowerMovement::
 	jr .hop_sfx
 
 .player_in_air
-; still the hop that started from the follower's own tile (it was hidden under
-; the player, or its step ended before the player landed): the player lands at
-; most two tiles away, so wait behind the ledge like Gen 1 and hop once the
-; player walks on. Any farther means the player is taking a second ledge, so
-; follow over the first one now.
+; It started from under the player, so it's still behind the ledge. Wait
+; there, unless the player already jumped a second one.
 	ld hl, OBJECT_NEXT_MAP_X
 	add hl, bc
 	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_X]
@@ -254,9 +249,7 @@ PartyFollowerMovement::
 	ret
 
 .IdleCounter:
-; 01:4EF7 - Crimson: once the leader has been still for a while, the
-; follower stands and now and then turns to look in another direction
-; (Crystal Clear stepped in place the whole time)
+; 01:4EF7 - when idle, look around now and then
 	ld hl, OBJECT_FOLLOWER_IDLE
 	add hl, bc
 	ld a, [hl]
@@ -295,9 +288,8 @@ PartyFollowerMovement::
 	ret
 
 .IdleAction:
-; 01:500A - Crimson: stand still (CC stepped in place), except hovering
-; species, which keep flapping/floating in place. Carry over buoys/water
-; edges, where the follower settles down and does not look around.
+; 01:500A - stand still. Hovering species keep moving. Carry over water, where
+; it doesn't look around.
 	ld hl, OBJECT_ACTION
 	add hl, bc
 	ld [hl], OBJECT_ACTION_STAND
@@ -379,8 +371,7 @@ PartyFollowerMovement::
 	ret
 
 FollowerIdleActionFrame:
-; a = OBJECT_ACTION for a follower that isn't walking: hovering species
-; step in place (wings/floating animation), everyone else stands still
+; a = OBJECT_ACTION while not walking: hovering species step in place
 	ld hl, OBJECT_FOLLOWER_HOVER
 	add hl, bc
 	ld a, [hl]
@@ -401,10 +392,8 @@ FollowerHopSFX:
 	ld de, SFX_INTRO_WHOOSH
 	ret
 
-; ------------------------------------------------------------------
-; Reaction animations (movement bytes follower_wobble etc.)
-; The sprite moves by pixel offsets while its tile stays the same.
-; ------------------------------------------------------------------
+; ---- Reactions ----
+; These only shift the sprite by pixels, not tiles.
 
 FollowerStartReaction::
 ; a = FOLLOWER_REACTION_* (from the movement command)
@@ -595,8 +584,7 @@ FollowerReactLookAround:
 	cp $08
 	jr z, .nudge
 	cp $04
-	jr z, .nudge
-	jp FollowerReactionTick
+	jp nz, FollowerReactionTick
 
 .nudge
 	call FollowerNudge

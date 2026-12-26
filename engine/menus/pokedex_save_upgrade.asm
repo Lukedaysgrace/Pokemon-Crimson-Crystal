@@ -1,11 +1,6 @@
-; Version 3 saved 496 species (62 bytes in each Dex bitfield). Version 4
-; inserts one zero byte into each bitfield. SRAM padding keeps the outer
-; checksum/validation bytes and every later save section at their old address.
-; Check both the old data checksum and move-table checksum before expanding.
-; Only the in-game save is upgraded; species and move indexes do not change.
+; Upgrade v3 saves (496 species) by adding a byte to each Dex flag array.
 
-; Legacy only: nothing calls this since the v7 clean break (CheckPrimarySaveFile
-; rejects every other version), so it no longer tracks the current Dex size.
+; Unused, as CheckPrimarySaveFile rejects old versions.
 
 upgrade_pokedex_copy: MACRO
 	ld a, BANK(\1CheckValue1)

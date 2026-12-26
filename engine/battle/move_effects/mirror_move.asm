@@ -34,11 +34,9 @@ BattleCommand_MirrorMove:
 	pop af
 
 	call GetMoveData
-	; Weather Ball: its type and power from the current weather (as
-	; UpdateMoveData does), before the -ate abilities look at the type
+	; set Weather Ball's type before the abilities below check it
 	farcall WeatherBallUpdateMoveStruct
-	; -ate abilities (Pixilate & co.) convert the copied move's type, as
-	; UpdateMoveData does for Metronome / Sleep Talk (audit 2026-08-28 #18)
+	; Pixilate and co. also convert copied moves.
 	farcall AbilityConvertMoveType
 	; Hidden Power: the user's own type/power/category (as UpdateMoveData does)
 	farcall HiddenPowerUpdateMoveStruct

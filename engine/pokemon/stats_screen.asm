@@ -1,20 +1,18 @@
 	const_def 1
-	const PINK_PAGE   ; 1: overview (dex no, name, types, OT, ID) + experience
+	const PINK_PAGE   ; 1: overview and experience
 	const BLUE_PAGE   ; 2: HP + stats + ability
 	const GREEN_PAGE  ; 3: moves + held item
 	const ORANGE_PAGE ; 4: met info + friendship
 NUM_STAT_PAGES EQU const_value + -1
 
-; Pages now use 3 bits of wcf64 (bit 2 was previously unused).
+; Pages use 3 bits of wcf64.
 STAT_PAGE_MASK EQU %00000111
 
-; Gen 2 style summary screen layout:
-;   rows 0-6:  pokepic (cols 0-6) + header (cols 7-19). Row 0 is a page-colored
-;              strip (dex number, level, gender), rows 1-2 nickname/species,
-;              rows 3-5 a per-page headline, row 6 the page selector.
-;   rows 7-17: a framed box holding the page's main content, with the page
-;              title in a tab on its top edge.
-; Custom BG tiles (the old 2x2 page squares at $36-$3d are free here):
+; Summary screen layout:
+; rows 0-6:  pokepic (cols 0-6) and header (cols 7-19): strip, nickname,
+; species, headline, page selector
+; rows 7-17: a framed box with the page's title and content
+; BG tiles:
 SUMMARY_TILE_BOX_TL   EQU $36 ; box frame (side panel palette)
 SUMMARY_TILE_BOX_T    EQU $37
 SUMMARY_TILE_BOX_TR   EQU $38
@@ -34,7 +32,7 @@ NUM_SUMMARY_TILES     EQU 5
 ; $02 caught ball icon (OBJ palette 4), $03 move cursor,
 ; $04 Pokerus symbol, $05 shiny star (both OBJ palette 5),
 ; $06-$09 overworld caught ball (OBJ palette 6, INFO only),
-; $0a-$0d secondary type (OBJ palette 7, INFO only, two-pixel inset)
+; $0a-$0d secondary type (OBJ palette 7, INFO only)
 
 BattleStatsScreenInit:
 	ld a, [wLinkMode]
@@ -163,18 +161,13 @@ StatsScreen_WaitAnim:
 	ld hl, wcf64
 	bit 5, [hl]
 	jr nz, .page_transfer
-	; A plain animation step only ever rewrites the tilemap; the anim
-	; engine pushes the attribute map itself when it flips VRAM banks.
-	; Each HDMA transfer costs a frame, so sending the attribute map
-	; here too would make every step take two frames -- that is what
-	; made the menu animation run at half the speed of the battle one.
+	; Only send the tilemap, as each transfer costs a frame and the animation
+	; handles the attributes itself.
 	farcall HDMATransferTileMapToWRAMBank3
 	ret
 
 .page_transfer
-	; A page (re)load changed both maps: transfer tiles and attributes
-	; together so the switch lands in a single frame instead of the
-	; colors changing first.
+	; The page changed, so send both maps in a single frame.
 	ld hl, wcf64
 	res 5, [hl]
 	farcall StatsScreen_CommitPage
@@ -386,7 +379,7 @@ StatsScreen_JoypadAction:
 .a_button
 	ld a, c
 	cp GREEN_PAGE
-	jp z, StatsScreen_MoveInfo ; A on the moves page opens the move info view
+	jp z, StatsScreen_MoveInfo ; A on the moves page
 	cp ORANGE_PAGE ; last page
 	jr z, .b_button
 .d_right
@@ -497,8 +490,7 @@ LoadSummaryScreenGFX:
 	ld hl, vTiles0 tile $03
 	lb bc, BANK(StatsScreenArrowGFX), 1
 	call Get1bpp
-	; Pokerus (color 1) and the battle shiny star (color 2) are sprites
-	; sharing OBJ palette 5, so the header shows them on every page.
+	; The Pokerus and shiny symbols share OBJ palette 5.
 	ld de, StatsScreenPokerusOBJGFX
 	ld hl, vTiles0 tile $04
 	lb bc, BANK(StatsScreenPokerusOBJGFX), 1
@@ -511,8 +503,7 @@ LoadSummaryScreenGFX:
 	ld de, PokeBallSpriteGFX
 	ld hl, vTiles0 tile $06
 	lb bc, BANK(PokeBallSpriteGFX), 4
-	call Get2bpp
-	ret
+	jp Get2bpp
 
 StatsScreenArrowGFX:
 ; 8x8 1bpp "▶" cursor for the move info view
@@ -547,16 +538,12 @@ StatsScreen_LoadGFX:
 	ld hl, wcf64
 	bit 4, [hl]
 	jr nz, .place_frontpic
-	; the page squares and ball are OAM sprites, so they show up the
-	; moment they're written: place them last, right before the page's
-	; tile transfer, so the whole screen appears at once
-	call StatsScreen_PlacePageSquares
-	ret
+	; sprites appear at once, so place them right before the page is sent
+	jp StatsScreen_PlacePageSquares
 
 .place_frontpic
 	call StatsScreen_PlaceFrontpic
-	call StatsScreen_PlacePageSquares
-	ret
+	jp StatsScreen_PlacePageSquares
 
 .LoadPals:
 	ld a, [wcf64]
@@ -584,9 +571,8 @@ StatsScreen_LoadGFX:
 	dw StatsScreen_OrangePage
 
 StatsScreen_DrawFrames:
-; Draw the shared header (strip, nickname, species, page arrows)
-; and the content box frame.
-	; header strip: rounded left end, then dex number / level / gender
+; Draw the header and the box.
+; header strip: rounded left end, then dex number / level / gender
 	hlcoord 7, 0
 	ld [hl], SUMMARY_TILE_STRIP_L
 	; dex number: the regional (Pokedex) number, same as the Pokedex shows
@@ -705,8 +691,7 @@ StatsScreen_PlacePageSquares:
 	and STAT_PAGE_MASK
 	ld d, a
 	ld hl, wVirtualOAM
-	ld b, 1   ; page counter
-	ld c, 100 ; x of first square
+	lb bc, 1, 100 ; page counter, x of first square
 .loop
 	ld a, 64 ; y (row 6)
 	ld [hli], a
@@ -730,7 +715,6 @@ StatsScreen_PlacePageSquares:
 	cp NUM_STAT_PAGES + 1
 	jr nz, .loop
 
-	; The old nickname ball is no longer displayed.
 	ld hl, wVirtualOAMSprite04
 	call .HideSprite
 
@@ -759,7 +743,7 @@ StatsScreen_PlacePageSquares:
 	and STAT_PAGE_MASK
 	cp ORANGE_PAGE
 	jr nz, .HideSprite
-	lb de, 96, 62 ; y, x: (7, 10), nudged left onto its white disc
+	lb de, 96, 62 ; y, x of the ball, on its white disc
 	ld a, $02
 	call .PlaceSprite
 	ld a, 4
@@ -838,10 +822,9 @@ StatsScreen_PlacePageSquares:
 	ret
 
 StatsScreen_LoadTypeIcon:
-; Load a four-tile type pill into slot c (0-1 INFO, 2-5 MOVES).
-; INFO and MOVES share slots: they are never adjacent pages. Only INFO
-; restores EXP graphics, while a STATS or MEMO page is still visible.
-; Returns the first BG tile id in a, except INFO's secondary OBJ slot.
+; Load a type icon into slot c (0-1 INFO, 2-5 MOVES). Returns its first tile
+; in a.
+; INFO and MOVES share tiles, as they are never next to each other.
 	push bc
 	ld hl, SummaryTypeIconGFX
 	ld bc, 4 tiles
@@ -852,8 +835,7 @@ StatsScreen_LoadTypeIcon:
 	ld a, c
 	cp 1
 	jr nz, .bg_type
-	; INFO's secondary is an OBJ so it can move by two pixels rather
-	; than a whole BG cell. Other type pills keep their ordinary slots.
+	; INFO's second type is a sprite, so it can move by two pixels.
 	ld hl, vTiles0 tile $0a
 	lb bc, BANK(SummaryTypeIconGFX), 4
 	jp Get2bpp_2
@@ -900,9 +882,8 @@ StatsScreen_PlaceTypeIcon:
 	ret
 
 StatsScreen_GetMoveDisplayType:
-; Return the display type (in a) for the move struct in wStringBuffer2.
-; Hidden Power shows this mon's own type (its HiddenPowerType byte).
-; Clobbers bc, de.
+; a = display type of the move in wStringBuffer2, with Hidden Power's real
+; type. Clobbers bc, de.
 	ld a, [wStringBuffer2 + MOVE_EFFECT]
 	cp EFFECT_HIDDEN_POWER
 	ld a, [wStringBuffer2 + MOVE_TYPE]
@@ -918,8 +899,7 @@ StatsScreen_GetMoveDisplayType:
 ; ================================
 
 StatsScreen_PinkPage:
-	; MOVES borrows the EXP tiles. Restore them only when entering INFO:
-	; neither adjacent page uses them, so no visible graphic can change.
+	; MOVES replaced the exp bar tiles, so restore them for INFO.
 	ld de, ExpBarGFX
 	ld hl, vTiles2 tile $55
 	lb bc, BANK(ExpBarGFX), 8
@@ -962,10 +942,7 @@ StatsScreen_PinkPage:
 	call PrintNum
 
 	; --- box: experience ---
-; Everything below works off the level, and a level below MIN_LEVEL makes both
-; CalcExpToNextLevel and the exp bar operate on a negative exp span, which locks
-; the screen up with the music still running. wTempMon is a working copy, so
-; clamping here is display-only and can't corrupt the real party entry.
+	; A level below MIN_LEVEL would hang the calculations below.
 	ld a, [wTempMonLevel]
 	cp MIN_LEVEL
 	jr nc, .exp_level_okay
@@ -1037,8 +1014,7 @@ StatsScreen_PinkPage:
 	sbc [hl]
 	ld [wBuffer1], a
 	ret nc
-	; An inconsistent level/EXP pair must not wrap into an eight-digit value:
-	; PrintNum supports seven digits and would render a non-digit tile.
+	; Exp and level may not match, so avoid a negative number.
 
 .AlreadyAtMaxLevel:
 	ld hl, wBuffer1
@@ -1231,8 +1207,6 @@ StatsScreen_GreenPage:
 	call PlaceString
 
 	; --- box: moves ---
-	; Load every move's type pill into its icon slot up front, so the
-	; move loop below only writes tile ids.
 	call .LoadMoveTypeIcons
 
 	ld c, 0
@@ -1313,8 +1287,7 @@ StatsScreen_GreenPage:
 	ret
 
 .LoadMoveTypeIcons:
-; Copy each known move's type pill into slots 2-5. Neither adjacent
-; page uses these tiles. No registers are live across the calls.
+; Load each move's type icon into slots 2-5.
 	ld c, 0
 .icon_loop
 	ld b, 0
@@ -1373,8 +1346,7 @@ StatsScreen_GetHeldItemName:
 	farcall TimeCapsule_ReplaceTeruSama
 	ld a, b
 	ld [wNamedObjectIndexBuffer], a
-	call GetItemName
-	ret
+	jp GetItemName
 
 .NoItemString:
 	db "No held item@"
@@ -1401,8 +1373,7 @@ StatsScreen_FillAttr:
 ; =====================================================
 
 StatsScreen_MoveInfo:
-; Up/Down selects a move; the lower half of the box shows its category,
-; type, power, accuracy and description. A or B returns to the moves list.
+; Up and Down pick a move to show its details. A or B goes back.
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
 	xor a
@@ -1533,8 +1504,7 @@ StatsScreen_MoveInfo:
 	push af
 	ld de, wStringBuffer2
 	call GetMoveData
-	; Hidden Power shows this mon's own type, its fixed power, and the
-	; category its (unboosted) stats would give it right now.
+	; Show Hidden Power's real type, power and category for this mon.
 	ld a, [wStringBuffer2 + MOVE_EFFECT]
 	cp EFFECT_HIDDEN_POWER
 	jr nz, .got_move_data
@@ -1670,15 +1640,13 @@ StatsScreen_OrangePage:
 	ld a, [wTempMonHappiness]
 	ld c, a
 	ld b, 0
-	ld d, 0
-	ld e, 255
+	ld de, 255
 	farcall ComputeHPBarPixels
 	hlcoord 9, 5
 	call .DrawFriendshipBar
 
 	; --- box: where it was met ---
-	; (landmark names are at most 16 characters, so they fit on one row;
-	; a soft linebreak prints as a space)
+	; (landmark names fit on one row)
 	ld a, [wTempMonCaughtLocation]
 	and CAUGHT_LOCATION_MASK
 	cp GIFT_LOCATION
@@ -1744,8 +1712,7 @@ StatsScreen_OrangePage:
 	ld [hl], SUMMARY_TILE_BALL_BG
 	ld a, [wTempMonPersonality]
 	and CAUGHT_BALL_MASK
-	; must be a plain call: farcall would clobber a (the ball index),
-	; which made every mon read as caught in a Poke Ball
+	; don't farcall this, as it would clobber a (the ball index)
 	call GetCaughtBallItem
 	ld a, c
 	ld [wNamedObjectIndexBuffer], a
@@ -1840,13 +1807,11 @@ StatsScreen_PlaceFrontpic:
 
 .egg
 	call .AnimateEgg
-	call SetPalettes
-	ret
+	jp SetPalettes
 
 .no_cry
 	call .AnimateMon
-	call SetPalettes
-	ret
+	jp SetPalettes
 
 .cry
 	call SetPalettes
@@ -1951,7 +1916,6 @@ StatsScreen_GetAnimationParam:
 
 .Tempmon:
 	ld bc, wTempMonSpecies
-	jr .CheckEggFaintedFrzSlp ; utterly pointless
 
 .CheckEggFaintedFrzSlp:
 	ld a, [wCurPartySpecies]
@@ -2124,7 +2088,6 @@ StatsScreen_AnimateEgg:
 CopyNickname:
 	ld de, wStringBuffer1
 	ld bc, MON_NAME_LENGTH
-	jr .okay ; utterly pointless
 .okay
 	push de
 	call CopyBytes
@@ -2167,9 +2130,9 @@ CheckFaintedFrzSlp:
 	ret
 
 SummaryFrameTilesGFX:
-; 8 tiles, 2bpp, side panel palette: 0 = box fill, 1 = page accent,
-; 2 = white, 3 = black. A rounded black/accent/black band.
-	; top-left
+; 8 tiles: a rounded band. Colors: 0 = box fill, 1 = page accent, 2 = white, 3
+; = black.
+; top-left
 	db $00, $ff ; WWWWWWWW
 	db $1f, $ff ; WWWKKKKK
 	db $3f, $e0 ; WWKAAAAA
@@ -2243,9 +2206,8 @@ SummaryFrameTilesGFX:
 	db $00, $ff ; WWWWWWWW
 
 SummaryScreenTilesGFX:
-; NUM_SUMMARY_TILES tiles, 2bpp.
-; Strip palette (0 = accent, 1 = black, 2 = box fill, 3 = white):
-	; SUMMARY_TILE_TAB_L: title tab left cap
+; Colors: 0 = accent, 1 = black, 2 = box fill, 3 = white
+; SUMMARY_TILE_TAB_L: title tab left cap
 	db $f8, $f8 ; WWWWWAAA
 	db $f0, $00 ; KKKKAAAA
 	db $00, $00 ; AAAAAAAA
@@ -2273,8 +2235,7 @@ SummaryScreenTilesGFX:
 	db $80, $80 ; WAAAAAAA
 	db $c0, $c0 ; WWAAAAAA
 ; Side panel palette:
-	; SUMMARY_TILE_BALL_BG: white disc behind the ball sprite (color 2),
-	; kept inside the ball outline so no white peeks out around it
+; SUMMARY_TILE_BALL_BG: white disc behind the ball
 	db $00, $00
 	db $00, $78
 	db $00, $fc
@@ -2294,8 +2255,7 @@ SummaryScreenTilesGFX:
 	db $00, $00 ; TTTTTTTT
 
 StatsScreenPokerusOBJGFX:
-; Bill's PC infected Pokerus symbol in color 1, so it can share OBJ palette 5
-; with the shiny star (color 2).
+; Pokerus symbol in color 1, to share the shiny star's palette.
 	db $00, $00
 	db $bd, $00
 	db $5a, $00
@@ -2307,9 +2267,8 @@ StatsScreenPokerusOBJGFX:
 
 SummaryScreenSquareOBJGFX:
 ; 2 OBJ tiles: page square (unselected), page square (selected).
-; Color mapping (OBJ palettes 0-3): 1 = white, 2 = page color, 3 = black.
-; (OBJ tile $02 is loaded separately from PartyMenuBallGFX.)
-	; tile $00: small filled square
+; Colors: 1 = white, 2 = page color, 3 = black.
+; tile $00: small filled square
 	db $00, $00
 	db $00, $7e
 	db $00, $7e

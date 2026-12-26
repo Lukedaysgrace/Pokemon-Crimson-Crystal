@@ -1,9 +1,7 @@
 ; Functions to fade the screen in and out.
 
-; On CGB, all of these use the smooth color fade engine ported from
-; Polished Crystal (engine/gfx/fade.asm), which interpolates every RGB
-; channel instead of stepping through 4-shade palette tables.
-; On DMG/SGB, the original 4-step table fades are kept.
+; CGB uses the smooth fades of engine/gfx/fade.asm, DMG/SGB the original
+; tables.
 
 FadePalettes::
 ; Fade active palettes (wBGPals2/wOBPals2) to wBGPals1/wOBPals1 in c frames.

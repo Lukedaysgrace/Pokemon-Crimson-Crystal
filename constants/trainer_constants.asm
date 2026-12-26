@@ -712,13 +712,11 @@ LYRA EQU __enum__
 	const CRYSTAL_5_TOTODILE
 
 	trainerclass CRYSTAL2 ; 45
-; CRYSTAL2 shares CrystalGroup (see data/trainers/party_pointers.asm), so these
-; are aliases into the same party list - only the class (pic/palette) differs.
+; CRYSTAL2 shares CrystalGroup, only the class differs.
 CRYSTAL2_4_CHIKORITA EQU CRYSTAL_4_CHIKORITA
 CRYSTAL2_4_CYNDAQUIL EQU CRYSTAL_4_CYNDAQUIL
 CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
-; CRYSTAL2's Route 25 battle moved to CRYSTAL3 (declared at the end of this
-; file) so the two fights can carry different stat exp.
+; CRYSTAL2's Route 25 battle is CRYSTAL3, at the end of this file.
 
 	trainerclass PROTON ; 46
 	const PROTON1
@@ -796,29 +794,22 @@ CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
 	const NADIA
 
 	trainerclass CRYSTAL3
-; Crystal's final battle, on Route 25 (Cerulean Cape). CRYSTAL3 shares
-; CrystalGroup (see data/trainers/party_pointers.asm), so these are aliases
-; into the same party list - only the class differs. The separate class
-; lets the final fight use its own training policy (see stat_exp_matching.asm).
+; Crystal's final battle, on Route 25. Shares CrystalGroup, but has its own
+; stat exp (see stat_exp_matching.asm).
 CRYSTAL3_CHIKORITA EQU CRYSTAL_5_CHIKORITA
 CRYSTAL3_CYNDAQUIL EQU CRYSTAL_5_CYNDAQUIL
 CRYSTAL3_TOTODILE EQU CRYSTAL_5_TOTODILE
 
 	trainerclass RIVAL3
-; Silver's final battle, at the Indigo Plateau Pokecenter. Shares Rival2Group
-; and has a separate training policy from the Mt. Moon fight.
+; Silver's final battle, at the Indigo Plateau. Shares Rival2Group, but has
+; its own stat exp.
 RIVAL3_CHIKORITA EQU RIVAL2_2_CHIKORITA
 RIVAL3_CYNDAQUIL EQU RIVAL2_2_CYNDAQUIL
 RIVAL3_TOTODILE EQU RIVAL2_2_TOTODILE
 
-; --- Rematch classes ---------------------------------------------------------
-; These share their base class's party group, so map scripts keep using the
-; existing party-index constants (FALKNER2, WILL2, LANCE2, ...) and only the
-; class changes. Splitting them out lets a rematch carry its own stat exp
-; instead of inheriting the value tuned for the first fight, which left the
-; Lv65-70 rematches far weaker than the Kanto gyms fought alongside them.
-; Named _REMATCH rather than *2 because FALKNER2, WILL2 etc. are already taken
-; by the party-index constants above.
+; --- Rematch classes ---
+; They share the base class's party group and constants (FALKNER2, WILL2,
+; ...), but have their own stat exp.
 
 	trainerclass FALKNER_REMATCH
 ; Rematch team for FALKNER (party index FALKNER2 in FalknerGroup).
@@ -880,9 +871,8 @@ RIVAL3_TOTODILE EQU RIVAL2_2_TOTODILE
 	const SLOT_MANIAC_LUCKY
 
 	trainerclass HOSTESS
-; Shucks' Friday-night stage challenge. Each hostess has HOSTESS_TIERS
-; consecutive records; scripts load the first one and GetTrainerPartyID adds
-; the player's party-average tier (below 20, 20s, 30s ... 60s, 70+).
+; Shucks' Friday hostesses. Each has HOSTESS_TIERS records; scripts load the
+; first and GetTrainerPartyID adds the tier for the party's average level.
 	const HOSTESS_NAMI_1
 	const HOSTESS_NAMI_2
 	const HOSTESS_NAMI_3
@@ -923,9 +913,8 @@ HOSTESS_TIERS EQU 7
 	const DORIS
 	const LOTUS
 
-; Duo classes: two trainers on one pic (gfx/trainers/doubles). Every trainer
-; of these classes, and of TWINS, fights a double battle
-; (DoubleBattleClasses in data/trainers/double_battles.asm).
+; Duo classes: two trainers in one pic. They always fight double battles
+; (DoubleBattleClasses).
 	trainerclass ACE_DUO ; Cooltrainer M + Cooltrainer F
 	const SEANANDCAROL
 	const LOLAANDMIKE

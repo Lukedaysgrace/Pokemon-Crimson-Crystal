@@ -112,8 +112,7 @@ GoldenrodCityGetTrashNight:
 	cp NITE_F
 	ld a, -1
 	ret nz
-	; Early morning hours below 4 AM belong to the previous evening.
-	; The RTC day wraps at 140 independently of the player's start day.
+	; Before 4 AM, use the previous day. The RTC day wraps at 140.
 	ld a, [wStartDay]
 	ld b, a
 	ld a, [wCurDay]
@@ -148,8 +147,8 @@ GoldenrodCitySetFudgeCanBlock:
 	ret
 
 GoldenrodCityRefreshTrashClock::
-	; Keep the last sprite refresh separate from the night used by the tile
-	; callback. Closing a menu can reload tiles and leave the object masks live.
+	; Track this separately, as closing a menu reloads the tiles but not the
+	; objects.
 	call GoldenrodCityGetTrashNight
 	ld hl, wGoldenrodTrashObservedNight
 	cp [hl]
@@ -158,10 +157,8 @@ GoldenrodCityRefreshTrashClock::
 	ld a, [wScriptRunning]
 	and a
 	ret nz
-	; QueueMapTopLeftQuarter places the can from wXCoord and wBGMapAnchor,
-	; which only agree once the camera has settled. Mid-step the anchor has
-	; already moved, so the quarter would be drawn one tile off. Leave the
-	; observed night alone and retry once the player is standing still.
+	; The camera must be still for QueueMapTopLeftQuarter, so try again once the
+	; player stops.
 	ld a, [wPlayerStepFlags]
 	and a
 	ret nz
@@ -186,8 +183,8 @@ GoldenrodCityRefreshTrashClock::
 	ret z
 	push af
 	call BufferScreen
-	; The changed quadrant contains the can at (36, 26). The viewport
-	; starts four movement tiles before the player's current coordinates.
+	; The can is at (36, 26). The viewport starts four movement tiles before the
+	; player.
 	ld a, [wXCoord]
 	ld c, a
 	ld a, 36 + 4

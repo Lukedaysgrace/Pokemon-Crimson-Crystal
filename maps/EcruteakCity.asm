@@ -218,7 +218,7 @@ EcruteakCityWishingWellStarShard:
 	playsound SFX_ITEM
 	waitsfx
 	waitbutton
-	; checkitem also updates wCurItem when the star piece was already owned.
+	; checkitem also sets wCurItem.
 	itemnotify
 	closetext
 	showemote EMOTE_SHOCK, ECRUTEAKCITY_WELL_GRANNY, 15

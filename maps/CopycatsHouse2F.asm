@@ -14,8 +14,7 @@ CopycatsHouse2F_MapScripts:
 	callback MAPCALLBACK_OBJECTS, .Callback
 
 .Callback:
-	; Her own look is a purple School Girl (also fixes older saves that
-	; still have the old Lass default stored).
+	; Older saves may still have the old default sprite.
 	variablesprite SPRITE_COPYCAT, SPRITE_SCHOOL_GIRL
 	checkflag ENGINE_PLAYER_IS_FEMALE
 	iftrue .Female

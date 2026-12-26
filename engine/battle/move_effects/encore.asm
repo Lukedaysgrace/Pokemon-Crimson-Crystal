@@ -18,7 +18,7 @@ BattleCommand_Encore:
 	pop hl
 	jp c, .failed
 
-; Bounded scan (audit 2026-08-28 #1): the last move may not be in the slots.
+; The last move may not be in the slots.
 	ld c, NUM_MOVES
 .got_move
 	ld a, [hli]

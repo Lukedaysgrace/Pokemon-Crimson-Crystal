@@ -2995,9 +2995,8 @@ wCardTileBuffer::
 	ds 2 + TILE_SIZE
 	assert HIGH(wCardTileBuffer) == HIGH(@)
 
-; the original reserved everything up to dd80 without ever using it. these are lists
-; that do not fit where they were with 2 bytes for each card ID, and what is new with
-; the cards of the second game
+; lists that need more room for 2-byte card IDs, and what the second game's
+; cards need
 
 ; the art of the last card loaded by LoadCardGfx: its palettes, and which of them
 ; (0-2) each tile uses. CopyCGBCardPalettes turns that into attributes for the BG map

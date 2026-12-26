@@ -133,9 +133,8 @@ CheckPartyFullAfterContest:
 	and CAUGHT_GENDER_MASK
 	or b
 	ld [hl], a
-	; Make sure it can be stored before offering a nickname, and store it
-	; only once, with the nickname already in place: rewriting a stored mon
-	; takes a second database record, and without one the nickname was lost.
+	; Check for space first, and store the mon with its nickname at once, as
+	; changing it later needs another record.
 	farcall NewStorageBoxPointer
 	jr c, .BoxFull
 	call GiveANickname_YesNo
@@ -196,8 +195,7 @@ SetBoxmonOrEggmonCaughtData:
 	and CAUGHT_TIME_MASK ; DUSK_F (3) wraps around to 0
 	ld b, a
 	ld a, [wCurPartyLevel]
-	; only 6 bits are stored: cap at 63 so higher levels don't spill into the
-	; time-of-day bits (and e.g. Lv65 doesn't read back as "hatched")
+	; only 6 bits are stored
 	cp CAUGHT_LEVEL_MASK + 1
 	jr c, .level_ok
 	ld a, CAUGHT_LEVEL_MASK
@@ -223,8 +221,7 @@ SetBoxmonOrEggmonCaughtData:
 	call GetWorldMapLocation
 	ld b, a
 	ld a, [wPlayerGender]
-	; Mark (2) and Mint (3) use bit 1 too: keep only the female bit, or it
-	; would rotate into bit 0 and corrupt the location
+	; Keep only the female bit, as Mark and Mint use bit 1 too.
 	and 1 << PLAYERGENDER_FEMALE_F
 	rrca ; shift bit 0 (PLAYERGENDER_FEMALE_F) to bit 7 (CAUGHT_GENDER_MASK)
 	or b
@@ -269,8 +266,7 @@ SetEggMonCaughtData:
 	ld [wCurPartyLevel], a
 	ret
 
-; Caught ball: stored in Personality bits 0-4 (CAUGHT_BALL_MASK), so it
-; persists in the box struct through the PC, evolution and day-care.
+; The ball is stored in Personality bits 0-4 (CAUGHT_BALL_MASK).
 
 CaughtBallItems:
 ; entries correspond to CAUGHTBALL_* constants

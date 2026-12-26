@@ -147,9 +147,7 @@ FishGroups:
 	dbbw  90 percent + 1, 40, MAGIKARP
 	dbbw 100 percent,     40, MAGIKARP
 
-; UNUSED. Dratini is a gift (EVENT_GOT_DRATINI) and is wild in Dragon's Den
-; only, so Route 45 moved to FISHGROUP_LAKE. The constant is kept so no
-; existing FISHGROUP_* index shifts; the table no longer yields dragons.
+; Unused. Dratini is a gift and only wild in Dragon's Den.
 .Dratini_2_Old:
 	dbbw  70 percent + 1, 10, MAGIKARP
 	dbbw  85 percent + 1, 10, MAGIKARP
@@ -227,8 +225,7 @@ FishGroups:
 	dbbw  90 percent + 1, 40, REMORAID
 	dbbw 100 percent,     40, OCTILLERY
 
-; Safari Zone rods (both SAFARI ZONE maps), Gen 1 SAFARI ZONE style.
-; Mantyke and Feebas are kept as rare catches - this is their only home.
+; Safari Zone. Mantyke and Feebas are only found here.
 .Safari_Old:
 	dbbw  70 percent,     26, MAGIKARP
 	dbbw 100 percent,     26, GOLDEEN
@@ -248,10 +245,8 @@ FishGroups:
 	dbbw  97 percent,     33, DRAGONAIR
 	dbbw 100 percent,     30, FEEBAS ; rare (3%)
 
-; The shared Johto groups above list Old 10 / Good 20 / Super 40, which
-; ScaleJohtoFishLevel (engine/events/fish.asm) raises with Johto badges.
-; Kanto groups start below Brock and ScaleKantoFishLevel raises them with
-; Kanto badges. Silver Cave has fixed levels for the final mountain climb.
+; Kanto groups. ScaleJohtoFishLevel and ScaleKantoFishLevel raise the levels
+; with badges. Silver Cave's are fixed.
 .Ocean_Kanto_Old:
 	dbbw  70 percent + 1, 40, MAGIKARP
 	dbbw  85 percent + 1, 40, TENTACOOL
@@ -312,8 +307,7 @@ FishGroups:
 	dbbw  90 percent + 1, 84, GYARADOS
 	dbbw 100 percent,     85, DRAGONAIR
 
-; Ice Path, Shiver Isle and Ice Island. These were on FISHGROUP_DRATINI,
-; which fished Dratini and Dragonair out of a glacier.
+; Ice Path, Shiver Isle and Ice Island.
 .Ice_Old:
 	dbbw  70 percent + 1, 25, MAGIKARP
 	dbbw  85 percent + 1, 25, SEEL
@@ -347,8 +341,8 @@ TimeFishGroups:
 	dbwbw 40, REMORAID,   40, REMORAID   ; 13
 	dbwbw 20, POLIWAG,    20, POLIWAG    ; 14
 	dbwbw 40, GYARADOS,   40, GYARADOS   ; 15
-	dbwbw 20, MAGIKARP,   20, MAGIKARP   ; 16 - unused (was DRATINI, for .Dratini_2)
-	dbwbw 40, MAGIKARP,   40, MAGIKARP   ; 17 - unused (was DRATINI, for .Dratini_2)
+	dbwbw 20, MAGIKARP,   20, MAGIKARP   ; 16 - unused
+	dbwbw 40, MAGIKARP,   40, MAGIKARP   ; 17 - unused
 	dbwbw 20, HORSEA,     20, HORSEA     ; 18
 	dbwbw 40, HORSEA,     40, HORSEA     ; 19
 	dbwbw 20, TENTACOOL,  20, TENTACOOL  ; 20

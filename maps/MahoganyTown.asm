@@ -206,8 +206,8 @@ MahoganyTownSkierScene:
 	end
 
 .RedrawSnowmanBlock:
-	; Patch the metatile in the rolling BG map at its current scroll anchor.
-	; The two player trigger tiles put (6, 4) at screen column 12 and row 4 or 2.
+	; Replace the metatile on screen, at column 12, and row 4 or 2 depending on
+	; the player's tile.
 	call LoadMapPart
 	call GetMovementPermissions
 .WaitForScroll:
@@ -418,10 +418,6 @@ MahoganyGymSign:
 MahoganyTownPokecenterSign:
 	jumpstd pokecentersign
 
-MovementData_0x1900a4:
-	step DOWN
-	big_step UP
-	turn_head DOWN
 MovementData_0x1900a7:
 	step LEFT
 	step_end

@@ -287,8 +287,7 @@ PokeBallEffect:
 	cp PARTY_LENGTH
 	jr nz, .room_in_party
 
-	; Party is full: the catch would go to a box. Make sure there is a free
-	; slot somewhere and enough database room to store and then edit it.
+	; The party is full, so check for space in the boxes.
 	farcall CheckStorageSpaceForCapture
 	jp c, Ball_BoxIsFullMessage
 
@@ -506,9 +505,7 @@ PokeBallEffect:
 	jp z, .shake_and_break_free
 .caught
 
-; Preserve the wild mon's personality (ability slot) and shiny/gender
-; flags: the LoadEnemyMon call below clears them along with the rest of
-; wEnemyMon, and would re-roll the ability.
+; LoadEnemyMon would clear these and roll a new ability, so save them.
 	ld a, [wEnemyMonPersonality]
 	push af
 	ld a, [wEnemyMonShinyGenderFlags]
@@ -622,9 +619,7 @@ PokeBallEffect:
 	predef NewPokedexEntry
 
 .skip_pokedex
-; Record that this battle ended in a catch rather than a KO or a run, so
-; scripted encounters can tell the two apart (wBattleResult reports WIN for
-; both). ClearBattleRAM zeroes this at the start of every battle.
+; Mark this battle as won by a catch.
 	ld hl, wBattleResult
 	set BATTLERESULT_CAUGHT, [hl]
 
@@ -707,7 +702,7 @@ PokeBallEffect:
 
 	farcall SetBoxMonCaughtData ; on wTempMon
 
-	; Remember the ball the newly boxed mon was caught in.
+	; Remember the ball it was caught in.
 	ld bc, wTempMonPersonality
 	farcall SetCaughtBall
 
@@ -754,9 +749,7 @@ PokeBallEffect:
 	; Commit caught data / ball / happiness / nickname to storage.
 	farcall UpdateStorageBoxMonFromTemp
 
-	; Flag a full storage system for the battle result (Bill's phone call).
-	; (c|nz only means the database needs a save: there is still room, and
-	; the next ball throw explains that itself.)
+	; Set the box full flag. c and nz only means the database needs a save.
 	farcall NewStorageBoxPointer
 	jr nc, .BoxNotFullYet
 	jr nz, .BoxNotFullYet
@@ -778,7 +771,7 @@ PokeBallEffect:
 	jr .return_from_capture
 
 .catch_bug_contest_mon
-	farcall BugContest_SetCaughtContestMon
+	call BugContest_SetCaughtContestMon
 	jr .return_from_capture
 
 .FinishTutorial:
@@ -820,8 +813,7 @@ PokeBallEffect:
 	ret
 
 .used_safari_ball
-; Safari Balls are not carried in the pack - the gate officer's 30 live in
-; wSafariBallsRemaining, so there is nothing to toss.
+; Safari Balls aren't in the pack.
 	ld hl, wSafariBallsRemaining
 	ld a, [hl]
 	and a
@@ -832,8 +824,7 @@ PokeBallEffect:
 	and a
 	ret z
 	call ClearBGPalettes
-	call ClearTileMap
-	ret
+	jp ClearTileMap
 
 BallMultiplierFunctionTable:
 ; table of routines that increase or decrease the catch rate based on
@@ -1048,7 +1039,6 @@ LoveBallMultiplier:
 
 	; check player mon species
 	push bc
-	ld a, [wTempBattleMonSpecies]
 	ld [wCurPartySpecies], a
 	xor a ; PARTYMON
 	ld [wMonType], a
@@ -1100,7 +1090,7 @@ LoveBallMultiplier:
 	ret
 
 SetCaughtMonBall:
-; Remember the ball the newly caught party mon was caught in.
+; Remember the ball it was caught in.
 	ld a, [wPartyCount]
 	dec a
 	ld hl, wPartyMon1Personality
@@ -1261,8 +1251,7 @@ RelicClockEffect:
 	jp CantUseItemMessage
 .allowed
 	ld hl, RelicClockScript
-	call QueueScript
-	ret
+	jp QueueScript
 
 RelicClockContestText:
 	text "The RELIC CLOCK"
@@ -1351,11 +1340,7 @@ RelicClockTimeDistortion:
 	call PushLYOverrides
 	ld a, LOW(rSCX)
 	ldh [hLCDCPointer], a
-; One distortion step every two frames. Building a step costs more than a
-; frame's worth of work at the original clock, so each step always landed on
-; the second VBlank; under CGB double speed it fits inside one and the whole
-; effect ran at twice the speed. Waiting two frames outright keeps the
-; original rate whatever the CPU speed is.
+; One step every two frames.
 	ld c, 2
 	call DelayFrames
 	pop bc
@@ -1375,12 +1360,10 @@ RelicClockSine:
 	calc_sine_wave
 
 BicycleEffect:
-	farcall BikeFunction
-	ret
+	jp BikeFunction
 
 SkateboardEffect:
-	farcall SkateboardFunction
-	ret
+	jp SkateboardFunction
 
 EvoStoneEffect:
 	ld b, PARTYMENUACTION_EVO_STONE
@@ -1528,8 +1511,7 @@ RareCandy_StatBooster_GetParameters:
 	call GetBaseData
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMonNicknames
-	call GetNick
-	ret
+	jp GetNick
 
 AbilityCapEffect:
 	farcall AbilityCapCore
@@ -1543,8 +1525,7 @@ RareCandyEffect:
 
 	call RareCandy_StatBooster_GetParameters
 
-	; farcall clobbers hl, so refresh the level cap before pointing hl at
-	; the mon's level (it used to point into the engine flags afterwards).
+	; farcall clobbers hl, so do this first.
 	farcall UpdateLevelCap
 	ld a, MON_LEVEL
 	call GetPartyParamLocation
@@ -1779,13 +1760,13 @@ RevivalHerbEffect:
 	jp c, StatusHealer_ExitMenu
 
 	call RevivePokemon
-	cp 0
+	and a
 	jr nz, .asm_f0c5
 
 	ld c, HAPPINESS_REVIVALHERB
 	farcall ChangeHappiness
 	call LooksBitterMessage
-	ld a, 0
+	xor a
 
 .asm_f0c5
 	jp StatusHealer_Jumptable
@@ -2208,8 +2189,7 @@ RemoveHP:
 	ld [hli], a ; high HP byte, then low HP; never write MON_UNUSED
 	ld [hl], a
 .okay
-	call LoadCurHPIntoBuffer5
-	ret
+	jp LoadCurHPIntoBuffer5
 
 IsMonFainted:
 	push de
@@ -2427,7 +2407,7 @@ Softboiled_MilkDrinkFunction:
 EscapeRopeEffect:
 	xor a
 	ld [wItemEffectSucceeded], a
-	farcall EscapeRopeFunction
+	call EscapeRopeFunction
 
 	ld a, [wItemEffectSucceeded]
 	cp 1
@@ -2571,8 +2551,7 @@ SuperRodEffect:
 	jr UseRod
 
 UseRod:
-	farcall FishFunction
-	ret
+	jp FishFunction
 
 ItemfinderEffect:
 	farcall ItemFinder
@@ -2596,7 +2575,6 @@ RestorePPEffect:
 	jp z, Elixer_RestorePPofAllMoves
 
 	ld hl, TextJump_RaiseThePPOfWhichMove
-	ld a, [wd002]
 	cp PP_UP
 	jr z, .ppup
 	cp PP_MAX
@@ -2975,7 +2953,7 @@ IsntTheTimeMessage:
 
 WontHaveAnyEffectMessage:
 	ld hl, WontHaveAnyEffectText
-	jr CantUseItemMessage
+	; fallthrough
 
 CantUseItemMessage:
 ; Item couldn't be used.
@@ -2998,11 +2976,6 @@ IsntTheTimeText:
 	text_far UnknownText_0x1c5d6e
 	text_end
 
-BelongsToSomeoneElseText:
-	; That belongs to someone else!
-	text_far UnknownText_0x1c5d97
-	text_end
-
 WontHaveAnyEffectText:
 	; It won't have any effect.
 	text_far UnknownText_0x1c5db6
@@ -3016,16 +2989,6 @@ BlockedTheBallText:
 DontBeAThiefText:
 	; Don't be a thief!
 	text_far UnknownText_0x1c5def
-	text_end
-
-CyclingIsntAllowedText:
-	; Cycling isn't allowed here.
-	text_far UnknownText_0x1c5e01
-	text_end
-
-CantGetOnYourBikeText:
-	; Can't get on your @  now.
-	text_far UnknownText_0x1c5e1d
 	text_end
 
 Ball_BoxIsFullText:
@@ -3042,16 +3005,6 @@ Ball_DatabaseFullText:
 UsedItemText:
 	; used the@ .
 	text_far UnknownText_0x1c5e68
-	text_end
-
-GotOnTheItemText:
-	; got on the@ .
-	text_far UnknownText_0x1c5e7b
-	text_end
-
-GotOffTheItemText:
-	; got off@ the @ .
-	text_far UnknownText_0x1c5e90
 	text_end
 
 ApplyPPUp:

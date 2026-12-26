@@ -405,8 +405,7 @@ SpriteAnimOAMData:
 	dsprite  0,  0, -1,  0, $09, PAL_ICON_RED
 	dsprite  0,  0,  0,  0, $07, -1
 
-; A menu mon icon; attributes of -1 mean "keep whatever palette
-; was assigned at init" (see SetMenuMonIconColor and friends).
+; Menu icon. -1 keeps the palette assigned at init (see SetMenuMonIconColor).
 .OAMData_PartyMon:
 	db 4
 	dsprite -1,  0, -1,  0, $00, -1
@@ -1218,8 +1217,7 @@ SpriteAnimOAMData:
 	dsprite  1,  0,  1,  0, $32, PAL_PC_PACK | VRAM_BANK_1
 
 .OAMData_PcCursorEmpty:
-; Nothing held and no bag: just the cursor, so the lines it crosses carry
-; fewer sprites (shorter mode 3 = more HBlank for the palette code).
+; Just the cursor. Fewer sprites leave more HBlank time for the palettes.
 	db 4
 	dsprite  0,  0,  0,  0, $04, PAL_PC_CURSOR_MODE1 | VRAM_BANK_1
 	dsprite  0,  0,  1,  0, $04, PAL_PC_CURSOR_MODE2 | VRAM_BANK_1 | X_FLIP

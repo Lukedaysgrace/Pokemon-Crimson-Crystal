@@ -42,8 +42,7 @@ GivePokerusAndConvertBerries:
 	ret nz                 ; if it already has pokerus, do nothing
 .randomPokerusLoop         ; Simultaneously sample the strain and duration
 	call Random
-	; strain 1-3 only: PC boxes and the Day-Care keep shiny/gender flags in
-	; PokerusStatus bits 6-7, so a strain of 4+ wouldn't survive storage
+	; strains 1-3 only, as storage uses bits 6-7 for the shiny/gender flags
 	and $3
 	jr z, .randomPokerusLoop
 	ld b, a

@@ -3,12 +3,10 @@ BattleCommand_Selfdestruct:
 	ld a, [wDBSpreadHit]
 	and a
 	jr nz, .target
-	; Damp (either side) stops the explosion; failuretext then ends the
-	; script before any damage, and the user keeps its HP
+	; Damp stops the move before the user loses HP
 	farcall AbilityPreventsSelfdestruct
 	ret c
-	; HP becomes zero below, before the hit and its defender reactions.
-	; Keep Neutralizing Gas active until those reactions have completed.
+	; Keep Neutralizing Gas active until the hit is resolved.
 	ld a, BATTLE_VARS_ABILITY
 	call GetBattleVar
 	cp NEUTRALIZING_GAS

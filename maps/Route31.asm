@@ -307,8 +307,7 @@ Route31WimpodFlee:
 .Detour:
 	applymovement ROUTE31_WIMPOD, Route31WimpodDetourToDen
 .EnterDen:
-	; A walking step moves one pixel per frame. Hide at the tile boundary
-	; halfway through the step from (18, 6) into the den at (18, 5).
+	; Hide it at the tile boundary, halfway through its step into the den.
 	callasm Route31WimpodStartEnteringDen
 	deactivatefacing 8
 	disappear ROUTE31_WIMPOD
@@ -325,8 +324,7 @@ Route31WimpodApproach:
 	writetext Route31WimpodLikesScentText
 	waitbutton
 	closetext
-	; The land-side trigger ring is two tiles away. Stop beside the
-	; player, facing them, and leave the battle for the next A press.
+	; Stop next to the player. The battle starts when talked to.
 	readvar VAR_XCOORD
 	ifequal 20, .FromLeft
 	ifequal 24, .FromRight

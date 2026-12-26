@@ -1,5 +1,6 @@
-; October 2026 move ports. Source revisions are recorded in tools/testdata/move-expansion-2026-10-19.md.
-; All called helpers are copied into this bank; no cross-bank anim_call.
+; Moves added in October 2026. See tools/testdata/move-expansion-2026-10-19.md
+; for sources.
+; anim_call can't cross banks, so all helpers are copied here.
 
 ; Adapted from polishedcoral
 BattleAnim_FollowEnemyFeet_1_PC19:
@@ -628,8 +629,7 @@ BattleAnim_PoisonTail_Oct19:
 
 
 
-; Horn Leech script and horn_leech.png from pkmncoraldev/polishedcoral
-; 2191e0eaad134b4cf006709be82f7362cf70248c. Local object IDs/palette adapted.
+; From Polished Coral.
 BattleAnim_HornLeech_PC:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GREEN
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $6, $0
@@ -654,8 +654,7 @@ BattleAnim_HornLeech_PC:
 	anim_wait 32
 	anim_ret
 
-; Grass Knot script, grassknot.png and its frameset from PiaCarrot/mae-pokeorange
-; sour-apple 41a4463 (the main branch at 83db98a only has an empty placeholder).
+; From PiaCarrot/mae-pokeorange (sour-apple branch).
 BattleAnim_GrassKnot_PO:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GREEN
 	anim_2gfx ANIM_GFX_GRASS_KNOT, ANIM_GFX_PLANT
@@ -687,9 +686,7 @@ BattleAnim_UserObj_1Row_PO:
 	anim_ret
 
 BattleAnim_HeavySlam:
-; A steel sheen sweeps over the user's body (Metal Claw style), then it
-; lunges forward and lands its full weight on the target: an inverted
-; flash, a long vertical shake and dust thrown out to both sides.
+; the user turns to steel, lunges and lands on the target with a long shake
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GRAY
 	anim_3gfx ANIM_GFX_REFLECT, ANIM_GFX_HIT, ANIM_GFX_SMOKE_PUFF
 	anim_obp0 $0
@@ -727,9 +724,7 @@ BattleAnim_HeavySlam:
 	anim_ret
 
 BattleAnim_TwinBeam_PC:
-; Polished Coral's Twin Beam (data/moves/animations_2.asm, BattleAnim_TwinBeam),
-; preceded by a quick Flash Cannon-style charge-up. The charge uses the beams'
-; palette and colour cycling, so it flickers between the same pink and purple.
+; Twin Beam from Polished Coral, after a short charge-up in the same colors.
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PSYCHO_BOOST_2
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PSYCHO_BOOST_2
 	anim_4gfx ANIM_GFX_CHARGE, ANIM_GFX_GLOW, ANIM_GFX_SPEED, ANIM_GFX_BEAM
@@ -756,8 +751,7 @@ BattleAnim_TwinBeam_PC:
 ; pulsing, until the first beam lands.
 	anim_obj ANIM_OBJ_TWIN_BEAM_ORB_FULL, 48, 96, $0
 	anim_wait 1
-; Coral from here on, plus the orb shrinking after the first beam and vanishing
-; with the clearobjs that fires the second.
+; Coral's part from here on. The orb shrinks after the first beam.
 	anim_incbgeffect ANIM_BG_ALTERNATE_HUES
 	anim_sound 6, 2, SFX_LEER
 	anim_obj ANIM_OBJ_LEER, 72, 84, $0

@@ -1,6 +1,4 @@
-; Sableye cry.
-; Authored for Crimson Crystal by tracing the official cries frame by frame
-; (1/60 s): pitch contour, loudness, hiss colour and voice formants.
+; Sableye cry, based on the official one.
 
 Cry_Sableye:
 	channel_count 3

@@ -1,5 +1,5 @@
-; The opponents in the Challenge Cup: character, palette and name.
-; Made by tools/tcg/duelists.py, in the order of the TCG_*_DECK constants.
+; Challenge Cup opponents: character, palette and name, by TCG_*_DECK.
+; Made by tools/tcg/duelists.py.
 CupOpponents:
 	db TcgMania_CHARACTER, PAL_NPC_ROCK, "CHRIS@@@@@" ; MUSCLES_FOR_BRAINS
 	db TcgMania_CHARACTER, PAL_NPC_ROCK, "MICHAEL@@@" ; HEATED_BATTLE

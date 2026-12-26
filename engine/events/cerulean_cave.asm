@@ -8,10 +8,8 @@ CeruleanCaveCollisionHook::
 SECTION "Cerulean Cave Barrier Effect", ROMX
 
 CeruleanCaveTilePermissions::
-; Red's Cavern tileset has two elevations. Its tile-pair rules prohibit
-; crossing directly between raised floor ($05) and ground/water/exit/sign;
-; stairs ($15) connect them. COLL_03 marks only that raised floor here.
-; Apply the same rule to walking, Surf and the field-move shore check.
+; Raised floor and ground can't be crossed directly, only over stairs. COLL_03
+; marks the raised floor on this tileset.
 	ld a, [wMapTileset]
 	cp TILESET_CERULEAN_CAVE
 	jr nz, .done
@@ -72,8 +70,7 @@ CeruleanCaveTilePermissions::
 	dw wTileRight
 
 CeruleanCaveMewPinkFlash::
-; Route 4 assigns the temporary Mew to its otherwise unused rock OBJ palette.
-; Save and restore that palette so the effect cannot recolor other maps.
+; Mew uses the rock OBJ palette, so save and restore it.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wOBPals1)

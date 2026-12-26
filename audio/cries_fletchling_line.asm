@@ -1,6 +1,4 @@
-; Fletchling, Fletchinder and Talonflame cries.
-; Transcribed frame by frame (1/60 s) from the official cries: each note
-; follows the measured pitch contour and loudness of the recording.
+; Fletchling, Fletchinder and Talonflame cries, based on the official ones.
 
 Cry_Fletchling:
 	channel_count 2

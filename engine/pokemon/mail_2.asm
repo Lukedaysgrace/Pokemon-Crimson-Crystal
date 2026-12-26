@@ -557,9 +557,7 @@ LoadPortraitMailGFX:
 	call LovelyEonMail_PlaceIcons
 	ld a, $1
 	ld [wUnownLetter], a
-	; The mail stores an 8-bit runtime species ID. If that ID has since been
-	; freed (e.g. the holder evolved and the table was cleaned up on save),
-	; it no longer maps to a species: draw no portrait rather than garbage.
+	; The species may no longer have an ID, in which case draw no portrait.
 	ld a, [wCurPartySpecies]
 	call GetPokemonIndexFromID
 	ld a, h
@@ -713,7 +711,7 @@ MailGFX_PlaceMessage:
 	ret z
 	ld a, [wBuffer3]
 	hlcoord 8, 14
-	cp $3 ; (vestigial: mail type 3 was removed)
+	cp $3 ; (unused: mail type 3 was removed)
 	jr z, .place_author
 	hlcoord 5, 14
 

@@ -1,40 +1,12 @@
-; Ability slideout banner.
-; Content-sized port of Polished Crystal's engine/battle/ability_gfx.asm.
-;
-; The banner is a 2-row band that slides across the battler's side of the
-; screen, then reveals left-aligned "<MON>'s" / "<ABILITY>" in a small panel.
-; Style - colors 1 and 2 come from the side's palette:
-;   player: PAL_BATTLE_BG_TEXT (light periwinkle, periwinkle)
-;   enemy:  PAL_BATTLE_BG_ABILITY (light red, crimson; AbilityBannerPalette);
-;           in double battles the HP bar palette's red for both
-;           (RecolorDoublesFoeBannerTile), as palette 5 holds a pic there
-;   - black body with a color 2 underline on its bottom pixel row
-;   - "<MON>'s" in color 1, "<ABILITY>" in white
-;   - the inner end is a forward-leaning slant edged by a color 2 stripe
-;     that joins the underline (AbilityBannerCapPlayer/Enemy); the outer
-;     edge joins the screen without a gap. In double battles the band lies
-;     over Pokemon pics, where the white beyond the slant would show as a
-;     box: there the cap is two sprites over the scene instead (colour 0
-;     is see-through), DoublesBannerCapSprites.
-; Neither palette is changed by the banner.
-; Full-width names use all 16 columns (no cap) so the longest ability names
-; remain readable.
-; Banner tile graphics live in VRAM bank 1 (enemy $c0-$df, player $e0-$ff),
-; so they never conflict with the battle scene tiles.
-;
-; All BGMap engagement/dismissal is done with per-cell ATOMIC writes: a
-; cell's tile id and its attribute are written inside the same hblank, so
-; there is never a visible frame where the tile id and the bank attribute
-; mismatch (that mismatch was the source of the old garbage flash, because
-; WaitBGMap2 pushed the attr map and the tilemap on different frames).
-; Dismissal restores the scene tiles from wTempTileMap and the exact
-; original attributes from a backup taken at engagement - no palette
-; reloads, no full-map pushes, no flash.
+; Ability slideout banner, based on Polished Crystal's.
+; A 2-row band slides in and shows "<MON>'s <ABILITY>". Its tiles use VRAM
+; bank 1 (enemy $c0-$df, player $e0-$ff).
+; Each cell's tile and attribute are written in the same hblank to avoid
+; flashes. Dismissing restores wTempTileMap and the saved attributes.
 
 AbilityBannerFirstTile:
-; a = first banner tile id (VRAM bank 1). Double battles keep their right-hand
-; pics in $ab-$ff, so their banners use the animated front pic buffer ($00-),
-; which is idle once the Pokemon are out.
+; a = first banner tile. Doubles use the animated frontpic buffer instead, as
+; their pics occupy $ab-$ff.
 	ld a, [wDoubleBattle]
 	and a
 	ld a, SLIDEOUT_START_TILE
@@ -86,10 +58,8 @@ PerformAbilityGFX::
 	ret
 
 AbilityBannerSide:
-; hBattleTurn = a working area -> a = the side its battler is on (0 player,
-; 1 enemy): where its banner goes. In double battles an ally target sits in
-; the other side's area (wDBMirror), e.g. Levitate taking an ally's
-; Earthquake, and its banner still belongs on its own side.
+; a = the side the battler is on (0 player, 1 enemy). A mirrored ally's banner
+; still goes on its own side.
 	ld a, [wDoubleBattle]
 	and a
 	jr z, .area
@@ -125,13 +95,11 @@ AbilityBannerDraw:
 
 	ld a, BANK(wAbilityTiles)
 	ldh [rSVBK], a
-	; Doubles: two battlers of one side (a user and its ally target) can
-	; both show a banner; take the first one down before the second.
+	; Doubles: a user and its ally target share a side, so dismiss the first.
 	call DismissSideBannerIfShown
 	call CalculateAbilityBannerWidth
 
-	; Fill the banner tiles with the solid band and upload them. The BGMap
-	; cells still point at the scene, so nothing shows yet.
+	; Upload the solid band. Nothing shows yet.
 	call FillBannerSolid
 	call ApplyAbilityTiles
 	; Back up the original attributes under the banner (for dismissal).
@@ -140,10 +108,7 @@ AbilityBannerDraw:
 	ld de, SFX_ABILITYSLIDEOUT
 	call WaitPlaySFX
 
-	; Slide the solid band in, one column per frame. Each column is engaged
-	; with a single atomic BGMap write - the cell flips straight from the
-	; real scene to (solid banner tile + banner palette) in one hblank, so it
-	; is never shown as a solid tile under the battler's own (blue) palette.
+	; Slide the band in, one column per frame.
 	call SlideInBanner
 
 	; Carve the text out of the band
@@ -216,7 +181,7 @@ endr
 	add hl, bc
 	ld d, h
 	ld e, l
-	pop hl ; h bit 0 = bottom row (ability name), for the text colour
+	pop hl ; bit 0 of h: bottom row (ability name)
 	pop af
 	call RenderBannerChar
 	pop de
@@ -241,9 +206,8 @@ endr
 	jr .char_loop
 
 FillBannerSolid:
-; Fill the banner buffer (32 tiles) with the band: solid black, plus a
-; crimson underline on the last pixel row of the bottom row of tiles.
-; Assumes rSVBK = BANK(wAbilityTiles).
+; Fill the 32-tile buffer with black and a colored underline.
+; Expects WRAM bank BANK(wAbilityTiles).
 	ld hl, wAbilityTiles
 	; top row: every pixel color 3
 	ld bc, SLIDEOUT_WIDTH * LEN_2BPP_TILE
@@ -272,8 +236,7 @@ FillBannerSolid:
 	ret
 
 CalculateAbilityBannerWidth:
-; Preserve the fixed 16-column tile stride, but engage only the fitted panel.
-; Per-side widths survive simultaneous banners and Trace replacements.
+; Tiles keep a 16-column stride, but only the fitted width is shown.
 	push bc
 	push hl
 	ld hl, wAbilityPkmn
@@ -341,9 +304,8 @@ GetAbilityBannerSideByte:
 	ret
 
 BackupBannerAttrs:
-; Save the original attribute of every cell under the banner, row-major, to
-; match DismissAbilityOverlays' read order, so dismissal can restore the
-; scene's palette. Does NOT change the cells. rSVBK = BANK(wAbilityTiles).
+; Save the attributes under the banner, in DismissAbilityOverlays' order.
+; Expects WRAM bank BANK(wAbilityTiles).
 	call GetBannerLayout ; hl = wTilemap anchor; resets the backup cursor
 	ld c, SLIDEOUT_WIDTH * 2
 .loop
@@ -373,15 +335,13 @@ BackupBannerAttrs:
 	ret
 
 SlideInBanner:
-; Reveal the solid band one column per frame, engaging each column with a
-; single atomic BGMap write. Player wipes left-to-right, enemy right-to-left.
-; rSVBK = BANK(wAbilityTiles).
+; Show the band column by column: player left to right, enemy right to left.
+; Expects WRAM bank BANK(wAbilityTiles).
 	call GetAbilityBannerWidth
 	ld e, a
 	ld d, 0 ; column step
 .loop
-	; doubles: the last step (the slanted cap of an inset panel) is drawn
-	; with sprites, leaving the scene under it
+	; doubles draw the slanted cap with sprites
 	ld a, [wDoubleBattle]
 	and a
 	jr z, .column
@@ -418,12 +378,8 @@ SlideInBanner:
 DOUBLES_CAP_OAM EQUS "(wVirtualOAM + 36 * SPRITEOAMSTRUCT_LENGTH)" ; player 36-37, enemy 38-39
 
 DoublesBannerCapSprites:
-; Double battles: the slanted inner end of hBattleTurn's banner as two 8x8
-; sprites (top, bottom) in the cap column, in VRAM bank 1 sprite tiles
-; 0-1 (player) / 2-3 (enemy), which only move animations' head and feet
-; copies ($5a-$7f) share. Their colour 0 is see-through, so the pic or
-; field under the slant shows instead of a white box; the band and the
-; edge stripe use the blue (player) or red (enemy) object palette.
+; Doubles: draw the banner's slanted end as two sprites, so the scene shows
+; through instead of a white box.
 	ldh a, [hBattleTurn]
 	and a
 	ld de, AbilityBannerCapPlayer
@@ -506,10 +462,9 @@ HideDoublesBannerCap:
 	ret
 
 EngageBannerColumn:
-; a = column (0..SLIDEOUT_WIDTH-1). Atomically engage both banner rows of
-; this column: point the BGMap cell at the solid banner tile with the banner
-; palette (one hblank per cell) and mirror the change into wTilemap/wAttrMap.
-; Preserves all registers. rSVBK = BANK(wAbilityTiles).
+; a = column. Show both rows of it and update wTilemap and wAttrmap. Preserves
+; all registers.
+; Expects WRAM bank BANK(wAbilityTiles).
 	push af
 	push bc
 	push de
@@ -580,9 +535,7 @@ EngageBannerColumn:
 	and a
 	ld a, PAL_BATTLE_BG_TEXT | VRAM_BANK_1 | PRIORITY ; player: blue
 	jr z, .got_attr
-	; doubles: palette 5 belongs to a pic; foes use the red of the HP bar
-	; palette (2: white, red, green, black), their tiles recoloured to it
-	; (RecolorDoublesFoeBannerTile)
+	; doubles: palette 5 belongs to a pic, so foes use the HP bar palette
 	ld a, [wDoubleBattle]
 	and a
 	ld a, PAL_BATTLE_BG_ENEMY_HP | VRAM_BANK_1 | PRIORITY
@@ -594,8 +547,7 @@ EngageBannerColumn:
 	ld c, a ; attr for the atomic write
 	pop de
 	pop hl
-	call WriteBGCellAtomic ; BGMap <- (tile b, attr c) in one hblank
-	ret
+	jp WriteBGCellAtomic ; BGMap <- (tile b, attr c) in one hblank
 
 PerformAbilityReplacementGFX::
 ; Replace the ability name on the user's banner with ability b (Trace etc).
@@ -619,11 +571,8 @@ PerformAbilityReplacementGFX::
 	call CopyStringToAbilityBank
 	ld a, BANK(wAbilityTiles)
 	ldh [rSVBK], a
-	; Restore this side before resizing, so a shorter replacement leaves no
-	; old border or text behind. The opposite side's panel stays engaged.
-	; Doubles restore only the buffers: send both maps together (the
-	; buffers mirror the engaged panels too), with no tiles-only transfer
-	; in between that would show the scene tiles in the banner's bank.
+	; Restore this side first, so a shorter banner leaves nothing behind.
+	; Doubles send both maps together to avoid a flash.
 	ldh a, [hBGMapMode]
 	push af
 	xor a
@@ -650,9 +599,8 @@ PerformAbilityReplacementGFX::
 	ret
 
 CopyStringToAbilityBank:
-; Copy an "@"-terminated string (max 17 chars) from hl in WRAM bank 1
-; to de in the wAbilityTiles bank, toggling rSVBK per byte.
-; Leaves rSVBK on WRAM bank 1.
+; Copy a string (max 17 chars) from hl in WRAM bank 1 to de in the
+; wAbilityTiles bank.
 	push bc
 	ld c, 17 + 1
 .loop
@@ -715,11 +663,8 @@ GetAbilityGFXPkmnName:
 	ret
 
 RenderBannerChar:
-; a = character, de = dest tile (16 bytes) in wAbilityTiles,
-; h bit 0 = 0 for the top row ("<MON>'s"), 1 for the bottom row (ability).
-; Glyph pixels are painted over the band: light red (color 1) on the
-; top row, white (color 0) on the bottom row. Non-glyph pixels keep the
-; band, so the underline survives.
+; a = character, de = tile in wAbilityTiles, h bit 0 = row (0 name, 1
+; ability). Paints the glyph over the band.
 	cp $80
 	ret c ; space and control chars leave the band solid
 	sub $80
@@ -796,10 +741,8 @@ endr
 	ret
 
 RecolorDoublesFoeBannerTile:
-; de = banner tile in wAbilityTiles. A foe's banner in a double battle uses
-; the HP bar palette (white, red, green, black): its colour 2 pixels (the
-; edge stripe and underline) become colour 1, so the banner is black with
-; a red name and stripe, the way the singles foe banner is. Idempotent.
+; de = tile in wAbilityTiles. Doubles: turn a foe's color 2 into color 1 for
+; the HP bar palette.
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -830,9 +773,8 @@ RecolorDoublesFoeBannerTile:
 	ret
 
 StyleAbilityBannerTile:
-; a = buffer tile index. The inner end column of an inset panel becomes the
-; slanted cap; every other tile keeps the band (and its text).
-; The longest names have no inset/cap, preserving every glyph pixel.
+; a = tile index. Turns the inner column into the slanted cap. Full-width
+; names have none.
 	push bc
 	push de
 	push hl
@@ -889,9 +831,7 @@ endr
 	pop bc
 	ret
 
-; Slanted inner end caps: top tile, then bottom tile (2bpp, banner palette).
-; Body (black) leans forward 1px every 2 rows; the red edge stripe hugs it
-; and joins the underline at the bottom. Enemy caps are the mirror image.
+; Slanted caps: top tile, then bottom tile. The enemy's is mirrored.
 AbilityBannerCapPlayer:
 ; #######b / #######b / ######b. / ######b. / #####b.. / #####b.. / ####b... / ####b...
 	db $fe, $ff, $fe, $ff, $fc, $fe, $fc, $fe
@@ -909,7 +849,7 @@ AbilityBannerCapEnemy:
 
 ApplyAbilityTiles:
 ; Upload the whole banner buffer (32 tiles) for the current side.
-	ld a, 0
+	xor a
 .tile_loop
 	push af
 	call UploadBannerTile
@@ -920,9 +860,8 @@ ApplyAbilityTiles:
 	ret
 
 SafeCopyWRAMToVRAM:
-; de = WRAM src, hl = VRAM dest in bank 1, c = byte count. LCD-safe.
-; rVBK is only set inside the di window so interrupt handlers never run
-; with the wrong VRAM bank selected.
+; de = source, hl = destination in VRAM bank 1, c = byte count. rVBK is only
+; changed with interrupts off.
 .loop
 	di
 	call WaitFreshHBlank
@@ -967,9 +906,9 @@ WaitFreshHBlank:
 ; ==== Atomic BGMap banner cell management ================================
 
 GetBannerLayout:
-; For the current side: hl = wTilemap anchor, de = BGMap anchor,
-; b = first banner tile id. Points wAbilityBackupPtr at this side's
-; attribute backup. Assumes rSVBK = BANK(wAbilityTiles).
+; hl = wTilemap anchor, de = BGMap anchor, b = first tile for the current
+; side. Also sets wAbilityBackupPtr.
+; Expects WRAM bank BANK(wAbilityTiles).
 	ldh a, [hBattleTurn]
 	and a
 	jr nz, .enemy
@@ -995,9 +934,7 @@ GetBannerLayout:
 	ret
 
 DismissAbilityOverlays::
-; Retire the ability banners on both sides: restore the scene tiles
-; (from wTempTileMap, saved at BeginAbility) and the original attributes
-; (from the engagement backup) with per-cell atomic BGMap writes.
+; Remove both banners, restoring the tiles and attributes under them.
 	push hl
 	push de
 	push bc
@@ -1019,12 +956,8 @@ DismissAbilityOverlays::
 	call DismissAbilityOverlaySide
 	pop af
 	ldh [hBattleTurn], a
-	; Scene tiles are restored above. Rebuild only the battle BG attribute
-	; map so stale banner attrs do not tint the HUD/sprites; do not run
-	; SCGB_BATTLE_COLORS here, since it also reloads mon palettes from temp
-	; species slots that can be stale during ability/move handoff.
-	; Keep automatic tile transfers off until then: in doubles the restored
-	; tiles and their VRAM banks reach the screen together (DB_CommitScreen).
+	; Rebuild only the attributes. SCGB_BATTLE_COLORS would also reload mon
+	; palettes from slots that may be stale here.
 	call RestoreBattleAttrMapNoPalettes
 	pop af
 	ldh [hBGMapMode], a
@@ -1042,8 +975,7 @@ RestoreBattleAttrMapNoPalettes:
 	ld a, [wDBScreenActive]
 	and a
 	jr z, .singles
-	; Double battle layout: the backup can predate a HUD drawn under the
-	; banner, so rebuild HUDs and attributes and send both maps together.
+	; Doubles: the HUD may have changed under the banner, so rebuild it.
 	farcall DB_BuildAttrMapNoApply
 	farcall DB_CommitScreen
 	ret
@@ -1061,8 +993,6 @@ RestoreBattleAttrMapNoPalettes:
 	lb bc, 7, 10
 	ld a, PAL_BATTLE_BG_ENEMY
 	call .FillBox
-	; (The rows 0-3, cols 0-9 ENEMY_HP re-fill from the original layout is
-	;  redundant with the full-screen ByteFill above, so it is omitted here.)
 	hlcoord 10, 7, wAttrMap
 	lb bc, 5, 10
 	ld a, PAL_BATTLE_BG_PLAYER_HP
@@ -1098,9 +1028,8 @@ RestoreBattleAttrMapNoPalettes:
 	jr nz, .row
 	ret
 DismissSideBannerIfShown:
-; Double battles: if hBattleTurn's side already shows a banner, restore it
-; (both maps sent together) before a new banner goes there. rSVBK =
-; BANK(wAbilityTiles).
+; Doubles: remove this side's banner before drawing a new one.
+; Expects WRAM bank BANK(wAbilityTiles).
 	ld a, [wDBScreenActive]
 	and a
 	ret z
@@ -1118,9 +1047,8 @@ DismissSideBannerIfShown:
 	ret
 
 BannerSideEngaged:
-; Doubles: nz if hBattleTurn's side shows a banner. Its anchor cell then
-; holds a banner tile (bank 1, below $80); the right-hand foe's pic under
-; the enemy anchor is bank 1 too, but its tiles are $cf and up.
+; Doubles: nz if the current side shows a banner (its anchor tile is below
+; $80).
 	ldh a, [hBattleTurn]
 	and a
 	hlcoord 0, 8
@@ -1229,9 +1157,8 @@ BannerBackupGet:
 	ret
 
 WriteBGCellAtomic:
-; Write tile id b, then attribute c, to BGMap address de - both inside
-; one hblank (or during vblank), so the cell never shows a tile id with
-; a mismatched bank attribute. Preserves all registers.
+; Write tile b and attribute c to BGMap address de in one hblank. Preserves
+; all registers.
 	push af
 	di
 	call WaitFreshHBlank
@@ -1248,8 +1175,7 @@ WriteBGCellAtomic:
 	ret
 
 BannerAdvanceRowGap:
-; Step hl (a 20-wide WRAM map pointer) and de (a 32-wide BGMap pointer)
-; from the end of one banner row to the start of the next.
+; Advance hl (20 wide) and de (32 wide) to the banner's next row.
 	ld a, SCREEN_WIDTH - SLIDEOUT_WIDTH
 	add l
 	ld l, a

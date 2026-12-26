@@ -117,9 +117,8 @@ GiveDratini:
 	ret
 
 CheckPartyForDratiniLine::
-; Sets wScriptVar to TRUE if the player's party holds a Dratini, Dragonair or
-; Dragonite, FALSE otherwise. Eggs never match: wPartySpecies stores EGG for
-; them, not the species inside.
+; wScriptVar = TRUE if the party has a Dratini, Dragonair or Dragonite. Eggs
+; don't count.
 	xor a ; FALSE
 	ld [wScriptVar], a
 	ld hl, wPartySpecies

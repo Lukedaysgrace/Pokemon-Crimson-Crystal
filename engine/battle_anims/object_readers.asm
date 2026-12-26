@@ -26,7 +26,7 @@ endr
 	ld [hli], a ; Frameset ID (low)
 	ld a, [de]
 	inc de
-	push af ; Frameset ID (high); stored at the end since the struct slot is last
+	push af ; frameset (high byte), stored last
 	ld a, [de]
 	inc de
 	ld [hli], a ; Function
@@ -83,9 +83,8 @@ GetBattleAnimTileOffset:
 	ret
 
 LoadBattleAnimGFX:
-; Loads GFX set [wBattleAnimByte] to tile [wBattleAnimTemp0] of the anim
-; VRAM region. Returns the set's tile count in c.
-	; dest = vTiles0 tile (BATTLEANIM_BASE_TILE + [wBattleAnimTemp0])
+; Load GFX set [wBattleAnimByte] at animation tile [wBattleAnimTemp0]. Returns
+; its tile count in c.
 	ld a, [wBattleAnimTemp0]
 	ld l, a
 	ld h, 0
@@ -110,10 +109,7 @@ endr
 	ld h, [hl]
 	ld l, a
 	pop de
-	; vTiles0 from BATTLEANIM_BASE_TILE through tile $7f is the entire
-	; animation-GFX region. Refuse a set that would spill into vTiles1, where
-	; the battle font lives. Return carry so the command handler can discard
-	; the corresponding tile-dictionary entry.
+	; Return carry if the set would spill over the font in vTiles1.
 	ld a, [wBattleAnimTemp0]
 	add c
 	cp (vTiles1 - vTiles0) / LEN_2BPP_TILE - BATTLEANIM_BASE_TILE + 1

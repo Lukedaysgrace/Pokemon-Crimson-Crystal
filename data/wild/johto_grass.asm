@@ -1,6 +1,5 @@
 ; Johto Pokémon in grass
-; Reworked for progression-based levels, thematic habitats, and type variety.
-; Evolved forms never appear below the level at which they would have evolved.
+; Evolved forms never appear below their evolution level.
 
 JohtoGrassWildMons:
 
@@ -1697,8 +1696,7 @@ JohtoGrassWildMons:
 	dbw 80, BISHARP
 	dbw 80, TSAREENA
 
-; SAFARI ZONE (Route 38) - meadow tall grass. Gen 1 SAFARI ZONE #MON plus
-; regional first forms (no regional evolutions). Biome tables follow the end.
+; Safari Zone (Route 38): tall grass
 	map_id SAFARI_ZONE
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
@@ -1756,11 +1754,10 @@ JohtoGrassWildMons:
 
 	db -1 ; end
 
-; SAFARI ZONE biome tables, shared by both SAFARI ZONE maps. _SafariZoneAreaCheck
-; (engine/overworld/wildmons.asm) swaps them in by the block under the player.
-; They sit after the end marker so normal lookups never find them.
-; Kangaskhan, Manectric and Skarmory are held back until 5 Johto badges
-; (ApplySafariBadgeEncounterGate).
+; Safari Zone tables picked by the block under the player
+; (_SafariZoneAreaCheck).
+; After the end marker, so normal lookups never find them.
+; Kangaskhan, Manectric and Skarmory need 5 Johto badges.
 
 SafariZoneAreaWildMons:
 SafariZoneForestWildMons:
@@ -1879,4 +1876,4 @@ SafariZoneIceWildMons:
 	dbw 32, SNEASEL_HISUIAN ; rare (4%)
 	dbw 33, VULPIX_ALOLAN ; rare (1%)
 
-	db -1 ; end (for FindNest, which scans all the Safari biome tables)
+	db -1 ; end (for FindNest)

@@ -1,9 +1,7 @@
 HiddenPowerSelectMon:
-; Hidden Power Guy, step 1: pick the party Pokémon whose Hidden Power he
-; will reshape (each Pokémon keeps its own type in its HiddenPowerType byte).
-; wScriptVar: 0 = cancelled, 1 = chosen (wCurPartyMon), 2 = it is an Egg.
-; On success wStringBuffer3 holds its nickname and wStringBuffer4 the name
-; of its current Hidden Power type (both for text_ram).
+; Step 1: pick a party mon.
+; wScriptVar = 0 if cancelled, 1 if chosen (wCurPartyMon), 2 if an Egg.
+; wStringBuffer3 = nickname, wStringBuffer4 = current type
 	farcall SelectMonFromParty
 	jr c, .cancel
 	ld a, [wCurPartySpecies]
@@ -50,14 +48,9 @@ HiddenPowerSelectMon:
 	jp CopyBytes
 
 HiddenPowerTypeMenu:
-; Hidden Power Guy, step 2: let the player pick the new type for the
-; Pokémon chosen by HiddenPowerSelectMon (wCurPartyMon). The category is
-; never chosen here - in battle Hidden Power always uses whichever of the
-; user's Attack / Sp.Atk is currently higher.
-; On success: stores the type in that Pokémon's HiddenPowerType byte only,
-; leaves its nickname in wStringBuffer3 and the type name in wStringBuffer4
-; (both for text_ram), and sets wScriptVar to TRUE. On cancel (B), sets
-; wScriptVar to FALSE and changes nothing.
+; Step 2: pick the new type for wCurPartyMon.
+; wScriptVar = TRUE if changed.
+; wStringBuffer3 = nickname, wStringBuffer4 = new type
 
 	ld hl, .TypeList
 	ld de, wStringBuffer2

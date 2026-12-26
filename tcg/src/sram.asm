@@ -26,11 +26,10 @@ sBackupCurrentDuel:: ; b000
 
 SECTION "SRAM Cards", SRAM[$b800], BANK[TCG_SRAM_BANK]
 
-; the card block. Crimson copies this to and from its save file as a whole
-; (engine/tcg/save.asm), so what is in here only becomes permanent when the
-; player saves the game. Its layout is part of Crimson's save format: use up the
-; room at the end rather than moving anything, or else give CARD_SAVE_VERSION a new
-; number and convert the old saves there
+; the card block, which Crimson copies to and from its save file
+; (engine/tcg/save.asm).
+; Only add to its end. To move anything, change CARD_SAVE_VERSION and convert
+; old saves.
 sCardBlock::
 
 ; for each card ID, how many (0-127) the player owns

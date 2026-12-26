@@ -521,8 +521,7 @@ ScrollingMenu_GetListItemCoordAndFunctionArgs:
 	ret
 
 .word_item
-; Preserve bc: b is the number of rows in ScrollingMenu_UpdateDisplay's loop, which
-; would run on past the menu and the end of wTileMap (into wBattleMon) without it.
+; b is the row counter of ScrollingMenu_UpdateDisplay, so preserve it.
 	push bc
 	add hl, de
 	add hl, de

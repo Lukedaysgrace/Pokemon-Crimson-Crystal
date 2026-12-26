@@ -1,7 +1,7 @@
 TrainerStatExpMatchingPolicy:
-; Hard Mode class, percent of the raw baseline from the top-two point average.
-; A policy of 2 retains the legacy two-point bonus for select classes.
-; Regular classes use TRAINER_STAT_EXP_DEFAULT_PERCENT.
+; Class, percent of the average of the player's top two values, for Hard Mode.
+; Or 2 for a flat two-point bonus. Others use
+; TRAINER_STAT_EXP_DEFAULT_PERCENT.
 
 ; First Johto Gym battles
 	db FALKNER, 50

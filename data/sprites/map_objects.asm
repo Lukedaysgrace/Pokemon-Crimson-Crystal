@@ -347,8 +347,7 @@ SpriteMovementData::
 	db 0 ; palette flags
 
 ; SPRITEMOVEDATA_APRICORN
-; An apricorn sitting on a fruit tree's canopy. It shares the tree's tile, so
-; HIGH_PRIORITY keeps it drawn in front of the tree sprite.
+; Drawn in front of the tree on the same tile (HIGH_PRIORITY).
 	db SPRITEMOVEFN_APRICORN ; movement function
 	db DOWN ; facing
 	db OBJECT_ACTION_APRICORN ; action
@@ -382,8 +381,8 @@ SpriteMovementData::
 	db 0
 
 ; SPRITEMOVEDATA_STILL_BG_ALIGNED
-; As SPRITEMOVEDATA_STILL, but drawn four pixels lower so the sprite lines up
-; with background tiles, e.g. Goldenrod's neon Shuckle sitting in its sign.
+; Four pixels lower than SPRITEMOVEDATA_STILL, to line up with background
+; tiles.
 	db SPRITEMOVEFN_STANDING ; movement function
 	db DOWN ; facing
 	db OBJECT_ACTION_STAND_BG_ALIGNED ; action

@@ -9,8 +9,8 @@ TohjoFalls_MapScripts:
 	callback MAPCALLBACK_OBJECTS, .Suicune
 
 .Suicune:
-; SUICUNE waits by the water once ENTEI has been fought at TIN TOWER.
-; FindNest (engine/overworld/wildmons.asm) mirrors this for the #DEX AREA.
+; Suicune appears after the Tin Tower battle. Keep in sync with FindNest
+; (engine/overworld/wildmons.asm).
 	checkevent EVENT_FOUGHT_TOHJO_FALLS_SUICUNE
 	iftrue .NoSuicune
 	checkevent EVENT_FOUGHT_SUICUNE ; set by the TIN TOWER ENTEI battle

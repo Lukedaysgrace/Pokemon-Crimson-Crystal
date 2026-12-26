@@ -27,8 +27,8 @@
 BATTLEANIMSTRUCT_LENGTH EQU const_value
 NUM_ANIM_OBJECTS EQU 10 ; see wActiveAnimObjects
 
-; OAM data attribute bit (VRAM bank bit, unused by battle anim OAM data):
-; draw this sprite with the object's palette + 1.
+; Draw this sprite with the object's palette + 1. Uses the VRAM bank bit,
+; which animations don't need.
 BATTLEANIM_OAM_NEXT_PAL_F EQU 3
 BATTLEANIM_OAM_NEXT_PAL   EQU 1 << BATTLEANIM_OAM_NEXT_PAL_F
 
@@ -414,7 +414,7 @@ BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_PURSUIT
 	const ANIM_OBJ_METEOR_BIG
 	const ANIM_OBJ_METEOR_SMALL
-; mae-pokeorange ports (2026-07 move expansion animations)
+; ported from mae-pokeorange
 	const ANIM_OBJ_FAKE_OUT_L
 	const ANIM_OBJ_FAKE_OUT_R
 	const ANIM_OBJ_SMELLINGSALT_L
@@ -988,7 +988,7 @@ BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const BATTLEANIMFRAMESET_AVALANCHE_ICE_SMALL
 	const BATTLEANIMFRAMESET_METEOR_BIG
 	const BATTLEANIMFRAMESET_METEOR_SMALL
-; mae-pokeorange ports (2026-07 move expansion animations)
+; ported from mae-pokeorange
 	const BATTLEANIMFRAMESET_SMELLINGSALT_L
 	const BATTLEANIMFRAMESET_SMELLINGSALT_R
 	const BATTLEANIMFRAMESET_PALM_STILL
@@ -1445,7 +1445,7 @@ BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 ; meteor.png (24x40): 24x24 big meteor on top (tiles $00-$08);
 ; small meteor packed at tiles $09-$0c, drawn via BATTLEANIMOAMSET_03
 	const BATTLEANIMOAMSET_METEOR_BIG
-; mae-pokeorange ports (2026-07 move expansion animations)
+; ported from mae-pokeorange
 	const BATTLEANIMOAMSET_BIG_GLOW_SPIKED_1
 	const BATTLEANIMOAMSET_BIG_GLOW_SPIKED_2
 	const BATTLEANIMOAMSET_BIG_RED_X
@@ -1463,7 +1463,7 @@ BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 ; polishedcoral ports
 	const BATTLEANIMOAMSET_LUMINA_CRASH_1
 	const BATTLEANIMOAMSET_LUMINA_CRASH_2
-; vanilla OAM sets whose original slots were redefined by polishedcrystal ports
+; vanilla OAM sets whose original slots were replaced
 	const BATTLEANIMOAMSET_MORNING_SUN_SPARKLE ; vanilla BATTLEANIMOAMSET_BD
 	const BATTLEANIMOAMSET_TORMENT ; ported from pokeorange
 
@@ -1649,8 +1649,7 @@ BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_BG_CYCLE_OBPALS_FULL_SHIFT_CORAL ; $3b
 	const ANIM_BG_KINESIS_WOBBLE           ; $3c
 
-; polishedcrystal-compatible names for vanilla effects (index differs by 1
-; from polished past $08 because polished inserted CYCLE_BGPALS_INVERTED)
+; polishedcrystal's names (its indexes are one higher past $08)
 ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW     EQU ANIM_BG_06
 ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW EQU ANIM_BG_07
 ANIM_BG_FADE_MON_TO_LIGHT_REPEATING      EQU ANIM_BG_18

@@ -1,6 +1,5 @@
-; What the player has done in the card game. Kept in the card block, which is saved
-; with the cards (engine/tcg/save.asm), at TCG_sCrimsonProgress. CARD_PROGRESS_* in
-; constants/tcg_constants.asm is what is where.
+; Progress in the card game, at TCG_sCrimsonProgress. See CARD_PROGRESS_* in
+; constants/tcg_constants.asm.
 
 	assert NUM_TCG_OPPONENTS <= 8 * (CARD_PROGRESS_EVENTS - CARD_PROGRESS_WINS)
 
@@ -45,9 +44,8 @@ SetCardBit:
 	jp CloseSRAM
 
 SyncLegendaryCardFlag:
-; The duel AI checks its own byte. Keep the Hall of Honor event authoritative,
-; including when loading a collection saved before this byte was set.
-; The live card bank must already be open.
+; The duel AI checks its own byte, so update it from the event. The card bank
+; must be open.
 	ld hl, TCG_sCrimsonProgress + CARD_PROGRESS_EVENTS + CARD_EVENT_LEGENDARY_CARDS / 8
 	xor a
 	bit CARD_EVENT_LEGENDARY_CARDS % 8, [hl]
@@ -58,8 +56,8 @@ SyncLegendaryCardFlag:
 	ret
 
 FindCardBit:
-; Open the cards' SRAM. hl = the byte and a = the bit for number [wScriptVar] in the
-; bits that start at CARD_PROGRESS_* b.
+; Open the cards' SRAM. b = CARD_PROGRESS_*. Returns hl = byte and a = bit of
+; number [wScriptVar].
 	ld a, BANK(sCardBlock)
 	call GetSRAMBank
 	ld a, [wScriptVar]
@@ -159,7 +157,7 @@ AddCardCounter::
 	jp CloseSRAM
 
 FindCard:
-; Open the cards' SRAM. hl = how many of TCG_CARD_* [wScriptVar] are not in a deck.
+; Open the cards' SRAM. hl = how many of card [wScriptVar] aren't in a deck.
 ; Bit 7 is set if there has never been one.
 	ld a, BANK(sCardBlock)
 	call GetSRAMBank
@@ -221,8 +219,8 @@ CheckCardToTrade::
 	jp CloseSRAM
 
 .IsOldCard:
-; hl = just after card c of a deck. Returns z if the high bit of its number is 0. These
-; bits are after all of the cards, the first one in bit 0.
+; hl = just after card c of a deck. z if bit 8 of its number is 0. These bits
+; follow the 60 cards.
 	push hl
 	push bc
 	ld a, c
@@ -359,8 +357,8 @@ FIRST_CLUB_MEMBER_DECK EQU TCG_MUSCLES_FOR_BRAINS_DECK
 NUM_CLUB_MEMBERS EQU TCG_IMAKUNI_DECK - FIRST_CLUB_MEMBER_DECK
 
 CheckCardCup::
-; Returns [wScriptVar] = TRUE if the next Challenge Cup can be entered. The first ones
-; are held once the player has some medals, and all the others after the Dome.
+; wScriptVar = TRUE if the next Challenge Cup is open: the first few need
+; medals, the rest the Dome.
 	ld a, CARD_COUNTER_CUPS
 	ld [wScriptVar], a
 	call ReadCardCounter
@@ -390,8 +388,8 @@ CheckCardCup::
 	jp CheckCardEvent
 
 PickCupOpponent::
-; [wScriptVar] = the round, from 0. Pick somebody new and get everything ready for them:
-; the map's CUP_OPPONENT_OBJECT will look like them, and wStringBuffer3 is their name.
+; [wScriptVar] = round, from 0. Pick a new opponent, set their sprite and copy
+; their name to wStringBuffer3.
 ; The last opponent of the first two cups is Ronald.
 	ld a, [wScriptVar]
 	ld c, a
@@ -518,9 +516,9 @@ CheckCardEverOwned:
 	ret
 
 GetCupPrize:
-; What the cup being won is worth. The first ones have a prize each. After that it is a
-; card that the player has never had, or any of them once there is none left.
-; Returns [wScriptVar] = the card, with carry if it is a TCG_NEW_CARD_*.
+; wScriptVar = the prize card, with carry if it is a TCG_NEW_CARD_*.
+; The first cups have fixed prizes. After that, a card the player never had,
+; or any if there are none.
 	ld a, CARD_COUNTER_CUPS
 	ld [wScriptVar], a
 	call ReadCardCounter
@@ -548,8 +546,8 @@ GetCupPrize:
 	ret
 
 .FindNew:
-; Look at c prizes from number b on. Returns z and a = its number if there is one that the
-; player has never had.
+; Check c prizes from number b on. z and a = its number if there is one the
+; player never had.
 	push bc
 	ld a, b
 	call .Get
@@ -594,7 +592,7 @@ GetCupPrize:
 	db TCG_CARD_SLOWPOKE_LV9
 	db TCG_CARD_JIGGLYPUFF_LV12
 	db TCG_CARD_SUPER_ENERGY_RETRIEVAL
-.NewCards: ; the second game's cards that are in none of its packs
+.NewCards: ; the second game's cards that are in no pack
 	db TCG_NEW_CARD_GRS_MEWTWO
 	db TCG_NEW_CARD_LUGIA
 	db TCG_NEW_CARD_VENUSAUR_ALT_LV67
@@ -629,8 +627,8 @@ GetCupPrize:
 	assert .End - .Prizes <= 64
 
 CollectorsNextCard::
-; What the collector in the Fighting Club wants next. Returns [wScriptVar] = the
-; TCG_CARD_*, or 0 if he has everything, and its name in wStringBuffer3.
+; The collector's next request. wScriptVar = card, or 0 if he has everything.
+; wStringBuffer3 = its name.
 	ld a, CARD_COUNTER_GIFTS
 	ld [wScriptVar], a
 	call ReadCardCounter

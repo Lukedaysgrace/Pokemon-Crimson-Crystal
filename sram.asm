@@ -248,7 +248,7 @@ sWritingBackup:: db
 
 SECTION "SRAM Mobile 1", SRAM
 
-; Former JP-mobile block (was SRAM bank 4, $a013). Only battle_tower.asm reads it.
+; Only battle_tower.asm reads this.
 s4_a013:: ds 36
 
 

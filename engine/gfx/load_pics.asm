@@ -4,8 +4,7 @@ SECTION "Unown Letter And Pic Form", ROMX
 
 GetUnownLetter:
 ; Return Unown letter in wUnownLetter based on DVs at hl.
-; Every picture load for an individual mon calls this first, so it also
-; records that mon's gender in hMonPicFemaleForm for gender appearance forms.
+; Also sets hMonPicFemaleForm, as every pic is loaded through here.
 	push hl
 	call GetMonPicFemaleFormFromDVs
 	pop hl
@@ -58,8 +57,7 @@ GetUnownLetter:
 	ret
 
 GetMonPicFemaleFormFromDVs:
-; hl = DVs pointer. Read that mon's shiny/gender flags (the same places
-; CheckShininess reads, plus the trade buffers) and set hMonPicFemaleForm.
+; hl = DVs. Set hMonPicFemaleForm from the mon's flags.
 	push bc
 	push de
 	ld de, wEnemyMonDVs
@@ -152,12 +150,9 @@ GetAnimatedFrontpic:
 	jp CloseSRAM
 
 GetAnimatedFrontpicBank1::
-; Double battles: GetAnimatedFrontpic into VRAM bank 1 tiles $00-$7f, leaving
-; bank 0's pics alone (de = vTiles2). Unlike singles, the static pic goes in
-; unpadded (dim x dim tiles) with the frames straight after it and $7f in use,
-; so a 6x6 pic has 92 tiles for frames instead of 78 (Bellossom needs 89). The
-; pic animation reads this layout while DB_SCREEN_UNPADDED_ANIM_F is set.
-; Carry, with nothing loaded, if the pic and its frames don't fit.
+; Double battles: GetAnimatedFrontpic, but to VRAM bank 1 tiles $00-$7f.
+; The static pic isn't padded, which leaves room for more frames. Carry if
+; they don't fit.
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a
 	call IsAPokemon
@@ -290,10 +285,9 @@ _GetFrontpic:
 	ret
 
 PrepareFrontpicInScratch::
-; Bill's PC: decompresses wCurPartySpecies' frontpic and pads it to 7x7 at
-; wDecompressScratch + $800 (16-byte aligned for DMA). Leaves rSVBK set to
-; BANK(wDecompressScratch); the caller copies the 49 tiles to VRAM itself.
-; Returns carry if the species has no picture.
+; Bill's PC: decompress wCurPartySpecies' frontpic, padded to 7x7, at
+; wDecompressScratch + $800. Leaves its WRAM bank selected. Carry if there is
+; no pic.
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a
 	call IsAPokemon

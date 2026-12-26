@@ -115,8 +115,7 @@ CherrygroveSilverSceneSouth:
 	moveobject CHERRYGROVECITY_SILVER, 39, 7
 CherrygroveSilverSceneNorth:
 	turnobject PLAYER, RIGHT
-	; with a party Pokemon following you, it senses him first, runs in front
-	; of you, and he kicks it out of his way before he talks
+	; your follower runs in front of you, and he kicks it out of his way
 	callasm FollowerGuardRight
 	iftrue .FollowerSensesRival
 	showemote EMOTE_SHOCK, PLAYER, 15

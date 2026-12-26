@@ -1,6 +1,4 @@
-; Aurorus animation transcribed from the uploaded aurorus.gif.
-; GIF: 32 frames at 100 ms each (60 Hz: 6 ticks per GIF frame).
-; Consecutive identical frames are combined into longer holds.
+; 6 ticks per GIF frame (100 ms). Identical frames are combined.
 	frame 0, 18 ; GIF frames 0-2
 	frame 1, 12 ; 3-4
 	frame 2, 12 ; 5-6

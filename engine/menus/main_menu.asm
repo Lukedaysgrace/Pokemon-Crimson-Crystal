@@ -2,9 +2,7 @@ GFX_49c0c:
 INCBIN "gfx/unknown/049c0c.2bpp"
 
 MainMenu:
-	; Fade out whatever screen we came back from (skipped if it's already
-	; white), then build the menu while the screen stays white and fade it
-	; in (see MainMenuJoypadLoop).
+	; Fade out the last screen, then stay white until MainMenuJoypadLoop fades in.
 	farcall FadeOutMenuScreen
 	xor a
 	ld [wDisableTextAcceleration], a
@@ -167,31 +165,10 @@ MainMenu_GetWhichMenu:
 	cp -1
 	call CloseSRAM
 	jr nz, .mystery_gift
-	; This check makes no difference.
-	ld a, [wStatusFlags]
-	bit STATUSFLAGS_MAIN_MENU_MOBILE_CHOICES_F, a
-	ld a, $1 ; Continue
-	jr z, .ok
-	jr .ok
-
-.ok
-	jr .ok2
-
-.ok2
 	ld a, $1 ; Continue
 	ret
 
 .mystery_gift
-	; This check makes no difference.
-	ld a, [wStatusFlags]
-	bit STATUSFLAGS_MAIN_MENU_MOBILE_CHOICES_F, a
-	jr z, .ok3
-	jr .ok3
-
-.ok3
-	jr .ok4
-
-.ok4
 	ld a, $6 ; Mystery Gift
 	ret
 
@@ -327,8 +304,7 @@ Function49ed0:
 	call ClearTileMap
 	call LoadFontsExtra
 	call LoadStandardFont
-	call ClearWindowData
-	ret
+	jp ClearWindowData
 
 MainMenu_NewGame:
 	farcall NewGame

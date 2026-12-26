@@ -1,7 +1,7 @@
 GetAbility::
 ; Look up a mon's ability from species and personality.
-; in: c = species (8-bit ID), b = personality byte
-; out: a, b = ability constant
+; in: c = species, b = personality
+; out: a, b = ability
 ; preserves de, hl
 	push hl
 	push de
@@ -81,8 +81,7 @@ SetEnemyAbility::
 	ret
 
 GetRandomAbilitySlot::
-; Roll a 50/50 ability slot for the current base data (wCurBaseData).
-; If the species has no second ability, always returns slot 1.
+; Roll a random ability slot for wCurBaseData, or slot 1 if there is only one.
 ; out: a = ABILITY_1 or ABILITY_2. Preserves bc, de, hl.
 	ld a, [wBaseAbility2]
 	and a ; NO_ABILITY?

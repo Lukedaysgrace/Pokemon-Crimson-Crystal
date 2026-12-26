@@ -1,25 +1,8 @@
-; ==== Elite tactics (AI_ELITE trainers only) ==============================
-; Gym leaders, the Elite Four, rivals, Red/Blue/Green, Rocket admins, Battle
-; Tower trainers and the other AI_ELITE classes read the board the way a
-; strong human player does:
-; - who moves first (true speed via AICompareSpeed, and move priority);
-; - what each of their attacks does (the real damage formula);
-; - what the player's Pokemon will probably hit back with.
-;
-; "Fair genius" knowledge only. The player's threat is built from:
-; - the moves its active mon has already used (wPlayerUsedMoves), and
-; - one guessed same-type attack for each of its types that no revealed
-;   attack already covers: an ordinary hit whose power scales with the
-;   player's level, physical or special by its higher attacking stat.
-; It NEVER reads unrevealed moves, the player's bench, or this turn's
-; pending action. (AIChooseMove runs before the player picks; the switch
-; decision runs after, but reads only the same board state.)
-;
-; Callers:
-; - AIChooseMove's universal layer -> AI_UniversalLayer -> AI_EliteTactics
-; - AI_SwitchOrTryItem (items.asm) -> AIEliteSwitchOrItem
-; - AIPickPostKOSwitchIn (switch.asm) -> AIElitePickBestBench
-; Scoring rolls for elite trainers go through AIScoringRandom.
+; ==== Elite tactics (AI_ELITE trainers) ====
+; They weigh turn order, real damage and the player's likely best hit.
+; That threat only uses moves already seen, plus a guessed same-type attack
+; for each uncovered type. Hidden moves, the bench and this turn's action are
+; never read.
 
 ; wAIEliteFlags bits
 	const_def
@@ -48,8 +31,7 @@ ELITE_MOVE_KO_FIRST_MASK EQU 1 << ELITE_MOVE_KO_F | 1 << ELITE_MOVE_FIRST_F | 1 
 ELITE_MOVE_PRIO_HIT_MASK EQU 1 << ELITE_MOVE_PRIORITY_F | 1 << ELITE_MOVE_DAMAGING_F | 1 << ELITE_MOVE_USABLE_F
 ELITE_MOVE_LIVE_HIT_MASK EQU 1 << ELITE_MOVE_DAMAGING_F | 1 << ELITE_MOVE_USABLE_F
 
-; A move another layer has discouraged (AIDiscourageMove adds 10 to the
-; base 20) is never pushed back up by these tactics.
+; Moves discouraged by another layer (+10) aren't encouraged again.
 ELITE_USABLE_SCORE EQU 30
 
 ; Neutral bench score (see AIEliteBenchScore).
@@ -58,9 +40,8 @@ ELITE_BENCH_BASE EQU 64
 	assert wAIEliteScratchEnd <= wBTTempOTSprite, "Elite AI scratch must stay clear of the Battle Tower sprite slot"
 
 AIScoringRandom:
-; Elite trainers don't gamble on their read of the board: every scoring roll
-; comes back as the midpoint, so each "cp N percent" test takes the branch
-; that is more likely by design. Everyone else rolls exactly as before.
+; Elite trainers always roll the midpoint, so every chance check takes its
+; likelier branch.
 	ld a, [wEnemyTrainerAIFlags + 1]
 	bit AI_ELITE_F - 8, a
 	jp z, BattleRandom
@@ -70,9 +51,7 @@ AIScoringRandom:
 ; ==== Move selection =======================================================
 
 AI_UniversalLayer:
-; Final move-scoring layer for every trainer (see AIChooseMove). Everyone
-; gets the universal damage layer; elite trainers then apply their tactics,
-; and Sabrina her psychic reads on top (engine/battle/ai/sabrina.asm).
+; Final scoring layer: damage for everyone, then elite tactics and Sabrina's.
 	call AI_SmartDamageKO
 	call AIEliteCheck
 	ret nc
@@ -83,8 +62,7 @@ AI_EliteTactics:
 	ld b, 1 ; wBuffer1 holds this turn's live scores
 	call AIEliteAssess
 
-; 1. A sure KO that lands before the player can act ends the exchange:
-;    take it, with the most reliable such move.
+; 1. Take a sure KO that lands before the player acts.
 	call AIEliteBestKOFirstMove
 	jp c, AIEliteMakeMoveBest
 
@@ -112,7 +90,7 @@ AI_EliteTactics:
 .per_move
 ; 3. Per-move judgement: setup, stat drops, hits into a Substitute.
 	call AIEliteSubstituteBreakerExists
-	sbc a ; $ff if some move breaks the player's Substitute, else 0
+	sbc a ; $ff if some move breaks the player's Substitute
 	ld e, a
 	ld hl, wBuffer1
 	ld b, 0 ; move slot
@@ -170,9 +148,8 @@ AIEliteSlotMove:
 	ret
 
 AIEliteScoreSetup:
-; hl = score of a setup move (wEnemyMoveStruct loaded). Preserves bc, de, hl.
-; Boost only when the player can't punish it: setting up into a KO or a
-; 2HKO just hands the player free damage.
+; hl = score of a setup move. Only boost if the player can't punish it.
+; Preserves bc, de and hl.
 	ld a, [wAIEliteFlags]
 	and 1 << ELITE_PLAYER_KOS_F | 1 << ELITE_PLAYER_PRIO_KO_F
 	jr z, .survives
@@ -221,9 +198,8 @@ AIEliteScoreSetup:
 NUM_LEVEL_STATS_BOOSTED EQU 5
 
 AIEliteScoreIntoSubstitute:
-; hl = score of slot b (wEnemyMoveStruct loaded). The player hides behind a
-; Substitute that another of our moves would break: don't plink at it.
-; Preserves bc, de, hl.
+; hl = score of slot b. Discourage weak hits if another move would break the
+; Substitute. Preserves bc, de and hl.
 	push hl
 	push bc
 	push de
@@ -255,8 +231,7 @@ AIEliteScoreIntoSubstitute:
 	ret
 
 AIEliteSubstituteBreakerExists:
-; carry if the player is behind a Substitute and a usable damaging move of
-; ours would break it in one hit.
+; Carry if one of our moves would break the player's Substitute.
 	ld a, [wPlayerSubStatus4]
 	and 1 << SUBSTATUS_SUBSTITUTE
 	ret z ; nc
@@ -301,8 +276,8 @@ AIEliteDmgBreaksSub:
 	ret
 
 AIEliteIsSetupMove:
-; carry if wEnemyMoveStruct raises our own stats (Substitute excluded; it
-; is judged by the other layers). Adds Belly Drum and a non-Ghost Curse.
+; Carry if the move raises our own stats, including Belly Drum and Curse.
+; Excludes Substitute.
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	cp EFFECT_SUBSTITUTE
 	jr z, .no
@@ -324,9 +299,7 @@ AIEliteIsSetupMove:
 	ret
 
 AIEliteDoomed:
-; carry if the player's predicted hit lands (and KOs) before any of our
-; normal-priority moves resolve.
-; Sabrina knows when no hit is coming at all this turn.
+; Carry if the player should KO us before our normal-priority moves.
 	call AISabrinaRead
 	cp SABRINA_READ_IDLE
 	jr z, .no
@@ -345,15 +318,12 @@ AIEliteDoomed:
 	ret
 
 AIEliteBestKOFirstMove:
-; Among usable moves that KO before the player acts, pick the most
-; accurate one (ties: the hardest hitter). Two-turn moves, delayed hits and
-; self-KO moves never qualify (see .NoCleanKOEffects).
-; Out: carry and c = slot if found.
+; Find the most accurate move that KOs first (ties: strongest). Carry and c =
+; slot if found.
 	ld a, [wAIEliteFlags]
 	and 1 << ELITE_WE_KO_FIRST_F
 	ret z ; nc
-	ld b, 0 ; slot
-	ld c, $ff ; best slot
+	lb bc, 0, $ff ; slot, best slot
 	ld d, 0 ; best accuracy
 .loop
 	ld a, b
@@ -428,9 +398,7 @@ AIEliteBestKOFirstMove:
 	ret
 
 AIEliteMakeMoveBest:
-; c = slot. Give it a score strictly below every other real move's, so the
-; final pick is not left to the tiebreak. Scores never drop below 1 (a 0
-; would wrap in AIChooseMove's decrement loop).
+; c = slot. Make its score the lowest, but at least 1.
 	ld hl, wBuffer1
 	ld de, wEnemyMonMoves
 	ld b, NUM_MOVES
@@ -487,8 +455,7 @@ AIEliteMakeMoveBest:
 ; ==== Switching ============================================================
 
 AIEliteSwitchOrItem:
-; AI_SwitchOrTryItem's switch decision for elite trainers. Switches are
-; deliberate, never a dice roll; otherwise fall through to item use.
+; Switching for elite trainers. Never random. Falls through to item use.
 	call CheckAbleToSwitch
 	call AISabrinaBeginRead
 	call AIEliteDecideSwitch
@@ -504,12 +471,8 @@ AIEliteSwitchOrItem:
 	jp AI_TrySwitch
 
 AIEliteDecideSwitch:
-; Called right after CheckAbleToSwitch filled wEnemySwitchMonParam
-; (high nibble: how strong the reason is; low nibble: party index).
-; Out: carry = switch to party index (wEnemySwitchMonParam & $f).
-; The enemy's chosen move is already loaded for this turn, so its move
-; struct is preserved around the assessment.
-; Perish Song's last count always leaves when anything can come in.
+; Runs after CheckAbleToSwitch. Carry to switch to wEnemySwitchMonParam & $f.
+; Always leaves on Perish Song's last count.
 	ld a, [wEnemySubStatus1]
 	bit SUBSTATUS_PERISH, a
 	jr z, .no_perish
@@ -565,8 +528,7 @@ AIEliteDecideSwitch:
 	call AISabrinaKeyRead
 	jr c, .stay
 	ld a, [wAIEliteFlags]
-; Sack a mon that falls next turn anyway at a quarter HP or less: its KO
-; hands the next one a free entrance.
+; At a quarter HP or less, let a doomed mon faint for a free switch.
 	and 1 << ELITE_PLAYER_KOS_F | 1 << ELITE_PLAYER_PRIO_KO_F
 	jr z, .not_doomed_low
 	call AICheckEnemyQuarterHP ; carry if above a quarter
@@ -617,12 +579,8 @@ AIEliteDecideSwitch:
 ; ==== Board assessment =====================================================
 
 AIEliteAssess:
-; Fill wAIEliteFlags, wAIEliteMoveInfo, wAIEliteMoveDmg and the player's
-; threat (wAIElitePlayerDmg, wAIElitePlayerPrioDmg, wAIEliteThreatType,
-; wAIEliteThreatTypes) for the current matchup.
-; in: b = 1 if wBuffer1 holds live move scores (move selection), 0 if not
-;     (switch decision: usability comes from PP, Disable and Choice).
-; Preserves hBattleTurn. Clobbers all registers.
+; Fill the wAIElite* assessment for this matchup. b = 1 if wBuffer1 holds move
+; scores (0 for the switch decision). Preserves hBattleTurn.
 	ld a, b
 	ld [wAIEliteMode], a
 	ldh a, [hBattleTurn]
@@ -690,8 +648,7 @@ AIEliteSetThreatFlags:
 	ret
 
 AIEliteDmgKOsUs:
-; carry if the big-endian damage at hl reaches our active mon's HP, and
-; neither a full-HP Sturdy nor a full-HP Focus Sash denies the KO.
+; Carry if the damage at hl KOs our mon, counting Sturdy and Focus Sash.
 	ld a, [hli]
 	ld d, a
 	ld e, [hl]
@@ -730,9 +687,7 @@ AIEliteDmgKOsUs:
 	ret
 
 AIEliteAssessSlot:
-; c = slot. Writes wAIEliteMoveInfo[c] and wAIEliteMoveDmg[c]: damage
-; (real formula, max roll), a KO on a low roll, whether it beats normal and
-; known player priorities, and usability.
+; c = slot. Assess its damage, KO chance, priority and usability.
 	ld b, 0
 	ld hl, wAIEliteMoveDmg
 	add hl, bc
@@ -778,8 +733,7 @@ AIEliteAssessSlot:
 	ld a, [wCurDamage + 1]
 	ld [hl], a
 	ld e, a
-; Compare effective priority with normal attacks and revealed damaging
-; moves. A faster Quick Attack or a higher bracket can beat our priority.
+; Compare with the player's normal and revealed priority moves.
 	push de
 	push bc
 	ld a, [wEnemyMoveStruct + MOVE_ANIM]
@@ -846,9 +800,7 @@ AIEliteAssessSlot:
 	db -1 ; end
 
 .Usable:
-; carry if slot c can be chosen this turn (hBattleTurn = enemy).
-; The candidate's move struct is loaded. Apply the same restrictions and
-; target-failure guard in both assessment modes. Preserves bc.
+; Carry if slot c can be chosen. Preserves bc.
 	call .from_state
 	ret nc
 	ld a, [wAIEliteMode]
@@ -881,16 +833,13 @@ AIEliteAssessSlot:
 	cp [hl]
 	jr nz, .no
 .restrictions
-; Shared with native selection: cooldown, Taunt, Torment and effective
-; Assault Vest. Speculation must not establish a lock or change the pick.
+; Same restrictions as real selection, without setting any lock.
 	push bc
 	push hl
 	ld b, [hl]
 	farcall EnemyMoveMeetsRestrictions
 	jr nc, .restore_restrictions
-; Switch assessment has no live score penalty from AI_Abilities. A move
-; stopped by the target (including ability-raised priority into a shield)
-; cannot justify staying for a first-strike KO. This check has no effects.
+; A move the target would block can't justify staying in.
 	farcall AIScoredMoveFails_Core
 	ccf ; carry if the candidate can land
 .restore_restrictions
@@ -905,9 +854,8 @@ AIEliteAssessSlot:
 	ret
 
 AIEliteMovePriority:
-; a = known move id, e = owner (0 player, 1 enemy). Return its effective
-; priority in a, preserving bc/de/hl and the live turn/move state. Use the
-; same pure adjustment as native ordering, including Gale Wings/Triage.
+; a = move, e = owner (0 player, 1 enemy). Returns its effective priority in
+; a. Preserves bc, de and hl.
 	push bc
 	push de
 	push hl
@@ -979,10 +927,8 @@ AIEliteLowRollKOs:
 ; ==== The player's threat ("fair genius") ==================================
 
 AIElitePredictPlayerThreat:
-; Fill wAIElitePlayerDmg / wAIElitePlayerPrioDmg with the strongest hit the
-; player is known (or guessed) to have against our active mon, its type in
-; wAIEliteThreatType, and every known/guessed damaging type in
-; wAIEliteThreatTypes. The player's real move state is restored afterwards.
+; Record the player's strongest known or guessed hit and all its damaging
+; types. Restores the player's move state.
 	xor a
 	ld hl, wAIElitePlayerDmg
 	ld [hli], a
@@ -1142,8 +1088,7 @@ AIElitePredictPlayerThreat:
 	db -1
 
 .TryGuess:
-; a = one of the player's types. Unless a revealed attack already covers it,
-; assume an ordinary same-type hit, as any player would expect.
+; a = player type. Assume a same-type attack unless a revealed one covers it.
 	call AIEliteIsRealType
 	ret nc
 	ld b, a
@@ -1185,8 +1130,7 @@ AIElitePredictPlayerThreat:
 	ret
 
 AIEliteBuildThreatTypes:
-; Fill only wAIEliteThreatTypes (no damage prediction): the damaging types
-; the player has shown, plus its own types as guessed attacks.
+; Fill only wAIEliteThreatTypes, without predicting damage.
 	ld hl, wPlayerMoveStruct
 	ld de, wAIEliteSavedMove
 	ld bc, MOVE_LENGTH
@@ -1244,10 +1188,7 @@ AIEliteBuildThreatTypes:
 	jp CopyBytes
 
 AIEliteLoadPlayerKnownMove:
-; Load known move a with the player's actual weather, type conversion and
-; Hidden Power settings. Return its type in a, nz for a damaging move.
-; Both callers save/restore the player's live move struct and animation
-; parameter; this loader neither reads nor changes an unrevealed move slot.
+; a = move. Load it with its live type. Returns the type in a, nz if damaging.
 	ld de, wPlayerMoveStruct
 	call GetMoveData
 	xor a
@@ -1263,8 +1204,7 @@ AIEliteLoadPlayerKnownMove:
 	ret
 
 AIEliteIsRealType:
-; carry if a is a real battle type (not Bird, an unused slot or out of
-; range). Preserves all registers but f.
+; Carry if a is a real type. Preserves all registers.
 	cp BIRD
 	jr z, .no
 	cp UNUSED_TYPES
@@ -1303,8 +1243,7 @@ AIEliteAddThreatType:
 	ret
 
 AIEliteGuessPower:
-; Power of a guessed attack, by the player's level: early-game mons don't
-; carry 90-power moves yet. Preserves bc, de, hl.
+; Guessed attack power, scaled by the player's level. Preserves bc, de and hl.
 	ld a, [wBattleMonLevel]
 	cp 20
 	jr c, .weak
@@ -1358,9 +1297,8 @@ AIEliteKeepMax:
 	ret
 
 AIElitePlayerMoveDamage:
-; Predict the damage of wPlayerMoveStruct against our active mon with the
-; live damage pipeline (max roll, no critical hit), exactly as AIDamageCalc
-; does for our own moves. Out: de = damage. Leaves hBattleTurn = player.
+; de = max damage of wPlayerMoveStruct against our mon. Leaves the turn on the
+; player.
 	ld a, [wAttackMissed]
 	push af
 	ld a, [wEffectFailed]
@@ -1385,7 +1323,7 @@ AIElitePlayerMoveDamage:
 	callfar DirectDamageDisguise_Core
 	jr .done
 .immune
-	callfar ResetDamage
+	call ResetDamage
 	jr .done
 .formula
 	ld a, [wPlayerMoveStruct + MOVE_EFFECT]
@@ -1399,8 +1337,7 @@ AIElitePlayerMoveDamage:
 	callfar AIPredictVariableMoveDamage_Core
 	jr .screen
 .reversal
-; The live Flail/Reversal command derives power from this owner's HP,
-; loads its stats and applies the formula, restoring the table placeholder.
+; Sets the power from HP, then restores the placeholder.
 	callfar BattleCommand_ConstantDamage
 	callfar BattleCommand_Stab
 .screen
@@ -1421,9 +1358,8 @@ AIElitePlayerMoveDamage:
 ; ==== Bench evaluation =====================================================
 
 AIEliteFindThreatSwitchTarget:
-; carry and a = party index of the best healthy bench mon (half HP or more)
-; that resists or is immune to the player's strongest predicted hit and is
-; weak to none of the types the player is known or guessed to carry.
+; Carry and a = the best healthy bench mon that resists the player's strongest
+; hit and isn't weak to its other types.
 	ld a, [wAIEliteThreatType]
 	cp $ff
 	jr z, .none
@@ -1468,8 +1404,7 @@ AIEliteFindThreatSwitchTarget:
 	ret
 
 AIElitePickBestBench:
-; After our mon faints: carry and a = party index of the best replacement
-; against the player's active mon (see AIEliteBenchScore).
+; After a faint: carry and a = the best replacement.
 	call AIEliteBuildThreatTypes
 	call FindAliveEnemyMons ; c = candidates; carry if none
 	jr c, .none
@@ -1564,9 +1499,8 @@ AIEliteBCBelowHL:
 	ret
 
 AIEliteBenchTakes:
-; a = attacking type, d = OT party index (wBaseType loaded).
-; Out: a = matchup against that mon (0 if its ability nullifies the type).
-; Preserves bc, de, hl.
+; a = attacking type, d = OT party index. Returns the matchup in a, 0 if an
+; ability blocks it. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -1609,16 +1543,11 @@ AIEliteBenchWeakToThreats:
 	ret
 
 AIEliteBenchScore:
-; Score OT party mon d against the player's active mon (wBaseType loaded).
-; Out: a = score (ELITE_BENCH_BASE = neutral; higher is better).
-; - Defense: each damaging type the player is known or guessed to carry:
-;   immune +3, resists +2, neutral 0, weak -3, 4x weak -5.
-; - Offense: its best damaging move into the player's typing:
-;   super effective +3, neutral +1, nothing better than resisted -2.
-; - Outspeeds the player +2.
-; - Half HP or more +1; a quarter or less -2.
-; - Arrives crippled by our side's hazards -3.
-; Preserves bc, de, hl.
+; d = OT party index. Returns its matchup score in a (higher is better):
+; - Each player type: immune +3, resists +2, weak -3, 4x weak -5
+; - Best attack: super effective +3, neutral +1, resisted -2
+; - Faster +2; half HP or more +1, a quarter or less -2; hurt by hazards -3
+; Preserves bc, de and hl.
 	push hl
 	push de
 	push bc

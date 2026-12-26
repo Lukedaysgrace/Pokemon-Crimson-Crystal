@@ -481,8 +481,7 @@ IlexForestHiddenFullHeal:
 
 ; The pickup at (9, 22) and the ticking events at (8, 24) and (4, 24) are disabled.
 IlexForestHiddenRelicClock:
-; Once the clock has been taken the tile stops responding entirely,
-; so it doesn't keep making the "talk" sound with nothing there.
+; No text once the clock has been taken.
 	conditional_event EVENT_ILEX_FOREST_HIDDEN_RELIC_CLOCK, .Script
 
 .Script:

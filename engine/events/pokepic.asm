@@ -8,8 +8,7 @@ Pokepic::
 	call CopyMenuHeader
 	call MenuBox
 	call UpdateSprites
-	; The picture isn't in yet, so Pokepic_ClipOAM can't recognize the box:
-	; hide what overlaps it now, before the empty box reaches the screen.
+	; Hide the sprites before the empty box is shown.
 	call Pokepic_HideOAM
 	call ApplyTilemap
 	ld b, SCGB_POKEPIC
@@ -68,11 +67,8 @@ PokepicMenuHeader:
 	db 1 ; default option
 
 Pokepic_ClipOAM::
-; Farcalled at the end of _UpdateSprites. The player, NPCs, followers and
-; weather are OAM, which draws over the background, so hide any that overlap
-; an open Pokepic box: it shows only the Pokemon. The box is recognized from
-; the tilemap (its frame corners and the picture's first tile), so nothing
-; has to remember it is up: closepokepic, closetext or a new screen ends it.
+; Hide sprites that overlap an open Pokepic box, which is recognized by its
+; tiles.
 	ld a, [wTileMap + POKEPIC_TOP * SCREEN_WIDTH + POKEPIC_LEFT]
 	cp "┌"
 	ret nz

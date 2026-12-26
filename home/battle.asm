@@ -22,7 +22,7 @@ OpponentPartyAttr::
 
 BattlePartyAttr::
 ; Get attribute a from the party struct of the active battle mon.
-; Double battles: a mirrored player area holds a foe (an OT party index).
+; Double battles: a mirrored player area holds a foe.
 	push bc
 	ld c, a
 	ld a, [wDBMirror]
@@ -32,7 +32,7 @@ BattlePartyAttr::
 
 OTPartyAttr::
 ; Get attribute a from the party struct of the active enemy mon.
-; Double battles: a mirrored enemy area holds a player mon (an ally target).
+; Double battles: a mirrored enemy area holds a player mon.
 	push bc
 	ld c, a
 	ld a, [wDBMirror]
@@ -83,8 +83,7 @@ UpdateUserInParty::
 
 UpdateBattleMonInParty::
 ; Update level, status, current HP
-; Double battles: skip while the player working area holds a foe (mirrored).
-; (Only battle code calls this, so wDBMirror is always valid here.)
+; Double battles: skip if the player area holds a foe.
 	ld a, [wDBMirror]
 	rra ; DB_MIRROR_PLAYER_AREA_F
 	ret c
@@ -152,7 +151,7 @@ MobileTextBorder::
 BattleTextbox::
 ; Restore the battle map and its palettes together before printing at hl.
 	push hl
-	xor a ; no tiles-only transfer of the box before the commit (doubles
+	xor a ; doubles: don't send the tiles without their attributes
 	ldh [hBGMapMode], a ; move its top edge and keep bank-1 cells' banks)
 	call SpeechTextbox
 	call MobileTextBorder

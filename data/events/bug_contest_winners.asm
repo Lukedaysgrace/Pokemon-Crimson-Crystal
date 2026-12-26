@@ -13,20 +13,12 @@ BugContestantPointers:
 	dw BugContestant_SchoolboyKipp
 
 ; contestant format:
-;   db class, id
-;   dw 1st-place mon, score
-;   dw 2nd-place mon, score
-;   dw 3rd-place mon, score
-;
-; ComputeAIContestantScores picks one of the three rows at uniform random and
-; adds 0-15, so these are three possible results for that trainer, not a ranking
-; they work through. They must still descend within a row, or the "1st" row
-; stops meaning anything.
-;
-; Tuned against ContestScore's 250-point ceiling: a top contestant lands near
-; 175-180, so a perfect common (180) is a coin flip and any well-grown rare
-; wins outright. Samuel's best result is deliberately a huge CATERPIE -- hearing
-; the announcer read that out teaches the scoring rule better than an NPC can.
+; db class, id
+; dw 1st-place mon, score
+; dw 2nd-place mon, score
+; dw 3rd-place mon, score
+; ComputeAIContestantScores picks one of the three rows and adds 0-15. The
+; maximum player score is 250.
 
 BugContestant_BugCatcherDon:
 	db BUG_CATCHER, DON

@@ -320,10 +320,8 @@ ViridianGym_MapEvents:
 	bg_event  3, 13, BGEVENT_READ, ViridianGymStatue
 	bg_event  6, 13, BGEVENT_READ, ViridianGymStatue
 
-; BLUE, his three COOLTRAINERs and the gym guy all share EVENT_VIRIDIAN_GYM_BLUE,
-; so the whole gym stays empty until BLUE teleports here from CINNABAR (the same
-; way CERULEAN GYM gates MISTY and her swimmers behind one flag). Each
-; COOLTRAINER keeps its own EVENT_BEAT_ flag, so none can be re-challenged.
+; The whole gym shares EVENT_VIRIDIAN_GYM_BLUE, so it stays empty until Blue
+; is back.
 	db 5 ; object events
 	object_event  5,  3, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianGymBlueScript, EVENT_VIRIDIAN_GYM_BLUE
 	object_event  7,  9, SPRITE_COOLTRAINER_M_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 7, TrainerCooltrainermLarry, EVENT_VIRIDIAN_GYM_BLUE

@@ -19,10 +19,8 @@ Route41_MapScripts:
 	callback MAPCALLBACK_OBJECTS, .PlaceFinizen
 
 .ResetFinizen:
-; The chase has to be finished in one visit, so arriving on the route always
-; puts FINIZEN back at its first spot. This runs on entry only - MAPCALLBACK_
-; OBJECTS also fires after every wild battle, which would otherwise reset the
-; count every time the player got jumped while surfing.
+; The chase starts over on every visit. Don't do this in MAPCALLBACK_OBJECTS,
+; which also runs after battles.
 	loadmem wFinizenPosition, 1
 	return
 
@@ -165,9 +163,8 @@ TrainerSwimmermMathew:
 	end
 
 Route41FinizenScript:
-; Talk to it twice and it bolts to a new patch of open water. The third time it
-; has run out of room and battles. Losing it there re-arms the encounter for the
-; following Sunday, this time without the chase.
+; Flees twice, then battles. If it isn't caught, it is back the next Sunday
+; without the chase.
 	faceplayer
 	checkevent EVENT_ROUTE_41_FINIZEN_FOUGHT
 	iftrue .Cornered
@@ -232,8 +229,8 @@ Route41FinizenScript:
 	loadwildmon FINIZEN, 30
 	startbattle
 	setevent EVENT_ROUTE_41_FINIZEN_FOUGHT
-; A wild battle reports WIN for a knockout as well as a catch, so ask outright.
-; This has to be settled before reloadmapafterbattle, which re-runs .PlaceFinizen.
+; A knockout counts as a win too, so check for a catch, before
+; reloadmapafterbattle runs .PlaceFinizen.
 	special CheckCaughtWildMon
 	iffalse .GotAway
 	setevent EVENT_ROUTE_41_CAUGHT_FINIZEN
@@ -258,8 +255,7 @@ Route41FinizenFleeMovement1:
 	step_end
 
 Route41FinizenFleeMovement1Left:
-; 26,46 -> 19,49 when the player talks to it from the west. Drops south first so
-; it isn't swimming through the player's tile.
+; 26,46 -> 19,49 from the west. Goes south first, to avoid the player.
 	big_step DOWN
 	big_step LEFT
 	big_step LEFT
@@ -299,8 +295,7 @@ Route41FinizenFleeMovement2:
 	step_end
 
 Route41FinizenFleeMovement2Left:
-; 19,49 -> 14,52 when the player talks to it from the west. It ducks under them
-; and pops back up before running for open water.
+; 19,49 -> 14,52 from the west. Ducks under the player first.
 	big_step DOWN
 	big_step LEFT
 	big_step LEFT

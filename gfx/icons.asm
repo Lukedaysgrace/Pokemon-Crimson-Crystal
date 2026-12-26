@@ -1,9 +1,7 @@
-; Per-species OVERWORLD icons (walking/follower sprites, daycare, Fly, etc).
-; Each icon is 8 tiles (two 16x16 frames side by side in a 32x16 png).
-; The in-menu party/PC icons use gfx/menu_icons.asm instead.
-; Species without their own art yet fall back to the old class icons;
-; to give one its own icon, add gfx/icons/<species>.png and update the
-; INCBIN filename on its line below.
+; Overworld icons, by species. Each has two 16x16 frames side by side.
+; Menus use gfx/menu_icons.asm instead.
+; To give a species its own icon, add gfx/icons/<species>.png and change its
+; INCBIN.
 
 SECTION "Mon Icons 1", ROMX
 
@@ -375,9 +373,7 @@ VikavoltIcon: INCBIN "gfx/icons/bug.2bpp" ; TODO: gfx/icons/vikavolt.png
 AegislashIcon: INCBIN "gfx/menu_icons/aegislash.2bpp"
 WimpodIcon: INCBIN "gfx/icons/wimpod.2bpp" ; TODO: gfx/icons/wimpod.png
 
-; These legacy class icons contain one 16x16 frame (four tiles). Followers
-; always load two frames, so repeat the frame instead of reading through into
-; whichever icon happens to be linked next.
+; These only have one frame, so repeat it, as two are always loaded.
 PlantIcon:
 	INCBIN "gfx/icons/plant.2bpp"
 	INCBIN "gfx/icons/plant.2bpp"

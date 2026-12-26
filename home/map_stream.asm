@@ -1,8 +1,6 @@
-; Adapted from Polished Crystal's stream_map_part.asm (68ee7ee4412c5381).
-; Unlike its decompressed WRAM tables, Crimson's metatiles and attributes
-; live in independently banked ROM tables at arbitrary addresses. Read them
-; here in ROM0, retaining the existing 40-byte queues and full-redraw path.
-; No WRAM bank is changed and no surrounding/screen buffers are maintained.
+; Adapted from Polished Crystal's stream_map_part.asm.
+; Must be in ROM0, as it reads tables from several banks. Doesn't change WRAM
+; banks.
 
 StreamMapEdge::
 	assert wTilesetBlocksAddress == wTilesetBlocksBank + 1
@@ -58,8 +56,8 @@ StreamMapEdge::
 	jp StreamMapRow
 
 StreamMapSetup:
-; hl: destination, b/c: y/x in 2x2 units, a: quarter count.
-; Return de: map block, c: quarter offset, b: quarter count.
+; hl = destination, b/c = y/x in 2x2 units, a = number of quarters.
+; Returns de = map block, c = offset of the quarter, b = number of quarters.
 	push af
 	push hl
 	ld a, [wMetatileStandingX]
@@ -106,8 +104,8 @@ StreamMapSetup:
 	ret
 
 StreamMapQuarter:
-; Read the top row of one quarter; leave hl at its bottom row and de at
-; the second destination byte. Shared by row/column loops to fit ROM0.
+; Read the top row of one quarter. Returns hl = its bottom row, de = the
+; second destination byte.
 	ld a, [de]
 	and a
 	jr nz, .not_border
@@ -128,7 +126,7 @@ StreamMapQuarter:
 	ld a, [wTilesetDataAddress + 1]
 	adc h
 	ld h, a
-	pop de ; destination; the source table is visible throughout this ROM0 loop
+	pop de ; destination
 	ld a, [hli]
 	ld [de], a
 	inc de

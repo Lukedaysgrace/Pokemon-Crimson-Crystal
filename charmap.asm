@@ -36,16 +36,13 @@
 	charmap "<ROCKET>",  $5e ; "ROCKET"
 	charmap "<DEXEND>",  $5f
 
-; The old font_extra glyphs ($60-$78) and textbox frames ($79-$7e) have been
-; relocated into the main font (see the $ba-$de range below) so that tiles
-; $60-$7e can be used for map graphics (255-tile expansion). Only the space
-; character remains here.
+; Tiles $60-$7e are map graphics. The font's other glyphs are at $ba-$de
+; below. Only the space character remains here.
 
 	charmap " ",         $7f ; gfx/frames/space.png
 
 ; Actual characters (from gfx/font/font_battle_extra.png)
-; (kept: these load into $6e-$74 only on full-screen menu/battle screens,
-;  which never display map tiles, so they don't conflict with map graphics)
+; These use $6e-$74 on screens without map tiles.
 
 	charmap "<LV>",      $6e
 
@@ -57,8 +54,7 @@
 
 ; Actual characters (from other graphics files)
 
-	; ■/▲/☎ and the prime marks ′/″ have been relocated to the main font
-	; ($d7-$d9 and $ce-$cf below) for the 255-tile expansion.
+	; ■/▲/☎ and ′/″ are in the main font ($d7-$d9 and $ce-$cf below).
 
 	; needed for StatsScreen_PlaceShinyIcon and PrintPartyMonPage1
 	charmap "⁂",         $3f ; gfx/stats/stats_tiles.png, tile 14
@@ -137,8 +133,8 @@
 
 	charmap "<BOLD_P>",  $c1 ; bold P for battle move info (power / PP)
 	charmap "<PCT>",     $c2 ; percent sign for battle move info accuracy
-	charmap "┃",         $c3 ; textbox frame: right edge (Polished-style frames)
-	charmap "━",         $c4 ; textbox frame: bottom edge (Polished-style frames)
+	charmap "┃",         $c3 ; textbox frame: right edge
+	charmap "━",         $c4 ; textbox frame: bottom edge
 
 	charmap "′",         $ce
 	charmap "″",         $cf

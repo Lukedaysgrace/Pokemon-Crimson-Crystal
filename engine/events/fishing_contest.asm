@@ -29,8 +29,8 @@ TryFishingCoveOW::
 	ret
 
 FishingContestCheckRod::
-; Queue an explanatory script when fishing in the cove is not allowed.
-; Carry means the rod request was handled here. Preserve the rod in de.
+; Queue a script if fishing isn't allowed in the cove. Carry if it did.
+; Preserves de.
 	push de
 	call FishingContestAccess
 	pop de
@@ -62,9 +62,7 @@ FishingContestAccess::
 	call GetWeekday
 	cp FRIDAY
 	jr nz, .closed
-	ld a, [wStatusFlags2]
-	and (1 << STATUSFLAGS2_FISHING_CONTEST_F) | (1 << STATUSFLAGS2_BUG_CONTEST_TIMER_F)
-	cp (1 << STATUSFLAGS2_FISHING_CONTEST_F) | (1 << STATUSFLAGS2_BUG_CONTEST_TIMER_F)
+	call CheckFishingContestRunning
 	jr nz, .enter_first
 	ld a, [wParkBallsRemaining]
 	and a
@@ -79,8 +77,15 @@ FishingContestAccess::
 	ld a, 2
 	ret
 
+CheckFishingContestRunning:
+; z if the player is taking part in the fishing contest. Only clobbers a.
+	ld a, [wStatusFlags2]
+	and (1 << STATUSFLAGS2_FISHING_CONTEST_F) | (1 << STATUSFLAGS2_BUG_CONTEST_TIMER_F)
+	cp (1 << STATUSFLAGS2_FISHING_CONTEST_F) | (1 << STATUSFLAGS2_BUG_CONTEST_TIMER_F)
+	ret
+
 FishingContestFish::
-; 75% bite rate, identical species/level pool for Old, Good, and Super Rods.
+; 75% bite rate for all rods.
 	call Random
 	cp 75 percent
 	jr nc, .no_bite
@@ -140,12 +145,10 @@ GiveFishingContestBalls::
 	farcall GiveParkBalls
 	ld hl, wStatusFlags2
 	set STATUSFLAGS2_FISHING_CONTEST_F, [hl]
-	call ChooseFishingContestRoster
-	ret
+	; fallthrough
 
 ChooseFishingContestRoster::
-; Choose two distinct fishers, then three distinct guests. Select the rank
-; among unused candidates instead of retrying duplicate random identities.
+; Choose two fishers, then three guests, without duplicates.
 	ld e, 0
 .slot
 	ld c, NUM_FISHING_CONTEST_FISHERS
@@ -175,7 +178,7 @@ ChooseFishingContestRoster::
 	ret
 .unused_candidate
 	call Random
-	cp 240 ; divisible by all remaining pool sizes: 4, 5, and 6
+	cp 240 ; divisible by 4, 5 and 6
 	jr nc, .unused_candidate
 	call SimpleDivide
 	ld b, a
@@ -203,8 +206,8 @@ ChooseFishingContestRoster::
 	ret
 
 FishingContestSetMapSprites::
-; Called before the sprite allocator reads map objects. The same saved roster
-; supplies the shore and the judging lineup; regular visitors use fixed IDs.
+; Called before sprites are loaded. The chosen contestants appear on the shore
+; and at the judging.
 	ld a, [wMapGroup]
 	cp GROUP_OLIVINE_FISHING_COVE
 	ret nz
@@ -216,9 +219,7 @@ FishingContestSetMapSprites::
 	cp MAP_OLIVINE_FISHING_COVE
 	ret nz
 	ld hl, wMap4ObjectSprite
-	ld a, [wStatusFlags2]
-	and (1 << STATUSFLAGS2_FISHING_CONTEST_F) | (1 << STATUSFLAGS2_BUG_CONTEST_TIMER_F)
-	cp (1 << STATUSFLAGS2_FISHING_CONTEST_F) | (1 << STATUSFLAGS2_BUG_CONTEST_TIMER_F)
+	call CheckFishingContestRunning
 	jr nz, .visitors
 	push hl
 	push de
@@ -300,9 +301,7 @@ FishingContestFaceWater::
 	ld a, [wMapNumber]
 	cp MAP_OLIVINE_FISHING_COVE
 	ret nz
-	ld a, [wStatusFlags2]
-	and (1 << STATUSFLAGS2_FISHING_CONTEST_F) | (1 << STATUSFLAGS2_BUG_CONTEST_TIMER_F)
-	cp (1 << STATUSFLAGS2_FISHING_CONTEST_F) | (1 << STATUSFLAGS2_BUG_CONTEST_TIMER_F)
+	call CheckFishingContestRunning
 	ret nz
 	ldh a, [hLastTalked]
 	sub 4
@@ -322,8 +321,7 @@ FishingContestFaceWater::
 	jr c, .not_visible
 	pop af
 	call SetSpriteDirection
-	call UpdateSprites
-	ret
+	jp UpdateSprites
 .not_visible
 	pop af
 	ret
@@ -379,9 +377,7 @@ FishingCoveSelectDialogue::
 	sub 4
 	ld c, a
 	ld hl, FishingCoveVisitorTextPointers
-	ld a, [wStatusFlags2]
-	and (1 << STATUSFLAGS2_FISHING_CONTEST_F) | (1 << STATUSFLAGS2_BUG_CONTEST_TIMER_F)
-	cp (1 << STATUSFLAGS2_FISHING_CONTEST_F) | (1 << STATUSFLAGS2_BUG_CONTEST_TIMER_F)
+	call CheckFishingContestRunning
 	jr nz, FishingCoveSetDialoguePointer
 	ld a, c
 	cp NUM_FISHING_CONTESTANTS

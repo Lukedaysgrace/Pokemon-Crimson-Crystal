@@ -237,4 +237,4 @@
 	const EFFECT_CLEAR_SMOG
 	const EFFECT_ELECTRO_BALL
 	const EFFECT_KINESIS ; special hit on the target's lower defense (MoveHitsDefense)
-	const EFFECT_JAW_LOCK ; Jaw Lock: hit, then neither battler can switch or flee
+	const EFFECT_JAW_LOCK ; neither battler can switch or flee

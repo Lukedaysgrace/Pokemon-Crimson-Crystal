@@ -289,8 +289,7 @@ ReadBTTrainerParty:
 	ret
 
 PerfectAndRecalculateBTParty:
-; Battle Tower opponents always have perfect DVs. Refill PP and recalculate
-; their stored battle stats so both legacy and newly-added sets obey that rule.
+; Opponents have perfect DVs, so recalculate their stats.
 	ld hl, wBT_OTTempMon1
 	ld d, BATTLETOWER_PARTY_LENGTH
 .loop
@@ -303,8 +302,7 @@ PerfectAndRecalculateBTParty:
 	add hl, bc
 	ld a, PERFECT_ATKDEF_DV
 	ld [hli], a
-	ld a, PERFECT_SPDSPC_DV
-	ld [hl], a
+	ld [hl], PERFECT_SPDSPC_DV
 
 	ld a, [bc]
 	ld [wCurSpecies], a
@@ -810,16 +808,14 @@ Function17071b:
 	call GetSRAMBank
 	ld a, BATTLETOWER_WON_CHALLENGE
 	ld [sBattleTowerChallengeState], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 Function170729:
 	ld a, BANK(sBattleTowerChallengeState)
 	call GetSRAMBank
 	ld a, BATTLETOWER_RECEIVED_REWARD
 	ld [sBattleTowerChallengeState], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 BattleTower_SaveOptions:
 	farcall SaveOptions
@@ -889,8 +885,7 @@ asm_17079f:
 	call GetSRAMBank
 	ld a, c
 	ld [sBattleTowerChallengeState], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 Function1707ac:
 	ld a, BANK(s5_aa8c) ; aka BANK(s5_be46)
@@ -940,8 +935,7 @@ Function1707f4:
 	ld [s5_be46], a
 	ld [s5_aa8b], a
 	ld [s5_aa8c], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 Function170807:
 	call UpdateTime
@@ -951,8 +945,7 @@ Function170807:
 	ld [s5_b2f9], a
 	xor a
 	ld [s5_b2fa], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 Function17081d:
 	xor a
@@ -994,8 +987,7 @@ Function17081d:
 	xor a
 	ld [s5_b2f9], a
 	ld [s5_b2fa], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 SaveBattleTowerLevelGroup:
 	ld a, BANK(sBTChoiceOfLevelGroup)
@@ -1044,16 +1036,14 @@ BattleTower_CheckSaveFileExistsAndIsYours:
 Function1708b1: ; BattleTowerAction $0a
 	xor a
 	ld [wMusicFade], a
-	call MaxVolume
-	ret
+	jp MaxVolume
 
 CheckMobileEventIndex: ; BattleTowerAction $0b something to do with GS Ball
 	ld a, BANK(sMobileEventIndex)
 	call GetSRAMBank
 	ld a, [sMobileEventIndex]
 	ld [wScriptVar], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 Function1708c8: ; BattleTowerAction $0c
 	call UpdateTime
@@ -1071,8 +1061,7 @@ Function1708c8: ; BattleTowerAction $0c
 	ld a, 1
 	ld [s5_aa47], a
 .asm_1708ec
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 Function1708f0: ; BattleTowerAction $0d
 	xor a ; FALSE
@@ -1113,7 +1102,7 @@ Function170923:
 	ret
 
 BattleTowerAction_EggTicket: ; BattleTowerAction $0e
-	xor a ; FALSE - Odd Egg ticket retired (slot reused for ROOT_FOSSIL)
+	xor a ; the Odd Egg ticket is retired (its slot is ROOT_FOSSIL)
 	ld [wScriptVar], a
 	ret
 
@@ -1152,8 +1141,7 @@ Function1709bb: ; BattleTowerAction $10
 	call GetSRAMBank
 	xor a
 	ld [s5_a800], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 .jumptable:
 	dw .NoAction
@@ -1263,16 +1251,14 @@ asm_170aa2:
 	call GetSRAMBank
 	ld a, c
 	ld [s5_aa8d], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 Function170aaf:
 	ld a, BANK(s5_aa8d)
 	call GetSRAMBank
 	ld a, [s5_aa8d]
 	ld [wScriptVar], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 Function170abe:
 	call BattleTower_CheckSaveFileExistsAndIsYours
@@ -1285,8 +1271,7 @@ Function170abe:
 	ld a, [sBattleTowerSaveFileFlags]
 	and 1
 	ld [wScriptVar], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 Function170ad7:
 	ld a, BANK(sBattleTowerSaveFileFlags)
@@ -1294,8 +1279,7 @@ Function170ad7:
 	ld a, [sBattleTowerSaveFileFlags]
 	or 1
 	ld [sBattleTowerSaveFileFlags], a
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 BattleTowerAction_LevelCheck:
 	ld a, BANK(s5_b2fb)
@@ -1361,8 +1345,7 @@ LoadOpponentTrainerAndPokemonWithOTSprite:
 	dec a
 	call GetMapObject
 	inc bc ; MAPOBJECT_SPRITE
-	; The follower can reserve the first sprite after the player. Look up
-	; the outgoing trainer's actual graphics slot by its current sprite ID.
+	; The follower may have the first sprite slot, so look up the trainer's.
 	ld a, [bc]
 	ld hl, wUsedSprites + 2
 	ld d, SPRITE_GFX_LIST_CAPACITY - 1

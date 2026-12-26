@@ -58,8 +58,7 @@ DoPoisonStep::
 	ret
 
 .DamageMonIfPoisoned:
-; Eggs are built from a box-sized struct, so their status byte is not
-; guaranteed to be clean. Never apply poison damage to an Egg.
+; Eggs never take poison damage.
 	ld a, [wCurPartyMon]
 	ld e, a
 	ld d, 0

@@ -36,7 +36,7 @@ _BugContestJudging:
 	jp BugContest_GetPlayersResult
 
 BugContest_PrintPlayerScore:
-; Coming fourth used to tell you nothing at all. Say what the judges gave you.
+; Tell players who didn't place their score.
 	ld a, [wContestMon]
 	and a
 	ret z ; caught nothing, so there is nothing to score
@@ -198,8 +198,7 @@ BugContest_JudgeContestants:
 	ld [hli], a
 	ld a, [wContestMon]
 	ld [hli], a
-	; ContestScore saved this before the ranking and AI calls.  Do not depend
-	; on those calls preserving the shared multiply/divide scratch registers.
+	; ContestScore saved this earlier.
 	ld a, [wBugContestPlayerScore]
 	ld [hli], a
 	ld a, [wBugContestPlayerScore + 1]
@@ -320,9 +319,7 @@ ComputeAIContestantScores:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	; Randomly perturb the score. Widened from 0-7 to 0-15 for the 250-point
-	; scale: at 0-7 the field bunched up so tightly that a 175 almost never
-	; won and a 180 almost always did. Now the same catch can go either way.
+	; Randomly change the score by 0-15.
 	call Random
 	and %1111
 	ld c, a
@@ -345,23 +342,11 @@ ComputeAIContestantScores:
 
 ContestScore:
 ; Determine the player's score in the Bug Catching Contest.
-;
-;   score = rarity            (0-70,  how hard the species is to run into)
-;         + level percentile  (0-150, how big it is for its own species)
-;         + clean catch bonus (0-30,  Park Balls spent on the mon you kept)
-;
-; The maximum is 250, so a perfect CATERPIE (180) beats a runty HERACROSS.
-; Rarity is a head start, not a verdict.
-;
-; Nothing here reads stats, DVs or HP. Every caught mon gets perfect DVs (see
-; .copywildmonDVs in engine/pokemon/move_mon.asm), so any stat-derived term is
-; the same constant for every catch. HP is left out on purpose: BUTTERFREE,
-; BEEDRILL, SCYTHER, PINSIR and HERACROSS all have a base catch rate of 45, so
-; paying the player for a full-HP catch would only fine them for weakening the
-; one mon they had no choice but to weaken, and then fine them again on the
-; clean catch bonus for the balls it cost.
-;
-; Result is stored big endian in hProduct for BugContest_JudgeContestants.
+; score = rarity            (0-70)
+; + level percentile  (0-150, within its species' range)
+; + clean catch bonus (0-30, fewer Park Balls used)
+; DVs aren't used, as every caught mon has perfect ones.
+; The result is stored big endian in hProduct for BugContest_JudgeContestants.
 
 	ld bc, 0 ; running score
 
@@ -371,14 +356,12 @@ ContestScore:
 
 	call GetContestMonScoreData ; hl = rarity, min level, max level
 
-	; Rarity. (GetContestMonScoreData clobbers bc, so reset the high byte of
-	; the running score: it holds the matched species index's high byte.)
+	; Rarity. GetContestMonScoreData clobbers bc.
 	ld b, 0
 	ld a, [hli]
 	ld c, a
 
-	; Level percentile. This runs Multiply and Divide, which write through
-	; hProduct, so nothing may be stored there until it returns.
+	; Level percentile. This overwrites hProduct.
 	push bc
 	ld a, [wContestMonLevel]
 	call ComputeContestLevelPercent
@@ -407,7 +390,7 @@ ContestScore:
 	ret
 
 GetContestMonLevelPercent::
-; Same number ContestScore grades on, for the caught-mon comparison screen.
+; The level score, for the comparison screen.
 ; in:  b = species id, c = level
 ; out: a = 0-150
 	ld a, b
@@ -420,8 +403,8 @@ GetContestMonLevelPercent::
 
 ComputeContestLevelPercent:
 ; in:  a  = the mon's level
-;      hl = pointer to its species' min level, followed by its max level
-; out: a  = 0-150, how well grown it is for its species
+; hl = its species' min level, followed by its max level
+; out: a  = 0-150
 	ld b, a
 	ld a, [hli]
 	ld c, a ; min level
@@ -445,7 +428,7 @@ ComputeContestLevelPercent:
 
 	ld a, d
 	sub c
-	ret z ; a single-level species would divide by zero; call it a runt
+	ret z ; avoid dividing by zero
 	ld b, a ; b = max - min, preserved across Multiply
 
 	xor a
@@ -467,12 +450,10 @@ ComputeContestLevelPercent:
 	ret
 
 ContestCleanCatchBonus:
-; Rewards setting the catch up well. Deliberately looser than one ball or
-; nothing, because the mons worth catching have a base catch rate of 45.
-; in:  a = Park Balls thrown at the mon the player kept
+; in:  a = Park Balls thrown at the kept mon
 ; out: a = 0-30
 	cp 3
-	jr c, .clean ; 1-2 balls (0 should not happen, but it counts as clean)
+	jr c, .clean ; 1-2 balls
 	cp 6
 	jr c, .good  ; 3-5 balls
 	cp 10
@@ -526,11 +507,9 @@ GetContestMonScoreData:
 	ret
 
 ContestMonScoreData:
-; What each mon in the contest pool is worth to the judges, and the level range
-; it can turn up at. Rarity tracks how often ContestMons actually rolls it, and
-; is deliberately not base stats. The level ranges MUST match ContestMons in
-; data/wild/bug_contest_mons.asm or the percentile will not reach 150.
-	;   rarity, min, max
+; Rarity and level range of each mon in the contest.
+; The levels must match ContestMons in data/wild/bug_contest_mons.asm.
+; rarity, min, max
 	dw CATERPIE
 	db      0,   7, 18
 	dw WEEDLE

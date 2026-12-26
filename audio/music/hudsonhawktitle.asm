@@ -1,18 +1,6 @@
 ; Hudson Hawk (Game Boy), Title Screen - Keith Tinman.
-; Gen 2 style arrangement for Crimson Crystal, built from the original rip
-; (kingshriek, https://snesmusic.org/hoot/kingshriek/). Same melody, bass
-; line, harmony and groove, re-voiced for the Crystal sound engine:
-; - Ch1: duty 3 "oom-pah" backing (low root + short chord-tone stab),
-;   each stab wobbles through its chord tones frame by frame for its
-;   first frames, like the original's arpeggios.
-; - Ch2: duty-2 lead with Crystal vibrato and envelopes (duty 1 on the
-;   answer phrase that used octave shimmer in the original).
-; - Ch3: Hudson Hawk bass wave (sample 10) with a full-volume attack and
-;   half-volume tail on each note; lighter, longer notes in bars 7-12;
-;   bars 21-28 bounce between octaves.
-; - Ch4: drumkit 3 (kick/snare/hi-hat/crash) on the original kick/snare
-;   pattern, with off-beat hats and section crashes.
-; Tempo 128 = 150 BPM; one loop is 28 bars (2688 frames, ~45 seconds).
+; Arranged from the original rip (kingshriek,
+; https://snesmusic.org/hoot/kingshriek/).
 
 Music_HudsonHawkTitle:
 	musicheader 4, 1, Music_HudsonHawkTitle_Ch1

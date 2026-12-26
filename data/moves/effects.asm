@@ -37,8 +37,7 @@ ClearSmog:
 	applydamage
 	criticaltext
 	supereffectivetext
-	; Showdown: Clear Smog's onHit reset precedes the target's DamagingHit
-	; reactions (Stamina, Weak Armor, ...), which run from checkfaint.
+	; Before checkfaint, which runs the target's reactions.
 	resetfoestats
 	checkfaint
 	buildopponentrage
@@ -60,8 +59,7 @@ JawLock:
 	applydamage
 	criticaltext
 	supereffectivetext
-	; Showdown: Jaw Lock's onHit trap lands before the target's DamagingHit
-	; reactions (Rocky Helmet, Rough Skin, ...), which run from checkfaint.
+	; Before checkfaint, which runs the target's reactions.
 	jawlock
 	checkfaint
 	buildopponentrage
@@ -1022,9 +1020,8 @@ MultiHit:
 	endmove
 
 SpecialDefenseDownDoubleHit:
-; endloop repeats from critical, including a fresh secondary roll per hit.
-; Roll before applydamage so breaking a Substitute cannot expose its holder
-; to that hit's secondary. Clear stat-command failures before the next hit.
+; endloop repeats from critical, so each hit rolls its effect again. Roll it
+; before applydamage, as the hit may break the Substitute.
 	checkobedience
 	usedmovetext
 	doturn
@@ -1055,8 +1052,7 @@ SpecialDefenseDownDoubleHit:
 	endmove
 
 PoisonMultiHit:
-; Roll and resolve poison separately for each sting, including the hit
-; after a Substitute breaks or a Berry cures the first poisoning.
+; Each hit rolls for poison separately.
 	checkobedience
 	usedmovetext
 	doturn
@@ -1599,7 +1595,7 @@ TripleKick:
 	usedmovetext
 	doturn
 	lowersub
-	startloop ; reset the kick counter after Substitute uses the animation byte
+	startloop ; reset the kick counter, which the animation overwrote
 	checkhit
 	critical
 	damagestats
@@ -1996,9 +1992,8 @@ Pursuit:
 	endmove
 
 RapidSpin:
-; Gen VIII+: clears the user's hazards/binding/Leech Seed and raises its
-; Speed. Sheer Force removes both (Showdown: secondary self-boost plus
-; onAfterHit gated on hasSheerForce).
+; Clears hazards, binding and Leech Seed, then raises Speed. Sheer Force
+; removes both.
 	checkobedience
 	usedmovetext
 	doturn
@@ -2025,7 +2020,7 @@ RapidSpin:
 	endmove
 
 MortalSpin:
-; Rapid Spin's cleanup plus a guaranteed poison (full-canon Mortal Spin).
+; Rapid Spin's effect plus poison.
 	checkobedience
 	usedmovetext
 	doturn
@@ -2103,9 +2098,7 @@ SunnyDay:
 	endmove
 
 FakeOut:
-; 40 BP + priority hit that flinches; only works on the user's first
-; action opportunity after entering battle (same window as First
-; Impression). Priority comes from MoveEffectPriorities.
+; Only works on the user's first turn after entering.
 	checkobedience
 	usedmovetext
 	doturn
@@ -2590,9 +2583,8 @@ FlareBlitz:
 	kingsrock
 	endmove
 
-; The two-stat boost moves play the move animation only once (with the
-; first boost), then apply the remaining stat changes one at a time.
-; resetmiss keeps one maxed stat from cancelling the other boost.
+; Play the animation once, then apply the boosts one by one. resetmiss lets
+; the second work if the first is maxed.
 BulkUp:
 	checkobedience
 	usedmovetext
@@ -2666,10 +2658,7 @@ HoneClaws:
 	endmove
 
 ShellSmash:
-; Move animation plays once up front; then Def/SpDef drop and
-; Atk/SpAtk/Spe sharply rise. The stat messages are deferred: one stat up
-; anim + "ATTACK, SPCL.ATK and SPEED sharply rose!", then one stat down
-; anim + "DEFENSE and SPCL.DEF fell!".
+; Play the animation once, then apply all changes and show them together.
 	checkobedience
 	usedmovetext
 	doturn
@@ -2753,9 +2742,8 @@ DoBurn:
 	endmove
 
 SacredSword:
-; Like NormalHit, but damagestats ignores the target's DEFENSE stat
-; stages and checkhit ignores the target's evasion stat stages
-; (both keyed off EFFECT_SACRED_SWORD in effect_commands.asm).
+; Ignores the target's Defense and evasion stages (EFFECT_SACRED_SWORD in
+; damagestats and checkhit).
 	checkobedience
 	usedmovetext
 	doturn
@@ -2776,8 +2764,7 @@ SacredSword:
 	endmove
 
 BrickBreak:
-; Shatters Reflect and Light Screen on the target's side before the
-; damage is calculated (unless the target is immune to the move).
+; Breaks the target's screens before the damage is calculated.
 	checkobedience
 	usedmovetext
 	doturn
@@ -2787,7 +2774,7 @@ BrickBreak:
 	stab
 	damagevariation
 	checkhit
-	brickbreak ; after checkhit: a blocked or missed Brick Break spares the screens
+	brickbreak ; only if the move hits
 	moveanim
 	failuretext
 	applydamage
@@ -2799,9 +2786,8 @@ BrickBreak:
 	endmove
 
 ScaleShot:
-; 2-5 hit multi-hit (Skill Link / Loaded Dice apply via endloop);
-; after the last hit the user's DEFENSE falls and its SPEED rises.
-; The KO-on-final-hit case is handled in BattleCommand_CheckFaint.
+; After the last hit, Defense falls and Speed rises. BattleCommand_CheckFaint
+; handles a KO.
 	checkobedience
 	usedmovetext
 	doturn
@@ -2839,8 +2825,7 @@ ScaleShot:
 	endmove
 
 HexHit:
-; ConditionalBoostHit plus a burn chance: HEX has a 0% effect chance so
-; nothing changes for it, while INFERNAL PARADE burns 30% of the time.
+; ConditionalBoostHit with a burn chance: 30% for Infernal Parade, 0% for Hex.
 	checkobedience
 	usedmovetext
 	doturn
@@ -2993,8 +2978,7 @@ FickleBeam:
 	stab
 	damagevariation
 	checkhit
-	; after checkhit so a miss can't trigger the "going all out!" roll;
-	; ficklebeam doubles wCurDamage, so it must stay before applydamage
+	; Doubles wCurDamage, so it must come after checkhit and before applydamage.
 	ficklebeam
 	moveanim
 	failuretext
@@ -3060,9 +3044,8 @@ StealthRock:
 	endmove
 
 Defog:
-; Lowers the target's evasion and clears hazards and screens.
-; savemiss/restoremiss: a failed evasion drop must not stop the
-; clearing, but a Protect block must.
+; Lowers evasion and clears hazards and screens. A failed drop doesn't stop
+; the clearing (savemiss/restoremiss), but Protect does.
 	checkobedience
 	usedmovetext
 	doturn
@@ -3298,8 +3281,7 @@ StickyWeb:
 	endmove
 
 SuckerPunch:
-; +1 priority hit that fails unless the target is about to use a damaging
-; move (Gen IV+ rules). Priority comes from MoveEffectPriorities.
+; Fails unless the target is about to use a damaging move.
 	checkobedience
 	usedmovetext
 	doturn
@@ -3321,9 +3303,8 @@ SuckerPunch:
 	endmove
 
 Incinerate:
-; Damaging Fire hit that burns up the target's held Berry. Shares the
-; knockoff command, which takes the Berry-only path for this effect.
-; Destroy the Berry before checkfaint can heal with it or end a KO move.
+; Burns the target's Berry before checkfaint lets it eat it. Shares the
+; knockoff command.
 	checkobedience
 	usedmovetext
 	doturn
@@ -3345,9 +3326,8 @@ Incinerate:
 	endmove
 
 DefSpDefDownHit:
-; Damaging hit with one effect-chance roll that lowers both the target's
-; DEFENSE and SPCL.DEF (OCTAZOOKA). Shares the direclaw command, whose core
-; hands this effect to BattleDefSpDefDownHit_Core.
+; One roll lowers both Defense and Special Defense. Shares the direclaw
+; command.
 	checkobedience
 	usedmovetext
 	doturn
@@ -3412,8 +3392,8 @@ LowKick:
 	endmove
 
 HeavySlam:
-; Heavy Slam, Heat Crash: power from the user's weight relative to the
-; target's. Doubled against, and never misses, a minimized target (Gen VI+).
+; Heavy Slam, Heat Crash: power by weight ratio. Doubled and always hits
+; against Minimize.
 	checkobedience
 	usedmovetext
 	doturn

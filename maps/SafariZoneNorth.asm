@@ -10,10 +10,7 @@ SafariZoneNorth_MapScripts:
 	db 1 ; callbacks
 	callback MAPCALLBACK_NEWMAP, .StartGame
 
-; Only reachable through the warp at the top of the SAFARI ZONE, so a game
-; is always running here;
-; StartSafariGame leaves a running game alone (and turns away anyone who
-; somehow got in without paying).
+; Does nothing if a game is already running, which it should be.
 .StartGame:
 	special StartSafariGame
 	return
@@ -33,7 +30,7 @@ SafariZoneNorthTartApple:
 	itemball TART_APPLE
 
 SafariZoneNorthHiddenStarPiece:
-	; Not a STAR_PIECE: that is a Key Item of the Jirachi quest now.
+	; (Star Piece is a Key Item)
 	hiddenitem STARDUST, EVENT_SAFARI_ZONE_NORTH_HIDDEN_STAR_PIECE
 
 SafariZoneNorthHiddenRareCandy:

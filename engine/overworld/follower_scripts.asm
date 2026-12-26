@@ -27,18 +27,6 @@ FollowerReleaseWithPlacementScript::
 	callasm FollowerReloadGfx
 	sjump .finish
 
-FollowerReleaseScript::
-; 7D:45D0 - put the follower back without an animation
-	callasm FollowerRelease
-	iffalse .done
-	callasm FollowerReloadGfx
-	loadmem wFollowerSurfSlot, 0
-	loadmem wFollowerPartyIndex, 0
-	callasm FollowerInitHoverOffset
-	callasm FollowerFacePlayer
-.done
-	end
-
 FollowerRecallScript::
 ; 7D:45F4 - put the follower in its ball immediately
 	callasm FollowerStateToScriptVar
@@ -50,9 +38,8 @@ FollowerRecallScript::
 
 FollowerSceneRecallScript::
 FollowerAnimatedRecallScript::
-; 7D:4607 - spin, turn into the ball and vanish. Scenes, rides and field
-; moves can all start right after a warp. Skip the ball over the player
-; if the follower hasn't stepped out yet.
+; 7D:4607 - spin, turn into the ball and vanish. Skips the ball if it hasn't
+; stepped out yet.
 	callasm FollowerStateToScriptVar
 	ifnotequal 1, .done
 	callasm FollowerVisibleToScriptVar
@@ -69,8 +56,7 @@ FollowerAnimatedRecallScript::
 	end
 
 FollowerRegroupScript::
-; the follower got separated from the player (a cutscene made it step out of
-; someone's way): back into its ball, then out again beside the player
+; it got separated: into its ball, then out beside the player
 	scall FollowerAnimatedRecallScript
 	scall FollowerReleaseWithPlacementScript
 	end
@@ -92,8 +78,8 @@ FollowerSidestepRightScript::
 	end
 
 FollowerMoveUnderPlayerScript::
-; 7D:465A - the follower steps (or hops) onto the player's tile.
-; Set wFollowerPartyIndex to 0 (slow), 1 (normal) or 2 (fast) first.
+; 7D:465A - step or hop onto the player's tile.
+; wFollowerPartyIndex = 0 (slow), 1 (normal) or 2 (fast)
 	callasm FollowerBuildMoveUnderPlayer
 	iffalse .move
 	callasm FollowerHoverSpeciesSpecial
@@ -126,15 +112,14 @@ FollowerReleaseAfterTransitionScript::
 	end
 
 FollowerFieldMoveScript::
-; 03:4AE8 + 7D:4E91 + 7D:4BC1 - when the follower uses a field move, it jumps
-; into the player, pops out toward the target and returns beside the player
+; 03:4AE8 + 7D:4E91 + 7D:4BC1 - field moves: jump into the player, out at the
+; target, then back
 	callasm FollowerIsFieldMoveUser
 	iffalse .done
 	loadmem wFollowerPartyIndex, 2 ; fast: transitions shouldn't keep the player waiting
 	scall FollowerMoveUnderPlayerScript
 	waitsfx
-	; The player may have used the move immediately after a warp, before
-	; the follower had a chance to step out from under them.
+	; It may still be under the player after a warp.
 	applymovement FOLLOWER, FollowerMovement_Show
 	readvar VAR_FACING
 	ifequal UP, .up
@@ -178,10 +163,11 @@ FollowerSurfScript::
 ; 03:4FB8 - recall the follower, or let it carry the player if it is surfing
 	callasm FollowerSetSurfUser
 	callasm FollowerIsFieldMoveUser
-	iftrue .follower_surfs
+	iftrue FollowerCarryPlayerScript
 	farscall FollowerAnimatedRecallScript
 	end
-.follower_surfs
+
+FollowerCarryPlayerScript:
 	loadmem wFollowerPartyIndex, 2 ; fast: transitions shouldn't keep the player waiting
 	scall FollowerMoveUnderPlayerScript
 	scall FollowerJointTransitionScript
@@ -202,36 +188,24 @@ FollowerGetOffBikeScript::
 FollowerFlyDepartureScript::
 ; 03:514B - the follower that flies carries the player; others are recalled
 	callasm FollowerIsFieldMoveUser
-	iftrue .flier
+	iftrue FollowerCarryPlayerScript
 	farscall FollowerAnimatedRecallScript
-	end
-.flier
-	loadmem wFollowerPartyIndex, 2 ; fast: transitions shouldn't keep the player waiting
-	scall FollowerMoveUnderPlayerScript
-	scall FollowerJointTransitionScript
 	end
 
 FollowerDigDepartureScript::
 ; 03:5376 - Dig, Escape Rope and Teleport
 	callasm FollowerStateToScriptVar
-	ifnotequal 1, .done
-	loadmem wFollowerPartyIndex, 2 ; fast: transitions shouldn't keep the player waiting
-	scall FollowerMoveUnderPlayerScript
-	scall FollowerJointTransitionScript
-.done
+	ifequal 1, FollowerCarryPlayerScript
 	end
 
 FollowerArrivalScript::
-; 03:51D4 / 03:53F6 - release the follower after Fly, Dig, Teleport
-	; it reappears on the player's tile and steps out from there (released
-	; beside the player instead, the reposition step would carry it a second
-	; tile away or back onto the player)
+; 03:51D4 / 03:53F6 - release it after Fly, Dig or Teleport. It steps out from
+; the player's tile.
 	loadmem wFollowerPartyIndex, FOLLOWER_PENDING_SURF_LAND
 	scall FollowerReleaseAfterTransitionScript
 	callasm FollowerStateToScriptVar
 	ifnotequal 1, .done
-	; landed in a doorway or cave mouth: the player walks out of it next, so
-	; the follower waits hidden under the player, as after entering a door
+	; on a door or cave tile, so stay hidden until the player walks out
 	callasm FollowerArrivalOnWarpTile
 	iftrue .done
 	scall FollowerRepositionScript
@@ -253,7 +227,6 @@ FollowerMovement_Show:
 
 FollowerMovement_SpinFromUp:
 ; 7D:46BE - closed ball, rays, open ball (release)
-; 60fps: CC held each frame for one 30fps update plus the turn (4 frames)
 	turn_head LEFT
 	step_sleep 3
 	turn_head UP
@@ -264,7 +237,6 @@ FollowerMovement_SpinFromUp:
 
 FollowerMovement_SpinFromDown:
 ; 7D:46C5 - open ball, rays closing, closed ball (recall)
-; 60fps: CC held each frame for one 30fps update plus the turn (4 frames)
 	turn_head DOWN
 	step_sleep 3
 	turn_head UP

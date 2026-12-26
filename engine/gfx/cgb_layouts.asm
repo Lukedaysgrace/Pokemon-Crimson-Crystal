@@ -114,9 +114,7 @@ InitPartyMenuBGPal0:
 	ret
 
 ReloadBattleAnimColors::
-; Reload every default battle palette. Used to undo the custom palettes set
-; by anim_setobjpal/anim_setbgpal (ported from polishedcrystal) once a move
-; animation finishes.
+; Reload every default battle palette after a move animation.
 	call LoadAllDefaultBattlePalettes
 	call ApplyPals
 	ld a, $1
@@ -141,14 +139,9 @@ DBGreenRedHPPal:
 	RGB 00, 23, 00
 
 LoadDefaultBattlePalette::
-; c = palette slot: 0-7 = wBGPals1 slot, 8-15 = wOBPals1 slot (wOBPals1
-; directly follows wBGPals1).
-; Loads just that slot's default battle colors into the base palette buffer.
-; Shared by the battle screen setup, the end-of-animation reload, and
-; anim_setbgpal/anim_setobjpal with PAL_BTLCUSTOM_DEFAULT, which (like
-; polishedcrystal) restores only the slot it names so other custom palettes
-; set earlier in the same animation script survive.
-; Expects the main WRAM bank (it reads the battlers' species and DVs).
+; c = palette slot: 0-7 = wBGPals1, 8-15 = wOBPals1. Loads its default battle
+; colors.
+; Expects the main WRAM bank.
 	ld hl, wBGPals1
 	ld a, c
 	push bc
@@ -293,8 +286,7 @@ _CGB_PokegearPals:
 	ld bc, 6 palettes
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
-	; Keep the player's map palette separate from the Fly Pokemon and cursor.
-	; Reload it even when entering from the party menu's Pokemon palettes.
+	; Reload the player's map palette, as the party menu replaces it.
 	ld a, [wTimeOfDayPal]
 	maskbits NUM_DAYTIMES
 	ld hl, MapObjectPals
@@ -337,9 +329,7 @@ _CGB_StatsScreenHPPals:
 	call LoadPalette_White_Col1_Col2_Black ; exp palette
 	call WipeAttrMap
 
-	; The Polished-style summary screen colors everything else per page
-	; (see engine/gfx/summary_screen_pals.asm). Only the pokepic area
-	; keeps the mon palette here, so the egg screen also works.
+	; Only the pic area uses the mon palette here. Pages set the rest.
 	hlcoord 0, 0, wAttrMap
 	lb bc, 7, 7
 	ld a, $1 ; mon palette
@@ -516,8 +506,7 @@ _CGB_GSIntro:
 	ld bc, 2 palettes
 	ld a, BANK(wOBPals1)
 	call FarCopyWRAM
-	call WipeAttrMap
-	ret
+	jp WipeAttrMap
 
 .ShellderLaprasBGPalette:
 	RGB 19, 31, 19
@@ -546,8 +535,7 @@ _CGB_GSIntro:
 	ld a, PREDEFPAL_GS_INTRO_JIGGLYPUFF_PIKACHU_OB
 	call GetPredefPal
 	call LoadHLPaletteIntoDE
-	call WipeAttrMap
-	ret
+	jp WipeAttrMap
 
 .StartersCharizardScene:
 	ld hl, PalPacket_Pack + 1
@@ -556,8 +544,7 @@ _CGB_GSIntro:
 	ld a, PREDEFPAL_GS_INTRO_STARTERS_TRANSITION
 	call GetPredefPal
 	call LoadHLPaletteIntoDE
-	call WipeAttrMap
-	ret
+	jp WipeAttrMap
 
 _CGB_BetaPoker:
 	ld hl, BetaPokerPals
@@ -567,8 +554,7 @@ _CGB_BetaPoker:
 	call FarCopyWRAM
 	call ApplyPals
 	call WipeAttrMap
-	call ApplyAttrMap
-	ret
+	jp ApplyAttrMap
 
 _CGB_Diploma:
 	ld hl, DiplomaPalettes
@@ -581,8 +567,7 @@ _CGB_Diploma:
 	call CopyFourPalettes
 	call InitPartyMenuOBPals ; for mon icon colors on the naming screen
 	call WipeAttrMap
-	call ApplyAttrMap
-	ret
+	jp ApplyAttrMap
 
 _CGB_MapPals:
 	call LoadMapPals
@@ -597,8 +582,7 @@ _CGB_PartyMenu:
 	call InitPartyMenuBGPal7
 	call InitPartyMenuOBPals
 	call LoadPartyMenuMonPals ; also loads the caught ball BG pals
-	call ApplyAttrMap
-	ret
+	jp ApplyAttrMap
 
 _CGB_Evolution:
 	ld de, wBGPals1
@@ -656,8 +640,7 @@ _CGB0d:
 	ld hl, PalPacket_Diploma + 1
 	call CopyFourPalettes
 	call WipeAttrMap
-	call ApplyAttrMap
-	ret
+	jp ApplyAttrMap
 
 _CGB_UnownPuzzle:
 	ld hl, PalPacket_UnownPuzzle + 1
@@ -678,8 +661,7 @@ _CGB_UnownPuzzle:
 	pop af
 	ldh [rSVBK], a
 	call WipeAttrMap
-	call ApplyAttrMap
-	ret
+	jp ApplyAttrMap
 
 _CGB_TrainerCard:
 	ld de, wBGPals1
@@ -719,7 +701,7 @@ _CGB_TrainerCard:
 	ld a, PRYCE
 	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
-	; each badge has its own OBJ palette (Polished Crystal style)
+	; each badge has its own OBJ palette
 	ld hl, JohtoBadgePalettes
 	ld c, 8
 .badge_pal_loop
@@ -757,9 +739,7 @@ _CGB_TrainerCard:
 	; top-right corner still uses the border's palette
 	hlcoord 18, 1, wAttrMap
 	ld [hl], $1
-	; leader faces get 3x3 boxes covering the whole mugshot,
-	; like Polished Crystal (the top face row was showing the
-	; border palette as a wrong-colored line over the hair)
+	; leader faces get 3x3 boxes covering the whole mugshot
 	hlcoord 3, 10, wAttrMap
 	lb bc, 3, 3
 	ld a, $1 ; falkner
@@ -813,7 +793,7 @@ _CGB_TrainerCard:
 	ret
 
 _CGB_TrainerCardKanto:
-; Kanto badges page (Polished Crystal style)
+; Kanto badges page
 	ld de, wBGPals1
 	ld a, [wPlayerGender]
 	cp PLAYERGENDER_MINT
@@ -851,7 +831,7 @@ _CGB_TrainerCardKanto:
 	ld a, BLUE ; also BLAINE
 	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
-	; each badge has its own OBJ palette (Polished Crystal style)
+	; each badge has its own OBJ palette
 	ld hl, KantoBadgePalettes
 	ld c, 8
 .badge_pal_loop
@@ -1049,9 +1029,7 @@ INCLUDE "gfx/pack/pack_f.pal"
 
 _CGB_Pokepic:
 	call _CGB_MapPals
-	; Show the mon in its own colors (or its shiny colors, for a starter
-	; that pre-rolled shiny) by borrowing the two middle colors of the
-	; text palette, which the font and textbox frames never use.
+	; Show the mon in its own colors, using the text palette's two unused ones.
 	ld a, [wCurPartySpecies]
 	call _GetMonPalettePointer
 	push hl
@@ -1099,8 +1077,7 @@ endr
 	ld c, a
 	ld a, PAL_BG_TEXT
 	call FillBoxCGB
-	call ApplyAttrMap
-	ret
+	jp ApplyAttrMap
 
 _CGB_MagnetTrain:
 	ld hl, PalPacket_MagnetTrain + 1
@@ -1156,8 +1133,7 @@ _CGB1e:
 	call GetMonPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 	call WipeAttrMap
-	call ApplyAttrMap
-	ret
+	jp ApplyAttrMap
 
 _CGB_TradeTube:
 	ld hl, PalPacket_TradeTube + 1
@@ -1171,8 +1147,7 @@ _CGB_TradeTube:
 	ld a, PREDEFPAL_TRADE_TUBE
 	call GetPredefPal
 	call LoadHLPaletteIntoDE
-	call WipeAttrMap
-	ret
+	jp WipeAttrMap
 
 _CGB_TrainerOrMonFrontpicPals:
 	ld de, wBGPals1
@@ -1213,8 +1188,7 @@ _CGB_MysteryGift:
 	lb bc, 12, 1
 	ld a, $1
 	call FillBoxCGB
-	call ApplyAttrMap
-	ret
+	jp ApplyAttrMap
 
 .Palettes:
 INCLUDE "gfx/mystery_gift/mystery_gift.pal"

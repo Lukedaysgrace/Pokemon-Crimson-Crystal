@@ -132,8 +132,7 @@ Function_LoadRandomBattleTowerMon:
 	pop af
 
 .copy_mon
-	; The pools live in independent ROM banks. Copy the chosen source record
-	; into unused Battle Tower WRAM so the existing conversion code can parse it.
+	; The pools are in other banks, so copy the chosen record to WRAM.
 	ld de, w3_d002
 	ld bc, NICKNAMED_MON_STRUCT_LENGTH + 5
 	call FarCopyBytes
@@ -145,9 +144,7 @@ Function_LoadRandomBattleTowerMon:
 	ld c, a
 	ld a, [hli]
 	ld b, a
-	; The fixed Mew skips the duplicate checks below: a retry would just
-	; pick Mew again, so a match (e.g. the previous-trainer record after a
-	; reset mid-streak) would loop forever.
+	; Mew is fixed, so retrying on a duplicate would never end.
 	call .IsMewSlot
 	jr z, .mew_slot
 	push hl
@@ -281,8 +278,8 @@ Function_LoadRandomBattleTowerMon:
 	jp CloseSRAM
 
 .IsMewSlot:
-; z if this is the L100 room's seventh trainer's first mon (always Mew).
-; Uses a only. e = low byte of the wBT_OTMon* slot being filled.
+; z if this is Mew, the first mon of the L100 room's seventh trainer.
+; Only uses a. e = low byte of the wBT_OTMon* slot.
 	ld a, [wBTChoiceOfLvlGroup]
 	cp 10
 	ret nz

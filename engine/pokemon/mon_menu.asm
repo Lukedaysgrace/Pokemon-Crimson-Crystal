@@ -245,10 +245,10 @@ GiveTakePartyMonItem:
 	ret
 
 .GiveItem:
-	farcall DepositSellInitPackBuffers
+	call DepositSellInitPackBuffers
 
 .loop
-	farcall DepositSellPack
+	call DepositSellPack
 
 	ld a, [wPackUsedItem]
 	and a
@@ -451,7 +451,7 @@ StartMenuYesNo:
 
 ComposeMailMessage:
 	ld de, wTempMailMessage
-	farcall _ComposeMailMessage
+	call _ComposeMailMessage
 	ld hl, wPlayerName
 	ld de, wTempMailAuthor
 	ld bc, NAME_LENGTH - 1
@@ -544,7 +544,6 @@ MonMailAction:
 .BagIsFull:
 	ld hl, .bagfulltext
 	call MenuTextboxBackup
-	jr .done
 
 .done
 	ld a, $3
@@ -941,7 +940,6 @@ MoveScreenLoop:
 	and a
 	jp z, .exit
 
-	ld a, [wMoveSwapBuffer]
 	ld [wMenuCursorY], a
 	xor a
 	ld [wMoveSwapBuffer], a
@@ -1036,9 +1034,7 @@ MoveScreenLoop:
 	ld bc, MON_PP - MON_MOVES
 	add hl, bc
 	call .copy_move
-	; In battle, mirror the swap into the active battle struct - but only
-	; when the reordered mon IS the active one. The vanilla code tested a
-	; stale flag and stepped wBattleMon by a fixed $20 stride (audit #31).
+	; In battle, swap the active mon's moves too, but only if it is this one.
 	ld a, [wBattleMode]
 	and a
 	jr z, .swap_moves
@@ -1200,16 +1196,13 @@ PrepareToPlaceMoveData:
 	jp ClearBox
 
 PlaceMoveData:
-; Polished-style move panel: category icon + type pill instead of the
-; old "TYPE/" text box.
+; Move panel with the category and type icons.
 	xor a
 	ldh [hBGMapMode], a
 	ld a, [wCurSpecies] ; move id
 	ld de, wStringBuffer2
 	call GetMoveData
-	; Hidden Power displays this mon's own type, its fixed power, and the
-	; category its (unboosted) stats would give it right now
-	; (wTempMon holds the current mon on this screen)
+	; Show Hidden Power's real type, power and category for this mon.
 	ld a, [wStringBuffer2 + MOVE_EFFECT]
 	cp EFFECT_HIDDEN_POWER
 	jr nz, .not_hidden_power
@@ -1286,9 +1279,8 @@ PlaceMoveData:
 	ret
 
 MoveScreen_SetIconAttrs:
-; Point the six icon cells at (1, 12)-(6, 12) at palette a: update the
-; attr map and write the VRAM attributes directly (LCD-safe), since the
-; move screen never pushes the full attr map after setup.
+; a = palette for the icon cells at (1, 12)-(6, 12). Writes VRAM directly, as
+; this screen never pushes attributes.
 	push af
 	hlcoord 1, 12, wAttrMap
 	ld b, 6
@@ -1326,8 +1318,7 @@ String_MoveNoPower:
 
 Function132d3:
 	call Function132da
-	call Function132fe
-	ret
+	jp Function132fe
 
 Function132da:
 	ld a, [wCurPartyMon]

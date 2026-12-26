@@ -1,6 +1,5 @@
-; Double battles: battler slots, the working pair, and the doubles turn loop.
-; Design: docs/double-battles.md. Everything here is reached only when
-; wDoubleBattle is nonzero; singles never execute any of it.
+; Double battles: battler slots, the working pair and the turn loop.
+; See docs/double-battles.md. Only used when wDoubleBattle is nonzero.
 
 SECTION "Double Battle Engine", ROMX
 
@@ -10,8 +9,7 @@ INCLUDE "data/battle/double_battler_vars.asm"
 ; Battle start: is this a double battle?
 
 DB_BattleStartFlags::
-; Called from ClearBattleRAM, right after the battle state was zeroed.
-; Consumes the one-shot request (script command / trainer table / tester).
+; Called from ClearBattleRAM. Uses up the one-shot doubles request.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wDBNextBattleDouble)
@@ -28,8 +26,8 @@ DB_BattleStartFlags::
 	call DB_IsTableDoubleTrainer
 	jr nc, .singles
 .requested
-	; trainer battles only (wild Pokemon always come one at a time); never
-	; in link, Battle Tower, Safari, Contest, tutorial or debug battles
+	; trainer battles only, and never in link, Tower, Safari, Contest, tutorial or
+	; debug battles
 	ld a, [wOtherTrainerClass]
 	and a
 	jr z, .singles
@@ -55,7 +53,7 @@ DB_BattleStartFlags::
 	xor a
 	ld [wDoubleBattle], a
 	; one-shot extras only apply to a double battle
-	jp DB_ClearPendingExtras
+	; fallthrough
 
 DB_ClearPendingExtras::
 	ldh a, [rSVBK]
@@ -173,9 +171,8 @@ DB_PeekBank5:
 ; Tag battles: two trainers, one team each
 
 DB_LoadTagPartner::
-; Farcalled from InitEnemyTrainer after the first trainer's party was read.
-; Appends the partner's team: the first trainer keeps up to three Pokemon
-; (OT slots 0..split-1, sent to the left), the partner fills the rest.
+; Tag battles: append the partner's team. The first trainer keeps up to three
+; mons (OT slots 0 to split-1, on the left).
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -391,9 +388,9 @@ DB_LoadTagPartner::
 	jp DB_CopyFromBank5
 
 DB_TagReward:
-; Prize money: the first trainer's (saved) + the partner's own (its class's
-; base reward x the level of its last Pokemon, [wCurPartyLevel] after its
-; party was read). [wOtherTrainerClass] = the partner's class.
+; Prize money: the first trainer's plus the partner's.
+; wOtherTrainerClass = the partner's class, wCurPartyLevel = its last mon's
+; level.
 	ld a, [wOtherTrainerClass]
 	dec a
 	ld hl, TrainerClassAttributes + TRNATTR_BASEMONEY
@@ -426,9 +423,7 @@ DB_TagReward:
 	ret
 
 DB_TagWinTexts::
-; Farcalled from WinTrainerBattle after the first trainer's texts: the tag
-; partner is defeated too, and says its own line if the script gave one
-; (tagwintext).
+; The tag partner's defeat text, if the script gave one (tagwintext).
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -479,10 +474,9 @@ DB_IsTag::
 	ret
 
 DB_TagAIOwner::
-; a = enemy position about to run trainer AI (move, target, switch, item or
-; replacement choice). In a tag battle the right-hand position decides as the
-; partner: its class, ID and names, and its own items and AI flags. Always
-; pair with DB_TagAIOwnerEnd.
+; a = enemy position about to use trainer AI. The right side of a tag battle
+; uses the partner's class, names, items and AI flags.
+; Always pair with DB_TagAIOwnerEnd.
 	cp DB_ENEMY_RIGHT
 	ret nz
 	call DB_IsTag
@@ -528,8 +522,8 @@ DB_TagSwapAIState:
 	ret
 
 DB_AIOwnTeam::
-; d = OT party count -> e = first slot, d = number of slots of the team that
-; the battler at [wDBAIPos] belongs to (a tag battle splits the party).
+; d = OT party count. Returns e = first slot, d = slot count of the team that
+; [wDBAIPos] belongs to.
 	ld e, 0
 	ld hl, wDBTagSplit
 	call DB_PeekBank5
@@ -549,8 +543,8 @@ DB_AIOwnTeam::
 	ret
 
 DB_TagUseNames::
-; a = 1: the partner speaks next (<ENEMY> prints its class and name);
-; a = 0: back to the first trainer. Always pair 1 with 0.
+; a = 1: <ENEMY> prints the partner's name; a = 0: the first trainer's.
+; Always reset to 0 afterwards.
 	ld [wDBTagUsingB], a
 	and a
 	jr nz, DB_TagNamesB
@@ -686,8 +680,8 @@ DB_GetBlock::
 	ret
 
 DB_ReadBlockByte::
-; a = position, c = DBB_* offset -> a = that byte of the block.
-; Reads the block, so callers holding a loaded battler must DB_StoreLoaded first.
+; a = position, c = DBB_* offset. Returns that byte of the block.
+; Call DB_StoreLoaded first if the battler may be loaded.
 	push hl
 	push bc
 	call DB_GetBlock
@@ -780,6 +774,24 @@ DB_IsActive::
 	and a
 	ret
 
+DB_HoldsPartySlot::
+; z if position a is active and holds party index b. Preserves bc and de.
+; Call DB_StoreLoaded first.
+	push bc
+	ld c, a
+	call DB_IsActive
+	jr z, .no
+	ld a, c
+	ld c, DBB_PARTY_INDEX
+	call DB_ReadBlockByte
+	pop bc
+	cp b
+	ret
+.no
+	pop bc
+	or 1
+	ret
+
 DB_UserPosition::
 ; Position in the user's working area, even if the pair is mirrored.
 	ldh a, [hBattleTurn]
@@ -799,8 +811,7 @@ DB_TargetPosition::
 	ret
 
 DB_EffectiveAbilityAt::
-; a = position -> a = live ability after field suppression. Preserves bc/de.
-; Read the working copy when present, including during a hit on an ally.
+; a = position. Returns its effective ability in a. Preserves bc and de.
 	cp NUM_DB_POSITIONS
 	jr nc, .none
 	call DB_LiveAbilityAt
@@ -835,8 +846,8 @@ DB_EffectiveAbilityAt::
 	ret
 
 DB_OtherFoeDefenses::
-; Download: the target's partner's Defense in bc and Special Defense in de
-; (with stat stages, as the loaded foe's), or 0 and 0 if nobody is there.
+; Download: bc, de = Defense and Special Defense of the target's partner, or
+; 0.
 	call DB_TargetPosition
 	xor 2
 	ld h, a
@@ -877,12 +888,9 @@ DB_CopyBannerNick::
 	ld bc, MON_NAME_LENGTH
 	jp DB_CopyFromBank5
 
-; ---------------------------------------------------------------------------
-; Transfer one battler between its block and a working area.
-;
-; a = position, [wDBTmpArea] = 0 player area / 1 enemy area,
-; [wDBTmpDir] = 0 block -> area (load) / 1 area -> block (store)
-; Preserves the caller's WRAM bank.
+; Copy one battler between its block and a working area.
+; a = position; [wDBTmpArea] = 0 player, 1 enemy;
+; [wDBTmpDir] = 0 load, 1 store. Preserves the WRAM bank.
 
 DB_Transfer:
 	ld b, a
@@ -1061,11 +1069,12 @@ DB_StoreFromArea:
 ; Side state exchange for mirrored pairs.
 
 DB_SideCopy:
-; [wDBTmpDir]: 0 = stash area c's side state, 1 = restore area c from the stash,
-; 2 = copy the other area's side state into area c, 3 = snapshot area c's
-; side state (as just copied), 4 = apply area c's changes since that snapshot
-; to the other area (the same side's real state; bitwise, so changes the other
-; area made meanwhile are kept).
+; c = area. [wDBTmpDir]:
+; 0 stash its side state
+; 1 restore it from the stash
+; 2 copy the other area's side state to it
+; 3 snapshot it
+; 4 apply its changes since the snapshot to the other area
 	ldh a, [rSVBK]
 	push af
 	ld hl, wDBSideStash
@@ -1263,10 +1272,9 @@ DB_SideCopy:
 ; The working pair
 
 DB_AreaHoldsPlayerMon::
-; a = working area (0 player, 1 enemy) -> a = 1 and nz if the battler there
-; belongs to the player, else a = 0 and z. Double battles mirror an ally
-; target into the other area (wDBMirror); singles never do.
-; Preserves bc, de and hl. (Farcall it with farcall_a.)
+; a = area (0 player, 1 enemy). Returns a = 1 and nz if the battler there is
+; the player's. wDBMirror marks allies loaded in the other area. Preserves bc,
+; de and hl.
 	push bc
 	ld c, a
 	ld a, [wDBMirror]
@@ -1276,16 +1284,13 @@ DB_AreaHoldsPlayerMon::
 .got_bit
 	and 1
 	xor c
-	xor 1 ; player mon = (area is the player's) xor (area mirrored)
+	xor 1 ; player's area xor mirrored
 	pop bc
 	ret
 
 DB_PartySyncArea:
-; c = area: write the battler loaded in that area back into its party struct,
-; unless the area is mirrored (it then holds the other side's mon) or the
-; position is unoccupied. An empty position loads as a 0 HP placeholder whose
-; party index is meaningless (0 = the first party member), and a fainted one
-; committed its party record when it fainted (DB_HandleFaint).
+; c = area. Write its battler back to its party struct, unless it is mirrored,
+; empty or fainted (DB_HandleFaint already did).
 	ld a, c
 	and a
 	jr nz, .enemy
@@ -1332,8 +1337,7 @@ DB_UnloadArea:
 	call DB_StoreFromArea
 	pop bc
 	ld a, DB_NO_POSITION
-	call DB_SetLoaded
-	ret
+	; fallthrough
 
 DB_SetLoaded:
 ; c = area, a = position
@@ -1386,8 +1390,8 @@ DB_Unmirror::
 	ret
 
 DB_StoreLoaded::
-; Write both loaded battlers back to their blocks (and parties) without
-; unloading them. Doubles UI reads blocks, so call this before drawing.
+; Write both loaded battlers back without unloading them. Call before drawing,
+; as the UI reads the blocks.
 	ld c, 0
 	call DB_PartySyncArea
 	ld a, [wDBLoadedPlayer]
@@ -1437,9 +1441,8 @@ DB_EnsureInArea:
 	jp DB_SetLoaded
 
 DB_LoadPair::
-; b = user position, c = target position ($ff = none). Loads both into the
-; working areas and sets hBattleTurn so the user is the turn holder.
-; A target on the user's own side is loaded mirrored (docs section 2.5).
+; b = user, c = target ($ff = none). Loads both and sets hBattleTurn. An ally
+; target is loaded mirrored.
 	ld a, b
 	ld [wDBTmpUser], a
 	ld a, c

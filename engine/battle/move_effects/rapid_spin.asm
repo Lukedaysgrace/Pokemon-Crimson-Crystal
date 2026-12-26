@@ -1,8 +1,7 @@
 BattleCommand_ClearHazards:
 ; clearhazards
 
-	; Sheer Force removes Mortal Spin's and Rapid Spin's clearing along
-	; with their secondary effects (Showdown onAfterHit: !hasSheerForce).
+	; Sheer Force removes the clearing too.
 	farcall UserSheerForceSuppresses_Core
 	ret c
 
@@ -23,8 +22,7 @@ BattleCommand_ClearHazards:
 	ld hl, wEnemyScreens
 	ld de, wEnemyWrapCount
 .got_screens_wrap
-	; Each hazard is checked independently (toxic spikes used to be
-	; cleared only when regular spikes were also present).
+	; Check each hazard separately.
 	ld a, [hl]
 	and SCREENS_TOXIC_SPIKES_MASK
 	jr z, .no_toxic_spikes

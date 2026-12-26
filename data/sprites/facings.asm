@@ -248,11 +248,9 @@ FacingBigDollAsymmetric: ; big doll other than snorlax or lapras
 	db 24, 24, X_FLIP, $04
 	db 24, 16, 0, $0b
 
-; Sleeping SNORLAX (gfx/overworld/snorlax.png, 12 tiles):
-;   $00-$01 head strip, $02-$03 / $04-$05 / $06-$07 belly strips (breathing),
-;   $08-$09 feet strip, $0a-$0b rising Zzz.
-; The left half is mirrored with four-pixel overlap to build a compact body at
-; the bottom of the object's 32x32 box, leaving room above it for the Zzz.
+; Sleeping Snorlax: $00-$01 head, $02-$07 belly (breathing), $08-$09 feet,
+; $0a-$0b Zzz.
+; The left half is mirrored with an overlap of four pixels.
 
 FacingSnorlaxSleep0:
 FacingSnorlaxStill: ; belly out, no Zzz
@@ -353,8 +351,7 @@ FacingSplash2:
 	db  9, -1, ABSOLUTE_TILE_ID, $ff
 	db  9,  9, ABSOLUTE_TILE_ID | X_FLIP, $ff
 
-; A single 8x8 tile centred on the top half of a fruit tree, so a row of
-; trees with apricorns still fits the 10 sprites per scanline limit.
+; A single tile, so a row of trees stays within 10 sprites per line.
 FacingApricorn:
 	db 1 ; #
 	db  0,  4, 0, $00

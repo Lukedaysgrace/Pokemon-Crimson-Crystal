@@ -1,11 +1,7 @@
-; New move effect cores, ported/adapted from polishedcrystal.
-; Lives in the Battle Effect Overflow bank; called via callfar stubs
-; from the Effect Commands bank (same conventions as BattleParalyze_Core).
+; Effects of new moves, called from the Effect Commands bank.
 
 WeatherBallUpdateMoveStruct::
-; Resolve Weather Ball from the weather that exists when the move actually
-; begins. Reading the raw weather byte deliberately treats Cloud Nine's
-; suppression bit as clear weather while leaving the underlying weather live.
+; Use the weather at the moment the move starts. Cloud Nine counts as none.
 	push bc
 	push de
 	push hl
@@ -39,11 +35,8 @@ WeatherBallUpdateMoveStruct::
 	ret
 
 WeatherBallRestoreAnimParam::
-; BattleCommand_MoveAnimNoSub clears wBattleAnimParam (under its wKickCounter
-; alias) immediately before the move animation plays, which wiped the value
-; UpdateMoveData had stored and forced Weather Ball down its plain NORMAL
-; impact branch. Recompute the parameter here so the weather-specific impact
-; plays; every other move still ends up with the counter cleared as before.
+; BattleCommand_MoveAnimNoSub clears this byte (as wKickCounter), so set it
+; again for Weather Ball.
 	push bc
 	push de
 	push hl
@@ -73,8 +66,7 @@ WeatherBallIsCurrentMove:
 	ret
 
 WeatherBallGetWeather:
-; Return the weather Weather Ball should use in a (WEATHER_* value, 0 when no
-; weather applies) and the type it becomes in c. z is set when there is none.
+; Return the weather in a (z if none) and Weather Ball's type in c.
 	farcall GetUserMoveWeather_b
 	ld a, b
 	cp WEATHER_RAIN
@@ -109,8 +101,7 @@ WeatherBallPatchEnemyMoveStruct::
 	ret
 
 AIPredictVariableMoveCategory_Core:
-; Hidden Power: type, power and category all come from the user; the same
-; owner-aware patch execution applies (idempotent if already resolved).
+; Hidden Power's type, power and category.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_HIDDEN_POWER
@@ -118,9 +109,8 @@ AIPredictVariableMoveCategory_Core:
 	farcall HiddenPowerUpdateMoveStruct
 	ret
 .not_hidden_power
-; Shell Side Arm chooses its category before damage stats are loaded. Reuse the
-; live selector, but preserve the AI's six move-score bytes that it uses as
-; scratch space.
+; Shell Side Arm picks its category now. Save the AI's move scores, which it
+; uses as scratch.
 	cp EFFECT_SHELL_SIDE_ARM
 	ret nz
 	ld hl, wBuffer1
@@ -139,8 +129,7 @@ endr
 	ret
 
 AIPredictVariableMovePower_Core:
-; Called after either AttackDamage has loaded b/c/d/e. These live power helpers
-; deliberately preserve b, c and e, so the normal damage formula can follow.
+; Called once b, c, d and e are loaded. Only changes the power (d).
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_RETURN
@@ -168,11 +157,8 @@ AIPredictVariableMovePower_Core:
 	ret
 
 AIPredictVariableMoveDamage_Core:
-; Apply deterministic post-formula modifiers used by move scripts. Keep this
-; allowlist explicit: random and multi-hit effects need expected-value logic,
-; not execution of their stateful live commands during AI scoring. Avalanche
-; is also omitted because move selection happens before this turn's order and
-; hit state exist; its live helper would read stale previous-turn state.
+; Damage modifiers the AI can predict. Random and multi-hit moves are left
+; out, and so is Avalanche, as the turn order isn't known yet.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_ACROBATICS
@@ -208,12 +194,12 @@ AIPredictVariableMoveDamage_Core:
 	jp BattleDoubleUndergroundDamage_Core
 
 BattleConditionalBoost_Core:
-; Damage modifiers keyed by move effect:
-;  Acrobatics: x2 if the user holds no item
-;  Facade:     x2 if the user is burned, poisoned or paralyzed
-;  Hex:        x2 if the target has a status condition
-;  Avalanche:  x2 if the target moved first and hit the user this turn
-;  Knock Off:  x1.5 if the target holds a removable item
+; Damage modifiers by move effect:
+; Acrobatics: x2 if the user holds no item
+; Facade:     x2 if the user is burned, poisoned or paralyzed
+; Hex:        x2 if the target has a status condition
+; Avalanche:  x2 if the target moved first and hit the user this turn
+; Knock Off:  x1.5 if the target holds a removable item
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_ACROBATICS
@@ -238,8 +224,7 @@ BattleConditionalBoost_Core:
 	ld d, a
 	farcall ItemIsMail
 	jr c, .no_knock_off_item
-	; Sticky Hold prevents the later removal, but still allows the modern
-	; power boost. Only the item's own removal restriction suppresses it.
+	; Sticky Hold prevents the removal, but not the power boost.
 	ld a, 1
 	jr .got_knock_off_item
 .no_knock_off_item
@@ -320,10 +305,8 @@ AvalancheShouldDouble_Core::
 	; Opponent must have gone first this turn...
 	callfar CheckOpponentWentFirst
 	ret z
-	; ...and actually dealt direct HP damage to the user this round.
-	; LastCounterMove also records status moves and misses. Read only the
-	; hit category: LoadCounterHit_Core would overwrite the damage we are
-	; about to double with the incoming hit's damage.
+	; Must have dealt direct damage this turn. Only read the category, as
+	; LoadCounterHit_Core would overwrite the damage.
 	ld hl, wPlayerCounterHitCategory
 	ldh a, [hBattleTurn]
 	and a
@@ -337,8 +320,7 @@ AvalancheShouldDouble_Core::
 
 BattleGyroBall_Core:
 ; Set move power (d) = floor(25 * target speed / user speed) + 1,
-; capped at 150.
-; Must preserve b, c (attack/defense) and e (level).
+; capped at 150. Preserves b, c and e.
 	push bc
 	push de
 	callfar GetBattleEffectiveSpeeds ; hl = player, de = enemy
@@ -360,8 +342,7 @@ BattleGyroBall_Core:
 	ld a, 1
 	jr z, .got_power
 
-	; Exact 24/16-bit division, bounded by the 150-power cap. Scaling
-	; speeds down to bytes would lose precision at close ratio boundaries.
+	; Exact division, as 8-bit speeds would lose precision.
 	xor a
 	ldh [hMultiplicand + 0], a
 	ld a, d
@@ -460,9 +441,7 @@ BattleKnockOff_Core:
 .take_item
 	ld a, [hl]
 	; Can't knock off mail
-	; Keep the item id on the stack across ItemIsMail and the party-struct
-	; lookup. wNamedObjectIndexBuffer is shared scratch and either call may
-	; overwrite it before GetItemName consumes it.
+	; Keep the item on the stack, as wNamedObjectIndexBuffer is shared.
 	push af
 	push hl
 	push de
@@ -473,10 +452,8 @@ BattleKnockOff_Core:
 	jr c, .mail
 	xor a
 	ld [hl], a
-	; Remove it from the target's party struct too. A player mon's item is
-	; only knocked off for this battle (Incinerate really destroys its
-	; Berry): remember it for ExitBattle. (Double battles: an ally target is
-	; a player mon in the enemy area.)
+	; Remove it from the party struct too. The player gets knocked-off items back
+	; after the battle, but not incinerated Berries.
 	ldh a, [hBattleTurn]
 	xor 1 ; the target's area
 	push af
@@ -522,8 +499,7 @@ BattleKnockOff_Core:
 	ret
 
 RecordKnockedOffItem:
-; a = the target's working area, which holds a player mon. Store its party
-; item in its wPlayerKnockedOffItems slot before the caller clears it.
+; a = area with a player mon. Remembers its item before it is cleared.
 	ld c, a
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
@@ -563,9 +539,8 @@ RecordKnockedOffItem:
 	ret
 
 RestoreKnockedOffItems_Core::
-; Farcalled from ExitBattle on every outcome. Each party member gets back
-; the item an opponent knocked off, unless it has since come to hold
-; something else (Thief, Trick, Pickpocket); that newer item is kept.
+; Called from ExitBattle. Gives knocked-off items back to party members who
+; don't hold something else by now.
 	ldh a, [rSVBK]
 	push af
 	ld c, 0
@@ -607,7 +582,7 @@ RestoreKnockedOffItems_Core::
 BattleRoost_Core:
 ; Removes the user's Flying type until end of turn.
 ; Type slot is marked with CURSE_T (???) and restored in HandleRoost.
-	; Do nothing if HP is full (the heal command will fail).
+; Does nothing at full HP.
 	push hl
 	push de
 	push bc
@@ -670,9 +645,7 @@ BattleSkillSwap_Core:
 	ld a, [wAttackMissed]
 	and a
 	jr nz, .failed
-	; Abilities marked NO_SWAP (including no ability, Disguise and
-	; Neutralizing Gas) cannot be exchanged. Since Gen 6, identical abilities
-	; can be exchanged too, and their entry effects activate again.
+	; NO_SWAP abilities can't be exchanged. Identical ones can.
 	ld a, [wPlayerAbility]
 	ld b, a
 	farcall GetAbilityFlags_b
@@ -694,8 +667,7 @@ BattleSkillSwap_Core:
 	ld [wEnemyAbility], a
 	ld hl, SwappedAbilitiesText
 	call StdBattleTextbox
-	; Resolve both entry abilities before updating items. In particular,
-	; the second holder's Trace must finish before either berry is checked.
+	; Run both abilities before checking any Berries.
 	farcall RunEntryAbilitiesInner
 	farcall SwitchTurn
 	farcall RunEntryAbilitiesInner
@@ -716,8 +688,7 @@ BattleTrick_Core:
 	jp nz, .failed
 	callfar CheckSubstituteOpp
 	jp nz, .failed
-	; Sticky Hold prevents the target's item from being swapped away. As with
-	; Thief and Knock Off, Mold Breaker may ignore it.
+	; Sticky Hold blocks the swap, unless Mold Breaker ignores it.
 	farcall GetOppIgnorableAbility_b
 	ld a, b
 	cp STICKY_HOLD
@@ -974,18 +945,16 @@ HandleRoost:
 	ret
 
 ToxicSpikesPoison:
-; Poison a grounded mon switching in if toxic spikes lie on its side.
-; Like SpikesDamage, the victim is the current turn holder.
-	; Heavy-Duty Boots skip every hazard, but the holder is still grounded:
-	; a Poison-type absorbs Toxic Spikes (.toxic_spikes handles the boots).
+; Toxic Spikes for the mon switching in (the turn holder).
+; Heavy-Duty Boots prevent the poison, but a Poison type still absorbs the
+; spikes.
 	callfar GetUserItem
 	ld a, b
 	cp HELD_HEAVY_DUTY_BOOTS
 	jp z, .toxic_spikes
 	; Stealth Rock and Sticky Web share this switch-in hook (same bank).
 	call StealthRockEntryDamage
-	; Stealth Rock may have knocked out the switch-in. Toxic Spikes must not
-	; status a fainted mon or activate/consume its held status-curing item.
+	; Stealth Rock may have knocked it out.
 	farcall UserHasFainted
 	ret z
 	call .toxic_spikes
@@ -1017,10 +986,9 @@ ToxicSpikesPoison:
 	cp FLYING
 	ret z
 
-	; Levitate and an AIR BALLOON keep the holder off the ground.
-	; Check both before Poison-type absorption: an ungrounded Poison-type
-	; must not soak up the spikes either. Keep the effective ability in c
-	; for the poison-prevention checks below.
+	; Levitate and Air Balloon keep it off the ground, so it can't absorb the
+	; spikes either.
+	; c = its ability, used below.
 	push hl
 	push de
 	push bc
@@ -1126,9 +1094,7 @@ ToxicSpikesPoison:
 	call RefreshBattleHuds
 	ld hl, UserWasPoisonedText
 	call StdBattleTextbox
-	; Held status-curing items operate on the turn holder's opponent.
-	; Toxic Spikes poisons the turn holder during entry, so reverse the
-	; perspective around the shared item handler.
+	; The item handler acts on the opponent, so switch turns.
 .held_cure
 	farcall SwitchTurn
 	farcall UseHeldStatusHealingItem
@@ -1142,9 +1108,7 @@ ToxicSpikesPoison:
 	ret
 
 .poison_anim
-; Play the skull-and-crossbones poison animation on the victim. The victim
-; is the current turn holder, so (unlike AbilityStatusAnim) no SwitchTurn is
-; needed - PlayBattleAnim renders it on the mon that just switched in.
+; The victim is the turn holder, so no SwitchTurn is needed.
 	ld de, ANIM_PSN
 	ld a, e
 	ld [wFXAnimID], a
@@ -1155,14 +1119,10 @@ ToxicSpikesPoison:
 	farcall PlayBattleAnim
 	ret
 
-; ==== Modern status/hazard move pack (2026-08) ============================
-; Torment, Taunt, Yawn, Wish, Sticky Web, multi-layer Spikes.
-; All bodies live in this bank (Battle Effect Overflow); Battle Core and
-; Effect Commands only hold farcall stubs.
+; ==== Torment, Taunt, Yawn, Wish, Sticky Web, Spikes layers ====
 
 MagicBounceSkipsPreExecutionBlock_Core::
-; Mean Look's doturn priority check precedes the reflection hook. Let its
-; eligible bouncer reflect before Prankster's Dark immunity is considered.
+; Let Magic Bounce reflect Mean Look before the priority check.
 	ld a, [wDisguiseBusted + 1]
 	bit 6, a
 	jr nz, .no
@@ -1178,8 +1138,7 @@ MagicBounceSkipsPreExecutionBlock_Core::
 	call GetBattleVar
 	ld hl, .effects
 	ld de, 1
-	call IsInArray
-	ret
+	jp IsInArray
 .no
 	and a
 	ret
@@ -1187,8 +1146,8 @@ MagicBounceSkipsPreExecutionBlock_Core::
 	db EFFECT_MEAN_LOOK, -1
 
 MagicBounceSkipActionCommand_Core::
-; Reflected scripts execute effects, without spending PP, checking obedience,
-; or overwriting the bouncer's actual last move and scheduled action.
+; A reflected move doesn't spend PP, check obedience, or change the bouncer's
+; last move and action.
 	ld a, [wDisguiseBusted + 1]
 	bit 6, a
 	jr z, .no
@@ -1206,8 +1165,8 @@ MagicBounceSkipActionCommand_Core::
 	db checkobedience_command, usedmovetext_command, doturn_command, -1
 
 TryMagicBounceCommand_Core::
-; b = next command. Reflect the complete move after the original user's
-; obedience, used-move text and PP commands, before any targeting checks.
+; b = next command. Magic Bounce reflects the move after the PP is spent,
+; before any target checks.
 	push bc
 	ld a, b
 	ld hl, MagicBounceSkipActionCommand_Core.actions
@@ -1215,9 +1174,8 @@ TryMagicBounceCommand_Core::
 	call IsInArray
 	pop bc
 	jp c, .no
-	; Check once, at the command immediately following doturn. Later
-	; switchturn commands can temporarily expose the opponent's selected
-	; move data while resolving self boosts/drops; that is not a new attack.
+	; Only check right after doturn, as switchturn can point to the other mon's
+	; move later on.
 	ld a, [wBattleScriptBufferAddress]
 	ld l, a
 	ld a, [wBattleScriptBufferAddress + 1]
@@ -1247,14 +1205,12 @@ TryMagicBounceCommand_Core::
 	call IsInArray
 	pop bc
 	jp nc, .no
-	; Protect's hit check precedes Magic Bounce. Side hazards, Mean Look,
-	; and Roar/Whirlwind bypass Protect and can still reflect through it.
+	; Protect comes before Magic Bounce, except for moves that bypass it.
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVar
 	bit SUBSTATUS_PROTECT, a
 	jr z, .protect_checked
-	; King's Shield lets status moves reach its holder, including the
-	; holder's Magic Bounce. Match the ordinary hit-check protection gate.
+	; King's Shield doesn't stop status moves.
 	push bc
 	farcall KingsShieldAllowsStatus
 	ld a, b
@@ -1286,9 +1242,7 @@ TryMagicBounceCommand_Core::
 	farcall SwitchTurn
 	ld hl, wDisguiseBusted + 1
 	set 6, [hl]
-	; Load the unmodified move for the bouncer, then run every ordinary effect
-	; command. This includes accuracy, typed/powder/sound immunities,
-	; Substitute, Safeguard, items, stat boosts/drops and secondary effects.
+	; Reload the move for the bouncer and run it from the start.
 	farcall UpdateMoveData
 	xor a
 	ld [wAttackMissed], a
@@ -1366,21 +1320,19 @@ BattleTorment_Core:
 	jp StdBattleTextbox
 
 BattleTaunt_Core:
-; Target can't use status moves for three turns, including its pending
-; action this turn when Taunt lands before it moves.
+; No status moves for three turns, including this one if the target hasn't
+; moved yet.
 	ld a, [wAttackMissed]
 	and a
 	jr nz, .failed
-	; canon Gen 6+: Oblivious blocks Taunt
+	; Oblivious blocks Taunt
 	farcall GetOpponentIgnorableAbility_b
 	ld a, b
 	cp OBLIVIOUS
 	jr z, .failed
 	farcall GetMoveRestrictionDuration
-	; Showdown only adds the extra turn to a target that has been in for a
-	; turn (target.activeTurns): one that entered this turn and has no action
-	; left counts its entry turn as one of the three. Its First Impression
-	; window is still open exactly then.
+	; One turn less if the target entered this turn, which is when its First
+	; Impression window is still open.
 	ld hl, wEnemyFirstImpressionFresh
 	ldh a, [hBattleTurn]
 	and a
@@ -1417,8 +1369,7 @@ GetOppTauntCountAddr:
 	ret
 
 SwitchTurnForOppText:
-; Battle texts address the turn holder as <USER>; flip the turn so a
-; message about the TARGET can use a <USER> string, then flip it back.
+; Flip the turn, so <USER> in the text means the target.
 	ldh a, [hBattleTurn]
 	xor 1
 	ldh [hBattleTurn], a
@@ -1468,8 +1419,7 @@ GetOppYawnCountAddr:
 	ret
 
 BattleWish_Core:
-; Heal this side's active slot at the end of the NEXT turn for half the
-; user's max HP (recorded now - that is the point of the move).
+; At the end of the next turn, heal half of the user's max HP.
 	ld hl, wPlayerWishCount
 	ld de, wPlayerWishHP
 	ld bc, wBattleMonMaxHP
@@ -1564,8 +1514,7 @@ BattleStickyWeb_Core:
 	jp StdBattleTextbox
 
 StickyWebEntry:
-; Switch-in hook (turn holder = the entering mon): grounded mons get their
-; Speed lowered one stage by a web on their side.
+; The web lowers the Speed of a grounded mon switching in (the turn holder).
 	ld hl, wPlayerScreens
 	ldh a, [hBattleTurn]
 	and a
@@ -1590,8 +1539,8 @@ StickyWebEntry:
 	jp WebEntryLowerSpeed
 
 .check_ungrounded
-; Carry if the switch-in is not grounded. Magic Guard is deliberately not
-; checked here: it prevents hazard damage, but a web also changes a stat.
+; Carry if not grounded. Magic Guard only prevents damage, so it doesn't
+; matter here.
 	ld hl, wBattleMonType
 	ldh a, [hBattleTurn]
 	and a
@@ -1622,12 +1571,11 @@ WebEntryLowerSpeed:
 ; a = setter's party slot + 1 (zero means unknown, e.g. a debug fixture).
 	and a
 	jr nz, .known_source
-	dec a ; $ff marks a web with no known setter; never reflect at a bystander
+	dec a ; $ff: setter unknown, so don't reflect
 .known_source
 	farcall_a DB_FaceWebSetter
 	ld [wEntryWebStatDrop], a
-	; Entry effects must neither inherit stale move failures nor leave them
-	; behind when Clear Body, Contrary, the stage floor, etc. stop a drop.
+	; Don't inherit or leave behind a move's miss state.
 	ld a, [wAttackMissed]
 	push af
 	ld a, [wEffectFailed]
@@ -1638,13 +1586,8 @@ WebEntryLowerSpeed:
 	ld [wAttackMissed], a
 	ld [wEffectFailed], a
 	ld [wFailedMessage], a
-	; lower the ENTERING mon's Speed: the stat-drop machinery targets the
-	; turn holder's opponent (like Intimidate), so flip the turn around it
-	; Go through the ability-drop wrapper so the drop is flagged as
-	; ability-driven (no 25% AI-miss roll against the player's switch-in,
-	; no stale move-effect byte for the Mist / self-drop shortcuts) and
-	; the fell message + Defiant/Competitive reaction run
-	; (audit 2026-08-28 #11).
+	; The stat code targets the opponent, so flip the turn. The ability wrapper
+	; skips the AI miss roll and runs the reactions.
 	call SwitchTurnForOppText
 	ld b, SPEED
 	farcall AbilityLowerOppStat
@@ -1734,8 +1677,7 @@ SpiderWebEntry:
 	jp ToxicSpikesPoison.held_cure
 
 SpikesLayerDamage_Core:
-; bc = entry damage for the turn holder from the spikes layers on its
-; side: 1/8 max HP at one layer, 1/6 at two, 1/4 at three.
+; bc = Spikes damage: 1/8, 1/6 or 1/4 of max HP for 1 to 3 layers.
 	ld hl, wPlayerSpikesLayers
 	ldh a, [hBattleTurn]
 	and a
@@ -1782,8 +1724,7 @@ SpikesLayerDamage_Core:
 	ret
 
 HandleWishBoth_Core::
-; Resolve both sides' Wish before poison/burn. Preserve the caller's turn
-; context and shared link ordering. Expired wishes never revive fainted mons.
+; Handle both sides' Wish. Fainted mons aren't healed.
 	ldh a, [hBattleTurn]
 	push af
 	ldh a, [hSerialConnectionStatus]
@@ -1854,8 +1795,7 @@ HandleWishBoth_Core::
 
 
 HandleNewEndTurnEffects_Core:
-; Late end-of-turn Taunt and Yawn processing. Wish has its own earlier phase.
-; Shared serial-clock ordering keeps simultaneous Yawn sleep rolls aligned.
+; Handle both sides' Taunt and Yawn. Link battles use the same order.
 	ldh a, [hBattleTurn]
 	push af
 	ldh a, [hSerialConnectionStatus]
@@ -1882,8 +1822,7 @@ HandleNewEndTurnEffects_Core:
 	ret z
 	dec [hl]
 	ret nz
-	; A mon that fainted earlier in this end-of-turn sequence (weather,
-	; residual damage) is still in its slot. Its Taunt expires silently.
+	; A fainted mon's Taunt expires silently.
 	ld hl, wBattleMonHP
 	ld a, [hli]
 	or [hl]
@@ -1919,14 +1858,12 @@ HandleNewEndTurnEffects_Core:
 	ret z
 	dec [hl]
 	ret nz
-	; Pending sleep cannot land on a mon that has already fainted this
-	; turn: no sleep roll, animation, text or status on the empty slot.
+	; A fainted mon can't fall asleep.
 	ld hl, wBattleMonHP
 	ld a, [hli]
 	or [hl]
 	ret z
-	; the player mon falls asleep: run from the ENEMY's perspective so the
-	; opponent-relative sleep helpers apply to the player mon
+	; The sleep helpers act on the opponent, so use the enemy's turn.
 	ld a, 1
 	ldh [hBattleTurn], a
 	call .yawn_apply
@@ -1956,9 +1893,7 @@ HandleNewEndTurnEffects_Core:
 	and a
 	ret nz ; got a status in the meantime
 	push hl
-	; Drowsiness has already landed (and may already have been reflected).
-	; Its delayed sleep is not a new reflectable move, and a Safeguard
-	; raised after Yawn landed cannot cancel the pending sleep.
+	; Yawn's sleep isn't reflected again or blocked by Safeguard.
 	ld hl, wDisguiseBusted + 1
 	set 6, [hl]
 	farcall AbilityPreventsSleepResidual
@@ -1967,8 +1902,7 @@ HandleNewEndTurnEffects_Core:
 	pop hl
 	ret c
 .sleep_roll
-	; modern 1-3 turn sleep; same swap-roll as the sleep move effect so
-	; the debug harness's forced RNG values exit the loop
+	; 1-3 turns, rolled like the sleep move effect
 	call BattleRandom
 	swap a
 	and %11
@@ -1987,8 +1921,8 @@ HandleNewEndTurnEffects_Core:
 	ret
 
 CheckTauntTormentCantMove_Core:
-; Called from CheckTurn (turn holder = the acting mon). Carry + hl = text
-; if Taunt or Torment forbids the selected move. Struggle is always legal.
+; Turn holder = the acting mon. Carry and hl = text if Taunt or Torment
+; forbids its move. Struggle is always allowed.
 	ld hl, wCurPlayerMove
 	ldh a, [hBattleTurn]
 	and a
@@ -2032,8 +1966,7 @@ CheckTauntTormentCantMove_Core:
 	jr z, .allowed
 	cp b
 	jr nz, .allowed
-	; Continuing a locked move is still the first use. Match the
-	; charge, rampage, Bide and Rollout locks that skip move selection.
+	; Continuing a locked move isn't a new use.
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
 	and 1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_BIDE
@@ -2110,7 +2043,7 @@ BattleClearSmogReset_Core:
 	ld a, [wHitSubstitute]
 	and a
 	ret nz
-	; Runs before checkfaint now: a knocked-out target has nothing to reset.
+	; Runs before checkfaint, so check if the target was knocked out.
 	ld hl, wEnemyMonHP
 	ldh a, [hBattleTurn]
 	and a
@@ -2144,12 +2077,8 @@ BattleClearSmogReset_Core:
 	jp StdBattleTextbox
 
 BattleJawLock_Core:
-; Jaw Lock (Showdown onHit): the user and the target both gain the "trapped"
-; volatile, so neither can switch out or flee while the other stays in.
-; A battler's own SUBSTATUS_CANT_RUN means "my opponent cannot escape", and
-; both flags are cleared as soon as either battler leaves the field.
-; Ghost types are immune to trapping (Gen 6+), so a Ghost on either side is
-; not locked in, and a battler that is already trapped gets no new message.
+; Jaw Lock: neither battler can leave while the other stays. Ghosts are
+; immune.
 	ld a, [wAttackMissed]
 	and a
 	ret nz

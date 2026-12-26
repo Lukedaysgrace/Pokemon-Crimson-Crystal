@@ -334,10 +334,8 @@ BattleBGEffect_07:
 	db -2
 
 BattleBGEffect_CycleOBPalsFullShiftCoral:
-; Polished Coral's BattleBGEffect_CycleOBPalsGrayAndYellowFullShift: rotates
-; the gray and yellow object palettes through all four shades, leaving the
-; background alone. (ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW_FULL_SHIFT in this
-; project aliases ANIM_BG_08, which cycles the background instead.)
+; Rotate the gray and yellow object palettes, leaving the background alone.
+; From Polished Coral.
 	ld de, .Pals
 	call BattleBGEffect_GetNthDMGPal
 	ld [wOBP0], a
@@ -427,7 +425,7 @@ BattleBGEffect_ShowMon:
 	jr nz, .show_area
 	inc a
 .show_area
-	push bc ; (farcall hands back the callee's bc; bc = this effect)
+	push bc ; farcall returns the callee's bc
 	farcall_a DB_ShowAreaPic
 	pop bc
 	ld a, $1
@@ -457,9 +455,8 @@ BattleBGEffect_ShowMon:
 	db -1
 
 BGEffect_SkipBattlerObj:
-	; The head/feet objects protect the opposite side from a scanline
-	; effect. An ally target shares those lines and has the wrong shape
-	; for the opposite side's object. Keep its picture intact instead.
+	; A mirrored ally shares its partner's lines, so don't use the head and feet
+	; objects.
 	ld a, [wDBMirror]
 	and a
 	ret nz
@@ -626,8 +623,7 @@ BattleBGEffect_BattlerObj_2Row:
 	ret
 
 _QueueBattleAnimation:
-; Engine-spawned objects always have ids < $100; clear the high byte so a
-; stale value from a previous anim_hiobj doesn't corrupt the object id.
+; Object IDs here are below $100, so clear the high byte.
 	xor a
 	ld [wBattleObjectTempIDHi], a
 	callfar QueueBattleAnimation
@@ -734,8 +730,7 @@ BattleBGEffect_27:
 	ret
 
 .done
-	call EndBattleBGEffect
-	ret
+	jp EndBattleBGEffect
 
 BattleBGEffect_EnterMon:
 	ld a, [wDoubleBattle]
@@ -805,11 +800,10 @@ BattleBGEffect_ReturnMon:
 	db -3, $00, 0
 	db -1
 
-; Double battles: the pic-resizing effects work on the singles pic spots, so
-; they just hide or show the battler's own pic.
+; Double battles: just hide or show the pic instead of resizing it.
 DBBGEffect_Hide:
 	call DBBGEffect_Area
-	push bc ; (farcall hands back the callee's bc; bc = this effect)
+	push bc ; farcall returns the callee's bc
 	farcall_a DB_HideAreaPic
 	pop bc
 	jr DBBGEffect_End
@@ -1114,8 +1108,7 @@ BattleBGEffect_Whirlpool:
 	ld a, $5e
 	ldh [hLYOverrideEnd], a
 	lb de, 2, 2
-	call Functionc8f2e
-	ret
+	jp Functionc8f2e
 
 .one
 	call BattleBGEffect_WavyScreenFX
@@ -1129,8 +1122,7 @@ BattleBGEffect_30:
 	call BattleBGEffects_ClearLYOverrides
 	ld a, LOW(rSCY)
 	call BattleBGEffect_SetLCDStatCustoms1
-	call EndBattleBGEffect
-	ret
+	jp EndBattleBGEffect
 
 BattleBGEffect_31:
 	ld hl, BG_EFFECT_STRUCT_03
@@ -1158,17 +1150,14 @@ BattleBGEffect_31:
 	jr nc, .done
 	inc [hl]
 	inc [hl]
-	call Functionc8f9a
-	ret
+	jp Functionc8f9a
 
 .done
 	call BattleBGEffects_ClearLYOverrides
-	call EndBattleBGEffect
-	ret
+	jp EndBattleBGEffect
 
 BattleBGEffect_32:
-	call BattleAnim_ResetLCDStatCustom
-	ret
+	jp BattleAnim_ResetLCDStatCustom
 
 BattleBGEffect_Psychic:
 	call BattleBGEffects_AnonJumptable
@@ -1220,8 +1209,7 @@ BattleBGEffect_Teleport:
 	ld a, LOW(rSCX)
 	call BattleBGEffect_SetLCDStatCustoms1
 	lb de, 6, 5
-	call Functionc8f2e
-	ret
+	jp Functionc8f2e
 
 .one
 	call BattleBGEffect_WavyScreenFX
@@ -1247,8 +1235,7 @@ BattleBGEffect_NightShade:
 	add hl, bc
 	ld e, [hl]
 	ld d, 2
-	call Functionc8f2e
-	ret
+	jp Functionc8f2e
 
 .one
 	call BattleBGEffect_WavyScreenFX
@@ -1302,8 +1289,7 @@ BattleBGEffect_DoubleTeam:
 	ret
 
 .next
-	call BattleBGEffects_IncrementJumptable
-	ret
+	jp BattleBGEffects_IncrementJumptable
 
 .two
 	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
@@ -1593,8 +1579,7 @@ BattleBGEffect_25:
 	ret
 
 .three
-	call BattleAnim_ResetLCDStatCustom
-	ret
+	jp BattleAnim_ResetLCDStatCustom
 
 Tackle_BGEffect25_2d_one:
 	ld hl, BG_EFFECT_STRUCT_03
@@ -1702,8 +1687,7 @@ BattleBGEffect_2d:
 	dw .three
 
 .three
-	call BattleAnim_ResetLCDStatCustom
-	ret
+	jp BattleAnim_ResetLCDStatCustom
 
 BGEffect2d_2f_zero:
 	call BattleBGEffects_IncrementJumptable
@@ -1776,8 +1760,7 @@ BattleBGEffect_26:
 	ret
 
 .two
-	call BattleAnim_ResetLCDStatCustom
-	ret
+	jp BattleAnim_ResetLCDStatCustom
 
 BattleBGEffect_2c:
 	call BattleBGEffects_AnonJumptable
@@ -1830,8 +1813,7 @@ BattleBGEffect_2c:
 	ret
 
 .two
-	call BattleAnim_ResetLCDStatCustom
-	ret
+	jp BattleAnim_ResetLCDStatCustom
 
 BattleBGEffect_28:
 	call BattleBGEffects_AnonJumptable
@@ -1844,8 +1826,7 @@ BattleBGEffect_28:
 	call BattleBGEffects_IncrementJumptable
 	call BattleBGEffects_ClearLYOverrides
 	ld a, LOW(rSCX)
-	call BattleBGEffect_SetLCDStatCustoms1
-	ret
+	jp BattleBGEffect_SetLCDStatCustoms1
 
 .one
 	ld hl, BG_EFFECT_STRUCT_03
@@ -1856,8 +1837,7 @@ BattleBGEffect_28:
 	inc [hl]
 	ld d, a
 	ld e, 4
-	call Functionc8f2e
-	ret
+	jp Functionc8f2e
 
 .two
 	ld hl, BG_EFFECT_STRUCT_03
@@ -1868,12 +1848,10 @@ BattleBGEffect_28:
 	dec [hl]
 	ld d, a
 	ld e, 4
-	call Functionc8f2e
-	ret
+	jp Functionc8f2e
 
 .reset
-	call BattleAnim_ResetLCDStatCustom
-	ret
+	jp BattleAnim_ResetLCDStatCustom
 
 BattleBGEffect_BounceDown:
 	call BattleBGEffects_AnonJumptable
@@ -1965,19 +1943,14 @@ BattleBGEffect_2a:
 
 .two
 	call .GetLYOverride
-	jr nc, .next
-	call .SetLYOverridesBackup
-	ret
-
-.next
+	jp c, .SetLYOverridesBackup
 	ld hl, BG_EFFECT_STRUCT_03
 	add hl, bc
 	ld [hl], $0
 	ldh a, [hLYOverrideStart]
 	inc a
 	ldh [hLYOverrideStart], a
-	call BattleBGEffects_IncrementJumptable
-	ret
+	jp BattleBGEffects_IncrementJumptable
 
 .three
 	call .GetLYOverride
@@ -1990,8 +1963,7 @@ BattleBGEffect_2a:
 	ret
 
 .finish
-	call BattleBGEffects_IncrementJumptable
-	ret
+	jp BattleBGEffects_IncrementJumptable
 
 .SetLYOverridesBackup:
 	ld e, a
@@ -2010,8 +1982,7 @@ BattleBGEffect_2a:
 	ret
 
 .five
-	call BattleBGEffects_ResetVideoHRAM
-	ret
+	jp BattleBGEffects_ResetVideoHRAM
 
 .GetLYOverride:
 	ld hl, BG_EFFECT_STRUCT_03
@@ -2062,12 +2033,10 @@ BattleBGEffect_2b:
 	and $f
 	ld d, a
 	ld e, a
-	call Functionc8f2e
-	ret
+	jp Functionc8f2e
 
 .done
-	call BattleAnim_ResetLCDStatCustom
-	ret
+	jp BattleAnim_ResetLCDStatCustom
 
 BattleBGEffect_1c:
 	ldh a, [hCGB]
@@ -2194,8 +2163,7 @@ BattleBGEffect_1c:
 	call BGEffects_LoadBGPal1_OBPal0
 	pop hl
 	ld a, [hl]
-	call BGEffects_LoadBGPal0_OBPal1
-	ret
+	jp BGEffects_LoadBGPal0_OBPal1
 
 .player_2
 	ld hl, .CGB_DMGEnemyData
@@ -2205,16 +2173,14 @@ BattleBGEffect_1c:
 	call BGEffects_LoadBGPal0_OBPal1
 	pop hl
 	ld a, [hl]
-	call BGEffects_LoadBGPal1_OBPal0
-	ret
+	jp BGEffects_LoadBGPal1_OBPal0
 
 .cgb_two
 	ld a, $e4
 	call BGEffects_LoadBGPal0_OBPal1
 	ld a, $e4
 	call BGEffects_LoadBGPal1_OBPal0
-	call EndBattleBGEffect
-	ret
+	jp EndBattleBGEffect
 
 .CGB_DMGEnemyData:
 	db $e4, $e4
@@ -2237,56 +2203,49 @@ BattleBGEffect_RapidFlash:
 
 BattleBGEffect_16:
 	ld de, .Pals
-	call BGEffect_RapidCyclePals
-	ret
+	jp BGEffect_RapidCyclePals
 
 .Pals:
 	db $e4, $90, $40, $ff
 
 BattleBGEffect_17:
 	ld de, .Pals
-	call BGEffect_RapidCyclePals
-	ret
+	jp BGEffect_RapidCyclePals
 
 .Pals:
 	db $e4, $f8, $fc, $ff
 
 BattleBGEffect_18:
 	ld de, .Pals
-	call BGEffect_RapidCyclePals
-	ret
+	jp BGEffect_RapidCyclePals
 
 .Pals:
 	db $e4, $90, $40, $90, $fe
 
 BattleBGEffect_19:
 	ld de, .Pals
-	call BGEffect_RapidCyclePals
-	ret
+	jp BGEffect_RapidCyclePals
 
 .Pals:
 	db $e4, $f8, $fc, $f8, $fe
 
 BattleBGEffect_1a:
 	ld de, .Pals
-	call BGEffect_RapidCyclePals
-	ret
+	jp BGEffect_RapidCyclePals
 
 .Pals:
 	db $e4, $f8, $fc, $f8, $e4, $90, $40, $90, $fe
 
 BattleBGEffect_1b:
 	ld de, .Pals
-	call BGEffect_RapidCyclePals
-	ret
+	jp BGEffect_RapidCyclePals
 
 .Pals:
 	db $e4, $fc, $e4, $00, $fe
 
 BattleBGEffect_1d:
 	ld de, .Pals
-	call BGEffect_RapidCyclePals
-	ret
+	jp BGEffect_RapidCyclePals
 
 .Pals:
 	db $e4, $90, $40, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $40, $90, $e4, $ff
@@ -2294,8 +2253,7 @@ BattleBGEffect_1d:
 BattleBGEffect_FadeMonFromBlack:
 ; Mirror of FADE_MON_TO_BLACK: a silhouette brightens back to normal shades.
 	ld de, .Pals
-	call BGEffect_RapidCyclePals
-	ret
+	jp BGEffect_RapidCyclePals
 
 .Pals:
 	db $fc, $f8, $e4, $ff
@@ -2303,24 +2261,21 @@ BattleBGEffect_FadeMonFromBlack:
 BattleBGEffect_FadeMonGlow:
 ; One smooth glow: the mon lightens two shades, holds, then fades back.
 	ld de, .Pals
-	call BGEffect_RapidCyclePals
-	ret
+	jp BGEffect_RapidCyclePals
 
 .Pals:
 	db $e4, $90, $40, $40, $40, $40, $40, $90, $e4, $ff
 
 BattleBGEffect_1e:
 	ld de, .Pals
-	call BGEffect_RapidCyclePals
-	ret
+	jp BGEffect_RapidCyclePals
 
 .Pals:
 	db $00, $40, $90, $e4, $ff
 
 BattleBGEffect_KinesisWobble:
-; A gentle wave rolling through one mon only, like Psychic's wavy screen
-; confined to that mon's rows. Params: turn (BG_EFFECT_TARGET/USER), then
-; the wave's amplitude in pixels. Runs until anim_incbgeffect.
+; A gentle wave over one mon. Params: turn, amplitude in pixels. Runs until
+; anim_incbgeffect.
 	call BattleBGEffects_AnonJumptable
 .anon_dw
 	dw .zero
@@ -2340,8 +2295,7 @@ BattleBGEffect_KinesisWobble:
 	ld d, [hl]
 	ld [hl], $0 ; now a frame counter
 	ld e, 8
-	call Functionc8f2e
-	ret
+	jp Functionc8f2e
 
 .one
 	ld hl, BG_EFFECT_STRUCT_03
@@ -2350,12 +2304,10 @@ BattleBGEffect_KinesisWobble:
 	inc [hl]
 	and $1
 	ret nz
-	call BattleBGEffect_WavyScreenFX
-	ret
+	jp BattleBGEffect_WavyScreenFX
 
 .two
-	call BattleAnim_ResetLCDStatCustom
-	ret
+	jp BattleAnim_ResetLCDStatCustom
 
 BattleBGEffect_VibrateMon:
 	call BattleBGEffects_AnonJumptable
@@ -2667,11 +2619,7 @@ BGEffect_RapidCyclePals:
 	or [hl]
 	ld [hl], a
 	call BattleBGEffect_GetFirstDMGPal
-	jr c, .okay_2_cgb
-	call BGEffects_LoadBGPal0_OBPal1
-	ret
-
-.okay_2_cgb
+	jp nc, BGEffects_LoadBGPal0_OBPal1
 	ld hl, BG_EFFECT_STRUCT_03
 	add hl, bc
 	dec [hl]
@@ -2698,11 +2646,7 @@ BGEffect_RapidCyclePals:
 	or [hl]
 	ld [hl], a
 	call BattleBGEffect_GetFirstDMGPal
-	jr c, .okay_4_cgb
-	call BGEffects_LoadBGPal1_OBPal0
-	ret
-
-.okay_4_cgb
+	jp nc, BGEffects_LoadBGPal1_OBPal0
 	ld hl, BG_EFFECT_STRUCT_03
 	add hl, bc
 	dec [hl]
@@ -2787,9 +2731,8 @@ BGEffects_LoadBGPal1_OBPal0:
 	ret
 
 BGEffects_DBLoadAreaPal:
-; Double battles: h = palette order, e = area (0 player, 1 enemy). Fade the
-; pic palette of whoever is in that area (P-L 0, E-L 1, P-R 6, E-R 5) and
-; that side's object palette.
+; Double battles: h = palette order, e = area (0 player, 1 enemy). Fades the
+; battler's pic and object palettes.
 	push bc
 	push hl
 	ld a, e
@@ -2885,8 +2828,8 @@ BattleBGEffects_SetLYOverrides:
 	ret
 
 BGEffect_CheckPicSide:
-	; For a mirrored pair, both pictures are on the same screen lines.
-	; Bit 1 means the enemy area is holding the player's other battler.
+	; Mirrored pairs share the same lines. Bit 1: the enemy area holds the
+	; player's other mon.
 	ld a, [wDBMirror]
 	and a
 	jp z, BGEffect_CheckBattleTurn
@@ -2905,7 +2848,7 @@ BattleBGEffect_SetLCDStatCustoms1:
 	ld a, [wDoubleBattle]
 	and a
 	jr z, .okay
-	lb de, $38, $67 ; doubles: the player pics are a row lower (rows 7-12)
+	lb de, $38, $67 ; doubles: the player pics are a row lower
 .okay
 	ld a, d
 	ldh [hLYOverrideStart], a
@@ -2925,7 +2868,7 @@ BattleBGEffect_SetLCDStatCustoms2:
 	ld a, [wDoubleBattle]
 	and a
 	jr z, .okay
-	lb de, $38, $67 ; doubles: the player pics are a row lower (rows 7-12)
+	lb de, $38, $67 ; doubles: the player pics are a row lower
 .okay
 	ld a, d
 	ldh [hLYOverrideStart], a
@@ -3122,11 +3065,7 @@ BGEffect_FillLYOverridesBackup:
 	ret
 
 .none
-; Guard: if the override range is empty, write nothing. This happens when
-; several LCD-stat effects (e.g. the vibrate loop in Volt Switch) run at
-; once and the first to finish resets hLYOverrideStart/End; without this
-; guard the loop counter underflowed and sprayed 256 bytes across bank-5
-; WRAM, corrupting the live animation state (game crash).
+; If another effect already cleared the range, write nothing.
 	pop af
 	ret
 
@@ -3147,9 +3086,7 @@ BGEffect_DisplaceLYOverridesBackup:
 	ldh a, [hLYOverrideStart]
 	ld l, a
 	ld a, $90
-	; Check e before writing (like polishedcrystal): the shake passes a
-	; displacement of 0 on alternate half-cycles, and a do-while loop
-	; would underflow e and spray $90 across 256 bytes of WRAM (crash).
+	; A displacement of 0 is valid, so check before writing.
 	inc e
 	jr .first_iteration
 .loop
@@ -3169,9 +3106,7 @@ BGEffect_DisplaceLYOverridesBackup:
 	ret
 
 .none
-; Guard against an empty/invalid override range (see
-; BGEffect_FillLYOverridesBackup) - the unguarded loops underflowed and
-; overwrote bank-5 WRAM past the end of wLYOverridesBackup.
+; Do nothing if the range is empty or invalid.
 	pop af
 	ret
 
@@ -3217,8 +3152,7 @@ BattleBGEffects_Cosine:
 	ret
 
 BattleBGEffect_CycleBGPals_Inverted:
-; Cycle the DMG bg palette through inverted arrangements
-; (ported from polishedcrystal).
+; Cycle the DMG BG palette through inverted arrangements.
 	ld de, .Pals
 	call BattleBGEffect_GetNthDMGPal
 	ld [wBGP], a
@@ -3232,7 +3166,7 @@ BattleBGEffect_CycleBGPals_Inverted:
 
 BattleBGEffect_ShakeMonY:
 ; Oscillates a mon between +1 and +x+1 pixels in the Y axis, where x is
-; the argument given to BG_EFFECT_STRUCT_03 (ported from polishedcrystal).
+; the argument given to BG_EFFECT_STRUCT_03.
 	call BattleBGEffects_AnonJumptable
 .anon_dw
 	dw .zero
@@ -3242,9 +3176,7 @@ BattleBGEffect_ShakeMonY:
 .zero
 	call BattleBGEffects_IncrementJumptable
 	call BattleBGEffects_ClearLYOverrides
-	; The "turn" argument doubles as the shake duration ($11), but vanilla
-	; CheckBattleTurn mishandles values with high bits set, always picking
-	; the player's rows. Mask bit 0 while selecting the row range.
+	; The turn argument also holds the duration, so only check bit 0.
 	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
 	add hl, bc
 	ld a, [hl]
@@ -3300,7 +3232,7 @@ BattleBGEffect_ShakeMonY:
 
 BattleBGEffect_ShakeMonX:
 ; Oscillates a mon between -x and +x pixels in the X axis, where x is
-; the argument given to BG_EFFECT_STRUCT_03 (ported from polishedcrystal).
+; the argument given to BG_EFFECT_STRUCT_03.
 	call BattleBGEffects_AnonJumptable
 .anon_dw
 	dw .zero

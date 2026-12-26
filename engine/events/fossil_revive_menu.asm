@@ -1,11 +1,9 @@
 FossilRevivalMenu:
-; Build a scrolling menu from only the fossils currently in the Bag.
-; Returns the selected item ID in wScriptVar, or 0 if there are no fossils.
-; Choosing CANCEL returns -1 so the map script can distinguish it from none.
+; Build a menu of the fossils in the Bag.
+; wScriptVar = item, 0 if there are none, or -1 if cancelled.
 	ld hl, wMenuItemsList + 1
 	ld de, .Fossils
-	ld b, .FossilsEnd - .Fossils
-	ld c, 0
+	lb bc, .FossilsEnd - .Fossils, 0
 .check_fossil:
 	ld a, [de]
 	inc de

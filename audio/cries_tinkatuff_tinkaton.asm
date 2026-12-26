@@ -1,6 +1,4 @@
-; Tinkatuff and Tinkaton cries.
-; Authored for Crimson Crystal by tracing the official cries frame by frame
-; (1/60 s): pitch contour, loudness, hiss colour and voice formants.
+; Tinkatuff and Tinkaton cries, based on the official ones.
 
 Cry_Tinkatuff:
 	channel_count 3

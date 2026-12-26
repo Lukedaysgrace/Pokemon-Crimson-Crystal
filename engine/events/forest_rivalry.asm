@@ -4,24 +4,20 @@ DEF FOREST_SEVIPER1 EQU 11
 DEF FOREST_SEVIPER2 EQU 12
 
 ForestRivalryResolveOutcome::
-; MAPCALLBACK_NEWMAP runs only when the forest is entered from outside
-; (warps, Fly, Teleport, whiteout returns...), never after an in-forest
-; battle or when continuing a save made inside it. Resolve this before
-; MAPCALLBACK_TILES so the remains appear on the first return as well.
+; MAPCALLBACK_NEWMAP only runs when entering from outside. Do this before
+; MAPCALLBACK_TILES draws the remains.
 	checkevent EVENT_VIRIDIAN_FOREST_ZANGOOSE_GONE
 	iftrue .Done
 	checkevent EVENT_VIRIDIAN_FOREST_RIVALRY_SEEN
 	iffalse .Done
 	checkevent EVENT_VIRIDIAN_FOREST_SEVIPER_BEATEN
 	iftrue .Done
-	; The player saw the fight start and left (by any route, including a
-	; whiteout) before helping. Zangoose did not survive; the snakes are gone.
+	; The player left without helping, so Zangoose is dead and the snakes are
+	; gone.
 	setevent EVENT_VIRIDIAN_FOREST_ZANGOOSE_PERISHED
 	setevent EVENT_VIRIDIAN_FOREST_ZANGOOSE_GONE
 	setevent EVENT_VIRIDIAN_FOREST_SEVIPER1_GONE
 	setevent EVENT_VIRIDIAN_FOREST_SEVIPER2_GONE
-	; The tile callback below draws the remains from the saved outcome.
-	return
 .Done:
 	return
 
@@ -78,8 +74,8 @@ ForestRivalrySeviper1::
 	sjump ForestRivalryApproach
 
 ForestRivalrySeviper2::
-	; They trade lunges without leaving either tile. Only the lower snake
-	; can start the encounter, so this interaction is safe to repeat.
+	; They lunge without leaving their tiles. Only the lower snake starts the
+	; battle.
 	turnobject FOREST_ZANGOOSE, RIGHT
 	turnobject FOREST_SEVIPER2, LEFT
 	callasm ForestRivalryLunge
@@ -104,7 +100,7 @@ ForestRivalrySeviperBattle:
 	ifequal LOSE, .Whiteout
 	; Neither Run, escape items, Teleport nor phazing can end this fight.
 	setevent EVENT_VIRIDIAN_FOREST_SEVIPER_BEATEN
-	return
+	end
 .Whiteout:
 	reloadmapafterbattle
 	end

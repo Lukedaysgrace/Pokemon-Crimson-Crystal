@@ -2,10 +2,7 @@ CommitTilemapAndAttrmap::
 	; double battles: move a fresh battle text box's top edge to row 13
 	farcall DB_TextboxFixup
 StatsScreen_CommitPage::
-; Summary pages and overworld text commit palettes, both maps and OAM together.
-; The ordinary queued HDMA path consumes a separate VBlank for each map and
-; deliberately defers palettes. CGB double speed fits this complete commit
-; into one VBlank; keep the slower-machine path below.
+; At double speed, palettes, both maps and OAM fit in one VBlank.
 	ldh a, [hCGB]
 	and a
 	jr z, .slow
@@ -74,8 +71,7 @@ HDMATransferAttrMapAndTileMapToWRAMBank3::
 	ld a, $1
 	ldh [rVBK], a
 	ld hl, wScratchAttrMap
-	call HDMATransferToWRAMBank3
-	ret
+	jp HDMATransferToWRAMBank3
 
 HDMATransferTileMapToWRAMBank3::
 	ld hl, .Function
@@ -88,8 +84,7 @@ HDMATransferTileMapToWRAMBank3::
 	ld a, $0
 	ldh [rVBK], a
 	ld hl, wScratchTileMap
-	call HDMATransferToWRAMBank3
-	ret
+	jp HDMATransferToWRAMBank3
 
 HDMATransferAttrMapToWRAMBank3:
 	ld hl, .Function
@@ -102,8 +97,7 @@ HDMATransferAttrMapToWRAMBank3:
 	ld a, $1
 	ldh [rVBK], a
 	ld hl, wScratchAttrMap
-	call HDMATransferToWRAMBank3
-	ret
+	jp HDMATransferToWRAMBank3
 
 ReloadMapPart::
 	ld hl, .Function
@@ -186,8 +180,7 @@ Mobile_ReloadMapPart:
 	ldh [rHDMA4], a
 	ld a, $23
 	ldh [hDMATransfer], a
-	call WaitDMATransfer
-	ret
+	jp WaitDMATransfer
 
 ; unused
 	ld hl, .unreferenced_104101
@@ -199,14 +192,11 @@ Mobile_ReloadMapPart:
 	ld a, BANK(w3_d800)
 	ldh [rSVBK], a
 	ld hl, w3_d800
-	call HDMATransferToWRAMBank3
-	ret
+	jp HDMATransferToWRAMBank3
 
 OpenAndCloseMenu_HDMATransferTileMapAndAttrMap::
 ; OpenText
-; Commit both maps in one VBlank at CGB double speed. Separate HBlank
-; transfers expose a portrait with its restored map attributes for a frame.
-; Keep the padded maps: text can use a scrolled, non-$xx00-aligned anchor.
+; Send both maps in one VBlank, so tiles and attributes never mismatch.
 	ldh a, [hCGB]
 	and a
 	jr z, .slow
@@ -268,8 +258,7 @@ Mobile_OpenAndCloseMenu_HDMATransferTileMapAndAttrMap:
 	ld a, $0
 	ldh [rVBK], a
 	ld hl, wScratchTileMap
-	call HDMATransfer_Wait127Scanlines_toBGMap
-	ret
+	jp HDMATransfer_Wait127Scanlines_toBGMap
 
 CallInSafeGFXMode:
 	ldh a, [hBGMapMode]
@@ -548,10 +537,7 @@ _Get2bpp::
 	pop hl
 	pop bc
 
-	; Like Request2bpp, keep VBlank's BG map refresh out of the copy. It
-	; writes with whatever rVBK is set and then forces bank 0, so a refresh
-	; between bursts of a bank-1 copy (portraits, sprite reloads) would put
-	; tile IDs in the attribute map and the rest of the copy on bank-0 tiles.
+	; The BG map update would reset rVBK during the copy, so turn it off.
 	ldh a, [hBGMapMode]
 	push af
 	xor a
@@ -566,19 +552,12 @@ _Get2bpp::
 	ret
 
 CopyScratchToVRAM:
-; Copy c tiles (16 bytes each) from wScratchTileMap to VRAM at hl while the
-; LCD is on. Writes go out in 4-byte bursts synced to the START of hblank
-; (or freely during early vblank): a burst takes 24 cycles and the worst
-; case window from an hblank's start is ~42 (shortest mode 0 plus the next
-; line's mode 2, during both of which VRAM is writable), so no write can
-; slide into mode 3 and get dropped - important on real hardware and
-; accurate emulators, which drop VRAM writes during mode 3. Still streams
-; a full font in ~3 frames instead of 2+ frames per 16-tile chunk like the
-; old DelayFrame + HDMA path.
+; Copy c tiles from wScratchTileMap to VRAM at hl with the LCD on.
+; Writes 4 bytes at the start of each HBlank, so none can run into mode 3.
 	ld de, wScratchTileMap
 	ld b, c
 	sla b
-	sla b ; b = bursts (4 per tile; callers pass at most ~32 tiles)
+	sla b ; b = 4-byte bursts
 .next_burst
 	di
 	ldh a, [rLY]
@@ -698,8 +677,7 @@ HDMATransfer_OnlyTopFourRows:
 	ld c, $8
 	ld hl, wScratchTileMap
 	debgcoord 0, 0, vBGMap1
-	call HDMATransfer_Wait127Scanlines
-	ret
+	jp HDMATransfer_Wait127Scanlines
 
 .Copy:
 	ld b, 4

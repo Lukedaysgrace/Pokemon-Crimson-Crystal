@@ -1,45 +1,13 @@
 #!/usr/bin/env python3
-"""
-gen_learnsets.py  --  Rebuild Supreme Silver level-up learnsets to match
-Pokemon Luminescent Platinum 3.0 (Re:Illuminated).
+"""Rebuild the level-up learnsets to match Luminescent Platinum 3.0.
 
-WHAT IT DOES
-------------
-For every `*EvosAttacks:` block in
-    data/pokemon/evos_attacks_kanto.asm
-    data/pokemon/evos_attacks_johto.asm
-    data/pokemon/evos_attacks_clones.asm
-it KEEPS the evolution lines untouched and REPLACES only the level-up moves
-(the `dbw level, MOVE` lines) with a learnset built from one of three sources,
-in priority order:
+    python3 tools/lumi_learnsets/gen_learnsets.py [--dry-run] [--no-net]
 
-  1. LUMINESCENT 3.0  -- for any species/form that exists in Luminescent
-     (all Gen 1-4 base forms + the regional forms Luminescent added).
-     Uses their WazaOboeTable exactly.
-
-  2. POKEAPI (canonical) -- for species/forms NOT in Luminescent
-     (Gen 5-9 lines, evolved regional-only mons, etc.). Uses the level-up
-     learnset from the most recent mainline game that mon appears in.
-
-  3. MANUAL OVERRIDES -- for true fakemon that exist in neither
-     (see FAKEMON_OVERRIDES below). Anything still unresolved is LEFT
-     UNCHANGED and reported at the end.
-
-In every case, moves that do not exist in this ROM's move list
-(constants/move_constants.asm) are dropped -- "with the moves I have
-available", as requested.
-
-USAGE
------
-    cd <repo root>
-    python3 tools/lumi_learnsets/gen_learnsets.py            # write changes
-    python3 tools/lumi_learnsets/gen_learnsets.py --dry-run  # report only
-    python3 tools/lumi_learnsets/gen_learnsets.py --no-net   # use only cached data
-
-Requires internet on the first run (downloads Luminescent JSON + PokeAPI data
-into tools/lumi_learnsets/cache/). Re-runs are offline-friendly.
-
-Python 3.8+. Standard library only.
+Replaces the level-up moves in data/pokemon/evos_attacks_{kanto,johto,clones}.asm
+and keeps the evolution lines. Each species uses the first source that has it:
+Luminescent's learnset, PokeAPI's most recent mainline game, then
+FAKEMON_OVERRIDES. Moves this game doesn't have are dropped, and species with no
+source are left unchanged and reported. The first run downloads into cache/.
 """
 
 import argparse

@@ -1,4 +1,3 @@
-; Canonical stats and biology; historical Smogon + Lumi move compatibility.
 	db 0 ; species ID placeholder
 
 	db 100, 100, 100, 100, 100, 100

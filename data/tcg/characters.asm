@@ -1,6 +1,5 @@
-; Who looks like whom in the card clubs. Sprite IDs are all in use, so inside the
-; clubs' map group some of them show TCG's characters (GetCardClubSprite in
-; engine/tcg/characters.asm). What is not listed looks as usual.
+; Sprite IDs that show TCG characters in the card clubs
+; (engine/tcg/characters.asm).
 ; Made by tools/tcg/duelists.py.
 
 	const_def

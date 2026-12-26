@@ -6,7 +6,6 @@ INCBIN "gfx/font/font_battle_extra.2bpp"
 
 Frames:
 ; 8 tiles per frame: "┌" "─" "┐" "│" "└" "┘" "┃" "━"
-; (Polished Crystal frame set; ┃/━ are the distinct right/bottom edges)
 INCBIN "gfx/frames/1.1bpp"
 INCBIN "gfx/frames/2.1bpp"
 INCBIN "gfx/frames/3.1bpp"
@@ -29,16 +28,12 @@ INCBIN "gfx/frames/19.1bpp"
 INCBIN "gfx/frames/20.1bpp"
 
 TypeIconGFX::
-; 4 tiles (1bpp) per type, indexed by type constant; drawn as white text
-; on a colorbox filled with the type's color (color 3 of the move info pal).
+; 4 tiles (1bpp) per type. White text on the type's color.
 INCBIN "gfx/battle/types.1bpp"
 
 SummaryTypeIconGFX::
-; Same pills as TypeIconGFX, but 2bpp so the rounded padding around the box
-; can take the summary screen's panel color instead of white:
-;   color 0 = padding (panel fill), color 1 = lettering (white),
-;   color 3 = pill body (the type color).
-; 4 tiles per type, indexed by type constant.
+; Same as TypeIconGFX, but 2bpp: 0 = panel color, 1 = white (text), 3 = type
+; color
 INCBIN "gfx/stats/type_icons.2bpp"
 
 CategoryIconGFX::

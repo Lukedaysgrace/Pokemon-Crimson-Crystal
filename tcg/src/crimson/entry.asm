@@ -1,9 +1,6 @@
-; Everything enters TCG code here. See engine/tcg/swap.asm in the main game for
-; the other side of this: by the time it calls EnterTCG it has put its own
-; memory away, cleared C000-DFFF and TCG's part of HRAM, copied the kernel to
-; RAM, pointed its interrupt vectors at it and filled in the parameters below.
-; Interrupts are off, the machine is in double speed, sp is at the top of TCG's
-; stack, and this bank is mapped.
+; Entry to the TCG code, called by engine/tcg/swap.asm in the main game.
+; Crimson's memory has been saved, TCG's cleared, and the kernel copied to
+; RAM. Interrupts are off, and sp is at the top of TCG's stack.
 
 SECTION "Common", ROMX
 

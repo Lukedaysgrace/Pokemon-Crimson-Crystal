@@ -65,16 +65,13 @@ GetShinyGenderFlags:
 	ret
 
 .PartyMon:
-; Every other caller points bc at a party-struct layout (party, OT party or
-; wTempMon, which is where the PC decodes stored mons). Don't go by
-; wMonType here: GetPartyNick leaves it at BOXMON after any field move.
+; All other callers point to a party struct. wMonType isn't reliable here.
 	ld hl, MON_SHINY_GENDER_OFFSET_FROM_DVS
 	add hl, bc
 	ld a, [hl]
 	ret
 
-; Keep the legacy unused DV check out of the full palette bank so the
-; trainer-palette table can grow when classes are added.
+; Unused, so kept out of the full palette bank.
 PUSHS
 SECTION "Unused Shiny DV Check", ROMX
 Unused_CheckShininess:
@@ -117,8 +114,7 @@ InitPartyMenuPalettes:
 	call CopyFourPalettes
 	call InitPartyMenuOBPals
 	call LoadPartyMenuMonPals ; also loads the caught ball BG pals
-	call WipeAttrMap
-	ret
+	jp WipeAttrMap
 
 ; SGB layout for SCGB_PARTY_MENU_HP_PALS
 SGB_ApplyPartyMenuHPPals:
@@ -180,8 +176,7 @@ got_palette_pointer_8bd7:
 	ld e, l
 	ld d, h
 	pop hl
-	call LoadPalette_White_Col1_Col2_Black
-	ret
+	jp LoadPalette_White_Col1_Col2_Black
 
 ApplyMonOrTrainerPals:
 	call CheckCGB
@@ -301,30 +296,12 @@ LoadMailPalettes:
 	call FarCopyWRAM
 	call ApplyPals
 	call WipeAttrMap
-	call ApplyAttrMap
-	ret
+	jp ApplyAttrMap
 
 .MailPals:
 INCLUDE "gfx/mail/mail.pal"
 
 INCLUDE "engine/gfx/cgb_layouts.asm"
-
-Unreferenced_Function95f0:
-	ld hl, .Palette
-	ld de, wBGPals1
-	ld bc, 1 palettes
-	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
-	call ApplyPals
-	call WipeAttrMap
-	call ApplyAttrMap
-	ret
-
-.Palette:
-	RGB 31, 31, 31
-	RGB 09, 31, 31
-	RGB 10, 12, 31
-	RGB 00, 03, 19
 
 CopyFourPalettes:
 	ld de, wBGPals1
@@ -457,8 +434,7 @@ WipeAttrMap:
 	hlcoord 0, 0, wAttrMap
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	xor a
-	call ByteFill
-	ret
+	jp ByteFill
 
 ApplyPals:
 	ld hl, wBGPals1
@@ -573,25 +549,22 @@ LoadMonIconOBJPalette:
 	jp LoadPalette_White_Col1_Col2_Black
 
 SetFirstOBJPaletteFromMonColors::
-; Load species d's battle colors (shininess data at bc) into
-; OBJ palette 0 and apply. Used for the Fly animation.
+; Load species d's battle colors into OBJ palette 0, for the Fly animation. bc
+; = shininess data.
 	ld a, d
 	call GetMonNormalOrShinyPalettePointer
 	ld e, 0
 	call LoadMonIconOBJPalette
 	call ApplyPals
-	; ApplyPals rebuilds wBGPals2 from the untinted wBGPals1, which would
-	; strip the overcast/rain darkening mid-animation. Reapply it before
-	; the palettes are pushed to hardware.
+	; ApplyPals removed the weather tint, so apply it again.
 	farcall ApplyWeatherTint
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
 	ret
 
 LoadPartyMenuMonPals::
-; Load each party mon's menu icon colors into
-; OBJ palettes 2-7 for their menu icons. Also loads the caught ball
-; colors into BG palettes 4-6 (both party-menu palette paths call here).
+; Load the party's icon colors into OBJ palettes 2-7, and the ball colors into
+; BG palettes 4-6.
 	farcall LoadCaughtBallBGPals
 	xor a
 .loop
@@ -626,8 +599,7 @@ LoadPartyMenuMonPals::
 	jr .loop
 
 RestoreFirstOBJPalette::
-; Reload OBJ palette 0 from the map object palettes for the current
-; time of day. Undoes SetFirstOBJPalette after the Fly animation.
+; Undo SetFirstOBJPalette after the Fly animation.
 	ld a, [wTimeOfDayPal]
 	maskbits NUM_DAYTIMES
 	ld bc, 8 palettes
@@ -638,9 +610,7 @@ RestoreFirstOBJPalette::
 	ld a, BANK(wOBPals1)
 	call FarCopyWRAM
 	call ApplyPals
-	; ApplyPals rebuilds wBGPals2 from the untinted wBGPals1, which would
-	; leave the destination map without its overcast/rain darkening after
-	; landing. Reapply it before the palettes are pushed to hardware.
+	; ApplyPals removed the weather tint, so apply it again.
 	farcall ApplyWeatherTint
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
@@ -657,9 +627,8 @@ GetBattlemonBackpicPalettePointer:
 	ret
 
 GetBackpicPalettePointer:
-; a = species (0 for the player's own backpic), bc = DVs pointer.
-; A few mons are colored differently on their back pic than on their front
-; pic, so they can't share the one species palette; give them their own.
+; a = species (0 for the player), bc = DVs. Some backpics have their own
+; palette.
 	and a
 	jr z, GetPlayerOrMonPalettePointer
 	push af
@@ -756,10 +725,8 @@ GetTrainerPalettePointer:
 	ret
 
 .hostess
-; Shucks' three Friday hostesses share one pic. Nami keeps the class palette
-; (hostess.png, blue); Scarlet and Elektra use hostess_red.png's and
-; hostess_purple.png's colours. Their overworld sprites share the hair and
-; outfit colours (LoadShucksObjectPalette). Returns a = HOSTESS.
+; Scarlet and Elektra use their own colors, Nami the class palette. Returns a
+; = HOSTESS.
 	ld a, [wOtherTrainerID]
 	ld hl, HostessElektraPalette
 	cp HOSTESS_ELEKTRA_1
@@ -772,9 +739,8 @@ GetTrainerPalettePointer:
 	ret
 
 .kimono_girl
-; Each Dance Theatre Kimono Girl wears her overworld kimono colour in battle
-; (KimonoGirlPalettes, which follows the TrainerPalettes entries). Battle
-; Tower Kimono Girls, whose wOtherTrainerID is stale, keep the class palette.
+; Dance Theatre Kimono Girls have their own colors. In the Battle Tower,
+; wOtherTrainerID isn't valid.
 	ld a, [wInBattleTowerBattle]
 	and a
 	jr nz, .kimono_girl_default
@@ -794,28 +760,6 @@ GetMonPalettePointer:
 
 BattleObjectPals:
 INCLUDE "gfx/battle_anims/battle_anims.pal"
-
-Unreferenced_Function97cc:
-	call CheckCGB
-	ret z
-	ld a, $90
-	ldh [rOBPI], a
-	ld a, PREDEFPAL_TRADE_TUBE
-	call GetPredefPal
-	call .PushPalette
-	ld a, PREDEFPAL_RB_GREENMON
-	call GetPredefPal
-	call .PushPalette
-	ret
-
-.PushPalette:
-	ld c, 1 palettes
-.loop
-	ld a, [hli]
-	ldh [rOBPD], a
-	dec c
-	jr nz, .loop
-	ret
 
 _GetMonPalettePointer:
 	call GetPokemonIndexFromID
@@ -853,8 +797,7 @@ endr
 	ret
 
 GetMenuIconPaletteOverride::
-; bc = battle palette address. Return the menu icon palette address in hl.
-; The overrides match only the normal half of each species' palette row.
+; bc = battle palette address. Returns the menu icon's in hl.
 	ld hl, .Overrides
 	ld de, 2 + 2 * PAL_COLOR_SIZE
 	call IsInHalfwordArray
@@ -1054,20 +997,6 @@ _InitSGBBorderPals:
 	dw DataSndPacket6
 	dw DataSndPacket7
 	dw DataSndPacket8
-
-Unreferenced_Function9911:
-	di
-	xor a
-	ldh [rJOYP], a
-	ld hl, MaskEnFreezePacket
-	call _PushSGBPals
-	call PushSGBBorder
-	call SGBDelayCycles
-	call SGB_ClearVRAM
-	ld hl, MaskEnCancelPacket
-	call _PushSGBPals
-	ei
-	ret
 
 PushSGBBorder:
 	call .LoadSGBBorderPointers
@@ -1280,7 +1209,6 @@ SGBBorderMap:
 ; interleaved tile ids and palette ids
 INCBIN "gfx/sgb/sgb_border.bin"
 
-SGBBorderPalettes:
 INCLUDE "gfx/sgb/sgb_border.pal"
 
 SGBBorder:
@@ -1419,10 +1347,8 @@ INCLUDE "gfx/beta_poker/beta_poker.pal"
 SlotMachinePals:
 INCLUDE "gfx/slots/slots.pal"
 
-; ---------------------------------------------------------------------------
-; Battle move info box icon palettes (ported from Polished Crystal).
-; The category icon uses colors 1-2 and the type colorbox uses color 3 of
-; PAL_BATTLE_BG_TYPE_CAT; color 0 stays white.
+; ---- Move info box icons ----
+; The category uses colors 1-2 and the type color 3 of PAL_BATTLE_BG_TYPE_CAT.
 
 LoadBattleCategoryAndTypePals::
 	; BattleMoveInfoStats already resolved both icons, including Hidden Power.
@@ -1430,16 +1356,12 @@ LoadBattleCategoryAndTypePals::
 	ld b, a
 	ld a, [wStringBuffer2 + 1]
 	ld c, a
-	; double battles: palette 6 is the right-hand player pic, and every
-	; HP bar palette is on screen. The box grows a row there and covers the
-	; whole left-hand player pic (DB_MoveInfoBoxTighten), so the icons borrow
-	; that pic's palette instead.
+	; doubles: use the left player pic's palette, as the box covers it
 	ld a, [wDBScreenActive]
 	and a
 	ld a, PAL_BATTLE_BG_TYPE_CAT
 	jr z, .got_icon_pal
-	; Upload into the other VRAM bank while the old icons are visible.
-	; DB_CommitScreen changes the bank attribute and colours together.
+	; Upload to the other VRAM bank while the old icons are visible.
 	ld a, [wDBMoveInfoPal]
 	xor VRAM_BANK_1
 	and VRAM_BANK_1
@@ -1489,17 +1411,16 @@ LoadBattleCategoryAndTypePals::
 	ld bc, 2
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
-	; The icon transfers can span several VBlanks. In doubles let the
-	; map commit upload these colours when the box covers the backpic.
+	; The icons take several VBlanks. In doubles, the map commit uploads these
+	; colors.
 	ld a, [wDBScreenActive]
 	and a
 	jp nz, ApplyPals
 	jr _ApplyMoveInfoPals
 
 RestoreBattleMoveInfoPals::
-; Restore PAL_BATTLE_BG_TYPE_CAT to the player mon's palette when the move
-; menu closes; the palette also covers part of the player backpic row.
-; Only fills the buffers. RestoreMoveMenuScreen handles the upload.
+; Restore the player mon's palette when the move menu closes.
+; RestoreMoveMenuScreen uploads it.
 	ld a, [wDBScreenActive]
 	and a
 	jr z, .singles
@@ -1519,9 +1440,8 @@ _ApplyMoveInfoPals:
 	ret
 
 LoadMoveScreenCategoryTypePals::
-; Party menu move screen icon palette: build BG palette 2 as
-; white / category color 1 / category color 2 / type color.
-; b = category, c = type.
+; Party menu move screen: BG palette 2 = white, category colors, type color.
+; b = category, c = type
 	push bc
 	ld hl, .White
 	ld de, wBGPals1 palette 2

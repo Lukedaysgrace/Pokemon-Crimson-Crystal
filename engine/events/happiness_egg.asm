@@ -95,7 +95,7 @@ ChangeHappiness:
 	ret z
 	ld a, [wCurPartyMon]
 	ld b, a
-	ld a, [wCurBattleMon] ; menu cursors are one-based and may point at a reserve
+	ld a, [wCurBattleMon] ; not a menu cursor, which is one-based
 	cp b
 	ret nz
 	ld a, [de]
@@ -153,9 +153,8 @@ DayCareStep_GetLevelCap:
 DayCareStep::
 ; Raise the experience of Day-Care Pokémon every counted overworld step.
 
-; A mon left at or above the Hard Mode level cap gains nothing, like a party
-; mon at the cap in battle. (One left below the cap keeps gaining here; its
-; total is clamped to the cap when it is taken back, see RetrieveBreedmon.)
+; Mons at the level cap gain nothing. RetrieveBreedmon handles those that pass
+; it.
 	call DayCareStep_GetLevelCap
 	ld c, a
 
@@ -207,8 +206,7 @@ DayCareStep::
 	bit DAYCAREMAN_MONS_COMPATIBLE_F, [hl]
 	ret z
 	ld hl, wStepsToEgg
-	; Bound old saves' random countdowns, and repair a zero countdown rather
-	; than underflowing into a 256-step wait.
+	; Old saves may have a countdown that is zero or too long.
 	ld a, [hl]
 	and a
 	jr z, .reset_egg_steps

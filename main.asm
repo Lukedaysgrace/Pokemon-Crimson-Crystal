@@ -25,9 +25,7 @@ INCLUDE "engine/predef.asm"
 INCLUDE "engine/gfx/color.asm"
 
 
-; Moved out of bank2 to make room for the Pokemon palette table.
-; Every external entry point here is reached via farcall, and every
-; call it makes is to home, so it is bank-independent.
+; Only reached through farcalls, so it can be in any bank.
 SECTION "Player Object", ROMX
 
 INCLUDE "engine/overworld/player_object.asm"
@@ -594,9 +592,8 @@ INCLUDE "data/battle_anims/object_gfx.asm"
 INCLUDE "engine/battle_anims/object_readers.asm"
 
 
-; This section is pinned to bank $34 and holds only the engine code and the
-; pointer tables. The animation scripts themselves are referenced by dba, so
-; they live in the floating sections below and can be placed in any bank.
+; The engine and pointer tables must be in bank $34. The scripts can be in any
+; bank.
 SECTION "Pic Animations 1", ROMX
 
 INCLUDE "engine/gfx/pic_animation.asm"
@@ -695,8 +692,7 @@ INCLUDE "engine/events/npc_trade.asm"
 
 SECTION "Mom Phone", ROMX
 
-; Moved out of bank3F (only reached by farcall) to make room for the
-; Elite Four chamber tile animations.
+; Only reached through farcalls, so it can be in any bank.
 INCLUDE "engine/events/mom_phone.asm"
 
 
@@ -1075,12 +1071,10 @@ INCLUDE "engine/overworld/callback_script.asm"
 SECTION "Party Follower", ROMX
 
 INCLUDE "engine/overworld/follower.asm"
-; the pointer and palette tables are read with plain loads, so they must stay
-; in the same section as the follower code
+; these tables must be in the same bank as the follower code
 INCLUDE "data/follower/sprites.asm"
 
-; Moved out of bank3 to make room for the party follower hooks (reached only
-; through farcall/callfar; they call only home routines).
+; Only reached through farcalls, so it can be in any bank.
 SECTION "Safari Battle", ROMX
 
 INCLUDE "engine/battle/safari_battle.asm"

@@ -260,8 +260,7 @@ PrintTwoDigitNumberRightAlign:
 	ld [hl], a
 	pop hl
 	lb bc, PRINTNUM_RIGHTALIGN | 1, 2
-	call PrintNum
-	ret
+	jp PrintNum
 
 Text_WokeUpOak:
 	; Zzz… Hm? Wha…? You woke me up! Will you check the clock for me?
@@ -393,8 +392,7 @@ SetDayOfWeek:
 	hlcoord 0, 12
 	lb bc, 4, 18
 	call Textbox
-	; Mom asks this, so her portrait stays up (see PortraitTexts). Print it
-	; before the menu opens so her mouth moves while it prints.
+	; Print Mom's text before the menu opens, so her portrait's mouth moves.
 	ld hl, SetDayOfWeekWhatDayText
 	call PrintText
 	call LoadStandardMenuHeader
@@ -545,8 +543,7 @@ InitialSetDSTFlag:
 	lb bc, 3, 18
 	call ClearBox
 	ld hl, .Text
-	call PlaceHLTextAtBC
-	ret
+	jp PlaceHLTextAtBC
 
 .Text:
 	text_asm
@@ -573,8 +570,7 @@ InitialClearDSTFlag:
 	lb bc, 3, 18
 	call ClearBox
 	ld hl, .Text
-	call PlaceHLTextAtBC
-	ret
+	jp PlaceHLTextAtBC
 
 .Text:
 	text_asm
@@ -593,84 +589,6 @@ InitialClearDSTFlag:
 	text_far UnknownText_0x1c5ff1
 	text_end
 
-DebugDisplayTime:
-	hlcoord 1, 14
-	lb bc, 3, SCREEN_WIDTH - 2
-	call ClearBox
-	ld hl, .Text
-	call PlaceHLTextAtBC
-	ret
-
-.Text:
-	text_asm
-	call UpdateTime
-
-	hlcoord 1, 14
-	ld [hl], "R"
-	inc hl
-	ld [hl], "T"
-	inc hl
-	ld [hl], " "
-	inc hl
-
-	ld de, hRTCDayLo
-	call .PrintTime
-
-	hlcoord 1, 16
-	ld [hl], "D"
-	inc hl
-	ld [hl], "F"
-	inc hl
-	ld [hl], " "
-	inc hl
-
-	ld de, wStartDay
-	call .PrintTime
-
-	ld [hl], " "
-	inc hl
-
-	ld a, [wDST]
-	bit 7, a
-	jr z, .off
-
-	ld [hl], "O"
-	inc hl
-	ld [hl], "N"
-	inc hl
-	jr .done
-
-.off
-	ld [hl], "O"
-	inc hl
-	ld [hl], "F"
-	inc hl
-	ld [hl], "F"
-	inc hl
-
-.done
-	ld hl, .NowOnDebug
-	ret
-
-.NowOnDebug:
-	text "<PARA>Now on DEBUG…"
-	prompt
-
-.PrintTime:
-	lb bc, 1, 3
-	call PrintNum
-	ld [hl], "."
-	inc hl
-	inc de
-	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-	call PrintNum
-	ld [hl], ":"
-	inc hl
-	inc de
-	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-	call PrintNum
-	ret
-
 PrintHour:
 	ld l, e
 	ld h, d
@@ -684,8 +602,7 @@ PrintHour:
 	call AdjustHourForAMorPM
 	ld [wDeciramBuffer], a
 	ld de, wDeciramBuffer
-	call PrintTwoDigitNumberRightAlign
-	ret
+	jp PrintTwoDigitNumberRightAlign
 
 GetTimeOfDayString:
 	ld a, c

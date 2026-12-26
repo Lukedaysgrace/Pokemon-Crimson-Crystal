@@ -31,8 +31,7 @@ MountMortarB1FDuraludonText:
 	done
 
 LoadMountMortarDuraludonPalette::
-; No other object on this map uses blue. Keep Duraludon's gray body opaque
-; and its blue accents distinct, without changing the boulder or item balls.
+; Duraludon has its own colors in the blue slot, which nothing else here uses.
 	ld a, [wMapGroup]
 	cp GROUP_MOUNT_MORTAR_B1F
 	ret nz

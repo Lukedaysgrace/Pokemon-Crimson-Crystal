@@ -27,11 +27,8 @@ Route25_MapScripts:
 	end
 
 .Objects:
-; An object event flag reads as VISIBLE until something sets it, so both cape
-; objects have to be hidden explicitly on a fresh save. Rather than trust the
-; flags, derive both objects' visibility from the event state on every map
-; load. Clear the old loss flag as a save migration so players who lost under
-; the previous permanent-loss behavior can retry the battle too.
+; Set both objects' visibility from the story events on every load.
+; Older saves have a loss flag, so clear it to allow a retry.
 	clearevent EVENT_CRYSTAL_CAUGHT_MEW
 	checkevent EVENT_ROUTE_25_CAUGHT_MEW
 	iftrue .MewIsGone
@@ -120,8 +117,7 @@ Route25BillGSBallCallScript:
 	end
 
 Route25MewAppearsScript:
-; MEW drifts out over the cape the first time the player comes this way after
-; defeating ERIKA and earning the RAINBOWBADGE.
+; Mew appears once the player has beaten Erika.
 	checkevent EVENT_ROUTE_25_MEW_APPEARED
 	iftrue .Done
 	checkflag ENGINE_RAINBOWBADGE
@@ -142,19 +138,10 @@ Route25MewAppearsScript:
 .Done:
 	end
 
-; Stepping down onto the top of the jetty while MEW is still out there brings
-; CRYSTAL walking in from the west along the clearing. One guard per trigger
-; tile: each one parks her hidden object 5 tiles due west of the player before
-; the shared scene runs, so a single RIGHT x5 walk always ends at (player x, 7),
-; directly above them.
-;
-; The 5-tile spacing is a hard engine limit, not a style choice: an object
-; whose current AND initial coords are both outside the player's visible
-; window (x within player +/-5ish; see .CheckObjectStillVisible in
-; engine/overworld/map_objects.asm) is DELETED the frame after `appear`, and
-; the applymovement below then waits forever for a walk that no object is
-; performing - the soft-lock this replaces. Spawning at exactly player x - 5
-; is both safe and one tile past the left edge of the screen.
+; Crystal walks in from the west when the player steps onto the jetty. Each
+; trigger places her 5 tiles west of the player.
+; Don't place her further away: objects off screen get deleted, and
+; applymovement would never end.
 
 Route25CrystalApproachScript46:
 	checkevent EVENT_BEAT_CRYSTAL_CERULEAN_CAPE
@@ -197,10 +184,7 @@ Route25CrystalApproachScript49:
 	end
 
 Route25CrystalMewApproachScene:
-; The guard already parked her at (player x - 5, 7). She appears just off the
-; west edge of the screen, walks right along the clearing, and stops at
-; (player x, 7) - directly above the player on the jetty's top step - facing
-; down at them.
+; She appears at the left edge and walks right until she is above the player.
 	special FadeOutMusic
 	pause 10
 	cry MEW
@@ -212,11 +196,8 @@ Route25CrystalMewApproachScene:
 	sjump Route25CrystalMewSceneFinish
 
 Route25CrystalMewScene:
-; Fallback: the player reached MEW without crossing the approach row (climbed
-; the jetty from the shore and talked to MEW straight away). They could be
-; anywhere around MEW, so she walks to (46, 7) overlooking the steps and the
-; two face each other from there. (44, 7) is within the visible window for
-; every tile the player can talk to MEW from (x 46-49).
+; The player came from the shore and talked to Mew first, so she walks to (46,
+; 7) instead.
 	special FadeOutMusic
 	pause 10
 	cry MEW
@@ -308,9 +289,8 @@ Route25MewScript:
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
 	loadwildmon MEW, 60
 	startbattle
-; MEW leaves the cape whatever happens: a catch ends the chase, and a KO or a
-; run means it slipped away for good. Record which one before
-; reloadmapafterbattle, because that reload re-runs .Objects.
+; Mew leaves in any case. Check for a catch before reloadmapafterbattle, which
+; runs .Objects again.
 	special CheckCaughtWildMon
 	iffalse .GotAway
 	setevent EVENT_ROUTE_25_CAUGHT_MEW
@@ -326,9 +306,8 @@ Route25MewScript:
 	special FadeOutMusic
 	playmusic MUSIC_CRYSTAL_ENCOUNTER
 
-; The wandering MEW can be caught from any walkable tile in the 4-by-5 cape
-; area. CRYSTAL starts at (48, 7), chooses the free tile immediately beside
-; the player's current column, then walks down to their current row.
+; Mew can be caught anywhere on the cape. Crystal starts at (48, 7) and walks
+; down next to the player.
 	readvar VAR_XCOORD
 	ifequal 46, .ApproachLeft
 	ifequal 48, .ApproachRight
@@ -388,9 +367,7 @@ Route25MewScript:
 
 .CrystalLeaves:
 
-; Re-anchor her beside the player so the visibility culler cannot delete her
-; during the exit. Return to the clearing row using the player's unchanged Y
-; coordinate, then leave west along the known-safe row.
+; Place her next to the player, so she isn't deleted while walking off.
 	writeobjectxy ROUTE25_CRYSTAL
 	disappear ROUTE25_CRYSTAL
 	appear ROUTE25_CRYSTAL
@@ -504,8 +481,7 @@ TrainerCooltrainermKevin:
 	iftrue .AfterNuggetBridge
 	writetext CooltrainermKevinRewardText
 	buttonsound
-	; the two prizes are given separately so a full ITEM pocket can't
-	; hand out the SCOPE LENS again every time the RARE CANDY doesn't fit
+	; give the prizes separately, in case only one fits
 	checkevent EVENT_GOT_NUGGET_BRIDGE_SCOPE_LENS
 	iftrue .GiveRareCandy
 	verbosegiveitem SCOPE_LENS
@@ -549,8 +525,7 @@ Route25MewDriftMovement:
 	step_end
 
 Route25CrystalLeavesMovement:
-; She has returned to the clearing row at x=47-49, so she can head west
-; through the gap in the cliff line regardless of where MEW was caught.
+; She is back on the clearing's row, so she can leave to the west.
 	step LEFT
 	step LEFT
 	step LEFT
@@ -560,8 +535,7 @@ Route25CrystalLeavesMovement:
 	step_end
 
 Route25CrystalApproachMovement:
-; Relative walk, shared by all four triggers: from (player x - 5, 7) five
-; tiles east to (player x, 7), directly above the player.
+; From (player x - 5, 7) to right above the player.
 	step RIGHT
 	step RIGHT
 	step RIGHT
@@ -703,10 +677,8 @@ Route25CrystalLossText:
 
 
 
-; CRYSTAL's CERULEAN CAPE dialogue is too large to fit in this map's bank.
-; It lives in data/text/route25_cape.asm and is read with farwritetext.
-; Route25CrystalWinText/LossText have to stay here: winlosstext takes near
-; pointers into the script's own bank.
+; Crystal's other text is in data/text/route25_cape.asm. The win and loss
+; texts must be in this bank.
 
 Route25MewText:
 	text "Myuu?"
@@ -937,14 +909,11 @@ Route25_MapEvents:
 	db 8 ; coord events
 	coord_event 42,  6, SCENE_ROUTE25_MISTYS_DATE, Route25MistyDate1Script
 	coord_event 42,  7, SCENE_ROUTE25_MISTYS_DATE, Route25MistyDate2Script
-; x=44 is the only gap in the cliff line, so the player has to cross one of
-; these two tiles to reach the cape at all.
+; The only way to the cape leads over one of these two tiles.
 	coord_event 45,  6, -1, Route25MewAppearsScript
 	coord_event 45,  7, -1, Route25MewAppearsScript
-; Top row of the stone jetty only - one guard per tile so CRYSTAL can walk to
-; whichever tile the player stopped on. A player who climbs the jetty from the
-; shore also crosses this row before reaching the clearing; if they talk to
-; MEW while still on the steps, the Route25MewScript fallback covers it.
+; Top row of the jetty. Route25MewScript covers players who come from the
+; shore.
 	coord_event 46,  8, -1, Route25CrystalApproachScript46
 	coord_event 47,  8, -1, Route25CrystalApproachScript47
 	coord_event 48,  8, -1, Route25CrystalApproachScript48

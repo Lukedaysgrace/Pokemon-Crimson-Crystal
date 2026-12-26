@@ -103,4 +103,4 @@ OCEAN_FRAME_TILES  EQU 9  ; tiles per step (FRAME_TILES in tools/ocean_water/bui
 ; parameters for OceanWaterAnimTrampoline (passed in e)
 	const_def
 	const OCEAN_ANIM_SEA  ; animate the open-sea tiles
-	const OCEAN_ANIM_CALM ; keep the open-sea tiles showing calm water (maps beside the sea)
+	const OCEAN_ANIM_CALM ; calm water in the open sea tiles

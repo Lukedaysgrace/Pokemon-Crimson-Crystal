@@ -1,7 +1,6 @@
 LoadGoldenrodShuckleSignPalette::
-; Goldenrod has no rock-paletted objects or effects. Its neon Shuckle sign
-; (SHUCKS bar) uses the slot: switched off by day, dark at night until
-; AnimateShucksNeonSign (tileset_anims.asm) fades it up and down.
+; The Shuckle sign uses the rock OBJ palette. AnimateShucksNeonSign fades it
+; at night.
 	ld a, [wMapGroup]
 	cp GROUP_GOLDENROD_CITY
 	ret nz

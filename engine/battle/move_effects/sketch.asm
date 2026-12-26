@@ -13,8 +13,7 @@ BattleCommand_Sketch:
 ; If the opponent has a substitute up, fail.
 	call CheckSubstituteOpp
 	jp nz, .fail
-; A transformed user only has a temporary battle moveset. Do not let Sketch
-; write that temporary slot back into its permanent party moves.
+; A transformed user's moves are temporary, so don't save them.
 	ld a, BATTLE_VARS_SUBSTATUS5
 	call GetBattleVarAddr
 	bit SUBSTATUS_TRANSFORMED, [hl]
@@ -59,8 +58,7 @@ BattleCommand_Sketch:
 	ld hl, SKETCH
 	call GetMoveIDFromIndex
 	pop hl
-; Bounded (audit 2026-08-28 #1): via Sleep Talk the user need not know
-; Sketch, and an unbounded backwards scan would walk out of the move slots.
+; Sleep Talk's user may not know Sketch, so stop at the last slot.
 	ld c, NUM_MOVES
 .find_sketch
 	dec hl

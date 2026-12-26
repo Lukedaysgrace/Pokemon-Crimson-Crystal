@@ -1,7 +1,5 @@
 ; Every Pokémon sorted in New Pokédex Order.
-;
-; Internal species constants remain unchanged. Families are grouped here so the
-; regional numbers can change without disturbing party data or existing species IDs.
+; Only affects the regional numbers, not the species constants.
 
 NewPokedexOrder:
 	dw CHIKORITA

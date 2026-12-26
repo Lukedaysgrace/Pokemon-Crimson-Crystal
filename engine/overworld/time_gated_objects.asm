@@ -1,21 +1,7 @@
-; Keep the time-dependent parts of a map in step with the clock while the
-; player stands on it, instead of only when the map is next loaded.
-;
-; Palettes, Goldenrod's streetlights and harsh sunlight already follow the
-; clock through _TimeOfDayPals. Two things did not:
-;  - NPCs with a time window in their object_event (Mom's three spots in the
-;    player's house, the Route 45 Gramps, the morning/day/night shopkeepers
-;    and Game Corner regulars) and the weekday/hour visitors that a map's
-;    MAPCALLBACK_OBJECTS script shows or hides (Santos, Frieda, Monica, ...).
-;    They only changed on a warp or connection, so an NPC could stay put long
-;    after his hours were over, or never turn up while the player waited.
-;  - The day/night song pairs (data/maps/night_music.asm). Dusk or dawn
-;    arriving while standing on Route 29 kept the old song until the next map.
-;
-; Farcalled every overworld frame from HandleMapTimeAndJoypad. It only does
-; work once per clock hour (every time window and weekday change falls on an
-; hour boundary), and only once no script is running and the player has come
-; to rest, so nothing is pulled out from under a conversation or a step.
+; Update NPCs with time windows and day/night music while the player stays on
+; a map.
+; Called every frame, but only acts once per hour, when no script is running
+; and the player stands still.
 
 RefreshTimeGatedMapState::
 	ldh a, [hHours]
@@ -34,9 +20,7 @@ RefreshTimeGatedMapState::
 	call RefreshNightMapMusic
 	call RerunTimedObjectCallback
 
-	; Goldenrod City keeps its own night clock for the trash-can Munchlax
-	; (GoldenrodCityRefreshTrashClock), which also depends on whether it was
-	; already caught or fought. Leave that map's objects to it.
+	; Goldenrod handles its own objects (GoldenrodCityRefreshTrashClock).
 	ld a, [wMapGroup]
 	cp GROUP_GOLDENROD_CITY
 	jr nz, RefreshTimeWindowObjects
@@ -46,8 +30,8 @@ RefreshTimeGatedMapState::
 	; fallthrough
 
 RefreshTimeWindowObjects:
-; Show or hide every map object whose object_event carries an hour or
-; morning/day/night window, exactly as LoadObjectMasks would on a reload.
+; Show or hide objects with an hour or time of day window, like
+; LoadObjectMasks.
 	ld e, FALSE ; e = something was unmasked
 	ld bc, wMapObjects + OBJECT_LENGTH
 	ld a, 1
@@ -104,8 +88,7 @@ RefreshTimeWindowObjects:
 	jr .next
 
 .show
-	; Never drop an NPC onto the player. Leave it masked and look again on
-	; the next frame, once the player has stepped off its tile.
+	; Don't spawn an NPC on the player. Try again next frame.
 	ld hl, MAPOBJECT_X_COORD
 	add hl, bc
 	ld a, [hl]
@@ -150,7 +133,6 @@ RefreshTimeWindowObjects:
 
 TimeGatedObjectFlagMask:
 ; bc = map object. a = 0 if its event flag lets it show, -1 if not.
-; Same rule as CheckObjectFlag (engine/overworld/map_objects_2.asm).
 	ld hl, MAPOBJECT_EVENT_FLAG
 	add hl, bc
 	ld a, [hli]
@@ -177,10 +159,8 @@ TimeGatedObjectFlagMask:
 	ret
 
 RerunTimedObjectCallback:
-; A handful of maps decide in their MAPCALLBACK_OBJECTS script which weekday
-; or hour visitor is present. Those scripts are nothing but appear/disappear
-; decisions, so running them again here is what a reload would do; appear and
-; disappear spawn and remove the objects themselves.
+; Some maps show visitors in their MAPCALLBACK_OBJECTS script, so run it
+; again.
 	ld a, [wMapGroup]
 	ld b, a
 	ld a, [wMapNumber]
@@ -210,10 +190,7 @@ TimedObjectCallbackMaps:
 	db -1
 
 RefreshNightMapMusic:
-; Swap a day song for its night version (or back) when the hour crosses
-; dusk or dawn, with the same fade a map change uses. Only while the map's
-; own song is what is actually playing: surfing, cycling, a scripted song or
-; a fade already under way are left alone.
+; Switch between day and night music, unless something else is playing.
 	ld a, [wMusicFade]
 	and a
 	ret nz

@@ -86,7 +86,7 @@ LanceGetPasswordScript:
 	follow TEAMROCKETBASEB3F_LANCE, TEAMROCKETBASEB3F_DRAGONITE
 	callasm LanceDragoniteYieldApproach
 	applymovement TEAMROCKETBASEB3F_LANCE, LanceDragoniteConfrontRocketMovement
-	; They are now adjacent: seed the normal trailing step for the return.
+	; They are next to each other now, so he can follow.
 	follow TEAMROCKETBASEB3F_LANCE, TEAMROCKETBASEB3F_DRAGONITE
 	pause 60
 	applymovement TEAMROCKETBASEB3F_LANCE, LanceDragoniteReturnMovement
@@ -123,8 +123,8 @@ LanceDragoniteSleepingRocketMovement:
 	ret
 
 LanceDragoniteKnockOutRocket:
-	; The scene cannot be interrupted by saving. Its existing departure flag
-	; also preserves the sleeping grunt without adding any saved state.
+	; The player can't save during this scene, and its flag also covers the
+	; sleeping grunt.
 	ld de, EVENT_TEAM_ROCKET_BASE_B3F_LANCE_PASSWORDS
 	ld b, SET_FLAG
 	call EventFlagAction
@@ -144,8 +144,7 @@ LanceDragoniteKnockOutRocket:
 	add hl, bc
 	set FIXED_FACING_F, [hl]
 	set SLIDING_F, [hl]
-	; Replace only this variable sprite's reserved tiles, keeping all other
-	; actors and their VRAM assignments intact at the moment of impact.
+	; Only replace this sprite's tiles.
 	ld hl, OBJECT_SPRITE_TILE
 	add hl, bc
 	ld a, [hl]
@@ -166,8 +165,7 @@ LanceDragoniteKnockOutRocket:
 	ret
 
 LanceDragoniteYieldApproach:
-	; The initial diagonal must not make Dragonite walk across Lance's path.
-	; Watch him pass, then let follow seed the adjacent return step normally.
+	; Dragonite waits until Lance has passed, then follows.
 	ld a, movement_turn_head + UP
 	ld [wFollowMovementQueue], a
 	ret

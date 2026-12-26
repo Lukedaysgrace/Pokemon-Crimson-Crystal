@@ -11,8 +11,7 @@ GravekeepersHouse_MapScripts:
 	end
 
 GravekeepersHouseDoorScript:
-; Fires on the two tiles just inside the door. Until both gravestones are
-; clean, the old man throws the player straight back out into the crypt.
+; Until both gravestones are clean, the old man throws the player back out.
 	checkevent EVENT_CLEANED_GRAVE_1
 	iffalse .ThrowOut
 	checkevent EVENT_CLEANED_GRAVE_2

@@ -1,17 +1,14 @@
 ; Double battles: the battle screen. See docs/double-battles.md section 5.
-; (same section as engine/battle/double_battle.asm)
-;
-;    col 0     6      13     19
+; col 0     6      13     19
 ; row 0  [E-L HUD][ E-L pic ][ E-R pic ]   enemy pics 7x7
-;     4  [E-R HUD]
+; 4  [E-R HUD]
 ; row 7  [ P-L  ][ P-R  ][ P-L HUD ]       player pics 6x6
-;    10                  [ P-R HUD ]
+; 10                  [ P-R HUD ]
 ; row 13 [------ text box (rows 13-17) ------]
-;
-; VRAM: positions 0/1 use the singles locations in bank 0 (vTiles2 $31/$00).
-; Bank 1 BG tiles: $00-$7f animated front pic buffer, $80-$88 red HP fills,
-; $89-$a6 narrow HUD text, $a7/$a8 coloured gender symbols, $a9 blank,
-; $ab-$ce right player pic, $cf-$ff right enemy pic.
+; VRAM: positions 0/1 use the singles locations in bank 0. Bank 1:
+; $00-$7f animated frontpic buffer, $80-$88 red HP fills, $89-$a6 HUD text,
+; $a7/$a8 gender symbols, $a9 blank, $ab-$ce right player pic, $cf-$ff right
+; enemy pic
 
 DB_TILE_RED_FILL    EQU $80
 DB_TILE_BLANK1      EQU $a9
@@ -21,7 +18,7 @@ DB_TILE_TEXT_ER     EQU $8e ; 5 tiles
 DB_TILE_TEXT_PL     EQU $93 ; 11 tiles (7 used)
 DB_TILE_TEXT_PR     EQU $9e ; 9 tiles (7 used)
 DB_TILE_MALE        EQU $a7 ; ♂ in colour 2: blue in the EXP palette
-DB_TILE_FEMALE      EQU $a8 ; ♀ in colour 1: red in the HP bar palette
+DB_TILE_FEMALE      EQU $a8 ; red in the HP bar palette
 DB_TILE_PIC_PR      EQU $ab
 DB_TILE_PIC_ER      EQU $cf
 
@@ -104,7 +101,7 @@ DB_PicCoord:
 	ld b, a
 	pop af
 	ld c, DBL_PICH
-	jp DB_Layout_c
+	; fallthrough
 
 DB_Layout_c:
 	call DB_Layout
@@ -320,9 +317,7 @@ DB_SaveRow12::
 	ret
 
 DB_TextboxFixup::
-; Farcalled from CommitTilemapAndAttrmap. A freshly drawn standard battle
-; text box (rows 12-17) becomes the doubles one (rows 13-17): row 12 goes
-; back to the field and row 13 becomes the top border.
+; Shrink a newly drawn battle text box (rows 12-17) to rows 13-17.
 	ld a, [wBattleMode]
 	and a
 	ret z
@@ -334,7 +329,7 @@ DB_TextboxFixup::
 	ret z
 	ld a, [wDBFullMenu]
 	and a
-	ret nz ; a text box over the party menu or bag keeps the singles shape
+	ret nz ; over the party menu or bag, keep the singles shape
 	ld a, [wTileMap + 12 * SCREEN_WIDTH]
 	cp "┌"
 	ret nz
@@ -368,9 +363,7 @@ DB_TextboxFixup::
 	ret
 
 DB_MenuBoxFixup::
-; After Draw2DMenu draws the battle menu (cols 8-19 from row 12): like the
-; doubles text box, its top edge goes on row 13 and row 12 stays the field
-; (the right-hand player pic's bottom row and HP numbers).
+; Move the battle menu's top border from row 12 to row 13 too.
 	ld a, [wDBScreenActive]
 	and a
 	ret z
@@ -471,8 +464,7 @@ DB_LoadHUDTiles:
 	ret
 
 DB_GfxEndScreen::
-; The battle is decided: back to the singles screen (empty field, singles
-; text box and palettes) for the trainer's slide-in and the closing texts.
+; The battle is over: back to the singles screen for the closing texts.
 	ld a, [wDBScreenActive]
 	and a
 	ret z
@@ -545,9 +537,8 @@ DB_BuildAttrMapNoApply::
 	jp DB_SaveRow12
 
 .empty
-; Nobody stands here, so its cells now get the text palette in bank 0. A
-; right-hand spot left empty (a faint) still holds the bank 1 blank there,
-; which in bank 0 is the font's "j": make those cells the bank 0 blank.
+; Nobody is here, so use the text palette in bank 0. The bank 1 blank tile is
+; a "j" in bank 0, so replace it.
 	ld a, [wDBGfxPos]
 	call DB_PicCoord
 .row
@@ -571,20 +562,13 @@ DB_BuildAttrMapNoApply::
 	jr .next
 
 DB_MoveInfoBoxTop::
-; MoveInfoBox, doubles: the arrow over the Pokemon choosing would sit on the
-; box's edge, so it is hidden while the move list is open (BattleMenu and
-; the target cursor show it again). The box itself is reshaped once it is
-; filled in (DB_MoveInfoBoxTighten).
+; Hide the arrow while the move list is open, as it would overlap the box.
 	jp DB_HideArrow
 
 DB_MoveInfoBoxTighten::
-; End of BattleMoveInfoStats, doubles. The info box is drawn on rows 8-12
-; with its three lines on rows 9-11; it moves up a row (rows 7-11), with no
-; gap, and covers the whole left-hand player pic with row 12's blank, so
-; its icons can borrow that pic's palette (LoadBattleCategoryAndTypePals)
-; without recolouring anything on screen (the HP bar palettes stay put).
-; Row 12 gets back the move list's own top edge under the box. The battle
-; menu's snapshot brings everything back when the list closes.
+; Move the info box up a row to rows 7-11. It covers the left player pic, so
+; its icons can borrow that pic's palette.
+; Closing the list restores everything.
 	ld b, 7
 .row
 	; row b <- row b + 1, tiles and attributes, columns 0-10
@@ -657,8 +641,7 @@ RestoreMoveMenuScreen::
 	lb bc, 3, 1
 	ld a, PAL_BATTLE_BG_PLAYER_HP
 	call FillBoxWithByte
-	; (10, 11) is the EXP bar's first cell, not part of the HP box. Giving it
-	; the HP palette turned the start of the bar red/yellow at low HP.
+	; (10, 11) is the exp bar's first cell, so don't use the HP palette.
 	ld a, PAL_BATTLE_BG_EXP
 	ldcoord_a 10, 11, wAttrMap
 	call CGBOnly_CopyTilemapAtOnce
@@ -667,8 +650,7 @@ RestoreMoveMenuScreen::
 	ret
 
 DB_GfxRedrawField::
-; Full redraw after a full-screen menu (party, bag). Nothing reaches the
-; screen until the final commit; palettes come on after it.
+; Full redraw after the party menu or bag, hidden until the last commit.
 	xor a
 	ldh [hBGMapMode], a
 	call DB_LoadNaturalPair ; (no ally target mirrored in the areas)
@@ -736,11 +718,8 @@ DB_GfxLoadPicSafe:
 	jp DB_LoadPair
 
 DB_AnimObjOffset::
-; Farcalled from BattleAnimOAMUpdate (bc = the object). Battle animations
-; are scripted for the singles pic spots; here their coordinates are mapped
-; onto the battlers actually involved. The foe-side spot moves by dE, the
-; player-side spot by dP, and points in between by a blend of the two
-; (by horizontal position), so a projectile still travels from user to target.
+; bc = object. Battle animations are made for the singles positions, so shift
+; them to the actual battlers. Points in between blend both shifts.
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -748,8 +727,6 @@ DB_AnimObjOffset::
 	push de
 	call DB_AnimObjBank
 	; x position -> blend weight (0 at the foe's pic, 32 at the player's).
-	; The two singles pics don't overlap horizontally, so anything drawn on
-	; a pic follows that pic exactly; a projectile in between is blended.
 	ld a, [wBattleAnimTempXCoord]
 	cp DB_ANIM_FOE_X
 	jr c, .left_of_foe
@@ -809,8 +786,8 @@ DB_AnimObjOffset::
 	ret
 
 DB_AnimObjBank:
-; Head/feet sprites persist until anim_incobj, well after the BG effect
-; that created them ends. Use their framesets, not a flag on that effect.
+; Head and feet sprites outlive the BG effect that made them, so check their
+; framesets.
 	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID_HI
 	add hl, bc
 	ld a, [hl]
@@ -837,15 +814,15 @@ DB_ANIM_FOE_X    EQU 104 ; OAM x of the singles foe pic's left edge
 DB_ANIM_PLAYER_X EQU 72  ; ... and of the singles player pic's right edge
 DB_ANIM_BLEND    EQU DB_ANIM_FOE_X - DB_ANIM_PLAYER_X ; 32
 
-; Pic centres in OAM coordinates (x + 8, y + 16):
-;   singles foe (132, 44), singles player (48, 88)
-;   P-L (32, 96), E-L (84, 44), P-R (80, 96), E-R (140, 44)
-DB_AnimFoeDelta: ; position in the enemy area: centre - singles foe centre
+; Pic centers in OAM coordinates (x + 8, y + 16):
+; singles foe (132, 44), singles player (48, 88)
+; P-L (32, 96), E-L (84, 44), P-R (80, 96), E-R (140, 44)
+DB_AnimFoeDelta: ; position in the enemy area
 	db 32 - 132, 96 - 44  ; P-L (an ally target)
 	db 84 - 132, 0        ; E-L
 	db 80 - 132, 96 - 44  ; P-R (an ally target)
 	db 140 - 132, 0       ; E-R
-DB_AnimPlayerDelta: ; position in the player area: centre - singles player centre
+DB_AnimPlayerDelta: ; position in the player area
 	db 32 - 48, 96 - 88   ; P-L
 	db 84 - 48, 44 - 88   ; E-L (an ally target)
 	db 80 - 48, 96 - 88   ; P-R
@@ -853,8 +830,8 @@ DB_AnimPlayerDelta: ; position in the player area: centre - singles player centr
 
 DB_AnimLerp:
 ; b = dE, c = dP (signed), [wDBAnimTmp] = weight w (0..32)
-; -> a = dE + (dP - dE) * w / 32
-	; hl = sx(c) - sx(b)
+; a = dE + (dP - dE) * w / 32
+; hl = sx(c) - sx(b)
 	ld a, c
 	ld l, a
 	add a
@@ -872,7 +849,6 @@ DB_AnimLerp:
 	sbc d
 	ld h, a
 	; sign -> [wDBAnimTmp + 1], hl = |diff|
-	ld a, h
 	ld [wDBAnimTmp + 1], a
 	bit 7, h
 	jr z, .positive
@@ -914,11 +890,8 @@ DB_AnimLerp:
 	ret
 
 DB_BattlerGfx::
-; a = 1 or 2 rows. BattleAnimCmd_BattlerGFX_*Row in doubles: copy the foe
-; area battler's bottom rows (its feet) and the player area battler's top
-; rows (its head) into the sprite tiles the anim objects use. A right-hand
-; battler's pic is in VRAM bank 1, so its rows go to the bank 1 sprite
-; tiles (DB_AnimObjOffset sets those objects' bank bit).
+; a = 1 or 2 rows. Copy the foe's feet and the player's head into the sprite
+; tiles used by the animation. Right-hand battlers use VRAM bank 1.
 	ld [wDBAnimTmp], a
 	ld a, [wDBMirror]
 	and a
@@ -1026,8 +999,8 @@ DB_BattlerGfx::
 	ret
 
 .columns
-; de = first source tile, hl = destination; c columns, b = source column
-; height (tiles); copies [wDBAnimTmp] tiles per column
+; de = first source tile, hl = destination, c = columns, b = source height in
+; tiles. Copies [wDBAnimTmp] tiles per column.
 .column
 	push bc
 	push de
@@ -1048,7 +1021,7 @@ DB_BattlerGfx::
 	pop bc
 	push bc
 	ld a, b
-	swap a ; source column height in bytes (7 or 6 tiles: < 256)
+	swap a ; source column height in bytes
 	add e
 	ld e, a
 	adc d
@@ -1060,9 +1033,8 @@ DB_BattlerGfx::
 	ret
 
 DB_ClearPicRows::
-; a: bit 0 = area (0 player, 1 enemy), bit 1 = two rows. Blank the rows a
-; head/feet sprite was lifted from (a foe's bottom rows, a player
-; battler's top rows) of that area's battler.
+; a bit 0 = area (0 player, 1 enemy), bit 1 = two rows. Blank the rows that a
+; head or feet sprite replaces.
 	ld b, a
 	and 1
 	push bc
@@ -1131,9 +1103,8 @@ DB_AreaBGPalSlot::
 	ret
 
 DB_PicDestFor::
-; Farcalled from DBAnimPicDest: b = area (0 player, else enemy), de = the
-; singles VRAM address -> hl, with rVBK = 1 if that area's battler is on the
-; right.
+; b = area (0 player), de = singles VRAM address. Returns hl, with rVBK = 1
+; for a right-hand battler.
 	ld a, b
 	and a
 	jr z, .area_ok
@@ -1178,8 +1149,7 @@ DB_PicDestFor::
 	ret
 
 DB_DropPlayerSub::
-; Farcalled from DropPlayerSub/DropEnemySub: carry if the pic was reloaded
-; here. Mirrored battlers need their actual side's shape even on the left.
+; Carry if the pic was reloaded here.
 	xor a
 	jr DB_DropSub
 DB_DropEnemySub::
@@ -1193,15 +1163,13 @@ DB_DropSub:
 	call DB_AreaPosition
 	cp DB_NO_POSITION
 	ret z ; (nc)
-	; The enemy's singles path also uploads animation frames into bank 1,
-	; which doubles reserves for its own send-out buffer and HUDs.
+	; The singles path would overwrite doubles tiles in bank 1.
 	call DB_GfxLoadPicNoSub
 	scf
 	ret
 
 DB_GfxLoadPic:
-; a = position, loaded in one of the areas: decompress its pic into its VRAM
-; slot, or its Substitute doll / Minimize shape when it has one.
+; a = loaded position. Load its pic, or its Substitute or Minimize shape.
 	ld [wDBGfxTmp + 2], a
 	call DB_PicArea
 	ld hl, wPlayerSubStatus4
@@ -1233,8 +1201,8 @@ DB_GfxLoadPic:
 	ret
 
 DB_PicArea:
-; [wDBGfxTmp + 2] = position -> [wDBGfxTmp + 3] = the area holding it
-; (0 player, 1 enemy; an ally target can sit in the other side's area), z if 0
+; [wDBGfxTmp + 2] = position. Sets [wDBGfxTmp + 3] to the area holding it (0
+; player, 1 enemy).
 	ld a, [wDBLoadedPlayer]
 	ld b, a
 	ld a, [wDBGfxTmp + 2]
@@ -1378,11 +1346,9 @@ DB_ClearPic::
 ; Send out, withdraw, faint
 
 DB_GfxSendOut::
-; a = position (loaded in its own area): pic, cry, front-pic animation, HUD.
-; No tiles-only BG map transfers meanwhile: a right-hand pic's cells change
-; VRAM bank, so tiles and attributes may only reach the screen together
-; (DB_CommitScreen).
-; (.done turns tiles-only transfers back on, as before.)
+; a = loaded position. Shows its pic, cry, animation and HUD.
+; Tiles and attributes must reach the screen together, so no tiles-only
+; transfers until .done.
 	ld [wDBGfxPos], a
 	xor a
 	ldh [hBGMapMode], a
@@ -1395,9 +1361,7 @@ DB_GfxSendOut::
 	call DB_GfxLoadPic
 	; this position's palette still holds whoever stood here before
 	farcall ReloadBattleAnimColors
-	; The pic starts hidden (its cells already in its own VRAM bank), and
-	; the singles send-out brings it in: the ball is thrown, pops open and
-	; the Pokemon comes out (then sparkles if it is shiny).
+	; The pic starts hidden, and the send-out animation reveals it.
 	ld a, [wDBGfxPos]
 	call DB_PicAttrs
 	ld a, [wDBGfxPos]
@@ -1420,8 +1384,7 @@ DB_GfxSendOut::
 	ld a, [wDBGfxPos]
 	and 1
 	jr z, .player_cry
-	; Keep the displayed species through AnimateFrontpic. It uses this
-	; value for frame pointers and dimensions as well as the cry.
+	; AnimateFrontpic also uses this for its frames and dimensions.
 	ld a, [wDBGfxPos]
 	call DB_GetAppearance
 	ld [wCurPartySpecies], a
@@ -1439,8 +1402,7 @@ DB_GfxSendOut::
 	set DB_SCREEN_UNPADDED_ANIM_F, [hl]
 	ld a, [wDBGfxPos]
 	call DB_PicCoord
-	ld d, 0
-	ld e, ANIM_MON_SLOW
+	ld de, ANIM_MON_SLOW
 	predef AnimateFrontpic
 	ld hl, wDBScreenActive
 	res DB_SCREEN_UNPADDED_ANIM_F, [hl]
@@ -1470,11 +1432,8 @@ DB_GfxSendOut::
 	jp LoadTileMapToTempTileMap
 
 DB_SendOutBallAnim:
-; [wDBGfxPos] = position, loaded in its own area with its pic in VRAM:
-; ANIM_SEND_OUT_MON as in singles (the ball thrown in the colour of the ball
-; a player's Pokemon was caught in, the poof, the Pokemon coming out), then
-; the shiny sparkles. The anim objects are mapped onto this position's pic
-; (DB_AnimObjOffset) and ANIM_BG_ENTER_MON shows its pic (DBBGEffect_Show).
+; [wDBGfxPos] = loaded position. Plays the send-out animation with the ball
+; the mon was caught in, then the shiny sparkles.
 	ldh a, [hBattleTurn]
 	push af
 	ld a, [wDBGfxPos]
@@ -1706,11 +1665,8 @@ DB_SetShown:
 	ret
 
 DB_DrawHUDInternal:
-; a = position: draw its compact HUD from its block (no screen commit).
-; The HUD is cleared and rebuilt in the maps over a few frames (its text
-; tiles are uploaded at VBlank); keep the BG map transfer off meanwhile so
-; the screen never shows it half drawn or blank (a blink after every HP
-; change).
+; a = position. Draws its HUD from its block.
+; Keep transfers off meanwhile, so it never appears half drawn.
 	ld [wDBGfxTmp], a
 	ldh a, [hBGMapMode]
 	push af
@@ -1742,7 +1698,7 @@ DB_DrawHUDInternal:
 	ld a, [wDBGfxTmp]
 	call DB_DrawHUDText
 	ld a, [wDBGfxTmp]
-	jp DB_DrawHUDBars
+	; fallthrough
 
 DB_DrawHUDBars:
 ; a = position, [wDBGfxTmp + 1/2] = HP to show (big endian)
@@ -1779,7 +1735,8 @@ DB_DrawHUDBars:
 	ld a, d
 	ld d, 3
 .bar
-; hl = row start, d = bar tiles, e = pixels, a = colour (0 green, 1 yellow, 2 red)
+; hl = row start, d = bar tiles, e = pixels, a = color (0 green, 1 yellow, 2
+; red)
 	push af
 	push hl
 	ld b, 0 ; end cap $6b
@@ -1831,8 +1788,8 @@ DB_DrawHUDBars:
 	ret
 
 DB_HPPixels:
-; b = bar length in px, [wDBGfxPos] = position, [wDBGfxTmp + 1/2] = HP.
-; Returns e = filled pixels, d = colour (0 green, 1 yellow, 2 red).
+; b = bar length in pixels. Returns e = filled pixels, d = color (0 green, 1
+; yellow, 2 red).
 	push bc
 	ld a, [wDBGfxPos]
 	ld c, DBB_MON + DB_MON_MAXHP
@@ -1875,7 +1832,7 @@ DB_HPPixels:
 	ld e, a
 	pop bc
 .scale
-; de = max HP, b = px -> e = HP * px / max (at least 1 while HP > 0)
+; de = max HP, b = px. Returns e = HP * px / max, at least 1 unless HP is 0.
 	ld a, [wDBGfxTmp + 1]
 	ld h, a
 	ld a, [wDBGfxTmp + 2]
@@ -2103,10 +2060,7 @@ DB_DrawHUDText:
 	ret
 
 DB_LoadGenderTiles:
-; The font's ♂ and ♀ as bank 1 tiles DB_TILE_MALE/DB_TILE_FEMALE: ♂ in
-; colour 2 (blue in the EXP palette), ♀ in colour 1 (red in the HP bar
-; palette). Loaded with the other HUD tiles (DB_LoadHUDTiles: the screen
-; setup, and the full redraw after the party menu or the bag).
+; Load ♂ and ♀ in the colors their palettes need.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wDBTextBuf)
@@ -2161,14 +2115,9 @@ DB_BuildGenderTiles:
 	ret
 
 DB_GetAppearance:
-; a = position -> a = displayed species, hl = wDBAppearanceDVs: a WRAM0
-; copy of the party struct's DVs, with its shiny/gender flags in
-; wDBAppearanceFlags (GetShinyGenderFlags and GetMonPicFemaleFormFromDVs
-; recognise the copy). The party structs are in WRAMX bank 1, but HUD and
-; palette redraws run with other banks selected (a banner dismissal uses
-; bank 2), where a party pointer read unrelated RAM: random gender symbols
-; and shiny palettes. Use the actual side, including when the partner is
-; loaded in a mirrored working area.
+; a = position. Returns a = displayed species, hl = wDBAppearanceDVs.
+; The DVs and flags are copied to WRAM0, as callers may have another WRAM bank
+; selected.
 	ld b, a
 	ldh a, [rSVBK]
 	push af
@@ -2386,9 +2335,8 @@ DB_WriteDecimal:
 	jp DB_WriteString
 
 DB_RenderNarrow:
-; Render the string at de (bank 5, "@" ends it) into c tiles at hl (bank 5),
-; two 4-pixel glyphs per tile. (The font and renderer live in their own
-; bank: engine/battle/double_battle_font.asm.)
+; Draw the string at de into c tiles at hl, two 4-pixel glyphs per tile.
+; Both are in WRAM bank 5.
 	ld a, l
 	ld [wDBRenderDest], a
 	ld a, h
@@ -2546,8 +2494,7 @@ DB_AnimateHPBar::
 	call DB_DrawHUDInternal
 	jp DB_CommitScreen
 .show
-; de = HP to draw. The bar's tiles and their VRAM bank (a red fill is in
-; bank 1) must reach the screen together, so commit both maps at once.
+; de = HP to draw. The red fill is in VRAM bank 1, so commit both maps.
 	ld a, d
 	ld [wDBGfxTmp + 1], a
 	ld a, e
@@ -2563,12 +2510,11 @@ DB_AnimateHPBar::
 ; Palettes (LoadDefaultBattlePalette hook): carry = handled here
 
 DB_DefaultBattlePaletteKind::
-; c = palette slot. Carry if doubles owns it: c = 0 back pic / 1 front pic
-; (b = species, hl = party DVs) / 2 green-red HP / 3 yellow HP.
-; On a miss, preserve c for LoadDefaultBattlePalette's normal dispatch.
+; c = palette slot (0 backpic, 1 frontpic, 2 green/red HP, 3 yellow HP), b =
+; species, hl = DVs.
+; Carry if doubles uses it. Otherwise preserves c.
 	ld a, c
-	ld b, DB_PLAYER_LEFT
-	ld c, 0
+	lb bc, DB_PLAYER_LEFT, 0
 	cp PAL_BATTLE_BG_PLAYER
 	jr z, .mon
 	ld b, DB_PLAYER_RIGHT
@@ -2626,11 +2572,8 @@ DB_DefaultBattlePaletteKind::
 ; Selection and target indicators: an OAM arrow over a pic
 
 DB_GfxShowSelecting::
-; "What will <MON> do?" in the dialogue box, in the regular battle font like
-; every other battle message, plus the arrow over the Pokemon choosing. The
-; battle menu then opens over the right of the box as in singles. (Beside
-; the menu there are only seven columns, too few for a ten-letter name at
-; full size, so the prompt is printed in the whole box first.)
+; Print "What will <MON> do?" and point the arrow at it. The menu then opens
+; over the right half.
 	farcall EmptyBattleTextbox
 	call DB_CommitScreen
 	call DB_StoreLoaded
@@ -2649,8 +2592,7 @@ DB_GfxShowSelecting::
 	jp DelayFrames
 
 DB_RearmPrompt::
-; BattleMenu entry (also coming back from the party menu, the bag, a refusal
-; message...): put the arrow back over the Pokemon choosing.
+; Coming back to BattleMenu: show the arrow again.
 	ld a, [wDBScreenActive]
 	and a
 	ret z
@@ -2658,18 +2600,16 @@ DB_RearmPrompt::
 	jp DB_ShowArrow
 
 DB_PromptRefresh::
-; Party menu / bag closing (screen still blank): those menus reused the pic
-; slots. The singles code has just reloaded the two Pokemon in the areas;
-; reload the others' pics and the coloured gender symbols.
+; Leaving the party menu or bag: the singles code reloaded the two loaded
+; mons, so reload the rest.
 	ld a, [wDBScreenActive]
 	and a
 	ret z
 	call DB_LoadGenderTiles
-	jr DB_ReloadOtherPics
+	; fallthrough
 
 DB_ReloadOtherPics::
-; Reload the pic of every shown battler that isn't in a working area (the
-; singles code reloads those two). For returns from full-screen menus.
+; Reload the pics of the battlers that aren't in a working area.
 	ld a, [wDBScreenActive]
 	and a
 	ret z
@@ -2720,8 +2660,7 @@ DB_ShowArrow:
 	ld a, [wDBGfxTmp]
 	and 1
 	jr nz, .below
-	; player pic: at the top of its box (back pics leave that row
-	; mostly empty), pointing down; above it are the foe HUDs
+	; player pics have an empty top row for the arrow
 	ld a, [wDBGfxTmp]
 	ld c, DBL_PICY
 	call DB_Layout
@@ -2894,15 +2833,6 @@ DBText_Target:
 ; ---------------------------------------------------------------------------
 ; Battle animation hooks: hide/show the pic and clear the HUD of a working area
 
-DB_BGEffectArea::
-; a = nz for the player area (BGEffect_CheckBattleTurn result) -> a = position
-	and a
-	ld a, 0
-	jr nz, .got
-	inc a
-.got
-	jp DB_AreaPosition
-
 DB_HideAreaPic::
 ; a = area (0 player, 1 enemy)
 	call DB_AreaPosition
@@ -2926,9 +2856,8 @@ DB_ClearAreaHUD::
 SECTION "Enemy Name Width", ROMX
 
 PlaceEnemyClassAndName::
-; <ENEMY> for trainers: place "<class> <name>" at bc, or only the trainer name
-; when the two don't fit on one text box line (duo classes such as SCHOOL KIDS
-; have long class names and two-person names). Returns bc = end of the text.
+; <ENEMY> for trainers: "<class> <name>", or just the name if both don't fit.
+; Returns bc = end of the text.
 	push bc
 	callfar Battle_GetTrainerName
 	call .TooWide

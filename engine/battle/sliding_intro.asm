@@ -69,11 +69,10 @@ BattleIntroSlidingPics:
 	ret
 
 .subfunction4
-	; Prepare the split before the first visible frame, including the pinned
-	; textbox. Filling every line with $90 briefly scrolled its first scanline.
+	; Prepare the split before the first visible frame, keeping the text box
+	; still.
 	ld d, $90
 	ld e, $72
-	jp .subfunction5
 
 .subfunction5
 	ld hl, wLYOverrides
@@ -84,8 +83,7 @@ BattleIntroSlidingPics:
 	dec c
 	jr nz, .loop4
 	ld a, e
-	; The HBlank handler applies entry LY to the NEXT scanline. Entry 95 must
-	; already be zero so the textbox's top line (96) never inherits picture SCX.
+	; HBlank applies each entry to the next scanline, so entry 95 is already 0.
 	ld c, $21 ; 33
 .loop5
 	ld [hli], a

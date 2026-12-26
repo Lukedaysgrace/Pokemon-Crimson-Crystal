@@ -2,8 +2,8 @@ SECTION "Double Battle Font", ROMX
 ; The doubles HUD's 4x8 font and its renderer (DB_RenderNarrow's far half).
 
 DB_RenderNarrowFar::
-; Render the string at de (bank 5, "@" ends it) into c tiles at hl (bank 5),
-; two 4-pixel glyphs per tile.
+; Draw the string at de into c tiles at hl, two 4-pixel glyphs per tile.
+; Both are in WRAM bank 5.
 	ld a, [wDBRenderDest]
 	ld l, a
 	ld a, [wDBRenderDest + 1]

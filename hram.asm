@@ -12,30 +12,20 @@ hRTCHours::   db ; ff8f
 hRTCMinutes:: db ; ff90
 hRTCSeconds:: db ; ff91
 
-; 60fps frame pacing. Set to $ff by the VBlank handler when a VBlank fired
-; while nothing was waiting inside DelayFrame - i.e. the main loop overran
-; its frame. NextOverworldFrame consumes it to skip its delay and stay on a
-; one-iteration-per-frame cadence. (Polished Crystal calls this hDelayFrameLY.)
+; $ff if a VBlank came while nothing was waiting for it, i.e. the main loop
+; overran its frame. See NextOverworldFrame.
 hVBlankLeaked:: db ; ff92
 
 	ds 1
 
 hHours:: db ; ff94
 
-; Second cherry blossom fall timer, in the padding byte that has always sat
-; between the clock values. A petal that falls at two or three times the base
-; speed used to read the one fall timer twice or three times over, which moved
-; it two or three pixels in a single frame and then held it still for the rest
-; of the window - the stutter that reads as lag. Instead each speed tier steps
-; its own timer a single pixel at a time, on frames the other tiers skip, and a
-; fast petal simply reads both. See RenderCherryBlossoms.
+; Second timer for falling petals. See RenderCherryBlossoms.
 hPetalFallTimerB:: db ; ff95
 
 hMinutes:: db ; ff96
 
-; Second cherry blossom drift timer, for the same reason: petals that lean
-; further over add this one to hWeatherXTimer rather than counting that timer
-; twice, so their sideways slide also moves one pixel at a time.
+; Second timer for drifting petals.
 hPetalDriftTimerB:: db ; ff97
 
 hSeconds:: db ; ff98
@@ -190,8 +180,7 @@ hSystemBooted:: db ; ffea
 hClockResetTrigger:: db ; ffeb
 hPalFadeMode:: db ; ffec
 
-; Music keepalive for long LCD-off graphics loads (see StartSoundKeepalive
-; in home/audio.asm). Cleared at boot along with the rest of HRAM.
+; Set while graphics load with the LCD off. See _StartSoundKeepalive.
 hSoundKeepaliveOn::    db ; ffed
 hSoundKeepaliveTima::  db ; ffee
 hSoundKeepaliveAccLo:: db ; ffef
@@ -203,19 +192,16 @@ hLCDInterruptFunctionTarget::
 hLCDInterruptFunctionTargetLo:: db ; fff2
 hLCDInterruptFunctionTargetHi:: db ; fff3
 
-; ReturnFarCall keeps the callee's a here so farcall returns a intact
-; (vanilla returned a = c). Dedicated byte: hBuffer is used by other home code.
+; Holds a across a farcall.
 hFarCallReturnA:: db ; fff4
 
-; Optional second general-purpose DMA run by DMATransfer right after the
-; hDMATransfer one (Bill's PC pushes the tilemap and the attribute map in a
-; single VBlank): wScratchAttrMap -> [hBGMapAddress] in the other VRAM bank.
-; hDMATransfer2 = blocks - 1, 0 = none.
+; A second DMA in the same VBlank, for Bill's PC: wScratchAttrMap ->
+; [hBGMapAddress] in the other VRAM bank.
+; Blocks - 1, or 0 for none.
 hDMATransfer2:: db ; fff5
 
-; Nonzero when the DVs last passed to GetUnownLetter belong to a female.
-; Picture/animation lookups use it to pick gender appearance forms
-; (see GetMonPicFormIndex). Paths without an individual mon clear it.
+; Nonzero if the DVs last passed to GetUnownLetter are a female's. See
+; GetMonPicFormIndex.
 hMonPicFemaleForm:: db ; fff6
 
 IF DEF(DEBUG_BATTLE)

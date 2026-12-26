@@ -7,10 +7,8 @@ INCLUDE "audio/music1.asm"
 SECTION "Audio 2", ROMX
 INCLUDE "audio/music2.asm"
 
-; Music1_BeginSong and Music1_Update map the song's own bank and carry on there, so
-; "Audio 1" and "Audio 2" need the same code at the same addresses. A change to
-; music1.asm has to be made in music2.asm too: without it, every song of "Audio 2"
-; runs the wrong code (wrong music and random crashes).
+; Every song's bank needs the same code at the same address, so any change to
+; music1.asm must also be made in music2.asm.
 MACRO assert_same_place
 	REPT _NARG
 		ASSERT Music1_\1 - _SetupSound == Music2_\1 - _SetupSound_2, \

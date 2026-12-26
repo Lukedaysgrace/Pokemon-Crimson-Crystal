@@ -62,14 +62,11 @@ OverworldBGMap:
 BattleBGMap:
 	ld b, SCGB_BATTLE_GRAYSCALE
 	call GetSGBLayout
-	call SetPalettes
-	ret
+	jp SetPalettes
 
 LoseWhiteOutMoney:
-; Gen 3+ whiteout penalty, instead of halving the player's money:
-; lose (badge factor) x (highest party level), capped at the money on hand.
-; Only losing to a trainer costs money; wild battles and poison don't.
-; The amount lost is left in hMoneyTemp for the whiteout text.
+; Losing to a trainer costs (badge factor) x (highest party level).
+; hMoneyTemp = the amount lost
 	farcall StubbedTrainerRankings_WhiteOuts
 
 	; Read and clear the "lost a battle" flags, so they can't leak

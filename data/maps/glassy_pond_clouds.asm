@@ -8,7 +8,6 @@ PondCloudLanes:
 
 Route31PondClouds:
 ; start tick, lane left edge x, cloud top y, lane width, speed (| flipped)
-; on average 1.7 on the water at once
 	pond_cloud    0, 312,  77, 168,  7 | POND_CLOUD_FLIP
 	pond_cloud  101, 256,  47, 224,  7 | POND_CLOUD_FLIP
 	pond_cloud  392, 256,  46, 224, 11

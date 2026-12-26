@@ -16,8 +16,7 @@ BattleCommand_Conversion2:
 	jr z, .failed
 	push hl
 	ld e, a
-	; d = that move's type; Hidden Power resists the type the opponent's
-	; mon actually used, not the move table's Normal placeholder
+	; d = the type the opponent's move really had
 	farcall HiddenPowerOpponentMoveType
 	pop hl
 	ld a, d

@@ -85,8 +85,7 @@ CeladonDeptStore6FLittleGirlScript:
 	closetext
 	end
 
-; Removing the last drink can free a Bag slot for the reward. If the
-; reward still won't fit, restore the drink and leave its gift unclaimed.
+; If the reward still doesn't fit without the drink, give the drink back.
 .ReturnFreshWater:
 	giveitem FRESH_WATER
 	sjump .NoRoom

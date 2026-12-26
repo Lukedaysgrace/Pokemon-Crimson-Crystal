@@ -1,7 +1,5 @@
-; Parental Bond is a real two-hit move. Replay the hit portion of the existing
-; script so damage, Substitute, items, contact abilities and secondary effects
-; all resolve separately. Preparation/PP/turn checks run only once. The state
-; is banked; every accessor restores rSVBK before calling ordinary battle code.
+; Parental Bond replays the hit part of the move script, so damage,
+; Substitute, items, abilities and effects resolve twice.
 
 ReadParentalBondState:
 	push bc
@@ -33,14 +31,11 @@ WriteParentalBondState:
 	ret
 
 PrepareParentalBond_Core::
-	; This initializer runs for every DoMove, including called/reflected
-	; scripts. CriticalText keeps the preceding hit's flag for Anger Point;
-	; fixed damage and Flail/Reversal have no critical command to reset it.
-	; Clear it while WRAM1 is still selected, before switching to state bank 2.
+	; Runs for every move, including called ones. Clear the last move's crit, as
+	; some moves never reset it.
 	xor a
 	ld [wCriticalHit], a
-	; A missed prior stab can arm a Disguise reveal without applying a hit.
-	; Discard that pending presentation, retaining the reflection guard bit.
+	; Drop a Disguise reveal left over from a missed move.
 	ld hl, wDisguiseBusted + 1
 	res 7, [hl]
 	ldh a, [rSVBK]
@@ -135,8 +130,7 @@ PrepareParentalBond_Core::
 	db -1
 
 CheckParentalBondSecondHit_Core::
-; Carry if accuracy was already checked on this move's first hit.
-	; A redirected Dragon Darts dart had its accuracy judged with the first.
+; Carry if accuracy was already checked for this move.
 	ld a, [wDBSpread]
 	cp DB_SPREAD_DARTS_RETRY
 	jr z, .yes
@@ -163,8 +157,7 @@ CheckParentalBondMove_Core::
 	ret
 
 ParentalBondHitPending_Core::
-; Carry if a living attacker will make its second hit. Life Orb and move
-; recoil are deferred until that hit; an early KO still pays recoil once.
+; Carry if the attacker will hit again. Recoil waits for the last hit.
 	call ReadParentalBondState
 	cp 1
 	jr nz, .no
@@ -179,8 +172,7 @@ ParentalBondHitPending_Core::
 	ret
 
 ParentalBondCommandGate_Core::
-; b = command. Carry skips it and resumes the dispatcher; otherwise b is
-; unchanged. One-time switching is deferred until both hits complete.
+; b = command. Carry to skip it. Switching waits until both hits are done.
 	push bc
 	push de
 	call ReadParentalBondState
@@ -226,8 +218,7 @@ ParentalBondCommandGate_Core::
 	jr z, .repeat
 	cp endmove_command
 	jp nz, .ordinary
-	; EndMoveEffect can write an early terminator on a miss, Present heal,
-	; KO, or other aborted script. Only the original end starts a replay.
+	; Only replay at the script's original end, not at an early one.
 	ld a, [wBattleScriptBufferAddress]
 	sub LOW(wBattleScriptBuffer)
 	ld d, a
@@ -304,8 +295,7 @@ ParentalBondCommandGate_Core::
 	ldh [rSVBK], a
 	jr .ordinary
 .fixed_counter
-	; Counter/Mirror Coat double the incoming damage in place. Reusing
-	; their result avoids doubling it again, including a first-hit HP cap.
+	; Counter and Mirror Coat already doubled the damage on the first hit.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wParentalBondState)
@@ -322,8 +312,7 @@ ParentalBondCommandGate_Core::
 	ld [wCurDamage + 1], a
 	jr .skip
 .present_power
-	; Present chooses its power/healing mode once per move. The damaging
-	; branch leaves the selected index in wPresentPower for its second hit.
+	; Present keeps its power for the second hit.
 	ld a, [wPresentPower]
 	ld e, a
 	ld d, 0
@@ -338,8 +327,7 @@ ParentalBondCommandGate_Core::
 .ordinary
 	pop de
 	pop bc
-	; The after-move defender event belongs to the battlers that took part
-	; in the attack. Resolve it before either side's switch replaces them.
+	; Run the defender's after-move event before anyone switches.
 	ld a, b
 	cp uturn_command
 	jr z, .before_switch
@@ -365,8 +353,7 @@ ParentalBondCommandGate_Core::
 	db 40, 80, 120
 
 MarkAfterMoveAbilitiesPending_Core::
-; Before HP application: Substitute damage clears wCurDamage afterward,
-; but it still counts as a landed hit for Life Orb's once-per-move recoil.
+; Substitute damage also counts as a hit for Life Orb.
 	ld a, [wAttackMissed]
 	and a
 	ret nz
@@ -439,8 +426,7 @@ RecordParentalBondDamage_Core::
 	ld [wParentalBondTotalDamage], a
 	ld [wParentalBondTotalDamage + 1], a
 .restore
-	; Berserk observes the holder's HP loss after the entire move, including
-	; native multi-hit moves. Substitute HP never enters that total.
+	; Berserk checks the HP lost to the whole move, excluding the Substitute's.
 	ld a, [wHitSubstitute]
 	and a
 	jr nz, .restore_bank
@@ -489,8 +475,7 @@ ClearMoveDamageToHolder_Core::
 	ret
 
 ReadAfterMoveAbilitiesPending_Core::
-; b = TRUE for a landed hit, including Substitute/Disguise hits with no
-; HP loss to the holder. Cleared when its after-move events are consumed.
+; b = TRUE if the move hit, even a Substitute or Disguise.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wAfterMoveAbilitiesPending)
@@ -502,8 +487,7 @@ ReadAfterMoveAbilitiesPending_Core::
 	ret
 
 QuarterParentalBondDamage_Core::
-; Only ordinary calculated damage is reduced. Fixed-damage commands never
-; call this helper. Round as the modern modifier does, with minimum 1.
+; Reduce the second hit's damage, to at least 1. Fixed damage never gets here.
 	call ReadParentalBondState
 	cp 2
 	ret nz

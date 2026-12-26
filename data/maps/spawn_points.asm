@@ -21,9 +21,8 @@ SpawnPoints:
 	spawn CELADON_CITY,               29, 10
 	spawn FUCHSIA_CITY,               19, 28
 	spawn CINNABAR_ISLAND,            11, 12
-; The INDIGO PLATEAU fly point sits south of the POKECENTER doors so the
-; player can't land on the blocking GRAMPS or his trigger tiles
-; (see maps/Route23.asm)
+; South of the Pokecenter, away from the Gramps blocking it (see
+; maps/Route23.asm)
 	spawn ROUTE_23,                    9,  8
 
 	spawn NEW_BARK_TOWN,              13,  6

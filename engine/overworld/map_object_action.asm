@@ -53,8 +53,7 @@ SetFacingStepAction:
 	bit SLIDING_F, [hl]
 	jp nz, SetFacingCurrent
 
-	; Decide from the resolved sprite type, not the raw variable id. Icons
-	; bounce between their two frames; standing sheets keep their own facing.
+	; Check the resolved sprite type, as the ID may be a variable sprite.
 	ld hl, OBJECT_SPRITE
 	add hl, bc
 	ld a, [hl]
@@ -93,8 +92,8 @@ SetFacingHostessDance:
 	ld hl, OBJECT_STEP_FRAME
 	add hl, bc
 	inc [hl]
-	; Cycle front, first dance pose, front, second dance pose. Each pose
-	; lasts 16 updates. The dance poses use the standing up and left tile slots.
+	; Front, first dance pose, front, second dance pose, 16 updates each. The
+	; poses use the up and left tiles.
 	ld a, FACING_STEP_DOWN_0
 	bit 4, [hl]
 	jr z, .show_pose
@@ -301,9 +300,7 @@ SetFacingFishingBoatStill:
 	ret
 
 SetFacingStandBGAligned:
-; Standing still, but four pixels lower: standing sprites are normally drawn
-; four pixels above their tile, which would misalign a sprite that sits in
-; background art (Goldenrod's neon Shuckle in its sign board).
+; Standing, but four pixels lower, for sprites that sit in background art.
 	call SetFacingCurrent
 	ld hl, OBJECT_SPRITE_Y_OFFSET
 	add hl, bc
@@ -320,8 +317,7 @@ SetFacingApricornFrame:
 	ld hl, OBJECT_FACING_STEP
 	add hl, bc
 	ld [hl], a
-; Background tiles sit four pixels below standing sprites. Keep the fruit
-; in the same place on the canopy when Route 42 draws its trees as tiles.
+; Background tiles are four pixels lower than sprites, so shift the fruit.
 	ld hl, OBJECT_SPRITE_Y_OFFSET
 	add hl, bc
 	ld [hl], 0

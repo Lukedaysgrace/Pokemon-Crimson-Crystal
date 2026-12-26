@@ -1,32 +1,11 @@
-; Glassy ponds: still, clear water that mirrors the sky.
-;
-; The maps in GlassyPondMaps keep TILESET_JOHTO, but their ponds are drawn
-; with blocks $f1-$f4: still water, with a 4-pixel shadow cast by the bank
-; along the top and both sides of the water (none along the bottom, the side
-; the light comes from). Under a clear sky, the clouds drifting overhead show
-; in it as reflections (RenderPondReflections, engine/overworld/weather.asm).
-;
-; - The still water is colour 0 of the water palette, set to that palette's
-;   colour 1 on these maps (ApplyGlassyPondPalette). Colour 0 is the only BG
-;   colour that objects with the BG-priority flag show through, so the cloud
-;   reflections appear on open water and slip under the bank shadows, the
-;   banks and everything else.
-; - The still water tile replaces the calm water tile $14, which does not
-;   animate on these maps. The shadow tiles are TILESET_JOHTO's own VRAM bank
-;   1 tiles $59-$5b and $06 (GLASSY_POND_*_SLOT below); nothing else uses
-;   them, though the open sea draws its rocks over $59-$5b on its own maps.
-;
-; Art: gfx/tilesets/pond/shade.png, four 8x8 tiles in colour 2 on colour 0:
-; top, left, top-left (with its rounded inner corner) and top-right corner.
-; The right side uses the left tiles flipped. gfx/tilesets/johto.png holds
-; the same four tiles with the water in colour 1 instead, which is what map
-; editors show (on a pond map colours 0 and 1 are the same blue); in game,
-; these maps copy in the colour 0 versions so the clouds show on all of the
-; open water. Edit both together.
-;
-; To add a pond: list the map below, draw its pond with blocks $f1-$f4 (or
-; new blocks in the same style), and give it cloud lanes in PondCloudLanes
-; (engine/overworld/weather.asm).
+; Glassy ponds: still water that reflects the clouds (RenderPondReflections).
+; These maps draw their ponds with blocks $f1-$f4. The water is color 0, so
+; the reflections show on it, and the shadow tiles replace unused
+; TILESET_JOHTO tiles.
+; Art: gfx/tilesets/pond/shade.png. gfx/tilesets/johto.png has the same four
+; tiles with color 1 for map editors, so edit both.
+; To add a pond, list its map below, use blocks $f1-$f4 and add lanes to
+; PondCloudLanes.
 
 DEF GLASSY_POND_SHADE_SLOT  EQU $59 ; top, left, top-left ($59-$5b)
 DEF GLASSY_POND_CORNER_SLOT EQU $06 ; top-right corner
@@ -35,11 +14,8 @@ DEF GLASSY_POND_CORNER_SLOT EQU $06 ; top-right corner
 SECTION "Glassy Pond Water Trampoline", ROM0
 
 GlassyPondWaterTrampoline::
-; From the water slot of TilesetJohtoAnim, in VBlank. On a glassy pond map,
-; copy the still water and shadow tiles into VRAM instead of animating the
-; water, and return carry. Otherwise return no carry with de untouched.
-; Stack-based bank switch, as for OceanWaterAnimTrampoline; the bank comes
-; back through bc so the carry survives.
+; Called in VBlank from TilesetJohtoAnim. On a pond map, copy the still water
+; tiles and return carry. Otherwise preserves de.
 	ldh a, [hROMBank]
 	push af
 	ld a, BANK(_GlassyPondWater)
@@ -54,8 +30,7 @@ GlassyPondWaterTrampoline::
 SECTION "Glassy Pond", ROMX
 
 IsGlassyPondMap::
-; Carry if the current map is in GlassyPondMaps. Preserves bc, de and hl.
-; From other banks, farcall it: farcall keeps the carry.
+; Carry if the current map has a glassy pond. Preserves bc, de and hl.
 	push hl
 	push bc
 	ld a, [wMapGroup]
@@ -134,10 +109,7 @@ _LoadGlassyPondTiles:
 	ret
 
 ApplyGlassyPondPalette::
-; Called after an outdoor tileset palette is loaded into wBGPals1, like
-; ApplyOceanPalette. Colour 0 of the water palette (the white sparkle on
-; moving water) becomes the palette's own colour 1, the clear water colour,
-; at every time of day. Colour 2 stays as it is for the bank shadows.
+; Called after the outdoor palettes are loaded. Water color 0 becomes color 1.
 	call IsGlassyPondMap
 	ret nc
 	ld a, [wTimeOfDayPalset]

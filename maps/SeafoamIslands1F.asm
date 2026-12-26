@@ -1,6 +1,5 @@
-; Seafoam Islands, restored from Red/Blue (layout: tools/seafoam/).
-; Push the two boulders into the holes; they land on B1F, and from there they
-; can be pushed all the way down to dam the currents on B3F and B4F.
+; As in Red/Blue. The two boulders fall down to B4F, where they stop the
+; currents (tools/seafoam/).
 	object_const_def ; object_event constants
 	const SEAFOAMISLANDS1F_BOULDER1
 	const SEAFOAMISLANDS1F_BOULDER2

@@ -1147,8 +1147,7 @@ UnmaskObject::
 INCLUDE "home/map_stream.asm"
 
 LoadTilesetGFX::
-; The tileset loader lives in the Overworld Weather bank to keep ROM0
-; small; this stub preserves the old ROM0 entry point for banked callers.
+; In the Overworld Weather bank.
 	farcall _DecompressTilesetGFX
 	farcall _CopyTilesetGFX
 	ret
@@ -1676,9 +1675,7 @@ FadeToMenu::
 	jp DisableSpriteUpdates
 
 CloseSubmenu::
-	; Decompress with the old screen still visible so the white flash
-	; only lasts as long as the actual VRAM reload. The menu screen then
-	; fades out to white smoothly instead of cutting.
+	; Decompress first, to keep the white flash short.
 	farcall _DecompressTilesetGFX
 	farcall FadeOutMenuScreen
 	call ReloadTilesetAndPalettesPredecomp
@@ -1696,10 +1693,7 @@ FinishExitMenu::
 	ld b, SCGB_MAPPALS
 	call GetSGBLayout
 	farcall LoadOW_BGPal7
-	; Push the whole tilemap and attrmap in one HDMA pass (~2 frames)
-	; instead of WaitBGMap2's third-of-a-screen-per-frame crawl (~8
-	; frames); the screen is a blank white flash the whole time, so
-	; every frame saved here makes leaving a menu feel snappier.
+	; Send both maps at once, which is much faster than WaitBGMap2.
 	call _OpenAndCloseMenu_HDMATransferTileMapAndAttrMap
 	ld a, 1
 	ldh [hBGMapMode], a
@@ -1731,20 +1725,12 @@ ReturnToMapWithSpeechTextbox::
 	ret
 
 ReloadTilesetAndPalettes::
-	; Decompress the tileset while the LCD is still on: VBlank keeps the
-	; music playing through the slow decompression, and only the raw VRAM
-	; copies below actually need the screen off. Menu-exit paths call
-	; _DecompressTilesetGFX even earlier - before ClearBGPalettes whites
-	; the screen - and enter here to keep the white flash as short as
-	; possible.
+	; Decompress with the LCD still on, so the music keeps playing and the flash
+	; is short.
 	farcall _DecompressTilesetGFX
 ReloadTilesetAndPalettesPredecomp::
 	call DisableLCD
-	; With the LCD off the VBlank interrupt stops, so nothing drives the
-	; music engine; on the way out of the Pack/party/etc. this stretch is
-	; long enough that the song audibly hung on one note (the old
-	; "SkipMusic 9" then jumped it forward). The keepalive plays music
-	; frames in real time between the loads instead.
+	; VBlank stops with the LCD off, so this updates the music between loads.
 	farcall _StartSoundKeepalive
 	call ClearSprites
 	farcall RefreshSprites

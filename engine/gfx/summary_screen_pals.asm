@@ -1,19 +1,15 @@
-; Gen 2 style summary screen palettes and attribute map.
-; Reached via farcall from the stats screen.
-;
-; BG palette usage on the stats screen:
-;   0: header (white bg, black text) + HP bar colors
-;   1: mon frontpic palette
-;   2: exp / friendship bar palette (original bar colors);
-;      type icon 4 on the moves page (no bars there)
-;   3: content box palette (box fill, page accent, white, black)
-;   4: header strip / title tab palette (accent, black, box fill, white)
-;   5: type icon 1
-;   6: type icon 2
-;   7: friendship heart / type icon 3 on the moves page
-; OBJ palettes 0-3: the four page squares (pink, blue, green, orange),
-; 4: small MEMO ball, 5: Pokerus + shiny star, 6: overworld INFO ball,
-; 7: INFO secondary type (two-pixel inset).
+; Summary screen palettes and attributes.
+; BG palettes:
+; 0: header, HP bar
+; 1: frontpic
+; 2: exp / friendship bar, or type icon 4
+; 3: content box
+; 4: header strip / title tab
+; 5: type icon 1
+; 6: type icon 2
+; 7: friendship heart, or type icon 3
+; OBJ palettes: 0-3 page squares, 4 MEMO ball, 5 Pokerus and shiny star, 6
+; INFO ball, 7 secondary type
 
 LoadSummaryScreenPals::
 ; c = current page (PINK_PAGE to ORANGE_PAGE)
@@ -71,8 +67,7 @@ LoadSummaryScreenPals::
 	ld a, BANK(wBGPals2)
 	call FarCopyWRAM
 
-	; INFO's secondary pill uses the same type palette as before, but
-	; moves in pixel increments as four sprites on the white header.
+	; The secondary type is drawn with four sprites, to place it by the pixel.
 	ld hl, wSGBPals + 32
 	ld de, wOBPals1 palette 7
 	ld bc, 1 palettes
@@ -138,8 +133,7 @@ LoadSummaryScreenPals::
 	ld a, BANK(wOBPals2)
 	call FarCopyWRAM
 
-	; StatsScreen_CommitPage uploads these with both maps. Do not queue
-	; an earlier palette-only VBlank while the old page is still visible.
+	; StatsScreen_CommitPage uploads these with both maps.
 	ret
 
 .PageSetup:
@@ -154,14 +148,8 @@ LoadSummaryScreenPals::
 	dw .OrangeSetup
 
 .BaseAttrs:
-	; While a mon animation is running, its frames live in VRAM bank 1
-	; and PokeAnim_SetVBank1 has flagged the pokepic cells accordingly
-	; (attribute bit 3). Rebuilding the attribute map from scratch would
-	; drop that flag, so the tilemap would keep pointing at animation
-	; frames while the PPU fetched them from bank 0 -- which is what
-	; corrupted the sprite when a page was switched mid-animation.
-	; Carry the flag over, but only if the animation both owns the pic
-	; (wcf64 bit 6) and has actually switched banks already.
+	; While the pic is animating, its frames are in VRAM bank 1, so keep the bank
+	; bit of its cells.
 	hlcoord 0, 0, wAttrMap
 	ld a, [hl]
 	ld e, a
@@ -193,8 +181,7 @@ LoadSummaryScreenPals::
 	lb bc, 11, 20
 	ld a, $3
 	call .FillAttrBox
-	; title tab: every cell of the box's top row up to the first plain
-	; top edge tile belongs to the tab (caps + label)
+	; title tab: the top row up to the first plain edge tile
 	hlcoord 1, 7
 	ld de, wAttrMap - wTileMap
 .tab_loop
@@ -335,7 +322,7 @@ LoadSummaryScreenPals::
 	ld a, e
 	ld [wBuffer4], a
 	push de
-	ld de, wSGBPals + 0 ; palette 2: free on the green page (no exp bar)
+	ld de, wSGBPals + 0 ; palette 2: unused on this page
 	call .SetBadgePal
 	pop de
 	ld d, $2
@@ -374,9 +361,9 @@ LoadSummaryScreenPals::
 	ret
 
 .GetDisplayType:
-; Return the display type (in a) for the move struct in wStringBuffer2;
-; Hidden Power shows its computed type. Must match
-; StatsScreen_GetMoveDisplayType in engine/pokemon/stats_screen.asm.
+; a = display type of the move in wStringBuffer2.
+; Must match StatsScreen_GetMoveDisplayType in
+; engine/pokemon/stats_screen.asm.
 	ld a, [wStringBuffer2 + MOVE_EFFECT]
 	cp EFFECT_HIDDEN_POWER
 	ld a, [wStringBuffer2 + MOVE_TYPE]
@@ -397,13 +384,9 @@ LoadSummaryScreenPals::
 	jp .FillAttrBox
 
 .SetBadgePal:
-; Build a type icon palette at de to match SummaryTypeIconGFX (2bpp):
-;   color 0 = box fill, so the rounded padding around the pill
-;             blends into the box instead of showing as a white block
-;   color 1 = white (the pill's lettering)
-;   color 3 = the type color (the pill body)
-; The box palette is already staged at wSGBPals + 8 by the caller.
-; a = type constant
+; a = type. Build its icon palette at de: 0 = box color, 1 = white (text), 3 =
+; type color.
+; Expects the box palette at wSGBPals + 8.
 	cp TYPES_END
 	jr c, .type_ok
 	xor a
@@ -459,9 +442,7 @@ LoadSummaryScreenPals::
 	ret
 
 LoadStatsMoveInfoPals::
-; Only one type pill is visible in move details. Rebuild it in palette 6
-; and give the category marker palette 7, with the same fill as the box.
-; This leaves the white header and HP palette untouched.
+; Move details show one type (palette 6) and the category (palette 7).
 	ld a, [wStringBuffer2 + MOVE_TYPE]
 	ld de, wSGBPals + 32
 	call LoadSummaryScreenPals.SetBadgePal
@@ -615,9 +596,8 @@ TypeBadgeColors:
 	RGB 29, 17, 24 ; FAIRY
 
 SetBallAnimOBPal::
-; Load wCurItem's full palette into the temporary green OBJ slot.
-; Called from GetBallAnimPal, so it handles rSVBK for wCurItem.
-; Clobbers a, hl, de, bc.
+; Load wCurItem's ball palette into the green OBJ slot. Clobbers all
+; registers.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wCurItem)
@@ -630,9 +610,7 @@ SetBallAnimOBPal::
 	jr LoadBallAnimOBPal
 
 RestoreBallOBPal::
-; Restore the standard green battle object palette after a ball
-; animation is done. Other battle object palettes are never recolored.
-; Clobbers a, hl, de, bc.
+; Restore the green OBJ palette. Clobbers all registers.
 	ld hl, BallAnimGreenPal
 	; fallthrough
 
@@ -659,8 +637,7 @@ BallAnimGreenPal:
 	RGB 0, 0, 0
 
 GetBallPalette:
-; c = ball's runtime item ID; hl = its palette in this bank.
-; Unknown items use the ordinary Poke Ball palette.
+; c = ball item. Returns hl = its palette, or the Poké Ball's if unknown.
 	ld hl, BallColors
 	ld de, 1 palettes
 .loop

@@ -1,5 +1,5 @@
-; Only successful manual consumption reaches this hook. Held Berries and
-; healing moves are allowed; canceled/ineffective Bag actions do not count.
+; Only items used from the Bag count. Held Berries and healing moves are
+; allowed.
 PUSHS
 SECTION "Kimono Challenge Item Tracking", ROMX
 

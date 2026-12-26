@@ -3,22 +3,13 @@
 
     python3 tools/gym_themes/build.py
 
-Each gym gets its own tileset and palette set, painted from a snapshot of the
-old maps in original_layouts.json. The build checks that each step keeps its
-original collision, except for Vermilion's new puzzle doors. The art is made with
-tiles lifted from existing Crystal tilesets (wood floors, cave rock, park
-grass and trees, ice, statues, exit mats) plus a few small hand-drawn motifs.
+Each gym gets its own tileset and palettes, painted from a snapshot of the old
+maps in original_layouts.json. Steps must keep their original collision, except
+for Vermilion's puzzle doors. Cinnabar and Cerulean have their own scripts.
 
-Cinnabar (tools/volcano_gym) and Cerulean (tools/build_cerulean_gym.py) are
-left alone.  Blackthorn 1F/2F share one tileset; its lava is mostly calm, and
-a spaced-out few tiles bubble, using eight animated slots ($41-$48) that each
-run on their own phase (TilesetBlackthornGymAnim), scattered with random flips.  Vermilion is the
-original Game Corner art recoloured, with brown doors for the trash-can puzzle.
-
-Writes gfx/tilesets/<gym>_gym.{png,pal}, gfx/tilesets/ecruteak_gym_flame.png (Morty's
-candle flicker frames), data/tilesets/<gym>_gym_*,
-maps/<Gym>.ablk, the block IDs used by the Blackthorn and Vermilion map scripts,
-and previews in _artifacts/gym_themes/.
+Writes gfx/tilesets/<gym>_gym.{png,pal}, gfx/tilesets/ecruteak_gym_flame.png,
+data/tilesets/<gym>_gym_*, maps/<Gym>.ablk, the block IDs used by the Blackthorn
+and Vermilion scripts, and previews in _artifacts/gym_themes/.
 """
 
 import json

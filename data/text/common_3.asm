@@ -869,10 +869,6 @@ UnknownText_0x1c55ac::
 	line "that person!"
 	done
 
-UnknownText_0x1c55ca::
-	text "Thank you!"
-	done
-
 UnknownText_0x1c55db::
 	text "Password OK."
 	line "Select CONTINUE &"
@@ -1292,11 +1288,6 @@ UnknownText_0x1c5d6e::
 	cont "time to use that!"
 	prompt
 
-UnknownText_0x1c5d97::
-	text "That belongs to"
-	line "someone else!"
-	prompt
-
 UnknownText_0x1c5db6::
 	text "It won't have any"
 	line "effect."
@@ -1311,18 +1302,6 @@ UnknownText_0x1c5def::
 	text "Don't be a thief!"
 	prompt
 
-UnknownText_0x1c5e01::
-	text "Cycling isn't"
-	line "allowed here."
-	prompt
-
-UnknownText_0x1c5e1d::
-	text "Can't get on your"
-	line "@"
-	text_ram wStringBuffer1
-	text " now."
-	prompt
-
 UnknownText_0x1c5e3a::
 	text "The #MON BOX"
 	line "is full. That"
@@ -1335,21 +1314,6 @@ UnknownText_0x1c5e68::
 	text_ram wStringBuffer2
 	text "."
 	done
-
-UnknownText_0x1c5e7b::
-	text "<PLAYER> got on the@"
-	text_low
-	text_ram wStringBuffer2
-	text "."
-	prompt
-
-UnknownText_0x1c5e90::
-	text "<PLAYER> got off@"
-	text_low
-	text "the @"
-	text_ram wStringBuffer2
-	text "."
-	prompt
 
 UnknownText_0x1c5ea8::
 	text_ram wStringBuffer1

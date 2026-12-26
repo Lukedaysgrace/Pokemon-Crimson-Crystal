@@ -1,5 +1,4 @@
-; The trainer card's page with the Club Masters' medals. Those that have not been won are
-; not there. The picture is the card game's own (tools/tcg/medals.py).
+; The trainer card's page with the Club Masters' medals. Only shows those won.
 
 NUM_MEDAL_TILES EQU 4 * 4 ; each
 TCG_MEDALS_TITLE_TILE EQU $29 ; the badges' place

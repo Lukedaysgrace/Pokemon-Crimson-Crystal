@@ -1,9 +1,7 @@
-; Ten independently banked groups of 32 builds. The compact btmon records use
-; placeholder PP and battle stats; the loader fills PP, forces perfect DVs,
-; and recalculates stats before battle.
-; Each 66-byte source record is NICKNAMED_MON_STRUCT_LENGTH + 5: species and
-; moves are 16-bit here, and the loader converts them to the party struct's
-; 8-bit fields. Keep Personality and the Hidden Power type between Level and Status.
+; Ten groups of 32 mons, each in its own bank. The loader sets PP, DVs and
+; stats.
+; Records are 16-bit versions of the party struct (NICKNAMED_MON_STRUCT_LENGTH
+; + 5 bytes).
 
 MACRO btmon
 	dw \1

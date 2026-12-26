@@ -1,18 +1,12 @@
-; ==== Ability-aware switching (SWITCH_ABILITIES classes) ==================
-; Gym leaders, rivals, the Elite Four, Rocket executives, Cooltrainers and
-; the other unique character classes factor abilities into switch decisions:
-; - a player move the active mon's own ability nullifies is not a threat;
-; - an enemy move the player's ability nullifies is treated as useless;
-; - bench mons whose ability blanks the player's last move count as
-;   immune/resistant switch-in candidates.
+; ==== Ability-aware switching (SWITCH_ABILITIES classes) ====
+; Counts moves nullified by an ability as harmless, and mons that nullify the
+; player's last move as immune.
 
 ; The heavy lifting lives in the Abilities Engine bank (AISwitch*Far
 ; routines); these are thin register-shuffling wrappers.
 
 AIEliteCheck:
-; carry if the current trainer has the elite AI bit (cached at battle
-; start in wEnemyTrainerAIFlags; Battle Tower resolves to class 1).
-; Preserves all registers but a.
+; Carry if the current trainer has AI_ELITE. Preserves bc, de and hl.
 	ld a, [wEnemyTrainerAIFlags + 1]
 	bit AI_ELITE_F - 8, a
 	scf
@@ -21,9 +15,7 @@ AIEliteCheck:
 	ret
 
 AIEliteSkipUnlessOwnLock:
-; While an elite trainer's active mon is Choice-locked, moves other than
-; the locked one cannot be selected, so switch logic must not count
-; them. in/out: a = move id. carry = ignore this move.
+; a = move. Carry if a Choice lock keeps the enemy from using it.
 	push bc
 	ld b, a
 	call AIEliteCheck
@@ -45,10 +37,8 @@ AIEliteSkipUnlessOwnLock:
 	ret
 
 AIEliteSkipUnlessPlayerLock:
-; Elite trainers know a Choice-locked player can only repeat the locked
-; move: when judging the player's revealed moves, only that one counts.
-; (The lock is state from previous turns - never a pending action.)
-; in/out: a = move id. carry = ignore this move.
+; a = move. Carry if a Choice lock keeps the player from using it. Elite
+; trainers only.
 	push bc
 	ld b, a
 	call AIEliteCheck
@@ -70,12 +60,8 @@ AIEliteSkipUnlessPlayerLock:
 	ret
 
 AISwitch_CheckTypeMatchup:
-; a = offensive type, hl = defender's two types; result in wTypeMatchup.
-; This file no longer shares a bank with CheckTypeMatchup (it moved here
-; when the Effect Commands bank filled up), and that routine takes inputs
-; in both a and hl - registers the farcall macro clobbers. Route through
-; the home FarCall_de trampoline instead, passing the type in b to the
-; CheckTypeMatchupFar shim. Preserves a, bc, de, hl.
+; a = attacking type, hl = defender's types. Sets wTypeMatchup. Preserves a,
+; bc, de and hl.
 	push de
 	push bc
 	ld b, a
@@ -88,10 +74,8 @@ AISwitch_CheckTypeMatchup:
 	ret
 
 AIActiveEnemyAbilityNullifiesType:
-; in: a = type of a player's move
-; out: carry if the ACTIVE enemy mon's effective ability nullifies that
-;      type (respecting the player's Mold Breaker and Neutralizing Gas).
-; Preserves a, bc, de, hl. Returns nc for non-SWITCH_ABILITIES classes.
+; a = player's move type. Carry if the active enemy's ability nullifies it.
+; Preserves a, bc, de and hl.
 	push hl
 	push bc
 	ld c, a
@@ -99,10 +83,8 @@ AIActiveEnemyAbilityNullifiesType:
 	jr AISwitchNullifyTail
 
 AIPlayerAbilityNullifiesType:
-; in: a = type of an enemy's move
-; out: carry if the player's effective ability nullifies that type
-;      (respecting the enemy's Mold Breaker and Neutralizing Gas).
-; Preserves a, bc, de, hl. Returns nc for non-SWITCH_ABILITIES classes.
+; a = enemy's move type. Carry if the player's ability nullifies it. Preserves
+; a, bc, de and hl.
 	push hl
 	push bc
 	ld c, a
@@ -114,9 +96,8 @@ AISwitchNullifyTail:
 	ret
 
 AIPartyIndexAbilityNullifiesCounterMove:
-; in: d = OT party index (0-5)
-; out: carry if that mon's ability nullifies the type of the player's
-;      last counter move. Preserves bc, de, hl.
+; d = OT party index. Carry if its ability nullifies the player's last move.
+; Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -357,12 +338,8 @@ CheckAbleToSwitch:
 	ret
 
 .no_perish
-; If the active mon's damaging moves are all ineffective against the
-; player, try to switch to something useful:
-; - No move affects the player at all: switch to a good candidate, or
-;   settle for any healthy teammate with at least neutral coverage.
-; - Best move is not very effective: switch ONLY if a clearly better
-;   teammate exists (resists the player AND has a super-effective move).
+; If no move affects the player, switch to any useful teammate.
+; If the best is not very effective, only switch to a clearly better one.
 	call CheckEnemyMoveEffectiveness
 	and a
 	jr z, .cant_damage
@@ -466,9 +443,8 @@ CheckAbleToSwitch:
 	ret
 
 .FindGoodCandidate:
-; Look for a healthy teammate that resists the player and
-; has a super-effective move.
-; Return z if one was found, with its index in wEnemyAISwitchScore.
+; Find a healthy teammate that resists the player and hits super effectively.
+; Return z if found, with its index in wEnemyAISwitchScore.
 	call FindAliveEnemyMons
 	call FindEnemyMonsWithAtLeastQuarterMaxHP
 	call FindEnemyMonsThatSurviveOwnHazards
@@ -652,7 +628,7 @@ FindEnemyMonsWithASuperEffectiveMove:
 
 	push hl
 	push bc
-	ld e, 0 ; each mon's best matchup starts over (vanilla never reset it)
+	ld e, 0 ; reset for each mon
 	; for move on mon:
 	; c = this mon's stored Hidden Power type (hl = its MON_MOVES)
 	push hl
@@ -716,7 +692,6 @@ FindEnemyMonsWithASuperEffectiveMove:
 	ld a, d
 	or b
 	ld d, a
-	jr .next ; such a long jump
 
 .next
 	; next pokemon?
@@ -833,11 +808,6 @@ FindEnemyMonsWithAtLeastQuarterMaxHP:
 	inc hl
 ; hl = MaxHP + 1
 ; bc = [CurHP] * 4
-; A 16-bit left shift of b:c is `sla c / rl b`. This read `srl c / rl b`,
-; which for any HP below 256 produced roughly CurHP / 4 instead, so the
-; "max < bc" test below could never pass for a healthy mon, and could pass
-; for a nearly-dead one (3 HP shifts out to 768). The filter returned an
-; empty mask, which silently disabled every switch path that uses it.
 	sla c
 	rl b
 	sla c
@@ -871,16 +841,8 @@ FindEnemyMonsWithAtLeastQuarterMaxHP:
 	ret
 
 FindEnemyMonsThatSurviveOwnHazards:
-; Drop switch-in candidates that would arrive crippled by the hazards on the
-; AI's OWN side of the field. wEnemyScreens / wEnemySpikesLayers hold the
-; enemy-side hazards - the ones an incoming enemy mon walks into. Both
-; StealthRockEntryDamage (effect_commands_core.asm) and BattleCommand_Spikes
-; use that convention: the setter writes to the victim's side.
-; In:  c = candidate bitmask (bit 5 = party slot 0)
-; Out: c = the same mask with the crippled slots cleared. If that would clear
-;      every candidate the mask is returned untouched - a bad switch still
-;      beats no switch at all.
-; Preserves de.
+; c = candidate bitmask (bit 5 = slot 0). Clears mons that our side's hazards
+; would cripple, unless that leaves none. Preserves de.
 	ld a, [wEnemyScreens]
 	and SCREENS_HAZARDS_MASK
 	ret z
@@ -928,8 +890,8 @@ FindEnemyMonsThatSurviveOwnHazards:
 	ret
 
 .Crippled:
-; carry if this bench mon would arrive in bad shape.
-; in: d = party index, wBaseType = its types (GetBaseData has just run)
+; Carry if this mon would arrive in bad shape. d = party index, wBaseType =
+; its types.
 	push bc
 	push de
 	push hl
@@ -943,10 +905,10 @@ FindEnemyMonsThatSurviveOwnHazards:
 	call AISwitch_CheckTypeMatchup
 	ld a, [wTypeMatchup]
 	cp 40
-	jr nc, .yes ; 4x weak: it arrives at half HP whatever we do
+	jr nc, .yes ; 4x weak
 	cp 20
 	jr c, .spikes
-	ld e, 1 ; 2x weak: only a problem if it is already under half
+	ld e, 1 ; 2x weak: only bad if already under half HP
 	call .BelowFraction
 	jr c, .yes
 
@@ -978,9 +940,8 @@ FindEnemyMonsThatSurviveOwnHazards:
 	ret
 
 .BelowFraction:
-; carry if this mon's current HP shifted left by e is still below its max
-; (e = 1 tests "under half", e = 2 tests "under a quarter").
-; in: d = party index, e = shift count. Preserves bc, de, hl.
+; Carry if current HP << e is below max HP. d = party index. Preserves bc, de
+; and hl.
 	push bc
 	push de
 	push hl
@@ -1014,11 +975,8 @@ FindEnemyMonsThatSurviveOwnHazards:
 	ret
 
 CheckEnemyMoveEffectiveness:
-; Grade the active enemy mon's damaging moves against the player.
-; Return in a:
-;   2 if at least one damaging move is neutral or better
-;   1 if its best damaging move is not very effective
-;   0 if it has no damaging move that affects the player at all
+; Grade the enemy's best damaging move against the player:
+; a = 2 neutral or better, 1 not very effective, 0 no effect
 	push hl
 	push de
 	push bc
@@ -1062,10 +1020,9 @@ CheckEnemyMoveEffectiveness:
 	jr .exit
 
 GetMoveTypeIfDamaging:
-; returns the type of move a in a, and sets the zero flag depending on whether the move causes damage
-; Hidden Power's type belongs to its user: c must hold the user's stored
-; HiddenPowerType byte (0 = default). Use one of the wrappers below unless
-; c has been set up for the mon whose move this is.
+; returns the type of move a in a, and sets the zero flag depending on whether
+; the move causes damage
+; c = the user's HiddenPowerType
 ; clobbers hl
 	push bc
 	call GetMoveAddress
@@ -1135,14 +1092,9 @@ AIPickReplacementByMatchup::
 	jr AIPickPostKOSwitchIn.tiers
 
 AIPickPostKOSwitchIn::
-; Choose the replacement after the enemy's mon faints (farcalled from
-; EnemyPartyMonEntrance in Battle Core). Elite trainers pick the best
-; switch-in with the full switch-AI heuristics - type matchups on both
-; sides, nullifying abilities, and HP - instead of the legacy
-; first-index scan. Writes wEnemySwitchMonIndex (1-based; 0 = let
-; FindMonInOTPartyToSwitchIntoBattle decide as before).
-; The player has already acted this turn, so this reads only the
-; current board state - never a pending choice.
+; Pick the replacement after a faint. Elite trainers use the switch
+; heuristics.
+; Sets wEnemySwitchMonIndex (1-based; 0 = use the default choice).
 	xor a
 	ld [wEnemySwitchMonIndex], a
 	call AIEliteCheck
@@ -1167,8 +1119,7 @@ AIPickPostKOSwitchIn::
 	ld a, [wEnemyAISwitchScore]
 	jr .store
 .no_ideal
-; next best: healthy with a super-effective move (the finder also
-; settles for neutral coverage and stores that index the same way)
+; next best: healthy with a super effective move
 	call FindAliveEnemyMons
 	ret c
 	call FindEnemyMonsWithAtLeastQuarterMaxHP
@@ -1194,8 +1145,8 @@ AIPickPostKOSwitchIn::
 	ret
 
 .FirstFromMask:
-; c = candidate bitmask (bit 5 = party slot 0); return the first set
-; slot's index in a. Must not be called with c = 0.
+; c = candidate bitmask (bit 5 = slot 0, not empty). Returns the first set
+; slot in a.
 	ld b, c
 	sla b
 	sla b

@@ -1,6 +1,5 @@
 PushScriptStack::
-; Save the current script context if the five-entry return stack has room.
-; Return carry on success, or no carry if the requested call was rejected.
+; Push the current script. Carry on success, no carry if the stack is full.
 	ld hl, wScriptStackSize
 	ld a, [hl]
 	cp 5

@@ -1,9 +1,8 @@
 SECTION "Wishing Star Overworld Effects", ROMX
 
 MtMoonOverworldWishingStar::
-; Wish's large star crosses the live map. The constellation/background
-; effects are deliberately absent. Mt. Moon Square has room for temporary
-; trail/emote tiles $fa-$ff in VRAM bank 1; no emote is active here.
+; Wish's star crosses the map. Uses tiles $fa-$ff in VRAM bank 1, as there are
+; no emotes here.
 	ldh a, [rSVBK]
 	push af
 	ld a, 1
@@ -30,7 +29,7 @@ endr
 	ld de, SFX_GAME_FREAK_LOGO_GS
 	call PlaySFX
 	lb bc, 0, 8 ; screen-space OAM x, y
-	ld d, 56 ; 44 frames for the star, then time for the tail to leave.
+	ld d, 56 ; 44 frames for the star, then time for its tail
 .CrossScreen:
 	push bc
 	push de
@@ -77,8 +76,7 @@ endr
 	ret
 
 .DrawStar:
-	; Lower OAM indices win sprite overlap on CGB. Reserve the first eight
-	; entries for the star and its trail, keeping the map/player behind them.
+	; The first eight OAM entries are drawn in front, so use them for the star.
 	ldh a, [hOAMUpdate]
 	push af
 	ld a, 1
@@ -192,8 +190,7 @@ endr
 	INCBIN "gfx/battle_anims/stars.2bpp", 0, 4 * LEN_2BPP_TILE
 
 EcruteakWellJirachiRise::
-; Internal map object 10 is the well's Jirachi (script object 11).
-; Start at the well's lip (one tile above the old player-overlapping start).
+; Map object 10 is Jirachi (script object 11). Start at the well's edge.
 	ld a, 10
 	call _CopyObjectStruct
 	ldh a, [hObjectStructIndexBuffer]
@@ -210,9 +207,7 @@ EcruteakWellJirachiRise::
 	ld hl, OBJECT_MAP_Y
 	add hl, bc
 	ld [hl], a
-	; Newly copied objects begin with STANDING ($ff), which is hidden by
-	; InitSprites until the normal action loop gives them a visible frame.
-	; This special draws directly, so initialize the walking sprite here.
+	; New objects are hidden (STANDING) until they first move, so show it now.
 	ld hl, OBJECT_FACING_STEP
 	add hl, bc
 	ld [hl], FACING_STEP_DOWN_0
@@ -241,9 +236,7 @@ EcruteakWellJirachiRise::
 	ret
 
 EcruteakWellJirachiCircle::
-; Fly two smooth circles above the well, returning to the rise's endpoint.
-; Render offsets let Jirachi fly over the well and trees without collision
-; steps or moving the underlying map object away from its spawn location.
+; Fly two circles above the well. Only the drawing moves, not the object.
 	ld a, 10
 	call GetMapObject
 	ld hl, MAPOBJECT_OBJECT_STRUCT_ID

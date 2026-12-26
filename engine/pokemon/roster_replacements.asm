@@ -1,11 +1,10 @@
-; Reuse retired roster indexes without shifting any unrelated save indexes.
-; Espathra's old slot now holds battle-only Blade data.
+; Replaces removed species in old saves. The other indexes don't change.
 
 PUSHS
 SECTION "Saved Species Conversion", ROM0
 
 GetSavedPokemonIDFromIndex::
-; The Hall of Fame stores canonical indexes separately from the party.
+; The Hall of Fame stores species separately.
 	push de
 	ld d, h
 	ld e, l
@@ -18,8 +17,7 @@ GetSavedPokemonIDFromIndex::
 POPS
 
 NormalizeRetiredRosterIndexDE::
-; Save-ingress only. Never apply this to graphics/base-data lookups.
-; Preserves bc; de is the canonical saved species index.
+; For loading saves only. de = saved species index. Preserves bc.
 	ld a, d
 	cp HIGH(AEGISLASH_BLADE)
 	ret nz
@@ -98,8 +96,8 @@ NormalizeRetiredTempMonMoves::
 	; fallthrough
 
 NormalizeRetiredMonMoves:
-; hl points to the moves in a party or box struct. Remove retired moves
-; together with their PP bytes and keep the remaining moves in order.
+; hl = moves of a mon. Remove retired moves and their PP, keeping the others
+; in order.
 	ld a, [hl]
 	and a
 	ret z
@@ -126,7 +124,7 @@ NormalizeRetiredMonMoves:
 	ld a, [hl]
 	and a
 	ret nz
-	; A Pokémon whose only move was retired still needs a usable move.
+	; A mon must keep at least one move.
 	push hl
 	ld hl, TACKLE
 	call GetMoveIDFromIndex
@@ -221,7 +219,7 @@ NormalizeLoadedReplacementNames:
 	; fallthrough
 
 NormalizeReplacementNickname::
-; a = species ID, de = nickname buffer. Update exact old default names.
+; a = species, de = nickname. Updates old default names.
 	call GetPokemonIndexFromID
 	ld a, h
 	cp HIGH(WOLFAN)
@@ -289,8 +287,8 @@ NormalizeReplacementNickname::
 .KamitoraName: db "KAMITORA@@@"
 
 RecalculateReplacementPartyStats:
-; Existing saves must not retain retired species' stats after remapping.
-; Keep current HP (clamped to the new maximum), moves, items, nickname and DVs.
+; Recalculate the stats for the new species. Keeps the HP, up to the new
+; maximum.
 	ld a, [wCurSpecies]
 	push af
 	ld a, [wCurPartyLevel]

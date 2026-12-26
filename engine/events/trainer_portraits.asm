@@ -1,30 +1,14 @@
 ; Overworld trainer portraits.
-;
-; Talking to (or being spotted by) an NPC whose sprite has a portrait puts a
-; framed 56x56 portrait on top of the speech textbox, flush right. Its mouth
-; moves only while their text is actually printing: once a line has finished
-; (waiting for A, a yes/no box, the end of the text), it rests on the closed
-; frame until the next line starts printing.
-;
-; Hooks elsewhere:
-;   MapTextbox                            TrainerPortrait_Draw
-;   PrintLetterDelay                      keeps the mouth moving (wPortraitTalkTimer)
-;   UpdateWeatherSprites                  TrainerPortrait_Tick, once per frame
-;   _UpdateSprites                        TrainerPortrait_ClipOAM
-;   ApplyMovement                         TrainerPortrait_HideForMovement
-;   CloseText                             TrainerPortrait_Restore
-;
-; The portrait borrows text palette colors 1 and 2 (the font and frames only use
-; 0 and 3) and VRAM bank 1 tiles PORTRAIT_VTILE-$f3, the top of the table that
-; bank-1 NPCs keep their walking frames in. Both are given back on CloseText,
-; and before any movement runs while the box is still open.
+; Shows a 56x56 portrait above the text box when talking to an NPC that has
+; one. Its mouth moves while text prints.
+; Uses text palette colors 1 and 2 and VRAM bank 1 tiles PORTRAIT_VTILE to
+; $f3. CloseText and ApplyMovement give both back.
 
 ; PORTRAIT_* constants are in constants/gfx_constants.asm.
 
 SpritePortraits:
 ; overworld sprite, portrait
-; Sprite variables (SPRITE_OLIVINE_RIVAL, the Fuchsia Gym Janines, ...) are
-; resolved first, so they pick up whatever sprite they currently stand for.
+; Variable sprites are resolved first.
 	db SPRITE_AGATHA,      PORTRAIT_AGATHA
 	db SPRITE_ARCHER,      PORTRAIT_ARCHER
 	db SPRITE_ARIANA,      PORTRAIT_ARIANA
@@ -109,8 +93,7 @@ TrainerPortraitPointers:
 	assert (@ - TrainerPortraitPointers) / 3 == NUM_TRAINER_PORTRAITS
 
 TrainerPortrait_SetUpTextbox::
-; PrintText specials also change speakers (Oak's rating, item notifications).
-; b:de is the caller's text. Keep this out of the nearly full ROM0 bank.
+; Texts that change the speaker. b:de = the caller's text.
 	push de
 	ldh a, [rSVBK]
 	and %110
@@ -133,9 +116,7 @@ TrainerPortrait_SetUpTextbox::
 	ret
 
 .double_battle
-; As BattleTextbox: the box must become the doubles one (top edge on row 13,
-; row 12 back to the field) and reach VRAM with its attributes in one go,
-; or the cells keep the field's bank-1 attributes.
+; As in BattleTextbox, send the tiles and attributes together.
 	xor a
 	ldh [hBGMapMode], a
 	call SpeechTextbox
@@ -147,9 +128,8 @@ TrainerPortrait_SetUpTextbox::
 	ret
 
 TrainerPortrait_Draw::
-; Called by MapTextbox right after it draws the speech textbox, before the
-; tilemap is pushed. Puts up, keeps, swaps or takes down the portrait for
-; whoever says this text.
+; Called by MapTextbox before the tilemap is pushed. Updates the portrait for
+; the current speaker.
 	ldh a, [rSVBK]
 	and %110
 	ret nz ; WRAM bank 0/1 only
@@ -167,15 +147,12 @@ TrainerPortrait_Draw::
 	jr z, .nobody
 	bit 7, a
 	jr z, .show
-	and $7f ; a map object: use whatever its sprite is right now
+	and $7f ; a map object: use its current sprite
 	call TrainerPortrait_GetObjectPortrait
-	jr z, .nobody
-	jr .show
+	jr nz, .show
 
 .nobody
-; Only text with an identified speaker may display a portrait. Shared item
-; messages, signs and unknown text must never inherit the previous speaker
-; or a portrait-looking disguise from hLastTalked.
+; Only show a portrait if the speaker is known. Items and signs have none.
 	call TrainerPortrait_IsOnScreen
 	jp z, TrainerPortrait_TakeDown
 	jp TrainerPortrait_ClearGhost
@@ -187,8 +164,7 @@ TrainerPortrait_Draw::
 	ld a, [wPortraitShown]
 	cp e
 	jr z, TrainerPortrait_ApplyPalette ; already up
-	; Somebody else's portrait is up: blank the picture while the new one
-	; streams in, rather than showing a half-and-half face.
+	; Another portrait is up, so blank it while the new one loads.
 	push de
 	hlcoord PORTRAIT_X, PORTRAIT_Y
 	ld a, " "
@@ -225,8 +201,7 @@ TrainerPortrait_Draw::
 	; fallthrough
 
 TrainerPortrait_ReapplyPalette::
-; Time/weather rebuilds use the normal textbox colors. Restore the portrait's
-; two colors before that rebuilt buffer reaches VBlank, if it is still drawn.
+; Restore the portrait's two colors after a palette rebuild.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wPortraitShown)
@@ -238,8 +213,7 @@ TrainerPortrait_ReapplyPalette::
 	ret
 
 TrainerPortrait_ApplyPalette:
-; Reapplied on every textbox: anything that reloads the text palette in
-; between (a Pokepic, a fade) would otherwise leave the portrait gray.
+; Reapply for every text box, as the text palette may have been reloaded.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wPortraitHeader)
@@ -269,10 +243,8 @@ TrainerPortrait_ApplyPalette:
 	ret
 
 TrainerPortrait_ClearGhost:
-; A menu opened while a portrait was up backs its tiles up with the screen.
-; If the portrait was taken down in between, closing that menu puts its tiles
-; back with the palette and VRAM already returned: a wrong-colored ghost.
-; Put the map back over it.
+; A closed menu may put back tiles of a portrait that is gone, so redraw the
+; map there.
 	ld a, [wPortraitDirty]
 	and a
 	ret nz ; still owns its palette: not a leftover
@@ -291,8 +263,7 @@ TrainerPortrait_ClearGhost:
 	jp TrainerPortrait_RestoreMap
 
 TrainerPortrait_YesNoBoxCoords::
-; Farcalled by YesNoBox with its usual corner in bc. That spot covers a
-; portrait, so while one is up, open the box above it instead.
+; bc = YesNoBox position. While a portrait is up, open the box above it.
 ; Preserves b.
 	ldh a, [rSVBK]
 	and %110
@@ -339,10 +310,7 @@ TrainerPortrait_GetObjectPortrait:
 	ret
 
 TrainerPortrait_IsOnScreen:
-; z if a portrait is in the tilemap right now. Anything that redraws the
-; screen (OpenText, a battle, the naming screen, a Pokepic box) wipes the
-; top-left portrait cell, so this also catches portraits that are gone
-; without anyone telling us.
+; z if a portrait is on screen. Redrawing the screen wipes its top left cell.
 	ld a, [wPortraitShown]
 	and a
 	jr z, .no
@@ -510,9 +478,8 @@ TrainerPortrait_RestoreMap:
 	ret
 
 TrainerPortrait_Tick::
-; Farcalled from UpdateWeatherSprites, so it runs from every text-printing and
-; wait-for-input loop. Does its work at most once per frame.
-; Preserves bc and de.
+; Called from UpdateWeatherSprites, at most once per frame. Preserves bc and
+; de.
 	ldh a, [rSVBK]
 	and %110
 	ret nz
@@ -528,8 +495,7 @@ TrainerPortrait_Tick::
 	jr z, .done
 	ld a, b
 	ld [wPortraitTickFrame], a
-	; Only the plain speech textbox, with nothing open on top of it: a yes/no
-	; box or menu could be sitting over the mouth tiles.
+	; Another menu could be covering the mouth.
 	ld a, [wVramState]
 	and (1 << 0) | (1 << VRAMSTATE_SPEECH_TEXTBOX_F)
 	cp (1 << 0) | (1 << VRAMSTATE_SPEECH_TEXTBOX_F)
@@ -555,8 +521,8 @@ TrainerPortrait_Tick::
 	jr .done
 
 .quiet
-; The line has finished printing: rest on the closed frame, and make the
-; mouth open right away when the next line starts.
+; The text has finished printing, so close the mouth. It opens at once for the
+; next line.
 	ld a, 1
 	ld [wPortraitAnimTimer], a
 	ld a, [wPortraitMouth]
@@ -571,8 +537,7 @@ TrainerPortrait_Tick::
 	ret
 
 TrainerPortrait_SetMouth:
-; Draw mouth state a (0 closed, 1 open) into the tilemap. The BG map
-; transfer that is running for the textbox carries it to the screen.
+; a = mouth state (0 closed, 1 open).
 	ld [wPortraitMouth], a
 	ld d, a
 	ldh a, [rSVBK]
@@ -625,8 +590,7 @@ TrainerPortrait_SetMouth:
 	ret
 
 TrainerPortrait_ClipOAM::
-; Farcalled at the end of _UpdateSprites. NPCs and weather particles are OAM
-; and would draw on top of the portrait, so hide any that overlap it.
+; Hide sprites that overlap the portrait.
 	ldh a, [rSVBK]
 	and %110
 	ret nz
@@ -663,12 +627,10 @@ TrainerPortrait_ClipOAM::
 	ret
 
 TrainerPortrait_HideForMenu::
-; Also farcalled before a menu that would cover it (Mom's bank amount box).
-; (Yes/no boxes move above it instead: TrainerPortrait_YesNoBoxCoords.)
+; Also used before a menu that would cover it.
 TrainerPortrait_HideForMovement::
-; Farcalled by ApplyMovement. NPC walking frames may be sitting under the
-; portrait's tiles, so take it down (putting the map back under it) before
-; anything walks. The next line of text brings it back.
+; NPC walking frames may use the portrait's tiles, so remove it before
+; anything moves.
 	ld a, [wPortraitShown]
 	and a
 	ret z
@@ -692,8 +654,7 @@ TrainerPortrait_TakeDown:
 	; fallthrough
 
 TrainerPortrait_Restore::
-; Give back the text palette colors and the VRAM the portrait borrowed. Called
-; at the end of CloseText (and above), when it is no longer on screen.
+; Give back the text palette and the VRAM, once the portrait is off screen.
 	xor a
 	ld [wPortraitShown], a
 	ld [wPortraitMouth], a

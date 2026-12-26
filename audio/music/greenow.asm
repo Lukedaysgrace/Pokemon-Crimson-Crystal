@@ -1,8 +1,6 @@
-; Pokemon Trading Card Game - Ronald encounter theme.
-; Converted to the Crystal engine. Tempo 256 makes each note_type unit
-; one frame; explicit rests preserve the source cutoff articulation.
-; Finite loops and calls are expanded because the engines have different
-; loop stacks. Vibrato and percussion use Crystal instruments.
+; Pokemon Trading Card Game - Ronald encounter theme, converted to this
+; engine.
+; Tempo 256 makes each note unit one frame.
 
 Music_GreenEncounter:
 	channel_count 4

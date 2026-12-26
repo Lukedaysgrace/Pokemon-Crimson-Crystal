@@ -1,8 +1,6 @@
 BattleCommand_Spikes:
 ; spikes
-; Modern Spikes: up to three layers (entry damage 1/8, 1/6, 1/4 of max
-; HP - see SpikesLayerDamage_Core). SCREENS_SPIKES stays set as the
-; "any spikes present" boolean so existing readers keep working.
+; Up to three layers. SCREENS_SPIKES stays set while there are any.
 
 	ld hl, wEnemyScreens
 	ld de, wEnemySpikesLayers

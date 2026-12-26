@@ -1,14 +1,9 @@
-; Menu weather icons adapted from CrystalShireEngine (aaronjeter),
-; GetWeatherImage and gfx/battle/weather. Only menu-time OBJ tiles/OAM
-; are used: ability banners and the battle background remain untouched.
+; Menu weather icons, adapted from CrystalShireEngine (aaronjeter).
 
 DrawBattleWeatherIndicator::
-; The lower-left space beside the command/move list is free in the ordinary
-; battle menus. Show effective weather; Cloud Nine keeps the underlying
-; weather/timer, but suppresses its effects and therefore hides its icon.
-; Uses OBJ tiles 0-3 and OAM entries 0-3 until the menu closes.
-	; A redraw replaces all four sprites. Keep them visible while
-	; Request2bpp waits for VBlank, especially when scrolling moves.
+; Drawn left of the menus with OBJ tiles and OAM entries 0-3 until they close.
+; Hidden by Cloud Nine.
+; Keep the old icon visible while the new tiles load.
 	ld a, [wBattleWeather]
 	bit WEATHER_SUPPRESSED_F, a
 	jp nz, ClearBattleWeatherIndicator
@@ -59,16 +54,14 @@ DrawBattleWeatherIndicator::
 	db PAL_BATTLE_OB_BLUE
 
 .Positions:
-; OAM coordinates: screen (12, 112), 16x16 pixels. No overlap with the
-; move info box above, the move list to the right, or the menu cursor.
+; at screen (12, 112), 16x16 pixels
 	db 136, 28 ; bottom right
 	db 136, 20 ; bottom left
 	db 128, 28 ; top right
 	db 128, 20 ; top left
 
 ClearBattleWeatherIndicator::
-; Battle menus normally freeze hardware OAM (hOAMUpdate = 1). Commit both
-; drawing and clearing for one VBlank, restoring that flag immediately.
+; Menus freeze OAM, so allow it for one VBlank.
 	call ClearBattleWeatherIndicatorOAM
 CommitBattleWeatherIndicator:
 	ldh a, [hOAMUpdate]

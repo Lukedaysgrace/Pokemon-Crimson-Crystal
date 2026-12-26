@@ -122,16 +122,11 @@ PrintTempMonStats:
 	next "@"
 
 PrintStatDifferences:
-; Level-up stat display, ported from Polished Crystal.
-; Shows two screens in a self-sizing box:
-;   1. old stat value with the "+gain" it just earned (e.g. "21+2")
-;   2. the new combined totals (e.g. "23")
-; Expects the pre-level-up stats (MaxHP, Atk, Def, Speed, SpclAtk, SpclDef,
-; big-endian, 12 bytes) already copied into wStringBuffer3, and the freshly
-; recalculated stats in wTempMon (via CopyMonToTempMon).
+; Level-up stats, ported from Polished Crystal: first the old stats and gains
+; ("21+2"), then the new totals.
+; Expects the old stats in wStringBuffer3 and the new ones in wTempMon.
 
-	; Figure out the length of the largest modifier (+x, +xx or +xxx) so the
-	; box can be widened to fit it.
+	; Widen the box for the largest gain.
 	ld hl, wStringBuffer3
 	lb bc, 1, 6
 .digit_loop
@@ -178,8 +173,8 @@ PrintStatDifferences:
 	jp WaitPressAorB_BlinkCursor
 
 .ComputeStatDifference:
-; hl points at the old stat in wStringBuffer3. Computes (new - old) and stores
-; the result big-endian in wStringBuffer3 + 12. hl is preserved.
+; hl = old stat in wStringBuffer3. Stores (new - old) at wStringBuffer3 + 12.
+; Preserves hl.
 	push de
 	push bc
 	ld a, [hli]
@@ -276,8 +271,6 @@ PrintStatDifferences:
 	db "Speed@"
 
 .PrintStats:
-	; Screen movement is done because the internal stat order differs from the
-	; order we want to display.
 	; Printing: HP, Atk, Def, SAtk, SDef, Speed
 	; Internal: HP, Atk, Def, Speed, SAtk, SDef
 	call .PrintStat ; HP

@@ -351,8 +351,7 @@ Function90199:
 .OutOfArea:
 	ld b, BANK(UnknownScript_0x90209)
 	ld de, UnknownScript_0x90209
-	call ExecuteCallbackScript
-	ret
+	jp ExecuteCallbackScript
 
 .DoPhoneCall:
 	ld a, b
@@ -363,8 +362,7 @@ Function90199:
 	ld [wPhoneCaller + 1], a
 	ld b, BANK(UnknownScript_0x90205)
 	ld de, UnknownScript_0x90205
-	call ExecuteCallbackScript
-	ret
+	jp ExecuteCallbackScript
 
 UnknownScript_0x90205:
 	memcall wPhoneScriptBank
@@ -419,8 +417,7 @@ Script_ReceivePhoneCall:
 	end
 
 Script_SpecialCrystalCall::
-; Rings CRYSTAL through straight away instead of waiting for the step-based
-; special call handler in CountStep.
+; Make Crystal call right away, without waiting for CountStep.
 	callasm .LoadCrystalScript
 	pause 30
 	sjump Script_ReceivePhoneCall
@@ -437,7 +434,6 @@ Script_SpecialBillCall::
 	ld e, PHONE_BILL
 	jp LoadCallerScript
 
-UnknownScript_0x90261:
 Script_SpecialElmCall::
 	callasm .LoadElmScript
 	pause 30
@@ -460,14 +456,12 @@ RingTwice_StartCall:
 	call Phone_Wait20Frames
 	call Phone_CallerTextbox
 	call Phone_Wait20Frames
-	call Phone_CallerTextboxWithName
-	ret
+	; fallthrough
 
 Phone_CallerTextboxWithName:
 	ld a, [wCurCaller]
 	ld b, a
-	call Function90363
-	ret
+	jp Function90363
 
 PhoneCall::
 	ld a, b
@@ -488,8 +482,7 @@ Phone_FirstOfTwoRings:
 	call Phone_Wait20Frames
 	call Phone_CallerTextbox
 	call Phone_Wait20Frames
-	call Phone_CallerTextboxWithName2
-	ret
+	; fallthrough
 
 Phone_CallerTextboxWithName2:
 	call Phone_CallerTextbox
@@ -579,8 +572,7 @@ Function90363:
 	ld d, h
 	ld e, l
 	pop bc
-	call Function90380
-	ret
+	jp Function90380
 
 Phone_CallerTextbox:
 	hlcoord 0, 0
@@ -594,8 +586,7 @@ Function90380:
 	ld l, e
 	ld a, b
 	call GetCallerTrainerClass
-	call GetCallerName
-	ret
+	jp GetCallerName
 
 CheckCanDeletePhoneNumber:
 	ld a, c
@@ -714,13 +705,4 @@ PhoneScript_JustTalkToThem:
 UnknownText_0x90664:
 	; Just go talk to that person!
 	text_far UnknownText_0x1c55ac
-	text_end
-
-UnknownScript_0x90669:
-	writetext UnknownText_0x9066d
-	end
-
-UnknownText_0x9066d:
-	; Thank you!
-	text_far UnknownText_0x1c55ca
 	text_end

@@ -225,8 +225,7 @@ NamingScreen:
 .not_lyra
 	ld a, b
 	depixel 4, 4, 4, 0
-	call _InitSpriteAnimStruct
-	ret
+	jp _InitSpriteAnimStruct
 
 .StoreMonIconParams:
 	ld a, MON_NAME_LENGTH - 1
@@ -241,7 +240,6 @@ NamingScreen:
 .StoreBoxIconParams:
 	ld a, BOX_NAME_LENGTH - 1
 	hlcoord 5, 4
-	jr .StoreParams
 
 .StoreParams:
 	ld [wNamingScreenMaxNameLength], a
@@ -960,8 +958,7 @@ _ComposeMailMessage:
 	add hl, bc
 	ld [hl], $0
 
-	; the party mon OAM data no longer sets attributes every frame,
-	; so make sure the mail icon uses palette 0
+	; make sure the mail icon uses palette 0
 	ld hl, wVirtualOAMSprite00Attributes
 	ld de, SPRITEOAMSTRUCT_LENGTH
 	xor a

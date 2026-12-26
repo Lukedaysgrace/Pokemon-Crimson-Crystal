@@ -1,5 +1,4 @@
-; Reference GIF: two head swings, two jaw snaps, then settle.
-; Each 100 ms GIF step lasts eight Crystal ticks (about 134 ms).
+; two head swings, two jaw snaps, then settle
 	frame 0, 24
 	frame 1, 16
 	frame 2, 08

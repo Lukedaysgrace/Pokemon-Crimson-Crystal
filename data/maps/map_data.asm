@@ -13,12 +13,11 @@ INCLUDE "data/maps/scripts.asm"
 
 SECTION "Trainer Portrait Texts", ROMX
 
-; Who says each map text, for overworld trainer portraits. It is assembled with
-; the map scripts so it can name their texts and object constants.
+; Portrait texts. Assembled with the map scripts to use their labels.
 
 TrainerPortrait_FindText::
-; Look up the text at [wPortraitTextBank]:[wPortraitTextAddr] in PortraitTexts.
-; Returns its entry in a, or -1 if it is not listed.
+; Look up the text at [wPortraitTextBank]:[wPortraitTextAddr]. Returns its
+; entry in a, or -1.
 	ld a, [wPortraitTextBank]
 	ld b, a
 	ld a, [wPortraitTextAddr]

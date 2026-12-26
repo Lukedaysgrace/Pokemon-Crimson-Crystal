@@ -1,6 +1,6 @@
 MoveEffectPriorities:
-; Modern priority brackets, stored as BASE_PRIORITY + bracket. Vital Throw
-; (-1) and Extreme Speed (+2) are resolved by move in GetMovePriority.
+; BASE_PRIORITY + priority. GetMovePriority handles Vital Throw and Extreme
+; Speed.
 	db EFFECT_PROTECT,          BASE_PRIORITY + 4
 	db EFFECT_ENDURE,           BASE_PRIORITY + 4
 	db EFFECT_BANEFUL_BUNKER,   BASE_PRIORITY + 4

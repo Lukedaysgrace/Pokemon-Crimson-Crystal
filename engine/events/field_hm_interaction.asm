@@ -1,7 +1,5 @@
-; Field HM use without teaching moves to a party member:
-; - matching Johto badge in wJohtoBadges
-; - matching HM in wTMsHMs
-; - any party #MON that can learn the move (TM/HM table)
+; HMs can be used without teaching them, given the badge, the HM and a party
+; mon that could learn it.
 
 JohtoBadgeEngineFlags:
 	db ENGINE_ZEPHYRBADGE
@@ -73,32 +71,24 @@ FindHMEntryForMove:
 	ld b, l
 	ld hl, HMFieldMoveTable
 .loop
-	ld a, [hl]
+	ld a, [hli]
 	and a
-	jr z, .not_found
+	ret z
 	cp b
-	jr nz, .skip_entry
-	ld a, [hl]
-	push hl
+	jr z, .found
 	inc hl
+	inc hl
+	jr .loop
+.found
 	ld a, [hli]
 	ld b, a
 	ld a, [hl]
-	pop hl
 	scf
-	ret
-.skip_entry
-	ld de, 3
-	add hl, de
-	jr .loop
-.not_found
-	and a
 	ret
 
 CheckJohtoBadgeOwned:
 ; b = Johto badge bit (ZEPHYRBADGE..RISINGBADGE)
 ; Output: carry if not owned
-; Uses the same engine-flag path as party-menu field moves.
 	ld a, b
 	cp NUM_JOHTO_BADGES
 	jr nc, .missing
@@ -106,9 +96,7 @@ CheckJohtoBadgeOwned:
 	ld d, 0
 	ld hl, JohtoBadgeEngineFlags
 	add hl, de
-	ld a, [hl]
-	ld d, 0
-	ld e, a
+	ld e, [hl]
 	jp CheckEngineFlag
 .missing
 	scf
@@ -164,44 +152,8 @@ CheckFieldHMAllowCore:
 PartyAnyCanLearnMove:
 ; hl = 16-bit move index (ld hl, CUT / SURF / FLY)
 ; Output: carry if at least one party member can learn it
-	call GetMoveIDFromIndex
-	ld [wPutativeTMHMMove], a
-	ld a, [wPartyCount]
-	and a
-	jr z, .no
-	ld d, a
-	ld e, 0
-.loop
-	ld a, e
-	ld c, a
-	ld b, 0
-	ld hl, wPartySpecies
-	add hl, bc
-	ld a, [hl]
-	and a
-	jr z, .no
-	cp -1
-	jr z, .no
-	cp EGG
-	jr z, .next
-	ld [wCurPartySpecies], a
-	push de
-	ld a, [wPutativeTMHMMove]
-	call MonCanLearnHMMoveBySlot
-	pop de
-	ld a, c
-	and a
-	jr nz, .yes
-.next
-	inc e
-	ld a, e
-	cp d
-	jr nz, .loop
-.no
-	and a
-	ret
-.yes
-	scf
+	call FindFirstPartyMonCanLearnMove
+	cp $ff
 	ret
 
 FindFirstPartyMonCanLearnMove:
@@ -215,8 +167,7 @@ FindFirstPartyMonCanLearnMove:
 	ld d, a
 	ld e, 0
 .loop
-	ld a, e
-	ld c, a
+	ld c, e
 	ld b, 0
 	ld hl, wPartySpecies
 	add hl, bc
@@ -319,7 +270,7 @@ FieldFlyPreparePartyMon:
 	ret
 
 PokegearPrepareFlyWarp:
-; Apply saved Pokégear fly destination and party mon for vanilla FlyWarpScript.
+; Set the saved fly destination and party mon for FlyWarpScript.
 	ld a, [wFlySpawnpoint]
 	and a
 	ret z

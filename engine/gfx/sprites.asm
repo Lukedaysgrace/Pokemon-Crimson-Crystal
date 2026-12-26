@@ -288,8 +288,7 @@ UpdateAnimFrame:
 	inc de
 	; fourth byte: attributes
 	; [de] = GetSpriteOAMAttr([hl])
-	; an attribute byte of -1 leaves the current OAM attributes alone,
-	; so that per-mon icon palettes set at init are preserved
+	; -1 keeps the current attributes
 	ld a, [hl]
 	cp -1
 	jr z, .skip_attributes

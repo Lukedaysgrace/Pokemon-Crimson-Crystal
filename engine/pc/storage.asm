@@ -1,17 +1,9 @@
-; Pointer-based, copy-on-write Pokémon storage backend.
-; Design and register contracts: docs/pc_storage_design.md.
-;
-; Terminology:
-;   box b, slot c  : logical location. b = 0 is the party (c = 1-6),
-;                    b = 1..NUM_BOXES is a storage box (c = 1..MONS_PER_BOX).
-;   pointer de     : physical PokeDB record. d = pool (1 or 2), e = entry
-;                    (1..MONDB_ENTRIES); e = 0 is the null pointer.
-;
-; Invariant: a PokeDB record referenced by either the active or the backup
-; box metadata is never overwritten. Changing a stored mon allocates a new
-; record and repoints the active slot (UpdateStorageBoxMonFromTemp).
-;
-; All routines expect rSVBK = 1 and leave SRAM closed unless stated.
+; Pokémon storage. See docs/pc_storage_design.md.
+; Box b, slot c: b = 0 party (c = 1-6) or 1-NUM_BOXES (c = 1-MONS_PER_BOX).
+; Pointer de: a PokeDB record. d = pool (1 or 2), e = entry (0 = empty).
+; Records used by the active or backup boxes are never overwritten. Changing a
+; stored mon writes a new record and updates the pointer.
+; Routines expect rSVBK = 1 and leave SRAM closed unless stated.
 
 ; ---------------------------------------------------------------------------
 ; Box metadata access
@@ -34,13 +26,20 @@ GetStorageBoxPointer::
 ; in: b = box (1..NUM_BOXES), c = slot (1..MONS_PER_BOX)
 ; out: de = PokeDB pointer (e = 0 if the slot is empty)
 ; preserves bc, hl
-	push hl
-	push bc
 	ld a, b
 	and a
 	jr z, .null ; party has no pointers
 	cp NUM_BOXES + 1
-	jr nc, .null
+	jr c, GetAnyStorageBoxPointer
+.null
+	ld de, 0
+	ret
+
+GetAnyStorageBoxPointer:
+; Like GetStorageBoxPointer, but also for backup boxes (NUM_BOXES + 1 ..
+; NUM_BOXES * 2).
+	push hl
+	push bc
 	call GetStorageBoxMetadataAddress
 	; entry
 	ld a, c
@@ -51,10 +50,11 @@ GetStorageBoxPointer::
 	add hl, de
 	ld a, [hl]
 	pop hl
+	ld de, 0
 	and a
-	jr z, .null_close
+	jr z, .done
 	cp MONDB_ENTRIES + 1
-	jr nc, .null_close ; sanitize garbage
+	jr nc, .done ; sanitize garbage
 	push af
 	; pool bit
 	ld de, sNewBox1Banks - sNewBox1
@@ -70,31 +70,21 @@ GetStorageBoxPointer::
 	ld d, 1
 	ld a, c
 	and a
-	jr z, .got_pointer
+	jr z, .done
 	inc d
-.got_pointer
+.done
 	call CloseSRAM
-	pop bc
-	pop hl
-	ret
-
-.null_close
-	call CloseSRAM
-.null
-	ld de, 0
 	pop bc
 	pop hl
 	ret
 
 RemoveStorageBoxMon::
-; Erases box b slot c (a box slot: sets the null pointer; a party slot: removes
-; the mon from the party, shifting later members up).
+; Erase box b slot c. Party members after it move up.
 	ld de, 0
 	; fallthrough
 SetStorageBoxPointer::
-; Sets box b slot c to PokeDB pointer de. If b is 0 (party), de is loaded from
-; storage and written into party slot c (appended if c is past the end), or the
-; party slot is deleted if e is 0.
+; Set box b slot c to pointer de. For the party (b = 0), load mon de into slot
+; c instead, or remove the slot if e is 0.
 ; Preserves bc, de, hl.
 	push hl
 	push de
@@ -143,7 +133,6 @@ SetStorageBoxPointer::
 	cp c
 	jr nc, .replace_party_mon
 	; appending past the end: make it the last slot
-	ld a, [wPartyCount]
 	cp PARTY_LENGTH
 	jr nc, .done
 	inc a
@@ -263,9 +252,8 @@ SwapPartyMons::
 	ret
 
 .Swap:
-; Swaps bc bytes between hl + d * bc and hl + e * bc, byte by byte
-; (no scratch buffer: the d002 union may be live, e.g. Bug Contest results).
-; Preserves de.
+; Swap bc bytes between hl + d * bc and hl + e * bc. Preserves de.
+; No scratch buffer, as the one at d002 may be in use.
 	push de
 	ld a, e
 	push af
@@ -419,10 +407,9 @@ CopyTempToParty:
 ; ---------------------------------------------------------------------------
 
 GetStorageBoxMon::
-; Loads box b slot c into wTempMon (+extension). Sets wTempMonBox/wTempMonSlot
-; (slot 0 if the requested slot is empty).
-; Returns z if the slot is empty, c if the record was corrupt (Bad Egg loaded),
-; nz|nc otherwise. Preserves bc, de, hl.
+; Load box b slot c into wTempMon. wTempMonBox/wTempMonSlot = where from (slot
+; 0 if empty).
+; Returns z if empty, c if corrupt (Bad Egg). Preserves bc, de, hl.
 	push hl
 	push de
 	push bc
@@ -471,9 +458,8 @@ GetStorageBoxMon::
 	ret
 
 GetStorageMon::
-; Loads PokeDB record de into wTempMon (+extension).
-; Returns z if the entry is unallocated/null, c if it was corrupt (Bad Egg),
-; nz|nc otherwise. Preserves bc, de, hl.
+; Load record de into wTempMon.
+; Returns z if empty, c if corrupt (Bad Egg). Preserves bc, de, hl.
 	push hl
 	push de
 	push bc
@@ -488,10 +474,10 @@ GetStorageMon::
 	ret
 
 GetStorageBoxSpecies::
-; Cheap read for icon drawing. in: b = box, c = slot.
-; out: hl = species index (0 if empty), a = SAVEMON flags with bit 7 = shiny
-;      (copied from the record's pokerus byte), bit 6 = male flag. z if empty.
-; Party slots are read from the party list. Preserves bc, de.
+; For icons. in: b = box, c = slot.
+; out: hl = species index (0 and z if empty), a = SAVEMON flags with bit 7 =
+; shiny, bit 6 = male.
+; Preserves bc, de.
 	push de
 	push bc
 	ld a, b
@@ -603,13 +589,12 @@ GetStorageBoxSpecies::
 ; ---------------------------------------------------------------------------
 
 NewStorageBoxPointer::
-; Finds an empty logical slot, checking the current box first and then the
-; following boxes with wraparound. Returns bc = box/slot and de = a free
-; PokeDB pointer to place the mon at, plus:
-;   nc|z : space in the current box
-;   nc|nz: current box full, space found elsewhere
-;   c|z  : every box is full
-;   c|nz : logical space exists but the database is full until the game is saved
+; Find an empty slot, starting at the current box. Returns bc = box/slot and
+; de = a free record, plus:
+; nc|z : space in the current box
+; nc|nz: only in another box
+; c|z  : every box is full
+; c|nz : no free record until the game is saved
 ; Preserves wTempMon.
 	ld a, [wCurBox]
 	inc a
@@ -657,8 +642,7 @@ NewStorageBoxPointer::
 	ret
 
 NewStoragePointer::
-; Sets de to an unallocated PokeDB entry. Returns carry if none is free even
-; after flushing. Preserves bc, hl and wTempMon.
+; de = a free record. Carry if there is none. Preserves bc, hl and wTempMon.
 	push hl
 	push bc
 	call .GetStorage
@@ -705,7 +689,7 @@ FlushStorageSystem::
 .outer_loop
 	ld c, 1
 .inner_loop
-	call .GetAnySnapshotPointer
+	call GetAnyStorageBoxPointer
 	call SetStorageAllocationFlag ; no-op for e = 0
 	ld a, c
 	inc c
@@ -717,60 +701,6 @@ FlushStorageSystem::
 	jr nz, .outer_loop
 	pop bc
 	pop de
-	pop hl
-	ret
-
-.GetAnySnapshotPointer:
-; Like GetStorageBoxPointer but b may also address backup boxes
-; (NUM_BOXES + 1 .. NUM_BOXES * 2). Entry numbers are sanitized.
-	push hl
-	push bc
-	ld a, BANK(sNewBox1)
-	call GetSRAMBank
-	ld a, b
-	dec a
-	ld hl, sNewBox1
-	ld bc, sNewBox2 - sNewBox1
-	call AddNTimes
-	pop bc
-	push bc
-	ld a, c
-	dec a
-	push hl
-	ld e, a
-	ld d, 0
-	add hl, de
-	ld a, [hl]
-	pop hl
-	and a
-	jr z, .null
-	cp MONDB_ENTRIES + 1
-	jr nc, .null
-	push af
-	ld de, sNewBox1Banks - sNewBox1
-	add hl, de
-	ld a, c
-	dec a
-	ld e, a
-	ld d, 0
-	ld b, CHECK_FLAG
-	call FlagAction
-	pop af
-	ld e, a
-	ld d, 1
-	ld a, c
-	and a
-	jr z, .got
-	inc d
-.got
-	call CloseSRAM
-	pop bc
-	pop hl
-	ret
-.null
-	call CloseSRAM
-	ld de, 0
-	pop bc
 	pop hl
 	ret
 
@@ -800,8 +730,7 @@ _CheckFreeDatabaseEntries:
 	ret
 
 EnsureStorageSpace::
-; in: a = required free entries. Returns z if at least that many are free,
-; flushing only if the quick count is insufficient.
+; in: a = number of records needed. z if that many are free.
 	ld b, a
 	push bc
 	call _CheckFreeDatabaseEntries
@@ -919,9 +848,8 @@ endc
 ; ---------------------------------------------------------------------------
 
 AddStorageMon::
-; Encodes wTempMon into PokeDB entry de and marks it allocated. Does nothing
-; if e = 0. Returns carry if the entry was already allocated (bug guard: the
-; record is left untouched). Preserves bc, de, hl.
+; Write wTempMon to record de. Carry if it was already in use. Preserves bc,
+; de, hl.
 	ld a, e
 	and a
 	ret z
@@ -943,10 +871,8 @@ AddStorageMon::
 	ret
 
 UpdateStorageBoxMonFromTemp::
-; Writes wTempMon back to the location it was loaded from (wTempMonBox /
-; wTempMonSlot). Party slots are overwritten in place; box slots get a fresh
-; record (copy on write). Returns z on success, nz if no record could be
-; allocated (the old record stays in place; save the game and retry).
+; Write wTempMon back to where it was loaded from.
+; Returns z on success, nz if no record is free (save the game and retry).
 	ld a, [wTempMonSlot]
 	ld c, a
 	and a
@@ -963,8 +889,7 @@ UpdateStorageBoxMonFromTemp::
 	ret
 
 .box
-	; Release the current pointer first so that repeated updates of the same
-	; mon within one session can recycle its own (active-only) record.
+	; Release the old record first, so it can be reused right away.
 	call GetStorageBoxPointer
 	push de
 	ld e, 0
@@ -995,11 +920,9 @@ UpdateStorageBoxMonFromTemp::
 ; ---------------------------------------------------------------------------
 
 SwapStorageBoxSlots::
-; Moves/swaps the mon at de (box d, slot e) with bc (box b, slot c). If c is
-; 0 the first free slot of box b is used. Returns in a:
-;   PCSWAP_OK, PCSWAP_SAVE_REQUIRED, PCSWAP_PARTY_FULL, PCSWAP_BOX_FULL,
-;   PCSWAP_LAST_HEALTHY, PCSWAP_HOLDING_MAIL
-; Preserves de; bc is updated to the effective slot when c was 0.
+; Swap the mon at de (box d, slot e) with bc. If c is 0, use the first free
+; slot of box b.
+; Returns a = PCSWAP_*, and bc updated if c was 0. Preserves de.
 	ld h, -1
 	ld a, b
 	cp d
@@ -1101,8 +1024,7 @@ SwapStorageBoxSlots::
 	jr c, .pop_bcde_and_return
 	call CheckCurPartyMonFainted
 	jr nc, .not_last_healthy
-	; the box mon must be healthy (it always is: stored mons are fully healed)
-	; unless it is an Egg or there is no box mon at all
+	; the box mon must exist and not be an Egg
 	pop bc
 	pop de
 	push de
@@ -1115,7 +1037,7 @@ SwapStorageBoxSlots::
 	ld a, [wTempMonIsEgg]
 	and a
 	jr z, .box_not_egg
-	xor a ; an Egg can't battle: treat it like an empty slot (z)
+	xor a ; an Egg can't battle, so treat it as empty (z)
 	jr .no_boxmon
 .box_not_egg
 	ld hl, wTempMonHP
@@ -1244,10 +1166,9 @@ CheckCurPartyMonFainted::
 ; ---------------------------------------------------------------------------
 
 AddTempMonToStorage::
-; Stores wTempMon (+extension) in the first free box slot, current box first.
-; Returns a = PCSTORE_* (see constants/pc_constants.asm). On PCSTORE_CUR_BOX
-; and PCSTORE_OTHER_BOX the mon was stored and wTempMonBox/Slot point at it;
-; wCurBox is NOT changed here (see CurBoxFullCheck).
+; Store wTempMon in the first free slot, current box first.
+; Returns a = PCSTORE_*. wTempMonBox/Slot = the new location. wCurBox doesn't
+; change.
 	call NewStorageBoxPointer
 	jr c, .failed
 	push af
@@ -1269,9 +1190,8 @@ AddTempMonToStorage::
 	ret
 
 CurBoxFullCheck::
-; After AddTempMonToStorage: returns z if the mon went into the current box
-; (or nowhere). Otherwise copies the old current box's name to wStringBuffer1,
-; switches wCurBox to the box that received the mon and returns nz.
+; Call after AddTempMonToStorage. If the mon went to another box, copies the
+; old box's name to wStringBuffer1, switches to the new box and returns nz.
 	ld a, [wTempMonBox]
 	and a
 	ret z
@@ -1369,8 +1289,7 @@ PointCurBoxTheme:
 ; ---------------------------------------------------------------------------
 
 InitializeBoxes::
-; New game: empties the active boxes, names them "BOX 1".., assigns default
-; themes, sanitizes the backup snapshot and rebuilds allocations.
+; New game: empty and name the boxes, and set their default themes.
 	ld a, BANK(sNewBox1)
 	call GetSRAMBank
 	; clear all active metadata
@@ -1557,14 +1476,14 @@ NextStorageBoxMon::
 INCLUDE "engine/pc/storage_codec.asm"
 
 CheckStorageSpaceForCapture::
-; Returns nc if a newly caught mon can be stored (a free logical slot and at
-; least two free records: one to store, one to commit caught data/nickname).
-; Otherwise returns carry with a = PCSTORE_FULL or PCSTORE_SAVE_REQUIRED.
+; nc if a caught mon can be stored. This needs a slot and two records (one for
+; its nickname).
+; Otherwise carry and a = PCSTORE_FULL or PCSTORE_SAVE_REQUIRED.
 	call NewStorageBoxPointer
 	jr c, .failed
 	ld a, 2
 	call EnsureStorageSpace
-	ret z ; z: enough (nc, since EnsureStorageSpace leaves carry clear on z)
+	ret z ; enough (nc)
 	ld a, PCSTORE_SAVE_REQUIRED
 	scf
 	ret
@@ -1576,8 +1495,7 @@ CheckStorageSpaceForCapture::
 	ret
 
 CountFreeSlotsInReceivingBox::
-; Returns in a the number of empty slots in the box that would receive the
-; next stored mon (see NewStorageBoxPointer); 0 if no mon can be stored.
+; a = free slots in the box the next mon goes to, or 0 if it can't be stored.
 	call NewStorageBoxPointer ; b = box
 	ld a, 0
 	ret c
@@ -1598,9 +1516,8 @@ CountFreeSlotsInReceivingBox::
 	ret
 
 GetStorageBoxMonID::
-; Cheap read of box b slot c's OT ID (de, d = high byte) and egg flag (a, nonzero = Egg)
-; without decoding. Returns z if the slot is empty. A corrupt record reads as
-; the Bad Egg it decodes to (egg flag set, ID 0). Preserves bc, hl.
+; de = OT ID (d = high byte) and a = egg flag of box b slot c. z if empty.
+; Corrupt records read as a Bad Egg. Preserves bc, hl.
 	push hl
 	push bc
 	call GetStorageBoxPointer
@@ -1646,8 +1563,8 @@ GetStorageBoxMonID::
 	ret
 
 StorageItemIsMail::
-; Returns carry if item a is Mail. Same-bank copy of ItemIsMail (mail_2.asm)
-; so the backend never crosses a bank with a plain call. Preserves bc, de.
+; Carry if item a is Mail. A copy of ItemIsMail for this bank. Preserves bc,
+; de.
 	push hl
 	push de
 	push bc

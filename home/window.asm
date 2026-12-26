@@ -15,14 +15,9 @@ RefreshScreen::
 
 CloseText::
 	xor a
-	ld [wPortraitShown], a ; the close is about to wipe it; stop animating it
-; Stop holding the particles above the textbox before the close begins rather
-; than after it ends. .CloseText erases the box in its first few instructions
-; but then spends a dozen-odd frames restoring VRAM, and it rebuilds the
-; sprites partway through; with the clip still on, that rebuild would leave the
-; bottom third of the map bare for the whole of it, and the weather would then
-; visibly flood back in. Permission to draw at all (bit 3) has to outlast the
-; close, so it is still cleared at the bottom.
+	ld [wPortraitShown], a ; stop animating it
+; Let particles use the whole screen again before the box closes, as sprites
+; are rebuilt partway through.
 	ld hl, wVramState
 	res VRAMSTATE_TEXTBOX_DRAWN_F, [hl]
 
@@ -65,19 +60,13 @@ OpenText::
 	ld a, BANK(ReanchorBGMap_NoOAMUpdate) ; aka BANK(LoadFonts_NoOAMUpdate)
 	rst Bankswitch
 
-; The map is still on screen above the textbox, so overworld weather carries on
-; falling there instead of freezing for the length of the conversation. This is
-; set before the reanchor rather than after it because the reanchor is itself
-; five or six frames of map redraw and BG map transfers, and those frames are
-; the pause at the start of a conversation. Nothing clips yet - bit 6 is still
-; clear at this point, so the particles simply have the whole screen, which is
-; right, because the textbox has not been drawn.
+; Keep the weather moving during the conversation, including the redraw below.
 	ld hl, wVramState
 	set VRAMSTATE_SPEECH_TEXTBOX_F, [hl]
 
 	call ReanchorBGMap_NoOAMUpdate ; clear bgmap
 
-; Now the box is about to go down, so hold the particles above it.
+; Keep the weather particles above the box from now on.
 	ld hl, wVramState
 	set VRAMSTATE_TEXTBOX_DRAWN_F, [hl]
 

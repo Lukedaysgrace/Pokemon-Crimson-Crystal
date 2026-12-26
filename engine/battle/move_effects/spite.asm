@@ -21,9 +21,7 @@ BattleCommand_Spite:
 	call CompareMove
 	pop bc
 	jr z, .failed
-; Bounded scan: after Metronome / Mirror Move the target's last move can be
-; one it doesn't know, and an unbounded scan would walk past the move slots
-; and index a PP write into arbitrary party data (audit 2026-08-28 #1).
+; The target may not know the move it last used, so stop at the last slot.
 	ld c, -1
 .loop
 	inc c
@@ -45,7 +43,7 @@ BattleCommand_Spite:
 	jr z, .failed
 	push bc
 	call GetMoveName
-	; lose 4 PP (Gen IV+; Gen II removed 2-5 at random)
+	; lose 4 PP
 	ld b, 4
 	ld a, [hl]
 	and PP_MASK

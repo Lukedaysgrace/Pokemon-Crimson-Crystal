@@ -1,6 +1,6 @@
 ; Johto Pokémon in water
-; Reworked for thematic habitats and progression. Surf slots: 60% / 30% / 10%.
-; Evolved forms never appear below their evolution level.
+; Slots: 60% / 30% / 10%. Evolved forms never appear below their evolution
+; level.
 
 JohtoWaterWildMons:
 

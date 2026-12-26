@@ -47,9 +47,8 @@ TrainerMediumBethany:
 	end
 
 SilentCryptGrannyAdviceScript:
-; Fires at either side below the gravekeeper's door, once he has thrown the player
-; out at least once. The granny walks over from 4,4, explains what happened,
-; then returns to her post.
+; Once the gravekeeper has thrown the player out, the granny walks over from
+; (4, 4) and explains.
 	checkevent EVENT_MEDIUM_GAVE_ADVICE
 	iftrue .Done
 	checkevent EVENT_MET_GRAVEKEEPER

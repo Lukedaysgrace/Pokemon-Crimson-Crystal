@@ -1,6 +1,5 @@
-; New game mode select: just Normal or Hard mode.
-; The screen fades in from white and back out, like the other menus.
-; wJumptableIndex = highlighted mode (0 = Normal, 1 = Hard).
+; Choose Normal or Hard mode.
+; wJumptableIndex = selection (0 = Normal, 1 = Hard)
 InitNewGameOptions:
 	call InitGenderScreen
 	call LoadGenderScreenPal

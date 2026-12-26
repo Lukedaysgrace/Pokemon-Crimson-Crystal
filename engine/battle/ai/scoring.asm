@@ -72,11 +72,12 @@ INCLUDE "data/battle/ai/status_only_effects.asm"
 AI_Setup:
 ; Use stat-modifying moves on turn 1.
 
-; 50% chance to greatly encourage stat-up moves during the first turn of enemy's Pokemon.
-; 50% chance to greatly encourage stat-down moves during the first turn of player's Pokemon.
+; 50% chance to greatly encourage stat-up moves during the first turn of
+; enemy's Pokemon.
+; 50% chance to greatly encourage stat-down moves during the first turn of
+; player's Pokemon.
 ; Almost 90% chance to greatly discourage stat-modifying moves otherwise.
-; Elite trainers skip this turn-count heuristic: AI_EliteTactics judges
-; setup from the board (is it safe to boost?) instead.
+; Elite trainers judge setup in AI_EliteTactics instead.
 
 	call AIEliteCheck
 	ret c
@@ -245,8 +246,7 @@ AI_Types:
 	ld a, [wEnemyMoveStruct + MOVE_TYPE]
 	ld d, a
 	ld hl, wEnemyMonMoves
-	ld b, wEnemyMonMovesEnd - wEnemyMonMoves + 1
-	ld c, 0
+	lb bc, wEnemyMonMovesEnd - wEnemyMonMoves + 1, 0
 .checkmove2
 	dec b
 	jr z, .asm_38693
@@ -261,10 +261,7 @@ AI_Types:
 	jr z, .checkmove2
 	ld a, [wEnemyMoveStruct + MOVE_POWER]
 	and a
-	jr nz, .asm_38692
-	jr .checkmove2
-
-.asm_38692
+	jr z, .checkmove2
 	ld c, a
 .asm_38693
 	ld a, c
@@ -639,7 +636,7 @@ AI_Smart_Selfdestruct:
 
 ; Unless this is the enemy's last Pokemon...
 	push hl
-	farcall FindAliveEnemyMons
+	call FindAliveEnemyMons
 	pop hl
 	jr nc, .asm_388b7
 
@@ -971,8 +968,7 @@ AI_Smart_ResetStats:
 
 ; 85% chance to encourage this move if any of player's stat levels is higher than +2.
 .asm_38a05
-; An Unaware user ignores the player's Atk/Def/SpA/SpD stages both ways,
-; so only their Speed, accuracy and evasion boosts are worth resetting.
+; Unaware ignores attack and defense stages, so only check the rest.
 	call AIGetEnemyAbility
 	cp UNAWARE
 	jr nz, .all_stats
@@ -1031,7 +1027,7 @@ AI_Smart_ForceSwitch:
 ; Consider player's type(s) if its moves are unknown.
 
 	push hl
-	callfar CheckPlayerMoveTypeMatchups
+	call CheckPlayerMoveTypeMatchups
 	ld a, [wEnemyAISwitchScore]
 	cp 10 ; neutral
 	pop hl
@@ -1074,7 +1070,7 @@ AI_Smart_LeechSeed:
 AI_Smart_LightScreen:
 AI_Smart_Reflect:
 ; Over 90% chance to discourage this move unless enemy's HP is full.
-; Dismiss it if the player's Infiltrator attacks straight through screens.
+; Dismiss it against Infiltrator.
 
 	call AIGetPlayerAbility
 	cp INFILTRATOR
@@ -1301,7 +1297,7 @@ AI_Smart_SpeedDownHit:
 
 	ld a, [wEnemyMoveStruct + MOVE_ANIM]
 	push hl
-	call GetMoveIndexFromID ; was GetMoveIDFromIndex: wrong direction, ran on the score pointer
+	call GetMoveIndexFromID
 	ld a, h
 	if HIGH(ICY_WIND)
 		cp HIGH(ICY_WIND)
@@ -1881,7 +1877,7 @@ AI_Smart_MeanLook:
 
 ; Otherwise, discourage this move unless the player only has not very effective moves against the enemy.
 	push hl
-	callfar CheckPlayerMoveTypeMatchups
+	call CheckPlayerMoveTypeMatchups
 	ld a, [wEnemyAISwitchScore]
 	cp $b ; not very effective
 	pop hl
@@ -1935,8 +1931,7 @@ AI_Smart_Nightmare:
 	ret
 
 AI_Smart_FlameWheel:
-; Frostbite no longer freezes the target solid and Fire moves don't cure it,
-; so don't specially favor Flame Wheel against a frostbitten foe.
+; Fire moves don't cure frostbite, so there's nothing to favor.
 	ret
 
 AI_Smart_Curse:
@@ -1985,7 +1980,7 @@ AI_Smart_Curse:
 	jp nz, AIDiscourageMove
 
 	push hl
-	farcall FindAliveEnemyMons
+	call FindAliveEnemyMons
 	pop hl
 	jr nc, .asm_38eb0
 
@@ -2106,7 +2101,7 @@ AI_Smart_Foresight:
 
 AI_Smart_PerishSong:
 	push hl
-	callfar FindAliveEnemyMons
+	call FindAliveEnemyMons
 	pop hl
 	jr c, .no
 
@@ -2115,7 +2110,7 @@ AI_Smart_PerishSong:
 	jr nz, .yes
 
 	push hl
-	callfar CheckPlayerMoveTypeMatchups
+	call CheckPlayerMoveTypeMatchups
 	ld a, [wEnemyAISwitchScore]
 	cp 10 ; 1.0
 	pop hl
@@ -2351,7 +2346,7 @@ AI_Smart_Attract:
 
 AI_Smart_Safeguard:
 ; 80% chance to discourage this move if player's HP is below 50%.
-; Dismiss it if the player's Infiltrator ignores Safeguard anyway.
+; Dismiss it against Infiltrator.
 
 	call AIGetPlayerAbility
 	cp INFILTRATOR
@@ -2409,7 +2404,7 @@ AI_Smart_BatonPass:
 ; Consider player's type(s) if its moves are unknown.
 
 	push hl
-	callfar CheckPlayerMoveTypeMatchups
+	call CheckPlayerMoveTypeMatchups
 	ld a, [wEnemyAISwitchScore]
 	cp 10 ; neutral
 	pop hl
@@ -2467,9 +2462,7 @@ AI_Smart_HiddenPower:
 	ld a, 1
 	ldh [hBattleTurn], a
 
-; wEnemyMoveStruct already holds this mon's own Hidden Power type, its fixed
-; power and its current category (AIGetEnemyMove patches them in), so the
-; type matchup below uses the real type.
+; AIGetEnemyMove already loaded Hidden Power's real type.
 	callfar BattleCheckTypeMatchup
 	pop hl
 
@@ -2604,8 +2597,7 @@ AI_Smart_BellyDrum:
 AI_Smart_PsychUp:
 	push hl
 	ld hl, wEnemyAtkLevel
-	ld b, $8
-	ld c, 100
+	lb bc, $8, 100
 
 ; Calculate the sum of all enemy's stat level modifiers. Add 100 first to prevent underflow.
 ; Put the result in c. c will range between 58 and 142.
@@ -2834,10 +2826,7 @@ AI_Smart_Thunder:
 
 AICompareSpeed:
 ; Return carry if enemy is faster than player.
-; Elite trainers compare true effective speeds - Choice Scarf, Quick
-; Feet/weather abilities, Unburden, paralysis and Trick Room - via the
-; same routine the engine uses for real move order. Everyone else keeps
-; the classic raw-stat comparison.
+; Elite trainers compare effective speeds, everyone else raw stats.
 
 	push bc
 	ld a, [wEnemyTrainerAIFlags + 1]
@@ -3207,8 +3196,7 @@ AI_Aggressive:
 INCLUDE "data/battle/ai/reckless_moves.asm"
 
 AIDamageCalc:
-	; The live helpers use miss, effect and critical flags as scratch.
-	; Score a fresh noncritical hit, then restore the caller's live flags.
+	; Prediction uses these flags as scratch, so save them.
 	ld a, [wAttackMissed]
 	push af
 	ld a, [wEffectFailed]
@@ -3227,9 +3215,7 @@ AIDamageCalc:
 	ld hl, ConstantDamageEffects
 	call IsInArray
 	jr nc, .formula
-	; Fixed damage ignores nonzero effectiveness, but still respects natural
-	; immunities, exactly like the live script's resettypematchup command.
-	; Use the pure matchup reader: prediction must not set wAttackMissed.
+	; Fixed damage only respects immunities. Don't touch wAttackMissed.
 	callfar BattleCheckTypeMatchup
 	ld a, [wTypeMatchup]
 	and a
@@ -3238,7 +3224,7 @@ AIDamageCalc:
 	callfar DirectDamageDisguise_Core
 	jr .done
 .immune
-	callfar ResetDamage
+	call ResetDamage
 	jr .done
 
 .formula
@@ -3253,8 +3239,7 @@ AIDamageCalc:
 	callfar AIPredictVariableMoveDamage_Core
 	jr .screen
 .reversal
-	; Flail/Reversal's live command derives HP-scaled power and then runs
-	; the ordinary stat loader and formula. It restores the table placeholder.
+	; Sets the power from HP, then restores the placeholder.
 	callfar BattleCommand_ConstantDamage
 	callfar BattleCommand_Stab
 .screen
@@ -3273,12 +3258,8 @@ AIDamageCalc:
 INCLUDE "data/battle/ai/constant_damage_effects.asm"
 
 AI_SmartDamageKO:
-; Universal layer applied to all trainers (called from AIChooseMove).
-; Uses the real damage formula:
-; - If the strongest damaging move is guaranteed to KO the player
-;   (even on a minimum damage roll), greatly encourage it.
-; - Otherwise, encourage the strongest damaging move and discourage
-;   damaging moves that deal less than half as much.
+; Greatly encourage a guaranteed KO. Otherwise encourage the strongest move
+; and discourage moves that deal less than half as much.
 
 ; Pass 1: find the usable attack that does the most damage; index in c.
 	ld hl, wEnemyMonMoves
@@ -3452,8 +3433,7 @@ AI_SmartDamageKO:
 	ld a, e
 	call AIGetEnemyMove
 
-; Ignore status moves and moves with variable base power
-; (Seismic Toss, Hidden Power, Counter, etc. have base power 0 or 1).
+; Ignore status moves and moves with a placeholder power.
 	ld a, [wEnemyMoveStruct + MOVE_POWER]
 	cp 2
 	jr c, .skip2
@@ -3579,8 +3559,7 @@ AI_Status:
 	jr .typeimmunity
 
 .paralyzeimmunity
-; Thunder Wave checks Electric/Ground immunity. Glare and powders do not
-; use the damage type chart (Electric targets are checked by their status).
+; Only Thunder Wave checks type immunity.
 	ld a, [wBattleMonType1]
 	cp ELECTRIC
 	jr z, .immune
@@ -3705,16 +3684,16 @@ INCLUDE "data/battle/ai/risky_effects.asm"
 ; ==== AI_Smart handlers for the newer (Gen 4-9) move effects ==============
 
 AI_Smart_Spikes:
-; Dismiss once all three layers are down or the player is on their last
-; mon. Otherwise encourage strongly during the first couple of turns.
 	ld a, [wPlayerSpikesLayers]
 	cp 3
-	jr c, .none_yet
-	jp AIDiscourageMove
-.none_yet
+	jp nc, AIDiscourageMove
+	; fallthrough
+
+AIEncourageHazard:
+; Encourage hazards early on, unless the player is down to their last mon.
 	ld a, [wPartyCount]
 	cp 2
-	ret c ; no point vs the player's last mon
+	ret c
 	ld a, [wEnemyTurnsTaken]
 	cp 2
 	ret nc
@@ -3723,59 +3702,29 @@ AI_Smart_Spikes:
 	ret
 
 AI_Smart_ToxicSpikes:
-; Same idea, but two layers can be set.
 	ld a, [wPlayerScreens]
 	and SCREENS_TOXIC_SPIKES_MASK
 	cp SCREENS_TOXIC_SPIKES_MASK
-	jp z, AIDiscourageMove ; both layers already down
-	ld a, [wPartyCount]
-	cp 2
-	ret c
-	ld a, [wEnemyTurnsTaken]
-	cp 2
-	ret nc
-	dec [hl]
-	dec [hl]
-	ret
+	jp z, AIDiscourageMove ; both layers are down
+	jr AIEncourageHazard
 
 AI_Smart_StealthRock:
 	ld a, [wPlayerScreens]
 	bit SCREENS_STEALTH_ROCK, a
-	jr z, .none_yet
-	jp AIDiscourageMove
-.none_yet
-	ld a, [wPartyCount]
-	cp 2
-	ret c
-	ld a, [wEnemyTurnsTaken]
-	cp 2
-	ret nc
-	dec [hl]
-	dec [hl]
-	ret
+	jp nz, AIDiscourageMove
+	jr AIEncourageHazard
 
 AI_Smart_StickyWeb:
-; Dismiss once a web is already down or the player is on their last mon.
 	ld a, [wPlayerScreens]
 	bit SCREENS_STICKY_WEB, a
-	jr z, .none_yet
-	jp AIDiscourageMove
-.none_yet
-	ld a, [wPartyCount]
-	cp 2
-	ret c
-	ld a, [wEnemyTurnsTaken]
-	cp 2
-	ret nc
-	dec [hl]
-	dec [hl]
-	ret
+	jp nz, AIDiscourageMove
+	jr AIEncourageHazard
 
 AI_Smart_SpiderWeb:
 	ld a, [wPlayerSpiderWeb]
 	and a
 	jp nz, AIDiscourageMove
-	jp AI_Smart_StickyWeb.none_yet
+	jr AIEncourageHazard
 
 AI_Smart_Torment:
 ; Useless against an already tormented target.
@@ -3788,9 +3737,7 @@ AI_Smart_Taunt:
 ; Useless against an already taunted target; mildly encourage early.
 	ld a, [wPlayerTauntCount]
 	and a
-	jr z, .not_taunted
-	jp AIDiscourageMove
-.not_taunted
+	jp nz, AIDiscourageMove
 	ld a, [wEnemyTurnsTaken]
 	cp 2
 	ret nc
@@ -3812,18 +3759,15 @@ AI_Smart_Wish:
 ; Useless if a Wish is already pending; encourage when hurt.
 	ld a, [wEnemyWishCount]
 	and a
-	jr z, .no_wish_yet
-	jp AIDiscourageMove
-.no_wish_yet
+	jp nz, AIDiscourageMove
 	call AICheckEnemyHalfHP
 	ret c ; healthy: leave the default score
 	dec [hl]
 	ret
 
 AI_Smart_Defog:
-; Defog clears hazards on BOTH sides plus the target's screens.
-; Encourage if our side has hazards or the player has screens up;
-; discourage if it would only blow away our own hazards.
+; Encourage if our side has hazards or the player has screens. Discourage if
+; it would only clear our own.
 	ld a, [wEnemyScreens]
 	and SCREENS_HAZARDS_MASK
 	jr nz, .useful
@@ -3844,7 +3788,7 @@ AI_Smart_Defog:
 .useful
 	ld a, [wPlayerScreens]
 	and SCREENS_HAZARDS_MASK
-	jr nz, .mild ; we'd also clear our own hazards off the player's side
+	jr nz, .mild ; our own hazards would go too
 	ld a, [wPlayerSpiderWeb]
 	and a
 	jr nz, .mild
@@ -3876,11 +3820,8 @@ AI_Smart_TrickRoom:
 	ret
 
 AI_Smart_KnockOff:
-; Encourage if the player is actually holding something.
-; - Sticky Hold keeps the item on: no bonus (Mold Breaker pierces it).
-; - Unburden: knocking the item off doubles their Speed. Discourage.
-; - Berry abilities (Gluttony, Ripen, Harvest, Cud Chew) make a held
-;   Berry worth a lot more to the player: extra encouragement to remove it.
+; Encourage if the player holds an item, more so for Berry abilities. No bonus
+; for Sticky Hold; discourage for Unburden.
 	ld a, [wBattleMonItem]
 	and a
 	ret z
@@ -3931,14 +3872,8 @@ AI_Smart_FreezeDry:
 	ret
 
 AI_Smart_FakeOut:
-; Fake Out is gated by firstimpressioncheck, the same one-shot post-entry
-; window as First Impression (see BattleCommand_FirstImpressionCheck).
-; wEnemyTurnsTaken is NOT a valid proxy for that window: the freshness flag
-; is consumed at the mon's first action opportunity even when sleep,
-; paralysis, freeze, confusion or a flinch stops it from actually moving,
-; while wEnemyTurnsTaken only ticks when a move really executes. Reading the
-; counter made the AI pick Fake Out on the turn after it was flinched or
-; fully paralyzed, and the move just failed. Read the real flag instead.
+; Same one-shot window as First Impression. wEnemyTurnsTaken doesn't work
+; here, as it skips turns where the mon couldn't move.
 	ld a, [wEnemyFirstImpressionFresh]
 	and a
 	jp z, AIDiscourageMove ; the one post-entry opportunity is gone
@@ -3982,8 +3917,8 @@ AI_Smart_Facade:
 	ret
 
 AI_Smart_CircleThrow:
-; Phazing is worth more with hazards on the player's side of the field.
-; (Not against Suction Cups: the drag-out part fails.)
+; Encourage phazing if the player's side has hazards, unless Suction Cups
+; blocks it.
 	ld a, [wPartyCount]
 	cp 2
 	ret c
@@ -4002,27 +3937,12 @@ AI_Smart_CircleThrow:
 
 
 AI_Abilities:
-; Ability and held-item awareness (AI_ABILITIES flag; given to every class
-; that has AI_SMART):
-; - While Choice-locked, dismiss every move except the locked one.
-; - Dismiss damaging moves whose predicted damage is zero: the player's
-;   ability (Levitate, Flash Fire, Water/Volt Absorb, Dry Skin, Sap Sipper,
-;   Lightning Rod, Storm Drain, Motor Drive, Soundproof, Bulletproof,
-;   Wind Rider) or Air Balloon nullifies them (an intact Disguise only
-;   blocks the damage, so breaking it stays worthwhile). The prediction
-;   reuses the real damage formula, so Mold Breaker and Neutralizing Gas
-;   are respected automatically.
-; - Dismiss self-KO moves that either side's Damp would block.
-; - Dismiss Roar/Whirlwind into Suction Cups.
-; - Dismiss moves the player's ability or typing stops outright: absorbed
-;   status moves, Soundproof/Overcoat/Wind Rider, powder into Grass, our
-;   Prankster into a Dark type, raised priority into Armor Tail/Queenly
-;   Majesty (AIScoredMoveFails_Core mirrors the live targeting checks).
-; - Discourage status moves aimed at a Magic Bounce user, or at a player
-;   protected by a Substitute (unless our Infiltrator pierces it).
-; - Mildly discourage contact moves when the player's ability or held
-;   Rocky Helmet punishes contact (a Klutz holder's Helmet is inert), or
-;   when an empty-handed Pickpocket would take our item.
+; Ability and item awareness (AI_ABILITIES):
+; - Choice-locked: dismiss every other move
+; - Dismiss moves that would deal no damage, or that an ability or type blocks
+; - Dismiss self-KO moves into Damp and phazing into Suction Cups
+; - Discourage status moves into Magic Bounce or a Substitute
+; - Mildly discourage contact moves that would be punished
 
 	ld a, 1
 	ldh [hBattleTurn], a
@@ -4053,7 +3973,7 @@ AI_Abilities:
 	ld a, [hl]
 	add 30
 	jr nc, .no_wrap_1
-	ld a, $ff ; saturate (audit #29)
+	ld a, $ff ; saturate
 .no_wrap_1
 	ld [hl], a
 	jp .done
@@ -4062,11 +3982,7 @@ AI_Abilities:
 	ld a, c
 	call AIGetEnemyMove
 
-; Moves the player's ability or typing stops outright, as the live
-; targeting checks would: absorbed status moves (Thunder Wave into Volt
-; Absorb, Spore into Sap Sipper), Soundproof/Overcoat/Wind Rider blocks,
-; powder into a Grass type, our Prankster status move into a Dark type,
-; and raised priority into Armor Tail / Queenly Majesty.
+; Moves the player's ability or typing would block.
 	push hl
 	push bc
 	push de
@@ -4088,9 +4004,7 @@ AI_Abilities:
 	and a
 	jr z, .status_move
 
-; Damaging move: predict the real damage. RunNullificationAbilities runs
-; inside this calc and zeroes wCurDamage when the player's ability or item
-; nullifies the move.
+; The damage prediction is 0 if an ability or item nullifies the move.
 	push hl
 	push bc
 	call AIDamageCalc
@@ -4101,15 +4015,14 @@ AI_Abilities:
 	ld a, [wCurDamage + 1]
 	or d
 	jr nz, .not_nullified
-	; An intact Disguise also predicts zero damage, but it keeps a nonzero
-	; effectiveness: the hit still lands and breaks it, so don't dismiss.
+	; Disguise also predicts 0, but breaking it is worthwhile.
 	ld a, [wTypeModifier]
 	and $7f
 	jr nz, .not_nullified
 	ld a, [hl]
 	add 30
 	jr nc, .no_wrap_3
-	ld a, $ff ; saturate (audit #29)
+	ld a, $ff ; saturate
 .no_wrap_3
 	ld [hl], a
 	jp .done
@@ -4129,14 +4042,13 @@ AI_Abilities:
 	ld a, [hl]
 	add 30
 	jr nc, .no_wrap_5
-	ld a, $ff ; saturate (audit #29)
+	ld a, $ff ; saturate
 .no_wrap_5
 	ld [hl], a
 	jr .done
 .no_boom
 
-; AIDamageCalc has resolved the scored move's category on the enemy's
-; turn. Use the live contact check so Punching Glove and Klutz apply too.
+; Same contact check as in battle, including Punching Glove and Klutz.
 	push hl
 	push bc
 	farcall CheckContactMove
@@ -4160,7 +4072,7 @@ AI_Abilities:
 	ld a, [hl]
 	add 30
 	jr nc, .no_wrap_7
-	ld a, $ff ; saturate (audit #29)
+	ld a, $ff ; saturate
 .no_wrap_7
 	ld [hl], a
 	jr .done
@@ -4202,8 +4114,7 @@ AI_Abilities:
 	jp .checkmove
 
 .TargetsPlayerStatus:
-; carry if the scored move is a status/stat-drop/hazard move aimed at the
-; player's side, i.e. something Magic Bounce would reflect.
+; Carry if Magic Bounce would reflect the scored move.
 	call .TargetsPlayerDirect
 	ret c
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
@@ -4219,8 +4130,7 @@ AI_Abilities:
 	ret
 
 .TargetsPlayerDirect:
-; carry if the scored move inflicts status, stat drops or other direct
-; conditions on the player (the class of moves a Substitute blocks).
+; Carry if a Substitute would block the scored move's effect.
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	cp EFFECT_ATTACK_DOWN
 	jr c, .direct_not_range1
@@ -4247,9 +4157,8 @@ AI_Abilities:
 	ret
 
 .PlayerPunishesContact:
-; carry if the player's held item or ability punishes contact moves.
-	; Magic Guard prevents Rocky Helmet and Iron Barbs damage, but the
-	; holder can still be affected by a non-damaging contact ability.
+; Carry if the player punishes contact moves. Magic Guard only stops the
+; damaging ones.
 	call AIGetEnemyAbility
 	cp MAGIC_GUARD
 	jr z, .guarded
@@ -4338,11 +4247,8 @@ AIReflectableIndirectEffects:
 
 
 AIElitePlayerDeniesKO:
-; carry if an elite trainer should assume the player survives a move
-; that would otherwise KO: full HP with a Focus Sash, or full HP with
-; Sturdy (as our moves experience it, so Mold Breaker pierces).
-; Returns nc for non-elite trainers. Preserves bc, de, hl.
-; Assumes hBattleTurn is the enemy's (every AI caller sets it).
+; Carry if an elite trainer should expect Sturdy or a Focus Sash to survive a
+; KO. Preserves bc, de and hl.
 	ld a, [wEnemyTrainerAIFlags + 1]
 	bit AI_ELITE_F - 8, a
 	jr z, .no
@@ -4366,11 +4272,8 @@ AIElitePlayerDeniesKO:
 	ret
 
 AIElitePlayerLockedHarmless:
-; carry if the player is Choice-locked into a damaging move that cannot
-; touch the active enemy mon (type immunity, or an ability from the
-; nullification table). The lock is established state from previous
-; turns - this never reads the player's pending action, so a predicted
-; switch-out still beats us. Preserves bc, de, hl.
+; Carry if the player is Choice-locked into a damaging move that can't hurt
+; the enemy. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -4378,7 +4281,7 @@ AIElitePlayerLockedHarmless:
 	and a
 	jr z, .no
 	call GetPlayerMoveTypeIfDamaging
-	jr z, .no ; locked into a status move: it can still cripple us
+	jr z, .no ; a status move can still hurt us
 	ld d, a ; d = locked move's type
 ; Does our own ability swallow it? (Not if the player's Mold Breaker
 ; ignores it.)
@@ -4415,24 +4318,13 @@ AIElitePlayerLockedHarmless:
 	ret
 
 AI_Elite:
-; Boss-trainer intelligence (AI_ELITE flag): gym leaders, rivals, the
-; Elite Four, Rocket executives, Red, and Battle Tower trainers.
-; Full knowledge of the player's ACTIVE mon - its real ability, held
-; item and typing - but NEVER the player's pending action this turn,
-; and never the player's bench. Predictions stay rewarded: switching an
-; immune mon into a telegraphed move always works.
-; - Dismiss status moves the player's ability or typing makes fail
-;   (sleep vs Insomnia, T-Wave vs Ground/Electric/Limber, Toxic vs
-;   Steel/Immunity, Will-O-Wisp vs Fire/Water Veil/Flash Fire, ...).
-; - Dismiss stat-drop moves that Clear Body-style abilities block, that
-;   Contrary inverts, or that Defiant/Competitive would exploit.
-; - Dismiss OHKO moves into Sturdy; don't Explode into a full-HP Focus
-;   Sash / Sturdy holder (a Klutz holder's Sash never triggers).
-; - Sleep is worth less against Early Bird (wakes in half the time).
-; - Dismiss Atk/Def/SpA/SpD/evasion setup against Unaware (it ignores
-;   those stages both ways); only discourage mixed Speed boosts.
-; - If the player is Choice-locked into a move that cannot touch us,
-;   the turn is free: greatly encourage setup moves and Substitute.
+; Boss trainers (AI_ELITE) know the player's active mon, but not its next
+; action or the bench:
+; - Dismiss status and stat-drop moves that would fail or backfire
+; - Dismiss OHKO moves into Sturdy, Explosion into Sturdy or Focus Sash
+; - Sleep is worth less against Early Bird
+; - Dismiss setup against Unaware, unless it also raises Speed
+; - Encourage setup if the player is locked into a harmless move
 
 	ld a, 1
 	ldh [hBattleTurn], a
@@ -4454,8 +4346,7 @@ AI_Elite:
 	push bc
 	call AIGetEnemyMove
 
-; OHKO moves first: Guillotine has 0 listed power (Horn Drill and
-; Fissure have 1), so the power test below would misroute it.
+; Check OHKO moves first, as their listed powers are 0 or 1.
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	cp EFFECT_OHKO
 	jr z, .ohko
@@ -4632,7 +4523,7 @@ AI_Elite:
 	ld a, [hl]
 	add 30
 	jr nc, .no_wrap_9
-	ld a, $ff ; saturate (audit #29)
+	ld a, $ff ; saturate
 .no_wrap_9
 	ld [hl], a
 	jr .done
@@ -4686,10 +4577,7 @@ AI_Elite:
 	jr .done
 
 .setup_check
-; Unaware ignores our Atk/Def/SpA/SpD stages both ways and sees through
-; raised evasion, so boosting those is wasted against it. Pure boosts are
-; dismissed; mixed boosts that also raise Speed (Dragon Dance, Shell
-; Smash, Quiver Dance) are merely discouraged.
+; Unaware ignores these boosts. Only discourage moves that also raise Speed.
 	ld a, e
 	cp UNAWARE
 	jr nz, .not_unaware
@@ -4725,8 +4613,7 @@ AI_Elite:
 	jp .checkmove
 
 .IsUnawareWastedSetup:
-; carry if the scored move's boosts are ones an Unaware player ignores:
-; any Atk/Def/SpA/SpD raise, or evasion. (Speed and accuracy still count.)
+; Carry if Unaware ignores the scored move's boosts.
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	cp EFFECT_CURSE
 	jr z, .curse
@@ -4803,8 +4690,7 @@ AI_Elite:
 	ret
 
 .MoveTypeImmune:
-; carry if the player's typing makes it immune to the scored status
-; move's type. Only Thunder Wave uses this chart; Glare bypasses Ghost.
+; Carry if the player is immune by type. Only applies to Thunder Wave.
 	ld a, [wEnemyMoveStruct + MOVE_TYPE]
 	cp ELECTRIC
 	jr z, .check_type_immunity
@@ -4897,10 +4783,8 @@ AIDiscourageMove:
 	ret
 
 AIGetPlayerAbility:
-; a = the player's effective ability as the enemy's moves experience it
-; (Mold Breaker, Neutralizing Gas and suppression applied). Preserves
-; bc, de, hl and hBattleTurn (the AI_Smart layer runs before the layers
-; that set the enemy's turn, so it is forced here for the lookup).
+; a = the player's ability as the enemy's moves see it. Preserves bc, de and
+; hl.
 	push hl
 	push de
 	push bc
@@ -4918,11 +4802,8 @@ AIGetPlayerAbility:
 	ret
 
 AIGetPlayerAbilityEffective:
-; a = the player's effective ability (Neutralizing Gas and suppression
-; applied, but NOT Mold Breaker - callers that care test it themselves).
-; Preserves bc, de, hl.
-; (farcall returns with a clobbered - ReturnFarCall leaves a = c - so the
-; _b wrapper is mandatory here; the old inline farcalls compared garbage.)
+; a = the player's effective ability, ignoring Mold Breaker. Preserves bc, de
+; and hl.
 	push hl
 	push de
 	push bc
@@ -4947,8 +4828,7 @@ AIGetEnemyAbility:
 	ret
 
 AIPlayerHoldsBerry:
-; carry if the player's held item is an HP-restoring Berry (the kind
-; Gluttony, Ripen, Harvest and Cud Chew feed on). Preserves bc, de, hl.
+; Carry if the player holds an HP Berry. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -5000,8 +4880,7 @@ AIGetEnemyMove:
 	; Give scoring the same live Weather Ball type/power and "-ate" conversion
 	; that execution receives from UpdateMoveData.
 	farcall WeatherBallPatchEnemyMoveStruct
-	; Hidden Power: this mon's own type, fixed power, and the category its
-	; current stats give (so every type/category/damage check below is right)
+	; Load Hidden Power's real type, power and category.
 	farcall HiddenPowerPatchEnemyMoveStruct
 
 	pop bc
@@ -5010,13 +4889,13 @@ AIGetEnemyMove:
 	ret
 
 AI_80_20:
-; Was 80/20; now the AI takes the smart branch 95% of the time.
+; 5% chance to take the worse branch
 	call AIScoringRandom
 	cp 5 percent
 	ret
 
 AI_50_50:
-; Was a coin flip; now the AI takes the smart branch 85% of the time.
+; 15% chance to take the worse branch
 	call AIScoringRandom
 	cp 15 percent
 	ret

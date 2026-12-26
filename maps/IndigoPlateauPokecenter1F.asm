@@ -46,8 +46,7 @@ IndigoPlateauPokecenter1F_MapScripts:
 PlateauRivalBattle1:
 	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON
 	iffalse PlateauRivalScriptDone
-; Silver only shows up once the Elite Four rematch is live, so this is the last
-; fight before Koga's room reopens.
+; Silver only shows up once the rematches are open.
 	farscall CheckJohtoRematchesScript
 	iffalse PlateauRivalScriptDone
 	checkevent EVENT_BEAT_RIVAL_AT_INDIGO_PLATEAU
@@ -66,8 +65,7 @@ PlateauRivalBattle1:
 PlateauRivalBattle2:
 	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON
 	iffalse PlateauRivalScriptDone
-; Silver only shows up once the Elite Four rematch is live, so this is the last
-; fight before Koga's room reopens.
+; Silver only shows up once the rematches are open.
 	farscall CheckJohtoRematchesScript
 	iffalse PlateauRivalScriptDone
 	checkevent EVENT_BEAT_RIVAL_AT_INDIGO_PLATEAU
@@ -152,8 +150,8 @@ IndigoPlateauPokecenter1FCooltrainerMScript:
 	jumptextfaceplayer IndigoPlateauPokecenter1FCooltrainerMText
 
 IndigoPlateauBadgeCheck:
-; Check the League entrance itself too: Fly and older saves may bypass
-; the Victory Road guards, but never the sixteen-badge requirement.
+; Fly and older saves can skip the Victory Road guards, so check the badges
+; here too.
 	readvar VAR_BADGES
 	ifgreater NUM_BADGES - 1, .Ready
 	opentext
@@ -374,8 +372,7 @@ IndigoPlateauPokecenter1F_MapEvents:
 	warp_event  9,  6, TCG_POKEMON_DOME_ENTRANCE, 1
 
 	db 4 ; coord events
-; The stairs at (14, 3) can only be entered from (15, 3) or (14, 2);
-; (14, 4) below them is a wall, so guard those two tiles instead.
+; The only two tiles next to the stairs at (14, 3).
 	coord_event 15,  3, -1, IndigoPlateauBadgeCheck
 	coord_event 14,  2, -1, IndigoPlateauBadgeCheck
 	coord_event 16,  4, SCENE_DEFAULT, PlateauRivalBattle1

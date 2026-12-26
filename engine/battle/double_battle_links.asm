@@ -1,15 +1,7 @@
-; Double battles: effects that tie one battler to another. Attract, Lock-On
-; and Mean Look/Jaw Lock keep only a flag in the substatus bytes, which in
-; singles can only mean "the other Pokemon". In doubles the source is kept
-; here too, so the effect applies to (and ends with) the right battler.
-;
-; wDBLoveSrc / wDBAimSrc / wDBTrapSrc: index = the position affected, value =
-; the position responsible ($ff = nobody). The array of the sources' party
-; slots follows each one, so a replacement doesn't take the effect over.
-;
-; The flags themselves stay where singles keep them: SUBSTATUS_IN_LOVE and
-; SUBSTATUS_LOCK_ON on the affected battler, SUBSTATUS_CANT_RUN on the user
-; of the trapping move ("my opponent can't escape").
+; Double battles: remember who caused Attract, Lock-On and Mean Look.
+; wDBLoveSrc, wDBAimSrc and wDBTrapSrc are indexed by the affected position
+; and hold the source's ($ff = none), followed by the source's party slot.
+; The substatus flags stay where singles keep them.
 
 SECTION "Double Battle Links", ROMX
 
@@ -20,9 +12,9 @@ DBLink_Turn:
 	ret
 
 DBLink_Entry:
-; b = the source's area (0 player, 1 enemy), hl = a source array
-; -> hl = the entry of the battler in the other area, d = the source's
-; position, e = its party slot. Carry if nobody is in the other area.
+; b = the source's area, hl = source array. Returns hl = the other battler's
+; entry, d = the source's position, e = its party slot. Carry if nobody is in
+; the other area.
 	ld a, [wDBLoadedPlayer]
 	ld d, a
 	ld a, [wDBLoadedEnemy]
@@ -81,8 +73,8 @@ DBLink_Note:
 	ret
 
 DBLink_IsSource:
-; b = an area, hl = a source array -> z if the battler there is the source of
-; the effect on its opponent. Always z in singles. Preserves bc and de.
+; b = area, hl = source array. z if the battler there caused the effect.
+; Always z in singles. Preserves bc and de.
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -235,8 +227,8 @@ DB_ClearLinks::
 	ret
 
 DB_ValidateLinks::
-; Attraction, aim and escape prevention end when their source leaves the
-; field or faints. The blocks must be current with nobody loaded.
+; End attraction, aim and trapping once the source has left or fainted.
+; Unload the battlers first.
 	ld d, 0
 .loop
 	ld hl, wDBLoveSrc
@@ -271,8 +263,7 @@ DB_ValidateLinks::
 	ret
 
 .source_gone
-; hl = a source array: carry if battler d's source isn't on the field any
-; more, which also forgets it.
+; hl = source array. Carry if battler d's source has left, which clears it.
 	push de
 	ld e, d
 	ld d, 0
@@ -322,9 +313,8 @@ DB_ValidateLinks::
 	ret
 
 DB_BufferLoveSource::
-; InLoveWithText, doubles: the name (with "Enemy" if it is a foe) of the
-; Pokemon the turn holder is infatuated with -> wBattleDynamicNameBuffer.
-; It may not be the one the turn holder is aiming at.
+; Copy the name of the loved mon to wBattleDynamicNameBuffer. It may not be
+; the current target.
 	farcall DB_UserPosition
 	ld c, a
 	ld b, 0
@@ -377,10 +367,8 @@ DB_BufferLoveSource::
 	db "Enemy @"
 
 DB_SyncLearnedMoves::
-; LearnMove, in battle: [wCurPartyMon]'s party moves changed and it isn't the
-; battler in the player area. If it is the other player battler of a double
-; battle, give its block the new moves and PP, or it would go on with the
-; old move (and spend the new one's PP).
+; [wCurPartyMon] learned a move but isn't in the player area. If it is the
+; other battler, update its block.
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -389,13 +377,10 @@ DB_SyncLearnedMoves::
 	cp NUM_DB_POSITIONS
 	ret nc
 	ld d, a ; the other player position
-	farcall_a DB_IsActive
-	ret z
+	ld a, [wCurPartyMon]
+	ld b, a
 	ld a, d
-	ld c, DBB_PARTY_INDEX
-	farcall_a DB_ReadBlockByte
-	ld hl, wCurPartyMon
-	cp [hl]
+	farcall_a DB_HoldsPartySlot
 	ret nz
 	ld a, d
 	ld c, DBB_SUBSTATUS + 4 ; SubStatus5
@@ -456,16 +441,14 @@ DB_SyncLearnedMoves::
 	ret
 
 DB_FaceWebSetter::
-; a = party slot + 1 of whoever set the web the turn holder just entered
-; ($ff = unknown). Doubles: make the setter the opponent if it is still on
-; the field, so Mirror Armor can send the Speed drop back to it from either
-; position. Preserves a.
+; a = party slot + 1 of whoever set the web ($ff = unknown). Make it the
+; opponent if it is out, so Mirror Armor can reflect the drop. Preserves a.
 	push af
 	ld b, a
 	ld a, [wDoubleBattle]
 	and a
 	jr z, .done
-	farcall DB_HookUserPos
+	farcall DB_UserPosition
 	ld d, a ; the entrant
 	xor 1
 	ld c, a ; the foe opposite...
@@ -503,10 +486,8 @@ DB_FaceWebSetter::
 	ret
 
 DB_BenchHook::
-; For "is there anyone else to send out?" checks. e = area (0 player, 1
-; enemy). Doubles: carry, with nz and c = a party slot if the battler there
-; has somebody to be replaced by. Its partner on the field doesn't count, nor
-; does the other trainer's team.
+; e = area. Carry, nz and c = party slot if someone can replace the battler.
+; Excludes its partner and the other trainer's team.
 	ld a, [wDoubleBattle]
 	and a
 	ret z

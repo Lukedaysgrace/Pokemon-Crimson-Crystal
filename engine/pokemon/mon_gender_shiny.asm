@@ -41,7 +41,7 @@ RollMonGender:
 	ret
 
 GetGenderFromFlags:
-; Return gender from wBaseGender and a mon's shiny/gender flags byte in b.
+; b = shiny/gender flags. Returns the gender:
 ; carry: genderless
 ; a = 1: male
 ; a = 0: female
@@ -115,10 +115,9 @@ InitMonPokerus:
 	ret
 
 InitMonShinyGender:
-; Assign a 2% shiny chance and species gender ratio.
-; Trainer Pokemon cannot be shiny. Their gender matches their trainer unless
-; their species is fixed-gender or genderless.
-; de = destination shiny/gender flags byte.
+; de = destination for the shiny/gender flags.
+; 2% shiny chance. Trainer mons are never shiny and match their trainer's
+; gender if they can.
 
 	push bc
 	push de
@@ -130,8 +129,7 @@ InitMonShinyGender:
 
 	call IsClonePokemon
 	jr c, .not_shiny
-	; Elm's starters use the shininess that was rolled when the player
-	; first looked at them, so the Pokepic and the received mon agree.
+	; Elm's starters were already rolled when first looked at.
 	call GetStarterShininess
 	jr nc, .roll
 	ld b, a
@@ -238,11 +236,8 @@ IsClonePokemon:
 NUM_ELM_STARTERS EQU 6
 
 GetStarterShininess::
-; If wCurPartySpecies is one of Elm's starters and the player hasn't
-; received a starter yet, return carry and a = MON_SHINY_FLAG or 0,
-; using the shininess pre-rolled in wStarterShinyFlags (rolling it now
-; if this is the first time a starter is looked at).
-; Otherwise return no carry.
+; Carry and a = MON_SHINY_FLAG or 0 if wCurPartySpecies is one of Elm's
+; starters and none was received yet. Rolled the first time.
 ; Preserves bc, de, hl.
 	push hl
 	push de
@@ -311,11 +306,9 @@ RollStarterShininess:
 	bit 7, [hl]
 	ret nz
 	push bc
-	ld b, NUM_ELM_STARTERS
-	ld c, 0
+	lb bc, NUM_ELM_STARTERS, 0
 .loop
-	; each roll is independent, so which starter lands in which bit
-	; doesn't matter; just fill bits 0-5 one at a time
+	; fill bits 0-5 in any order, as the rolls are independent
 	sla c
 	call Random
 	cp SHINY_PROBABILITY

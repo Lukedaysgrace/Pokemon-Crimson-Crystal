@@ -315,6 +315,3 @@ ReloadSpritesNoPalettes::
 	ldh [hCGBPalUpdate], a
 	jp DelayFrame
 
-; FarCallSwapTextboxPalettes and FarCallScrollBGMapPalettes were removed:
-; tile attributes now come from per-block *_attributes.bin data
-; (see LoadMetatileAttributes in home/map.asm).

@@ -63,10 +63,8 @@ ReadTrainerParty:
 	jp ComputeTrainerReward
 
 SetTrainerBattleLevel:
-; The battle transition runs before the enemy party is built. Read the first
-; level directly from the selected trainer record so the transition can make
-; a deterministic strength comparison. Link and Battle Tower parties are
-; already external/special data, so use the strongest transition for them.
+; Read the first mon's level before the party is built. Link and Battle Tower
+; battles use the strongest transition.
 	ld a, $ff
 	ld [wCurPartyLevel], a
 
@@ -120,9 +118,7 @@ SetTrainerBattleLevel:
 	ret
 
 SelectLocalOpenProgressionParty:
-; Override only an explicitly listed map/class/ID, at battle start. Both the
-; transition and party reader use this path. Identity and defeated flags stay
-; unchanged, and the original pointer survives every rejected override.
+; Replace the party of specific trainers. Their ID and flags don't change.
 	push bc
 	push de
 	push hl
@@ -141,14 +137,11 @@ SelectLocalOpenProgressionParty:
 	ret
 
 GetTrainerPartyID:
-; Return the party record to read in a. The Trainer House's CAL3 grows with
-; the player: CAL3-CAL6 are chosen by the highest level in the player's party
-; (below 60, 60s, 70s, 80+). Shucks' hostesses add a tier chosen by the
-; party's average level (see GetHostessTier). Every other trainer uses
-; wOtherTrainerID. Preserves bc, de, hl.
-; CAL2, the last Mystery Gift partner, fights with the same teams under the
-; partner's name: Mystery Gift sends one byte per species and move, and those
-; are the partner's runtime IDs, which mean nothing in this game.
+; Return the party to read in a: the Trainer House's CAL3-CAL6 depend on the
+; player's highest level, hostesses on the average, everyone else on
+; wOtherTrainerID. Preserves bc, de and hl.
+; CAL2 (the Mystery Gift partner) also uses these, as the partner's species
+; and move IDs mean nothing in this game.
 	ld a, [wOtherTrainerClass]
 	cp HOSTESS
 	jr z, .hostess
@@ -234,9 +227,8 @@ GetHostessTier:
 	ret
 
 ScaleHostessPartyLevel:
-; a = level byte from trainer data. Hostess level bytes are bonuses over the
-; player's non-Egg party average; every other class keeps its fixed level.
-; Returns the level to use, capped at MAX_LEVEL. Preserves bc, de, hl.
+; a = level byte. For hostesses, it's a bonus over the party's average.
+; Returns the level, capped at MAX_LEVEL. Preserves bc, de and hl.
 	push bc
 	ld b, a
 	ld a, [wOtherTrainerClass]
@@ -255,8 +247,8 @@ ScaleHostessPartyLevel:
 	ret
 
 GetPartyAverageLevel::
-; a = rounded-down average level of the player's non-Egg party members,
-; fainted members included (at least 1). Preserves bc, de, hl.
+; a = average level of the party without Eggs, at least 1. Preserves bc, de
+; and hl.
 	push bc
 	push de
 	push hl
@@ -350,7 +342,7 @@ ReadTrainerPartyPieces:
 	ld [wMonType], a
 	predef TryAddMonToParty
 	pop hl
-	inc hl ;because hl was pushed before the last call to GetNextTrainerDataByte
+	inc hl ; hl was pushed before the last call
 
 	ld a, [wOtherTrainerType]
 	and TRAINERTYPE_ITEM

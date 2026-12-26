@@ -1,20 +1,9 @@
 ContestMons:
-; Scyther, Pinsir and Heracross are exclusive to the Bug Catching Contest and
-; appear in no other wild table anywhere in the game.
-; Yanma is NOT exclusive: it also has the Route 35 swarm (data/wild/swarm_grass.asm),
-; and Yanmega is in SILVER_CAVE_ITEM_ROOMS.
-;
-; ChooseWildEncounter_BugContest rolls 0-99 and subtracts each percentage in
-; turn, so the listed rates MUST sum to less than 100 or the -1 entry can never
-; be reached. (Vanilla summed to exactly 100, which is why its Venomoth slot was
-; unreachable.) These sum to 96, leaving Heracross the remaining 4%.
-;
-; Every species tops out at level 18 on purpose. ContestScore grades a catch on
-; where its level falls inside its own species' range, so a shared ceiling makes
-; "a big one" mean the same thing for a Caterpie as it does for a Heracross, and
-; stops the rare mons collecting free level points on top of their rarity points.
-; Keep these ranges in sync with ContestMonScoreData in bug_contest/judging.asm.
-	;      %, species,   min, max
+; Scyther, Pinsir and Heracross can only be caught here.
+; Rates must sum to less than 100, and the last mon gets the rest.
+; Keep the levels in sync with ContestMonScoreData in bug_contest/judging.asm.
+; Every species goes up to 18, so all can reach the full level score.
+; %, species,   min, max
 	dbwbb 15, CATERPIE,    7, 18
 	dbwbb 15, WEEDLE,      7, 18
 	dbwbb 10, METAPOD,    10, 18

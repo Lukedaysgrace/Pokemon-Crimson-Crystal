@@ -550,7 +550,7 @@ INCLUDE "maps/CeruleanCave1F.asm"
 INCLUDE "maps/CeruleanCave2F.asm"
 INCLUDE "maps/CeruleanCaveB1F.asm"
 
-; The expanded burglar/officer scene no longer fits in Map Scripts 23.
+; Map Scripts 23 is full.
 SECTION "Celadon City Scripts", ROMX
 
 INCLUDE "maps/CeladonCity.asm"

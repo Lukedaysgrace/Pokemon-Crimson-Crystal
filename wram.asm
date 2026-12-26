@@ -72,9 +72,7 @@ wNoiseSampleAddress:: dw ; c2a0
 wNoiseSampleDelay:: db ; c2a2
 
 wDangerBeepCount:: db ; c2a3
-; Number of low-health alarm beeps played since HP entered the red zone.
-; Once it reaches DANGER_BEEP_LIMIT the alarm shuts up and stays quiet
-; until HP leaves the red zone (or the battle/mon changes).
+; Alarm beeps played since HP entered the red zone, up to DANGER_BEEP_LIMIT.
 
 wMusicNoiseSampleSet:: db ; c2a4
 wSFXNoiseSampleSet:: db ; c2a5
@@ -150,12 +148,12 @@ wDebugFlags:: db
 wGameLogicPaused:: db ; c2cd
 wSpriteUpdatesEnabled:: db
 
-wTimeGatedRefreshHour:: db ; hHours of the last RefreshTimeGatedMapState pass (was an unused script byte)
+wTimeGatedRefreshHour:: db ; hHours at the last RefreshTimeGatedMapState
 
 wMapTimeOfDay:: db
 
 wAlwaysCatchCheat:: db ; nonzero = 100% catch rate with any ball
-wPlayerInvincibleCheat:: db ; bit 0 = player battle Pokemon cannot drop below 1 HP
+wPlayerInvincibleCheat:: db ; bit 0 = player's mon can't drop below 1 HP
 wLeagueAnimLastVBlank:: db ; Elite Four room animations: last hVBlankCounter seen
 
 wPrinterConnectionOpen:: db
@@ -368,8 +366,6 @@ wTileMapEnd::
 SECTION "Miscellaneous", WRAM0
 
 ; This union spans 480 bytes from c608 to c7e8.
-; (wSurroundingTiles used to live here; it moved to the
-; "Surrounding Data" WRAMX section for the per-block attributes system.)
 UNION ; c608
 ; box save buffer
 ; SaveBoxAddress uses this buffer in three steps because it
@@ -380,8 +376,7 @@ wBoxPartialData:: ds 480
 wBoxPartialDataEnd::
 
 NEXTU ; c608
-; Menus run outside battle/box saving. This shared scratch region fits full
-; historical tutor lists without moving any persistent WRAM or save fields.
+; Scratch space for long move tutor lists.
 wMoveReminderMoveList:: ds MOVE_TUTOR_LIST_BYTES
 wMoveReminderMoveListEnd::
 assert MOVE_TUTOR_LIST_BYTES <= 480, "Tutor list exceeds menu scratch union"
@@ -404,8 +399,8 @@ wBattleMon:: battle_struct wBattleMon ; c62c
 	ds 2
 
 wWildMon:: db ; c64e
-; Party slots awarded Stat EXP since their last level-up calculation.
-; Battle-only: cleared on entry and consumed at ExitBattle (not saved).
+; Party slots with new Stat EXP since their last level-up. Cleared at
+; ExitBattle.
 wPendingStatExpRecalcs:: db
 wEnemyTrainerItem1:: db ; c650
 wEnemyTrainerItem2:: db ; c651
@@ -534,25 +529,19 @@ wEnemyProtectCount:: db ; c681
 wPlayerAbility:: db
 wEnemyAbility:: db
 
-; Disguise state: +0 player side, +1 enemy side.
-; Bits 0-5 = party slot whose Mimikyu's disguise is busted (wild = bit 0).
-; Bit 7 of +0 = Mirror Armor reflect-in-progress guard.
-; Bit 6 of +0 = ability-driven stat drop (skips the 25% AI-miss roll).
-; Bit 7 of +1 = Disguise presentation pending (set at damage calc, acted
-; on at the kingsrock hook after the move animation).
+; +0 player side, +1 enemy side.
+; Bits 0-5: party slots with a busted Disguise (wild = bit 0)
+; Bit 7 of +0: Mirror Armor is reflecting
+; Bit 6 of +0: ability-driven stat drop
+; Bit 7 of +1: Disguise's animation is pending
 wDisguiseBusted:: db
-wDisguiseBustedEnemy:: db ; = wDisguiseBusted + 1 (named for the double battle side table)
-; nz while an ability-driven stat drop (Intimidate, Mirror Armor,
-; Tangling Hair) is resolving: StatDown must not trust the stale
-; move-effect byte and StatDropReaction must not let it veto Defiant.
-; (Both wDisguiseBusted bytes have no free bits: 0-5 are per-slot
-; busted-disguise markers, 6/7 are guard flags.)
+wDisguiseBustedEnemy:: db ; = wDisguiseBusted + 1
+; nz during an ability-driven stat drop, when the move effect isn't valid
 wAbilityStatDropFlag:: db
-; nz while a Neutralizing Gas holder has been active on the field; cleared
-; (and the other battler's entry abilities re-run) once no holder remains
+; nz while a Neutralizing Gas holder is on the field
 wNeutralizingGasActive:: db
-; 1 player / 2 enemy while a Gas holder's Selfdestruct hit is resolving.
-; The core clears the user's HP before damage, but Gas ends after the hit.
+; 1 player / 2 enemy: a Neutralizing Gas holder is using Selfdestruct, so keep
+; the gas active until it hits
 wSelfdestructGasTurn:: db
 
 wPlayerDamageTaken:: dw ; c682
@@ -704,12 +693,10 @@ wLoweredStat:: db ; c70c
 wEffectFailed:: db ; c70d
 wFailedMessage:: db ; c70e
 
-; Deferred stat messages (multi-stat moves: one anim + one combined message
-; per direction). While wStatMsgDefer is nonzero, StatUpMessage/StatDownMessage
-; record changed stats here instead of printing; FlushStatMessages plays the
-; anim once and prints the combined list.
-wStatMsgDefer::     db ; nonzero: accumulate stat messages instead of printing
-wDeferredUps1::     db ; bitmask of stats that rose (+1); bit n = stat id n
+; If wStatMsgDefer is nonzero, stat changes are recorded here for
+; FlushStatMessages.
+wStatMsgDefer::     db ; nonzero: record stat messages instead of printing them
+wDeferredUps1::     db ; stats that rose by 1; bit n = stat n
 wDeferredUps2::     db ; bitmask of stats that rose sharply (+2)
 wDeferredDowns1::   db ; bitmask of stats that fell (-1)
 wDeferredDowns2::   db ; bitmask of stats that fell sharply (-2)
@@ -736,18 +723,18 @@ wTempLevel:: db ; c719
 wLastPlayerMon:: db ; c71a
 wLastPlayerMove:: db ; c71b
 wLastEnemyMove:: db ; c71c
-wPlayerGigaHammerLock:: db ; c71d: nz if Giga Hammer cannot be used this turn
+wPlayerGigaHammerLock:: db ; c71d: nz if Giga Hammer can't be used this turn
 wEnemyGigaHammerLock:: db ; c71e
-wPlayerMustRechooseMove:: db ; c71f: set when Giga Hammer fails in battle; redo move menu
-wSkipCheckTurnOnce:: db ; c720: skip CheckTurn on next DoTurn (Giga Hammer re-pick same round)
-wPlayerFirstImpressionFresh:: db ; set on entry, consumed at the mon's first action opportunity
+wPlayerMustRechooseMove:: db ; c71f: Giga Hammer failed, so reopen the move menu
+wSkipCheckTurnOnce:: db ; c720: skip CheckTurn once, after picking another move
+wPlayerFirstImpressionFresh:: db ; set on entry, cleared at the mon's first action
 wEnemyFirstImpressionFresh:: db
 wFirstImpressionThisTurn:: db ; snapshot for the side currently taking its turn
-wPlayerGlaiveRush:: db ; nz: attacks against the player mon can't miss and deal double damage
+wPlayerGlaiveRush:: db ; nz: attacks can't miss the player's mon and deal double damage
 wEnemyGlaiveRush:: db
-wPlayerRageFistHits:: db ; times the player mon has been hit (Rage Fist power)
+wPlayerRageFistHits:: db ; times the player's mon was hit
 wEnemyRageFistHits:: db
-wBunkerFlags:: db ; bit 0: player's Protect is Baneful Bunker; bit 1: enemy's
+wBunkerFlags:: db ; Protect is Baneful Bunker; bit 0: player, bit 1: enemy
 
 wPlayerFutureSightCount:: db ; c721
 wEnemyFutureSightCount:: db ; c722
@@ -788,10 +775,7 @@ wSomeoneIsRampaging:: db ; c742
 wPlayerJustGotFrozen:: db ; c743
 wEnemyJustGotFrozen:: db ; c744
 
-; New battle state (2026-08 battle math + status/hazard move pack).
-; Lives inside the wBattle..wBattleEnd union member (the 480-byte box save
-; buffer sizes the union, so these bytes are free) and is therefore zeroed
-; automatically by the ByteFill in start_battle.asm at battle start.
+; Cleared at the start of battle.
 wPlayerToxicSlots:: db ; bit N set = player party slot N is badly poisoned
 wEnemyToxicSlots:: db  ; bit N set = enemy party slot N is badly poisoned
 wPlayerTauntCount:: db ; turns of Taunt left on the player mon (0 = none)
@@ -826,17 +810,15 @@ wEnemyMetronomeLanded:: db
 ; Set by the mover's accuracy-roll miss; Blunder Policy resolves at move end.
 wBlunderPolicyPending:: db
 
-; Double battles (engine/battle/double_battle.asm). Zeroed with the rest of
-; the battle state at battle start; wDoubleBattle is then set from
-; wDBNextBattleDouble. Everything here is meaningless while wBattleMode is 0.
+; Double battles (engine/battle/double_battle.asm). Only valid during battle.
 wDoubleBattle:: db ; nonzero: this battle is a double battle
-wDBMirror::     db ; bit 0: player area holds a foe-side mon; bit 1: enemy area holds a player-side mon
-wDBLoadedPlayer:: db ; position (0-3) in the player working area, $ff = none
-wDBLoadedEnemy::  db ; position (0-3) in the enemy working area, $ff = none
+wDBMirror::     db ; bit 0: player area holds a foe; bit 1: enemy area holds a player mon
+wDBLoadedPlayer:: db ; position in the player area, $ff = none
+wDBLoadedEnemy::  db ; position in the enemy area, $ff = none
 wDBActing::     db ; position whose action is resolving, $ff = none
-wDBSpread::     db ; 0 = one target, DB_SPREAD_NORMAL = 3/4 damage, DB_SPREAD_DARTS = split hits
-wDBSpreadHit::  db ; index of the current target within a spread move (0 = first)
-wDBSpreadParam:: db ; move-specific state shared by targets of the same spread move
+wDBSpread::     db ; 0 = one target, or DB_SPREAD_*
+wDBSpreadHit::  db ; index of the current target
+wDBSpreadParam:: db ; shared by all targets of the move
 wDBSpreadAnimated:: db ; the spread move has played its attack animation
 wDBTmpArea::    db ; DB_Transfer scratch
 wDBTmpDir::     db
@@ -846,7 +828,7 @@ wDBTmpBank2::   db
 wDBTmpAddr2::   dw
 wDBTmpUser::    db
 wDBTmpTarget::  db
-wDBMoveBlocked:: db ; DoTurn: nonzero when CheckTurn stopped the user (sleep, flinch, ...)
+wDBMoveBlocked:: db ; nonzero if CheckTurn stopped the user
 wDBTmpPos::     db
 wDBTmpIndex::   db
 wDBReserveIndex:: db ; DB_Find*Reserve loops
@@ -861,21 +843,20 @@ wDBScreenActive:: db ; nonzero once the doubles battle screen is drawn
 wDBMaxHPTmp::   dw ; HUD max HP (big endian)
 wDBAnimTmp::    ds 2
 wDBTagUsingB::  db ; the tag partner's names are swapped in
-wDBPendKind::   db ; a switch a move asked for (DB_PEND_*), done after the move
+wDBPendKind::   db ; DB_PEND_*: switch caused by the move, done afterwards
 wDBPendPos::    db
 wDBQuietSendOut:: db ; DB_SendOut*: no "sent out" text (dragged in)
 wDBBatonBuf::   ds 8 + 5 + 1 ; stat levels, substatus 1-5, Substitute HP
 wDBBatonArmed:: db
-wDBHiddenMask:: db ; OT slots whose HP is hidden from the AI right now
+wDBHiddenMask:: db ; OT slots hidden from the AI
 wDBAIDeciding:: db ; DB_AISwitchOrItem is running the singles switch/item AI
 wDBAIPos::      db ; enemy position the AI is deciding for
-wDBAISwitched:: db ; AI_Switch was turned into a switch action
-wIntimidateBannerShown:: db ; Intimidate's banner already shown for this activation (one banner, a drop per foe)
+wDBAISwitched:: db ; AI_Switch became a switch action
+wIntimidateBannerShown:: db ; only show the banner once per activation
 wDBMoveInfoPal:: db ; move icon attributes (palette and VRAM bank)
 wDBGfxPos::     db ; screen layer scratch
 wDBGfxTmp::     ds 4
-; Read and written with any WRAMX bank selected (the battle runs in bank 1,
-; where the bank-5 addresses are party and Pokedex data), so kept in WRAM0.
+; In WRAM0, as these are used with any WRAM bank selected.
 wDBSelecting::   db ; position whose action is being chosen (cursor arrow)
 wDBCursorPos::   db ; target-select cursor position
 wDBNumTargets::  db ; length of wDBTargets for the resolving action
@@ -887,13 +868,13 @@ wDBAIAltScore::  db ; best alternative so far
 wDBAIAltSlot::   db ; its slot
 wDBStatusBuf::   ds 2 ; HUD status condition for PlaceNonFaintStatus
 wDBFaintScanHits:: db ; DB_CheckAllFaints: a battler fainted this scan
-wDBMoveEndPending:: db ; once-per-move effects of a spread move, due after its last target (DB_MOVEEND_*)
+wDBMoveEndPending:: db ; DB_MOVEEND_*: effects due after the last target
 wDBTrapUser::    db ; DB_Check*Trapped: the battler leaving, its foe before,
 wDBTrapFoe::     db ; and the foe being checked
 wDBTrapCheck::   db
 wDBAITrapped::   db ; DB_AISwitchOrItem: a player battler traps this enemy battler
-wDBFullMenu::    db ; the party menu or bag is up (not the battle field)
-wDBSourcePass::  db ; Leech Seed / binding / Future Sight: run by the doubles pass
+wDBFullMenu::    db ; the party menu or bag is open
+wDBSourcePass::  db ; Leech Seed, binding or Future Sight in the doubles pass
 wDBSrcPos::      db ; DB_SourceResiduals
 wDBRenderDest::  dw ; DB_RenderNarrow's destination, for its far half
 wDBPursuitPos::  db ; DB_PursuitIntercept: the position switching out
@@ -1107,10 +1088,8 @@ ENDU ; c7e8
 
 ENDU ; c7e8
 
-; This was a buffer for map-related pointers in the 1997 G/S prototype.
-; See wMapBuffer in pokegold-spaceworld's wram.asm.
-; It is also an unbanked staging buffer for dynamic battle names, so text
-; remains valid even when battle graphics select another WRAM bank.
+; Holds dynamic battle names. In WRAM0, so text works with any WRAM bank
+; selected.
 wBattleDynamicNameBuffer::
 wUnusedMapBuffer:: ds 24
 wUnusedMapBufferEnd::
@@ -1172,22 +1151,20 @@ wBillsPCData::
 wLCDBillsPC:: ds $110
 wLCDBillsPCEnd::
 
-; Palettes currently being written by the HBlank code for one icon row.
-; Order matters (the LCD code indexes into this): BG 3 colour 0, then 2 party
-; mons and 4 box mons, 2 colors (colors 1 and 2) of 2 bytes each.
-wBillsPC_CurColor0:: dw ; BG 3 colour 0 for the next row: white, or the theme
+; Palettes for the current icon row, in the order the LCD code reads them: BG
+; 3 color 0, then colors 1-2 of 2 party and 4 box mons.
+wBillsPC_CurColor0:: dw ; BG 3 color 0 for the next row
                         ; background below the last row (shiny/Pokérus symbols)
 wBillsPC_CurPals::
 wBillsPC_CurPartyPals:: ds 2 * 2 * 2
 wBillsPC_CurMonPals:: ds 2 * 2 * 4
 
-; Staged palettes for every visible mon (party + box), plus the pokepic and
-; shiny/pokerus colors that share the top rows.
+; Palettes of all visible mons, plus the pokepic and symbols.
 wBillsPC_PalList::
 wBillsPC_PokepicPal:: ds 2 * 2 * 1
 wBillsPC_PokerusShinyPal:: ds 2 * 2 * 1
 wBillsPC_MonPals1:: ds 2 * 2 * 4
-	ds 2 * 2 * 2 ; unused row 2 party (BG2-3 hold the pokepic/pokerus pals there)
+	ds 2 * 2 * 2 ; unused row 2 party
 wBillsPC_MonPals2:: ds 2 * 2 * 4
 wBillsPC_PartyPals3:: ds 2 * 2 * 2
 wBillsPC_MonPals3:: ds 2 * 2 * 4
@@ -1197,8 +1174,8 @@ wBillsPC_PartyPals5:: ds 2 * 2 * 2
 wBillsPC_MonPals5:: ds 2 * 2 * 4
 wBillsPC_PalListEnd::
 
-; Species lists: 2 bytes per slot, 0 = empty; bits 0-9 = true species index,
-; bit 14 = shiny, bit 15 = egg.
+; 2 bytes per slot: bits 0-9 = species index (0 = empty), bit 14 = shiny, bit
+; 15 = egg
 wBillsPC_PartyList:: ds PARTY_LENGTH * 2
 wBillsPC_BoxList:: ds MONS_PER_BOX * 2
 wBillsPC_HeldIcon:: dw
@@ -1206,9 +1183,9 @@ wBillsPC_QuickIcon:: dw
 
 ; Cursor data
 wBillsPC_CursorItem:: db ; item held by the cursor in item mode
-wBillsPC_CursorPos:: db ; $yx: row 0 = box title, rows 1-5 columns 0-1 party / 2-5 box
-wBillsPC_CursorHeldBox:: db ; 0 party, 1-NUM_BOXES box; bit 7 set = holding an item
-wBillsPC_CursorHeldSlot:: db ; 0 = nothing held, else 1-based slot; -1 = from the bag
+wBillsPC_CursorPos:: db ; $yx: row 0 = box title, columns 0-1 party / 2-5 box
+wBillsPC_CursorHeldBox:: db ; 0 party, 1-NUM_BOXES box; bit 7: an item
+wBillsPC_CursorHeldSlot:: db ; 1-based slot, 0 = none, -1 = Bag
 wBillsPC_CursorDestBox:: db
 wBillsPC_CursorDestSlot:: db
 wBillsPC_CursorMode:: db ; PC_MENU_MODE / PC_SWAP_MODE / PC_ITEM_MODE
@@ -1228,7 +1205,7 @@ wBillsPC_QuickToY:: db
 wBillsPC_QuickFrames:: db
 
 wBillsPC_ApplyThemePals:: db ; nonzero: BillsPC_LoadPalettes also rewrites the mon pals
-wBillsPC_BGColor0:: dw ; theme background colour, for the LCD code (BG 3 colour 0)
+wBillsPC_BGColor0:: dw ; theme background (BG 3 color 0)
 ; Icon palettes built by PCIconLoop, published to the HBlank list only once
 ; the matching tiles are in VRAM (BillsPC_CommitIconPals).
 wBillsPC_StagedPals:: ds MONS_PER_BOX * 2 * 2
@@ -1390,9 +1367,8 @@ wccb9:: ds 1
 wccba:: ds 102
 
 NEXTU ; c800
-; Goldenrod map-name sign raster palettes (GoldenrodSignLCD, home/lcd.asm).
-; Past the end of the largest overworld map buffer, so free on the overworld;
-; only the credits / Mystery Gift branches above reach this far.
+; Map name sign palettes for GoldenrodSignLCD. Only the credits and Mystery
+; Gift use this space too.
 	ds wOverworldMapBlocksEnd - wOverworldMapBlocks
 wGoldenrodSignPals:: ds 2 * 2 ; the sign's text palette colors 1-2
 wGoldenrodSignPalsEnd::
@@ -1412,12 +1388,10 @@ NEXTU ; cd20
 ; credits
 wCreditsPos:: db
 wCreditsUnusedCD21::
-wAIDamagePrediction:: db ; nonzero only while the AI predicts damage; suppresses absorb-ability procs in BattleCommand_Stab (credits-only slot, safe to reuse in battle)
+wAIDamagePrediction:: db ; nonzero while the AI predicts damage, so abilities don't trigger
 wCreditsTimer:: db
-; Elite AI scratch (engine/battle/ai/elite_tactics.asm). Like
-; wAIDamagePrediction above, these credits-only bytes are reused in battle:
-; every field is rebuilt from the board at the start of each AI decision and
-; is never read after that decision returns.
+; Elite AI (engine/battle/ai/elite_tactics.asm). Only valid during its
+; decisions.
 wAIEliteFlags:: db
 wAIElitePlayerDmg:: dw ; big-endian, like wCurDamage
 wAIElitePlayerPrioDmg:: dw
@@ -1710,8 +1684,7 @@ wWhichIndexSet:: db ; cf76
 wScrollingMenuCursorPosition:: db ; cf77
 wWindowStackSize:: db ; cf78
 
-; Minute shown by the start-menu clock, so the clock is only redrawn when
-; the minute changes instead of every frame.
+; Minute shown by the start menu clock.
 wStartMenuLastClockMin:: db ; cf79
 
 	ds 7
@@ -1836,7 +1809,7 @@ wOBP1:: db
 
 wNumHits:: db
 
-wSilentCryptPulseTimer:: db ; reclaimed padding byte; see AnimateSilentCryptLights (also League palette phase)
+wSilentCryptPulseTimer:: db ; see AnimateSilentCryptLights
 
 wOptions:: ; cfcc
 ; bit 0-2: number of frames to delay when printing text
@@ -1990,7 +1963,7 @@ wMovementBuffer:: ds 55
 
 NEXTU ; d002
 ; box printing
-	ds 6 ; formerly the PC box printing variables
+	ds 6
 
 NEXTU ; d002
 ; trainer HUD data
@@ -2233,12 +2206,12 @@ wSolvedUnownPuzzle::
 
 wVramState:: ; d0ed
 ; bit 0: overworld sprite updating on/off
-; bit 2: suppress overworld weather particles (used by battle transitions)
-; bit 3: a conversation is up (weather keeps falling above the textbox)
-; bit 4: the speech textbox is on screen right now (particles clip above it)
+; bit 2: suppress overworld weather particles
+; bit 3: a conversation is up
+; bit 4: the speech textbox is on screen
 ; bit 6: something to do with text
 ; bit 7: on when surf initiates
-;        flickers when climbing waterfall
+; flickers when climbing waterfall
 	db
 
 wBattleResult:: ; d0ee
@@ -2268,8 +2241,6 @@ wMailboxEnd:: ; d0fe
 ENDU ; d100
 
 wListPointer:: dw ; d100
-; wUnusedD102 (dw) removed to make room for the larger Pokedex flag arrays.
-; It was only ever written to, never read.
 wItemAttributesPtr:: dw ; d104
 
 wCurItem:: db ; d106
@@ -2307,8 +2278,8 @@ wTempMonNickname:: ds MON_NAME_LENGTH
 wTempMonOT:: ds NAME_LENGTH
 wTempMonSpeciesIndex:: dw ; true 16-bit species index
 wTempMonIsEgg:: db ; nonzero if the mon is an Egg
-; Where GetStorageBoxMon loaded the mon from: box (0 = party, 1-NUM_BOXES) and
-; 1-based slot. Slot is 0 if the requested slot was empty.
+; Where wTempMon was loaded from: box (0 = party) and 1-based slot (0 =
+; empty).
 wTempMonBox:: db
 wTempMonSlot:: db
 wTempMonExtensionEnd::
@@ -2668,16 +2639,10 @@ wScriptTextBank::
 wPriorityScriptAddr::
 wScriptTextAddr::
 	dw ; d44f
-; wBattleScriptFlags of a battle the player just lost (bit 0 set = trainer),
-; kept for the whiteout script after the flags are cleared.
+; wBattleScriptFlags of a lost battle, for the whiteout script.
 wLostBattleScriptFlags:: db
 wWildEncounterCooldown:: db ; d452
 wXYComparePointer:: dw ; d453
-	ds 0 ; trimmed by 4: WRAMX bank 1 ("WRAM 1" + "Enemy Party" + "Party") had
-	     ; overflowed $dfff by 2 bytes. These 4 were unused padding, and they sit
-	     ; BEFORE wGameData, so reclaiming them shifts only pre-save scratch -
-	     ; every offset inside wGameData/wPokemonData is unchanged, so .sav files
-	     ; still load. Bank 1 now sits at 4094/4096.
 
 wBattleScriptFlags:: dw ; d459
 wPlayerSpriteSetupFlags:: ; d45b
@@ -2697,7 +2662,7 @@ wReceiveCallDelay_StartTime:: ds 3 ; d466
 	ds 3
 wBugContestMinsRemaining:: db ; d46c
 wBugContestSecsRemaining:: db ; d46d
-	ds 1 ; the extra TM compatibility byte uses the other byte of scratch padding
+	ds 1
 wMapStatusEnd:: ; d470
 
 wCrystalData::
@@ -2781,7 +2746,7 @@ wObjectStructsEnd:: ; d6de
 
 wCmdQueue:: ds CMDQUEUE_CAPACITY * CMDQUEUE_ENTRY_SIZE
 
-	ds 6 ; was 40; 34 bytes went to map objects 16-17 and their masks,
+	ds 6
 	     ; so wVariableSprites and everything after keep their addresses
 
 wMapObjects:: ; d749
@@ -2890,7 +2855,7 @@ wPokegearFlags::
 	db
 wRadioTuningKnob:: db
 wLastDexMode:: db
-wTM55Quantity:: db ; formerly padding, so existing bag data stays in place
+wTM55Quantity:: db ; padding for old saves
 wWhichRegisteredItem:: db ; d95b
 wRegisteredItem:: db ; d95c
 
@@ -2902,9 +2867,9 @@ wTradeFlags:: flag_array NUM_NPC_TRADES ; d960
 wMooMooBerries:: db ; d962
 wUndergroundSwitchPositions:: db ; d963
 wFarfetchdPosition:: db ; d964
-wFinizenPosition:: db ; d965 - Route 41 FINIZEN chase step (1-3, 4 = gone for this visit)
+wFinizenPosition:: db ; d965 - Route 41 Finizen chase step (1-3, 4 = gone)
 
-	ds 1 ; 11 bytes reclaimed for word item indices
+	ds 1
 
 ; map scene ids
 wPokecenter2FSceneID::                            db ; d972
@@ -2955,7 +2920,7 @@ wBattleTower1FSceneID::                           db ; d99e
 wBattleTowerBattleRoomSceneID::                   db ; d99f
 wBattleTowerElevatorSceneID::                     db ; d9a0
 wBattleTowerHallwaySceneID::                      db ; d9a1
-wBattleTowerOutsideSceneID:: ; unused; Shucks owns this byte now
+wBattleTowerOutsideSceneID:: ; unused
 wShucksSceneID::                                  db ; d9a2
 wRoute43GateSceneID::                             db ; d9a3
 wMountMoonSceneID::                               db ; d9a4
@@ -2990,8 +2955,7 @@ wMobileBattleRoomSceneID::                        db ; d9c0
 wSilentCryptSceneID::                             db
 wGravekeepersHouseSceneID::                       db
 
-wOlivineFishingCoveGateSceneID::                   db
-	ds 0 ; 46 bytes reclaimed for word item indices
+wOlivineFishingCoveGateSceneID::                  db
 
 ; fight counts
 wJackFightCount::    db ; d9f2
@@ -3024,24 +2988,17 @@ wParryFightCount::   db
 wErinFightCount::    db
 ; da0e
 
-; Which elemental stone the Bug Contest 2nd place prize is up to.
-; Cycles 0-5: Fire, Water, Thunder, Leaf, Moon, Ice.
+; Next second place prize: Fire, Water, Thunder, Leaf, Moon, Ice.
 wBugContestStonePrizeIndex:: db
 
 wFishingContestPrize:: db ; pending prize, retained if the Bag is full
 wFishingContestFlags:: db ; bit 0: show contestants for the results ceremony
 wFishingContestRoster:: ds NUM_FISHING_CONTESTANTS ; candidate IDs, chosen on entry
-	ds 0 ; 33 bytes reclaimed for word item indices
 
 wEventFlags:: flag_array NUM_EVENTS ; da72
 ; db6d
 
-	ds 0 ; trimmed by 5: wEventFlags grew a byte for EVENT_BEAT_HEX_MANIAC_WINNIE, again for the Goldenrod rooftop couple events, and again for the Seafoam Gym trainer flags
-	     ; (further growth is paid for out of the padding after wCurBox below)
-
 wCurBox:: db ; db72 ; 0-based index of the current storage box
-
-	ds 0 ; trimmed by 2: wEventFlags grew a byte for the Ho-Oh word room fossil walls, and again for the Kabuto ones
 
 wCelebiEvent:: ; dbf3
 ; bit 2: forest is restless
@@ -3112,7 +3069,7 @@ wBugContestStartTime:: ds 4 ; day, hour, min, sec ; dc35
 wUnusedTwoDayTimerOn:: db ; dc39
 wUnusedTwoDayTimer:: db
 wUnusedTwoDayTimerStartDate:: db
-	ds 2 ; was 4; 2 bytes reclaimed for the expanded Pokedex flag arrays
+	ds 2
 wMobileOrCable_LastSelection:: db
 wdc41:: ds 1
 wdc42:: ds 8
@@ -3128,9 +3085,7 @@ wPlayerMonSelection:: ds 3
 wdc5f:: db
 wdc60:: db
 
-; Daily weather state occupies ten previously unused bytes. Keeping it inside
-; wPlayerData makes the day's pool survive saving and reloading.
-; The high nibble is a format/version marker; old weather saves reroll safely.
+; Daily weather. The high nibble is a version marker, so old saves reroll.
 wWeatherRandomDay:: db
 wWeatherDailyFlags:: db
 wWeatherDailySelections::
@@ -3147,17 +3102,14 @@ wWeatherDailyKanto4:: db
 ; macros/wram.asm and engine/battle/hidden_power.asm.)
 wLastRepelUsed:: db
 wStarterShinyFlags:: db
-; Pre-rolled shininess for the starters in Elm's lab, so the Pokepic shown
-; when looking at a ball matches the mon you actually receive.
-; bit 7: set once the rolls have been made
-; bits 0-5: shiny flag per starter (see ElmStarterShinyTable)
-	ds 1 ; unused (formerly per-save gameplay rules; kept so the save layout does not move)
-; Bulk Kurt batches use two saved padding bytes. The marker distinguishes
-; new 16-bit counts from legacy one-byte batches without shifting save data.
+; Shininess of the starters in Elm's lab.
+; bit 7: rolled
+; bits 0-5: shiny flags (see ElmStarterShinyTable)
+	ds 1 ; unused
+; The marker tells 16-bit batch counts from old one-byte ones.
 wKurtBatchMarker:: db
 wKurtApricornQuantityHi:: db
-; Puzzle state uses save padding. These labels are internal to the game
-; and omitted from the save editor's named WRAM layout.
+; Not shown in the save editor.
 VermilionGymFirstSwitchSave:: db
 VermilionGymSecondSwitchSave:: db
 
@@ -3183,19 +3135,19 @@ wFollowerPartyIndex::     db ; scratch: decoded slot or a FOLLOWER_* marker
 wFollowerSurfSlot::       db ; Surf user slot, or a mode-change marker
 wFollowerSuppress::       db ; nonzero: scripts keep the follower in its ball
 wFollowerFlipException::  db
-wFollowerSpriteOverride:: db ; species id drawn instead of the follower's own
+wFollowerSpriteOverride:: db ; species drawn instead of the follower's
 wFollowerSceneDirection:: db
 wFollowerTalkLast::       db
 wFollowerTalkHappy::      db
-wFollowerHappinessSteps:: db ; every 4th step walked together; +1 happiness when it wraps (1024 steps)
+wFollowerHappinessSteps:: db ; +1 happiness when it wraps (every 1024 steps)
 wFollowerMenuAllowed::    db
 wFollowerIdentity::       ds 5 ; species, fingerprint (3 bytes), party size (FollowerSnapshotParty)
 wFollowerIdentityScratch:: ds 2
-wFollowerColorSlot::       db ; OBJ slot + 1 lent to the follower (0 = none), plus FOLLOWER_NO_*_F map flags
+wFollowerColorSlot::       db ; borrowed OBJ slot + 1 (0 = none), plus FOLLOWER_NO_*_F
 
 ; Bug Catching Contest scoring.
-wContestBallsThisMon:: db ; Park Balls thrown at the mon you are battling now.
-wContestMonBallsUsed:: db ; Park Balls it took to catch the mon you are keeping.
+wContestBallsThisMon:: db ; thrown at the current mon
+wContestMonBallsUsed:: db ; thrown at the mon being kept
 wBugContestPlayerScore:: dw ; big endian, so it can be printed with text_decimal
 
 wLuckyNumberShowFlag:: db ; dc9d
@@ -3222,7 +3174,7 @@ wBackupWarpNumber:: db ; dcad
 wBackupMapGroup::   db ; dcae
 wBackupMapNumber::  db ; dcaf
 
-	ds 1 ; was 3; 2 bytes reclaimed when the Beldum line grew the Pokedex flag arrays
+	ds 1
 
 wLastSpawnMapGroup:: db
 wLastSpawnMapNumber:: db
@@ -3373,14 +3325,14 @@ wAbilityBannerWidths:: ds 2 ; visible columns, player then enemy
 wAbilityBannerInsets:: ds 2 ; shared text inset, player then enemy
 wAbilityAttrBackup:: ds SLIDEOUT_WIDTH * 2 * 2 ; original attrs under the banners (player, then enemy)
 wAbilityBackupPtr:: dw ; cursor into wAbilityAttrBackup
-; Held-item ability state (Gluttony/Harvest/Cud Chew/Unburden/Pickpocket).
-; BANKED (bank 2): access only through the Read/WriteItemState helpers in
-; abilities_engine.asm. Zeroed at battle start; each side's pair is zeroed
-; again when a mon enters on that side.
-; flags: bit 0 = ate a held Berry, bit 1 = lost its item (Thief/Knock Off/
-; Pickpocket), bit 2 = Cud Chew is armed for the NEXT end of turn,
-; bit 3 = Cud Chew replay is due this end of turn, bit 4 = Trace is waiting,
-; bit 5 = Berserk Gene has activated during this entry
+; Item state for abilities. Use the Read/WriteItemState helpers in
+; abilities_engine.asm.
+; bit 0: ate a Berry
+; bit 1: lost its item
+; bit 2: Cud Chew is due next turn
+; bit 3: Cud Chew is due this turn
+; bit 4: Trace is waiting
+; bit 5: Berserk Gene was used
 wPlayerItemStateFlags:: db
 wEnemyItemStateFlags:: db
 wPlayerConsumedItem:: db
@@ -3388,9 +3340,8 @@ wEnemyConsumedItem:: db
 ; Recycle remembers consumption per party member across field changes.
 wPlayerRecycleItems:: ds PARTY_LENGTH
 wEnemyRecycleItems:: ds PARTY_LENGTH
-; Items an opponent's Knock Off removed from the player's party members.
-; They cannot be used again this battle; ExitBattle hands them back. Must
-; directly follow the Recycle arrays (cleared together at battle start).
+; Items knocked off the player's mons, given back by ExitBattle.
+; Must directly follow the Recycle arrays, as they are cleared together.
 wPlayerKnockedOffItems:: ds PARTY_LENGTH
 ; Per-party-slot once-per-battle state for Supersweet Syrup.
 wPlayerSyrupUsedFlags:: db
@@ -3402,7 +3353,7 @@ wParentalBondLoopStart:: db ; offset into wBattleScriptBuffer
 wParentalBondScriptEnd:: db ; offset immediately after its original endmove
 wParentalBondHits:: db ; number of applydamage commands completed
 wParentalBondFirstDamage:: dw ; uncapped first hit, for Counter/Mirror Coat
-wParentalBondTotalDamage:: dw ; actual HP lost across both hits, for recoil
+wParentalBondTotalDamage:: dw ; HP lost across both hits, for recoil
 wMoveDamageToHolder:: dw ; per-move total excluding Substitute, for Berserk
 wBerserkBerryPending:: db ; single-hit HP Berry waits for Berserk to resolve
 wAfterMoveAbilitiesPending:: db ; a landed hit awaits its once-per-move events
@@ -3410,8 +3361,7 @@ wParentalBondEnd::
 
 SECTION "Counter Hit History", WRAMX, BANK[2]
 
-; Last direct HP hit this round. Counter/Mirror Coat use the actual
-; category and final qualifying hit, including variable and fixed damage.
+; Last direct hit this turn, for Counter and Mirror Coat.
 wPlayerCounterHit::
 wPlayerCounterHitCategory:: db ; 0 none, 1 physical, 2 special
 wPlayerCounterHitDamage:: dw
@@ -3426,25 +3376,19 @@ wPlayerIllusionSlot:: db
 wEnemyIllusionSlot:: db
 wPlayerBladeForm:: db ; battle-only; never written into party/save species
 wEnemyBladeForm:: db
-wKingsShieldFlags:: db ; bit 0 player, bit 1 enemy; valid only while Protect is set
+wKingsShieldFlags:: db ; bit 0 player, bit 1 enemy; only valid with Protect
 
-; BANKED (bank 2): accessed only through helpers in abilities_engine.asm.
-; Base power the latest damagecalc used for the current hit, after the
-; variable-power commands (Return, Present, Magnitude, Flail, Gyro Ball,
-; Rage Fist, ...). Technician's 60-power threshold reads it.
+; Base power used for the current hit. Use the helpers in
+; abilities_engine.asm.
 wDamageCalcBasePower:: db
-; Nonzero when Transform/Imposter has just replaced the user's ability with
-; a different one, whose start (entry) effect is still pending.
+; Nonzero if a transformed mon's new ability hasn't started yet.
 wTransformedAbilityPending:: db
 ; Nonzero only while Cud Chew re-eats a Berry (lets it past Unnerve).
 wCudChewReplaying:: db
-; Actual resolved types when the corresponding last-used move was recorded.
-; Valid only while wLast{Player,Enemy}Move/CounterMove is nonzero. Keeping
-; history separate from move structs survives AI scoring and failed actions.
+; Types of the last moves when they were used. Only valid if there is one.
 wPlayerLastMoveType:: db
 wEnemyLastMoveType:: db
-; Selected action and effective ability at turn ordering. Calling another
-; move must retain the outer action's priority and Prankster origin.
+; Original action and ability this turn, before it calls another move.
 wPlayerActionMove:: db
 wEnemyActionMove:: db
 wPlayerActionAbility:: db
@@ -3517,7 +3461,7 @@ w3_d8a2:: ds 1
 w3_d8a3:: ds 1
 ENDU ; d8a4
 
-	ds $1c0 - 21 - 21 ; -21 each: battle_tower_structs grew (Personality, then HiddenPowerType bytes in party_struct)
+	ds $1c0 - 21 - 21
 
 w3_dc00:: ds SCREEN_WIDTH * SCREEN_HEIGHT
 w3_dd68:: ds SCREEN_WIDTH * SCREEN_HEIGHT
@@ -3684,14 +3628,12 @@ IF DEF(DEBUG_BATTLE)
 
 SECTION "Debug Battle WRAM", WRAMX, BANK[2]
 
-; Battle tester state and request block (debug builds only).
-; Written by the in-ROM debug menu or by the Python harness
-; (tools/battletest/), consumed by engine/debug/battle_tester.asm.
+; Battle tester (debug only). Set by the debug menu or tools/battletest/.
 
 wDebugMagic::      db ; $CC = request pending; cleared when consumed
 wDebugBattleFlags::      db ; bit 0: auto battle (no menus, moves scripted)
 wDebugState::      db ; see DEBUGSTATE_* in battle_tester.asm
-wDebugControl::    db ; harness -> ROM while waiting: 1 = run more turns, 2 = end battle
+wDebugControl::    db ; 1 = run more turns, 2 = end battle
 wDebugTurnTarget:: db ; auto mode: stop and wait after this many turns
 wDebugTurnsDone::  db
 wDebugRNGModeReq:: db ; 0 = normal, 1 = forced, 2 = seeded
@@ -3700,20 +3642,16 @@ wDebugRNGValueReq::db ; forced value / stream seed
 wDebugWeather::    db ; $FF = no override, else WEATHER_* (applied post-entry)
 wDebugPScreens::   db ; ORed into wPlayerScreens post-entry (0 = none)
 wDebugEScreens::   db ; ORed into wEnemyScreens post-entry (0 = none)
-wDebugMoveScript:: ds 8 ; auto mode: player move slot (1-4) per turn; 0 = slot 1
-wDebugSwitchBlocked:: db ; last scripted switch was denied by trapping
+wDebugMoveScript:: ds 8 ; player move slot (1-4) per turn; 0 = slot 1
+wDebugSwitchBlocked:: db ; the last scripted switch was blocked by trapping
 wDebugResultParty1Item:: db ; party-slot-1 item after post-battle abilities run
 wDebugEnemyClass:: db ; trainer battles: enemy trainer class (0 = SCHOOLBOY)
 
-; Every text_ram string actually consumed by the battle textbox, in order.
-; This is a debug-only render trace: the Python harness uses it to catch bad
-; item/ability/move buffers even when a later animation overwrites the source.
+; Every string shown by text_ram, in order, for the test tools.
 wDebugTextRamCount:: db
 wDebugTextRamLog:: ds 16 * 20
 
-; Ability banners actually presented during the battle. Unlike text_ram,
-; most banner text is drawn directly by the GFX code, so keep a small
-; semantic trace for entry abilities such as Anticipation.
+; Ability banners shown during the battle.
 wDebugAbilityActivationCount:: db
 wDebugAbilityActivationLog:: ds 16
 
@@ -3723,9 +3661,8 @@ wDebugPlayer1::    ds 31
 wDebugPlayer2::    ds 31 ; species 0 = no second party mon
 wDebugEnemy::      ds 31
 wDebugEnemy2::     ds 31 ; species != 0 = trainer battle, 2-mon enemy party
-; Double battles (wDebugBattleFlags bit 1): optional extra party members, a
-; move script for the right-hand player Pokemon and target scripts (per turn:
-; 0 = default target, 1-4 = position + 1).
+; Double battles: extra party members, the right-hand mon's moves, and targets
+; per turn (0 = default, 1-4 = position + 1).
 wDebugPlayer3::    ds 31
 wDebugPlayer4::    ds 31
 wDebugEnemy3::     ds 31
@@ -3748,13 +3685,9 @@ ENDC
 
 
 SECTION "Trainer Portrait State", WRAMX, BANK[1]
-; Overworld trainer portraits (engine/events/trainer_portraits.asm). These are
-; checked every frame from the text and sprite loops, so they live in the bank
-; the overworld always has mapped. Not saved.
+; Overworld trainer portraits. Not saved.
 
-; The unused session and mute bytes were removed to make room for the expanded
-; caught/seen flags in bank 1. Portrait selection uses the text speaker table.
-; Portrait id currently drawn in the tilemap (0 = none).
+; Portrait currently drawn (0 = none).
 wPortraitShown::     db
 ; Nonzero while the portrait owns VRAM bank 1 tiles / text palette colors 1-2.
 wPortraitDirty::     db
@@ -3793,17 +3726,9 @@ INCLUDE "sram.asm"
 
 INCLUDE "hram.asm"
 
-SECTION "Goldenrod Streetlight Scratch", WRAMX, BANK[5]
-wGoldenrodStreetlightPaletteForSource:: ds 8
-wGoldenrodStreetlightPalettesReserved:: db
-wGoldenrodStreetlightPalettesUsed:: db
-wGoldenrodStreetlightPreviousPalettes:: db
-wGoldenrodStreetlightPaletteUpload:: db
-
-
 SECTION "Glassy Pond Camera", WRAMX, BANK[5]
 ; RenderPondReflections (engine/overworld/weather.asm)
-wGlassyPondCamera:: ds 2 ; x, y: wPlayerBGMapOffset + 16 * wX/YCoord, taken standing still
+wGlassyPondCamera:: ds 2 ; x, y: wPlayerBGMapOffset + 16 * wX/YCoord while standing still
 wGlassyPondBaseX:: dw    ; OAM x of the map's left edge this frame
 wGlassyPondBaseY:: dw    ; OAM y of the map's top edge this frame
 
@@ -3811,20 +3736,16 @@ wGlassyPondBaseY:: dw    ; OAM y of the map's top edge this frame
 SECTION "Double Battle RAM", WRAMX, BANK[5]
 ; Double battles (engine/battle/double_battle.asm, docs/double-battles.md).
 
-; Set by the `doublebattle` script command (or the trainer double table) for
-; the next battle only; consumed and cleared when that battle starts.
+; Set by the `doublebattle` command, for the next battle only.
 wDBNextBattleDouble:: db
-; Tag battles: nonzero = the enemy party holds two trainers' teams. The first
-; wDBTagSplit OT party slots belong to the trainer on the left position, the
-; rest to the trainer on the right. Second trainer's class/ID for the intro.
+; Tag battles: number of OT party slots of the first trainer, 0 = no tag
+; battle.
 wDBTagSplit:: db
 wDBTagTrainerClass:: db
 wDBTagWinText:: dw ; the partner's defeat line (script text), 0 = none
 wDBTagWinTextBank:: db
 wDBTagTrainerID:: db
-; the trainer AI state not in use: the partner's two items and AI flags while
-; the first trainer decides, and the first trainer's while the partner does
-; (DB_TagAIOwner swaps them with wEnemyTrainerItem1/2, wEnemyTrainerAIFlags)
+; Items and AI flags of whichever trainer isn't deciding (see DB_TagAIOwner).
 wDBTagAIState:: ds 4
 ; Wild double battles: the second wild Pokemon (species 0 = none).
 
@@ -3843,14 +3764,14 @@ wDBAction::      ds 4 ; DBACTION_*
 wDBActionParam:: ds 4 ; move slot / party slot / item
 wDBMove::        ds 4 ; runtime move id chosen this turn
 wDBTarget::      ds 4 ; chosen target position ($ff = none / automatic)
-wDBQuickRoll::   ds 4 ; Quick Claw / Custap / Quick Draw outcome this turn
+wDBQuickRoll::   ds 4 ; went first with Quick Claw etc. this turn
 wDBOrder::       ds 4 ; positions in action order, $ff = no action
 wDBFaintedThisTurn:: ds 4 ; nonzero: fainted this turn, awaiting replacement
-wDBActed::       ds 4 ; nonzero: has acted this turn (move, switch, item, or its turn passed)
-wDBCounterSrc::  ds 4 ; last direct attacker this turn, retained during Bide ($ff = nobody)
+wDBActed::       ds 4 ; nonzero: has acted this turn
+wDBCounterSrc::  ds 4 ; last direct attacker ($ff = nobody)
 wDBSeedSrc::     ds 4 ; position that Leech Seeded this battler ($ff = none)
 wDBWrapSrc::     ds 4 ; position whose binding move holds this battler
-wDBWrapSrcIdx::  ds 4 ; ... and that battler's party index (it must still be there)
+wDBWrapSrcIdx::  ds 4 ; and its party index
 ; Who infatuated, took aim at (Lock-On) or trapped (Mean Look) this battler,
 ; each followed by its party slot (double_battle_links.asm).
 wDBLoveSrc::     ds 4 * 2
@@ -3862,9 +3783,9 @@ wDBFutureParty::  ds 4 ; party slot of the caster
 wDBFutureTurns::  ds 4
 wDBFutureDamageHi:: ds 4
 wDBFutureDamageLo:: ds 4
-wDBParticipants:: ds 2 ; per enemy position (index side-1 pair): party bits that faced it
+wDBParticipants:: ds 2 ; per enemy position: party members that faced it
 wDBParticipantsAll:: ds 2 ; ... including fainted (wBattleParticipantsIncludingFainted)
-wDBHPPalPrev::   ds 4 ; last HP palette drawn per HUD (redraw attrs on change)
+wDBHPPalPrev::   ds 4 ; last HP palette drawn per HUD
 wDBTargets::     ds 4 ; targets list for the resolving action, $ff-terminated
 wDBSendQueue::   ds 5 ; positions that entered this turn, $ff-terminated
 wDBLevels::      ds 4 ; party levels of player battlers before EXP
@@ -3872,7 +3793,7 @@ wDBRow12Tiles::  ds SCREEN_WIDTH ; field row 12 under the doubles text box frame
 wDBRow12Attrs::  ds SCREEN_WIDTH
 wDBTextBuf::     ds 11 * 16 ; narrow HUD text tiles being composed
 wDBString::      ds 16
-wDBHiddenHP:: ds PARTY_LENGTH * 2 ; OT HP hidden from the AI (other trainer / partner)
+wDBHiddenHP:: ds PARTY_LENGTH * 2 ; OT HP hidden from the AI
 wDBSweepActive:: db ; debug animation sweep (tools/battletest/anim_sweep.py)
 wDBSweepMove:: dw
 wDBSweepEnd:: dw
@@ -3894,4 +3815,4 @@ wDBTagClassA:: ds TRAINER_CLASS_NAME_LENGTH
 wDBTagNameB:: ds NAME_LENGTH
 wDBTagClassB:: ds TRAINER_CLASS_NAME_LENGTH
 wDBTagIDsA:: ds 3
-wDBTagRewardA:: ds 3 ; the first trainer's prize, while the partner's is read ; wTrainerClass, wOtherTrainerClass, wOtherTrainerID while B speaks
+wDBTagRewardA:: ds 3 ; the first trainer's prize ; wTrainerClass, wOtherTrainerClass, wOtherTrainerID while B speaks
