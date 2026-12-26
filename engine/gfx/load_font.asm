@@ -15,9 +15,7 @@ _LoadStandardFont::
 	ld hl, vTiles1 tile $40
 	lb bc, BANK(Font), 3 ; "+", "<BOLD_P>", "<PCT>"
 	call Get1bpp_2
-	; Skip $c3/$c4: those slots hold the "┃"/"━" frame-edge tiles (loaded by
-	; LoadFrame). Blanketing them here made the textbox border blink while
-	; the box was already on screen during OpenText's font load.
+	; Skip the frame tiles at $c3/$c4, or an open text box would blink.
 	ld de, Font + 69 * LEN_1BPP_TILE
 	ld hl, vTiles1 tile $45
 	lb bc, BANK(Font), 27 ; $c5 to "←"
@@ -26,13 +24,11 @@ _LoadStandardFont::
 	ld hl, vTiles1 tile $60
 	lb bc, BANK(Font), 32 ; "'" to "9"
 	call Get1bpp_2
-	; The "+" glyph (charmap $c0) has no tile in font.png, so load a hardcoded
-	; one over the blank $c0 slot. Used by the level-up stat-gain display.
+	; The "+" glyph isn't in font.png.
 	ld de, PlusFontGFX
 	ld hl, vTiles1 tile $40 ; "+" ($c0)
 	lb bc, BANK(PlusFontGFX), 1
-	call Get1bpp_2
-	ret
+	jp Get1bpp_2
 
 PlusFontGFX:
 ; 8x8 1bpp "+" glyph, left-aligned and centered to match the digit glyphs.
@@ -46,12 +42,9 @@ PlusFontGFX:
 	db %00000000
 
 _LoadFontsExtra1::
-; The ■/☎/bold glyphs formerly loaded here now live in the main font
-; ($d7-$de), freeing tiles $60-$7e for map graphics.
 	jr LoadFrame
 
 _LoadFontsExtra2::
-; The ▲ glyph formerly loaded here now lives in the main font ($d8).
 	ret
 
 _LoadFontsBattleExtra::
@@ -82,13 +75,12 @@ LoadFrame:
 	ld d, h
 	ld e, l
 	ld hl, vTiles0 tile "┃" ; $c3
-	lb bc, BANK(Frames), 2 ; "┃" and "━" (Polished-style right/bottom edges)
+	lb bc, BANK(Frames), 2 ; "┃" and "━"
 	call Get1bpp_2
 	ld hl, vTiles2 tile " " ; $7f
 	ld de, TextboxSpaceGFX
 	lb bc, BANK(TextboxSpaceGFX), 1
-	call Get1bpp_2
-	ret
+	jp Get1bpp_2
 
 LoadBattleFontsHPBar:
 	ld de, FontBattleExtra
@@ -118,19 +110,14 @@ LoadHPBar:
 	ld hl, vTiles2 tile $5e
 	lb bc, BANK(MobilePhoneTilesGFX), 2
 	call Get2bpp_2
-	; Shiny star icon: overwrite the unused "<DO>" glyph at tile $70 in battle
-	; VRAM so the battle HUD can display it next to a shiny mon's level.
+	; The shiny star replaces the unused "<DO>" glyph in battle.
 	ld de, ShinyStarGFX
 	ld hl, vTiles2 tile $70
 	lb bc, BANK(ShinyStarGFX), 1
-	call Get2bpp_2
-	ret
+	jp Get2bpp_2
 
 ShinyStarGFX:
-; 8x8 shiny "asterism" icon in the vanilla Crystal style: three equal 4-point
-; sparkles lined up along a diagonal (top-right, center, bottom-left). Drawn in
-; color index 2, which is blue in the battle exp palette (PAL_BATTLE_BG_EXP) and
-; in the dedicated stats-screen shiny palette. Each row is (bitplane0, bitplane1).
+; Three sparkles along a diagonal, in color 2.
 	db $00, $40
 	db $00, $e2
 	db $00, $47
@@ -163,11 +150,8 @@ LoadStatsScreenPageTilesGFX:
 	ld hl, vTiles2 tile $31
 	lb bc, BANK(StatsScreenPageTilesGFX), 17
 	call Get2bpp_2
-	; Replace the stats screen shiny icon ("⁂", tile $3f) with the same blue
-	; asterism used in battle, so the two icons match. It is colored blue via
-	; the exp palette in _CGB_StatsScreen.
+	; Use the same star on the stats screen.
 	ld de, ShinyStarGFX
 	ld hl, vTiles2 tile $3f
 	lb bc, BANK(ShinyStarGFX), 1
-	call Get2bpp_2
-	ret
+	jp Get2bpp_2

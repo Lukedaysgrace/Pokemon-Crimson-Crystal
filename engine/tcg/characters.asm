@@ -6,9 +6,9 @@ card_character: MACRO
 ENDM
 
 GetCardClubSprite::
-; For GetSprite, in the card clubs' map group. c = a sprite ID.
-; Returns de = graphics, b = h = bank, c = tile count, l = sprite type and carry if
-; one of TCG's characters goes by that ID here. If not, no carry, and c as it was.
+; For GetSprite, on the card club maps. c = sprite ID.
+; Carry if it is a TCG character: de = graphics, b = h = bank, c = tile count,
+; l = sprite type. Otherwise preserves c.
 	ld hl, CardClubCharacters
 	ld a, [wMapNumber]
 	ld b, a

@@ -49,7 +49,6 @@ GetSpriteVTile::
 	jr nc, .done
 	ld a, [wUsedSprites + 1]
 	scf
-	jr .done
 
 .done
 	pop bc
@@ -191,8 +190,7 @@ CheckWhirlpoolTile::
 	ret
 
 CheckWaterfallTile::
-; Only real waterfalls: Seafoam's downstream currents (COLL_CURRENT_DOWN) are
-; ordinary water to surf onto, not something to climb.
+; Only real waterfalls, not Seafoam's currents (COLL_CURRENT_DOWN).
 	cp COLL_WATERFALL
 	ret
 
@@ -549,10 +547,8 @@ UpdateSprites::
 	ret
 
 UpdateWeatherSprites::
-; Animate overworld weather particles while the game idles in a
-; textbox or a window menu. Thin stub to keep ROM0 small: the logic
-; lives in the Overworld Weather bank. Preserves all registers, so
-; it is safe to call from any input loop.
+; Keep the weather moving during text boxes and menus. Preserves all
+; registers.
 	push af
 	push hl
 	farcall AnimateWeatherOnIdle

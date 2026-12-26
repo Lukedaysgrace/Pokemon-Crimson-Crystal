@@ -620,7 +620,7 @@ ElmGiveTicketScript:
 	iffalse .NoRoom
 	setevent EVENT_GOT_SS_TICKET_FROM_ELM
 	clearevent EVENT_ELM_PAID_RETURN_FARE
-; The port's old Hall of Fame flags now track whether sailing is available.
+; These flags track whether the ship can be taken.
 	setevent EVENT_OLIVINE_PORT_SPRITES_BEFORE_HALL_OF_FAME
 	clearevent EVENT_OLIVINE_PORT_SPRITES_AFTER_HALL_OF_FAME
 	writetext ElmGiveTicketText2

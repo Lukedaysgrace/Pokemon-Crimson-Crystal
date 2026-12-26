@@ -15,8 +15,8 @@ OlivineLighthouse6F_MapScripts:
 	checkevent EVENT_JASMINE_RETURNED_TO_GYM
 	iftrue .ShowHealthyAmphy
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
-	; Jasmine stays with Amphy. The entrance is always open, and older saves
-	; with a completed outdoor handoff can finish the same healing scene here.
+	; The entrance is always open, and older saves can still finish this scene
+	; here.
 	clearevent EVENT_OLIVINE_LIGHTHOUSE_JASMINE
 	return
 

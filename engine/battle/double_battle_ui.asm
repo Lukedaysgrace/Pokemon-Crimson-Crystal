@@ -3,9 +3,8 @@
 ; (same section as engine/battle/double_battle.asm)
 
 DB_ApplySpreadReduction::
-; wCurDamage *= 3/4 (a spread move hitting more than one target), rounded as
-; Gen 5+ does (nearest, halves down): (3 * damage + 1) / 4, 17-bit safe.
-; Nonzero damage stays at least 1.
+; wCurDamage *= 3/4 for a spread move, as (3 * damage + 1) / 4. At least 1
+; unless it was 0.
 	ld hl, wCurDamage
 	ld a, [hli]
 	ld l, [hl]
@@ -115,9 +114,8 @@ ENDC
 ; AI
 
 DB_AIChooseTarget::
-; a = enemy position -> c = the player position it aims at.
-; Scores each active foe with the ordinary AI and keeps the better one; the
-; chosen move is re-picked against that foe by the caller.
+; a = enemy position. Returns c = the player position it aims at, using the
+; best score of the ordinary AI.
 	ld [wDBAIBestScore], a
 	ld b, a
 	xor 1
@@ -178,10 +176,8 @@ DB_AIChooseTarget::
 ; Trainer AI: switching, items, replacements
 
 DB_AISwitchOrItem:
-; a = enemy position, loaded against its chosen foe with its move chosen.
-; Runs the trainer's singles switch/item AI. An item is used right away
-; (before anyone moves, as items go first); a switch becomes the battler's
-; action for this turn.
+; a = loaded enemy position with its move chosen. Runs the trainer's
+; switch/item AI. Items are used now; a switch becomes the turn's action.
 	ld [wDBAIPos], a
 	ld a, [wBattleMode]
 	cp TRAINER_BATTLE
@@ -204,15 +200,15 @@ DB_AISwitchOrItem:
 	ret nc ; keeps its move
 	ld a, [wDBAISwitched]
 	and a
-	ret nz ; switching (action set by DB_AISwitchHook), or a switch fell through
+	ret nz ; switching, or a switch fell through
 	; an item was used: that was its turn
 	ld a, [wDBAIPos]
 	ld b, DBACTION_ITEM
 	jp DB_SetAction
 
 DB_LiveAbilityAt:
-; a = position -> a = its ability if it is on the field with HP left, else 0.
-; Uses the loaded copy for a battler in a working area. Preserves bc/de/hl.
+; a = position. Returns its ability in a, or 0 if it's not on the field.
+; Preserves bc, de and hl.
 	push hl
 	push bc
 	ld b, a
@@ -255,8 +251,7 @@ DB_LiveAbilityAt:
 	ret
 
 DB_OtherGasOnField::
-; Carry if a battler outside the working pair is on the field with
-; Neutralizing Gas (the pair's own Gas is checked by the singles code).
+; Carry if a battler outside the loaded pair has Neutralizing Gas.
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -283,8 +278,7 @@ DB_OtherGasOnField::
 	ret
 
 DB_FieldCloudNine::
-; Carry if any battler on the field has a working Cloud Nine (alive, and no
-; other battler's Neutralizing Gas suppresses it).
+; Carry if any battler has a working Cloud Nine.
 	ld c, 0
 .loop
 	ld a, c
@@ -316,8 +310,7 @@ DB_FieldCloudNine::
 	ret
 
 DB_CheckPlayerTrapped::
-; CheckPlayerIsTrapped in doubles: the player battler in the player area
-; can't leave if either foe traps it. Carry if trapped. The pair is put back.
+; Carry if either foe traps the player battler. Restores the loaded pair.
 	ld a, [wDBLoadedPlayer]
 	ld [wDBTrapUser], a
 	ld a, [wDBLoadedEnemy]
@@ -349,8 +342,8 @@ DB_CheckPlayerTrapped::
 	ret
 
 DB_CheckEnemyTrapped:
-; Before the singles switch AI: carry if either player battler traps the
-; enemy battler at [wDBAIPos]. The pair is put back.
+; Carry if either player battler traps the enemy at [wDBAIPos]. Restores the
+; loaded pair.
 	ld a, [wDBLoadedEnemy]
 	ld [wDBTrapUser], a
 	ld a, [wDBLoadedPlayer]
@@ -397,12 +390,10 @@ DB_TrapRestorePair:
 	jp DB_LoadPair
 
 DB_AISwitchHook::
-; Farcalled at the top of AI_Switch. Doubles: record the switch (into
-; [wEnemySwitchMonIndex], or the first healthy reserve) as this battler's
-; action instead of switching now. Carry = handled.
+; Doubles: record the AI's switch as this turn's action. Carry if handled.
 	ld a, [wDBAIDeciding]
 	and a
-	ret z ; (other switches - Baton Pass, U-turn... - go their own way)
+	ret z ; Baton Pass, U-turn etc. are handled elsewhere
 	ld a, [wDBAITrapped]
 	and a
 	jr nz, .none ; a player battler traps it: keep the chosen move
@@ -447,8 +438,7 @@ DB_AISwitchHook::
 	ret
 
 DB_AIValidSlot:
-; a = OT party slot: carry if it can't come in (out of range of the party,
-; fainted or hidden from this battler, or the one already out)
+; a = OT party slot. Carry if it can't come in.
 	push hl
 	push bc
 	ld hl, wOTPartyCount
@@ -478,9 +468,8 @@ DB_AIValidSlot:
 	ret
 
 DB_PickEnemyReplacement:
-; a = empty enemy position -> b = the OT party slot to send in, chosen by
-; the trainer's own replacement logic (elite trainers' full scoring, others
-; the singles type-matchup pick); carry if there is none.
+; a = empty enemy position. Returns b = the slot the trainer AI sends in, or
+; carry if none.
 	ld [wDBAIPos], a
 	call DB_TagAIOwner ; the partner picks its own replacements
 	call .pick
@@ -537,9 +526,8 @@ DB_PickEnemyReplacement:
 	ret
 
 DB_AIHideExcluded:
-; Hide (HP 0) the OT party slots the battler at [wDBAIPos] may not bring in:
-; the other trainer's in a tag battle, its partner's active Pokemon, and the
-; one its partner chose to switch to this turn.
+; Hide (HP 0) the slots this battler can't bring in: the other trainer's, its
+; partner, and the partner's chosen switch.
 	xor a
 	ld [wDBHiddenMask], a
 	ld c, 0
@@ -780,10 +768,8 @@ DB_AIBestScore:
 	ret
 
 DB_AIAdjustForDoubles::
-; After AIChooseMove (enemy user loaded with its chosen foe): a move that
-; also hits the partner (Earthquake, Surf, Explosion...) is swapped for the
-; best move that doesn't, unless that one scores clearly worse. A partner
-; that is immune to the move's type is not at risk.
+; Replace a move that would hit the partner with the best one that doesn't,
+; unless that scores much worse.
 	ld a, [wBattleMode]
 	dec a
 	ret z ; wild Pokemon don't plan
@@ -862,8 +848,7 @@ DB_AIAdjustForDoubles::
 DB_AI_ALLY_TOLERANCE EQU 6
 
 DB_AIHitsAlly:
-; a = move id; enemy user loaded. Carry if the move hits the user's active
-; partner and the partner isn't immune to it (type, or an absorbing ability).
+; a = move. Carry if it hits the user's partner and the partner isn't immune.
 	ld [wDBGfxTmp + 2], a
 	call DB_GetMoveTarget
 	cp TARGET_ALL_OTHERS
@@ -882,8 +867,7 @@ DB_AIHitsAlly:
 	ld a, MOVE_TYPE
 	call GetMoveAttribute
 	ld b, a
-	; Gas can suppress the partner's immunity, and a Mold Breaker user
-	; bypasses it even on a friendly hit. Type immunities still apply.
+	; Neutralizing Gas and Mold Breaker cancel ability immunities.
 	ld a, [wDBLoadedEnemy]
 	call DB_EffectiveAbilityAt
 	cp MOLD_BREAKER

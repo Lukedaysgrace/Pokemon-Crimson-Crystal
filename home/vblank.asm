@@ -12,11 +12,9 @@ VBlank::
 	push de
 	push hl
 
-; 60fps frame pacing: wVBlankOccurred is only set while something is parked
-; inside DelayFrame waiting for us. If it is already clear, nobody was
-; waiting - the main loop was still busy and has overrun its frame. Record
-; that so NextOverworldFrame can skip its delay instead of stalling a second
-; full frame. Must run before the handler below, which clears the flag.
+; If wVBlankOccurred is already clear, the main loop has overrun its frame.
+; Tell NextOverworldFrame.
+; Must come before the handler clears it.
 	ld a, [wVBlankOccurred]
 	and a
 	jr nz, .no_vblank_leak
@@ -54,7 +52,7 @@ VBlank::
 	dw VBlank4
 	dw VBlank5
 	dw VBlank6
-	dw TCG_KernelVBlank ; VBLANK_TCG: the card game is running. does not return here
+	dw TCG_KernelVBlank ; VBLANK_TCG: the card game. doesn't return here
 
 VBlank0::
 ; normal operation
@@ -74,8 +72,7 @@ VBlank0::
 	ldh a, [hROMBank]
 	ldh [hROMBankBackup], a
 
-	; A long LCD-off/DI screen transfer can leave an old interrupt pending.
-	; Defer its graphics until a real VBlank instead of writing visible VRAM.
+	; An old interrupt may still be pending, so wait for a real VBlank.
 	ldh a, [rLY]
 	cp LY_VBLANK
 	jr c, .bookkeeping
@@ -89,18 +86,16 @@ VBlank0::
 	ldh a, [hWX]
 	ldh [rWX], a
 
-	; Polished-style scheduling: spend VBlank on graphics first. The PC can
-	; queue two full-screen DMAs, so reserve their frame instead of combining
-	; them with a scrolling buffer and a complete palette upload.
+	; Graphics first. The PC can queue two full transfers, which need the whole
+	; frame.
 	ldh a, [hDMATransfer]
 	and a
 	jr z, .no_dma
 	call DMATransfer
 	jr .done
 .no_dma
-	; At CGB double speed, the largest scrolling buffer and all palettes fit
-	; together with OAM. Previously either upload deferred all later work.
-	; Keep that exclusive scheduling on hardware running at normal speed.
+	; At double speed, the scrolling buffer, all palettes and OAM fit in one
+	; VBlank.
 	ldh a, [hCGB]
 	and a
 	jr z, .normal_speed
@@ -460,14 +455,11 @@ VBlank0_Graphics:
 	call UpdateBGMapBuffer
 	call UpdatePalsIfCGB
 	call AnimateTileset
-	; Tile uploads have their own early-VBlank checks. Serve them before
-	; the background refresh so a continuously enabled BG map cannot starve
-	; a pending font or sprite upload.
+	; Serve tile requests before the BG map, or it would starve them.
 	call Serve2bppRequest
 	call Serve1bppRequest
 
-	; Leave at least six scanlines for the slowest BG-map mode and OAM.
-	; Unlike Polished's mode-1 path, ours also handles BG map 1 and attrs.
+	; Leave at least six scanlines for the BG map and OAM.
 	ldh a, [rLY]
 	cp LY_VBLANK
 	ret c

@@ -67,10 +67,8 @@ UpdateLevelCap::
 	ret
 
 HardModeLevelCaps:
-; Indexed by total badge count before Blue awards the sixteenth badge.
-; Erika, Janine and Sabrina share a tier so any order works.
-; Owning all sixteen badges ends the progression caps.
-; tools/audit_exp_economy.py reads this table for EXP screening estimates.
+; Indexed by badge count. The central Kanto gyms can be done in any order.
+; Also read by tools/audit_exp_economy.py.
 	db 10 ; Falkner
 	db 16 ; Bugsy
 	db 20 ; Whitney
@@ -90,9 +88,8 @@ HardModeLevelCaps:
 	assert @ - HardModeLevelCaps == NUM_BADGES
 
 HardModeTrainerExp::
-; Input/output: 16-bit EXP in hProduct + 2/3. Preserve the party pointer
-; and caller registers, including after CountSetBits/Multiply. Stat EXP
-; and wild rewards do not use this multiplier.
+; in/out: hProduct + 2/3 = EXP. Preserves all registers. Not used for Stat EXP
+; or wild mons.
 	push bc
 	push de
 	push hl
@@ -109,9 +106,7 @@ HardModeTrainerExp::
 	add hl, de
 	ld a, [hl]
 	ld c, a
-; The Lighthouse can already be cleared on the way to Chuck. A second- or
-; third-position Jasmine must be trainable from the three gym trainers alone.
-; Scope the extra reward to her gym instead of inflating the whole region.
+; Jasmine can come second or third, so her gym trainers give extra EXP.
 	ld a, [wMapGroup]
 	cp GROUP_OLIVINE_GYM
 	jr nz, .got_multiplier
@@ -147,15 +142,12 @@ HardModeTrainerExp::
 	ret
 
 HardModeTrainerExpMultipliers:
-; Total badges, 0-16. Includes the trainer bonus (not stacked with 1.5x).
-; Growing party (2/3/4/4/5, then six from gym 6), Slow growth, no trade/Egg
-; or rematches assumed, with room to skip trainers.
-; Open Johto is tested in all six orders. Kanto's three cap-62 gyms share a
-; pool; sparse Surge/Blaine/Blue approaches need more than the long routes.
+; Multiplier by badge count, including the trainer bonus. Assumes a growing
+; party that skips some trainers.
 	db 2, 3, 4, 3 ; Falkner through Morty
-	db 4, 6, 8   ; open Johto (sparse Jasmine gym has a local allowance below)
+	db 4, 6, 8   ; open Johto (Jasmine's gym gets extra, above)
 	db 3, 5, 3   ; Clair, Brock, Misty (no optional downhill routes assumed)
-	db 16, 20, 3, 3 ; Surge, first central gym, remaining two at the same cap
+	db 16, 20, 3, 3 ; Surge, then the three central gyms
 	db 10, 8     ; Blaine, Blue
 	db 8         ; League / postgame (no progression cap)
 	assert @ - HardModeTrainerExpMultipliers == NUM_BADGES + 1

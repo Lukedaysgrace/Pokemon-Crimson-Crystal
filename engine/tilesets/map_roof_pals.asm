@@ -1,6 +1,5 @@
 LoadMapRoofPalette:
-; Outdoor (TOWN/ROUTE) maps use their map group's roof colors for the current
-; time of day. Kept in its own section since bank2 (LoadMapPals) is full.
+; Outdoor maps use their map group's roof colors for the time of day.
 	ld a, [wEnvironment]
 	cp TOWN
 	jr z, .outside
@@ -15,8 +14,7 @@ LoadMapRoofPalette:
 	cp MAP_VIRIDIAN_FOREST
 	ret z
 .check_cove_roof
-; The cove uses the roof slot for plants floating on water, so keep its
-; map palette instead of replacing those colors with Olivine's roof colors.
+; The cove uses this palette for water plants.
 	ld a, [wMapGroup]
 	cp GROUP_OLIVINE_FISHING_COVE
 	jr nz, .check_safari_roof
@@ -33,8 +31,7 @@ LoadMapRoofPalette:
 	cp MAP_SAFARI_ZONE_NORTH
 	ret z
 .check_cinnabar_roof
-; Cinnabar has no roofs in that slot: it holds the gray of Blaine's gym floor
-; (maps/CinnabarIsland.pal), which the roof colors would turn red.
+; Cinnabar uses this palette for Blaine's gym floor.
 	ld a, [wMapGroup]
 	cp GROUP_CINNABAR_ISLAND
 	jr nz, .load_roof
@@ -42,8 +39,8 @@ LoadMapRoofPalette:
 	cp MAP_CINNABAR_ISLAND
 	ret z
 .load_roof
-; roofs.pal keeps the standard 2 entries per map group (morn/day, nite) so
-; map editors like Polished Map read it correctly; dusk is in roofs_dusk.pal.
+; roofs.pal only has two entries per group, for map editors. Dusk is in
+; roofs_dusk.pal.
 	ld a, [wMapGroup]
 	add a
 	add a
@@ -70,8 +67,7 @@ LoadMapRoofPalette:
 	ld de, wBGPals1 palette PAL_BG_ROOF color 1
 	ld bc, 4
 	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
-	ret
+	jp FarCopyWRAM
 
 RoofPals:
 ; 2 entries per map group: morn/day, nite

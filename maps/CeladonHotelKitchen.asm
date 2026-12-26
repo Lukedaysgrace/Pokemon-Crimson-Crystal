@@ -1,6 +1,5 @@
-; Celadon Hotel kitchen. Inside this map SPRITE_CLERK shows as a chef and
-; SPRITE_LASS as a waitress (see GetNPCSpriteData). The trash cans are good
-; spots for hidden items, S.S. Anne style.
+; SPRITE_CLERK is a chef and SPRITE_LASS a waitress here (see
+; GetNPCSpriteData).
 
 	object_const_def
 	const CELADONHOTELKITCHEN_HEAD_CHEF

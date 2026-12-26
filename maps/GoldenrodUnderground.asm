@@ -423,10 +423,8 @@ GoldenrodUndergroundHiddenSuperPotion:
 GoldenrodUndergroundHiddenAntidote:
 	hiddenitem ANTIDOTE, EVENT_GOLDENROD_UNDERGROUND_HIDDEN_ANTIDOTE
 
-; The three TEAM ROCKET grunts cornering the girl at the east end of the middle corridor.
-; The whole thing is a one-shot: once EVENT_GOLDENROD_UNDERGROUND_THUGS_BEATEN
-; is set the trigger never fires again. The girl and RIOLU remain until the
-; reward is resolved, including if the player's party is full.
+; Three grunts cornering a girl. Only happens once. She and Riolu stay until
+; it is received.
 
 GoldenrodUndergroundThugSceneFromRow18:
 	checkevent EVENT_GOLDENROD_UNDERGROUND_THUGS_BEATEN

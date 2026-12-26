@@ -8,12 +8,8 @@ UpdateTimeOfDayPal::
 	ld [wCurTimeOfDay], a
 	call GetTimePalette
 	ld [wTimeOfDayPal], a
-	; Settling wCurTimeOfDay here means _TimeOfDayPals never sees a dusk or
-	; dawn that passed while a submenu (party, Pack, Pokegear, ...) was open,
-	; so it never got to swap harsh sunlight for plain sun. The sun then kept
-	; tinting the night palette until the next map load. Settle it here too;
-	; the callers rebuild the palettes afterwards (map setup also re-reads the
-	; weather right after, which this does not disturb).
+	; The time of day may have changed inside a menu, so update the harsh
+	; sunlight.
 	farcall RefreshTimeGatedWeather
 	ret
 
@@ -35,12 +31,8 @@ _TimeOfDayPals::
 	ld a, [wTimeOfDay]
 	ld [wCurTimeOfDay], a
 
-; Harsh sunlight is a morning-and-day condition, so crossing into or out of
-; night can change the weather with no map reload behind it. Settle that first:
-; the SCGB_MAPPALS layout below reapplies the weather tint and has to see the
-; new value. Carry means the weather byte actually moved, which forces the
-; rebuild even in the corner case where the new time of day shares a palette
-; id with the one it replaced.
+; Harsh sunlight only shows by day. Update it before the tint is applied.
+; Carry if it changed, so the palettes must be rebuilt.
 	farcall RefreshTimeGatedWeather
 	jr c, .force_rebuild
 
@@ -140,15 +132,14 @@ FadeInPalettes::
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 10 ; same as Polished: 10 frames, one color step per frame
+	ld c, 10 ; one color step per frame
 	jr FadeInSmooth
 
 .dmg
 	ld c, $12
 	call GetTimePalFade
 	ld b, $4
-	call ConvertTimePalsDecHL
-	ret
+	jp ConvertTimePalsDecHL
 
 FadeOutPalettes::
 ; Fade out to white.
@@ -156,15 +147,14 @@ FadeOutPalettes::
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 10 ; same as Polished: 10 frames, one color step per frame
+	ld c, 10 ; one color step per frame
 	jp FadeToWhitePals
 
 .dmg
 	ld c, $9
 	call GetTimePalFade
 	ld b, $4
-	call ConvertTimePalsIncHL
-	ret
+	jp ConvertTimePalsIncHL
 
 BattleTowerFade:
 ; Slower fade out to white.
@@ -172,7 +162,7 @@ BattleTowerFade:
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 28 ; deliberately slower fade (28 frames, vanilla's length)
+	ld c, 28 ; 28 frames
 	jp FadeToWhitePals
 
 .dmg
@@ -195,35 +185,31 @@ FadeInQuickly:
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 8 ; 8 frames, vanilla's length, but smooth
+	ld c, 8 ; 8 frames
 	jr FadeInSmooth
 
 .dmg
 	ld c, $0
 	call GetTimePalFade
 	ld b, $4
-	call ConvertTimePalsIncHL
-	ret
+	jp ConvertTimePalsIncHL
 
 FadeBlackQuickly:
 ; Fade out to black.
 	ldh a, [hCGB]
 	and a
 	jr z, .dmg
-	ld c, 8 ; 8 frames, vanilla's length, but smooth
+	ld c, 8 ; 8 frames
 	jp FadeToBlackPals
 
 .dmg
 	ld c, $9
 	call GetTimePalFade
 	ld b, $4
-	call ConvertTimePalsDecHL
-	ret
+	jp ConvertTimePalsDecHL
 
 FadeInSmooth:
-; Smoothly fade the active palettes toward wBGPals1/wOBPals1 in c frames,
-; then reapply the weather tint (a no-op without overcast/rain weather),
-; since the fade lands on the untinted loaded palettes.
+; Fade to wBGPals1/wOBPals1 in c frames, then apply the weather tint again.
 	call FadePalettes
 	farcall ApplyWeatherTint
 	ld a, 1
@@ -259,8 +245,8 @@ endr
 	ret
 
 ReplaceTimeOfDayPals:
-; Flash darkness is a separate IN_DARKNESS bit on the map palette, so dark
-; maps use their normal palette once Flash is lit.
+; IN_DARKNESS is a separate bit, so dark maps use their normal palette once
+; lit.
 	ld a, [wMapTimeOfDay]
 	bit IN_DARKNESS_F, a
 	jr z, .not_dark
@@ -340,18 +326,8 @@ GetTimePalette:
 	ret
 
 DmgToCgbTimePals:
-; Write the three DMG palette registers from the fade row at hl, then
-; (on CGB) rebuild the active palette buffers, reapply the weather tint,
-; and request the VBlank upload - strictly in that order.
-;
-; This used to go through DmgToCgbBGPals/DmgToCgbObjPals, which request
-; the upload themselves, before ApplyWeatherTint had re-darkened the
-; rebuilt buffers. If VBlank landed inside that window, the untinted
-; (full-brightness) map palettes reached the hardware: a one-frame
-; bright flash, or a screen stuck at full brightness when VBlank also
-; consumed the request before the tint was in place. Most visible when
-; opening or closing the start menu in overcast/rain/thunder weather.
-; See _RebuildTimePalBuffers in engine/overworld/weather.asm.
+; hl = fade row. Sets the DMG palettes, then rebuilds and tints the CGB ones
+; before requesting their upload.
 	push hl
 	push de
 	push bc

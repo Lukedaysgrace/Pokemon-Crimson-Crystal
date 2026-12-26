@@ -39,11 +39,6 @@ _WhichApricornText::
 	line "should I use?"
 	done
 
-_HowManyShouldIMakeText::
-	text "How many should I"
-	line "make?"
-	done
-
 _RecoveredSomeHPText::
 	text_ram wStringBuffer1
 	text_start

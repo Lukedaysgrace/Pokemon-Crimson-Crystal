@@ -978,8 +978,8 @@ SetFlagsForMovement_2:
 	ret
 
 FollowerSceneRunFirst:
-; de = follower script, l = bytes of the current command read so far: step
-; back over them, so the command runs again once the script returns
+; de = follower script, l = bytes read so far. Step back, so the command runs
+; again afterwards.
 	ld a, [wScriptPos]
 	sub l
 	ld [wScriptPos], a
@@ -1392,7 +1392,7 @@ Script_reloadmapafterbattle:
 	and $ff ^ BATTLERESULT_BITMASK
 	cp LOSE
 	jr nz, .notblackedout
-	; remember whether this was a trainer battle for the whiteout text
+	; for the whiteout text
 	ld a, d
 	ld [wLostBattleScriptFlags], a
 	ld b, BANK(Script_BattleWhiteout)
@@ -1411,7 +1411,7 @@ Script_reloadmapafterbattle:
 	jr z, .done
 	ld b, BANK(Script_SpecialBillCall)
 	ld de, Script_SpecialBillCall
-	farcall LoadScriptBDE
+	call LoadScriptBDE
 .done
 	jp Script_reloadmap
 
@@ -1613,8 +1613,7 @@ StdScript:
 	ld b, a
 	inc hl
 	ld a, BANK(StdScripts)
-	call GetFarHalfword
-	ret
+	jp GetFarHalfword
 
 SkipTwoScriptBytes:
 	call GetScriptByte
@@ -2530,8 +2529,7 @@ Script_writecmdqueue:
 	ld d, a
 	ld a, [wScriptBank]
 	ld b, a
-	farcall WriteCmdQueue ; no need to farcall
-	ret
+	jp WriteCmdQueue
 
 Script_delcmdqueue:
 ; script command 0x7e
@@ -2541,7 +2539,7 @@ Script_delcmdqueue:
 	ld [wScriptVar], a
 	call GetScriptByte
 	ld b, a
-	farcall DelCmdQueue ; no need to farcall
+	call DelCmdQueue
 	ret c
 	ld a, TRUE
 	ld [wScriptVar], a
@@ -2574,9 +2572,8 @@ Script_changeblock:
 	call GetBlockLocation
 	call GetScriptByte
 	ld [hl], a
-	; A connection's MAPCALLBACK_TILES runs before SaveScreen, which still
-	; needs the previous map's screen in wScreenSave (LoadConnectionGraphics
-	; re-applies these changes afterwards).
+	; SaveScreen still needs the old screen here. LoadConnectionGraphics applies
+	; the changes later.
 	ldh a, [hMapEntryMethod]
 	cp MAPSETUP_CONNECTION
 	ret z
@@ -2591,16 +2588,14 @@ Script_reloadmappart::
 	call OverworldTextModeSwitch
 	call GetMovementPermissions
 	farcall ReloadMapPart
-	call UpdateSprites
-	ret
+	jp UpdateSprites
 
 Script_warpcheck:
 ; script command 0x8e
 
 	call WarpCheck
 	ret nc
-	farcall EnableEvents
-	ret
+	jp EnableEvents
 
 Script_newloadmap:
 ; script command 0x8a
@@ -2630,15 +2625,13 @@ Script_refreshscreen:
 ; parameters: dummy
 
 	call RefreshScreen
-	call GetScriptByte
-	ret
+	jp GetScriptByte
 
 Script_writeunusedbytebuffer:
 ; script command 0x4a
 ; parameters: byte
 
-	; The byte it wrote was never read; its WRAM now tracks the clock hour
-	; for RefreshTimeGatedMapState, so the parameter is just consumed.
+	; unused parameter
 	jp GetScriptByte
 
 	db closetext_command ; unused
@@ -2650,8 +2643,7 @@ Script_closetext:
 	ld hl, wVramState
 	bit VRAMSTATE_SPEECH_TEXTBOX_F, [hl]
 	jp z, CloseText
-	; Trainer scripts can branch or call other scripts after the textbox.
-	; Restore the graphics at the same speed regardless of what follows.
+	; Restore the graphics quickly, whatever the script does next.
 	ld hl, wSpriteFlags
 	set SPRITEFLAGS_FAST_TRANSFER_F, [hl]
 	call CloseText
@@ -2735,8 +2727,7 @@ Script_return:
 .dummy
 	ld hl, wScriptFlags
 	res 0, [hl]
-	call StopScript
-	ret
+	jp StopScript
 
 ExitScriptSubroutine:
 ; Return carry if there's no parent to return to.
@@ -2754,7 +2745,7 @@ ExitScriptSubroutine:
 	add hl, de
 	ld a, [hli]
 	ld b, a
-	; The former callback marker used bit 7, which is now a ROM bank bit.
+	; Bit 7 is part of the ROM bank.
 	ld [wScriptBank], a
 	ld a, [hli]
 	ld e, a
@@ -2828,14 +2819,6 @@ Script_checksave:
 	ld [wScriptVar], a
 	ret
 
-; unused
-	ld a, [.byte]
-	ld [wScriptVar], a
-	ret
-
-.byte
-	db 0
-
 Script_loadmonindex:
 ; script command 0xaa
 	call LoadScriptPokemonID
@@ -2900,7 +2883,7 @@ Script_setobjectpriority:
 	add hl, bc
 	ld a, [hl]
 	cp -1
-	ret z ; the object has no struct (off screen): nothing to change
+	ret z ; the object is off screen
 	call GetObjectStruct
 	ld hl, OBJECT_FLAGS2
 	add hl, bc
@@ -2925,7 +2908,6 @@ GetScriptItemID:
 	ld l, a
 	call GetScriptByte
 	ld h, a
-	ld a, h
 	and l
 	cp $ff
 	jr nz, .index

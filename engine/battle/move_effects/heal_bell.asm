@@ -23,9 +23,7 @@ BattleCommand_HealBell:
 	add hl, bc
 	dec d
 	jr nz, .loop
-	; The whole party is cured, so the badly-poisoned bookkeeping must go
-	; too, or the counter re-arms on the next plain poison / switch-in
-	; (audit 2026-08-28 #9).
+	; Clear the party's bad poison records too.
 	ld a, BATTLE_VARS_SUBSTATUS5
 	call GetBattleVarAddr
 	res SUBSTATUS_TOXIC, [hl]

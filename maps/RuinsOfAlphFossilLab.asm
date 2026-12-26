@@ -177,8 +177,8 @@ RuinsOfAlphFossilLabScientist3Script:
 	closetext
 	end
 
-; Shared: walk to the resurrection machine, run it, come back. Returns with
-; the text box open so givepoke can draw its nickname prompt over it.
+; Walk to the machine, run it and come back. The text box stays open for
+; givepoke.
 .RunMachine:
 	closetext
 	applymovement RUINSOFALPHFOSSILLAB_SCIENTIST3, RuinsOfAlphFossilLabToMachineMovement
@@ -222,9 +222,6 @@ RuinsOfAlphFossilLabMachine:
 
 RuinsOfAlphFossilLabPrinter:
 	jumptext RuinsOfAlphFossilLabPrinterText
-
-RuinsOfAlphFossilLabBookshelf:
-	jumpstd difficultbookshelf
 
 RuinsOfAlphFossilLabScientist1Text:
 	text "The RUINS are full"

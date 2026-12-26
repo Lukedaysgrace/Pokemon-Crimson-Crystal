@@ -229,7 +229,7 @@ Gen2ToGen2LinkComms:
 	ld hl, wLinkData
 	ld de, wOTPlayerName
 	; 6 preamble bytes, name, party count + species list, ID, party structs,
-	; OT names and nicknames, 3 stop bytes (was $1c2 for 48-byte structs)
+	; OT names and nicknames, 3 stop bytes
 	ld bc, 6 + LINK_GEN2_PARTY_DATA_LENGTH + 3
 	call Serial_ExchangeBytes
 	ld a, SERIAL_NO_DATA_BYTE
@@ -605,8 +605,7 @@ FixDataForLinkTransfer:
 	cp LINK_TIMECAPSULE
 	ld b, $d
 	jr z, .got_value
-	; second patch-list part: the rest of the ID + party structs past the
-	; first $fc bytes (was $27 for 48-byte structs)
+	; second part of the patch list, past the first $fc bytes
 	ld b, LINK_GEN2_PATCH_PART2_END
 .got_value
 	ld a, c
@@ -638,7 +637,6 @@ FixDataForLinkTransfer:
 
 ; name, party count + species list + terminator, ID, party structs,
 ; OT names, nicknames
-; (PARTYMON_STRUCT_LENGTH is only known at link time, hence the literals)
 LINK_GEN2_PARTY_DATA_LENGTH EQU 453
 	assert LINK_GEN2_PARTY_DATA_LENGTH == NAME_LENGTH + 1 + PARTY_LENGTH + 1 + 2 + PARTY_LENGTH * (PARTYMON_STRUCT_LENGTH + NAME_LENGTH + MON_NAME_LENGTH), \
 		"LINK_GEN2_PARTY_DATA_LENGTH doesn't match the party data layout"

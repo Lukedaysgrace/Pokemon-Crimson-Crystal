@@ -92,9 +92,7 @@ EZChat_SortedPokemon:
 .ro:       dw VULPIX, -1
 .wa:       dw JUMPLUFF, TOTODILE, MACHOP, -1
 .end:
-; Expanded species without legacy Japanese kana metadata use the final
-; miscellaneous bucket.  Keep true 16-bit indexes here; the reader filters
-; them against the full Pokedex seen bitfield.
+; New species all go in the last group.
 	dw HONCHKROW, AMBIPOM, ANNIHILAPE, BAGON, DUDUNSPARCE, ELECTIVIRE, FARIGIRAF, GARDEVOIR
 	dw GLACEON, GLISCOR, KIRLIA, LEAFEON, LICKILICKY, MAGMORTAR, MAGNEZONE, MAMOSWINE
 	dw MESMERIA, MISMAGIUS, PORYGON_Z, RALTS, RHYPERIOR, SALAMENCE, SCOLIPEDE, SHELGON

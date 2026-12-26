@@ -3,8 +3,7 @@ BattleCommand_MirrorCoat:
 
 	ld a, 1
 	ld [wAttackMissed], a
-	; these scripts have no checkhit, so Protect / Detect / Baneful Bunker
-	; never blocked them (audit 2026-08-28 #24)
+	; this script has no checkhit, so check Protect here
 	call BattleCommand_CheckHit.Protect
 	jp nz, EndMoveEffect
 
@@ -16,8 +15,7 @@ BattleCommand_MirrorCoat:
 	call CheckOpponentWentFirst
 	ret z
 
-	; Use this round's actual direct HP hit, not a move-table category or
-	; the shared scratch damage left by a Substitute, recoil or drain.
+	; Use the last direct hit of this turn.
 	farcall LoadCounterHit_Core
 	ld a, b
 	cp 2

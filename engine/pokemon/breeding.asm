@@ -66,8 +66,7 @@ CheckBreedmonCompatibility:
 	jr z, .done
 
 .compute
-	; (Vanilla refused to breed two mons whose Defense/Special DVs matched.
-	; Every player mon here has perfect DVs, so that check blocked all breeding.)
+	; (Vanilla's DV check is gone, as every player mon has the same DVs.)
 	ld a, [wBreedMon2Species]
 	ld b, a
 	ld a, [wBreedMon1Species]
@@ -179,8 +178,7 @@ DoEggStep::
 	jr z, .done
 	cp EGG
 	jr nz, .next
-	; A ready egg must stay at zero. Advance the rest of the party too,
-	; so an earlier hatch never costs later eggs a cycle.
+	; Keep a ready egg at zero, and still advance the others.
 	ld a, [hl]
 	and a
 	jr z, .ready
@@ -287,19 +285,11 @@ HatchEggs:
 	push hl
 	ld bc, MON_LEVEL
 	add hl, bc
-; Every Egg hatches at EGG_LEVEL, so set it here rather than trusting the level
-; byte carried in the party slot. That byte comes out of the Day-Care Egg struct
-; and has been observed arriving wrong in both directions: 0 from an older build
-; (which hangs the stats screen's exp maths) and 8 from a struct that wasn't
-; fully regenerated. Writing it unconditionally makes the hatch self-consistent
-; with the exp total calculated just below.
+; Always hatch at EGG_LEVEL, as the Egg's own level may be wrong.
 	ld a, EGG_LEVEL
 	ld [hl], a
 	ld [wCurPartyLevel], a
-; Rewrite the experience total to match the level we are hatching at. An Egg's
-; exp should always be exactly the exp for its hatch level, and the GetBaseData
-; above has already loaded the hatchling's own growth rate, so this also repairs
-; Eggs whose exp was calculated against the wrong species.
+; Set the exp for that level, using the hatchling's growth rate.
 	pop hl
 	push hl
 	push de ; CalcExpAtLevel clobbers de, which still holds the MaxHP pointer
@@ -317,16 +307,8 @@ HatchEggs:
 	ldh a, [hMultiplicand + 2]
 	ld [hl], a
 	pop hl
-; Refill PP for the hatchling. The Egg's PP bytes are whatever the Day-Care Egg
-; struct happened to hold when the Egg was handed over, and nothing between there
-; and here rewrites them, so stale or partly written PP shows up as moves sitting
-; at 0 the moment the Egg hatches. GetBaseData above has already loaded the
-; hatchling, and FillPP reads the move data directly, so this is always correct.
-; FillPP borrows wStringBuffer1 as scratch space for GetMoveData, and right now
-; wStringBuffer1 still holds the species name that GetPokemonName loaded above.
-; That name is what the hatch text prints and what the mon is called if the
-; player declines to nickname it, so stash it across the call the same way
-; DayCare_InitBreeding does around its own FillPP.
+; The Egg's PP may be wrong, so refill it. FillPP overwrites wStringBuffer1,
+; which holds the species name, so save it.
 	push de ; still the MaxHP pointer CalcMonStats needs below
 	push hl
 	ld hl, wStringBuffer1
@@ -527,8 +509,7 @@ InitEggMoves:
 	ret
 
 GetEggMove:
-	; Carry iff the candidate is in the hatchling's own 16-bit egg list.
-	; TM/HM compatibility alone has not granted inheritance since Gen VI.
+	; Carry if the move is in the hatchling's egg move list. TMs don't count.
 	push bc
 	push de
 	ld a, [de]
@@ -574,8 +555,7 @@ GetEggMove:
 	ret
 
 GetSharedEggMove:
-	; Scan mon 1's moves only; mon 2 must also know the candidate and the
-	; hatchling must learn it by level. Ditto cannot satisfy either parent.
+	; Mon 2 must know the move too, and the hatchling must learn it by level.
 	push bc
 	push de
 	ld hl, DITTO
@@ -641,8 +621,7 @@ LoadEggMove:
 	push bc
 	ld a, [de]
 	ld b, a
-	; Promote a duplicate to this inheritance tier's end. Simply skipping
-	; it could let later maternal moves displace an egg move she also knows.
+	; Move a duplicate to the end, so later moves don't push it out.
 	ld hl, wEggMonMoves
 	ld c, NUM_MOVES
 .find_duplicate
@@ -1030,10 +1009,3 @@ DayCareMonCompatibilityText:
 	; It shows interest in @ .
 	text_far UnknownText_0x1c0ec6
 	text_end
-
-Unreferenced_DayCareMonPrintEmptyString:
-	ld hl, .string
-	ret
-
-.string
-	db "@"

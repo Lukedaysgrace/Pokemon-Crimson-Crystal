@@ -1,6 +1,4 @@
-; Cries imported from Polished Coral (audio/cries_2.asm).
-; New cries for species past the original 251; lives in its own bank
-; because the "Cries" bank is nearly full.
+; Cries from Polished Coral. The "Cries" bank is nearly full.
 
 ; === Hoenn (gen 3) ===
 

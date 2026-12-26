@@ -790,8 +790,7 @@ JumpStep:
 	ret
 
 FollowerJumpStep::
-; Crystal Clear 01:6183 - a = speed << 2 | direction; jump two tiles with
-; STEP_TYPE_FOLLOWER_JUMP (party follower catching up over a ledge)
+; Crystal Clear 01:6183 - a = speed << 2 | direction. Jump two tiles.
 	call InitStep
 	ld hl, OBJECT_1F
 	add hl, bc

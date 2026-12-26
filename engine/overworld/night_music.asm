@@ -1,7 +1,6 @@
 ChangeMusicForTimeOfDay::
 ; in/out: c = music ID
-; At night, swap a day song for its night version (data/maps/night_music.asm).
-; Otherwise, swap a night version back to its day song.
+; Swap day songs for their night versions at night, and back again by day.
 	ld hl, NightMusicTable
 	ld a, [wTimeOfDay]
 	cp NITE_F

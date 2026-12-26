@@ -16,7 +16,7 @@ _InterpretBattleMenu::
 
 	call Draw2DMenu
 	farcall DB_MenuBoxFixup ; double battles: box top on row 13
-	farcall MobileTextBorder
+	call MobileTextBorder
 	call UpdateSprites
 	call ApplyTilemap
 	call Get2DMenuSelection

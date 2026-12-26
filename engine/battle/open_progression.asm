@@ -1,8 +1,6 @@
-; This is a bounded party override, not a global level scaler. No persistent
-; state: badge ownership is checked anew for every battle/transition.
+; Badges are checked at each battle, so nothing is saved.
 GetOpenProgressionStage::
-; a = 0/1/2 while active; $ff before Morty or after all three badges.
-; Additional late-game guards also reject malformed/out-of-order old saves.
+; a = 0/1/2 while active, or $ff before Morty and after all three badges.
 	ld a, [wKantoBadges]
 	and a
 	jr nz, .inactive
@@ -30,9 +28,8 @@ GetOpenProgressionStage::
 	ret
 
 SelectOpenProgressionParty::
-; Returns a:hl = replacement name/type record, or a = 0 for original data.
-; The table includes map identity and a defeated-event guard, so sharing a
-; trainer class/party ID elsewhere and first-tier phone rematches stay fixed.
+; Returns a:hl = replacement trainer data, or a = 0. The table checks the map
+; and event, so other fights with the same trainer don't change.
 	call GetOpenProgressionStage
 	cp $ff
 	jr z, .original
@@ -100,8 +97,8 @@ SelectOpenProgressionParty::
 	ret
 
 ClampOpenProgressionWildLevel::
-; Bound newly accessible encounters to the same tier as the region's trainers.
-; Never raise a level. Roamers keep their shared level/HP records unchanged.
+; Cap wild levels at the current tier. Never raises them, and roamers don't
+; change.
 	ld a, [wLinkMode]
 	and a
 	ret nz

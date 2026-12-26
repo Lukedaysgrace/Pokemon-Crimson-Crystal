@@ -1,5 +1,4 @@
-; Match morgrem.gif: 18 frames at 100 ms each (6 game ticks).
-; Frame 6 is the recovery pose; frame 7 is the blink.
+; Frame 6 is the recovery pose, 7 the blink.
 	frame 0, 6
 	frame 0, 6
 	frame 1, 6

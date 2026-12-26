@@ -347,9 +347,9 @@ EvolveAfterBattle_MasterLoop:
 	call IsMonHoldingEverstone
 	jp z, .skip_evolution_species
 
-; Time-of-day gated level evolutions based on target species:
-; Charcadet -> Ceruledge at night, Charcadet -> Armarouge by day.
-; Ursaring -> Bloodmoon Ursaluna at night, Ursaring -> Ursaluna by day.
+; Evolutions that depend on the time of day:
+; Charcadet -> Ceruledge at night, Armarouge by day.
+; Ursaring -> Bloodmoon Ursaluna at night, Ursaluna by day.
 	push hl
 	ldh a, [hTemp]
 	call GetFarHalfword
@@ -384,9 +384,8 @@ EvolveAfterBattle_MasterLoop:
 	cp LOW(URSALUNA)
 	jp z, .target_day
 
-; Quilava -> Hisuian Typhlosion only inside the Burned Tower.
-; Cubone -> Alolan Marowak follows the same rule. Otherwise the regional
-; evolution is skipped and the next, regular evolution is checked instead.
+; Hisuian Typhlosion and Alolan Marowak only evolve in the Burned Tower.
+; Elsewhere, try the next (regular) evolution.
 .check_typhlosion_hisuian
 	ld a, d
 	cp HIGH(TYPHLOSION_HISUIAN)
@@ -517,9 +516,7 @@ EvolveAfterBattle_MasterLoop:
 	call UpdateSpeciesNameIfNotNicknamed
 	call GetBaseData
 
-	; A caught Magikarp keeps its wild DVs so its length means something at
-	; the Lake of Rage. Its evolution gets the perfect DVs every other player
-	; Pokemon has.
+	; A Magikarp keeps its wild DVs for its length. Gyarados gets perfect ones.
 	ld a, [wEvolutionOldSpecies]
 	call GetPokemonIndexFromID
 	ld a, l
@@ -709,83 +706,34 @@ Text_WhatEvolving:
 	text_far UnknownText_0x1c4be3
 	text_end
 
-LearnAegislashEvolutionMove:
 LearnEvolutionMove:
 ; Offer each family's evolution move at any evolution level. The level-1
 ; entries also remain available from the move reminder.
 	ld a, [wEvolutionOldSpecies]
 	call GetPokemonIndexFromID
-	ld a, h
-	cp HIGH(DOUBLADE)
-	jr nz, .phantump
-	ld a, l
-	cp LOW(DOUBLADE)
-	jr nz, .phantump
+	ld b, h
+	ld c, l
+	ld hl, .Moves
+	ld de, 6
+	call IsInHalfwordArray
+	ret nc
+	inc hl
+	inc hl
+	push hl
 	ld a, [wTempSpecies]
 	call GetPokemonIndexFromID
-	ld a, h
-	cp HIGH(AEGISLASH)
+	ld b, h
+	ld c, l
+	pop hl
+	ld a, [hli]
+	cp c
 	ret nz
-	ld a, l
-	cp LOW(AEGISLASH)
+	ld a, [hli]
+	cp b
 	ret nz
-
-	ld hl, KINGS_SHIELD
-	jr .teach
-
-.phantump
-	ld a, h
-	cp HIGH(ZORUA)
-	jr nz, .wolfan
-	ld a, l
-	cp LOW(ZORUA)
-	jr nz, .wolfan
-	ld a, [wTempSpecies]
-	call GetPokemonIndexFromID
-	ld a, h
-	cp HIGH(ZOROARK)
-	ret nz
-	ld a, l
-	cp LOW(ZOROARK)
-	ret nz
-	ld hl, SHADOW_CLAW ; Hisuian Zoroark's evolution move
-	jr .teach
-
-.wolfan
-	ld a, h
-	cp HIGH(WOLFAN)
-	jr nz, .trevenant
-	ld a, l
-	cp LOW(WOLFAN)
-	jr nz, .trevenant
-	ld a, [wTempSpecies]
-	call GetPokemonIndexFromID
-	ld a, h
-	cp HIGH(WARWOLF)
-	ret nz
-	ld a, l
-	cp LOW(WARWOLF)
-	ret nz
-	ld hl, BRICK_BREAK
-	jr .teach
-
-.trevenant
-	ld a, h
-	cp HIGH(PHANTUMP)
-	ret nz
-	ld a, l
-	cp LOW(PHANTUMP)
-	ret nz
-	ld a, [wTempSpecies]
-	call GetPokemonIndexFromID
-	ld a, h
-	cp HIGH(TREVENANT)
-	ret nz
-	ld a, l
-	cp LOW(TREVENANT)
-	ret nz
-	ld hl, SHADOW_CLAW
-.teach
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
 	call GetMoveIDFromIndex
 	ld d, a
 	ld hl, wPartyMon1Moves
@@ -809,6 +757,14 @@ LearnEvolutionMove:
 	call CopyName1
 	predef LearnMove
 	ret
+
+.Moves:
+	; old species, new species, move
+	dw DOUBLADE, AEGISLASH, KINGS_SHIELD
+	dw ZORUA, ZOROARK, SHADOW_CLAW ; Hisuian Zoroark's evolution move
+	dw WOLFAN, WARWOLF, BRICK_BREAK
+	dw PHANTUMP, TREVENANT, SHADOW_CLAW
+	dw -1
 
 LearnLevelMoves:
 	ld a, [wTempSpecies]
@@ -1074,9 +1030,8 @@ DetermineEvolutionItemResults::
 	jr .loop
 
 EvoItemMatchesCurItem:
-; in: a = EVOLVE_ITEM parameter byte; out: z if [wCurItem] is that item.
-; Legacy items compare by their fixed runtime ID; marker bytes compare the
-; full 16-bit index. Clobbers af and b; preserves hl, de and c.
+; in: a = EVOLVE_ITEM parameter; out: z if [wCurItem] is that item.
+; Newer items are compared by index. Preserves hl, de and c.
 	cp EVOITEM_DUBIOUS_DISC
 	jr z, .dubious_disc
 	ld b, a

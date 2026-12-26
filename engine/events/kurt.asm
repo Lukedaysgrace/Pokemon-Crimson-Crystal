@@ -8,16 +8,6 @@ Kurt_PrintTextWhichApricorn:
 	text_far _WhichApricornText
 	text_end
 
-Kurt_PrintTextHowMany:
-	ld hl, .Text
-	call PrintText
-	ret
-
-.Text:
-	; How many should I make?
-	text_far _HowManyShouldIMakeText
-	text_end
-
 SelectApricornForKurt:
 	call LoadStandardMenuHeader
 	ld c, $1

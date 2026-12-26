@@ -32,15 +32,14 @@ ReanchorBGMap_NoOAMUpdate::
 	call _OpenAndCloseMenu_HDMATransferTileMapAndAttrMap
 	farcall LoadOW_BGPal7
 	farcall ApplyPals
-	; ApplyPals restores the raw map palettes. Keep rainy/overcast maps from
-	; briefly brightening whenever a textbox or window reanchors the map.
+	; ApplyPals restores untinted palettes, so tint them again.
 	farcall ApplyWeatherTint
 	ld a, $1
 	ldh [hCGBPalUpdate], a
 	xor a
 	ldh [hBGMapMode], a
 	ldh [hWY], a
-	farcall HDMATransfer_FillBGMap0WithBlack ; no need to farcall
+	call HDMATransfer_FillBGMap0WithBlack
 	ld a, HIGH(vBGMap0)
 	call .LoadBGMapAddrIntoHRAM
 	xor a ; LOW(vBGMap0)
@@ -72,10 +71,7 @@ LoadFonts_NoOAMUpdate::
 	ret
 
 .LoadGFX:
-	; Map-name and bank-0 sprite graphics share this VRAM region with the
-	; overworld font. Reload all eight textbox-frame tiles before exposing a
-	; menu/textbox; LoadStandardFont deliberately preserves the two extended
-	; edge tiles at $c3/$c4 and therefore cannot repair them by itself.
+	; Map signs and sprites share these tiles, so reload the text box frame.
 	call LoadFontsExtra
 	ld a, $90
 	ldh [hWY], a

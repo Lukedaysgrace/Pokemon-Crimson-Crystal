@@ -58,9 +58,7 @@ DisplayCaughtContestMonStats:
 	ld [wTempMonLevel], a
 	call PrintLevel
 
-	; Max HP used to sit here, back when ContestScore paid for a full-HP
-	; catch. It doesn't any more, so show the thing that actually scores:
-	; how well grown each mon is for its own species.
+	; Show the level score.
 	ld a, [wContestMon]
 	ld b, a
 	ld a, [wContestMonLevel]
@@ -88,8 +86,7 @@ DisplayCaughtContestMonStats:
 	call WaitBGMap
 	ld b, SCGB_DIPLOMA
 	call GetSGBLayout
-	call SetPalettes
-	ret
+	jp SetPalettes
 
 .SizeRating:
 ; in:  a  = 0-150, from GetContestMonLevelPercent

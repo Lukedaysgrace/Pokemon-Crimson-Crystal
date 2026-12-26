@@ -1,6 +1,4 @@
-; Crimson Crystal battle animations for the 2026-07 move expansion
-; (scripts bank 5). Helpers are bank-local copies (suffix _CC), same
-; convention as the polishedcrystal ports in animations2/3/4.
+; Animations of added moves. Helpers with _CC are copies for this bank.
 
 BattleAnim_TargetObj_1Row_CC:
 	anim_battlergfx_2row
@@ -46,8 +44,7 @@ BattleAnimSub_SpeedLines_CC:
 	anim_ret
 
 BattleAnim_Overheat_CC:
-; (mae-pokeorange) Fire builds in the user until it erupts in a ring of
-; flame over the target, leaving both sides scorched under the smoke.
+; (mae-pokeorange) fire erupts in a ring over the target
 	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_SMOKE_PUFF
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
 	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
@@ -125,8 +122,7 @@ BattleAnim_FakeOut_CC:
 	anim_ret
 
 BattleAnim_FlipTurn_CC:
-; The user rockets through the target on a jet of water, then flips
-; up and out of the battle in a U-turn arc.
+; the user charges through on a jet of water, then flips away
 	anim_3gfx ANIM_GFX_HIT_2, ANIM_GFX_AQUA_JET, ANIM_GFX_BUBBLE
 	anim_sound 6, 2, SFX_SURF
 	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
@@ -157,8 +153,7 @@ BattleAnim_FlipTurn_CC:
 	anim_wait 32
 	anim_clearobjs
 	anim_wait 1
-	; put the backpic back (BattleAnim_UTurn ends the same way); without this
-	; the ANIM_BG_HIDE_MON above is never undone and the sprite stays gone
+	; show the backpic again
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
 	anim_wait 1
 	anim_ret
@@ -205,8 +200,7 @@ BattleAnim_WoodHammer_CC:
 	anim_ret
 
 BattleAnim_DrillRun_CC:
-; The user whirls itself into a living drill, then bores in with
-; three grinding strikes before the point punches through.
+; the user spins like a drill for three strikes
 	anim_4gfx ANIM_GFX_HIT_2, ANIM_GFX_VORTEX, ANIM_GFX_HORN, ANIM_GFX_ROCKS
 	anim_sound 0, 0, SFX_RAZOR_WIND
 	anim_obj ANIM_OBJ_VORTEX, 44, 88, $0
@@ -232,8 +226,7 @@ BattleAnim_DrillRun_CC:
 	anim_ret
 
 BattleAnim_SacredSword_CC:
-; The blade is raised high and consecrated in light, then two holy
-; slashes cross through the target - stat tricks mean nothing to it.
+; the blade is raised, then two slashes cross the target
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GLOW_YELLOW
 	anim_4gfx ANIM_GFX_HIT_2, ANIM_GFX_WHIP, ANIM_GFX_SHINE, ANIM_GFX_CUT
 	anim_sound 0, 0, SFX_SWORDS_DANCE
@@ -265,11 +258,7 @@ BattleAnim_BrickBreak_CC:
 ; The chopping hand hangs poised above the foe (pokeorange), then comes
 ; down through the screen with a glass-shattering blow.
 	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_REFLECT, ANIM_GFX_ROCKS
-; (The `anim_obp0 $0` that used to be here maps the gray/yellow object
-; palettes to all-white on CGB, so the glass pane and the chopping hand -
-; both gray-palette objects - were drawn white on white and never showed
-; up for the whole wind-up. It now only kicks in for the blow itself, so
-; the hit star flashes white against the inverted screen like Iron Head.)
+; (anim_obp0 $0 turns gray objects white, so only use it for the hit)
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_SCREEN, 136, 48, $0
 	anim_wait 8
@@ -318,8 +307,7 @@ BattleAnim_HeatWave_CC:
 	anim_ret
 
 BattleAnim_Snarl_CC:
-; A guttural snarl rolls out in wave after wave of black sound,
-; rattling the target and sapping its will to fight.
+; waves of black sound
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DARK_PULSE
 	anim_2gfx ANIM_GFX_NOISE, ANIM_GFX_HIT
 	anim_bgp $1b
@@ -371,9 +359,7 @@ BattleAnim_Nuzzle_CC:
 	anim_obj ANIM_OBJ_PARALYZED, 104, 52, $42
 	anim_obj ANIM_OBJ_PARALYZED, 160, 52, $c2
 	anim_wait 24
-	; ANIM_OBJ_PARALYZED never deletes itself (BattleAnimFunction_28 just
-	; oscillates forever), and nothing clears OAM between anim_ret and the
-	; HUD restore - so drop the objects here or the sparks linger over the HUD.
+	; These objects never end on their own, so clear them.
 	anim_clearobjs
 	anim_wait 1
 	anim_ret
@@ -439,8 +425,7 @@ BattleAnim_RockTomb_CC:
 	anim_ret
 
 BattleAnim_LowSweep_CC:
-; A darting slide, a sweeping kick at the legs, and the target's
-; footing - and speed - go out from under it.
+; a slide and a low kick
 	anim_3gfx ANIM_GFX_SPEED, ANIM_GFX_HIT, ANIM_GFX_WIND_BG
 	anim_call BattleAnimSub_SpeedLines_CC
 	anim_wait 8
@@ -455,11 +440,7 @@ BattleAnim_LowSweep_CC:
 	; its legs go sluggish
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
 	anim_sound 0, 1, SFX_WHIRLWIND
-	; ANIM_OBJ_AGILITY keeps sliding right by its param every frame until the
-	; animation ends, so these used to start at x=116/140 with $10, run off
-	; the right edge within a few frames, wrap around and streak past the
-	; user on the left instead. Start them left of the target's feet and
-	; slow them down so they stay on it for the rest of the move.
+	; These keep moving right, so start left of the target's feet.
 	anim_obj ANIM_OBJ_AGILITY, 88, 52, $4
 	anim_obj ANIM_OBJ_AGILITY, 80, 60, $4
 	anim_wait 24
@@ -633,9 +614,7 @@ BattleAnim_PhantomForce_CC:
 	anim_wait 16
 	anim_ret
 .turn1
-; the user slowly fades from sight (Faint Attack-style fade) and STAYS
-; gone: the pic is hidden before the fade effect is released, so nothing
-; comes back until the turn-2 strike.
+; The user fades out and stays hidden until turn 2.
 	anim_1gfx ANIM_GFX_HIT
 	anim_sound 0, 0, SFX_CURSE
 	anim_call BattleAnim_TargetObj_1Row_CC
@@ -648,7 +627,6 @@ BattleAnim_PhantomForce_CC:
 	anim_wait 4
 	anim_ret
 
-; ==== 2026-07 move expansion, batch 2 ====
 
 BattleAnim_HeadlongRush_CC:
 ; Dust erupts under the user's feet as it barrels forward and buries
@@ -665,12 +643,11 @@ BattleAnim_HeadlongRush_CC:
 	anim_sound 0, 1, SFX_TACKLE
 	anim_wait 6
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
-	anim_clearobjs ; not before: the target's 1-row copy covers its top row until here
+	anim_clearobjs ; the target's copy covers its top row until here
 	anim_wait 2
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
 	anim_clearobjs
-	; the target's 1-row copy is gone now: load the impact graphics (all
-	; four sets plus the copy's two entries overflowed the 5-entry tile list)
+	; the target's copy is gone, so there is room for these
 	anim_4gfx ANIM_GFX_SAND, ANIM_GFX_HIT, ANIM_GFX_ROCKS, ANIM_GFX_EXPLOSION
 	anim_sound 0, 1, SFX_EGG_BOMB
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
@@ -691,8 +668,7 @@ BattleAnim_HeadlongRush_CC:
 	anim_ret
 
 BattleAnim_ShadowBone_CC:
-; A dead mon's spirit seeps out of the bone as it whirls in, and the
-; haunted club comes down with the weight of the grave.
+; a spirit whirls in with the bone, then the club hits
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SHADOW_BALL
 	anim_1gfx ANIM_GFX_ANGELS
 	anim_bgp $1b
@@ -723,8 +699,7 @@ BattleAnim_ShadowBone_CC:
 	anim_ret
 
 BattleAnim_BarbBarrage_CC:
-; Volley after volley of venomous barbs needle into the target, and
-; the poison already in its veins makes every one hurt worse.
+; volleys of poison barbs
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
 	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_POISON, ANIM_GFX_HIT
 .loop
@@ -781,14 +756,10 @@ BattleAnim_KowtowCleave_CC:
 	anim_ret
 
 BattleAnim_ShellSideArm_CC:
-; The shell glints as it sizes the target up, charges a wobbling orb
-; of filth, and fires whichever way will hurt more.
+; the shell charges an orb of sludge and fires it
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
 	anim_3gfx ANIM_GFX_REFLECT, ANIM_GFX_POISON, ANIM_GFX_HIT
-; (removed `anim_obp0 $0`: on CGB it maps the gray/yellow object palettes to
-; all-white, which threw away the purple recolor above and made the shell,
-; the mud shots, the acid and the ink all draw white on white - the whole
-; move was invisible apart from the screen flash.)
+; (don't use anim_obp0 $0 here, as it would turn the objects white)
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_WITHDRAW, 44, 88, $0
 	anim_wait 20
@@ -813,8 +784,7 @@ BattleAnim_ShellSideArm_CC:
 	anim_ret
 
 BattleAnim_GlaiveRush_CC:
-; The user hurls itself forward as a living blade - a blurring dash,
-; two crossing slashes, and no thought at all for what comes back.
+; a dash and two crossing slashes
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGON_PULSE
 	anim_4gfx ANIM_GFX_HIT_2, ANIM_GFX_U_TURN, ANIM_GFX_SPEED, ANIM_GFX_CUT
 	anim_sound 6, 2, SFX_THROW_BALL
@@ -876,9 +846,7 @@ BattleAnim_StrangeSteam_CC:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BRIGHT_PINK
 	anim_3gfx ANIM_GFX_HAZE, ANIM_GFX_SMOKE_PUFF, ANIM_GFX_SPEED
 	anim_sound 0, 0, SFX_SWEET_SCENT
-	; (the param is the mist's travel speed toward the target; with $0 the
-	; puffs just sat on the user and never reached the target - use Sweet
-	; Scent's $4)
+	; (param = speed toward the target)
 	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 88, $4
 	anim_wait 8
 	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 80, $4
@@ -897,8 +865,7 @@ BattleAnim_StrangeSteam_CC:
 	anim_ret
 
 BattleAnim_EerieSpell_CC:
-; An incantation hums through the air; a spiteful spirit answers it
-; and gnaws the very memory of the target's move away.
+; a ghost gnaws at the target
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
 	anim_3gfx ANIM_GFX_PSYCHIC, ANIM_GFX_NOISE, ANIM_GFX_ANGELS
 	anim_bgp $1b
@@ -953,9 +920,7 @@ BattleAnim_BanefulBunker_CC:
 	anim_ret
 
 BattleAnim_FickleBeam_CC:
-; A wavering draconic beam - sometimes every head fires at once.
-; Full Hyper Beam-style segment chain so the beam actually reaches
-; the target instead of stopping halfway.
+; a wavering beam that reaches the target
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_PULSE
 	anim_2gfx ANIM_GFX_BEAM, ANIM_GFX_HIT
 	anim_sound 0, 0, SFX_HYPER_BEAM
@@ -978,8 +943,7 @@ BattleAnim_FickleBeam_CC:
 	anim_ret
 
 BattleAnim_StoneAxe_CC:
-; The stone axe cleaves through, and the shards it sheds hang in the
-; air around the target, sharp side out.
+; an axe cleaves through, leaving shards around the target
 	anim_4gfx ANIM_GFX_HIT_2, ANIM_GFX_CUT, ANIM_GFX_ROCKS, ANIM_GFX_SHINE
 	anim_sound 0, 1, SFX_CUT
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
@@ -1003,8 +967,7 @@ BattleAnim_StoneAxe_CC:
 	anim_ret
 
 BattleAnim_BodyPress_CC:
-; The user braces its whole armored bulk, then simply falls on the
-; target - defense as offense, full weight behind it.
+; the user braces, then falls on the target
 	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_SMOKE_PUFF
 	anim_call BattleAnim_TargetObj_1Row_CC
 	anim_sound 0, 0, SFX_SHINE
@@ -1109,8 +1072,7 @@ BattleAnim_Superpower_CC:
 	anim_ret
 
 BattleAnim_RageFist_CC:
-; Every blow the user has ever taken pours into one spectral fist -
-; it swells, glows, and detonates against the target.
+; a spectral fist swells and explodes against the target
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SHADOW_BALL
 	anim_2gfx ANIM_GFX_MISC, ANIM_GFX_GLOW_SHADOW
 	anim_bgp $1b
@@ -1208,8 +1170,7 @@ BattleAnim_HammerArm_CC:
 	anim_ret
 
 BattleAnim_CircleThrow_CC:
-; A perfect judo grip - the foe is heaved skyward, spun in a wide
-; arc, and hurled bodily out of the fight.
+; the target is lifted, spun and thrown
 	anim_2gfx ANIM_GFX_GLOBE, ANIM_GFX_HIT
 	anim_call BattleAnim_TargetObj_1Row_CC
 	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
@@ -1234,8 +1195,7 @@ BattleAnim_CircleThrow_CC:
 	anim_ret
 
 BattleAnim_FreezeDry_CC:
-; Every drop of moisture is wicked out of the target, then flash-
-; frozen around it in a single crackling instant.
+; the target's moisture is drawn out, then freezes around it
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
 	anim_3gfx ANIM_GFX_MISC_2, ANIM_GFX_ICE, ANIM_GFX_SHINE
@@ -1266,8 +1226,8 @@ BattleAnim_FreezeDry_CC:
 	anim_ret
 
 BattleAnim_Bounce_CC:
-; (mae-pokeorange) Turn 1: the user springs high out of sight.
-; Turn 2: it drops out of the sky onto the target.
+; (mae-pokeorange) turn 1: the user jumps out of sight. turn 2: it drops onto
+; the target.
 	anim_if_param_equal $1, .turn1
 	anim_if_param_equal $2, .miss
 	anim_2gfx ANIM_GFX_HIT_2, ANIM_GFX_U_TURN
@@ -1293,8 +1253,7 @@ BattleAnim_Bounce_CC:
 	anim_ret
 
 BattleAnim_DragonTail_CC:
-; The user pivots into a full-bodied tail sweep that bats the foe
-; clean off the field in a howl of wind.
+; a tail sweep and a gust of wind
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGON_PULSE
 	anim_4gfx ANIM_GFX_TRIANGLE, ANIM_GFX_CUT, ANIM_GFX_HIT, ANIM_GFX_WIND
 	anim_sound 0, 0, SFX_MENU
@@ -1386,7 +1345,7 @@ BattleAnim_Yawn_PO:
 	anim_wait 64
 	anim_ret
 
-; Weather Ball retains its corrected travel distance and removed transition flash.
+; Weather Ball, with a longer distance and no flash in between.
 BattleAnim_WeatherBall_PO:
 	anim_2gfx ANIM_GFX_WEATHER_BALL, ANIM_GFX_HIT
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
@@ -1515,7 +1474,7 @@ BattleAnim_WeatherBallIceBurst_PO:
 	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 56, $90
 	anim_ret
 
-; Completed mae-pokeorange port; moved here because bank32 is full.
+; From mae-pokeorange. In this bank, as animations.asm is full.
 BattleAnim_LeafBlade:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GREEN
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
@@ -1540,7 +1499,7 @@ BattleAnim_LeafBlade:
 	anim_wait 32
 	anim_ret
 
-; Completed mae-pokeorange port; moved here because bank32 is full.
+; From mae-pokeorange. In this bank, as animations.asm is full.
 BattleAnim_ShadowPunch:
 	anim_1gfx ANIM_GFX_HIT
 	anim_battlergfx_2row
@@ -1557,11 +1516,9 @@ BattleAnim_ShadowPunch:
 	anim_wait 32
 	anim_jump BattleAnim_ShowMon_0_CC
 
-; KINESIS (moved here from animations.asm: that bank is full)
+; Kinesis. In this bank, as animations.asm is full.
 BattleAnim_Kinesis:
-; The spoon rises beside the user, glowing. Telekinetic energy then closes
-; in on the target, which ripples and pulses in its grip; as the spoon
-; bends, the force slams down and the target shudders.
+; the spoon rises and bends while psychic energy crushes the target
 	anim_1gfx ANIM_GFX_MISC
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_sound 0, 0, SFX_KINESIS

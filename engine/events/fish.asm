@@ -100,11 +100,10 @@ endr
 	jr .ok
 
 ScaleJohtoFishLevel:
-; The shared Johto rod groups list fixed levels (Old 10 / Good 20 / Super 40).
-; Scale them with progress: level = max(listed, listed / 2 + 4 * Johto badges).
-; This never lowers a level, so no evolved form drops below its evolution level.
-; Kanto has its own badge curve; Safari, Silver Cave and Ice stay fixed.
-; In: d = species, e = level. Out: e = scaled level (d preserved).
+; Scale the Johto groups' levels with progress: max(listed, listed / 2 + 4 *
+; badges).
+; Kanto has its own version. Safari, Silver Cave and Ice Path stay fixed.
+; In: d = species, e = level. Out: e = new level. Preserves d.
 	push de
 	ld hl, wJohtoBadges
 	ld b, 1
@@ -122,9 +121,8 @@ ScaleJohtoFishLevel:
 	ret
 
 ScaleKantoFishLevel:
-; Shared Kanto groups begin below Brock and follow the local gym tiers.
-; Erika, Janine and Sabrina share the same offset in any order.
-; In: d = species, e = listed level. Out: e = scaled level (d preserved).
+; Scale Kanto's shared groups with the local gyms.
+; In: d = species, e = level. Out: e = new level. Preserves d.
 	push de
 	ld hl, wKantoBadges
 	ld b, 1

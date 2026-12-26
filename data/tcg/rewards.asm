@@ -1,8 +1,6 @@
-; What beating each opponent is good for. Indexed by TCG_*_DECK. -1: nothing.
-; - up to three booster packs: two as in the original game's scripts, and one of the
-;   second game's
-; - a card, a TCG_NEW_CARD_*, if the player has never had it. These are the cards of
-;   the second game that are in none of its packs. The Challenge Cup has them as well.
+; Rewards for beating each opponent, by TCG_*_DECK. -1: nothing.
+; - up to three booster packs
+; - a TCG_NEW_CARD_* that is in no pack, if the player never had it
 CardBoosterRewards:
 	db -1, -1, -1, -1 ; SAMS_PRACTICE_DECK
 	db -1, -1, -1, -1 ; PRACTICE_PLAYER_DECK

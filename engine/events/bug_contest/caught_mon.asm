@@ -36,7 +36,7 @@ BugContest_SetCaughtContestMon:
 	farcall SetCaughtBall
 	; Remember what it cost, for ContestScore's clean catch bonus.
 	ld a, [wContestBallsThisMon]
-	inc a ; the current throw is counted after this capture routine returns
+	inc a ; this throw is counted after we return
 	ld [wContestMonBallsUsed], a
 	ret
 

@@ -224,8 +224,7 @@ LoadBallIconGFX:
 	ld de, .gfx
 	ld hl, vTiles0 tile $31
 	lb bc, BANK(LoadBallIconGFX), 4
-	call Get2bpp_2
-	ret
+	jp Get2bpp_2
 
 .gfx
 INCBIN "gfx/battle/balls.2bpp"
@@ -247,7 +246,7 @@ _ShowLinkBattleParticipants:
 	ld a, "<BOLD_V>"
 	ld [hli], a
 	ld [hl], "<BOLD_S>"
-	farcall LinkBattle_TrainerHuds ; no need to farcall
+	call LinkBattle_TrainerHuds
 	ld b, SCGB_DIPLOMA
 	call GetSGBLayout
 	call SetPalettes

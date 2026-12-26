@@ -1,17 +1,12 @@
-; Graphical Bill's PC (Polished Crystal-style storage interface), written for
-; Crimson Crystal's engine on top of engine/pc/storage.asm.
-;
-; Conventions (see docs/pc_storage_design.md):
-; - slot bc: b = 0 party / 1-NUM_BOXES box, c = 1-based slot. c = 0 = box title.
-; - The cursor position wBillsPC_CursorPos is $yx: y = 0 title row, 1-5 icon
-;   rows; x = 0-1 party columns (rows 3-5 only), 2-5 box columns.
-; - VRAM bank 1 holds every icon/sprite tile; the font and PC frame tiles are
-;   in bank 0. Any code that leaves rVBK = 1 must keep hBGMapMode = 0 so the
-;   VBlank tilemap copy never lands in the attribute map.
-; - HBlank palette writes come from BillsPC_LCDCode copied into WRAM0.
-;
-; Cross-bank calls: this file only reaches other banks with farcall; every
-; plain call targets home or this file.
+; Graphical Bill's PC, in the style of Polished Crystal. See
+; docs/pc_storage_design.md.
+; - Slots: b = 0 party / 1-NUM_BOXES, c = 1-based slot (0 = box title).
+; - wBillsPC_CursorPos is $yx: y = 0 title row, 1-5 icon rows; x = 0-1 party
+; columns (rows 3-5 only), 2-5 box columns.
+; - Icons and sprites are in VRAM bank 1, the font and frame in bank 0. Keep
+; hBGMapMode at 0 while rVBK is 1.
+; - BillsPC_LCDCode writes palettes during HBlank from WRAM0. Avoid anything
+; that disables interrupts for long.
 
 ; BillsPC_MenuStrings / BillsPC_MenuJumptable indexes
 	const_def
@@ -40,7 +35,7 @@ PCTILE_HELD_MASK   EQU $0c ; 4 tiles
 PCTILE_QUICK_MINI  EQU $14 ; 4 tiles
 PCTILE_QUICK_MASK  EQU $18 ; 4 tiles
 PCTILE_ITEM_ICONS  EQU $1c ; NUM_HELD_ITEM_TYPES tiles
-PCTILE_HOVER_ITEM  EQU $20 ; 1 tile: icon of the item held by the hovered mon
+PCTILE_HOVER_ITEM  EQU $20 ; 1 tile: the hovered mon's item
 PCTILE_OBJ_GFX     EQU $24 ; modes (11) + bags (16)
 ; VRAM bank 1 BG tiles (vTiles4 = $80.., vTiles5 = $00..)
 PCTILE_PARTY_MINIS EQU $80 ; 6 x 4 tiles
@@ -57,8 +52,8 @@ PCTILE_POKERUS_CURED EQU $41
 ; BG palettes
 PAL_PC_BG      EQU 0 ; background, female, male, text
 PAL_PC_FRAME   EQU 1 ; background, border, window, white
-PAL_PC_POKEPIC EQU 2 ; frontpic (colors 1-2) - also party row icon 1 via HBlank
-PAL_PC_SYMBOLS EQU 3 ; shiny/pokerus symbols - also party row icon 2 via HBlank
+PAL_PC_POKEPIC EQU 2 ; frontpic (colors 1-2), then party row icon 1 in HBlank
+PAL_PC_SYMBOLS EQU 3 ; shiny/pokerus symbols, then party row icon 2 in HBlank
 PAL_PC_BOXMON  EQU 4 ; box icon columns use 4-7
 
 PC_LYC_FIRST_ROW EQU 71 ; scanline of the first icon row palette switch
@@ -83,8 +78,7 @@ _BillsPC::
 	push af
 	ld a, 1
 	ldh [hInMenu], a
-	; ApplyTilemap must not use CopyTilemapAtOnce (it disables interrupts for
-	; over a frame, starving the HBlank palette code); the PC pushes
+	; CopyTilemapAtOnce would block the HBlank palette code, so the PC pushes
 	; attributes itself.
 	ld a, [wSpriteUpdatesEnabled]
 	push af
@@ -123,8 +117,8 @@ _BillsPC::
 	text_end
 
 BillsPC_DisableHBlank:
-; Stops the HBlank palette code and puts the STAT interrupt back to the
-; game's default (HBlank, for hLCDCPointer users). Safe to call repeatedly.
+; Stop the HBlank palette code and restore the default interrupt. Can be
+; called repeatedly.
 	xor a
 	ldh [hLCDCPointer], a
 	ld a, 1 << 3 ; HBlank interrupt (home/init.asm)
@@ -132,9 +126,7 @@ BillsPC_DisableHBlank:
 	ret
 
 BillsPC_EnableHBlank:
-; (Re)installs the HBlank palette code: recopies it to WRAM0, resets the
-; phase and scanline so a restore after another screen never resumes a stale
-; phase, then points the LCD interrupt at it.
+; (Re)install the HBlank palette code from its first phase.
 	call BillsPC_DisableHBlank
 	ld hl, BillsPC_LCDCode
 	ld de, wLCDBillsPC
@@ -155,8 +147,7 @@ BillsPC_EnableHBlank:
 	ldh [hLCDInterruptFunctionTargetLo], a
 	ld a, HIGH(wLCDBillsPC)
 	ldh [hLCDInterruptFunctionTargetHi], a
-	; LYC interrupt only (the code waits for HBlank itself); set LYC last so
-	; a match can't fire before the handler is in place.
+	; LYC interrupt only. Set LYC last, once the handler is ready.
 	ld a, 1 << 6
 	ldh [rSTAT], a
 	ld a, LCD_CUSTOM_HANDLER
@@ -262,11 +253,8 @@ BillsPC_LoadUI:
 	ret
 
 BillsPC_BlankTiles:
-; Blanks a * 4 tiles at hl (VRAM bank 1 selected by the caller) in a single
-; VBlank: zeros in wDecompressScratch pushed with one DMA. This must not be
-; split over frames - the held/quick sprite is mini + white mask, and
-; blanking the mini a frame before the mask leaves the mask covering the
-; icon that just landed underneath: a one-frame blink on every drop.
+; Blank a * 4 tiles at hl in a single VBlank, so the held sprite and its mask
+; disappear together. The caller sets rVBK.
 	add a
 	add a
 	ld c, a ; tiles
@@ -291,19 +279,15 @@ endr
 	jp BillsPC_DMAFromScratch
 
 BillsPC_SafeGet2bpp:
-; Get2bpp for small ROM copies. With the LCD on, Crimson's Get2bpp queues the
-; tiles for the VBlank handler (8 per frame), which never overlaps the HBlank
-; palette window, so nothing else is needed here. Bulk copies use
-; BillsPC_DMACopy instead.
+; For small copies from ROM. Bulk copies use BillsPC_DMACopy.
 	jp Get2bpp
 
 PC_DMA_CHUNK EQU 49 ; tiles per VBlank general-purpose DMA (~400us; a frontpic)
 
 BillsPC_DMACopy:
-; Copies c tiles from de to VRAM hl with general-purpose DMA run by the
-; VBlank handler (hDMATransfer), in chunks of PC_DMA_CHUNK tiles per frame.
-; de must be 16-byte aligned and reachable at VBlank time: the caller keeps
-; its ROM bank / SRAM / rSVBK / rVBK selected until this returns.
+; Copy c tiles from de (16-byte aligned) to VRAM hl in VBlank, PC_DMA_CHUNK
+; per frame.
+; Keep the source's bank selected until this returns.
 	ld a, c
 	dec a
 	jr nz, .more_than_one
@@ -500,12 +484,11 @@ BillsPC_DrawStaticLayout:
 	hlcoord 8, 7
 	lb bc, 5, 4
 	lb de, PCTILE_BOX_MINIS, PAL_PC_BOXMON | VRAM_BANK_1
-	call .WriteIconTilemap
-	ret
+	jp .WriteIconTilemap
 
 .Box:
-; Draws a box with tiles and attributes. hl = top-left, b = inner height,
-; c = inner width, de = 9 tile bytes (top/middle/bottom rows, 3 each).
+; Draw a box. hl = top left, b = inner height, c = inner width, de = 9 tiles
+; (3 rows of 3).
 	push bc
 	push hl
 	call BillsPC_CreateBoxBorders
@@ -530,8 +513,8 @@ BillsPC_DrawStaticLayout:
 	db 1 | Y_FLIP, 1 | Y_FLIP, 1 | X_FLIP | Y_FLIP ; bottom
 
 .SpecialRow:
-; A separator row: tile b at the left edge, b+1 across c tiles, b again at
-; the right edge; all with attribute 1.
+; Draw a separator: tile b on both edges, b + 1 across c tiles between, all
+; with attribute 1.
 	ld a, b
 	ld [hli], a
 	inc a
@@ -549,8 +532,8 @@ BillsPC_DrawStaticLayout:
 	jp ByteFill
 
 .WriteIconTilemap:
-; Writes 2x2 icon tiles + attributes for b rows of c icons starting at
-; hlcoord, first tile d, attribute e. Icons are 3 tiles apart.
+; Write b rows of c 2x2 icons at hlcoord, 3 tiles apart. d = first tile, e =
+; attribute.
 	ld a, d
 .tile_row
 	push bc
@@ -664,7 +647,7 @@ BillsPC_SetCursorMode:
 	call _BillsPC_SetCursorMode
 BillsPC_SetPals:
 	call BillsPC_ApplyPals
-	jp BillsPC_CommitPals
+	; fallthrough
 
 BillsPC_CommitPals:
 ; wBGPals1/wOBPals1 -> wBGPals2/wOBPals2, then let VBlank push them.
@@ -674,8 +657,7 @@ BillsPC_CommitPals:
 	ret
 
 _BillsPC_SetCursorMode:
-; Switches cursor mode and updates the cursor object palette colors in
-; wOBPals1 (not committed here). Also updates the mode icon via its animseq.
+; Set the cursor mode, mode icon and cursor colors (not applied here).
 	ld [wBillsPC_CursorMode], a
 	ldh a, [rSVBK]
 	push af
@@ -708,10 +690,9 @@ _BillsPC_SetCursorMode:
 INCLUDE "gfx/pc/cursor.pal"
 
 BillsPC_LoadPalettes::
-; Loads the theme (BG 0/1), symbol (BG 3), and object palettes into
-; wBGPals1/wOBPals1 and commits them. Also called through the SCGB_BILLS_PC
-; layout entry. Preserves the HBlank staging list unless
-; wBillsPC_ApplyThemePals is set, in which case the icon pals are re-staged.
+; Load and apply the theme, symbol and object palettes. Also called by the
+; SCGB_BILLS_PC layout.
+; Keeps the HBlank list unless wBillsPC_ApplyThemePals is set.
 	call GetBoxTheme_far
 BillsPC_PreviewTheme:
 ; a = theme. Same as above but with an explicit theme (theme picker preview).
@@ -727,8 +708,8 @@ BillsPC_PreviewTheme:
 	ld bc, 2 * 2
 	call CopyBytes
 	pop hl
-	; then the four theme colors land in BG 0 color 3 (text) and
-	; BG 1 colors 0-2 (background, border, window)
+	; then the theme colors: BG 0 color 3 (text) and BG 1 colors 0-2 (background,
+	; border, window)
 	ld bc, 4 * 2
 	call CopyBytes
 	; BG 1 color 3: white
@@ -810,9 +791,8 @@ INCLUDE "gfx/pc/pack.pal" ; PAL_PC_PACK
 	RGB 31, 31, 31, 31, 31, 31, 00, 00, 00, 00, 00, 00 ; 7
 
 BillsPC_ApplyPals:
-; Writes the first-row HBlank colors into wBGPals1 palettes 2-7 (colors 1-2)
-; so the frame's top rows already show the right colors before the HBlank
-; code takes over, and fixes BG 3 color 0 to the theme background.
+; Set up the first row's colors, which are shown before the HBlank code takes
+; over.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBGPals1)
@@ -840,8 +820,7 @@ BillsPC_ApplyPals:
 	ld [hli], a
 	dec c
 	jr nz, .loop
-	; BG 3 color 0 is shared with the main background (the HBlank code
-	; restores it after the last icon row from wBillsPC_BGColor0)
+	; BG 3 color 0 is shared with the background.
 	ld hl, wBGPals1
 	ld de, wBGPals1 palette 3
 	ld a, [hli]
@@ -905,8 +884,7 @@ SetPartyIcons:
 	ld de, wDecompressScratch
 	ld c, PARTY_LENGTH * 4
 	call BillsPC_DMAFromScratchAt
-	; party rows are staged by the HBlank code during the frame: publish
-	; their palettes now, right after the tiles arrived
+	; the party rows can now use their new palettes
 	lb bc, 0, 1
 	ld e, PARTY_LENGTH
 	jp BillsPC_CommitIconPals
@@ -915,10 +893,9 @@ SetBoxIconsAndName:
 	call BillsPC_PrintBoxName
 	; fallthrough
 SetBoxIcons:
-; Loads the current box's minis and species list. rVBK = 1.
-; Tiles and palettes change together, so no icon is ever shown with another
-; mon's colours. The HBlank code stages box rows 1-2 (slots 1-8) during the
-; previous frame (LY 120 and 136) and rows 3-5 during the frame itself.
+; Load the current box's icons and species. rVBK = 1.
+; Tiles and palettes change together, so staging is timed around the HBlank
+; code.
 	ld a, [wCurBox]
 	inc a
 	ld b, a
@@ -950,8 +927,8 @@ SetBoxIcons:
 	; fallthrough
 
 BillsPC_CommitIconPals:
-; Copies the staged palettes (wBillsPC_StagedPals) of e slots starting at
-; slot c of box b (0 = party) into the HBlank list.
+; Copy the staged palettes of e slots, from slot c of box b (0 = party), to
+; the HBlank list.
 .loop
 	push bc
 	push de
@@ -993,11 +970,9 @@ BillsPC_StagedPalAddr:
 	ret
 
 PCIconLoop:
-; b = box (0 = party), hl = species list. Fills the list (2 bytes per slot:
-; species/form palette index, bit 14 shiny, bit 15 egg; 0 = empty), stages every mini's
-; tiles in slot order in wDecompressScratch (blank for empty slots) and
-; writes the palettes into the HBlank list. The mon held by the cursor is
-; drawn blank. The caller copies the staged tiles to VRAM afterwards.
+; b = box (0 = party), hl = species list. Stages every mini and its palette.
+; The held mon is drawn blank.
+; Species list entry: palette index, bit 14 shiny, bit 15 egg; 0 = empty.
 	ld c, 1
 .loop
 	push hl
@@ -1070,8 +1045,8 @@ PCIconLoop:
 	ret
 
 BillsPC_StageMini:
-; Copies the 4 mini tiles of encoded species de (0 = blank) to hl in
-; wDecompressScratch. Switches rSVBK for the copy only. Clobbers all.
+; Copy encoded species de's mini (0 = blank) to hl in wDecompressScratch.
+; Clobbers all.
 	ld a, d
 	or e
 	jr z, .blank
@@ -1109,8 +1084,7 @@ BillsPC_StageMini:
 	ret
 
 BillsPC_StageMask:
-; Builds a silhouette (every set pixel -> color 3) of the 4 staged tiles at
-; hl into de, both in wDecompressScratch.
+; Build a silhouette of the 4 tiles at hl into de, both in wDecompressScratch.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wDecompressScratch)
@@ -1131,9 +1105,8 @@ BillsPC_StageMask:
 	ret
 
 BillsPC_LoadIconForSlot:
-; Loads the mini tiles and the palette for slot bc showing encoded species de
-; (0 = blank), timed so the new tiles never show with the old colours (see
-; SetBoxIcons). rVBK = 1. Clobbers everything.
+; Load encoded species de's mini (0 = blank) and palette for slot bc at the
+; same time. rVBK = 1. Clobbers all.
 	push bc
 	push de
 	ld hl, wDecompressScratch
@@ -1182,8 +1155,8 @@ BillsPC_LoadIconForSlot:
 	jp BillsPC_DMAFromScratch
 
 BillsPC_LoadHeldIcon:
-; Loads encoded species de (0 = blank) plus its silhouette into the held
-; (a = 0) or quick-move (a = 1) sprite tiles. rVBK = 1.
+; Load encoded species de (0 = blank) and its silhouette as the held (a = 0)
+; or quick move (a = 1) sprite. rVBK = 1.
 	push af
 	ld hl, wDecompressScratch
 	call BillsPC_StageMini
@@ -1213,9 +1186,8 @@ BillsPC_GetMonTileAddr:
 	jp AddNTimes
 
 BillsPC_GetMonPalAddr:
-; hl = staged HBlank palette (4 bytes) for slot bc. The list is laid out per
-; icon row (24 bytes: 2 party + 4 box palettes): row 0 = pokepic/symbols +
-; box row 1, rows 1-4 = party rows (from row 2) + box rows.
+; hl = staged palette (4 bytes) for slot bc. Each icon row has 24 bytes (2
+; party, 4 box). Row 0 is the frontpic, symbols and box row 1.
 	ld a, c
 	dec a
 	ld d, 4
@@ -1267,8 +1239,7 @@ BillsPC_GetMenuIconPointer:
 	ld b, a
 	inc hl
 	ld a, BANK(MenuIconPointers)
-	call GetFarHalfword
-	ret
+	jp GetFarHalfword
 
 BillsPC_GetFormPaletteIndex:
 ; hl = species index, a = shiny/gender flags. Preserve the flags in a.
@@ -1293,13 +1264,13 @@ BillsPC_WriteIconPalette:
 BillsPC_WriteSpeciesPalette:
 	and a
 BillsPC_WritePalette:
-; Copy the middle colors of encoded species de's palette to hl.
-; Carry selects the icon palette. The frontpic uses the battle palette.
+; Copy the middle colors of encoded species de's palette to hl. Carry: icon
+; palette, else the frontpic's.
 	push hl
 	push af
 	bit 7, d
 	jr z, .not_egg
-	ld hl, EGG ; negative index: the palette table has an egg entry before it
+	ld hl, EGG ; the egg comes before the first entry
 	jr .got_index
 .not_egg
 	ld a, d
@@ -1331,8 +1302,7 @@ BillsPC_WritePalette:
 	jp FarCopyBytes
 
 BillsPC_LoadGenderTiles:
-; Builds a dark (color 2, male blue) "♂" and a light (color 1, female red)
-; "♀" from the 1bpp font and loads them at PCTILE_MALE/PCTILE_FEMALE (bank 0).
+; Load a dark (color 2) "♂" and a light (color 1) "♀" from the font.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wDecompressScratch)
@@ -1397,10 +1367,8 @@ BillsPC_HideCursor:
 	jp ByteFill
 
 BillsPC_GetCursorFrameset:
-; Returns a = the cursor's frameset and c = its sprite count: cursor + held
-; item with the bag shown, cursor + held mini + shadow while carrying a mon,
-; the bare cursor otherwise (fewer sprites on a line = more HBlank time for
-; the palette code, see BillsPC_LCDCode).
+; Return a = cursor frameset, c = sprite count. Use as few sprites as possible
+; to leave time for the HBlank code.
 	call BillsPC_CheckBagDisplay
 	ld c, 5
 	ld a, SPRITE_ANIM_FRAMESET_PC_CURSOR_ITEM
@@ -1425,8 +1393,7 @@ BillsPC_GetCursorSpriteBytes:
 	ret
 
 BillsPC_UpdateCursorLocation:
-; Runs the sprite animations (cursor bop, mode icon, pack, quick move) while
-; keeping the raw item icon sprites 30-31, which the anim engine would wipe.
+; Run the sprite animations, but keep the item icon in sprites 30-31.
 	push hl
 	push de
 	push bc
@@ -1448,8 +1415,7 @@ BillsPC_UpdateCursorLocation:
 	ret
 
 BillsPC_GetCursorHeldSlot:
-; Returns the held box+slot in bc. Returns z if nothing is held. Bit 7 of b
-; is set when the held thing is an item rather than a mon.
+; bc = held box and slot, or z if nothing is held. Bit 7 of b: it is an item.
 	ld a, [wBillsPC_CursorHeldBox]
 	ld b, a
 	ld a, [wBillsPC_CursorHeldSlot]
@@ -1458,9 +1424,8 @@ BillsPC_GetCursorHeldSlot:
 	ret
 
 BillsPC_GetCursorSlot:
-; Converts the cursor position to slot bc. Returns carry if hovering the box
-; name. b = 0 party / 1-NUM_BOXES box, c = 1-20 slot, 0 = box name.
-; If b is 0 and c is -1, the cursor is on the bag.
+; Convert the cursor position to slot bc. Carry if on the box name.
+; b = 0 and c = -1 means the Bag.
 	ld c, 0
 	ld a, [wCurBox]
 	inc a
@@ -1536,8 +1501,7 @@ MoveCurMonToBox:
 	pop bc
 	; fallthrough
 CheckPartyShift:
-; Shifts party icons up so there are no blank party entries. Purely visual:
-; the storage code already compacted the party.
+; Remove gaps between the party icons. The party itself has none.
 	xor a
 	ld e, a
 	ld d, a
@@ -1579,9 +1543,9 @@ CheckPartyShift:
 	ret
 
 GetCursorMon:
-; Prints data about the Pokémon under the cursor if nothing is held
-; (_GetCursorMon forces it). Returns z if the cursor is on an empty slot.
-	; Only handle box arrows if we're holding a mon
+; Print the hovered mon's data if nothing is held (_GetCursorMon always does).
+; z if the slot is empty.
+; Only handle box arrows if we're holding a mon
 	call BillsPC_GetCursorHeldSlot
 	bit 7, b
 	jr nz, _GetCursorMon
@@ -1629,8 +1593,7 @@ _GetCursorMon:
 	ld [wVirtualOAMSprite30], a
 	; fallthrough
 .clear_and_push
-	; Compose the cleared area with VBlank's tilemap pushes held, then show
-	; it in one frame (left to VBlank, it was erased a third at a time).
+	; Draw the cleared area first, then show it in one frame.
 	ldh a, [hBGMapMode]
 	push af
 	xor a
@@ -1707,8 +1670,7 @@ _GetCursorMon:
 	call CopyBytes
 .got_item_name
 
-	; Copy the frontpic to the VRAM bank the attribute map isn't using, so the
-	; switch happens atomically with the attribute update.
+	; Use the VRAM bank that isn't shown, then switch with the attributes.
 	xor a
 	ldh [hBGMapMode], a
 	ld a, [wAttrMap]
@@ -1750,8 +1712,7 @@ _GetCursorMon:
 	call BillsPC_SafeGet2bpp
 	xor a
 	ldh [rVBK], a
-	; hBGMapMode stays 0 while the new tilemap is composed: everything below
-	; (picture, text, palette, attributes) reaches the screen in one frame.
+	; Keep hBGMapMode at 0 until everything below is drawn.
 
 	pop af ; item (flags)
 	pop af ; old frontpic bank flag
@@ -1831,8 +1792,7 @@ _GetCursorMon:
 	call BillsPC_PlaceItemName
 
 .push
-	; Frontpic colors into the HBlank list (row 0, palette 2). Staged only
-	; now, right before the push, so the old picture never shows them.
+	; Set the frontpic's colors right before it is shown.
 	ld a, [wTempMonIsEgg]
 	and a
 	ld hl, EGG
@@ -1925,9 +1885,7 @@ BillsPC_PlaceFrontpic:
 	ret
 
 BillsPC_CopyTilemapAtOnce:
-; Pushes wTileMap and wAttrMap to VRAM in a single VBlank with two
-; general-purpose DMAs (attributes, then tiles), so the HBlank palette code
-; keeps running: CopyTilemapAtOnce disables interrupts for over a frame.
+; Push both maps in a single VBlank, without disabling interrupts.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wScratchTileMap)
@@ -1984,8 +1942,7 @@ BillsPC_CopyTilemapAtOnce:
 	jr nz, .row
 	ret
 
-; Textboxes and menus over the PC screen: the engine only pushes tiles
-; (hBGMapMode 1), so every attribute change is pushed here explicitly.
+; Menus over the PC also need their attributes pushed.
 
 BillsPC_MenuTextbox:
 ; hl = text. MenuTextbox with the textbox attributes pushed before printing.
@@ -2430,9 +2387,8 @@ BillsPC_Stats:
 	jp BillsPC_ReturnFromTransition
 
 StatsScreenDPad::
-; Called by the stats screen (wMonType = TEMPMON) on every joypad poll.
-; Up/down step through the party or box (wTempMonBox/Slot); the stats screen
-; reloads from wBufferMon when wMenuJoypad has a D-pad bit set.
+; Called by the stats screen on every joypad poll. Up and down go through the
+; party or box.
 	ldh a, [hJoyPressed]
 	ld [wMenuJoypad], a
 	and D_UP | D_DOWN
@@ -2507,8 +2463,7 @@ BillsPC_CursorPick1:
 	jr .pick_loop
 
 BillsPC_CursorPick2:
-; Second half: the cursor lifts back up. Ends at the regular bop; write
-; PCANIM_STATIC to [hl] afterwards to freeze it.
+; Second half: the cursor lifts again. Set [hl] to PCANIM_STATIC to freeze it.
 	ld hl, wBillsPC_CursorAnimFlag
 	jr .start_loop
 .pick_loop2
@@ -2522,9 +2477,9 @@ BillsPC_CursorPick2:
 	ret ; [hl] is now PCANIM_ANIMATE
 
 BillsPC_MoveIconData:
-; Copies icon data (palette, species entry, tiles) from slot bc to slot de,
-; then blanks slot bc. Box -1 is a sentinel for the held (slot 0) or quick
-; (slot 1) sprite tiles. de = -1/-1 only blanks bc.
+; Copy icon data (palette, species, tiles) from slot bc to de, then blank bc.
+; Box -1 is the held (slot 0) or quick move (slot 1) sprite. de = -1/-1 only
+; blanks bc.
 	xor a
 	ldh [hBGMapMode], a
 
@@ -2695,8 +2650,8 @@ BillsPC_MoveIconData:
 	ret
 
 .GetAddr:
-; hl = address of data type a (0 = palette, 1 = species entry, 2 = tiles)
-; for box b slot c. Preserves a, bc and de.
+; hl = data a (0 = palette, 1 = species, 2 = tiles) for box b slot c.
+; Preserves a, bc and de.
 	push de
 	push bc
 	push af
@@ -2882,8 +2837,7 @@ BillsPC_PrepareQuickAnim:
 	ret
 
 BillsPC_GetXYFromStorageBox:
-; Returns the icon position of box b slot c in de (d = x, e = y), including
-; the +8 sprite offset. Box -1 means held by the cursor.
+; d, e = sprite position (x, y) of box b slot c. Box -1 is the cursor.
 	inc b
 	jr nz, .not_cursor
 
@@ -3076,8 +3030,7 @@ BillsPC_PrepareTransition:
 	jp ClearSprites
 
 BillsPC_GetStorageSpace:
-; Forces a game save until at least a free database records are left.
-; Returns nz if the player refused (insufficient space).
+; Save until at least a database records are free. nz if the player refused.
 	ld b, a
 .loop
 	ld a, b
@@ -3108,8 +3061,7 @@ BillsPC_GetStorageSpace:
 	ret
 
 BillsPC_ForceSave:
-; Saves the game (with the usual "Saving…" / "saved the game" text and SFX).
-; Carry if the player refused to overwrite a different save file.
+; Save the game. Carry if the player refused to overwrite another save file.
 	farcall ForceGameSave
 	ret
 
@@ -3132,8 +3084,7 @@ BillsPC_GiveItem:
 	pop af
 	ret z
 
-	; Give the picked item (it's in wCurItem); bag quantity is adjusted by
-	; BillsPC_SwapStorage's bag path, so emulate a bag -> mon move.
+	; Give wCurItem from the Bag.
 	ld a, [wCurItem]
 	ld [wBillsPC_CursorItem], a
 	ld a, $80
@@ -3149,8 +3100,7 @@ BillsPC_GiveItem:
 	jp GetCursorMon
 
 BillsPC_PickItemFromPack:
-; Opens the pack in "pick an item" mode (same rules as the party menu's
-; GIVE). Returns nz with the item in wCurItem, z if cancelled.
+; Pick an item from the pack. nz if picked (wCurItem), z if cancelled.
 	farcall DepositSellInitPackBuffers
 .loop
 	farcall DepositSellPack
@@ -3672,8 +3622,8 @@ BillsPC_EggsCantHoldItemsText:
 ; ---------------------------------------------------------------------------
 
 BillsPC_CanReleaseMon:
-; Checks whether box b slot c can be released. Loads wTempMon. Returns
-; RELEASE_* in a (z if RELEASE_OK). Like Polished, moves are not checked.
+; Check whether box b slot c can be released. Loads wTempMon. Returns
+; RELEASE_* in a (z if RELEASE_OK).
 	farcall GetStorageBoxMon
 	ld a, RELEASE_EMPTY
 	jr z, .done
@@ -3826,8 +3776,7 @@ BillsPC_Release:
 	dec a ; RELEASE_EGG
 	jr z, .print
 
-	; A party mon's Mail (and its message) would vanish with it. Stored mons
-	; never hold Mail, so this is the same rule as depositing.
+	; Mons holding Mail can't be released.
 	ld a, [wTempMonItem]
 	farcall_a StorageItemIsMail
 	ld hl, BillsPC_SwapStorage.IsHoldingMail
@@ -4081,8 +4030,7 @@ BillsPC_GetCursorFromTo:
 	jp BillsPC_GetCursorSlot
 
 BillsPC_SwapStorage:
-; Swaps slots bc and de (mons, or the held item). Returns z on success with
-; the effective slot in a.
+; Swap slots bc and de. Returns z and a = slot on success.
 	call BillsPC_UpdateCursorLocation
 	push de
 	push bc
@@ -4113,10 +4061,7 @@ BillsPC_SwapStorage:
 	farcall GetStorageBoxMon
 	jp z, .abort
 
-	; Every boxed mon whose item changes is rewritten to a fresh database
-	; record, so count the boxed ends of the move: the destination b and the
-	; source d (the bag shares the party's box id). A boxed source still
-	; needs its record even when the item goes to the party.
+	; Each boxed mon whose item changes needs a new record, so count them.
 	ld l, 0
 	ld a, b
 	and a
@@ -4268,7 +4213,7 @@ BillsPC_SwapStorage:
 	ld hl, wTempMonItem
 	ld [hl], e
 	call BillsPC_UpdateStorage
-	pop de ; d = source mon's item, e = destination mon's item
+	pop de ; d = source mon's item, e = destination mon's
 	pop bc ; bc = destination slot
 	push de
 	farcall GetStorageBoxMon
@@ -4386,9 +4331,7 @@ BillsPC_MustSaveToContinue:
 	done
 
 BillsPC_SwapPartyMonMail:
-; Swaps the Mail data of party slots c and e (1-based): the destination and
-; source of an item move within the party. (d is the source's box id, 0 here;
-; indexing with it reached past sPartyMail into the player/rival names.)
+; Swap the Mail of party slots c and e (1-based).
 	push hl
 	push de
 	push bc
@@ -4552,9 +4495,8 @@ BillsPC_RestoreUI:
 	xor a
 	ldh [hBGMapMode], a
 
-	; Recreate the complete PC layout. Other screens overwrite cells that the
-	; PC normally leaves blank, including the unused edges around the frontpic;
-	; restoring only icons and text leaves those cells visible as debris.
+	; Redraw everything, as other screens overwrite cells that the PC leaves
+	; blank.
 	call BillsPC_LoadUI
 	call BillsPC_DrawStaticLayout
 
@@ -4582,9 +4524,7 @@ BillsPC_RestoreUI:
 	xor a
 	ldh [rVBK], a
 .no_item
-	; The screen we are returning from may have left OAM updates suppressed.
-	; Re-enable them before the final transfer so both the rebuilt PC sprites
-	; and the cleared unused entries reach hardware (and keep updating).
+	; The last screen may have blocked OAM updates.
 	xor a
 	ldh [hOAMUpdate], a
 	call BillsPC_CopyTilemapAtOnce
@@ -4794,20 +4734,11 @@ BillsPC_AnimSeq_Pack::
 ; HBlank palette code (copied to WRAM0; runs from the STAT interrupt)
 ; ---------------------------------------------------------------------------
 
-; The STAT interrupt is set to LYC only (rSTAT = $40) while the PC is open,
-; so it fires at the *start* of scanline rLYC (rows at lines 71, 87, 103, 119,
-; 135). Each phase then waits for that line's HBlank and writes its palettes
-; right at the top of the window (HBlank + the next line's OAM scan), so a
-; sprite-heavy line can't push the writes into mode 3, where the CGB ignores
-; palette writes. (Taking the HBlank interrupt instead - as vanilla and
-; Polished do - starts the writes 40-50 cycles into the window; with the
-; cursor, held mini and mode icon on one line that overran, and rows or the
-; symbol cells showed the wrong colours for a frame: the "blink".)
-; Phase 1 writes box columns 2-4 for the next icon row; phase 2 (LYC + 1)
-; writes BG palette 3 colour 0, the party columns and box column 1, sets the
-; next LYC and stages that row's palettes + colour 0. A phase that finds
-; rLY != rLYC (interrupts were disabled for over a scanline) leaves everything
-; alone for the next frame. Both phases end "pop hl / pop af / reti".
+; Writes the palettes of each icon row in HBlank, using the LYC interrupt
+; (lines 71, 87, 103, 119 and 135) to have as much time as possible.
+; Phase 1: box columns 2-4. Phase 2: BG 3 color 0, the party and box column 1,
+; then stage the next row.
+; If interrupts were delayed past the line, it skips to the next frame.
 
 ; Phase labels are ROM addresses; the WRAM copy lives at
 ; wLCDBillsPC + (label - BillsPC_LCDCode).
@@ -4875,9 +4806,8 @@ endr
 	push de
 	ld c, LOW(rBGPD)
 	ld hl, wBillsPC_CurColor0
-	; BG palette 3 colour 0 first: white inside the boxes (party column 2),
-	; the theme background below the last row so the shiny/Pokérus symbols
-	; at the top of the next frame sit on the background.
+	; BG 3 color 0: white inside the boxes, or the theme background below the last
+	; row for the symbols at the top.
 	ld a, %10000000 | (3 palettes) ; autoinc, palette 3 color 0
 	ldh [rBGPI], a
 .wait2
@@ -4941,8 +4871,7 @@ endr
 	ldh a, [rLYC]
 
 .stage
-	; Stage the palettes for the next row (LYC 135 stages row 0, which
-	; restores the top of the screen for the next frame).
+	; Stage the next row's palettes. Line 135 stages row 0 for the next frame.
 	sub 55
 	cp $50
 	jr c, .got_result

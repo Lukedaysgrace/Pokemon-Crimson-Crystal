@@ -156,7 +156,7 @@ BankOfMom:
 	jr z, .CancelDeposit
 	ld de, wMoney
 	ld bc, wStringBuffer2
-	farcall CompareMoney
+	call CompareMoney
 	jr c, .DontHaveThatMuchToDeposit
 	ld hl, wStringBuffer2
 	ld de, wStringBuffer2 + 3
@@ -164,11 +164,11 @@ BankOfMom:
 	call CopyBytes
 	ld bc, wMomsMoney
 	ld de, wStringBuffer2
-	farcall GiveMoney
+	call GiveMoney
 	jr c, .CantDepositThatMuch
 	ld bc, wStringBuffer2 + 3
 	ld de, wMoney
-	farcall TakeMoney
+	call TakeMoney
 	ld hl, wStringBuffer2
 	ld de, wMomsMoney
 	ld bc, 3
@@ -228,15 +228,15 @@ BankOfMom:
 	call CopyBytes
 	ld de, wMomsMoney
 	ld bc, wStringBuffer2
-	farcall CompareMoney
+	call CompareMoney
 	jr c, .InsufficientFundsInBank
 	ld bc, wMoney
 	ld de, wStringBuffer2
-	farcall GiveMoney
+	call GiveMoney
 	jr c, .NotEnoughRoomInWallet
 	ld bc, wStringBuffer2 + 3
 	ld de, wMomsMoney
-	farcall TakeMoney
+	call TakeMoney
 	ld hl, wStringBuffer2
 	ld de, wMoney
 	ld bc, 3
@@ -320,8 +320,7 @@ DSTChecks:
 	call .ClearBox
 	bccoord 1, 14
 	ld hl, .Text_LostInstructionBooklet
-	call PlaceHLTextAtBC
-	ret
+	jp PlaceHLTextAtBC
 
 .loop
 	call .ClearBox
@@ -340,8 +339,7 @@ DSTChecks:
 	call .ClearBox
 	bccoord 1, 14
 	ld hl, .Text_SetClockBack
-	call PlaceHLTextAtBC
-	ret
+	jp PlaceHLTextAtBC
 
 .SetDST:
 	ld hl, .Text_SwitchToDST
@@ -355,8 +353,7 @@ DSTChecks:
 	call .ClearBox
 	bccoord 1, 14
 	ld hl, .Text_SetClockForward
-	call PlaceHLTextAtBC
-	ret
+	jp PlaceHLTextAtBC
 
 .SetClockForward:
 	ld a, [wStartHour]
@@ -549,8 +546,7 @@ Mom_WithdrawDepositMenuJoypad:
 	ld c, l
 	ld b, h
 	ld de, wStringBuffer2
-	farcall GiveMoney
-	ret
+	jp GiveMoney
 
 .decrementdigit
 	ld hl, .DigitQuantities
@@ -558,8 +554,7 @@ Mom_WithdrawDepositMenuJoypad:
 	ld c, l
 	ld b, h
 	ld de, wStringBuffer2
-	farcall TakeMoney
-	ret
+	jp TakeMoney
 
 .getdigitquantity
 	ld a, [wMomBankDigitCursorPosition]

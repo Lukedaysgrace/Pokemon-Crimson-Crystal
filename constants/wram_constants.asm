@@ -162,9 +162,7 @@ PLAYERSPRITESETUP_RESET_ACTION_F    EQU 7
 ; wPlayerGender:: ; d472
 PLAYERGENDER_FEMALE_F EQU 0
 PLAYERGENDER_MARK EQU 2
-; Mint is 3, so bit 0 is set: every generic "bit PLAYERGENDER_FEMALE_F"
-; check treats her as female, and only the explicit "cp PLAYERGENDER_MINT"
-; checks give her her own graphics and palette.
+; Bit 0 is set, so Mint counts as female unless checked for explicitly.
 PLAYERGENDER_MINT EQU 3
 
 ; wMapStatus:: ; d432
@@ -325,9 +323,9 @@ CELEBIEVENT_FOREST_IS_RESTLESS_F EQU 2
 	const SWARMFLAGS_MOBILE_4_F                  ; 4
 	const SWARMFLAGS_SHUCKS_BRAWL_SEEN_F         ; 5 ; Friday shift: brawler already left
 	const SWARMFLAGS_SHUCKS_CHALLENGE_WON_F      ; 6 ; Friday shift: hostess prize claimed
-	const SWARMFLAGS_SHUCKS_GAMBLER_OUT_F        ; 7 ; gambler was escorted out today (cleared at midnight)
-; The two Shucks bits describe one Friday-night shift (Friday 6 PM through
-; Saturday 3:59 AM), so the midnight daily reset keeps them; see time.asm.
+	const SWARMFLAGS_SHUCKS_GAMBLER_OUT_F        ; 7 ; gambler was escorted out today
+; The two Shucks bits last a whole Friday night, so the daily reset keeps
+; them; see time.asm.
 SWARMFLAGS_SHUCKS_SHIFT_MASK EQU (1 << SWARMFLAGS_SHUCKS_BRAWL_SEEN_F) | (1 << SWARMFLAGS_SHUCKS_CHALLENGE_WON_F)
 
 ; wShucksReserveStock

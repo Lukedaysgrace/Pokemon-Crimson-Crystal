@@ -1,7 +1,6 @@
-; Glass glints in the gathering air, then a deep stone impact.
-; Both cues use only the noise channel, so no pulse/wave music voice is ever
-; muted, and CrimsonVSSound skips them entirely for themes with drums.
-; The lock has a lower ID, so it can replace formation at the visual cue.
+; Glass glints, then a deep impact. Only on the noise channel, so the music
+; keeps playing.
+; The impact has a lower ID, so it can replace the first sound.
 
 Sfx_CrimsonVSForm:
 	musicheader 1, 8, .Air
@@ -19,8 +18,6 @@ Sfx_CrimsonVSForm:
 	endchannel
 
 Sfx_CrimsonVSLock:
-; The impact lives entirely on the noise channel, under every VS theme that
-; has no drums (pulse 1, pulse 2 and wave keep playing untouched).
 	musicheader 1, 8, .Impact
 .Impact:
 	noise_note 1, 15, 0, $31 ; bright crack

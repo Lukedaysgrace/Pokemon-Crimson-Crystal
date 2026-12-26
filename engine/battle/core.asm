@@ -53,8 +53,7 @@ DoBattle:
 	call EnemySwitch
 
 .wild
-	; wild mons never go through NewEnemyMonStatus, so give them their
-	; First Impression entry-turn window here too (audit 2026-08-28 #22)
+	; wild mons skip NewEnemyMonStatus, so set this here
 	ld a, 1
 	ld [wEnemyFirstImpressionFresh], a
 	ld c, 40
@@ -129,9 +128,7 @@ DoBattle:
 	call SpikesDamageAndEntryAbilities
 
 .not_linked_2
-	; Enemy send-out at battle start skips SpikesDamageAndEntryAbilities:
-	; wilds never go through EnemySwitch, and trainer EnemySwitch only
-	; draws the mon. Link USING_INTERNAL_CLOCK already ran them above.
+	; Neither wild mons nor a trainer's first mon ran these yet. Links did above.
 	ld a, [wLinkMode]
 	and a
 	jr z, .run_enemy_entry
@@ -187,7 +184,7 @@ WildFled_EnemyFled_LinkBattleCanceled:
 	jr c, .skip_sfx
 
 	ld de, SFX_RUN
-	call WaitPlaySFX ; PlaySFX cut the sound off when a wild Pokemon fled
+	call WaitPlaySFX ; PlaySFX cut it off when a wild mon fled
 
 .skip_sfx
 	call SetPlayerTurn
@@ -198,9 +195,7 @@ WildFled_EnemyFled_LinkBattleCanceled:
 BattleTurn:
 .loop
 IF DEF(DEBUG_BATTLE)
-; Battle tester: applies post-entry overrides on the first pass, counts
-; turns, and parks the battle at the requested turn so the harness can
-; read WRAM. Returns carry to end the battle on harness request.
+; Battle tester hook. Carry ends the battle.
 	farcall DebugBattleTurnHook
 	jp c, .quit
 ENDC
@@ -216,9 +211,7 @@ ENDC
 	ld [wEnemyJustGotFrozen], a
 	ld [wCurDamage], a
 	ld [wCurDamage + 1], a
-	; BattleCommand_CriticalText no longer clears this (Anger Point needs it
-	; after the hit), so don't let last turn's crit leak into the AI's
-	; damage predictions below
+	; Anger Point needs it after the hit, so reset it here
 	ld [wCriticalHit], a
 	ld [wAISabrinaRead], a ; Sabrina hasn't read this turn's action yet
 	farcall PromoteCudChewFlags
@@ -295,7 +288,7 @@ ENDC
 
 Stubbed_Function3c1bf:
 	ret
-	ld a, MOBILE_DEAD_SRAM_BANK ; MBC30 bank used by JP Crystal; kept inaccessible (SRAM disabled) now that we have 8 banks
+	ld a, MOBILE_DEAD_SRAM_BANK ; always disabled, as this SRAM bank is now used
 	call GetSRAMBank
 	ld hl, $a89b ; address of MBC30 bank
 	inc [hl]
@@ -308,8 +301,7 @@ Stubbed_Function3c1bf:
 	dec [hl]
 
 .finish
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 HandleBetweenTurnEffects:
 	call .CheckFaints
@@ -352,7 +344,7 @@ HandleBetweenTurnEffects:
 	ret nz
 	farcall RunFaintAbilities
 	call HandleMysteryberry
-	; Frostbite no longer self-thaws; it persists like burn until cured.
+	; Frostbite never thaws by itself.
 	farcall HandleRoost
 	call HandleSafeguard
 	call HandleScreens
@@ -575,7 +567,6 @@ DetermineMoveOrder:
 	call BattleRandom
 	cp c
 	jr c, .enemy_first
-	jr .speed_check
 
 .speed_check
 	farcall CompareSpeedsWithAbilities
@@ -820,9 +811,7 @@ HandleEncore:
 	jp StdBattleTextbox
 
 TryEnemyFlee:
-; Body + flee_mons tables relocated to the Abilities Engine bank to free
-; Battle Core space (FastBallMultiplier reads the tables via BANK(FleeMons),
-; so the data can live anywhere).
+; The code and the FleeMons tables are in the Abilities Engine bank.
 IF DEF(DEBUG_BATTLE)
 ; Battle tester: wild mons never flee (Quagsire, the beasts and every
 ; other Often/AlwaysFleeMons entry would end forced-RNG tests early).
@@ -834,9 +823,7 @@ ENDC
 	ret
 
 CompareMovePriority:
-; Compare the priority of the player and enemy's moves.
-; Return carry if the player goes first, or z if they match.
-; Ability adjustments (Gale Wings, Triage) live in the abilities engine.
+; Return carry if the player's move has higher priority, z if they match.
 	farcall AbilityCompareMovePriority
 	ret
 
@@ -848,9 +835,7 @@ GetMovePriority_e::
 	ret
 
 GetMovePriority:
-; Return BASE_PRIORITY plus the move's modern priority bracket.
-; Negative brackets stay distinct: Vital Throw (-1) acts before Avalanche
-; (-4), Counter/Mirror Coat (-5), phazing (-6) and Trick Room (-7).
+; Return BASE_PRIORITY plus the move's priority.
 
 	ld b, a
 
@@ -986,8 +971,8 @@ Battle_PlayerFirst:
 	ret
 
 ExpireEnemyFirstImpressionAfterItem:
-; AI_SwitchOrTryItem returns carry for both actions. A switch has already
-; refreshed the incoming mon's window; only an item should consume it.
+; AI_SwitchOrTryItem returns carry for switches too, which don't use up the
+; first-turn window.
 	ld a, [wEnemyIsSwitching]
 	and a
 	ret nz
@@ -1067,9 +1052,7 @@ CheckIfHPIsZero:
 	ret
 
 HandleResidualDamageBoth:
-; End-of-turn effects resolve by effect first, then effective Speed.
-; Leech Seed can save a poisoned source before poison damage is applied.
-; Trick Room reverses this order too. Keep the caller's turn unchanged.
+; End-of-turn effects resolve one by one, each in Speed order.
 	ldh a, [hBattleTurn]
 	push af
 	farcall GetResidualFirstSide
@@ -1080,8 +1063,7 @@ HandleResidualDamageBoth:
 	ld a, [wBattleEnded]
 	and a
 	jr nz, .finished
-	; A Gas holder can faint in an earlier residual stage. Cures resume
-	; before the next stage applies damage from a now-prevented status.
+	; A Neutralizing Gas holder may have fainted in the last stage.
 	push bc
 	push de
 	farcall RunStatusHealAbilitiesBoth
@@ -1137,8 +1119,8 @@ HandleResidualDamageBoth:
 	dw HandleWrap
 
 CheckResidualFaint::
-; A last-mon residual KO ends the battle immediately, in effect/Speed
-; order. Keep a nonterminal fainted slot empty until all phases finish.
+; The battle ends at once if the last mon faints. Otherwise its slot stays
+; empty until the end.
 	call HasUserFainted
 	ret nz
 	farcall RunFaintAbilities
@@ -1252,8 +1234,7 @@ ResidualLeechSeed:
 	ret z
 	farcall UserHasMagicGuard_Core
 	ret z
-	; A fainted source cannot receive Leech Seed healing, and the seed does
-	; not drain its victim while that opposing slot is empty.
+	; No Leech Seed if either side's mon has fainted.
 	farcall OppHasFainted
 	ret z
 
@@ -1269,8 +1250,7 @@ ResidualLeechSeed:
 
 	call GetEighthMaxHP
 	call SubtractHP
-	; The HP HUD can clobber bc when the victim faints. Heal exactly the
-	; HP actually removed, including a victim with less than one eighth left.
+	; Heal exactly the HP drained. The HUD can clobber bc, so save it.
 	push bc
 	call UpdateHPBarBattleHuds
 	pop bc
@@ -1459,9 +1439,8 @@ SwitchTurnCore:
 	ret
 
 HandleStatusCureAbilitiesAndLeftovers:
-; Residual order 5: after Wish and before Leech Seed/status damage, each
-; battler in effective Speed order resolves Shed Skin or Hydration, then
-; its Leftovers. Trick Room reverses this order like other residuals.
+; After Wish, before Leech Seed: Shed Skin and Hydration, then Leftovers, in
+; Speed order.
 	farcall RunStatusHealAbilitiesBoth
 	ldh a, [hBattleTurn]
 	push af
@@ -1664,9 +1643,7 @@ HandleUserMysteryberry::
 	callfar GetUserItem
 	ld a, [hl]
 	push af
-	; Centralized consumption records the Berry for Harvest and Unburden and
-	; keeps battle/party item copies synchronized. ConsumeHeldItem is
-	; opponent-oriented, while Mysteryberry is handling the turn holder.
+	; ConsumeHeldItem works on the opponent, so switch turns.
 	call SwitchTurnCore
 	call ItemRecoveryAnim
 	callfar ConsumeHeldItem
@@ -1682,8 +1659,7 @@ HandleFutureSightUser::
 	jp HandleFutureSight.do_it
 
 DB_SkipUnlessSourcePass:
-; carry: a double battle's ordinary pair pass, which leaves this to the
-; doubles pass that loads the real source and victim.
+; Carry if doubles will handle this in their own pass.
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -1700,7 +1676,7 @@ HandleFutureSight:
 	ldh a, [hBattleTurn]
 	push af
 	farcall GetResidualFirstSide
-	xor 1 ; pending strikes are keyed by source, but target Speed orders them
+	xor 1 ; keyed by source, but ordered by the target's Speed
 	ldh [hBattleTurn], a
 	call .do_it
 	call SwitchTurnCore
@@ -1727,8 +1703,7 @@ HandleFutureSight:
 	ld [hl], a
 	cp $1
 	ret nz
-	; The delayed strike expires on this turn even if weather has already
-	; removed its target. It cannot attack a replacement sent out later.
+	; The hit expires now, even if its target is gone.
 	push hl
 	farcall OppHasFainted
 	pop hl
@@ -1898,7 +1873,7 @@ HandleWeather:
 .continues
 	ld hl, .WeatherMessages
 	call .PrintWeatherMessage
-	ret ; each living holder processes weather in the shared Speed-ordered pass
+	ret ; weather runs in its own Speed-ordered pass
 
 .SandstormDamage:
 	ld a, [wBattleEnded]
@@ -2608,9 +2583,7 @@ WinTrainerBattle:
 	predef HealParty
 .skip_heal
 IF DEF(DEBUG_BATTLE)
-	; Generated trainer battles are not launched from a map trainer script,
-	; so wWinTextPointer/wLossTextPointer do not name valid text.  The test
-	; request has no custom-text channel; skip directly to the normal payout.
+	; The battle tester has no win or loss text.
 	ldh a, [hDebugActive]
 	and a
 	jr nz, .skip_win_loss_text
@@ -2953,8 +2926,7 @@ AskUseNextPokemon:
 	ld a, [wMenuCursorY]
 	cp $1 ; YES
 	jr z, .loop
-	; the mon that was out (its ability and item are the ones checked too),
-	; not whoever is in party slot 1
+	; the mon that was out, not party slot 1
 	ld hl, wBattleMonSpeed
 	ld de, wEnemyMonSpeed
 	jp TryToRunAwayFromBattle
@@ -3090,8 +3062,7 @@ SelectBattleMon:
 
 PickPartyMonInBattle:
 IF DEF(DEBUG_BATTLE)
-; Battle tester auto mode: pick the next fit mon without the party menu.
-; Covers the post-faint forced switch, Baton Pass and U-turn.
+; Battle tester: pick the next fit mon without the menu.
 	ldh a, [hDebugActive]
 	and a
 	jr z, .loop
@@ -3722,9 +3693,7 @@ LoadEnemyMonToSwitchTo:
 
 CheckWhetherToAskSwitch:
 IF DEF(DEBUG_BATTLE)
-	; Automated battle tests have no yes/no input channel.  Treat them as Set
-	; mode here so the generic button driver cannot accidentally accept this
-	; prompt and replace the active test mon halfway through a move script.
+	; Battle tester: always act as in Set mode.
 	ldh a, [hDebugActive]
 	and a
 	jp nz, .return_nc
@@ -3821,8 +3790,7 @@ Function_BattleTextEnemySentOut:
 	jp WaitBGMap
 
 Function_SetEnemyMonAndSendOutAnimation:
-	; badly-poisoned persists across switches (counter resets); the
-	; incoming mon is loaded by now (audit 2026-08-28 #7)
+	; bad poison persists across switches, with its counter reset
 	farcall ToxicRestoreEnemy_Core
 	ld a, [wTempEnemyMonSpecies]
 	ld [wCurPartySpecies], a
@@ -3884,14 +3852,11 @@ Function_SetEnemyMonAndSendOutAnimation:
 	ret
 
 ResetSharedSwitchState:
-; hl = the remaining battler's SubStatus5. The outgoing battler's flags
-; are cleared separately. Neither trapping nor aim survives either switch.
+; hl = the remaining battler's SubStatus5. Switching ends trapping and aim.
 	xor a
 	ld [wLastPlayerCounterMove], a
 	ld [wLastEnemyCounterMove], a
-	; In doubles the loaded foe may be bound, aimed at or trapping the
-	; partner. The entrant resets its own state, and DB_ValidateBinds and
-	; DB_ValidateLinks check the actual source of the others'.
+	; Doubles check each bind's real source instead.
 	ld a, [wDoubleBattle]
 	and a
 	jr nz, .doubles
@@ -3928,11 +3893,6 @@ endr
 	ld [wEnemyItemSwitchPending], a
 	ld a, 1
 	ld [wEnemyFirstImpressionFresh], a
-	; Audit 2026-08-28 #7: the badly-poisoned restore used to run here, but
-	; on the AI-switch and post-KO paths this routine runs BEFORE the new
-	; mon is loaded, so it read the outgoing mon's slot bit and status.
-	; It now runs from Function_SetEnemyMonAndSendOutAnimation, where
-	; wEnemyMon / wCurOTMon are always the incoming mon.
 	ret
 
 ResetEnemyStatLevels:
@@ -3972,8 +3932,7 @@ CheckIfCurPartyMonIsFitToFight:
 	ret
 
 DebugTryToRunAwayFromBattle::
-; Bank-safe entry used by the automated battle tester. A farcall consumes hl,
-; so the live speed pointers have to be constructed in this bank.
+; Farcall entry for the battle tester, as farcall clobbers hl.
 	ld hl, wBattleMonSpeed
 	ld de, wEnemyMonSpeed
 	; fallthrough
@@ -4030,8 +3989,7 @@ TryToRunAwayFromBattle:
 	and a
 	jp nz, .cant_escape
 
-	; b = effective Klutz, from CheckRunAwayEscape_Core: skip only the
-	; Smoke Ball check (not the Mean Look / binding checks above)
+	; b = whether Klutz disables the Smoke Ball
 	ld a, b
 	and a
 	jr nz, .no_flee_item
@@ -4391,8 +4349,7 @@ SendOutPlayerMon:
 	ret
 
 LoadBattleMonCaughtBall:
-; Make the send-out throw animation use the ball this mon was caught in.
-; GetBallAnimPal colors the thrown ball based on wCurItem.
+; Throw the ball this mon was caught in.
 	ld a, [wCurBattleMon]
 	ld e, a
 	farcall GetPartyMonCaughtBallItem
@@ -4449,8 +4406,7 @@ IF DEF(DEBUG_BATTLE)
 	; Honor the test request's second-mon ability before native entry effects.
 	farcall DebugApplyBenchAbilityOverride
 ENDC
-	; A newly entering mon starts with clean held-item ability state. Reset it
-	; before hazards so a Toxic Spikes-curing Berry can arm Harvest/Unburden.
+	; Reset item state before hazards, as Toxic Spikes can trigger a Berry.
 	farcall ClearUserItemState_Core
 	call SpikesDamage
 	farcall RunEntryAbilities
@@ -4462,9 +4418,7 @@ SpikesDamage:
 	cp HELD_HEAVY_DUTY_BOOTS
 	; Boots skip Spikes; ToxicSpikesPoison handles the other hazards.
 	call nz, .Spikes
-	; Do not run later entry hazards after Spikes knocked out the switch-in.
-	; Besides being nonsensical, Toxic Spikes could otherwise poison the
-	; fainted mon and consume its status-curing held item.
+	; Stop if Spikes knocked it out.
 	farcall UserHasFainted
 	ret z
 	farcall ToxicSpikesPoison
@@ -4647,9 +4601,7 @@ HandleHPHealingItem::
 	ld hl, wBattleMonMaxHP
 
 .go
-; Eat the Berry at or below half max HP. Ripen
-; doubles the heal (c). The helper also stores current HP in wBuffer3/4
-; and returns with this routine's hl/de pointer contract intact.
+; Eat the Berry at half HP or less. c = heal amount.
 	farcall BerryThresholdCheck_Core
 	ret nc
 
@@ -4705,8 +4657,7 @@ UseOpponentItem:
 	jp StdBattleTextbox
 
 BerryHolderIsUnnerved:
-; nz if the held-item holder's foe (the turn holder) has Unnerve, so the
-; holder can't eat its Berry. Preserves bc and de; clobbers hl.
+; nz if the foe's Unnerve stops the holder's Berry. Preserves bc and de.
 	push bc
 	farcall UnnerveCheck_b
 	ld a, b
@@ -5299,7 +5250,7 @@ DrawEnemyHUD:
 
 UpdateEnemyHPPal:
 	ld hl, wEnemyHPPal
-	jp UpdateHPPal
+	; fallthrough
 
 UpdateHPPal:
 	ld b, [hl]
@@ -5451,7 +5402,6 @@ BattleMenu_Pack:
 	bit STATUSFLAGS2_FISHING_CONTEST_F, [hl]
 	jr z, .use_special_ball
 	ld a, LURE_BALL
-	jr .use_special_ball
 
 .use_special_ball
 	ld [wCurItem], a
@@ -5581,8 +5531,7 @@ BattleMenuPKMN_Loop:
 	call ClearPalettes
 	call DelayFrame
 	call _LoadHPBar
-	; The party menu and the summary screen load tiles over the
-	; battle pics' VRAM, so both must be reloaded on the way out.
+	; The party and summary screens overwrite the battle pics.
 	call GetBattleMonBackpic
 	call GetEnemyMonFrontpic
 	farcall DB_PromptRefresh
@@ -5637,8 +5586,7 @@ Battle_StatsScreen:
 	call CopyBytes
 
 	call EnableLCD
-	; The summary screen also overwrites part of the back pic (and part of
-	; the vTiles0 backup), so reload it in case the player picks SWITCH next.
+	; Reload it here too, in case the player picks SWITCH next.
 	jp GetBattleMonBackpic
 
 TryPlayerSwitch:
@@ -5754,8 +5702,7 @@ PlayerSwitch:
 	ret
 
 EnemyMonEntrance:
-	; Natural Cure / Regenerator runs inside AI_Switch (after the
-	; battle->party copy that used to overwrite it)
+	; Natural Cure / Regenerator run inside AI_Switch
 	callfar AI_Switch
 	call SetEnemyTurn
 	jp SpikesDamageAndEntryAbilities
@@ -5770,8 +5717,7 @@ BattleMonEntrance:
 	res SUBSTATUS_RAGE, [hl]
 
 	call SetEnemyTurn
-	; Only a manual switch can interrupt the turn order. A pivot already
-	; resolved any queued Pursuit without nesting a second move script.
+	; Only a manual switch can trigger Pursuit here.
 	ld a, [wPlayerIsSwitching]
 	cp SWITCH_MANUAL
 	jr nz, .no_pursuit
@@ -5844,10 +5790,7 @@ BattleMenu_Run:
 	jp BattleMenu
 
 PlayerPickMoveAfterGigaHammerFail:
-; After Giga Hammer fails in battle, let the player pick another move for the
-; same turn (enemy does not get a second action).
-; "But it failed!" was drawn to the tilemap; restore the saved layout before
-; opening the move menu (same idea as .place_textbox_start_over).
+; After Giga Hammer fails, let the player pick another move.
 	call Call_LoadTempTileMapToTileMap
 	xor a
 	ld [wMoveSwapBuffer], a
@@ -6059,8 +6002,7 @@ MoveSelectionScreen:
 	ret
 
 .use_move
-	; The weather indicator borrows animation OAM while choosing a move.
-	; Clear it on both A and B before any text, ability or move animation.
+	; The weather icon borrows animation OAM, so clear it first.
 	farcall ClearBattleWeatherIndicator
 	pop af
 	ret nz
@@ -6080,8 +6022,7 @@ MoveSelectionScreen:
 	add hl, bc
 	ld a, [hl]
 	ld b, a
-	; Disable blocks the move ID, including copies produced by Mimic.
-	; A slot-only check allowed another copy to waste the player's turn.
+	; Compare move IDs, as Mimic can create a second copy.
 	ld a, [wDisabledMove]
 	cp b
 	jr z, .move_disabled
@@ -6239,8 +6180,7 @@ MoveSelectionScreen:
 	jp MoveSelectionScreen
 
 MoveInfoBox:
-; Polished Crystal-style move info: category icon, type colorbox,
-; base power, accuracy, and PP for the selected move.
+; Show the selected move's category, type, power, accuracy and PP.
 	xor a
 	ldh [hBGMapMode], a
 
@@ -6736,9 +6676,7 @@ LoadEnemyMon:
 ; Get letter based on DVs
 	ld hl, wEnemyMonDVs
 	predef GetUnownLetter
-; Scripted/custom Unown encounters can reach here before any letter set has
-; been unlocked. In that case there is no valid reroll target, so accept the
-; generated letter instead of retrying forever.
+; Nothing to reroll to if no Unown are unlocked.
 	ld a, [wUnlockedUnowns]
 	and a
 	jr z, .Happiness
@@ -6764,7 +6702,6 @@ LoadEnemyMon:
 	jr nz, .Happiness
 
 	farcall ApplyMagikarpLengthFilters
-	jr .Happiness
 
 ; Finally done with DVs
 
@@ -6780,8 +6717,7 @@ LoadEnemyMon:
 	ld a, [wBattleMode]
 	cp TRAINER_BATTLE
 	jr nz, .NoStatExp
-; Trainer mons use the stat exp stored in their party struct, so that these
-; stats match the ones TryAddMonToParty already calculated there.
+; Use the trainer mon's own stat exp.
 	ld hl, wOTPartyMon1StatExp - 1
 	ld a, [wCurPartyMon]
 	call GetPartyLocation
@@ -6801,9 +6737,7 @@ LoadEnemyMon:
 	cp TRAINER_BATTLE
 	jr z, .OpponentParty
 
-; If we're capturing this mon, LoadEnemyMon is being called again by
-; PokeBallEffect; keep the shiny/gender flags rolled at battle start
-; instead of rerolling them.
+; PokeBallEffect calls this again, so keep the original shininess and gender.
 	ld a, [wWildMon]
 	and a
 	jr nz, .CheckWildBattle
@@ -7185,7 +7119,7 @@ ApplyPrzEffectOnSpeed:
 	ld a, [hld]
 	ld b, a
 	ld a, [hl]
-	srl a ; modern paralysis: halve speed, not quarter
+	srl a ; half speed
 	rr b
 	ld [hli], a
 	or b
@@ -7204,7 +7138,7 @@ ApplyPrzEffectOnSpeed:
 	ld a, [hld]
 	ld b, a
 	ld a, [hl]
-	srl a ; modern paralysis: halve speed, not quarter
+	srl a ; half speed
 	rr b
 	ld [hli], a
 	or b
@@ -7725,9 +7659,7 @@ GiveExperiencePoints:
 	add hl, bc
 	ld d, h
 	ld e, l
-	; Save the pre-level-up stats (MaxHP, Atk, Def, Speed, SpclAtk, SpclDef)
-	; so PrintStatDifferences can show the gains before CalcMonStats overwrites
-	; them with the new totals.
+	; Save the old stats for PrintStatDifferences.
 	push bc
 	push de
 	ld h, d
@@ -7793,9 +7725,9 @@ GiveExperiencePoints:
 	xor a ; FALSE
 	ld [wApplyStatLevelMultipliersToEnemy], a
 	call ApplyStatLevelMultiplierOnAllStats
-	callfar ApplyStatusEffectOnPlayerStats
+	call ApplyStatusEffectOnPlayerStats
 	farcall ReapplyPlayerStanceAfterLevelUp
-	callfar UpdatePlayerHUD
+	call UpdatePlayerHUD
 	call EmptyBattleTextbox
 	call LoadTileMapToTempTileMap
 	ld a, $1
@@ -7821,8 +7753,7 @@ GiveExperiencePoints:
 	predef CopyMonToTempMon
 	callfar PrintStatDifferences
 	farcall DB_CloseBox
-	; The stat box's Textbox painted its area with the text palette; restoring
-	; the tilemap doesn't undo that, so rebuild the battle attribute map.
+	; Textbox recolored this area, so rebuild the attributes.
 	call RestoreBattleAttrMapAfterLevelUp
 	xor a ; PARTYMON
 	ld [wMonType], a
@@ -7875,10 +7806,7 @@ GiveExperiencePoints:
 	jp ResetBattleParticipants
 
 RestoreBattleAttrMapAfterLevelUp:
-; Boxes drawn with Textbox (level-up stats, move-learning menus) recolor the
-; tiles under them with PAL_BATTLE_BG_TEXT. Without this, the player's mon
-; and HUD stay text-colored until something else rebuilds the layout - and
-; after a trainer's last mon, nothing does before the trainer slides back in.
+; Textbox recolors the tiles under it. Rebuild the attributes afterwards.
 	ldh a, [hCGB]
 	and a
 	ret z
@@ -7886,8 +7814,7 @@ RestoreBattleAttrMapAfterLevelUp:
 	ret
 
 TrainerBoostExp:
-; Normal trainer bonus is 1.5x. Hard Mode budgets a growing party (six by
-; gym 6) against accessible first-clear trainers at each badge checkpoint.
+; Trainers give 1.5x exp, or a smaller bonus in Hard Mode.
 	push hl
 	push de
 	push bc
@@ -7924,7 +7851,7 @@ BoostExp:
 	ldh [hProduct + 2], a
 	pop bc
 	ret nc
-	jr SaturateExp
+	; fallthrough
 
 SaturateExp:
 ; overflowed 16 bits; clamp to the largest value the exp bar can show
@@ -8041,10 +7968,7 @@ AnimateExpBar:
 	ld d, a
 
 .LoopLevels:
-	; Compare the current level (e) against the level cap. Use c as scratch so
-	; that b is preserved -- b holds the exp bar's starting pixel, which the
-	; animation needs so a partially-filled bar continues from where it was
-	; instead of refilling from empty.
+	; Preserve b, the exp bar's starting pixel.
 	ld a, [wLevelCap]
 	ld c, a
 	ld a, e
@@ -8279,11 +8203,6 @@ TextJump_OKComeBack:
 TextJump_GoodComeBack:
 	text_far Text_GoodComeBack
 	text_end
-
-Unreferenced_TextJump_ComeBack:
-; this function doesn't seem to be used
-	ld hl, TextJump_ComeBack
-	ret
 
 TextJump_ComeBack:
 	text_far Text_ComeBack
@@ -8635,9 +8554,7 @@ IF DEF(DEBUG_BATTLE)
 ENDC
 	farcall DB_LoadTagPartner ; double battles: a second trainer's team
 
-	; RIVAL1's first mon has no held item in the Cherrygrove battle (vanilla
-	; behavior). Later RIVAL1 parties give their lead a held item on purpose
-	; (e.g. Gliscor's Toxic Orb), so only strip it for RIVAL1_1_*.
+	; The rival's first mon has no held item in Cherrygrove.
 	ld a, [wTrainerClass]
 	cp RIVAL1
 	jr nz, .ok
@@ -8704,9 +8621,7 @@ InitEnemyWildmon:
 	ld bc, NUM_MOVES
 	call CopyBytes
 IF DEF(DEBUG_BATTLE)
-; Battle tester: rebuild the wild mon's item/DVs/moves/ability/status from
-; the request block. Runs before entry abilities, so overridden abilities
-; fire exactly as a real mon's would.
+; Battle tester: apply the requested item, DVs, moves, ability and status.
 	farcall DebugModifyWildMon
 ENDC
 	ld hl, wEnemyMonDVs
@@ -8856,7 +8771,7 @@ ShowLinkBattleParticipantsAfterEnd:
 	ret
 
 DisplayLinkBattleResult:
-	farcall CheckMobileBattleError
+	call CheckMobileBattleError
 	jp c, .Mobile_InvalidBattle
 	call IsMobileBattle2
 	jr nz, .proceed
@@ -8886,7 +8801,6 @@ DisplayLinkBattleResult:
 .loss
 	farcall StubbedTrainerRankings_ColosseumLosses
 	ld de, .Lose
-	jr .store_result
 
 .store_result
 	hlcoord 6, 8
@@ -8898,7 +8812,7 @@ DisplayLinkBattleResult:
 	ld a, BANK(sLinkBattleStats)
 	call GetSRAMBank
 
-	farcall AddLastMobileBattleToLinkRecord ; moved out of Battle Core (engine/battle/link_record_mobile.asm)
+	farcall AddLastMobileBattleToLinkRecord ; (engine/battle/link_record_mobile.asm)
 	farcall ReadAndPrintLinkBattleRecord
 
 	call CloseSRAM
@@ -8906,14 +8820,12 @@ DisplayLinkBattleResult:
 	call IsMobileBattle2
 	jr z, .mobile
 	call WaitPressAorB_BlinkCursor
-	call ClearTileMap
-	ret
+	jp ClearTileMap
 
 .mobile
 	ld c, 200
 	call DelayFrames
-	call ClearTileMap
-	ret
+	jp ClearTileMap
 
 .Win:
 	db "YOU WIN@"
@@ -8928,8 +8840,7 @@ DisplayLinkBattleResult:
 	call PlaceString
 	ld c, 200
 	call DelayFrames
-	call ClearTileMap
-	ret
+	jp ClearTileMap
 
 .Invalid:
 	db "INVALID BATTLE@"
@@ -9066,7 +8977,7 @@ InitBattleDisplay:
 	ld b, 4
 	ld c, 18
 	call Textbox
-	farcall MobileTextBorder
+	call MobileTextBorder
 	hlcoord 1, 5
 	lb bc, 3, 7
 	call ClearBox
@@ -9102,8 +9013,7 @@ InitBattleDisplay:
 	ldh [hWY], a
 	xor a
 	ldh [hSCX], a
-	; The frontpic animation queues its own tilemap transfers. Publish the
-	; colored battle screen first so those transfers can't defer the palette.
+	; Send the palettes before the frontpic animation queues its transfers.
 	farcall CommitTilemapAndAttrmap
 	ret
 

@@ -208,8 +208,7 @@ endr
 	ld a, [wMonType]
 	and $f
 	jr nz, .storeDVs
-	ld b, PERFECT_ATKDEF_DV
-	ld c, PERFECT_SPDSPC_DV
+	lb bc, PERFECT_ATKDEF_DV, PERFECT_SPDSPC_DV
 .storeDVs
 	ld a, b
 	ld [de], a
@@ -251,8 +250,8 @@ endr
 	ld [de], a
 	inc de
 
-	; Personality (ability slot). Trainer mons derive it from their fixed
-	; DVs so it is stable across battles; player mons roll 50/50.
+	; Ability slot: from the DVs for trainer mons, so it never changes. Otherwise
+	; random.
 	ld a, [wMonType]
 	and $f
 	jr z, .roll_ability
@@ -289,8 +288,7 @@ endr
 	ld a, [wMonType]
 	and $f
 	jr nz, .copyEnemyDVs
-	; Unown's letter and Magikarp's length come from their DVs, so they keep
-	; their wild DVs; perfect DVs would make every one of them identical.
+	; Unown and Magikarp keep their wild DVs.
 	call CurPartySpeciesKeepsWildDVs
 	jr z, .copyEnemyDVs
 	ld a, PERFECT_ATKDEF_DV
@@ -373,9 +371,7 @@ endr
 	ld a, [wBattleMode]
 	dec a
 	jr nz, .generatestats
-	; A caught mon that was given perfect DVs above (see .copywildmonDVs)
-	; needs its stats recalculated; the wild mon's stats came from its own
-	; DVs. Keep the current HP copied from the battle.
+	; The DVs changed above, so recalculate the stats. Keep the HP from battle.
 	ld a, [wMonType]
 	and $f
 	jr nz, .copy_wild_stats
@@ -466,9 +462,8 @@ endr
 	ret
 
 CurPartySpeciesKeepsWildDVs:
-; Return z if wCurPartySpecies derives something visible from its DVs and so
-; must keep its wild DVs instead of the usual perfect ones: Unown (its letter)
-; and Magikarp (its length for the Lake of Rage record). Clobbers a only.
+; z if wCurPartySpecies keeps its wild DVs: Unown (letter) or Magikarp
+; (length). Clobbers a only.
 	push hl
 	ld a, [wCurPartySpecies]
 	call GetPokemonIndexFromID
@@ -720,12 +715,8 @@ RetrieveBreedmon:
 	ld a, [wPartyCount]
 	dec a
 	ld [wCurPartyMon], a
-	farcall HealPartyMon
-	; Clamp the experience total to the level it came back at when that is
-	; the level cap (MAX_LEVEL, or the Hard Mode cap that CalcLevel applied in
-	; GetBreedMon*LevelGrowth): steps walked past the cap aren't banked, so
-	; the mon can't jump levels the moment the cap rises. Same rule as battle
-	; experience. A mon that was left above the cap keeps what it had.
+	call HealPartyMon
+	; Don't keep exp past the level cap, unless the mon was already above it.
 	ld a, [wLevelCap]
 	and a
 	jr nz, .got_level_cap
@@ -804,9 +795,8 @@ DepositBreedmon:
 	call AddNTimes
 	ld bc, BOXMON_STRUCT_LENGTH
 	call CopyBytes
-; A party mon keeps its shiny/gender flags in MON_UNUSED, which is past the end
-; of the box struct copied above. Box structs carry them in PokerusStatus bits
-; 6-7 instead, so fold them in rather than losing them in the Day-Care.
+; Box structs keep the shiny/gender flags in PokerusStatus bits 6-7, as they
+; have no MON_UNUSED.
 	inc hl ; MON_STATUS -> MON_UNUSED
 	ld a, [hl]
 	and MON_SHINY_FLAG | MON_MALE_FLAG
@@ -820,9 +810,8 @@ DepositBreedmon:
 	ret
 
 UnpackBoxMonShinyGender:
-; de = a party mon's MON_STATUS byte, right after a box struct was copied into
-; it. Move the shiny/gender flags out of PokerusStatus bits 6-7 into
-; MON_UNUSED (the party convention) and clear the status.
+; de = MON_STATUS of a party mon copied from a box struct. Move the
+; shiny/gender flags to MON_UNUSED and clear the status.
 	ld h, d
 	ld l, e
 	ld bc, MON_PKRUS - BOXMON_STRUCT_LENGTH
@@ -841,12 +830,8 @@ UnpackBoxMonShinyGender:
 	ret
 
 SendMonIntoBox:
-; Builds a freshly caught/gifted mon in wTempMon from the wild mon data
-; (wEnemyMon, wCurPartySpecies, wCurPartyLevel, wEnemyMonShinyGenderFlags,
-; wEnemyMonPersonality) and stores it in the first free box slot.
-; Returns carry if it was stored (wTempMonBox/wTempMonSlot point at it and
-; a = PCSTORE_CUR_BOX or PCSTORE_OTHER_BOX). Returns nc with
-; a = PCSTORE_FULL / PCSTORE_SAVE_REQUIRED otherwise.
+; Build a mon from the wild mon data and store it in the first free box slot.
+; Carry if stored (wTempMonBox/Slot = location). a = PCSTORE_*.
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a
 	call GetBaseData
@@ -1006,15 +991,8 @@ GiveEgg::
 	call TryAddMonToParty
 	jr nc, .party_full
 
-; The pushes above were caught-first, then seen, so the first value popped is
-; the *seen* flag and the second is the *caught* flag. Vanilla mislabels these
-; and resets the wrong dex bit; the blocks below are paired with the value they
-; actually pop.
-;
-; FlagAction destroys de (it turns the bit number into a byte offset), so the
-; dex index has to be recomputed before every call. Relying on a push/pop pair
-; in the first block only leaves de undefined whenever that block is skipped,
-; which clears an arbitrary dex bit.
+; The first value popped is the seen flag, then the caught flag.
+; FlagAction clobbers de, so get the dex index again each time.
 
 ; If we haven't seen this Pokemon before receiving
 ; the Egg, reset the flag that was just set by
@@ -1102,9 +1080,7 @@ String_Egg:
 	db "EGG@"
 
 RemoveMonFromPartyOrBox:
-; Removes party member [wCurPartyMon] (0-based), shifting later members up.
-; wPokemonWithdrawDepositParameter is ignored: stored mons are managed by the
-; storage backend (engine/pc/storage.asm) and are never "removed" this way.
+; Remove party mon [wCurPartyMon]. wPokemonWithdrawDepositParameter is unused.
 	farcall FollowerPartyMonRemoved
 	ld hl, wPartyCount
 	ld a, [hl]
@@ -1493,16 +1469,13 @@ GivePoke::
 	jr .done
 
 .failed
-	; The boxed mon is stored first and rewritten once its item, OT, caught
-	; data and nickname are set, which takes a second database record. Refuse
-	; up front if that isn't available, rather than silently dropping the edits.
+	; The mon is stored, then rewritten with its details, which needs two records.
 	farcall CheckStorageSpaceForCapture
 	jp c, .FailedToGiveMon
 	ld a, [wCurPartySpecies]
 	ld [wTempEnemyMonSpecies], a
 	callfar LoadEnemyMon
-	; A gift uses the scripted item, including NO_ITEM. LoadEnemyMon can
-	; otherwise leave the previous opponent's held item in this field.
+	; Use the gift's item, even if it's NO_ITEM.
 	ld a, [wCurItem]
 	ld [wEnemyMonItem], a
 	call SendMonIntoBox

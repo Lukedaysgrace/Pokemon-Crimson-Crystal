@@ -45,9 +45,9 @@ ABILITY_1      EQU %00100000
 ABILITY_2      EQU %01000000
 ABILITY_3 EQU %01100000
 
-; caught ball (Personality bits 0-4); indexes into CaughtBallItems,
-; PartyMenuBallGFX and CaughtBallPalMap. 0 (Poke Ball) is the default
-; for gift/traded/hatched mons, so new entries must only be appended.
+; caught ball (Personality bits 0-4), indexes CaughtBallItems,
+; PartyMenuBallGFX and CaughtBallPalMap. 0 is a Poke Ball. Only append new
+; entries.
 CAUGHT_BALL_MASK EQU %00011111
 	const_def
 	const CAUGHTBALL_POKE_BALL   ; 0
@@ -186,10 +186,10 @@ assert DAYCARE_EGG_STEPS > 0 && DAYCARE_EGG_STEPS < 256
 ; boxes (Polished-style pointer storage; see docs/pc_storage_design.md)
 MONS_PER_BOX EQU 20
 NUM_BOXES    EQU 25
-; Physical PokeDB records per pool. Two shared pools; records are addressed as
-; (pool 1-2, entry 1-MONDB_ENTRIES). Sections A/B/C are physical packing units.
-MONDB_ENTRIES_A EQU 143 ; one full 8 KiB SRAM bank of 57-byte records (143 * 57 = 8151)
-MONDB_ENTRIES_B EQU 111 ; 143 + 111 = 254, the most a one-byte entry number allows
+; PokeDB records are addressed as (pool 1-2, entry 1-MONDB_ENTRIES). Sections
+; A/B/C only split them across banks.
+MONDB_ENTRIES_A EQU 143 ; fills one SRAM bank (143 * 57 bytes)
+MONDB_ENTRIES_B EQU 111 ; 143 + 111 = 254, the most for a one-byte number
 MONDB_ENTRIES_C EQU 0
 MONDB_ENTRIES   EQU MONDB_ENTRIES_A + MONDB_ENTRIES_B + MONDB_ENTRIES_C
 if MONDB_ENTRIES > 254
@@ -222,8 +222,7 @@ SAVEMON_NAME_LENGTH EQU 10 ; stored nickname/OT bytes (terminator implied)
 
 ; SAVEMON_FLAGS bits
 SAVEMON_IS_EGG_F EQU 0
-; bits 1-5: the mon's Hidden Power type constant (MON_HIDDEN_POWER_TYPE),
-; 0 = default. Type constants are < 32 so five bits are enough.
+; bits 1-5: Hidden Power type (0 = default)
 SAVEMON_HIDDEN_POWER_SHIFT EQU 1
 SAVEMON_HIDDEN_POWER_MASK  EQU %00111110
 
@@ -245,8 +244,7 @@ NUM_HOF_TEAMS EQU 30
 	const EVOLVE_HOLDING
 	const EVOLVE_PARTY
 
-; EVOLVE_ITEM stores its item in one byte, so expanded (16-bit) items
-; use a marker byte that the evolution code resolves to the full index.
+; EVOLVE_ITEM uses one byte, so newer items need a marker.
 EVOITEM_DUBIOUS_DISC EQU $ff
 
 ; EVOLVE_HAPPINESS triggers
@@ -268,15 +266,8 @@ NUM_WATERMON EQU 3 ; data/wild/*_water.asm table size
 
 GRASS_WILDDATA_LENGTH EQU 2 + (1 + NUM_GRASSMON * 3) * 3
 
-; The SAFARI ZONE and SAFARI ZONE NORTH pick their encounter table from the
-; JOHTO block under the player (GetSafariZoneArea, engine/overworld/wildmons.asm).
-; Map layouts: tools/safari_zone/build.py.
-; - tall grass ($03): the map's own table in johto_grass.asm (meadow)
-; - forest grass: SafariZoneForestWildMons
-; - dirt and terrace tops: SafariZoneRockyWildMons, encounters on bare ground
-; - National Park wild grass: the map's own table (it is LONG_GRASS)
-; - mud / puddles: SafariZoneMarshWildMons, encounters on bare ground
-; - snowy grass: SafariZoneIceWildMons
+; Safari Zone blocks that pick the encounter table (GetSafariZoneArea). Other
+; grass uses the map's own.
 SAFARI_FOREST_GRASS_BLOCK EQU $E4 ; looks exactly like tall grass ($03)
 SAFARI_DIRT_BLOCK         EQU $A9
 ; terrace tops: the JOHTO mountain blocks $68-$72 count as rocky ground too

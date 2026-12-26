@@ -1,5 +1,5 @@
-; Move animations ported from polishedcrystal (scripts bank 4).
-; Generated port: helpers are bank-local copies (suffix _PC4).
+; Move animations ported from polishedcrystal. Helpers with _PC4 are copies
+; for this bank.
 
 BattleAnimSub_Acid_PC4:
 .loop
@@ -445,8 +445,7 @@ BattleAnim_Hail_PC4:
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
 	anim_1gfx ANIM_GFX_ICE
 	anim_bgeffect ANIM_BG_WHITE_HUES, $0, $8, $0
-; Hail objects wrap and keep falling. Reuse the first ten instead of
-; attempting twenty more allocations into an already full pool.
+; Hail objects keep falling, so reuse the first ten.
 	anim_call BattleAnimSub_Hail_PC4
 .loop
 	anim_sound 0, 1, SFX_SHINE

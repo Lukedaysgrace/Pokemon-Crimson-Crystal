@@ -1,28 +1,15 @@
 SECTION "Smooth Palette Fades", ROMX
 
-; Smooth palette fade engine, ported from Polished Crystal / Polished Coral.
-; Instead of stepping through 4-shade DMG tables, this interpolates every
-; CGB color channel (red, green, blue) toward its destination over up to
-; 31 steps, one step per frame, producing smooth transitions on CGB.
-;
-; Crimson now runs the CGB at double speed like Polished, so fades use
-; Polished's pacing of one color step per frame. The per-step math is
-; still streamlined (it was written for single speed): channel step sizes
-; come from a precomputed table (data/fade_step_amounts.asm) indexed by a
-; per-step base pointer, keeping one full step well inside one frame. Each
-; step is fully computed before hCGBPalUpdate is raised, so the screen only
-; ever shows clean, complete fade steps - no palette tearing.
+; Palette fades, ported from Polished Crystal.
+; Moves each color channel to its destination in up to 31 steps, one per
+; frame.
 
 _DoFadePalettes::
-; Fades the active palettes (wBGPals2/wOBPals2) toward a destination,
-; uploading each intermediate step to hardware via hCGBPalUpdate.
-;
-; c: fade duration in frames (up to 31 distinct color steps)
-; hPalFadeMode selects the destination and which palettes fade:
-;   PALFADE_BOTH / PALFADE_BG / PALFADE_OBJ: fade toward wBGPals1/wOBPals1
-;   PALFADE_TO_BLACK: fade everything to black (wBGPals1/wOBPals1 untouched)
-;   PALFADE_TO_WHITE: fade everything to white (wBGPals1/wOBPals1 untouched)
-;   PALFADE_FLASH: fade to black, then back toward wBGPals1/wOBPals1
+; Fade the active palettes over c frames. hPalFadeMode:
+; PALFADE_BOTH / PALFADE_BG / PALFADE_OBJ: fade toward wBGPals1/wOBPals1
+; PALFADE_TO_BLACK: fade everything to black
+; PALFADE_TO_WHITE: fade everything to white
+; PALFADE_FLASH: fade to black, then back toward wBGPals1/wOBPals1
 	ldh a, [rSVBK]
 	push af
 	push hl
@@ -58,11 +45,8 @@ _DoFadePalettes::
 	ret
 
 .FadeDelay:
-; Show the freshly computed step, then hold it so every step lasts the
-; same number of frames. A fixed cadence measured from the step's start
-; (wPalFadeFrameStamp) keeps the fade perfectly even no matter how long
-; the computation or the VBlank handler took - uneven step timing reads
-; as stutter on a detailed screen like the overworld.
+; Show the step and hold it until its time is up, counted from its start, so
+; all steps last equally long.
 	ld a, [wPalFadeDelayFrames]
 	ld c, a
 	ld hl, wPalFadeDelay
@@ -81,13 +65,8 @@ _DoFadePalettes::
 	ld [hl], a
 .delay_finished
 	ldh [hCGBPalUpdate], a
-	; c = this step's total length in frames, at least the minimum cadence.
-	; Crimson runs the CGB in double speed (see Init), where a full step's
-	; math fits comfortably inside one frame, so - exactly like Polished
-	; Crystal/Coral - every frame shows a new color step and a fade of
-	; c frames is c distinct steps. If the CPU is ever at single speed, a
-	; step needs most of a frame to compute, so fall back to an even
-	; 2-frame cadence instead of letting steps land unevenly.
+	; c = this step's length in frames. At single speed, a step needs at least
+	; two.
 	ldh a, [rKEY1]
 	rlca ; carry = double speed
 	ld a, 1
@@ -95,9 +74,7 @@ _DoFadePalettes::
 	inc a
 .got_min_length
 	cp b
-	jr c, .use_step_length
-	jr .got_length
-.use_step_length
+	jr nc, .got_length
 	ld a, b
 .got_length
 	ld c, a
@@ -113,18 +90,13 @@ _DoFadePalettes::
 	ret
 
 .counter_dead
-; Not every VBlank routine ticks hVBlankCounter (only VBlank0/VBlank6 do).
-; If it isn't moving, just pace the step with one more frame instead of
-; waiting on it forever.
+; Some VBlank routines don't update hVBlankCounter, so don't wait for it.
 	jp DelayFrame
 
 CrimsonVSFadeStep::
-; One white-fade step for the VS intro, which paces its own steps between
-; animation frames. c = steps remaining, including this one (the last step
-; lands exactly on white). The caller raises hCGBPalUpdate. Only the BG
-; palettes are visible there (sprites are off), so only they are stepped,
-; which halves the work; the last step also whitens the OBJ palettes, ending
-; exactly where FadeToWhitePals would.
+; One step of the VS screen's white fade. c = steps left, including this one.
+; The caller sets hCGBPalUpdate.
+; Only fades the BG until the last step, as no sprites are visible.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBGPals2)
@@ -156,8 +128,7 @@ CrimsonVSFadeStep::
 	ret
 
 FadePalettesInit:
-; No matter what, we always take up to 31 color fade steps.
-; Evenly divide DelayFrames in case the fade duration is more.
+; At most 31 steps, with the delay spread evenly for longer fades.
 	ld a, c
 	cp 32
 	ld [wPalFadeDelayFrames], a
@@ -187,8 +158,7 @@ FadePalettesInit:
 FadePalettesStep:
 ; Advance every fading color one step toward its destination.
 
-	; Point wPalFadeStepBase at this step's row of FadeStepAmounts
-	; (steps remaining * 32), so the per-channel lookup is just base + dist.
+	; wPalFadeStepBase = FadeStepAmounts + steps left * 32
 	ld a, [wPalFadeDelayFrames]
 	ld l, a
 	ld h, 0
@@ -324,9 +294,8 @@ endr
 	ret
 
 .fadeColorStep:
-; Move the active channel one step toward the target channel.
-; a: active channel value, l: channel value we're fading towards
-; Returns the new active value in l. Preserves bc and de.
+; a = current channel, l = target. Returns the next value in l. Preserves bc
+; and de.
 	cp l
 	ret z
 	jr c, .increasing
@@ -369,29 +338,17 @@ endr
 	ret
 
 FadeStepAmounts:
-; How far to move a color channel on one fade step, indexed by
-; [steps remaining][distance to target]. Replicates the arithmetic of
-; Polished Crystal's FadeColorStep, so every channel lands exactly on
-; its destination as the step counter reaches zero.
+; Distance to move, indexed by [steps left][distance to target].
 INCLUDE "data/fade_step_amounts.asm"
 
 
-; Smooth menu screen transitions -----------------------------------------
-; Full-screen menus (the title/main menu/new game screens, Options, and the
-; screens opened from the Start menu) fade out to white and the next screen
-; fades in from white, 10 frames each - Polished's menu fade length.
-;
-; A transition into a menu leaves a request in wMenuFadeInPending (FadeToMenu
-; does this, and so do the startup menus). The next screen to reveal itself
-; through MenuFadeIn consumes the request and fades in; without one,
-; MenuFadeIn is a plain SetPalettes. Screens that are also used outside
-; those transitions (the Pack, in battle) therefore look exactly as before.
+; ---- Menu fades ----
+; FadeToMenu fades out and sets wMenuFadeInPending. The next screen's
+; MenuFadeIn then fades in, or just sets the palettes if there was no request.
 
 FadeOutMenuScreen::
-; Drop-in replacement for ClearBGPalettes on menu screens: fade out to white
-; over 10 frames instead of cutting, then let VBlank push the BG map. If the
-; screen is already white, don't wait the extra 10 frames. Also drops any
-; fade-in request, since whatever comes next decides that for itself.
+; Fade to white over 10 frames, unless the screen already is. Drops any
+; fade-in request.
 	call CancelMenuFadeIn
 	ldh a, [hCGB]
 	and a
@@ -467,9 +424,8 @@ SetMenuFadeInPending:
 	ret
 
 MenuHoldWhiteIfPending::
-; For screens that apply their colors before they finish drawing: if a
-; fade-in is pending, keep the screen white for now (leaving the request in
-; place); MenuFadeIn/MenuFadeInIfPending then fades it in once it's drawn.
+; If a fade-in is pending, keep the screen white while it is still being
+; drawn.
 	call CancelMenuFadeIn
 	and a
 	ret z
@@ -491,9 +447,8 @@ MenuFadeInNow::
 	call RequestMenuFadeIn
 	; fallthrough
 MenuFadeInIfPending::
-; If a fade-in was requested, fade the screen in from white to
-; wBGPals1/wOBPals1 over 10 frames and return carry. Otherwise return no
-; carry and change nothing. Preserves bc, de and hl.
+; Fade in over 10 frames and return carry if requested. Preserves bc, de and
+; hl.
 	call CancelMenuFadeIn
 	and a
 	ret z ; no carry
@@ -503,9 +458,7 @@ MenuFadeInIfPending::
 	push hl
 	push de
 	push bc
-	; Make the active palettes white first. A layout routine that just
-	; applied its colors may have queued them for this VBlank; this
-	; overwrites them before they can flash on screen.
+	; Overwrite any palettes already queued for this VBlank.
 	call ClearPalettes
 	ld c, 10
 	call FadePalettes

@@ -1,4 +1,4 @@
-; Move animations ported from polishedcrystal (second scripts bank).
+; Move animations ported from polishedcrystal.
 BattleAnim_TargetObj_1Row_B:
 	anim_battlergfx_2row
 	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
@@ -32,7 +32,6 @@ BattleAnim_ShowMon_1_B:
 	anim_incobj 1
 	anim_wait 1
 	anim_ret
-; ==== Move animations ported from polishedcrystal ====
 
 BattleAnim_AerialAce:
 	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_CUT
@@ -110,8 +109,7 @@ BattleAnim_Astonish:
 	anim_wait 1
 	anim_clearobjs
 	anim_wait 1
-	; (the battler tiles loaded above are still valid; loading them again
-	; appended two more entries past the end of the tile list)
+	; (the battler tiles are still loaded)
 	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $1, $0
 	anim_wait 1
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
@@ -429,7 +427,7 @@ BattleAnim_GyroBall:
 	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
 	anim_wait 12
 	anim_wait 1
-	anim_incobj 2 ; the user's copy from ANIM_BG_BATTLEROBJ_1ROW (object 1 was the ball)
+	anim_incobj 2 ; the user's copy (object 1 was the ball)
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
 	anim_wait 1
 	anim_clearobjs
@@ -888,8 +886,7 @@ BattleAnim_WaterPulse:
 	anim_wait 3
 	anim_loop 3, .loop2
 	anim_wait 32
-	; ShowMon_1_B would advance object 1 (the first wave); the user's copy from
-	; ANIM_BG_BATTLEROBJ_1ROW is object 4, after the three waves
+	; the user's copy is object 4, after the three waves
 	anim_wait 1
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
 	anim_wait 4
@@ -966,7 +963,7 @@ BattleAnim_SkillSwap:
 	anim_jump BattleAnim_Transfer_Orbs_branch
 
 BattleAnim_FirstImpression:
-; A lime-green blur crosses the field before a savage, near-instant bug hit.
+; a green blur, then a near-instant hit
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PALE_LIME
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GREEN
 	anim_4gfx ANIM_GFX_SPEED, ANIM_GFX_POWDER, ANIM_GFX_CUT, ANIM_GFX_HIT

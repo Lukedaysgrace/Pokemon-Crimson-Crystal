@@ -8,19 +8,6 @@ CheckJohtoBadgesScript::
 	setval TRUE
 	end
 
-CheckSurgeBadgeScript::
-	readmem wJohtoBadges
-	ifnotequal $ff, .NotReady
-	checkflag ENGINE_BOULDERBADGE
-	iffalse .NotReady
-	checkflag ENGINE_CASCADEBADGE
-	iffalse .NotReady
-	checkflag ENGINE_THUNDERBADGE
-	end
-.NotReady:
-	setval FALSE
-	end
-
 CheckSouthernKantoAccessScript::
 	readmem wJohtoBadges
 	ifnotequal $ff, .NotReady

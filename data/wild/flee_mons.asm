@@ -27,5 +27,5 @@ OftenFleeMons:
 	dw -1
 
 AlwaysFleeMons:
-; Raikou and Suicune are static encounters now, so they no longer flee.
+; Raikou and Suicune are static encounters, so they don't flee.
 	dw -1

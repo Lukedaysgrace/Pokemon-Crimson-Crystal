@@ -5147,8 +5147,7 @@ Sfx_Gravity_Ch8:
 	noise __, 12, $e1, $6c
 	endchannel
 
-; A quieter version of Toxic's rising poison-bubble sweep, with a second,
-; softer burble so the sound lingers while the bubbles rise and pop.
+; A quieter version of Toxic's rising bubbles.
 Sfx_DireClawBubbles:
 	musicheader 1, 5, Sfx_DireClawBubbles_Ch5
 
@@ -5168,10 +5167,7 @@ Sfx_Gen1Glare:
 	musicheader 1, 8, Sfx_Gen1Glare_Ch8
 
 Sfx_Gen1Glare_Ch8:
-; pokered's Glare uses SFX_NOT_VERY_EFFECTIVE with tempo modifier $ff.
-; Its SFX tempo is $80 + $ff = $17f; the frequency modifier affects pulse
-; channels, while this effect plays entirely on the noise channel.
-; https://github.com/pret/pokered/blob/master/audio/sfx/not_very_effective.asm
+; pokered's Glare: SFX_NOT_VERY_EFFECTIVE with tempo $80 + $ff.
 	tempo $17f
 	noise_note 4, 8, -7, $55
 	noise_note 2, 15, 4, $44

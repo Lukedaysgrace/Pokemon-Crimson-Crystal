@@ -1,5 +1,5 @@
-; Move animations ported from polishedcrystal (scripts bank 3).
-; Generated port: helpers are bank-local copies (suffix _PC3).
+; Move animations ported from polishedcrystal. Helpers with _PC3 are copies
+; for this bank.
 
 BattleAnimSub_AbsorbHeal_PC3:
 	anim_sound 6, 3, SFX_WATER_GUN
@@ -970,10 +970,7 @@ BattleAnim_Crunch_PC3:
 	anim_ret
 
 BattleAnim_Curse_PC3:
-; Param convention differs from polishedcrystal: this engine's
-; BattleCommand_Curse sets wKickCounter to 1 for the NON-ghost (stat change)
-; branch and leaves it 0 for the ghost branch (vanilla behavior), so the
-; ported `anim_jumpif $1, .Ghost` picked the wrong animation for both.
+; In this engine, the param is 0 for the Ghost version and 1 for the other.
 	anim_if_param_equal $0, .Ghost
 	anim_1gfx ANIM_GFX_SPEED
 	anim_call BattleAnim_TargetObj_1Row_PC3
@@ -2576,8 +2573,7 @@ BattleAnim_Octazooka_PC3:
 	anim_obj ANIM_OBJ_INK_SPLASH, 140, 56, $d0
 	anim_obj ANIM_OBJ_INK_SPLASH, 140, 56, $50
 	anim_wait 28
-	; The ink soaks in: a charred-gray stain with smoke rising off the
-	; opponent only, which fades back to normal before the move ends.
+	; the target stays gray with smoke for a moment
 	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_CHARRED
 	anim_sound 0, 1, SFX_BALL_POOF
 .burnout
@@ -2980,8 +2976,7 @@ BattleAnim_RapidSpin_PC3:
 	anim_wait 2
 	anim_loop 5, .loop
 	anim_wait 24
-; WIND + HIT overlaps the two-row battler copy at tiles 102-104.
-; The spin is finished; load HIT alone before copying the target.
+; WIND and HIT would overlap the battler's tiles, so load HIT alone.
 	anim_clearobjs
 	anim_1gfx ANIM_GFX_HIT
 	anim_wait 1

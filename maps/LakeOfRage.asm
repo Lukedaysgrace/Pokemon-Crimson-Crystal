@@ -34,8 +34,8 @@ LakeOfRage_MapScripts:
 	return
 
 .Wesley:
-; Only the first callback of each type runs, so the Raikou check is chained
-; from here rather than registered as a second MAPCALLBACK_OBJECTS.
+; A map can only have one callback of each type, so continue to Raikou's
+; check.
 	readvar VAR_WEEKDAY
 	ifequal WEDNESDAY, .WesleyAppears
 	disappear LAKEOFRAGE_WESLEY
@@ -46,8 +46,8 @@ LakeOfRage_MapScripts:
 	sjump .Raikou
 
 .Raikou:
-; RAIKOU prowls the lakeshore once ENTEI has been fought at TIN TOWER.
-; FindNest (engine/overworld/wildmons.asm) mirrors this for the #DEX AREA.
+; Raikou appears after the Tin Tower battle. Keep in sync with FindNest
+; (engine/overworld/wildmons.asm).
 	checkevent EVENT_FOUGHT_LAKE_OF_RAGE_RAIKOU
 	iftrue .NoRaikou
 	checkevent EVENT_FOUGHT_SUICUNE ; set by the TIN TOWER ENTEI battle

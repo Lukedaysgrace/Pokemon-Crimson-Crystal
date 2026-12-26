@@ -1,7 +1,5 @@
-; Full palettes shared by battle throws/send-outs and both summary balls.
-; Entries: runtime item ID, white, lower/highlight color, upper color, black.
-; Coral's exact color pairs, except the retained Master/Heavy/Safari colors
-; and the authored yellow-over-white Park Ball. No saved item IDs change.
+; Palettes for throwing balls and the summary screen, from Polished Coral.
+; Entries: item, white, lower/highlight color, upper color, black.
 
 BallColors:
 	db MASTER_BALL

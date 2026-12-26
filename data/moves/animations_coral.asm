@@ -213,10 +213,8 @@ BattleAnim_TargetObj_1Row_Coral:
 	anim_ret
 
 BattleAnim_JawLock_Coral:
-; Every set of jaws (top, bottom and both sides) snaps shut on the target at
-; once, twice, with Crunch's crunch. The second bite clamps down and holds,
-; then the jaws vanish and Block's X sign drops onto the target with the
-; "wrong" buzzer: neither Pokemon is getting away now.
+; All jaws bite twice, the second time holding on. Then Block's X drops onto
+; the target.
 	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_HIT
 	anim_bgp $1b
 	anim_obp0 $c0
@@ -243,7 +241,7 @@ BattleAnim_JawLock_Coral:
 	anim_ret
 
 BattleAnim_DragonDarts_Coral:
-; Ported from polishedcoral: two Dreepy darts streak into the target.
+; From Polished Coral: two Dreepy hit the target.
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_DREEPY
 	anim_2gfx ANIM_GFX_HIT_2, ANIM_GFX_CORAL_DRAGON_DARTS
 	anim_obj ANIM_OBJ_CORAL_DRAGON_DARTS, 64, 92, $14

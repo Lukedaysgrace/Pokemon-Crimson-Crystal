@@ -1,17 +1,11 @@
-; Every per-battler variable of the battle engine, as a Player/Enemy pair.
-;
-; This table is the definition of "one battler" for double battles: loading a
-; battler into a working area copies exactly these bytes, in this order, out of
-; its wDBBattlers block. Anything per-battler that is missing here leaks between
-; the two battlers of a side, so when you add a new wPlayerX/wEnemyX pair to the
-; engine, add it here too (side- or field-wide state belongs in DBSideVars).
-;
-;   dbvar  NAME, player_label, enemy_label, size  ; both areas
-;   dbvarp NAME, player_label, size               ; player area only
-;   dbvare NAME, enemy_label, size                ; enemy area only
-;   dbbit  NAME, label, player_mask, enemy_mask   ; one flag bit per side
-;
-; Each line also defines DBB_<NAME>, the field's offset in a block.
+; Every variable that belongs to a battler. Double battles copy these between
+; the working areas and a battler's block, so add any new wPlayerX/wEnemyX
+; pair here (or to DBSideVars if it belongs to a side).
+; dbvar  NAME, player_label, enemy_label, size  ; both areas
+; dbvarp NAME, player_label, size               ; player area only
+; dbvare NAME, enemy_label, size                ; enemy area only
+; dbbit  NAME, label, player_mask, enemy_mask   ; one flag bit per side
+; Each line also defines DBB_<NAME>, its offset in a block.
 
 DB_CUR_OFFSET = 0
 
@@ -145,9 +139,7 @@ assert wEnemyReflectCount - wEnemySafeguardCount == 2, "screen counts moved"
 assert DB_CUR_OFFSET <= DB_BATTLER_BLOCK_SIZE, "a battler block outgrew DB_BATTLER_BLOCK_SIZE"
 DBB_SIZE_USED EQU DB_CUR_OFFSET
 
-; ---------------------------------------------------------------------------
-; Side state: exchanged between the working areas while a pair is mirrored
-; (an ally-targeting action). Same entry layout as dbvar.
+; Side variables, swapped while an ally is targeted. Same format as dbvar.
 
 DB_SIDE_OFFSET = 0
 

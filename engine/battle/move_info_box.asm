@@ -1,14 +1,11 @@
 BattleMoveInfoStats::
-; Second half of the battle move info box (see MoveInfoBox in
-; engine/battle/core.asm, which lives in a packed bank): prints the
-; base power / accuracy line and draws the category icon + type
-; colorbox, Polished Crystal-style.
+; Second half of MoveInfoBox: prints the power and accuracy and draws the
+; category and type icons.
 	hlcoord 1, 10
 	ld de, .PowAcc
 	call PlaceString
 
-; Get the displayed category (b), type (c) and power (d);
-; Hidden Power shows its computed values instead of the base ones.
+; b = category, c = type, d = power, with Hidden Power's own values
 	ld a, [wPlayerMoveStructCategory]
 	ld b, a
 	ld a, [wPlayerMoveStructType]
@@ -83,9 +80,7 @@ BattleMoveInfoStats::
 	dec b
 	jr nz, .icon_loop
 
-; Point the icon row at the category/type palette. The Textbox call above
-; reset the box's attributes to the text palette (and battle attr copies can
-; do the same), so fix up both the wram attrmap and VRAM directly.
+; Textbox reset the icon row's palette, so set it again.
 	hlcoord 1, 9, wAttrMap
 	ld a, [wDBMoveInfoPal]
 	ld b, 6

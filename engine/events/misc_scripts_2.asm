@@ -77,8 +77,7 @@ RepelWoreOffScript::
 	ld a, -1
 	ld [wCurItemQuantity], a
 	ld hl, wNumItems
-	call TossItem
-	ret
+	jp TossItem
 
 .text
 	; REPEL's effect wore off.
@@ -100,7 +99,7 @@ HiddenItemScript::
 	specialsound
 	itemnotify
 	closetext
-	; The dice's owner reacts only after the item actually fits in the Bag.
+	; only if the item fits in the Bag
 	readmem wHiddenItemID
 	ifnotequal LOADED_DICE, .check_moon_stone
 	readvar VAR_MAPGROUP

@@ -1,19 +1,14 @@
-; Animated opposing trainer pictures.
-;
-; A trainer class listed in TrainerPicAnimations has a vertical frame strip
-; (gfx/trainers/animated/<name>/front.png, 56 pixels wide, 56 pixels per frame)
-; whose frame 0 is identical to its normal static picture. The battle picture
-; keeps its usual 7x7 tile map (vTiles2 tiles $00-$30, bank 0); each animation
-; step uploads the selected frame's 49 tiles in one VBlank with general-purpose
-; DMA. Tile maps, attributes and palettes never change, so slide-outs, text
-; boxes and palette rebuilds behave exactly as they do for static pictures.
+; Animated trainer pictures.
+; Each class in TrainerPicAnimations has a strip of 56x56 frames, the first
+; matching its static picture. Each step uploads one frame's 49 tiles in a
+; single VBlank, leaving maps and palettes alone.
 
 CHAMPION_PIC_FRAMES EQU 6
 TRAINER_PIC_ANIM_ENTRY_LENGTH EQU 1 + 2 + 2 + 2
 
 AnimateTrainerFrontpic::
-; Play the opposing trainer picture's animation once, if [wTrainerClass] has
-; one. The static picture must already be loaded at vTiles2 and on screen.
+; Play [wTrainerClass]'s animation once, if it has one. Its static picture
+; must already be on screen.
 	farcall CheckBattleScene
 	ret c
 
@@ -79,8 +74,7 @@ TrainerPicAnim_ShowFrame:
 	ldh a, [rVBK]
 	push af
 
-; rgbgfx -h stores the strip column-major: each 8-pixel column holds every
-; frame's 7 tiles in turn. Gather this frame's seven columns in picture order.
+; The strip is stored column by column, so gather this frame's 7 columns.
 	push de
 	ld de, wDecompressScratch
 	ld b, 7

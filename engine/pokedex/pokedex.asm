@@ -330,8 +330,7 @@ Pokedex_InitMainScreen:
 	ld a, 7
 	ld [wDexListingHeight], a
 	call Pokedex_PrintListing
-	; Fade in from the Start menu's white (only when opening the Pokedex),
-	; then restore the Pokedex's own OBJ palette mapping.
+	; Fade in if opened from the Start menu, then restore the OBJ palettes.
 	farcall MenuFadeInIfPending
 	call Pokedex_ApplyUsualPals
 	call Pokedex_IncrementDexPointer
@@ -1678,10 +1677,7 @@ Pokedex_PrintListing:
 	pop hl
 	jp PlaceString
 
-; Print the regional (family-grouped) dex number above a listing entry, in every
-; dex mode. The row above each name is blank in all modes, so this never
-; overlaps, and the number now always matches the one on the dex entry screen
-; instead of the raw internal species index.
+; Print the regional number above each entry. That row is always blank.
 Pokedex_PrintDexNumber:
 	push hl
 	push de
@@ -1770,8 +1766,7 @@ Pokedex_CheckSeen:
 ; Returns nz if the selected Pokémon has been seen.
 	push de
 	push hl
-	; An empty listing only holds the $ffff terminator. Its "seen" flag would be
-	; read from unrelated memory, and A could open an entry for no species.
+	; An empty list has no valid entry to select.
 	ld hl, wDexListingEnd
 	ld a, [hli]
 	or [hl]
@@ -1818,8 +1813,7 @@ Pokedex_OrderMonsByMode:
 	ret
 
 .nothing_seen
-	; Blank the whole list: the main screen prints every visible row, so rows
-	; left holding old data would be drawn as garbage names.
+	; Blank the whole list, as every visible row is printed.
 	ld bc, (NUM_POKEMON + 1) * 2
 	call ByteFill
 	xor a
@@ -1834,8 +1828,7 @@ Pokedex_OrderMonsByMode:
 	dw Pokedex_ABCMode
 
 .OldMode:
-	; Keep the legacy order, inserting Gorochu after Raichu without changing
-	; the internal species IDs used by saves, encounters and the seen flags.
+	; Insert Gorochu after Raichu. The species IDs don't change.
 	ld hl, wPokedexOrder
 	ld bc, 0
 .old_mode_loop
@@ -1883,8 +1876,7 @@ Pokedex_OrderMonsByMode:
 	cp LOW(NUM_POKEMON)
 	jr nz, .old_mode_loop
 
-	; Find the last seen entry in the displayed order, rather than using the
-	; highest internal ID (Gorochu's appended ID would expose the whole list).
+	; Find the last seen entry in display order, not by ID.
 	ld bc, NUM_POKEDEX_ENTRIES
 	ld hl, wPokedexOrder + (2 * NUM_POKEDEX_ENTRIES) - 1
 .old_mode_last_seen_loop
@@ -1995,17 +1987,14 @@ INCLUDE "data/pokemon/dex_order_alpha.asm"
 
 INCLUDE "data/pokemon/dex_order_new.asm"
 
-; Return the 1-based regional dex number for a species index without changing
-; the internal species constants used by parties and save data.
-; in: hl = internal species index
-; out: hl = position in NewPokedexOrder
+; in: hl = species index
+; out: hl = regional number, starting from 1
 GetRegionalDexNumber:
 	ld d, h
 	ld e, l
 	; fallthrough
 GetRegionalDexNumber_DE::
-; Same, but takes the species index in de. farcall entry point: the farcall
-; macro loads hl with the target address, so hl can't carry the argument.
+; Same, but takes the species index in de, for farcalls.
 	ld a, d
 	cp HIGH(AEGISLASH_BLADE)
 	jr nz, .canonical

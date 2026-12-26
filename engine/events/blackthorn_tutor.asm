@@ -1,5 +1,5 @@
-; Append only species-specific fallback moves to Blackthorn's egg-move menu.
-; Read the selected party species again: the egg scan temporarily used its root.
+; Add species-specific moves to the menu. Read the species again, as the egg
+; move scan used its first stage.
 BlackthornMoveTutor_AddTeachableMoves:
 	ld a, MON_SPECIES
 	call GetPartyParamLocation

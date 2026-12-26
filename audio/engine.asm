@@ -526,9 +526,8 @@ PlayDanger:
 	bit DANGER_ON_F, a
 	ret z
 
-	; Once DANGER_BEEP_LIMIT beeps have played, switch the alarm off so
-	; channel 1 goes back to the music. wDangerBeepCount is only cleared
-	; when HP leaves the red zone, so it won't start up again before then.
+	; Stop the alarm after DANGER_BEEP_LIMIT beeps. wDangerBeepCount resets once
+	; HP leaves the red zone.
 	ld d, a
 	ld a, [wDangerBeepCount]
 	cp DANGER_BEEP_LIMIT

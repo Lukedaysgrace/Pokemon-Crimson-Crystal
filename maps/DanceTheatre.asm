@@ -262,14 +262,11 @@ TrainerKimonoGirlYumi:
 	reloadmapafterbattle
 	end
 
-; A genuine map entry after starting is a forfeiture. Battle/menu reloads
-; and Continue use other setup paths and do not run MAPCALLBACK_NEWMAP.
-; Ecruteak City's entry callback also calls this as soon as the player exits.
+; Entering the map again means the player left the challenge. Reloads and
+; Continue don't run MAPCALLBACK_NEWMAP.
 KimonoChallengeLeaveTheatre:
-; Subroutine (scall/farscall) used by the Dance Theatre and Ecruteak City NEWMAP
-; callbacks. It must end with `end`, not `return`: inside a map callback
-; `return` stops the whole callback, so the caller's remaining commands never
-; ran (Ecruteak's fly point was never set) and its script-stack frame leaked.
+; Called by NEWMAP callbacks, so it must end with `end`, as `return` would
+; stop the whole callback.
 	checkevent EVENT_KIMONO_CHALLENGE_STARTED
 	iffalse .Done
 	checkevent EVENT_KIMONO_CHALLENGE_COMPLETE
@@ -283,7 +280,7 @@ KimonoChallengeIntroduction:
 	checkevent EVENT_KIMONO_CHALLENGE_STARTED
 	iftrue .Done
 	setevent EVENT_KIMONO_CHALLENGE_STARTED
-; Previously beaten girls on existing saves cannot count toward a new run.
+; Older saves may have some girls beaten already.
 	checkevent EVENT_BEAT_KIMONO_GIRL_NAOKO
 	iftrue .AlreadyBattled
 	checkevent EVENT_BEAT_KIMONO_GIRL_SAYO

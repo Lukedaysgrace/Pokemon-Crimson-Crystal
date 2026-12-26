@@ -12,8 +12,7 @@ BattleCommand_PsychUp:
 	ld l, e
 	pop de
 .pointers_correct
-	; Modern Psych Up also copies neutral stages, clearing the user's own
-	; changes. Copying stages bypasses Contrary and stat-drop protection.
+	; Copies neutral stages too. Contrary and stat protection don't matter.
 	ld b, NUM_LEVEL_STATS
 .loop2
 	ld a, [hli]
@@ -21,8 +20,7 @@ BattleCommand_PsychUp:
 	inc de
 	dec b
 	jr nz, .loop2
-	; Focus Energy is the supported critical-hit stage effect and is copied
-	; too; clear it on the user when the target has no Focus Energy.
+	; Copy Focus Energy too, or clear it.
 	ld a, BATTLE_VARS_SUBSTATUS4_OPP
 	call GetBattleVar
 	and 1 << SUBSTATUS_FOCUS_ENERGY

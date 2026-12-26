@@ -17,9 +17,7 @@ GoldenrodPokecenter1F_MapScripts:
 	db 0 ; callbacks
 
 .MeetBill:
-	; Once Bill has finished in Ecruteak he is home with his folks, so a
-	; player who went there first (or an older save) skips this meeting. So
-	; does one who has already beaten Clair, since the Stat Relay is running.
+	; Skip this if Bill was already met, or if Clair was beaten.
 	checkevent EVENT_MET_BILL
 	iffalse .SkipMeeting
 	checkevent EVENT_BEAT_CLAIR
@@ -142,8 +140,7 @@ GoldenrodPokecenter1FRelayVisitor:
 	jumptextfaceplayer GoldenrodPokecenter1FRelayVisitorMaintenanceText
 
 GoldenrodPokecenter1F_GSBallSceneLeft:
-	; Bill calls about it once Misty's date on Route 25 has been interrupted,
-	; which is also what brings her and her trainers back to their gym.
+	; Bill calls about it after Misty's date.
 	checkevent EVENT_TRAINERS_IN_CERULEAN_GYM
 	iftrue .cancel
 	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
@@ -275,8 +272,7 @@ GoldenrodPokecenter1FFeebasSalesmanScript:
 	writetext GoldenrodPokecenter1FFeebasSalesmanSuckerText
 	waitbutton
 	closetext
-; From (9, 9), take the left route to the door at (7, 15)
-; if the player is standing directly below him.
+; Take the left route if the player is in the way.
 	readvar VAR_YCOORD
 	ifequal 10, .LeaveLeftFirst
 	applymovement GOLDENRODPOKECENTER1F_FEEBAS_SALESMAN, GoldenrodPokecenter1FFeebasSalesmanLeavesDownFirstMovement

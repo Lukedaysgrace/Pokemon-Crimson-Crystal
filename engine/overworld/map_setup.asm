@@ -39,9 +39,7 @@ ReadMapSetupScript:
 	ld h, [hl]
 	ld l, a
 
-	; Map setup commands do not use parameters. Keep all eight bank bits so
-	; command routines can live in the upper half of a 4 MiB MBC30 ROM.
-	; Masking bit 7 here made a routine in bank $80 execute from bank $00.
+	; Keep all eight bank bits, as commands can be in banks $80 and up.
 	ld a, b
 	rst FarCall
 
@@ -190,9 +188,6 @@ UpdateSavedMapObjects:
 	farcall LoadMapAttributes
 	jp LoadObjectsRunCallback_02
 
-; unused
-	ret
-
 DelayClearingOldSprites:
 	ld hl, wPlayerSpriteSetupFlags
 	set PLAYERSPRITESETUP_RESET_ACTION_F, [hl]
@@ -214,17 +209,14 @@ CheckReplacePlayerSprite:
 	ret
 
 .ok
-	call ReplacePlayerSprite
-	ret
+	jp ReplacePlayerSprite
 
 .CheckBiking:
 	and a
 	ld hl, wBikeFlags
 	bit BIKEFLAGS_ALWAYS_ON_BIKE_F, [hl]
 	ret z
-	; The Bike Shop hands out either a BICYCLE or a SKATEBOARD, never both,
-	; so put the player on whichever one they own. (No BICYCLE and no
-	; SKATEBOARD can't happen past the gates; default to the bike then.)
+	; The Bike Shop only gives out one of the two, so use the one the player has.
 	ld a, [wCurItem]
 	push af
 	ld a, BICYCLE
@@ -264,8 +256,7 @@ CheckReplacePlayerSprite:
 	cp ENVIRONMENT_5
 	jr z, .checkbiking
 	cp DUNGEON
-	jr z, .checkbiking
-	jr .nope
+	jr nz, .nope
 .checkbiking
 	ld a, [wPlayerState]
 	cp PLAYER_BIKE
@@ -301,8 +292,7 @@ CheckReplacePlayerSprite:
 
 FadeOldMapMusic:
 	ld a, 6
-	call SkipMusic
-	ret
+	jp SkipMusic
 
 RetainOldPalettes:
 	farcall _UpdateTimePals
@@ -315,7 +305,7 @@ RotatePalettesRightMapAndMusic:
 	ld a, [wMusicFadeID + 1]
 	ld a, $4
 	ld [wMusicFade], a
-	; Same 10-frame fade to white Polished uses when leaving a map.
+	; 10-frame fade to white
 	ldh a, [hCGB]
 	and a
 	jp z, RotateThreePalettesRight

@@ -1,7 +1,5 @@
-; The order the cards are listed in, which is mostly that of the second game: its new
-; cards are next to the others of their Pokémon, although their IDs come after all the
-; old ones. its new Trainers are after the old ones.
-; made from the two games' card_constants.asm
+; The order the cards are listed in. New cards are next to the others of their
+; Pokémon, new Trainers after the old ones.
 
 SECTION "Card Order", ROMX
 

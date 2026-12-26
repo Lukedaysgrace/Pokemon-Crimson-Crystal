@@ -23,8 +23,8 @@ OlivinePort_MapScripts:
 	iffalse .NoTicket
 	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
 	iftrue .OpenPort
-; Keep the exit open after a completed prepaid return, including reloaded
-; saves made on the dock. Boarding eastbound still checks the real ticket.
+; Keep the exit open after a prepaid return, even after reloading. Boarding
+; still needs the ticket.
 	checkevent EVENT_ELM_CALLED_AFTER_SURGE
 	iffalse .NoTicket
 	checkevent EVENT_ELM_PAID_RETURN_FARE
@@ -50,12 +50,10 @@ OlivinePort_MapScripts:
 .LeaveFastShipScript:
 	applymovement PLAYER, MovementData_0x74a32
 	appear OLIVINEPORT_SAILOR1
-; A prepaid arrival has no permanent ticket yet. Let the player walk out
-; past the boarding checkpoint; a later port visit rechecks the ticket.
+; A prepaid passenger has no ticket yet, so let them out past the sailor.
 	disappear OLIVINEPORT_SAILOR2
 	setscene SCENE_DEFAULT
-; The first trip can now start in Kanto. Retire the rescue quest on arrival
-; at either port, rather than only when first arriving in Vermilion.
+; The first trip may have started in Kanto, so end the quest at either port.
 	setevent EVENT_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1
 	setevent EVENT_FAST_SHIP_CABINS_SE_SSE_GENTLEMAN
 	setevent EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP

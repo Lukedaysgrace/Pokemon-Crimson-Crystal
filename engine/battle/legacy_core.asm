@@ -154,7 +154,7 @@ HandleUserBerserkGene_Core::
 	push af
 	ld b, SP_ATTACK
 	call .raise
-	pop bc ; b = whether Attack rose, a = whether Special Attack rose
+	pop bc ; b = whether Attack rose, a = whether Special Attack did
 	ld hl, BattleText_BerserkGeneRaisedBoth
 	and a
 	jr z, .attack_only
@@ -201,9 +201,7 @@ HandleUserBerserkGene_Core::
 	ret
 
 ComputeEnemyHPPercentage:
-; Compute hMultiplicand * 100 / max HP without ever using a zero divisor.
-; Shift the 16-bit divisor and multiplier together until the divisor fits
-; in one byte. For max HP below 256 (including 1-3), no shift is needed.
+; HP * 100 / max HP. Shift both until the divisor fits in one byte.
 	ld hl, wEnemyMonMaxHP
 	ld a, [hli]
 	ld b, [hl]
@@ -239,8 +237,7 @@ CheckPlayerFaintedWithCheat::
 	ld a, [hli]
 	or [hl]
 	ret nz
-	call KeepPlayerAtOneHP
-	ret
+	jp KeepPlayerAtOneHP
 
 CheckBattleHPIsZero_Overflow:
 	ld a, [hli]
@@ -248,10 +245,7 @@ CheckBattleHPIsZero_Overflow:
 	ret
 
 KeepPlayerAtOneHP::
-; The battle struct and party struct are separate copies. Keep both at 1 HP
-; immediately so ending one battle and starting another cannot make party
-; validation see a fainted active mon while the invincibility cheat says it
-; survived.
+; Update the party struct too, so the next battle doesn't see a fainted mon.
 	xor a ; the player area
 	farcall_a DB_AreaHoldsPlayerMon
 	ret z ; (double battles: a foe mirrored into the player area)
@@ -274,8 +268,7 @@ _BattleRandom::
 ; To circumvent this a shared PRNG is used instead.
 
 IF DEF(DEBUG_BATTLE)
-; Battle tester RNG control: forced mode returns a fixed value, seeded mode
-; runs the deterministic link-battle PRNG stream even out of link mode.
+; Battle tester: fixed or seeded random values.
 	ldh a, [hDebugRNGMode]
 	and a
 	jr z, .no_debug_rng
@@ -354,11 +347,8 @@ ENDC
 	ret
 
 AI_SwitchOrTryItemBeforePlayer::
-; Battle_PlayerFirst: an AI switch or item use resolves before the player's
-; move, so for move-order checks the enemy has already acted this turn. As
-; in Showdown, the player's Analytic then boosts (its target won't move),
-; Sucker Punch fails, and Stench/flinch can't hit a mon that won't move.
-; Returns AI_SwitchOrTryItem's carry (set = the AI switched or used an item).
+; The AI's switch or item comes first, so mark the enemy as having acted.
+; Returns AI_SwitchOrTryItem's carry.
 	farcall AI_SwitchOrTryItem
 	ret nc
 	ld a, 1

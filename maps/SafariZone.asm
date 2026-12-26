@@ -9,9 +9,7 @@ SafariZone_MapScripts:
 	db 1 ; callbacks
 	callback MAPCALLBACK_NEWMAP, .StartGame
 
-; Hands out the balls and the step allowance on the way in. Does nothing
-; if a game is already running, so this is safe on a save-and-reload or
-; on walking back down from the SAFARI ZONE NORTH.
+; Does nothing if a game is already running.
 .StartGame:
 	special StartSafariGame
 	return

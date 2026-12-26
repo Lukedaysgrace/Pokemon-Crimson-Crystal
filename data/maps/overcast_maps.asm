@@ -1,5 +1,4 @@
-; Generic daily overcast areas. Adjacent maps intentionally share one roll.
-; Only areas in WeatherAreaPointers can be selected for the daily 4+4 pool.
+; Areas for the daily weather. Nearby maps share one.
 
 WeatherAreaPointers:
 	; Johto
@@ -138,8 +137,7 @@ WeatherArea_Indigo:
 	map_id ROUTE_23
 	db -1
 
-; Scripted and climate-specific groups are deliberately outside the generic
-; picker. Their conditions are handled before the eight daily area selections.
+; These have their own weather, checked before the daily areas.
 CherrygroveWeatherMaps:
 	map_id CHERRYGROVE_CITY
 	db -1

@@ -6,14 +6,10 @@ _MainMenu:
 	ld a, e
 	ld [wMapMusic], a
 	call PlayMusic
-	; The title screen faded out to white; keep it white so the main menu
-	; can fade in once it's drawn.
+	; Stay white until the main menu fades in.
 	call ClearPalettes
 	farcall MainMenu
 	jp StartTitleScreen
-
-; unused
-	ret
 
 PrintDayOfWeek:
 	push de
@@ -48,8 +44,7 @@ NewGame_ClearTileMapEtc:
 	call ClearTileMap
 	call LoadFontsExtra
 	call LoadStandardFont
-	call ClearWindowData
-	ret
+	jp ClearWindowData
 
 MysteryGift:
 	call UpdateTime
@@ -97,8 +92,7 @@ AreYouABoyOrAreYouAGirl:
 	ret
 
 ConfirmPlayerChoice:
-; Show the chosen trainer full size and ask whether that is really them.
-; Returns carry if they want to pick again.
+; Ask whether the chosen trainer is right. Carry to pick again.
 	call RotateThreePalettesRight
 	call ClearTileMap
 	call LoadFontsExtra
@@ -178,9 +172,7 @@ _ResetWRAM:
 	ld [wCurBox], a
 	ld [wSavedAtLeastOnce], a
 
-	; Empty the active storage boxes (names, themes, pointers). The backup
-	; snapshot is left alone until the first save so an abandoned new game
-	; cannot damage the previous save file.
+	; Empty the active boxes. The backup is kept until the first save.
 	farcall InitializeBoxes
 
 	ld hl, wNumItems
@@ -341,7 +333,7 @@ Continue:
 	farcall TryLoadSaveFile
 	jp c, .FailToLoad
 	farcall _LoadData
-	; Remove the old Pokégear contact from existing saves.
+	; Remove the old Pokégear contact from old saves.
 	ld c, PHONE_CRYSTAL
 	farcall DelCellNum
 	farcall UpdateLevelCap
@@ -652,7 +644,7 @@ OakSpeech:
 	ld de, MUSIC_ROUTE_30
 	call PlayMusic
 
-	; Fade from black straight to white, like Polished Crystal/Coral.
+	; Fade from black straight to white.
 	ld c, 31
 	call FadeToWhitePals
 	xor a
@@ -731,9 +723,7 @@ OakText1:
 OakText2:
 	text_far _OakText2
 	text_asm
-	; Make sure the entire sentence, through "#MON.", is on screen before
-	; the animation starts loading graphics (which otherwise holds up the
-	; last letters and makes them appear staggered), then pause briefly.
+	; Finish the text before loading graphics, which would slow it down.
 	call WaitBGMap
 	ld c, 10
 	call DelayFrames
@@ -747,8 +737,7 @@ OakText2:
 	ld c, ANIM_MON_MENU
 	predef HOF_AnimateFrontpic
 	call WaitSFX
-	; Ignore anything pressed or held during the animation: only a fresh
-	; press of A/B after Phanpy finishes moves the dialogue on.
+	; Ignore buttons held during the animation.
 	call DelayFrame
 	call GetJoypad
 	xor a
@@ -835,15 +824,6 @@ NamePlayer:
 .Mint:
 	db "MINT@@@@@@@"
 
-Unreferenced_Function60e9:
-	call LoadMenuHeader
-	call VerticalMenu
-	ld a, [wMenuCursorY]
-	dec a
-	call CopyNameFromMenu
-	call CloseWindow
-	ret
-
 StorePlayerName:
 	ld a, "@"
 	ld bc, NAME_LENGTH
@@ -903,8 +883,7 @@ ShrinkPlayer:
 	call DelayFrames
 
 	call RotateThreePalettesRight
-	call ClearTileMap
-	ret
+	jp ClearTileMap
 
 Intro_RotatePalettesLeftFrontpic:
 	ld hl, IntroFadePalettes
@@ -926,21 +905,6 @@ IntroFadePalettes:
 	dc 3, 3, 1, 0
 	dc 3, 2, 1, 0
 .End
-
-Intro_WipeInFrontpic:
-	ld a, $77
-	ldh [hWX], a
-	call DelayFrame
-	ld a, %11100100
-	call DmgToCgbBGPals
-.loop
-	call DelayFrame
-	ldh a, [hWX]
-	sub $8
-	cp -1
-	ret z
-	ldh [hWX], a
-	jr .loop
 
 Intro_PrepTrainerPic:
 	ld de, vTiles2

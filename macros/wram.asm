@@ -27,7 +27,7 @@ box_struct: MACRO
 \1CaughtLocation:: db
 \1Level::          db
 \1Personality::    db
-\1HiddenPowerType:: db ; type constant chosen at the Hidden Power Guy (0 = default)
+\1HiddenPowerType:: db ; type constant (0 = default)
 \1End::
 ENDM
 

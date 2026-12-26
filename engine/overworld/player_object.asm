@@ -13,8 +13,7 @@ BlankScreen:
 	ld a, $7
 	call ByteFill
 	call WaitBGMap2
-	call SetPalettes
-	ret
+	jp SetPalettes
 
 SpawnPlayer:
 	ld a, -1
@@ -862,8 +861,7 @@ QueueFollowerFirstStep:
 
 RefreshObjectSpriteTiles::
 ; Update OBJECT_SPRITE_TILE for active object structs after a sprite refresh.
-	ld a, NUM_OBJECT_STRUCTS
-	ld e, a
+	ld e, NUM_OBJECT_STRUCTS
 	xor a
 .loop
 	push af

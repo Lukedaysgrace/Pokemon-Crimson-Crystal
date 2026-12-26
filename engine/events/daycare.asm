@@ -203,7 +203,7 @@ DayCare_AskWithdrawBreedMon:
 .check_money
 	ld de, wMoney
 	ld bc, wStringBuffer2 + 2
-	farcall CompareMoney
+	call CompareMoney
 	jr c, .not_enough_money
 	ld a, [wPartyCount]
 	cp PARTY_LENGTH
@@ -229,7 +229,7 @@ DayCare_AskWithdrawBreedMon:
 DayCare_GetBackMonForMoney:
 	ld bc, wStringBuffer2 + 2
 	ld de, wMoney
-	farcall TakeMoney
+	call TakeMoney
 	ld a, DAYCARETEXT_WITHDRAW
 	call PrintDayCareText
 	ld a, [wCurPartySpecies]
@@ -471,18 +471,9 @@ DayCareManOutside:
 	text_end
 
 DayCare_GiveEgg:
-; wEggMon can be stale or zeroed by the time an egg is handed over: it is only
-; ever populated by DayCare_InitBreeding, while DAYCAREMAN_HAS_EGG_F is set
-; independently by DayCareStep. A zeroed struct yields a level 0 egg, and level
-; 0 breaks the stats screen's exp-to-next-level maths badly enough to hang it.
-;
-; Every egg hatches at EGG_LEVEL regardless, so don't trust the struct for any
-; of this. Write the level and a matching experience total unconditionally
-; here; both are copied into the party slot below.
-;
-; CalcExpAtLevel reads wBaseGrowthRate, so the Egg's own base data has to be
-; loaded first. Without this it uses whatever species was loaded last and the
-; hatchling ends up with an experience total that doesn't match its level.
+; wEggMon's level and exp aren't reliable, so set them here. A level 0 egg
+; would hang the stats screen.
+; CalcExpAtLevel needs the egg's base data.
 	ld a, [wEggMonSpecies]
 	ld [wCurSpecies], a
 	call GetBaseData
@@ -516,8 +507,7 @@ DayCare_GiveEgg:
 	ld a, -1
 	ld [hl], a
 
-; wEggNick is zero-filled with no "@" terminator if DayCare_InitBreeding never
-; finished, which leaves the party menu printing past the end of the name.
+; wEggNick may have no terminator.
 	ld hl, wEggNick
 	ld de, .EggName
 	call CopyName2
@@ -561,10 +551,7 @@ DayCare_GiveEgg:
 	ld b, FALSE
 	predef CalcMonStats
 	pop bc
-; wEggMon is a box-sized struct, so the CopyBytes above never reaches
-; MON_STATUS and it would otherwise keep whatever the previous occupant of this
-; party slot left there. A stale status byte makes the Egg take poison damage
-; in the overworld.
+; wEggMon has no status byte, so clear the party slot's old one.
 	ld hl, MON_STATUS
 	add hl, bc
 	ld d, h
@@ -602,7 +589,7 @@ DayCare_InitBreeding:
 	ld a, [wDayCareMan]
 	bit DAYCAREMAN_HAS_MON_F, a
 	ret z
-	callfar CheckBreedmonCompatibility
+	call CheckBreedmonCompatibility
 	ld a, [wBreedingCompatibility]
 	and a
 	ret z
@@ -687,7 +674,7 @@ DayCare_InitBreeding:
 	xor a
 	ld [wBuffer1], a
 	predef FillMoves
-	farcall InitEggMoves
+	call InitEggMoves
 	ld hl, wEggMonID
 	ld a, [wPlayerID]
 	ld [hli], a
@@ -792,13 +779,9 @@ DayCare_InitBreeding:
 	ld hl, wEggMonDVs
 	ld a, PERFECT_ATKDEF_DV
 	ld [hli], a
-	ld a, PERFECT_SPDSPC_DV
-	ld [hl], a
+	ld [hl], PERFECT_SPDSPC_DV
 	ld de, wEggMonPokerusStatus
-; The DV inheritance above leaves wMonType as TEMPMON. InitMonShinyGender treats
-; any non-zero wMonType as a trainer's Pokemon, which shiny-locks the Egg and
-; rolls its gender out of BTTrainerClassGenders using whatever wOtherTrainerClass
-; was last set to. A bred Egg is a party mon, so say so.
+; InitMonShinyGender treats other types as trainer mons, which can't be shiny.
 	xor a ; PARTYMON
 	ld [wMonType], a
 	farcall InitMonShinyGender
@@ -808,10 +791,8 @@ DayCare_InitBreeding:
 	db "EGG@"
 
 DayCare_GetEggAbilitySlot:
-; The species parent has already been selected in wBreedMotherOrNonDitto:
-; the mother for ordinary pairs, or the non-Ditto parent for Ditto pairs.
-; Inherit its slot (not its ability name, which can change with evolution).
-; wCurBaseData describes the offspring. Returns a = supported ability slot.
+; Inherit the ability slot of the mother, or the non-Ditto parent.
+; wCurBaseData = the offspring's. Returns a = ability slot.
 	push bc
 	ld a, [wBreedMotherOrNonDitto]
 	and a

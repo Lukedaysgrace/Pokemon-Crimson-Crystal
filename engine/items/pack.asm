@@ -1538,11 +1538,6 @@ PC_Mart_BallsPocketMenuHeader:
 	dba PlaceMenuItemQuantity
 	dba UpdateItemDescription
 
-Text_PackNoItems:
-	; No items.
-	text_far UnknownText_0x1c0b9a
-	text_end
-
 Text_ThrowAwayHowMany:
 	; Throw away how many?
 	text_far UnknownText_0x1c0ba5
@@ -1586,12 +1581,6 @@ Text_MoveItemWhere:
 Text_PackEmptyString:
 	;
 	text_far UnknownText_0x1c0c83
-	text_end
-
-TextJump_YouCantUseItInABattle:
-	; Doesn't seem to be used anywhere
-	; "You can't use it in a battle."
-	text_far Text_YouCantUseItInABattle
 	text_end
 
 PackMenuGFX:

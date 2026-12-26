@@ -1,6 +1,6 @@
 ; Pics are defined in gfx/pics.asm
 
-	dba EggPic ; EGG is now -3, so it must go *above* the label
+	dba EggPic ; EGG is -3, so it goes above the label
 	dbw -1, -1 ; unused
 	dbw -1, -1 ; unused
 	dbw -1, -1 ; unused

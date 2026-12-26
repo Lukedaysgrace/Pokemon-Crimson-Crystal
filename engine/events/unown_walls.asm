@@ -117,8 +117,7 @@ DisplayUnownWords:
 	and a
 	jr z, .load
 
-	ld d, $0
-	ld e, $5
+	ld de, $5
 .loop
 	add hl, de
 	dec a

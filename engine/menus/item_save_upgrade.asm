@@ -1,6 +1,4 @@
-; Upgrade v3/v4 saves in place after validating both the data checksum and
-; move table. The upgraded data and conversion tables get fresh checksums.
-; Outer validation/checksum bytes, box records and metadata never move.
+; Upgrade v3/v4 saves in place, after checking their checksums and move table.
 
 upgrade_item_copy: MACRO
 	ld a, BANK(\1SaveData)
@@ -63,13 +61,12 @@ upgrade_item_copy: MACRO
 	ld a, BANK(\1SaveData)
 	call GetSRAMBank
 
-	; A reset must never make partially expanded data look like a legacy copy
-	; with a valid checksum. Restore this signature only after all tables and
-	; checksums are committed; the other copy remains available for fallback.
+	; Restore this signature last, so a reset can't leave half-expanded data
+	; looking valid.
 	xor a
 	ld [\1CheckValue1], a
 
-	; Copy the meaningful suffix blocks back-to-front over reclaimed padding.
+	; Copy the blocks back to front, as they overlap.
 	ld hl, LEGACY_\1PlayerData + LEGACY_wFishingContestRoster - LEGACY_wPlayerData + NUM_FISHING_CONTESTANTS - 1
 	ld de, \1PlayerData + wFishingContestRoster - wPlayerData + NUM_FISHING_CONTESTANTS - 1
 	ld bc, LEGACY_wFishingContestRoster + NUM_FISHING_CONTESTANTS - LEGACY_wJackFightCount
@@ -103,8 +100,7 @@ upgrade_item_copy: MACRO
 	ld b, MAX_ITEMS
 	call ExpandLegacyItemRows
 
-	; Old party/daycare held bytes are legacy indices. In particular, TMs
-	; $c2-$c9 must not become the newly reserved Mail runtime tags.
+	; Old held items used different IDs, so convert them.
 	ld hl, \1PokemonData + wPartyMon1Item - wPokemonData
 	ld de, PARTYMON_STRUCT_LENGTH
 	ld b, PARTY_LENGTH
@@ -198,8 +194,7 @@ MoveItemSaveBack:
 	ret
 
 ExpandLegacyItemRows:
-; hl points at the last old quantity; de at its new destination. All list
-; capacity is expanded, so a terminator in an unused slot is also preserved.
+; hl = the last old quantity, de = its new destination.
 .loop
 	ld a, [hld]
 	ld [de], a
@@ -207,8 +202,7 @@ ExpandLegacyItemRows:
 	ld a, [hld]
 	ld [de], a
 	dec de
-	; A byte terminator must become $ff in the high byte too. Extra unused
-	; terminators are harmless; active row counts remain authoritative.
+	; The high byte of a terminator must be $ff too.
 	cp $ff
 	ld a, 0
 	jr nz, .high
@@ -221,8 +215,7 @@ ExpandLegacyItemRows:
 	ret
 
 UpgradeLegacyHeldItemIDs:
-; hl = first held byte, de = stride, b = count. SRAM remains in the save
-; copy's bank. All allocated IDs are saved with this copy's conversion table.
+; hl = first held item, de = stride, b = count.
 .loop
 	ld a, [hl]
 	and a
@@ -256,8 +249,7 @@ UpgradeLegacyHeldItemIDs:
 	ret
 
 ItemUpgradeChecksum:
-; Local bank copy: farcall uses hl for its target, but this API takes hl as
-; the start of the data. Keep the checksum input pointer intact.
+; farcall would clobber hl, so this is a local copy.
 	ld de, 0
 .loop
 	ld a, [hli]

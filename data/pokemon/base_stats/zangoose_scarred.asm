@@ -1,4 +1,4 @@
-; Unique forest survivor. Offspring use ordinary Zangoose; Dire Claw is encounter-only.
+; Only found in the forest event. Its offspring are normal Zangoose.
 	db 0 ; species ID placeholder
 
 	db  85, 120,  75,  95,  55,  60

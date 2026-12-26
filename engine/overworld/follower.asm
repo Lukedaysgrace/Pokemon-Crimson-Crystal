@@ -1,6 +1,5 @@
-; Party follower: the selected party Pokemon walks behind the player.
-; Ported from Pokemon Crystal Clear v2.5.x (bank $7D follower core).
-; Routine comments give the Crystal Clear address each one was ported from.
+; Party follower, ported from Pokemon Crystal Clear v2.5.x.
+; Addresses in comments are the Crystal Clear originals.
 
 ; ------------------------------------------------------------------
 ; State helpers
@@ -87,8 +86,7 @@ FollowerCheckCanRelease:
 	ret
 
 FollowerCheckHealth:
-; 7D:42CA + 13:5C85 - carry (and in-ball state) on zero HP, sleep,
-; or an Egg (Eggs taken out of the PC have HP in this hack)
+; 7D:42CA + 13:5C85 - carry if fainted, asleep or an Egg (which can have HP)
 	ld a, [wFollowerPartyIndex]
 	call FollowerSlotIsEgg
 	jr z, .blocked
@@ -169,11 +167,11 @@ FollowerClampSpeciesIndex:
 ; ------------------------------------------------------------------
 
 FollowerWriteMapObject::
-; Called after a map's object_events are loaded. Writes the follower template
-; into the reserved last map object slot (CC kept this in map object 1).
+; Put the follower in the last map object slot, after the map's objects are
+; loaded.
 	ld a, [wCurMapObjectEventCount]
 	cp FOLLOWER_MAPOBJ
-	ret nc ; the map uses every slot; no follower on this map
+	ret nc ; the map uses every slot
 	ld hl, wMapObjects + FOLLOWER_MAPOBJ * OBJECT_LENGTH
 	ld a, -1
 	ld [hli], a ; MAPOBJECT_OBJECT_STRUCT_ID
@@ -212,8 +210,7 @@ FollowerTemplateSprite:
 	ret
 
 FollowerHasMapObject:
-; carry if this map has the follower slot (writing the template if a saved
-; game from before the follower existed is missing it)
+; carry if this map has the follower slot. Writes it if an old save lacks it.
 	call FollowerMapSlotAvailable
 	ret nc
 	ld a, [wMapObjects + FOLLOWER_MAPOBJ * OBJECT_LENGTH + MAPOBJECT_MOVEMENT]
@@ -447,7 +444,7 @@ FollowerRelease::
 	call FollowerInitHoverOffset
 	call FollowerFacePlayer
 	pop af
-	cp $f2
+	cp FOLLOWER_NO_FREE_TILE
 	call z, FollowerSetInvisible
 	call FollowerDecodeIndex
 	ld a, TRUE
@@ -475,8 +472,7 @@ FollowerRecheckAfterReload::
 	jp c, FollowerRemoveObject
 	call FollowerIsOut
 	jp c, FollowerRefreshAttributes ; already walking, but may have evolved
-	; Scripts such as the Battle Tower check the battle result after reloadmap.
-	; FollowerRelease uses wScriptVar for its own placement result.
+	; Preserve wScriptVar for scripts that check the battle result.
 	ld a, [wScriptVar]
 	push af
 	ld a, FOLLOWER_PENDING_SILENT
@@ -505,8 +501,7 @@ FollowerValidateSlot::
 	ld [wFollowerState], a
 	jp FollowerRemoveObject
 .ok
-	; Continue normally keeps the saved object structs. Remove the sprite
-	; too if the saved walking follower can no longer walk.
+	; A saved follower may no longer be able to walk.
 	jp FollowerRecallIfUnhealthy
 
 ; ------------------------------------------------------------------
@@ -514,9 +509,8 @@ FollowerValidateSlot::
 ; ------------------------------------------------------------------
 
 FollowerSnapshotParty::
-; 7D:4101 - remember which party record is the follower. CC copied the whole
-; record; this keeps a fingerprint of it (saved with the game) plus the party
-; size, so a later change to the party can be told apart from an evolution.
+; 7D:4101 - remember which party mon is the follower, using a fingerprint that
+; survives evolution
 	ld a, [wFollowerState]
 	and a
 	jr z, .clear
@@ -541,10 +535,9 @@ FollowerSnapshotParty::
 	ret
 
 FollowerGetIdentity:
-; a = party slot: b = species, d = OT ID ^ DVs ^ caught data, e = shiny and
-; gender flags, wFollowerIdentityScratch = personality (ball and ability).
-; Crimson gives every mon perfect DVs, so the DVs alone can't tell two of the
-; player's own mons apart; none of these change when a mon evolves.
+; a = party slot. Returns b = species, d = OT ID ^ DVs ^ caught data, e =
+; shiny and gender flags, wFollowerIdentityScratch = personality.
+; DVs alone aren't enough, as every mon has perfect ones.
 	push af
 	ld c, a
 	ld b, 0
@@ -585,8 +578,8 @@ FollowerGetIdentity:
 	ret
 
 FollowerMatchIdentity:
-; a = party slot, c = 0 to compare everything, nonzero to skip the species:
-; z if that party mon matches wFollowerIdentity
+; a = party slot, c = nonzero to ignore the species. z if it matches
+; wFollowerIdentity.
 	push bc
 	call FollowerGetIdentity
 	pop hl
@@ -647,8 +640,7 @@ FollowerRestoreAfterPartyChange::
 	ld a, [wFollowerIdentity]
 	and a
 	jr z, .fallback
-; still in its slot? With the party size unchanged it may also have evolved
-; there (new species, everything else the same).
+; still in its slot, or evolved there
 	call FollowerSlotStillValid
 	jr nc, .search
 	ld c, 0
@@ -683,15 +675,14 @@ FollowerRestoreAfterPartyChange::
 	jp FollowerRemoveObject
 
 FollowerCheckPartyChanged:
-; Catch changes such as evolution and new party members when the player
-; gets control back. Explicit swaps and removals track the actual slot,
-; since two party members can have the same fingerprint.
+; Notice evolutions and new party members once the player has control. Swaps
+; and removals are tracked directly.
 	ld a, [wFollowerState]
 	and a
 	ret z
 	ld a, [wFollowerSuppress]
 	cp FOLLOWER_SUPPRESS_CONTEST
-	ret z ; its slot is only hidden until the contest gives the party back
+	ret z ; hidden until the contest ends
 	call FollowerDecodeIndex
 	ld a, [wFollowerIdentity]
 	and a
@@ -711,7 +702,7 @@ FollowerCheckPartyChanged:
 	push af
 	call FollowerRestoreAfterPartyChange
 	pop af
-	ret nc ; it was in its ball: nothing on the map to redraw
+	ret nc ; it was in its ball
 	ld a, [wFollowerState]
 	and a
 	ret z ; gone (FollowerRestoreAfterPartyChange removed the object)
@@ -723,10 +714,8 @@ FollowerCheckPartyChanged:
 	jp FollowerCommitColors
 
 FollowerContestDropOff::
-; ContestDropOffMons is about to hide every party mon but the first for the
-; Bug-Catching or fishing contest. A follower further down the party sits the
-; contest out in its ball instead of being forgotten, and FollowerContestReturn
-; sends it back out afterwards. The lead takes part, so it keeps following.
+; The contests hide all party mons but the first. Another follower waits in
+; its ball until FollowerContestReturn.
 	ld a, [wFollowerState]
 	and a
 	ret z
@@ -752,8 +741,7 @@ FollowerContestReturn::
 	ret
 
 FollowerCommitColors:
-; FollowerApplyColors, then copy the slot's colors 1-3 straight to the
-; on-screen palettes (no map palette reload is coming to do it)
+; Apply the colors and copy them to the palettes on screen.
 	call FollowerApplyColors
 	ld a, [wFollowerColorSlot]
 	and FOLLOWER_COLOR_SLOT_MASK
@@ -826,7 +814,7 @@ FollowerPartySlotCleared::
 FollowerSwapPartyMons::
 ; 7D:4206 + 7D:41E6 - party mons b and c (zero-based) were swapped
 	ld a, [wFollowerSurfSlot]
-	dec a ; stored as a one-based slot (or a marker outside the party)
+	dec a ; stored as slot + 1, or a marker outside the party
 	call .swapped_slot
 	inc a
 	ld [wFollowerSurfSlot], a
@@ -870,19 +858,16 @@ FollowerSwapPartyMons::
 ; ------------------------------------------------------------------
 
 FollowerPlaceAfterLanding:
-; the player just stepped out of the water. The Surf user appears in the water
-; behind the player (it carried the player ashore) and follows onto land; any
-; other follower comes out of its ball on land beside the player.
-; a = $f2 if no free tile was found (it then waits hidden under the player)
+; The player left the water. The Surf user walks ashore behind the player,
+; others come out of their ball.
+; a = FOLLOWER_NO_FREE_TILE if no tile was free, so it waits under the player.
 	ld a, [wFollowerPartyIndex]
 	inc a
 	ld b, a
 	ld a, [wFollowerSurfSlot]
 	cp b
 	jr nz, FollowerPlaceBesidePlayer
-	; Only when the tile behind the player is the water just left. After a
-	; whiteout (or any warp) the Surf user is still remembered, and the tile
-	; behind the player may be a wall, a counter or an NPC.
+	; Only if the tile behind is really the water just left, not after a warp.
 	ld a, [wPlayerStepDirection]
 	cp NUM_DIRECTIONS
 	jr nc, FollowerPlaceBesidePlayer ; STANDING has no tile behind the step
@@ -895,13 +880,12 @@ FollowerPlaceAfterLanding:
 	call GetTileCollision
 	cp WATERTILE
 	jr nz, FollowerPlaceBesidePlayer
-	; A swimmer can start moving into the vacated tile on the frame the
-	; player lands. Apply the same occupancy and edge checks as on land.
+	; A swimmer may be moving into that tile.
 	call FollowerFindFreeNeighbor.CheckDirection
 	jr nc, FollowerPlaceBesidePlayer.place
 
 FollowerPlaceBesidePlayer:
-; a = $f2 if no free tile was found
+; a = FOLLOWER_NO_FREE_TILE if no free tile was found
 	call FollowerFindFreeNeighbor
 	jr c, .fail
 .place
@@ -912,13 +896,12 @@ FollowerPlaceBesidePlayer:
 	xor a
 	ret
 .fail
-	ld a, $f2
+	ld a, FOLLOWER_NO_FREE_TILE
 	ret
 
 FollowerFindFreeNeighbor:
-; d, e = a walkable tile next to the player: behind first, then either side,
-; and in front only as a last resort (the player's next step would walk
-; straight through it). Carry if none of the four neighbors is free.
+; d, e = a free tile next to the player: behind first, in front last. Carry if
+; none.
 	ld a, [wFollowerSceneDirection]
 	and a
 	jr z, .from_facing
@@ -1029,8 +1012,8 @@ FollowerFacePlayer:
 	jp FollowerSetFacing
 
 FollowerDirectionToPlayer:
-; 7D:4A05 - wFollowerPartyIndex = direction from the follower to the player
-; (or -1 if they share a tile); carry if a ledge jump was pending
+; 7D:4A05 - wFollowerPartyIndex = direction to the player, or -1 on the same
+; tile. Carry if a ledge jump was pending.
 	call FollowerGetObjectStruct
 	ret c
 	ld hl, OBJECT_NEXT_MAP_X
@@ -1146,7 +1129,7 @@ FollowerCheckHover:
 ; 7D:493D - carry if the follower hovers
 	call FollowerGetSpeciesIndex
 	ld de, FollowerHoverSpecies
-	jr FollowerSpeciesInList
+	; fallthrough
 
 FollowerSpeciesInList:
 ; carry if hl is in the -1-terminated dw list at de
@@ -1303,8 +1286,8 @@ FollowerFrameUpdate::
 	ret
 
 FollowerFlipFrame::
-; 01:4862 - a = facing step; returns the frame to use. Species on the
-; no-flip list use the unmirrored walking frame for both walking steps.
+; 01:4862 - a = facing step. Returns the frame to use. Some species never use
+; the mirrored one.
 	push hl
 	ld d, a
 	ld a, [wFollowerFlipException]
@@ -1334,8 +1317,7 @@ FollowerFlipFrame::
 ; ------------------------------------------------------------------
 
 FollowerReserveSprite::
-; Called from AddMapSprites: keep a walking-sprite VRAM slot for the
-; follower whenever one is selected (CC always reserved used-sprite slot 1).
+; Called from AddMapSprites: reserve a sprite slot for the follower.
 	call FollowerMapSlotAvailable
 	ret nc
 	ld a, [wFollowerState]
@@ -1359,8 +1341,8 @@ FollowerReserveSprite::
 	ret
 
 GetFollowerSprite::
-; 05:434B - resolve SPRITE_FOLLOWER for GetSprite.
-; Returns de = graphics, b = h = bank, c = tile count, l = sprite type, carry.
+; 05:434B - Returns de = graphics, b = h = bank, c = tile count, l = sprite
+; type, carry.
 	call FollowerGetGfxPointer
 	ld a, [hli]
 	ld b, a
@@ -1479,16 +1461,12 @@ FollowerGetOWPalette::
 	ld a, PAL_OW_RED
 	ret
 
-; ------------------------------------------------------------------
-; Exact Crystal Clear colors (CC 02:7A2B-02:7A58 keep OBJ palette 1 for the
-; follower). Crimson uses all eight OBJ palettes across the game, so each map
-; lends the follower one that nothing on it uses; otherwise the follower uses
-; its closest PAL_OW_* (FollowerPalettes).
-; ------------------------------------------------------------------
+; ---- Exact follower colors ----
+; The follower uses an OBJ palette that nothing else on the map needs, or the
+; closest PAL_OW_* if there is none.
 
 FollowerLoadMapRoofPaletteAndColors::
-; the last step of LoadMapPals (bank 2 is full), after every map-specific
-; OBJ palette override has been applied to wOBPals1
+; the last step of LoadMapPals, after all palette overrides
 	farcall LoadMapRoofPalette
 	call FollowerChooseColorSlot
 	call FollowerApplyColors
@@ -1640,8 +1618,8 @@ FollowerChooseColorSlot:
 	jr z, .rock_ok
 	set PAL_OW_ROCK, d
 .rock_ok
-	; weather particles borrow an OBJ slot of their own: snow and rain the
-	; silver one reserved above, sand the brown one, petals the pink one
+	; weather also needs a palette: silver for snow and rain, brown for sand, pink
+	; for petals
 	ldh a, [hCurWeather]
 	cp OW_WEATHER_SANDSTORM
 	jr nz, .not_sand
@@ -1656,8 +1634,7 @@ FollowerChooseColorSlot:
 	jr nc, .pond_ok
 	set PAL_OW_PINK, d
 .pond_ok
-	; The Battle Tower loads a new opponent after the map palettes are set.
-	; Keep the trainer colors available throughout the streak.
+	; The Battle Tower loads opponents later, so keep the trainer palettes.
 	ld a, [wMapGroup]
 	cp GROUP_BATTLE_TOWER_BATTLE_ROOM
 	jr nz, .player_color
@@ -1668,8 +1645,7 @@ FollowerChooseColorSlot:
 	or (1 << PAL_OW_BLUE) | (1 << PAL_OW_GREEN) | (1 << PAL_OW_BROWN) | (1 << PAL_OW_PURPLE)
 	ld d, a
 .player_color
-; Protect the walking player's colors even when Surfing Pikachu is on
-; screen. Dismounting changes sprites without reloading the map palettes.
+; Always keep the player's palette, as dismounting doesn't reload the map's.
 	ld a, [wPlayerGender]
 	bit PLAYERGENDER_FEMALE_F, a
 	ld a, SPRITE_GOLD
@@ -1780,9 +1756,7 @@ FollowerChooseColorSlot:
 	ret
 
 .SlotRepainted:
-; nz if colors 1-3 of wOBPals1 slot c differ from this time of day's
-; MapObjectPals at hl (color 0 is transparent for sprites; Flash darkness
-; only changes that one in the people palettes)
+; hl = MapObjectPals entry, c = slot of wOBPals1. nz if colors 1-3 differ.
 	push hl
 	ld a, c
 	add a
@@ -1944,8 +1918,7 @@ FollowerReloadGfx::
 	ldh [hUsedSpriteIndex], a
 	ld a, [hl]
 	ldh [hUsedSpriteTile], a
-	; copy the tiles with HDMA in one go: the default copy only moves eight
-	; tiles per frame and freezes the overworld while it waits
+	; HDMA is much faster than the default copy
 	ld a, [wSpriteFlags]
 	push af
 	set SPRITEFLAGS_FAST_TRANSFER_F, a
@@ -1992,13 +1965,12 @@ FollowerShowSpecies::
 ; ------------------------------------------------------------------
 
 FollowerPendingUpdate::
-; 7D:4511 - called from OWPlayerInput while the player is ready for input.
-; Carry (a = PLAYEREVENT_MAPSCRIPT) if it queued a script to run.
+; 7D:4511 - called while the player is ready for input. Carry and a =
+; PLAYEREVENT_MAPSCRIPT if it queued a script.
 	call FollowerCheckPartyChanged
 	call FollowerSceneRelease
 	ret c
-	; a cutscene left it standing away from the player (it stepped out of
-	; someone's way): it can't trail the player from there, so regroup
+	; a cutscene left it away from the player, so regroup
 	call FollowerIsStray
 	jr nc, .not_stray
 	ld a, BANK(FollowerRegroupScript)
@@ -2008,8 +1980,7 @@ FollowerPendingUpdate::
 	ld a, [wFollowerSurfSlot]
 	and a
 	jr nz, .try_landing
-	; Medicine and the Pokemon Center can heal a follower without reloading
-	; the map. Send it back out once the player has control again.
+	; It may have been healed, so send it out again.
 	call FollowerIsInBall
 	ret nc
 	call FollowerMapSlotAvailable
@@ -2026,15 +1997,12 @@ FollowerPendingUpdate::
 	jr .no_release
 
 .surf_land
-	; still surfing or riding: FollowerRelease would refuse, and the marker
-	; below would be left behind for the Bicycle's get-off release to misread
+	; still surfing or riding, so keep the marker for later
 	ld a, [wPlayerState]
 	and a ; PLAYER_NORMAL
 	ret nz
-	; Nobody to bring back, or a Fly/Dig/Teleport arrival already released it
-	; (those keep the marker): forget the marker. Releasing a walking follower
-	; again would replay the ball sound, and a stale Surf user could later be
-	; placed "behind" the player as if it had just carried them ashore.
+	; Nothing to bring back, so drop the marker. A stale one could misplace it
+	; later.
 	ld a, [wFollowerState]
 	and a
 	jr z, .forget_surf_slot
@@ -2047,8 +2015,7 @@ FollowerPendingUpdate::
 .update
 	ld a, FOLLOWER_PENDING_LANDING
 	call FollowerPendingRelease
-	; If the follower is still unable to walk, a later recovery should use
-	; normal placement and leave the earlier Surf user out of the decision.
+	; It still can't walk, so forget that it was the Surf user.
 .forget_surf_slot
 	xor a
 	ld [wFollowerSurfSlot], a
@@ -2066,8 +2033,8 @@ FollowerPendingRelease:
 	pop af
 	cp FOLLOWER_PENDING_SILENT
 	jp z, FollowerSetInvisible
-	; Now walking, wFollowerState is the one-based party slot. The landing
-	; caller clears wFollowerSurfSlot whether or not the release succeeded.
+	; wFollowerState is now the party slot + 1. The caller clears
+	; wFollowerSurfSlot.
 	ld a, [wFollowerState]
 	ld hl, wFollowerSurfSlot
 	cp [hl]
@@ -2080,21 +2047,15 @@ FollowerPendingRelease:
 	pop af
 	ret
 
-; ------------------------------------------------------------------
-; Cutscenes. CC's event scripts recall the follower before a scene walks the
-; player around (or someone walks through it) and send it out again after.
-; Crimson's scripts don't, so the script engine asks here first.
-; ------------------------------------------------------------------
+; ---- Cutscenes ----
+; Crystal Clear's scripts recall the follower themselves. Here, the script
+; engine checks for it.
 
 FollowerSceneCheckMovement::
-; c = map object a script is about to move, b:de = its movement data.
-; Carry if something has to happen to the follower first: de = the follower
-; script to run before the movement. When the player is walked somewhere the
-; follower simply trails along (FollowerSceneKeepUp), unless the walk would
-; step back onto it, jump, or an NPC is trailing the player too: then it goes
-; in its ball until the scene is over. Nobody walks through the follower:
-; when another object's walk crosses its tile, it steps aside to a free tile
-; off that path (or, with none, waits in its ball).
+; c = map object about to move, b:de = its movement. Carry and de = script if
+; the follower must act first.
+; It trails the player if it can, steps aside for others, and otherwise waits
+; in its ball.
 	call FollowerSceneCanRecall
 	ret nc
 	ld a, c
@@ -2205,7 +2166,7 @@ FollowerSceneCheckMovement::
 	and a ; not leading anyone
 	jr nz, .trail_loop
 	ld a, [wObjectFollow_Follower]
-	inc a ; an NPC trails the player: it would want the follower's tiles
+	inc a ; an NPC trails the player
 	jr nz, .any_step
 .trail_loop
 	call .GetStep
@@ -2304,8 +2265,8 @@ FollowerSceneCheckMovement::
 	ret
 
 .GetStep:
-; next movement byte at b:hl. Carry at the end of the data; otherwise z if it
-; doesn't move the object, nz with a = the byte if it steps or jumps.
+; b:hl = movement data. Carry at the end, z if it doesn't move the object,
+; else nz and a = the step.
 	dec c
 	jr z, .end
 	ld a, b
@@ -2396,9 +2357,8 @@ FollowerSidestepScripts:
 	dw FollowerSidestepRightScript
 
 FollowerSceneKeepUp::
-; c = map object a script is moving (SetFlagsForMovement_1 just froze
-; everyone else). If that is the player, or the leader the player is
-; following, let the follower keep walking behind the player.
+; c = map object being moved. If it's the player or their leader, let the
+; follower keep walking.
 	ld a, [wFollowerSuppress]
 	and a ; a script is holding it where it is
 	ret nz
@@ -2419,9 +2379,8 @@ FollowerSceneKeepUp::
 	ret
 
 FollowerHoldForScene::
-; a map script is about to move the player and the follower separately:
-; keep the follower from trailing the player until it writes 0 back to
-; wFollowerSuppress
+; stops the follower from trailing the player until wFollowerSuppress is 0
+; again
 	call FollowerIsOut
 	ret nc
 	ld a, FOLLOWER_SUPPRESS_HOLD
@@ -2429,11 +2388,8 @@ FollowerHoldForScene::
 	ret
 
 FollowerGuardRight::
-; Cherrygrove rival: the follower runs around to the tile right of the player,
-; between the player and the rival walking in from the right. wScriptVar =
-; TRUE with the movement in wMovementBuffer, or FALSE if there is no walking
-; follower, or it can't get there, or the tile left of the player (where the
-; rival kicks it) isn't free.
+; Cherrygrove rival: the follower runs around to the player's right.
+; wScriptVar = TRUE and the steps in wMovementBuffer if it can.
 	xor a
 	ld [wScriptVar], a
 	call FollowerIsOut
@@ -2502,7 +2458,7 @@ FollowerGuardRight::
 	ld [hli], a
 	ld [hli], a
 	ld a, c
-	xor 1 ; back the other way (DOWN = 0, UP = 1)
+	xor 1 ; the opposite direction
 	or movement_big_step
 	ld [hli], a
 	jr .face
@@ -2550,8 +2506,8 @@ FollowerGuardRight::
 	ret
 
 .SideClear:
-; c = UP or DOWN: carry unless the three tiles on that side of the player
-; (behind it, beside it and in front of it) are free to run along
+; c = UP or DOWN. Carry unless the three tiles on that side of the player are
+; free.
 	push bc
 	ld a, [wPlayerStruct + OBJECT_NEXT_MAP_X]
 	dec a
@@ -2621,8 +2577,7 @@ FollowerStepToPlayerRow::
 	jr nc, .got
 	ld a, movement_big_step | UP
 .got
-	; stay put if someone stands there (Cherrygrove's Guide Gent, if the
-	; player skipped his tour) or the follower can't stand on that tile
+	; stay if someone is there or the tile can't be walked on
 	push af
 	and %11 ; direction
 	call FollowerSceneCheckMovement.Candidate
@@ -2640,9 +2595,8 @@ FollowerStepToPlayerRow::
 	ret
 
 FollowerIsStray:
-; carry if the walking follower stands still more than one tile away from the
-; player. It only ever steps toward the tile the player just left, so from
-; there it would walk alongside the player (through walls) instead of behind.
+; carry if it stands more than one tile from the player, where it can no
+; longer follow properly
 	call FollowerIsOut
 	ret nc
 	ld a, [wFollowerSuppress]
@@ -2696,8 +2650,8 @@ FollowerSceneCanRecall:
 	jp FollowerIsOut
 
 FollowerSceneRelease:
-; the scene is over (the player has control): send the follower back out.
-; Carry with a = PLAYEREVENT_MAPSCRIPT if the release script was queued.
+; the scene is over: send it back out. Carry and a = PLAYEREVENT_MAPSCRIPT if
+; queued.
 	ld a, [wFollowerSuppress]
 	cp FOLLOWER_SUPPRESS_SCENE
 	jr nz, .no
@@ -2736,9 +2690,7 @@ FollowerSetSurfUser::
 	ret
 
 FollowerChooseSurfUser::
-; 03:502C - if the follower can Surf, it carries the player. Crimson lets any
-; party mon that can learn an HM use it (CheckFieldHMAllow picks the first
-; one), so the walking follower is picked instead whenever it can learn Surf.
+; 03:502C - the follower carries the player if it can learn Surf
 	ld a, [wFollowerState]
 	and a
 	ret z
@@ -2767,8 +2719,7 @@ FollowerChooseSurfUser::
 	ret
 
 FollowerIsFieldMoveUser::
-; 7D:443A - wScriptVar = TRUE if the follower is walking and is the party
-; member using the field move (wCurPartyMon)
+; 7D:443A - wScriptVar = TRUE if the walking follower is using the field move
 	call FollowerMapSlotAvailable
 	jr nc, .no
 	ld a, [wFollowerState]
@@ -2813,8 +2764,8 @@ FollowerStateToScriptVar::
 	ret
 
 FollowerArrivalOnWarpTile::
-; wScriptVar = TRUE (and the follower hidden) if the player arrived on a
-; door, cave or staircase tile, which the player then walks out of
+; wScriptVar = TRUE and hide the follower if the player arrived on a door,
+; cave or staircase
 	xor a
 	ld [wScriptVar], a
 	ld a, [wPlayerStandingTile]
@@ -2835,15 +2786,12 @@ FollowerArrivalOnWarpTile::
 	ret
 
 FollowerHideIfUnderPlayer::
-; a transition left the follower standing on the player's tile: hide it there
-; until the player walks off (like after any other warp)
+; hide it under the player until the player walks off
 	call FollowerIsUnderPlayer
 	ld a, [wScriptVar]
 	and a
 	ret z
-	; A field move can put an already walking follower back under the
-	; player. Re-enable PartyFollowerMovement.HideUnderPlayer until they
-	; separate, just as for a freshly spawned follower.
+	; Reset its spawn position, so HideUnderPlayer works again.
 	ld hl, OBJECT_INIT_X
 	add hl, bc
 	ld a, [wPlayerStandingMapX]
@@ -2874,8 +2822,8 @@ FollowerIsUnderPlayer::
 	ret
 
 FollowerBuildMoveUnderPlayer::
-; 7D:4A5C - fill wMovementBuffer with the steps that put the follower on the
-; player's tile. wScriptVar = TRUE if a hop was used instead of a step.
+; 7D:4A5C - wMovementBuffer = the steps onto the player's tile. wScriptVar =
+; TRUE if it hops instead.
 	xor a
 	ld [wScriptVar], a
 	ld a, FOLLOWER_MAPOBJ
@@ -2926,8 +2874,8 @@ FollowerAppendFaceLikePlayer:
 	jp AppendToMovementBuffer
 
 FollowerBuildReposition::
-; 7D:4C8B - step the follower out from under the player to a free tile.
-; wScriptVar = TRUE if a step was queued.
+; 7D:4C8B - step out from under the player. wScriptVar = TRUE if a step was
+; queued.
 	ld a, FOLLOWER_MAPOBJ
 	call InitMovementBuffer
 	ld a, [wPlayerStruct + OBJECT_FACING]
@@ -2951,7 +2899,7 @@ FollowerBuildReposition::
 	jr nc, .got
 	ld a, DOWN
 .got
-	add movement_big_step ; a quick hop out, so the player gets control back sooner
+	add movement_big_step ; a quick hop out
 	call AppendToMovementBuffer
 	ld a, TRUE
 	jr .end
@@ -2968,8 +2916,8 @@ FollowerBuildReposition::
 ; ------------------------------------------------------------------
 
 FollowerMapSetupPlace::
-; before objects are loaded: put the follower on the player's tile, or one
-; tile behind after a map connection (CC map setup commands $2E/$2F)
+; before objects are loaded: put it on the player's tile, or one behind after
+; a map connection ($2E/$2F)
 	call FollowerCheckForcedRide
 	call FollowerWriteMapObject
 	call FollowerHasMapObject
@@ -2982,9 +2930,8 @@ FollowerMapSetupPlace::
 	jp FollowerCopyPlayerCoords
 
 FollowerCheckForcedRide:
-; Cycling Road puts the player on the Bicycle as the map loads, with no
-; get-on script to recall the follower: send it to its ball here, and let the
-; get-off script (or FollowerPendingUpdate) bring it back like after a ride
+; Cycling Road puts the player on the Bicycle without a script, so recall the
+; follower here
 	call FollowerIsOut
 	ret nc
 	ld a, [wPlayerState]
@@ -3034,17 +2981,15 @@ FollowerMapSetupContinue::
 	call FollowerGetObjectStruct
 	jp nc, FollowerRefreshAttributes
 .restore
-	; Continue can rebuild the map's objects (for example, in Goldenrod).
-	; Recreate the follower if its saved object was cleared by that reload.
+	; Recreate its object if the map reload cleared it.
 	call FollowerWriteMapObject
 	call FollowerCopyPlayerCoords
 	call FollowerSpawn
 	jp FollowerHideOnMapEntry
 
 FollowerMapSetupReload::
-; CC map setup command $30
-	; the Bug-Catching Contest hides the follower's slot until it ends (every
-	; battle reloads the map): looking for it now would forget the follower
+; map setup command $30
+; don't look for it during the contest, as its slot is hidden
 	ld a, [wFollowerSuppress]
 	cp FOLLOWER_SUPPRESS_CONTEST
 	ret z
@@ -3052,22 +2997,16 @@ FollowerMapSetupReload::
 	jp FollowerRecheckAfterReload
 
 FollowerMapSetupKeepPalettes::
-; map setup command $35: map_keep_palettes for a map connection.
-; _UpdateSprites keeps the old map's OAM through the connection, so the
-; follower stays drawn while its object struct is respawned (the new struct
-; has no facing until its first step, so OAM can't be redrawn from it yet).
-; The new map can lend the follower a different OBJ palette slot, though,
-; and the kept OAM still points at the old one. Repaint the follower's kept
-; entries and commit the new palettes, holding back the OAM transfer so both
-; reach the same VBlank.
+; map setup command $35, for map connections.
+; The follower may get another palette slot, so update its OAM entries and the
+; palettes in the same VBlank.
 	ldh a, [hOAMUpdate]
 	push af
 	ld a, 1
 	ldh [hOAMUpdate], a
 	call FollowerRepaintKeptOAM
 	farcall _UpdateTimePals ; what map_keep_palettes does
-	; A cross-tileset connection faded out to white (LoadConnectionGraphics):
-	; hold white through this VBlank instead of popping the new colors in.
+	; Connections between tilesets fade to white, so stay white here.
 	ld a, [wConnectionSourceTileset]
 	cp CONNECTION_FADE_IN_PENDING
 	jr nz, .no_fade
@@ -3075,9 +3014,7 @@ FollowerMapSetupKeepPalettes::
 .no_fade
 	pop af
 	ldh [hOAMUpdate], a
-	; Let that VBlank happen here. Once the setup returns, the overworld
-	; loop starts rebuilding OAM, and a VBlank landing mid-rebuild would
-	; skip the OAM transfer but still upload the new palettes.
+	; Do it now, before the overworld loop rebuilds OAM.
 	call DelayFrame
 	ld a, [wConnectionSourceTileset]
 	cp CONNECTION_FADE_IN_PENDING
@@ -3144,9 +3081,7 @@ FollowerRepaintKeptOAM:
 ; ------------------------------------------------------------------
 
 FollowerStepHappiness::
-; On top of the party's normal +1 per 512 steps (StepHappiness), the
-; follower gets +1 per 1024 steps it actually walks with the player: 1.5x
-; the normal rate. Every 4th step is counted, so one byte covers 1024.
+; +1 happiness per 1024 steps walked together.
 	ld a, [wStepCount]
 	and %11
 	ret nz
@@ -3190,9 +3125,8 @@ FollowerIsBattleMon::
 	ret
 
 FollowerBattleSendOut::
-; 0F:5C63 - send out the player's mon. The follower walks in from the left
-; edge (0F:6F18) instead of coming out of a Poke Ball; every other mon uses
-; the normal ball animation.
+; 0F:5C63 - the follower walks in from the left. Others come out of their
+; ball.
 	ld a, [wCurBattleMon]
 	ld b, a
 	call FollowerIsBattleMon
@@ -3204,26 +3138,7 @@ FollowerBattleSendOut::
 	ld a, c
 	cp 9
 	ret z
-	xor a
-	ldh [hBGMapMode], a
-	ldh [hBGMapThird], a
-	ld d, $31 + 5 * 6 ; rightmost column of the 6x6 back pic
-	push bc
-	push hl
-.column
-	call FollowerBattlePicColumn
-	dec hl
-	ld a, d
-	sub 6
-	ld d, a
-	dec c
-	jr nz, .column
-	ld a, 1
-	ldh [hBGMapMode], a
-	ld c, 2
-	call DelayFrames
-	pop hl
-	pop bc
+	call FollowerBattleDrawColumns
 	inc hl
 	jr .frame
 
@@ -3232,10 +3147,8 @@ FollowerBattleSendOut::
 	jp FollowerPlayBattleAnim
 
 FollowerBattleRecall::
-; 0F:5E08 - recall the player's mon: the follower walks off to the left
-; (0F:6F69); every other mon returns to its Poke Ball.
-	; The switch path set wCurBattleMon to the replacement before
-	; BattleMonEntrance; wLastPlayerMon is the mon being recalled.
+; 0F:5E08 - the follower walks off to the left. Others return to their ball.
+; wLastPlayerMon is the mon being recalled.
 	ld a, [wLastPlayerMon]
 	ld b, a
 	call FollowerIsBattleMon
@@ -3247,26 +3160,7 @@ FollowerBattleRecall::
 	ld a, c
 	and a
 	ret z
-	xor a
-	ldh [hBGMapMode], a
-	ldh [hBGMapThird], a
-	ld d, $31 + 5 * 6
-	push bc
-	push hl
-.column
-	call FollowerBattlePicColumn
-	dec hl
-	ld a, d
-	sub 6
-	ld d, a
-	dec c
-	jr nz, .column
-	ld a, 1
-	ldh [hBGMapMode], a
-	ld c, 2
-	call DelayFrames
-	pop hl
-	pop bc
+	call FollowerBattleDrawColumns
 	dec hl
 	call FollowerBattleClearColumn
 	jr .frame
@@ -3281,9 +3175,33 @@ FollowerPlayBattleAnim:
 	call WaitBGMap
 	predef_jump PlayBattleAnim
 
+FollowerBattleDrawColumns:
+; Draw the c rightmost columns of the back pic, ending at hl.
+	push bc
+	push hl
+	xor a
+	ldh [hBGMapMode], a
+	ldh [hBGMapThird], a
+	ld d, $31 + 5 * 6 ; rightmost column of the 6x6 back pic
+.column
+	call FollowerBattlePicColumn
+	dec hl
+	ld a, d
+	sub 6
+	ld d, a
+	dec c
+	jr nz, .column
+	ld a, 1
+	ldh [hBGMapMode], a
+	ld c, 2
+	call DelayFrames
+	pop hl
+	pop bc
+	ret
+
 FollowerBattlePicColumn:
-; 0F:6F44 - draw one 6-tile column of the back pic at hl, starting with tile
-; d; tiles left of the pic ($31) are blank
+; 0F:6F44 - draw one backpic column at hl, starting with tile d. Tiles below
+; $31 are blank.
 	push hl
 	push de
 	push bc
@@ -3331,8 +3249,8 @@ DEF FOLLOWER_MARKER_TILE      EQU $72 ; unused glyphs in the party menu font
 DEF FOLLOWER_BALL_MARKER_TILE EQU $74
 
 FollowerDrawPartyMarkers::
-; Mark the follower in the party menu: a paw print while it walks with the
-; player, a small Poke Ball while it is in its ball.
+; Mark the follower in the party menu with a paw print, or a ball while it's
+; inside.
 	ld a, [wPartyCount]
 	and a
 	ret z
@@ -3371,8 +3289,7 @@ FollowerDrawPartyMarkers::
 	inc b
 	dec c
 	jr nz, .loop
-	call FollowerDecodeIndex
-	ret
+	jp FollowerDecodeIndex
 
 FollowerMarkerGFX:
 ; paw print

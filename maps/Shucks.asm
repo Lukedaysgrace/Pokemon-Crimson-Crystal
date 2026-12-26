@@ -17,8 +17,7 @@
 	const SHUCKS_CAFE_ROCKER
 	const SHUCKS_CAFE_SEAT_SAVER  ; weekdays only: her seat is the Friday crowd's
 
-; Friday-night personas. ShucksFridayCast rewrites these weekday-only objects
-; on entry during the Friday shift, so the show needs no extra object slots.
+; ShucksFridayCast changes these objects for the Friday show.
 SHUCKS_STAGE_HOSTESS EQU SHUCKS_STAGE_DANCER   ; NAMI, then SCARLET, then ELEKTRA
 SHUCKS_BRAWLER       EQU SHUCKS_DANCING_PATRON
 SHUCKS_FRIDAY_ROCKER         EQU SHUCKS_SAILOR
@@ -440,8 +439,7 @@ ShucksSpeakerScript:
 ; Friday night show ------------------------------------------------------------
 
 ShucksFridayBrawlScene:
-; Coord event at the foot of the stage stairs (15, 5): NAMI's #MON sends the
-; brawler flying off the stage just as the player walks up.
+; Nami's mon throws the brawler off the stage as the player walks up.
 	turnobject PLAYER, UP
 	playsound SFX_WATER_GUN
 	waitsfx
@@ -597,8 +595,7 @@ ShucksFridayCooltrainerF3Script:
 	jumptextfaceplayer ShucksFridayCooltrainerF3Text
 
 ShucksCheckFridayNight:
-; wScriptVar = TRUE during the Friday shift: Friday from NITE_HOUR (8 PM), through the
-; early hours of Saturday until morning.
+; wScriptVar = TRUE from Friday at NITE_HOUR (8 PM) until Saturday morning.
 	xor a
 	ld [wScriptVar], a
 	call UpdateTime
@@ -648,14 +645,14 @@ ShucksSetChallengeWon:
 	ret
 
 ShucksStageHostessAsScarlet:
-	ld a, PAL_NPC_RED ; regular red (her slot is left free for the party follower)
+	ld a, PAL_NPC_RED ; regular red
 	jr ShucksSetStageHostessColor
 
 ShucksStageHostessAsElektra:
 	ld a, PAL_NPC_ELEKTRA ; hostess_purple.png colours (LoadShucksObjectPalette)
 ShucksSetStageHostessColor:
-; The next appear (or the map's object load) copies this colour into the
-; hostess' object struct; the same object plays all three hostesses.
+; The same object plays all three hostesses. This color applies when it next
+; appears.
 	swap a
 	and $f0
 	ld e, a ; GetMapObject clobbers bc
@@ -723,8 +720,7 @@ ShucksBrawlerStumbleMovement:
 	step_end
 
 ShucksBrawlerLeaveMovement:
-; He storms off the dance floor, then vanishes (disappear) instead of
-; walking all the way to the door.
+; He storms off, then vanishes.
 rept 6
 	step DOWN
 endr

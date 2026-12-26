@@ -1,7 +1,5 @@
 CriticalHitChances:
-; Modern (Gen 7+) critical hit rates.
-; Roll is `BattleRandom < value` => probability = value/256.
-; BattleCommand_Critical handles stage 3+ as a guarantee before rolling.
+; Gen 7 critical hit rates, out of 256. Stage 3 and up always crits.
 	db  11 ;  0  ; ~1/24
 	db  32 ; +1  ; 1/8
 	db 128 ; +2  ; 1/2

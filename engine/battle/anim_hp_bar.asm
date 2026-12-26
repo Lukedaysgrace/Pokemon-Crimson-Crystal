@@ -179,10 +179,7 @@ LongAnim_UpdateVariables:
 	ld [wCurHPAnimOldHP], a
 	ld a, h
 	ld [wCurHPAnimOldHP + 1], a
-	; Present every HP point as its own frame. Skipping values that map to
-	; the same one of the 48 bar pixels makes the number and bar drop in
-	; visible chunks for Pokemon with more than 48 max HP. The tile update
-	; below recomputes the bar pixels for this HP value.
+	; Show every HP value, even if the bar's pixels don't change.
 	and a
 	ret
 

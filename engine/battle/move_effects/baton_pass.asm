@@ -1,8 +1,8 @@
 BattleCommand_BatonPass:
 ; batonpass
 
-	; doubles: nc = not a double battle; carry + z = nothing to pass to;
-	; carry + nz = the pass happens after the move (DB_RunPendingSwitch)
+	; nc = singles; carry and z = no one to pass to;
+	; carry and nz = the pass happens after the move
 	farcall DB_BatonPassHook
 	jr nc, .singles
 	jp z, FailedBatonPass
@@ -19,8 +19,7 @@ BattleCommand_BatonPass:
 
 	call UpdateBattleMonInParty
 	call AnimateCurrentMove
-	; Switch-out abilities (Natural Cure, Regenerator) act on the passer's
-	; party data, as for every other switch-out (U-turn does the same).
+	; Natural Cure and Regenerator act on the passer.
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
 	farcall RunPlayerSwitchOutAbilities
@@ -87,17 +86,14 @@ BattleCommand_BatonPass:
 	ld [wApplyStatLevelMultipliersToEnemy], a
 	ld hl, ApplyStatLevelMultiplierOnAllStats
 	call CallBattleCore
-	; the multipliers rebuild the stats from the unmodified ones: re-apply
-	; the incoming mon's status penalties (this also sets hBattleTurn to
-	; the player's, so restore the enemy's turn)
+	; The stats were rebuilt, so apply the status penalties again, then restore
+	; the enemy's turn.
 	ld hl, ApplyStatusEffectOnEnemyStats
 	call CallBattleCore
 	ld a, 1
 	ldh [hBattleTurn], a
 
-	; Entry abilities must run for the passed-in mon (Intimidate, weather,
-	; Trace, ...) - the player path already does this via
-	; PassedBattleMonEntrance -> SpikesDamageAndEntryAbilities.
+	; Run hazards and entry abilities for the new mon.
 	ld hl, SpikesDamageAndEntryAbilities
 	jp CallBattleCore
 
@@ -148,9 +144,7 @@ FailedBatonPass:
 	jp PrintButItFailed
 
 ResetBatonPassStatus:
-; Clear the passer's state before loading the replacement. In particular,
-; Imposter must enter untransformed and keep its own transformation flag
-; so copied moves never use PP from the replacement's party moves.
+; Clear the passer's state first, so Imposter enters untransformed.
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
 	res SUBSTATUS_NIGHTMARE, [hl]
@@ -162,9 +156,8 @@ ResetBatonPassStatus:
 	res SUBSTATUS_TORMENTED, [hl]
 	call ResetActorDisable
 
-	; Attraction, Mean Look and Lock-On end when either battler leaves.
-	; In doubles the opponent's may come from the passer's partner:
-	; DB_ValidateLinks ends those that came from the passer.
+	; These end when either battler leaves. Doubles: DB_ValidateLinks checks the
+	; source.
 	ld a, [wDoubleBattle]
 	and a
 	jr nz, .links_done
@@ -182,8 +175,7 @@ ResetBatonPassStatus:
 	res SUBSTATUS_LOCK_ON, [hl]
 	res SUBSTATUS_TRANSFORMED, [hl]
 	res SUBSTATUS_ENCORED, [hl]
-	; Both entrance paths restore the new slot's own toxic and Rage Fist
-	; history after the active flags and counters are cleared here.
+	; The new mon's own toxic and Rage Fist state is restored on entry.
 	res SUBSTATUS_TOXIC, [hl]
 
 	; As on a normal switch, the AI starts observing a fresh move history.
@@ -259,8 +251,8 @@ CheckAnyOtherAliveMons:
 CheckPlayerPartySlotForBattle:
 	ld hl, wPartySpecies
 CheckPartySlotForBattle:
-; hl = party species list, c = slot. A withdrawn Egg may have HP.
-; Return nz if usable, otherwise z with a = EGG or 0. Preserve c, de.
+; hl = party species list, c = slot. nz if usable. An Egg may have HP.
+; Preserves c and de.
 	push hl
 	ld b, 0
 	add hl, bc

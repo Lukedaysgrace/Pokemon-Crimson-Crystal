@@ -1,9 +1,7 @@
-; Per-species MENU icons (party menu, PC, naming screen, trade, etc).
-; Each icon is 8 tiles (two complete 16x16 frames).
-; The overworld walking sprites use gfx/icons.asm instead.
-; Species without their own art fall back to the old class icons;
-; to give one its own icon, add gfx/menu_icons/<species>.png and update the
-; INCBIN filename on its line below.
+; Menu icons, by species. Each has two 16x16 frames.
+; The overworld uses gfx/icons.asm instead.
+; To give a species its own icon, add gfx/menu_icons/<species>.png and change
+; its INCBIN.
 
 SECTION "Menu Icon Pointers", ROMX
 

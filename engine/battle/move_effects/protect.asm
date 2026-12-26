@@ -37,11 +37,8 @@ ProtectChance:
 	jr nz, .failed
 .order_ok
 
-; Protect works fine behind the user's own Substitute (the old bail here
-; was not a real rule).
 
-; Modern rule: each consecutive use divides the success chance by 3
-; (1/3, 1/9, 1/27, ...), not by 2.
+; Each use in a row divides the chance by 3.
 
 	ld a, [de]
 	cp .SuccessChancesEnd - .SuccessChances

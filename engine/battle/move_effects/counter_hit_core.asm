@@ -20,9 +20,8 @@ ResetCounterHitHistory_Core::
 	ret
 
 RecordCounterHit_Core::
-; Called after applydamage has capped wCurDamage to actual HP lost.
-; Substitute damage does not qualify. Each successful direct hit replaces
-; the preceding one, so multi-hit attacks reflect only their final hit.
+; Record the HP lost to a direct hit. Multi-hit moves only count the last one,
+; and Substitutes don't count.
 	push bc
 	ld a, [wHitSubstitute]
 	and a
@@ -73,8 +72,7 @@ RecordCounterHit_Core::
 	ret
 
 LoadCounterHit_Core::
-; Return the current user's recorded category in b and damage in
-; wCurDamage. b=0 means no qualifying hit occurred during this round.
+; Return the recorded category in b (0 = no hit) and damage in wCurDamage.
 	push hl
 	push de
 	farcall DB_CounterMatchesTarget

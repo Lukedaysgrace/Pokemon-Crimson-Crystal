@@ -55,9 +55,7 @@ GrannySpriteGFX::              INCBIN "gfx/sprites/granny.2bpp"
 SwimmerGuySpriteGFX::          INCBIN "gfx/sprites/swimmer_guy.2bpp"
 SwimmerGirlSpriteGFX::         INCBIN "gfx/sprites/swimmer_girl.2bpp"
 BigSnorlaxSpriteGFX::
-	; Keep gfx/overworld/snorlax.png unchanged while packing the corrected face:
-	; separated eyes above the mouth, blue outer eye corners raised two pixels,
-	; and the third frame's top-of-stomach segment drawn in black.
+	; snorlax.png with a corrected face and stomach
 	INCBIN "gfx/overworld/snorlax.2bpp",   0, 12
 	db $16, $19 ; tile $00 row 6: raise the outer blue eye corner
 	INCBIN "gfx/overworld/snorlax.2bpp",  14,  2
@@ -274,9 +272,8 @@ DuraludonSpriteGFX::         INCBIN "gfx/sprites/duraludon.2bpp"
 DuraludonSpriteGFXEnd::
 assert DuraludonSpriteGFXEnd - DuraludonSpriteGFX == 24 * 16
 
-; Sour Crystal's apricorn art. Tile 0 is the shaded apricorn and tile 1 a
-; one-tone copy for apricorns that share a palette with another colour; the
-; object draws a single 8x8 tile on the fruit tree's canopy (FacingApricorn).
+; Tile 0 is the shaded apricorn, tile 1 a single-color one for shared palettes
+; (see FacingApricorn).
 SECTION "Apricorn Sprite", ROMX
 ApricornSpriteGFX::           INCBIN "gfx/sprites/apricorn.2bpp"
 ApricornSpriteGFXEnd::
@@ -363,9 +360,8 @@ CeladonSuperNerdSpriteGFX::    INCBIN "gfx/sprites/celadon_super_nerd.2bpp"
 CeladonRocketSpriteGFX::       INCBIN "gfx/sprites/celadon_rocket.2bpp"
 
 SECTION "Celadon Hotel Kitchen Sprites", ROMX
-; Chef: Rage Blue's cook, recoloured for Gen 2 (face and hands in colour 1 =
-; skin, hat and uniform in colour 2; see LoadHotelKitchenObjectPalette).
-; Waitress: Polished Crystal.
+; Chef: from Rage Blue, recolored (see LoadHotelKitchenObjectPalette).
+; Waitress: from Polished Crystal.
 HotelChefSpriteGFX::     INCBIN "gfx/sprites/hotel_chef.2bpp"
 HotelWaitressSpriteGFX:: INCBIN "gfx/sprites/hotel_waitress.2bpp"
 

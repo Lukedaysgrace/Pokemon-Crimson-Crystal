@@ -28,13 +28,9 @@ TEXTBOX_INNERX EQU TEXTBOX_X + 1
 TEXTBOX_Y      EQU SCREEN_HEIGHT - TEXTBOX_HEIGHT
 TEXTBOX_INNERY EQU TEXTBOX_Y + 2
 
-; The first OAM y a weather particle may NOT take while the speech textbox is
-; up. An 8-pixel sprite at OAM y Y covers screen rows Y - 16 through Y - 9, so
-; this is the lowest y whose bottom row would land on the box's top border; a
-; particle at or past it is dropped and reads as having slipped behind the box.
+; Weather particles at or below this OAM y would overlap the text box.
 DEF SPEECH_TEXTBOX_CLIP_Y EQU TEXTBOX_Y * TILE_WIDTH + 2 * TILE_WIDTH - (TILE_WIDTH - 1)
-; The location sign's window top (PlaceMapNameSign) and the OAM y at which an
-; 8-pixel weather particle would start to overlap it.
+; Top of the map name sign, and the OAM y where particles would overlap it.
 DEF MAP_NAME_SIGN_WINDOW_Y EQU SCREEN_HEIGHT_PX - 4 * TILE_WIDTH
 DEF MAP_NAME_SIGN_CLIP_Y EQU MAP_NAME_SIGN_WINDOW_Y + 2 * TILE_WIDTH - (TILE_WIDTH - 1)
 

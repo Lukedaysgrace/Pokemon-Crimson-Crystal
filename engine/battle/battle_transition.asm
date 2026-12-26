@@ -22,8 +22,7 @@ DoBattleTransition:
 	ld a, [hl]
 	push af
 	ld [hl], $1
-	; Important trainers keep the usual three flashes but skip the spin/wave/
-	; speckle outro: the screen then cuts to black for the Crimson VS.
+	; Important trainers flash, then cut straight to the Crimson VS.
 	farcall CrimsonVSFlash
 	jr c, .done
 
@@ -97,8 +96,7 @@ DoBattleTransition:
 .NonMobile_LoadPokeballTiles:
 	call LoadTrainerBattlePokeballTiles
 	hlbgcoord 0, 0
-	call ConvertTrainerBattlePokeballTilesTo2bpp
-	ret
+	jp ConvertTrainerBattlePokeballTilesTo2bpp
 
 LoadTrainerBattlePokeballTiles:
 ; Load the tiles used in the Pokeball Graphic that fills the screen
@@ -546,8 +544,7 @@ StartTrainerBattle_SetUpForRandomScatterOutro:
 	ret
 
 BlackenGoldenrodWipeColor:
-; The wild battle wipe draws its black tiles with the map's current palettes.
-; Goldenrod uses this shade for streetlights, so reset it as the wipe starts.
+; Goldenrod's streetlights use this shade, so reset it for the wipe.
 	ld a, [wOtherTrainerClass]
 	and a
 	ret nz

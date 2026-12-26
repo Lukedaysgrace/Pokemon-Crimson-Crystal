@@ -1,18 +1,9 @@
 ; The kernel: the only TCG code that runs from RAM.
-;
-; TCG's home bank used to be in ROM0, which it could rely on being mapped at all
-; times. Here ROM0 belongs to Crimson Crystal, so TCG's home code lives in the
-; "common block": the same bytes at the same address in every TCG code bank (see
-; tools/tcg/link.py). Common code can therefore switch between code banks and
-; keep running, just as it did in ROM0.
-;
-; What it cannot do is map a bank without the common block: card art, text,
-; fonts, animations, audio. Everything that does so is here, and is copied to
-; WRAM by EnterTCG. Interrupts can arrive while such a bank is mapped, so their
-; first and last steps are here too.
-;
-; The kernel sits in 1764 bytes that the original game reserves after wd698 and
-; never touches.
+; TCG's home code is in the "common block", which has the same address in
+; every TCG code bank (see tools/tcg/link.py), so it can switch between them.
+; Banks without it (art, text, fonts, audio) can only be used through the
+; kernel, as well as the start and end of interrupts.
+; It uses 1764 bytes after wd698 that the original never touches.
 
 SECTION "Kernel image", ROMX
 
@@ -127,9 +118,8 @@ KernelSwitchToBankAtSP:
 	inc sp
 	ret
 
-; The routines below work on data in bank [hDataBank].
-; Interrupt handlers use them as well, so the bank to go back to is kept on the
-; stack, and hDataBank itself is preserved by the interrupt code above.
+; These work on data in bank [hDataBank]. Interrupts use them too, so the bank
+; is saved on the stack.
 
 MACRO map_data_bank
 	ldh a, [hBankROM]

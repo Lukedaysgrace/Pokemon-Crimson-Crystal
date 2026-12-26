@@ -90,8 +90,7 @@ CheckMagikarpLength:
 	text_end
 
 PrintMagikarpLength:
-; The prime marks ′ ″ now live in the main font ($ce-$cf), so there is no
-; longer a separate feet/inches graphic to load here.
+; The ′ and ″ marks are part of the font.
 	ld hl, wStringBuffer1
 	ld de, wMagikarpLength
 	lb bc, PRINTNUM_RIGHTALIGN | 1, 2
@@ -301,10 +300,8 @@ CalcMagikarpLength:
 	ret
 
 ApplyMagikarpLengthFilters::
-; Make exceptionally large Magikarp rarer, and usually enforce the 3'4"
-; minimum at Lake of Rage. Length is stored as feet and inches, so compare
-; both bytes instead of treating it as the old millimeter value. Cap retries
-; so pathological RNG can never lock LoadEnemyMon forever.
+; Make very large Magikarp rarer, and small ones too at Lake of Rage. Retry a
+; limited number of times.
 	ld a, 32
 .retry
 	push af
@@ -316,8 +313,7 @@ ApplyMagikarpLengthFilters::
 	inc hl
 	ld c, [hl] ; inches
 
-; Lengths of 5'4" and above have only a 5% chance to survive this filter.
-; A 5'3" Magikarp gets that chance plus a second 20% chance.
+; 5'4" and above have a 5% chance to be kept. 5'3" gets another 20%.
 	ld a, b
 	cp 5
 	jr c, .check_area
@@ -345,8 +341,7 @@ ApplyMagikarpLengthFilters::
 	cp MAP_LAKE_OF_RAGE
 	jr nz, .accept
 
-; At Lake of Rage, allow any size 40% of the time. Otherwise reject values
-; below 3'4", comparing inches as well as feet.
+; At Lake of Rage, retry below 3'4" 60% of the time.
 	call Random
 	cp 40 percent - 2
 	jr c, .accept

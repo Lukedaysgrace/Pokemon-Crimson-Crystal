@@ -74,11 +74,8 @@ BattleCommand_Transform::
 	ret
 
 CheckTransformFails::
-; nz if the user cannot copy its opponent right now. Shared by the move and
-; by Imposter, which checks before showing its banner and stays silent.
-; Gen V+: fails if either battler is already transformed, if the target is
-; behind a Substitute (Infiltrator and sound do not help: the copy needs the
-; real target), or is semi-invulnerable; Illusion blocks it on either side.
+; nz if the user can't transform: either mon is transformed or has an
+; Illusion, or the target is semi-invulnerable or behind a Substitute.
 	farcall CheckIllusionTransformBlocked
 	ld a, b
 	and a
@@ -99,14 +96,12 @@ CheckTransformFails::
 
 TransformMonData::
 	farcall CopyOpponentStanceForTransform
-; Copy the target's ability, moves, DVs, stats and stat stages onto the user.
-; Sets SUBSTATUS_TRANSFORMED. Used by the move and by Imposter.
+; Copy the target's ability, moves, DVs, stats and stat stages.
 	ld a, BATTLE_VARS_SUBSTATUS5
 	call GetBattleVarAddr
 	set SUBSTATUS_TRANSFORMED, [hl]
 	call ResetActorDisable
-	; canon: Transform also copies the target's ability
-	; (Neutralizing Gas can't be copied - ABILFLAG_NO_TRANSFORM)
+	; also copy the ability, unless it has ABILFLAG_NO_TRANSFORM
 	farcall TransformCopyAbility
 	ld hl, wBattleMonSpecies
 	ld de, wEnemyMonSpecies
@@ -190,9 +185,8 @@ TransformMonData::
 	ld de, wPlayerStatLevels
 	ld bc, 8
 	call BattleSideCopy
-	; The copied battle stats already contain the target's burn, frostbite
-	; and paralysis cuts. Rebuild from the copied raw stats and stages, then
-	; apply only the transformed user's own status penalties.
+	; The copied stats include the target's status penalties, so rebuild them with
+	; the user's own.
 	ldh a, [hBattleTurn]
 	and a
 	jp nz, CalcEnemyStats

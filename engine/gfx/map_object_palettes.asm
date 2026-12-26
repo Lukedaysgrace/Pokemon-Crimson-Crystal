@@ -1,10 +1,7 @@
-; Map-specific OBJ palette overrides, farcalled from LoadMapPals after the
-; time-of-day object palettes are copied to wOBPals1. Kept out of bank 2
-; (engine/gfx/color.asm), which is full.
+; Map-specific OBJ palettes, loaded after the time of day ones.
 
 LoadDanceTheatreObjectPalette:
-; The Dance Theatre has no rock-paletted objects, so reuse that OBJ slot for
-; Yumi's pink kimono without changing the rock palette anywhere else.
+; The Dance Theatre has no rocks, so Yumi's pink kimono uses their palette.
 	call LoadHotelKitchenObjectPalette
 	ld a, [wMapGroup]
 	cp GROUP_DANCE_THEATRE
@@ -22,8 +19,7 @@ DanceTheatrePinkPalette:
 	RGB 31,31,31, 31,19,10, 31,15,26, 00,00,00
 
 LoadHotelKitchenObjectPalette:
-; The Celadon Hotel kitchen has no rock-paletted objects either: its chefs
-; (PAL_NPC_ROCK) get skin and gray uniforms, which no stock slot has together.
+; So do the Celadon Hotel's chefs.
 	ld a, [wMapGroup]
 	cp GROUP_CELADON_HOTEL_KITCHEN
 	jr nz, LoadCardClubObjectPalette
@@ -54,8 +50,7 @@ HotelKitchenChefPalette:
 	RGB 31,31,31, 31,19,10, 21,21,21, 00,00,00
 
 LoadRoute4MewPalette:
-; Route 4 has no rock-paletted NPCs. Give the party Mew its own pink slot;
-; terrain rocks use BG palettes and are unaffected.
+; So does the party Mew on Route 4.
 	ld a, [wMapGroup]
 	cp GROUP_ROUTE_4
 	ret nz
@@ -71,9 +66,7 @@ LoadRoute4MewPalette:
 	RGB 31,31,31, 31,26,30, 31,17,26, 18,4,13
 
 LoadApricornTreeObjectPalette:
-; The apricorns on fruit trees use Sour Crystal's apricorn colours. Red, blue
-; and green match existing OBJ palettes; the others are loaded into the rock
-; slot, which none of these maps' objects or effects use.
+; Apricorns in colors that no OBJ palette has use the rock palette.
 	ld a, [wMapGroup]
 	ld b, a
 	ld a, [wMapNumber]
@@ -119,17 +112,12 @@ ApricornTreeObjectPalettes:
 .White: ; WHT APRICORN
 	RGB 31,31,31, 31,31,31, 26,26,26, 00,00,00
 .PinkYellow:
-; Route 42 has one free slot for two colours. PNK APRICORN uses Sour's pink
-; body (colour 2) with a yellow highlight; YLW APRICORN is drawn one-tone in
-; Sour's yellow highlight (colour 1, SPRITEMOVEDATA_APRICORN_ONE_TONE).
+; Route 42 has one slot for two apricorns: pink uses color 2, yellow color 1.
 	RGB 31,31,31, 30,27,08, 27,07,16, 00,00,00
 
 LoadFlyLeafPalette::
-; The Fly takeoff and landing leaves are drawn in PAL_OW_TREE, but a busy town
-; can lend that slot to the follower for its exact colors, which turned the
-; leaves the follower's colors (often near-white). The follower is hidden for
-; both animations, so put the plain tree colors back in the slot while they
-; play. RestoreFlyLeafSlot hands the slot back to the follower on landing.
+; The follower may have borrowed PAL_OW_TREE, so restore it for the Fly
+; leaves. RestoreFlyLeafSlot undoes this.
 	ld a, [wTimeOfDayPal]
 	maskbits NUM_DAYTIMES
 	ld hl, MapObjectPals + PAL_OW_TREE palettes
@@ -148,8 +136,7 @@ LoadFlyLeafPalette::
 	ret
 
 RestoreFlyLeafSlot::
-; after the landing animation: the tree colors again, then the follower's own
-; colors if this map lent it that slot (wOBPals1 only; the caller applies)
+; The caller applies wOBPals1.
 	call LoadFlyLeafPalette
 	farcall FollowerApplyColors
 	ret

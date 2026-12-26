@@ -2974,8 +2974,7 @@ IncCrashCheckPointer_SaveAfterLinkTrade:
 	inc_crash_check_pointer_farcall SaveAfterLinkTrade
 
 IncCrashCheckPointer_SaveBox:
-	; The active box is no longer a separate SRAM blob; the storage snapshot is
-	; written by SaveGameData. Dead JP-mobile code; kept linkable.
+	; Unused. SaveGameData saves the boxes.
 	inc_crash_check_pointer_farcall SaveStorageSystem
 
 IncCrashCheckPointer_SaveChecksum:

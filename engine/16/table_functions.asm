@@ -41,8 +41,7 @@ PokemonTableGarbageCollection:
 	___conversion_bitmap_check_values .set_bit, wBufferMonSpecies, wTempMonSpecies, wContestMonSpecies, \
 	                                            wBattleMonSpecies, wEnemyMonSpecies, wOddEggSpecies, wBaseSpecies
 IF DEF(DEBUG_BATTLE)
-	; the battle tester parks the real party in WRAM bank 2 while a test
-	; party is out; its IDs must survive collections during the test
+	; the battle tester keeps the real party in WRAM bank 2, so keep its IDs
 	ld a, BANK(wDebugPartyBackedUp)
 	ldh [rSVBK], a
 	ld a, [wDebugPartyBackedUp]
@@ -77,9 +76,7 @@ MoveTableGarbageCollection:
 	push de
 	ldh a, [rSVBK]
 	push af
-	; clear the bitmap and mark the locked and recently allocated IDs, like
-	; the Pokemon collector does (otherwise stale marks leak slots forever and
-	; locked move IDs can be freed and reused)
+	; clear the bitmap, then mark the locked and recently allocated IDs
 	___conversion_bitmap_initialize wMoveIndexTable, MOVE_TABLE, .set_bit
 	ld a, 1
 	ldh [rSVBK], a
@@ -132,8 +129,8 @@ _LockMoveID::
 	___conversion_table_lock_ID wMoveIndexTable, MOVE_TABLE
 
 NormalizeRetiredBerryIndex::
-; Removed items resolve to NO_ITEM; old duplicate Berries keep their original
-; equivalents. Preserve bc/de and all unrelated saved item indexes.
+; Removed items become NO_ITEM, old duplicate Berries their equivalents.
+; Preserves bc and de.
 	ld a, h
 	and a
 	jr nz, .expanded
@@ -220,17 +217,10 @@ ItemTableGarbageCollection:
 	; All bag/PC entries and boxed items contain true indices, not roots.
 	; Mart menus retain an array of runtime IDs.
 	___conversion_bitmap_check_structs wCurMart + 1, 1, 14, .set_bit
-	; The Key Item pocket stores 1-byte runtime IDs. Expanded key items
-	; have temporary IDs, so the whole pocket must be a root or
-	; the next collection (every save runs one) frees the ID under it.
-	; Bytes past the $ff terminator only over-protect; $ff is never a slot.
+	; Expanded key items have temporary IDs, so the whole pocket must be kept.
 	___conversion_bitmap_check_structs wKeyItems, 1, MAX_KEY_ITEMS, .set_bit
-	; Recycle/Harvest history outlives the held item it names: a consumed
-	; Power Herb, White Herb or Throat Spray (temporary IDs) is referenced
-	; by nothing else, so a mid-battle collection would free the ID under
-	; it. Only meaningful during a battle; stale bytes afterwards must not
-	; pin slots. Six bytes per side keeps the unrolled form, which needs no
-	; WRAM1 loop counter while bank 2 is mapped.
+	; A consumed item may only be referenced by the Recycle/Harvest history, so
+	; keep that during battle.
 	ld a, [wBattleMode]
 	and a
 	jp z, .no_battle_item_history

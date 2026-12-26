@@ -38,14 +38,14 @@ PalletGroupSprites:
 	db SPRITE_WILL
 	db SPRITE_KAREN
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
 	db SPRITE_BIG_SNORLAX
 	db SPRITE_TEACHER
 	db SPRITE_FAT_GUY ; Pallet Town non-trainer NPC
-	db SPRITE_SCHOOL_BOY ; Route 1 School Boy (was the unused Youngster)
+	db SPRITE_SCHOOL_BOY ; Route 1
 	db SPRITE_BLUE
 	db SPRITE_GRAMPS
 	db SPRITE_BUG_CATCHER
@@ -82,13 +82,13 @@ ViridianGroupSprites:
 
 PewterGroupSprites:
 	db SPRITE_SUICUNE
-	db SPRITE_COSPLAYER ; was SPRITE_SILVER_TROPHY (unused filler) - for Route 3 Cosplayers
+	db SPRITE_COSPLAYER ; Route 3
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
 	db SPRITE_WILL
 	db SPRITE_KAREN
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
@@ -106,20 +106,9 @@ PewterGroupSprites:
 	db SPRITE_FRUIT_TREE
 
 CinnabarGroupSprites:
-; VRAM budget notes (see ArrangeUsedSprites in engine/overworld/overworld.asm).
-; This group used to
-; pack VRAM bank 0 to
-; exactly 128/128 - byte for byte the state CeruleanGroupSprites was in before
-; it started rendering NPCs as the player.
-; - NURSE and OLD_LINK_RECEPTIONIST removed: both are only used by Pokecenter
-;   1F maps, which are indoor and load their own sprites via AddIndoorSprites.
-;   Their slots held Route 19's legendary bird icons (now free).
-; - Walkers reordered. Only Routes 19/20/21 and Cinnabar Island are outdoor in
-;   this group, and their only NPCs are swimmers/fishers - which were dead last
-;   in the list, so their step frames landed in bank 0's font-shared table.
-;   Every swimmer here is SPRITEMOVEDATA_SPINRANDOM_FAST, i.e. animating
-;   nonstop, so they were the worst possible occupants of that bank.
-	db SPRITE_NONE ; free slot (was Route 19's Moltres cutscene icon)
+; The outdoor NPCs here are all swimmers that never stop moving, so they come
+; first to get bank 1 (see ArrangeUsedSprites).
+	db SPRITE_NONE ; free slot
 	db SPRITE_SWIMMER_GIRL ; Routes 19/20/21 trainers (spin constantly)
 	db SPRITE_SWIMMER_GUY ; Routes 19/20/21 trainers (spin constantly)
 	db SPRITE_FISHER ; Route 21 trainer
@@ -129,68 +118,50 @@ CinnabarGroupSprites:
 	db SPRITE_TEACHER
 	db SPRITE_YOUNGSTER
 	; --- walkers below here land in VRAM bank 0 (font-shared step frames) ---
-	db SPRITE_FAT_GUY ; Route 19 non-trainer NPCs (was unused GRAMPS)
+	db SPRITE_FAT_GUY ; Route 19
 	db SPRITE_BUG_CATCHER
 	db SPRITE_COOLTRAINER_F
-	db SPRITE_NONE ; free slot (was SPRITE_WILL; unused outdoors here)
-	db SPRITE_NONE ; free slot (was SPRITE_KAREN; unused outdoors here)
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
 	db SPRITE_POKEDEX
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
-	db SPRITE_NONE ; free slot (was SPRITE_SUDOWOODO) - keeps the bird icons off the map-sign tiles
+	db SPRITE_NONE ; free slot
 	db SPRITE_BIG_SNORLAX
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
-	db SPRITE_NONE ; free slot (was Route 19's Articuno cutscene icon)
-	db SPRITE_NONE ; free slot (was Route 19's Zapdos cutscene icon)
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
 
 CeruleanGroupSprites:
-; - SPRITE_MEW and SPRITE_CRYSTAL (Route 25 cape) must stay in bank 1. MEW
-;   wanders nonstop, while CRYSTAL is hidden when the overworld font reloads
-;   and only appears afterward for her scripted walk. If CRYSTAL is in bank 0,
-;   her hidden object misses ReloadBank0SpriteFacings and walks with font tiles.
-;   SPRITE_SUICUNE and SPRITE_POKEDEX were dropped to make room: no outdoor map
-;   in this group uses either one.
-; VRAM budget notes (see ArrangeUsedSprites in engine/overworld/overworld.asm):
-; - Walking sprites are packed FIRST-COME after the player into VRAM bank 1
-;   (the player + 8 more walkers fit). Walkers that overflow into bank 0 have
-;   their step frames in the region shared with the overworld font, so they can
-;   flicker letters while stepping during textboxes/map-name signs.
-; - Order walkers by how much they actually WALK on screen: the two Route 25
-;   event sprites, Cerulean City wanderers, and animated Route 9 trainers first;
-;   standing NPCs later.
-; - NURSE and OLD_LINK_RECEPTIONIST were removed: indoor maps load their own
-;   sprites (AddIndoorSprites) and no outdoor map in this group uses them.
-;   Keeping them overflowed bank 0 and made NPCs render with player tiles.
-; - PICNICKER_NEW removed too: no outdoor map in this group has a Picnicker
-;   (Route 9 uses CAMPER_NEW/HIKER/JUGGLER_NEW/SCHOOL_GIRL). With it the group
-;   had 19 walkers for 18 walker slots (player + 8 in bank 1, 10 in bank 0),
-;   so the last walker in packing order got no VRAM and rendered with player
-;   tiles - that was CRYSTAL appearing as the player on the Route 25 cape.
-	db SPRITE_MEW ; Route 25 cape (wanders nonstop; must stay out of bank 0)
-	db SPRITE_CRYSTAL ; Route 25 cape (appears after font reload; must be bank 1)
+; Walking sprites get VRAM bank 1 in order (8 after the player), then bank 0,
+; where the font overwrites their step frames during text. So list those that
+; walk the most first (see ArrangeUsedSprites).
+; Mew and Crystal must stay in bank 1.
+	db SPRITE_MEW ; Route 25 (must be in bank 1)
+	db SPRITE_CRYSTAL ; Route 25 (must be in bank 1)
 	db SPRITE_COOLTRAINER_M ; Cerulean City wanderer (also Route 25)
 	db SPRITE_SUPER_NERD ; Cerulean City wanderer (also Route 25)
 	db SPRITE_FAT_GUY ; Cerulean City non-trainer NPC
-	db SPRITE_SCHOOL_BOY ; Cerulean City spinner, Route 4 School Kids (was Youngster)
+	db SPRITE_SCHOOL_BOY ; Cerulean City, Route 4
 	db SPRITE_CAMPER_NEW ; Route 9 trainers
 	db SPRITE_JUGGLER_NEW ; Route 9/25 trainers
 	; --- walkers below here land in VRAM bank 0 (font-shared step frames) ---
 	db SPRITE_SCHOOL_GIRL ; Route 9 spinner; keep before the font tile range
 	db SPRITE_ROCKET ; Route 24 spinner; keep before the font tile range
-	db SPRITE_HIKER ; Route 9 (visible at font reload; only walks when engaging)
+	db SPRITE_HIKER ; Route 9
 	db SPRITE_COOLTRAINER_F ; Cerulean City (standing; never steps)
 	db SPRITE_COSPLAYER ; Route 4/25
-	db SPRITE_AROMA_LADY ; Route 4 trainer (was an unused Bird Keeper)
+	db SPRITE_AROMA_LADY ; Route 4
 	db SPRITE_DUELIST ; Route 25's fifth challenger; replaces the Lass slot
 	db SPRITE_COOLTRAINER_M_NEW ; Route 25
 	db SPRITE_MISTY ; Route 25
-	db SPRITE_NONE ; free slot (Route 25's Pokefan M is now a Hiker; keeps room for a follower)
+	db SPRITE_NONE ; free slot, needed for the follower
 	db SPRITE_POKE_BALL
 	db SPRITE_SLOWBRO_NPC
 	db SPRITE_GAMBLER_ASLEEP ; Route 9's sleeping Rock Tunnel blocker
-	db SPRITE_NONE ; free slot (was SPRITE_POKEDEX; unused by this group)
-	db SPRITE_NONE ; free slot (was SPRITE_PICNICKER_NEW; no outdoor map in this group has one)
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
 
 SaffronGroupSprites:
 	db SPRITE_SUICUNE
@@ -200,7 +171,7 @@ SaffronGroupSprites:
 	db SPRITE_HIKER
 	db SPRITE_BIRD_KEEPER_NEW
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_PICNICKER_NEW
 	db SPRITE_CAMPER_NEW
 	db SPRITE_COOLTRAINER_M_NEW
@@ -219,13 +190,13 @@ SaffronGroupSprites:
 
 CeladonGroupSprites:
 	db SPRITE_BURGLAR ; Celadon glasses chase; replaces unused outdoor filler
-	db SPRITE_BATTLE_GIRL ; was SPRITE_SILVER_TROPHY (unused filler) - for Route 7 Battle Girls
+	db SPRITE_BATTLE_GIRL ; Route 7
 	db SPRITE_CUEBALL ; Route 16 gang; replaces unused outdoor filler
 	db SPRITE_OFFICER ; Celadon glasses confrontation; replaces unused outdoor filler
 	db SPRITE_WILL
 	db SPRITE_KAREN
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
@@ -247,10 +218,10 @@ LavenderGroupSprites:
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_ROCKER ; Route 10 trainer; spins, so it must pack into VRAM bank 1 (was the unused Will)
+	db SPRITE_ROCKER ; Route 10 (spins, so must be in bank 1)
 	db SPRITE_HIKER
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
@@ -275,8 +246,8 @@ VermilionGroupSprites:
 	db SPRITE_WILL
 	db SPRITE_KAREN
 	db SPRITE_NURSE
-	db SPRITE_POKEFAN_F ; Route 6 Pokefans pair (was a free slot)
-	db SPRITE_COOLTRAINER_M_NEW ; CHANTZ in Vermilion City (was SPRITE_BIG_LAPRAS, unused in this group)
+	db SPRITE_POKEFAN_F ; Route 6
+	db SPRITE_COOLTRAINER_M_NEW ; Chantz in Vermilion City
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
 	db SPRITE_BIG_SNORLAX
@@ -284,30 +255,30 @@ VermilionGroupSprites:
 	db SPRITE_MACHOP
 	db SPRITE_GRAMPS
 	db SPRITE_YOUNGSTER
-	db SPRITE_ENGINEER ; Route 11 (was the unused Fisher)
+	db SPRITE_ENGINEER ; Route 11
 	db SPRITE_TEACHER
 	db SPRITE_SUPER_NERD
 	db SPRITE_PSYCHIC
-	db SPRITE_PSYCHIC_F ; Route 6 trainer (was the unused Biker)
+	db SPRITE_PSYCHIC_F ; Route 6
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
 
 FuchsiaGroupSprites:
 	db SPRITE_SUICUNE
-	db SPRITE_TAMER ; was SPRITE_SILVER_TROPHY (unused filler) - for Route 18 Tamers
+	db SPRITE_TAMER ; Route 18
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
 	db SPRITE_SCHOOL_GIRL ; Route 15 School Kids pairs (replaces unused Will)
-	db SPRITE_BATTLE_GIRL ; Route 13 trainer (was the unused Hiker)
+	db SPRITE_BATTLE_GIRL ; Route 13
 	db SPRITE_NURSE
-	db SPRITE_POKEFAN_F ; Route 13/14 Pokefans pairs (was a free slot)
+	db SPRITE_POKEFAN_F ; Route 13, Route 14
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
 	db SPRITE_BIG_SNORLAX
 	db SPRITE_POKEFAN_M
 	db SPRITE_MACHOP
-	db SPRITE_SCHOOL_BOY ; Route 15 School Kids pairs (was the unused Gramps)
+	db SPRITE_SCHOOL_BOY ; Route 15
 	db SPRITE_YOUNGSTER
 	db SPRITE_FISHER
 	db SPRITE_BIRD_KEEPER_NEW
@@ -325,7 +296,7 @@ IndigoGroupSprites:
 	db SPRITE_WILL
 	db SPRITE_KAREN
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
@@ -350,7 +321,7 @@ NewBarkGroupSprites:
 	db SPRITE_WILL
 	db SPRITE_PSYCHIC
 	db SPRITE_FAT_GUY ; non-trainer NPCs (was indoor-only NURSE)
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
@@ -375,7 +346,7 @@ CherrygroveGroupSprites:
 	db SPRITE_WILL
 	db SPRITE_KAREN
 	db SPRITE_WIMPOD ; Route 31 (indoor nurses load their own graphics)
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
@@ -393,21 +364,14 @@ CherrygroveGroupSprites:
 	db SPRITE_FRUIT_TREE
 
 SilverGroupSprites:
-; VRAM budget notes (see ArrangeUsedSprites in engine/overworld/overworld.asm).
-; Like
-; CinnabarGroupSprites, this group used
-; to pack VRAM bank 0 to exactly 128/128 - the pre-fix Cerulean state.
-; - NURSE and OLD_LINK_RECEPTIONIST removed: both are only used by Pokecenter
-;   1F maps, which are indoor and load their own sprites via AddIndoorSprites.
-;   Frees 24 tiles, so bank 0 now sits at 104/128.
-; - Route 28 and Silver Cave Outside have no object events.
+; Route 28 and Silver Cave Outside have no objects.
 	db SPRITE_SUICUNE
 	db SPRITE_NONE ; former Mt. Silver Agatha slot
 	db SPRITE_NONE ; former Mt. Silver Lorelei slot
 	db SPRITE_POKEDEX
 	db SPRITE_WILL
 	db SPRITE_KAREN
-	db SPRITE_NONE ; free slot (was SPRITE_NURSE; indoor maps self-load)
+	db SPRITE_NONE ; free slot
 	db SPRITE_NONE ; free slot (was SPRITE_OLD_LINK_RECEPTIONIST)
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
@@ -433,7 +397,7 @@ VioletGroupSprites:
 	db SPRITE_APPLE ; Safari Zone North
 	db SPRITE_GRAMPS
 	db SPRITE_CRYSTAL
-	db SPRITE_SCHOOL_BOY ; Route 36 School Boy (Route 35's School Girl is now a Lass, freeing this slot)
+	db SPRITE_SCHOOL_BOY ; Route 36
 	db SPRITE_PSYCHIC
 	db SPRITE_APRICORN ; Route 37 apricorns (stationary, fits bank 1's still-sprite tail)
 	db SPRITE_FIREBREATHER_NEW ; Route 35 spinner; keep in VRAM bank 1
@@ -458,7 +422,7 @@ EcruteakGroupSprites:
 	db SPRITE_POKEDEX
 	db SPRITE_WILL
 	db SPRITE_KAREN
-	db SPRITE_MYSTICALMAN ; Ecruteak City Eusine event (was unused outdoor NURSE)
+	db SPRITE_MYSTICALMAN ; Ecruteak City Eusine event
 	db SPRITE_SWEEPY ; Dance Theatre entrance
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
@@ -477,14 +441,14 @@ EcruteakGroupSprites:
 	db SPRITE_FRUIT_TREE
 
 AzaleaGroupSprites:
-	db SPRITE_SLOWPOKE ; Azalea Town; first Pokemon icon gets bank 1 (it animates nonstop)
-	db SPRITE_APRICORN ; Azalea Town apricorn (was unused SILVER_TROPHY filler)
+	db SPRITE_SLOWPOKE ; Azalea Town; the first icon gets bank 1
+	db SPRITE_APRICORN ; Azalea Town apricorn
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
 	db SPRITE_WILL
 	db SPRITE_HIKER
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_KURT
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
@@ -507,7 +471,7 @@ GoldenrodGroupSprites:
 	db SPRITE_POKE_BALL
 	db SPRITE_DAY_CARE_MON_2
 	db SPRITE_COOLTRAINER_F
-	db SPRITE_SHUCKLE_SIGN ; neon sign on the SHUCKS bar (was a free slot)
+	db SPRITE_SHUCKLE_SIGN ; neon sign on Shucks
 	db SPRITE_NURSE
 	db SPRITE_MUNCHLAX
 	db SPRITE_BIG_LAPRAS
@@ -527,34 +491,25 @@ GoldenrodGroupSprites:
 	db SPRITE_SLOWPOKE
 
 CianwoodGroupSprites:
-; VRAM budget notes (see ArrangeUsedSprites in engine/overworld/overworld.asm).
-; Only four maps in this group are outdoor (ROUTE/TOWN) and so use this list:
-; Route 40, Route 41, Cianwood City, Battle Tower Outside. Everything else in
-; the group is INDOOR/CAVE/GATE and self-loads via AddIndoorSprites - including
-; Shiver Isle, which pulls SKIER_NEW/SNOWBOARDER_NEW without being listed here.
-; Nine entries are free slots for those four maps and remain SPRITE_NONE,
-; taking bank 0 from 116/128 down to 24/128.
-; SPRITE_FINIZEN (Route 41 Sunday event) was added in ENTEI's old slot so it
-; lands in bank 1 - it spins nonstop while it is on screen. ENTEI moved below
-; the bank-1 cutoff instead; its Cianwood City cameo is a short scripted beat.
-; Bank 0 sits at 48/128; Gramps still fits in bank 1 with 8 tiles free.
-	db SPRITE_NONE ; free slot (was SPRITE_SUICUNE; the Cianwood City beast cameo uses SPRITE_ENTEI)
-	db SPRITE_NONE ; free slot (was SPRITE_SILVER_TROPHY; player's-room decor, indoor only)
-	db SPRITE_NONE ; free slot (was SPRITE_FAMICOM; player's-room decor, indoor only)
-	db SPRITE_NONE ; free slot (was SPRITE_POKEDEX; player's-room decor, indoor only)
-	db SPRITE_NONE ; free slot (was SPRITE_WILL; unused by any map in this group)
-	db SPRITE_NONE ; free slot (was SPRITE_KAREN; unused by any map in this group)
-	db SPRITE_NONE ; free slot (was SPRITE_NURSE; Cianwood Pokecenter 1F is indoor, self-loads)
+; Only Route 40, Route 41, Cianwood City and Battle Tower Outside use this
+; list. Finizen never stops spinning, so it must be in bank 1.
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
 	db SPRITE_STANDING_YOUNGSTER ; Cianwood City, Route 40, Battle Tower Outside
-	db SPRITE_NONE ; free slot (was SPRITE_BIG_ONIX; not on any outdoor map in this group)
-	db SPRITE_ROCK ; Cianwood City, Route 40 smashable rocks (still sprite; sorts last regardless of slot)
-	db SPRITE_NONE ; free slot (was SPRITE_BIG_SNORLAX; not on any outdoor map in this group)
+	db SPRITE_NONE ; free slot
+	db SPRITE_ROCK ; Cianwood City, Route 40
+	db SPRITE_NONE ; free slot
 	db SPRITE_OLIVINE_RIVAL ; Route 40/41 swimmer trainers
 	db SPRITE_POKEFAN_M ; Cianwood City walker, Route 40
 	db SPRITE_LASS ; Cianwood City walker, Route 40, Battle Tower Outside
 	db SPRITE_BUENA ; Route 40 (Monica), Battle Tower Outside (wanders)
 	db SPRITE_SWIMMER_GIRL ; Route 40/41 trainers
-	db SPRITE_FINIZEN ; Route 41 Sunday event (spins nonstop; must stay out of bank 0)
+	db SPRITE_FINIZEN ; Route 41 (must be in bank 1)
 	db SPRITE_SAILOR ; Battle Tower Outside walker
 	db SPRITE_POKEFAN_F ; Cianwood City walker (Chuck's wife)
 	db SPRITE_MYSTICALMAN ; Cianwood City (Eusine; standing)
@@ -570,8 +525,8 @@ OlivineGroupSprites:
 	db SPRITE_POKEDEX
 	db SPRITE_JASMINE ; lighthouse medicine encounter (replaces unused Will)
 	db SPRITE_PSYCHIC
-	db SPRITE_AROMA_LADY ; Route 38 trainer (replaces NURSE; Pokecenter 1F is indoor, self-loads)
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_AROMA_LADY ; Route 38
+	db SPRITE_NONE ; free slot
 	db SPRITE_STANDING_YOUNGSTER
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
@@ -581,7 +536,7 @@ OlivineGroupSprites:
 	db SPRITE_LASS
 	db SPRITE_BUENA
 	db SPRITE_MILTANK
-	db SPRITE_SCHOOL_BOY ; Route 38 School Boy (was the unused Swimmer; Olivine City's swimmer is the OLIVINE_RIVAL variable sprite)
+	db SPRITE_SCHOOL_BOY ; Route 38
 	db SPRITE_SAILOR
 	db SPRITE_POKEFAN_F
 	db SPRITE_BIRD_KEEPER_NEW
@@ -589,13 +544,13 @@ OlivineGroupSprites:
 	db SPRITE_ROCK
 
 LakeOfRageGroupSprites:
-	db SPRITE_GYARADOS ; Red Gyarados; first Pokemon icon gets bank 1 (it animates nonstop)
+	db SPRITE_GYARADOS ; Red Gyarados; the first icon gets bank 1
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_NONE ; free slot (was SPRITE_WILL; unused outdoors here)
-	db SPRITE_NONE ; free slot (was SPRITE_KAREN; unused outdoors here)
-	db SPRITE_NONE ; free slot (was SPRITE_NURSE; Pokecenters load their own sprites)
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
+	db SPRITE_NONE ; free slot
 	db SPRITE_APPLE
 	db SPRITE_SUPER_NERD
 	db SPRITE_COOLTRAINER_F
@@ -647,7 +602,7 @@ BlackthornGroupSprites:
 	db SPRITE_WILL
 	db SPRITE_HIKER
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_COOLTRAINER_F
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO
@@ -669,7 +624,7 @@ DungeonsGroupSprites:
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_SCHOOL_BOY ; National Park School Boy; spins, so it must pack into VRAM bank 1 (was the unused Will)
+	db SPRITE_SCHOOL_BOY ; National Park (spins, so must be in bank 1)
 	db SPRITE_PSYCHIC
 	db SPRITE_NURSE
 	db SPRITE_APPLE ; National Park
@@ -697,7 +652,7 @@ FastShipGroupSprites:
 	db SPRITE_WILL
 	db SPRITE_KAREN
 	db SPRITE_NURSE
-	db SPRITE_NONE ; free slot (old link receptionist was unused filler)
+	db SPRITE_NONE ; free slot
 	db SPRITE_BIG_LAPRAS
 	db SPRITE_BIG_ONIX
 	db SPRITE_SUDOWOODO

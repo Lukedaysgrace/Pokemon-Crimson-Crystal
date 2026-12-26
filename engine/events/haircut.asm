@@ -37,8 +37,7 @@ HaircutOrGrooming:
 	call CopyPokemonName_Buffer1_Buffer3
 	pop hl
 	call Random
-; Each probability table has a non-$ff row before its final catch-all.
-; That keeps the residual below $ff, so the final subtraction always carries.
+; The last row always matches, so this loop always ends.
 .loop
 	sub [hl]
 	jr c, .ok

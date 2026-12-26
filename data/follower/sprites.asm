@@ -1,12 +1,8 @@
-; Follower overworld graphics and palettes, one entry per species index
-; (see constants/pokemon_constants.asm). Bulbasaur to Celebi, the Unown
-; letters and Whirlwind Swinub use Crystal Clear's sprites. Additional
-; species use the supplied follower sheets. Species without a sprite yet use
-; the Dragonite walking sprite as a placeholder; replace an entry with
-; "dba <Species>FollowerGFX" once its 16x96 walking sprite is added.
-; Each follower shows its custom colors (data/follower/colors.asm)
-; in a sprite palette slot the current map leaves free. Where no slot is free
-; (or the map is dark), it uses the closest PAL_OW_* below instead.
+; Follower graphics and palettes, by species index.
+; Most are from Crystal Clear. Species without a sprite use Dragonite's as a
+; placeholder.
+; These palettes are used when the map has no slot free for the exact colors
+; (data/follower/colors.asm).
 
 DEF FOLLOWER_PLACEHOLDER_GFX EQUS "DragonSpriteGFX"
 DEF FOLLOWER_PLACEHOLDER_PAL EQU PAL_OW_RED
@@ -1571,7 +1567,5 @@ FollowerShinyPalettes:
 	assert @ - FollowerShinyPalettes == NUM_POKEMON, "FollowerShinyPalettes size"
 
 FollowerBallGFX:
-; Crystal Clear's recall ball (follower graphic $FC): down = ball opening with
-; light rays, up = rays closing in, left = closed ball (repeated for the
-; walking frames). The recall and release movements step through them.
+; Crystal Clear's ball: down = opening, up = closing, left = closed.
 	INCBIN "gfx/sprites/follower_ball.2bpp"

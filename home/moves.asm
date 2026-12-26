@@ -1,6 +1,5 @@
 GetMoveAttribute::
 ; Return attribute a of move l in a; clobbers hl.
-; Replaces the old GetMoveAttr (renamed to avoid confusion).
 	sub 1
 	push bc
 	ld c, a

@@ -1,6 +1,5 @@
-; Stats, typing, catch rate, experience, growth and compatible TMs from
-; Pokemon-Rage-Blue, commit 2bb6ad785bd60582e8dccb2ccc8a29ff1a48a2e4.
-; Gen 1's Special 100 is used for both Special Attack and Special Defense.
+; Data from Pokemon-Rage-Blue (2bb6ad785bd60582e8dccb2ccc8a29ff1a48a2e4).
+; Gen 1's Special is used for both Special stats.
 	db 0 ; species ID placeholder
 
 	db  70,  95,  60, 115,  95,  85

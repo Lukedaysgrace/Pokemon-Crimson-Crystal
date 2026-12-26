@@ -29,7 +29,7 @@ BattleCommand_Disable:
 	pop bc
 	jr z, .failed
 
-; Bounded scan (audit 2026-08-28 #1): the last move may not be in the slots.
+; The last move may not be in the slots.
 	ld c, $ff
 .loop
 	inc c
@@ -51,8 +51,7 @@ BattleCommand_Disable:
 	ld a, [hl]
 	and PP_MASK
 	jr z, .failed
-; Modern Disable: fixed 4 turns (low nibble = turn counter, high nibble =
-; disabled move slot; keep the packing intact).
+; Always 4 turns. High nibble = move slot.
 	ld a, 4
 	inc c
 	swap c

@@ -1,12 +1,10 @@
 INCLUDE "macros.asm"
 INCLUDE "constants.asm"
 
-; Graphics whose bank is worked out from their address, so the sections have to
-; stay whole and in consecutive banks: Gfx 1 and 2 (SetFontsDataBank in
-; home/tiles.asm) and all of Card Gfx (LoadCardGfx in home/card_data.asm).
-;
-; Each .card is a packed picture and its palettes: see tools/tcg/card_art.py, which
-; has also divided them among the sections.
+; These are found by address, so the sections must be whole and in consecutive
+; banks: Gfx 1 and 2 (SetFontsDataBank) and all of Card Gfx (LoadCardGfx).
+; Each .card is a packed picture with its palettes, made by
+; tools/tcg/card_art.py.
 
 SECTION "Gfx 1", ROMX
 

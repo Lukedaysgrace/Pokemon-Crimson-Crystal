@@ -185,8 +185,7 @@ ExtendedNPCSprites:
 MunchlaxSpriteData:
 	overworld_sprite MunchlaxSpriteGFX, 12, STANDING_SPRITE, PAL_OW_BLUE
 
-; Local variants selected by GetNPCSpriteData. The chief and sailor already
-; share their Gen 1 graphics with the regular overworld sprites.
+; Local variants selected by GetNPCSpriteData.
 CeladonReceptionistSpriteData:
 	overworld_sprite CeladonReceptionistSpriteGFX, 12, STANDING_SPRITE, PAL_OW_RED
 CeladonBeautySpriteData:

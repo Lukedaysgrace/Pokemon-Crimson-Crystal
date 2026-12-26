@@ -13,8 +13,7 @@ SeafoamIslandsB4F_MapScripts:
 	callback MAPCALLBACK_OBJECTS, .Dam
 
 .Currents:
-; The west channel keeps carrying surfers back to the stairs until both
-; boulders from B3F have dammed it - only then can ARTICUNO be reached.
+; The current carries surfers back until both boulders are in place.
 	checkevent EVENT_SEAFOAM_B3F_HOLE_1_FILLED
 	iffalse .done
 	checkevent EVENT_SEAFOAM_B3F_HOLE_2_FILLED

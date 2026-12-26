@@ -168,9 +168,7 @@ RookideeFrames:  INCLUDE "gfx/pokemon/rookidee/frames.asm"
 CorvisquireFrames:  INCLUDE "gfx/pokemon/corvisquire/frames.asm"
 CorviknightFrames:  INCLUDE "gfx/pokemon/corviknight/frames.asm"
 
-; "Pic Animations 3B" filled its bank again, so this block was split off
-; into another floating section. Frames are referenced by dba, so this is safe.
-; Do NOT pin this section in pokecrystal.link.
+; Frames can be in any bank, so don't pin this section in pokecrystal.link.
 SECTION "Pic Animations 6", ROMX
 
 AbomasnowFrames:  INCLUDE "gfx/pokemon/abomasnow/frames.asm"
@@ -240,8 +238,7 @@ CetoddleFrames:  INCLUDE "gfx/pokemon/cetoddle/frames.asm"
 CetitanFrames:  INCLUDE "gfx/pokemon/cetitan/frames.asm"
 FeebasFrames:  INCLUDE "gfx/pokemon/feebas/frames.asm"
 MiloticFrames:  INCLUDE "gfx/pokemon/milotic/frames.asm"
-; "Pic Animations 3B" filled its bank, so the tail of this list was split
-; into a new floating section. Frames are referenced by dba, so this is safe.
+; "Pic Animations 3B" is full, so the rest is here.
 SECTION "Pic Animations 3c", ROMX
 
 MimikyuFrames:  INCLUDE "gfx/pokemon/mimikyu/frames.asm"
@@ -260,8 +257,7 @@ TorkoalFrames:  INCLUDE "gfx/pokemon/torkoal/frames.asm"
 
 SECTION "Pic Animations 3a", ROMX
 
-; Frames are referenced by dba, so this Alolan block was moved down here
-; from "Pic Animations 3B" when that section outgrew its bank.
+; also moved here from "Pic Animations 3B"
 RattataAlolanFrames:  INCLUDE "gfx/pokemon/rattata_alolan/frames.asm"
 RaticateAlolanFrames:  INCLUDE "gfx/pokemon/raticate_alolan/frames.asm"
 RaichuAlolanFrames:  INCLUDE "gfx/pokemon/raichu_alolan/frames.asm"
@@ -317,9 +313,8 @@ ToxapexFrames:  INCLUDE "gfx/pokemon/toxapex/frames.asm"
 ZangooseFrames:  INCLUDE "gfx/pokemon/zangoose/frames.asm"
 SeviperFrames:  INCLUDE "gfx/pokemon/seviper/frames.asm"
 
-; Frames are reached via dba in frame_pointers.asm, so these sections float and
-; rgblink packs them into any bank with room. If one fills up, just start a new
-; "Pic Animations N" section here -- do NOT pin it in pokecrystal.link.
+; Frames can be in any bank. If a section is full, start a new one, and don't
+; pin it in pokecrystal.link.
 SECTION "Pic Animations 5", ROMX
 
 ShuppetFrames:  INCLUDE "gfx/pokemon/shuppet/frames.asm"

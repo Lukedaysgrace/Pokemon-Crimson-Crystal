@@ -1,11 +1,9 @@
-; Bag and PC rows are [index high, index low, quantity]. A single $ff
-; terminates the list; valid indices are $0001..$feff. Quantities are 1..99.
-; Ball/key pockets retain fixed legacy byte IDs and their existing layouts.
+; Bag and PC rows are [index high, index low, quantity], ended by a single
+; $ff. Indexes are $0001-$feff.
+; The Ball and Key Item pockets still use 1-byte IDs.
 
 NormalizeRetiredBerryInventories::
-; Normalize loaded word inventories and compact away removed item stacks.
-; Party/daycare runtime slots and boxed indices resolve through the home
-; conversion helpers, so their saved layout and checksums stay unchanged.
+; Convert loaded item lists and remove stacks of removed items.
 	ld hl, wNumItems
 	ld b, MAX_ITEMS
 	call .pocket
@@ -33,8 +31,7 @@ NormalizeRetiredBerryInventories::
 	ld a, [hli]
 	ld l, [hl]
 	ld h, a
-	; The usual farcall macro replaces hl with the target address. This
-	; helper takes its item index in hl, so use the de call trampoline.
+	; farcall clobbers hl, so pass the target in de instead.
 	ld de, NormalizeRetiredBerryIndex
 	ld a, BANK(NormalizeRetiredBerryIndex)
 	call FarCall_de
@@ -76,8 +73,7 @@ NormalizeRetiredBerryInventories::
 	ret
 
 NormalizeLoadedRetiredItems::
-; Called after the saved conversion table and Pokemon data are loaded.
-; Boxed indexes use GetItemIDFromIndex on decode and normalize there.
+; Called after the saved conversion table is loaded.
 	farcall NormalizeLoadedKeyItems
 	ld hl, wPartyMon1Item
 	ld de, PARTYMON_STRUCT_LENGTH
@@ -106,8 +102,7 @@ PUSHS
 SECTION "Saved Key Item Cleanup", ROMX
 
 NormalizeLoadedKeyItems:
-; The old Exp. Relay and Card Case were stored as runtime IDs in the Key
-; Items pocket.
+; Old saves have the Exp. Relay and Card Case in the Key Items pocket.
 	ld a, [wNumKeyItems]
 	and a
 	ret z

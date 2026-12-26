@@ -247,9 +247,7 @@ ENDM
 	dict "<ENEMY>",   PlaceEnemysName
 	dict "<PLAY_G>",  PlaceGenderedPlayerName
 
-; Dakuten/handakuten handling was removed for the 255-tile expansion. With
-; FIRST_REGULAR_TEXT_CHAR raised to $7f, tiles $60-$7e are map graphics rather
-; than Japanese characters, so any regular character is now placed directly.
+; No dakuten, as tiles $60-$7e are map graphics.
 .place
 	ld [hli], a
 	call PrintLetterDelay
@@ -724,8 +722,7 @@ TextCommand_START::
 	ret
 
 IF DEF(DEBUG_BATTLE)
-; The debug text logger makes this command larger. Use the free ROM0 space
-; between the interrupt vectors and cartridge header instead of growing Home.
+; In ROM0's free space, as the debug version is larger.
 PUSHS
 SECTION "Debug Text RAM Command", ROM0[$80]
 ENDC

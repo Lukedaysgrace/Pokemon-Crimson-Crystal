@@ -1,6 +1,5 @@
-; Battle-only Aegislash forms. Real species, HP, DVs, experience and party
-; records always remain AEGISLASH. The retired extra slot supplies Blade art
-; and base stats; it is excluded from every visible Pokedex order.
+; Aegislash's forms only exist in battle. The unused extra species slot holds
+; the Blade form's pics and stats.
 
 ResetStanceState::
 	ld hl, wPlayerBladeForm
@@ -71,8 +70,7 @@ GetUserBladeFormAddress:
 	ret
 
 CopyOpponentStanceForTransform::
-; Transform copies the current appearance/stats and ability. Its transformed
-; flag prevents Stance Change, so the copied form persists until switching.
+; A transformed mon can't change stance.
 	farcall SwitchTurn
 	call GetUserBladeForm
 	farcall SwitchTurn
@@ -80,8 +78,7 @@ CopyOpponentStanceForTransform::
 	jp SetUserBladeForm
 
 ReapplyPlayerStanceAfterLevelUp::
-; Level-up updates the saved Shield stats first, then restores the active
-; Blade stats. No battle-only stats may leak into the party record.
+; Update the saved Shield stats first, then restore the Blade stats.
 	ldh a, [hBattleTurn]
 	push af
 	xor a
@@ -138,8 +135,7 @@ OverrideStanceAppearance:
 	ret
 
 StanceChangeBeforeMove::
-; DoTurn is reached only after sleep, paralysis, flinch, obedience and PP
-; checks. Change before accuracy/protection, including a failed King's Shield.
+; Change stance before accuracy and Protect are checked.
 	farcall GetTrueUserAbility_b
 	ld a, b
 	cp STANCE_CHANGE
@@ -166,7 +162,7 @@ StanceChangeBeforeMove::
 	call GetBattleVar
 	ld bc, KINGS_SHIELD
 	farcall_a CompareMove
-	ld c, 0 ; King's Shield enters Shield even if its guard will fail.
+	ld c, 0 ; even if King's Shield will fail
 	jr z, .wanted
 	farcall GetMoveCategory_b
 	ld a, b
@@ -181,12 +177,10 @@ StanceChangeBeforeMove::
 	ld a, c
 	call SetUserBladeForm
 	call RecalculateStanceStats
-	jp PresentStanceChange
+	; fallthrough
 
 PresentStanceChange:
-; Fade only the actor while its BG tiles are replaced. Uploading an entire
-; front/back picture spans several VBlanks; hiding it prevents visible rows
-; of the old and new forms mixing. HUDs and the other battler stay visible.
+; Fade the mon out, as uploading its new pic takes several frames.
 	farcall CheckBattleScene
 	jr c, .instant
 	ldh a, [hCGB]
@@ -208,9 +202,8 @@ PresentStanceChange:
 	call .fade
 	; Palettes remain white throughout the complete sprite upload.
 	farcall BattleCommand_RaiseSubNoAnim
-	; Refresh the palette source without exposing the new colors before
-	; the fade-in. ReloadBattleAnimColors also calls ApplyPals, which would
-	; show a full-color frame between these two halves of the transition.
+	; Don't show the new colors before the fade-in, as ReloadBattleAnimColors
+	; would.
 	farcall LoadAllDefaultBattlePalettes
 	xor a
 	call SetStanceFadePalette
@@ -384,8 +377,7 @@ SetKingsShieldFlag:
 	ret
 
 KingsShieldPunish::
-; The turn holder is the attacker whose move was blocked. Modern King's
-; Shield lowers Attack one stage on moves that make contact.
+; King's Shield lowers the attacker's Attack on contact.
 	call GetOpponentKingsShield
 	ld a, b
 	and a
@@ -400,8 +392,7 @@ KingsShieldPunish::
 	push af
 	ld a, [wEntryWebStatDrop]
 	push af
-	; The blocked hit may already carry a type-immunity/miss marker. That
-	; prevents damage, but must not cancel the guard's separate contact drop.
+	; The blocked hit's miss state mustn't stop the drop.
 	xor a
 	ld [wAttackMissed], a
 	ld [wEffectFailed], a

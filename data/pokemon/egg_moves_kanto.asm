@@ -1,13 +1,13 @@
 SECTION "Egg Moves 1", ROMX
 
 EggMovePointers1:
-	dw CanonicalBULBASAUREggMoves ; BULBASAUR
+	dw BulbasaurEggMoves ; BULBASAUR
 	dw NoEggMoves1 ; IVYSAUR
 	dw NoEggMoves1 ; VENUSAUR
-	dw CanonicalCHARMANDEREggMoves ; CHARMANDER
+	dw CharmanderEggMoves ; CHARMANDER
 	dw NoEggMoves1 ; CHARMELEON
 	dw NoEggMoves1 ; CHARIZARD
-	dw CanonicalSQUIRTLEEggMoves2 ; SQUIRTLE
+	dw SquirtleEggMoves ; SQUIRTLE
 	dw NoEggMoves1 ; WARTORTLE
 	dw NoEggMoves1 ; BLASTOISE
 	dw NoEggMoves1 ; CATERPIE
@@ -16,370 +16,142 @@ EggMovePointers1:
 	dw NoEggMoves1 ; WEEDLE
 	dw NoEggMoves1 ; KAKUNA
 	dw NoEggMoves1 ; BEEDRILL
-	dw CanonicalPIDGEYEggMoves ; PIDGEY
+	dw PidgeyEggMoves ; PIDGEY
 	dw NoEggMoves1 ; PIDGEOTTO
 	dw NoEggMoves1 ; PIDGEOT
-	dw CanonicalRATTATAEggMoves ; RATTATA
+	dw RattataEggMoves ; RATTATA
 	dw NoEggMoves1 ; RATICATE
-	dw CanonicalSPEAROWEggMoves ; SPEAROW
+	dw SpearowEggMoves ; SPEAROW
 	dw NoEggMoves1 ; FEAROW
-	dw CanonicalEKANSEggMoves2 ; EKANS
+	dw EkansEggMoves ; EKANS
 	dw NoEggMoves1 ; ARBOK
 	dw NoEggMoves1 ; PIKACHU
 	dw NoEggMoves1 ; RAICHU
-	dw CanonicalSANDSHREWEggMoves ; SANDSHREW
+	dw SandshrewEggMoves ; SANDSHREW
 	dw NoEggMoves1 ; SANDSLASH
-	dw CanonicalNIDORAN_FEggMoves2 ; NIDORAN_F
+	dw NidoranFEggMoves ; NIDORAN_F
 	dw NoEggMoves1 ; NIDORINA
 	dw NoEggMoves1 ; NIDOQUEEN
-	dw CanonicalNIDORAN_MEggMoves2 ; NIDORAN_M
+	dw NidoranMEggMoves ; NIDORAN_M
 	dw NoEggMoves1 ; NIDORINO
 	dw NoEggMoves1 ; NIDOKING
 	dw NoEggMoves1 ; CLEFAIRY
 	dw NoEggMoves1 ; CLEFABLE
-	dw CanonicalVULPIXEggMoves ; VULPIX
+	dw VulpixEggMoves ; VULPIX
 	dw NoEggMoves1 ; NINETALES
 	dw NoEggMoves1 ; JIGGLYPUFF
 	dw NoEggMoves1 ; WIGGLYTUFF
-	dw CanonicalZUBATEggMoves ; ZUBAT
+	dw ZubatEggMoves ; ZUBAT
 	dw NoEggMoves1 ; GOLBAT
-	dw CanonicalODDISHEggMoves ; ODDISH
+	dw OddishEggMoves ; ODDISH
 	dw NoEggMoves1 ; GLOOM
 	dw NoEggMoves1 ; VILEPLUME
-	dw CanonicalPARASEggMoves ; PARAS
+	dw ParasEggMoves ; PARAS
 	dw NoEggMoves1 ; PARASECT
-	dw CanonicalVENONATEggMoves ; VENONAT
+	dw VenonatEggMoves ; VENONAT
 	dw NoEggMoves1 ; VENOMOTH
-	dw CanonicalDIGLETTEggMoves ; DIGLETT
+	dw DiglettEggMoves ; DIGLETT
 	dw NoEggMoves1 ; DUGTRIO
-	dw CanonicalMEOWTHEggMoves ; MEOWTH
+	dw MeowthEggMoves ; MEOWTH
 	dw NoEggMoves1 ; PERSIAN
-	dw CanonicalPSYDUCKEggMoves ; PSYDUCK
+	dw PsyduckEggMoves ; PSYDUCK
 	dw NoEggMoves1 ; GOLDUCK
-	dw CanonicalMANKEYEggMoves ; MANKEY
+	dw MankeyEggMoves ; MANKEY
 	dw NoEggMoves1 ; PRIMEAPE
-	dw CanonicalGROWLITHEEggMoves ; GROWLITHE
+	dw GrowlitheEggMoves ; GROWLITHE
 	dw NoEggMoves1 ; ARCANINE
-	dw CanonicalPOLIWAGEggMoves ; POLIWAG
+	dw PoliwagEggMoves ; POLIWAG
 	dw NoEggMoves1 ; POLIWHIRL
 	dw NoEggMoves1 ; POLIWRATH
-	dw CanonicalABRAEggMoves ; ABRA
+	dw AbraEggMoves ; ABRA
 	dw NoEggMoves1 ; KADABRA
 	dw NoEggMoves1 ; ALAKAZAM
-	dw CanonicalMACHOPEggMoves ; MACHOP
+	dw MachopEggMoves ; MACHOP
 	dw NoEggMoves1 ; MACHOKE
 	dw NoEggMoves1 ; MACHAMP
-	dw CanonicalBELLSPROUTEggMoves ; BELLSPROUT
+	dw BellsproutEggMoves ; BELLSPROUT
 	dw NoEggMoves1 ; WEEPINBELL
 	dw NoEggMoves1 ; VICTREEBEL
-	dw CanonicalTENTACOOLEggMoves ; TENTACOOL
+	dw TentacoolEggMoves ; TENTACOOL
 	dw NoEggMoves1 ; TENTACRUEL
-	dw CanonicalGEODUDEEggMoves ; GEODUDE
+	dw GeodudeEggMoves ; GEODUDE
 	dw NoEggMoves1 ; GRAVELER
 	dw NoEggMoves1 ; GOLEM
-	dw CanonicalPONYTAEggMoves ; PONYTA
+	dw PonytaEggMoves ; PONYTA
 	dw NoEggMoves1 ; RAPIDASH
-	dw CanonicalSLOWPOKEEggMoves ; SLOWPOKE
+	dw SlowpokeEggMoves ; SLOWPOKE
 	dw NoEggMoves1 ; SLOWBRO
 	dw MagnemiteEggMoves ; MAGNEMITE
 	dw NoEggMoves1 ; MAGNETON
-	dw CanonicalFARFETCH_DEggMoves ; FARFETCH_D
-	dw CanonicalDODUOEggMoves ; DODUO
+	dw FarfetchDEggMoves ; FARFETCH_D
+	dw DoduoEggMoves ; DODUO
 	dw NoEggMoves1 ; DODRIO
-	dw CanonicalSEELEggMoves ; SEEL
+	dw SeelEggMoves ; SEEL
 	dw NoEggMoves1 ; DEWGONG
-	dw CanonicalGRIMEREggMoves ; GRIMER
+	dw GrimerEggMoves ; GRIMER
 	dw NoEggMoves1 ; MUK
-	dw CanonicalSHELLDEREggMoves ; SHELLDER
+	dw ShellderEggMoves ; SHELLDER
 	dw NoEggMoves1 ; CLOYSTER
-	dw CanonicalGASTLYEggMoves ; GASTLY
+	dw GastlyEggMoves ; GASTLY
 	dw NoEggMoves1 ; HAUNTER
 	dw NoEggMoves1 ; GENGAR
-	dw CanonicalONIXEggMoves ; ONIX
-	dw CanonicalDROWZEEEggMoves ; DROWZEE
+	dw OnixEggMoves ; ONIX
+	dw DrowzeeEggMoves ; DROWZEE
 	dw NoEggMoves1 ; HYPNO
-	dw CanonicalKRABBYEggMoves ; KRABBY
+	dw KrabbyEggMoves ; KRABBY
 	dw NoEggMoves1 ; KINGLER
-	dw CanonicalVOLTORBEggMoves2 ; VOLTORB
+	dw VoltorbEggMoves ; VOLTORB
 	dw NoEggMoves1 ; ELECTRODE
-	dw CanonicalEXEGGCUTEEggMoves ; EXEGGCUTE
+	dw ExeggcuteEggMoves ; EXEGGCUTE
 	dw NoEggMoves1 ; EXEGGUTOR
-	dw CanonicalCUBONEEggMoves ; CUBONE
+	dw CuboneEggMoves ; CUBONE
 	dw NoEggMoves1 ; MAROWAK
 	dw NoEggMoves1 ; HITMONLEE
 	dw NoEggMoves1 ; HITMONCHAN
-	dw CanonicalLICKITUNGEggMoves ; LICKITUNG
-	dw CanonicalKOFFINGEggMoves ; KOFFING
+	dw LickitungEggMoves ; LICKITUNG
+	dw KoffingEggMoves ; KOFFING
 	dw NoEggMoves1 ; WEEZING
-	dw CanonicalRHYHORNEggMoves ; RHYHORN
+	dw RhyhornEggMoves ; RHYHORN
 	dw NoEggMoves1 ; RHYDON
 	dw NoEggMoves1 ; CHANSEY
-	dw CanonicalTANGELAEggMoves ; TANGELA
-	dw CanonicalKANGASKHANEggMoves ; KANGASKHAN
-	dw CanonicalHORSEAEggMoves ; HORSEA
+	dw TangelaEggMoves ; TANGELA
+	dw KangaskhanEggMoves ; KANGASKHAN
+	dw HorseaEggMoves ; HORSEA
 	dw NoEggMoves1 ; SEADRA
-	dw CanonicalGOLDEENEggMoves ; GOLDEEN
+	dw GoldeenEggMoves ; GOLDEEN
 	dw NoEggMoves1 ; SEAKING
 	dw StaryuEggMoves ; STARYU
 	dw NoEggMoves1 ; STARMIE
 	dw NoEggMoves1 ; MR__MIME
-	dw CanonicalSCYTHEREggMoves ; SCYTHER
+	dw ScytherEggMoves ; SCYTHER
 	dw NoEggMoves1 ; JYNX
 	dw NoEggMoves1 ; ELECTABUZZ
 	dw NoEggMoves1 ; MAGMAR
-	dw CanonicalPINSIREggMoves ; PINSIR
-	dw CanonicalTAUROSEggMoves ; TAUROS
+	dw PinsirEggMoves ; PINSIR
+	dw TaurosEggMoves ; TAUROS
 	dw NoEggMoves1 ; MAGIKARP
 	dw NoEggMoves1 ; GYARADOS
-	dw CanonicalLAPRASEggMoves ; LAPRAS
+	dw LaprasEggMoves ; LAPRAS
 	dw NoEggMoves1 ; DITTO
-	dw CanonicalEEVEEEggMoves ; EEVEE
+	dw EeveeEggMoves ; EEVEE
 	dw NoEggMoves1 ; VAPOREON
 	dw NoEggMoves1 ; JOLTEON
 	dw NoEggMoves1 ; FLAREON
 	dw PorygonEggMoves ; PORYGON
-	dw CanonicalOMANYTEEggMoves ; OMANYTE
+	dw OmanyteEggMoves ; OMANYTE
 	dw NoEggMoves1 ; OMASTAR
-	dw CanonicalKABUTOEggMoves ; KABUTO
+	dw KabutoEggMoves ; KABUTO
 	dw NoEggMoves1 ; KABUTOPS
-	dw CanonicalAERODACTYLEggMoves ; AERODACTYL
+	dw AerodactylEggMoves ; AERODACTYL
 	dw NoEggMoves1 ; SNORLAX
 	dw NoEggMoves1 ; ARTICUNO
 	dw NoEggMoves1 ; ZAPDOS
 	dw NoEggMoves1 ; MOLTRES
-	dw CanonicalDRATINIEggMoves ; DRATINI
+	dw DratiniEggMoves ; DRATINI
 	dw NoEggMoves1 ; DRAGONAIR
 	dw NoEggMoves1 ; DRAGONITE
 	dw NoEggMoves1 ; MEWTWO
 	dw NoEggMoves1 ; MEW
-
-BulbasaurEggMoves:
-	dw LIGHT_SCREEN
-	dw SKULL_BASH
-	dw SAFEGUARD
-	dw RAZOR_WIND
-	dw PETAL_DANCE
-	dw -1 ; end
-
-CharmanderEggMoves:
-	dw ANCIENTPOWER
-	dw ROCK_SLIDE
-	dw OUTRAGE
-	dw BEAT_UP
-	dw -1 ; end
-
-SquirtleEggMoves:
-	dw DARK_PULSE
-	dw FLIP_TURN
-	dw HAZE
-	dw MIRROR_COAT
-	dw MIST
-	dw -1 ; end
-
-PidgeyEggMoves:
-	dw PURSUIT
-	dw FEINT_ATTACK
-	dw FORESIGHT
-	dw AIR_CUTTER
-	dw DEFOG
-	dw -1 ; end
-
-RattataEggMoves:
-	dw SCREECH
-	dw FURY_SWIPES
-	dw COUNTER
-	dw ENDURE
-	dw TAUNT
-	dw -1 ; end
-
-SpearowEggMoves:
-	dw FEINT_ATTACK
-	dw FALSE_SWIPE
-	dw SCARY_FACE
-	dw QUICK_ATTACK
-	dw TRI_ATTACK
-	dw -1 ; end
-
-EkansEggMoves:
-	dw PURSUIT
-	dw SLAM
-	dw SPITE
-	dw BEAT_UP
-	dw CRUNCH
-	dw -1 ; end
-
-SandshrewEggMoves:
-	dw FLAIL
-	dw SAFEGUARD
-	dw COUNTER
-	dw METAL_CLAW
-	dw -1 ; end
-
-NidoranFEggMoves:
-	dw SUPERSONIC
-	dw DISABLE
-	dw TAKE_DOWN
-	dw FOCUS_ENERGY
-	dw CHARM
-	dw COUNTER
-	dw BEAT_UP
-	dw -1 ; end
-
-NidoranMEggMoves:
-	dw SUPERSONIC
-	dw DISABLE
-	dw TAKE_DOWN
-	dw CONFUSION
-	dw AMNESIA
-	dw COUNTER
-	dw BEAT_UP
-	dw -1 ; end
-
-VulpixEggMoves:
-	dw FLAIL
-	dw FLARE_BLITZ
-	dw HEX
-	dw PSYCH_UP
-	dw -1 ; end
-
-ZubatEggMoves:
-	dw QUICK_ATTACK
-	dw PURSUIT
-	dw FEINT_ATTACK
-	dw GUST
-	dw WHIRLWIND
-	dw -1 ; end
-
-OddishEggMoves:
-	dw SWORDS_DANCE
-	dw RAZOR_LEAF
-	dw FLAIL
-	dw SYNTHESIS
-	dw -1 ; end
-
-ParasEggMoves:
-	dw FALSE_SWIPE
-	dw SCREECH
-	dw COUNTER
-	dw PSYBEAM
-	dw FLAIL
-	dw LIGHT_SCREEN
-	dw PURSUIT
-	dw -1 ; end
-
-VenonatEggMoves:
-	dw SCREECH
-	dw GIGA_DRAIN
-	dw AGILITY
-	dw SIGNAL_BEAM
-	dw SKILL_SWAP
-	dw TOXIC_SPIKES
-	dw -1 ; end
-
-DiglettEggMoves:
-	dw FEINT_ATTACK
-	dw SCREECH
-	dw ANCIENTPOWER
-	dw PURSUIT
-	dw BEAT_UP
-	dw -1 ; end
-
-MeowthEggMoves:
-	dw SPITE
-	dw CHARM
-	dw AMNESIA
-	dw FOUL_PLAY
-	dw IRON_TAIL
-	dw -1 ; end
-
-PsyduckEggMoves:
-	dw PSYBEAM
-	dw FORESIGHT
-	dw LIGHT_SCREEN
-	dw CONFUSE_RAY
-	dw ENCORE
-	dw SLEEP_TALK
-	dw YAWN
-	dw -1 ; end
-
-MankeyEggMoves:
-	dw ROCK_SLIDE
-	dw FORESIGHT
-	dw MEDITATE
-	dw COUNTER
-	dw REVERSAL
-	dw BEAT_UP
-	dw -1 ; end
-
-GrowlitheEggMoves:
-	dw BODY_SLAM
-	dw FIRE_SPIN
-	dw MORNING_SUN
-	dw SAFEGUARD
-	dw THRASH
-	dw -1 ; end
-
-PoliwagEggMoves:
-	dw MIST
-	dw HAZE
-	dw MIND_READER
-	dw ENCORE
-	dw ENDURE
-	dw WATER_PULSE
-	dw -1 ; end
-
-AbraEggMoves:
-	dw LIGHT_SCREEN
-	dw ENCORE
-	dw BARRIER
-	dw SKILL_SWAP
-	dw PSYCH_UP
-	dw -1 ; end
-
-MachopEggMoves:
-	dw LIGHT_SCREEN
-	dw MEDITATE
-	dw ROLLING_KICK
-	dw ENCORE
-	dw -1 ; end
-
-BellsproutEggMoves:
-	dw SWORDS_DANCE
-	dw ENCORE
-	dw REFLECT
-	dw SYNTHESIS
-	dw -1 ; end
-
-TentacoolEggMoves:
-	dw AURORA_BEAM
-	dw MIRROR_COAT
-	dw RAPID_SPIN
-	dw HAZE
-	dw SAFEGUARD
-	dw -1 ; end
-
-GeodudeEggMoves:
-	dw MEGA_PUNCH
-	dw HAMMER_ARM
-	dw IRON_DEFENSE
-	dw SCREECH
-	dw -1 ; end
-
-PonytaEggMoves:
-	dw THRASH
-	dw CHARM
-	dw QUICK_ATTACK
-	dw MORNING_SUN
-	dw HORN_DRILL
-	dw -1 ; end
-
-SlowpokeEggMoves:
-	dw SAFEGUARD
-	dw BELLY_DRUM
-	dw STOMP
-	dw SLEEP_TALK
-	dw SNORE
-	dw -1 ; end
 
 MagnemiteEggMoves:
 	dw EXPLOSION
@@ -388,237 +160,18 @@ MagnemiteEggMoves:
 	dw MIRROR_COAT
 	dw -1 ; end
 
-FarfetchDEggMoves:
-	dw FORESIGHT
-	dw MIRROR_MOVE
-	dw GUST
-	dw QUICK_ATTACK
-	dw FLAIL
-	dw -1 ; end
-
-DoduoEggMoves:
-	dw SUPERSONIC
-	dw HAZE
-	dw FEINT_ATTACK
-	dw FLAIL
-	dw -1 ; end
-
-SeelEggMoves:
-	dw LICK
-	dw PERISH_SONG
-	dw DISABLE
-	dw PECK
-	dw SLAM
-	dw -1 ; end
-
-GrimerEggMoves:
-	dw HAZE
-	dw MEAN_LOOK
-	dw LICK
-	dw EXPLOSION
-	dw SHADOW_PUNCH
-	dw SCARY_FACE
-	dw -1 ; end
-
-ShellderEggMoves:
-	dw TAKE_DOWN
-	dw BARRIER
-	dw RAPID_SPIN
-	dw SCREECH
-	dw -1 ; end
-
-GastlyEggMoves:
-	dw PERISH_SONG
-	dw HAZE
-	dw NIGHTMARE
-	dw ASTONISH
-	dw DISABLE
-	dw SCARY_FACE
-	dw -1 ; end
-
-OnixEggMoves:
-	dw DEFENSE_CURL
-	dw FLAIL
-	dw HEAD_SMASH
-	dw ROCK_BLAST
-	dw ROLLOUT
-	dw -1 ; end
-
-DrowzeeEggMoves:
-	dw LIGHT_SCREEN
-	dw BARRIER
-	dw PSYCHO_CUT
-	dw SKILL_SWAP
-	dw -1 ; end
-
-KrabbyEggMoves:
-	dw HAZE
-	dw AMNESIA
-	dw ANCIENTPOWER
-	dw SUPERPOWER
-	dw -1 ; end
-
-VoltorbEggMoves:
-	dw AGILITY
-	dw RECOVER
-	dw REFLECT
-	dw NUZZLE
-	dw -1 ; end
-
-ExeggcuteEggMoves:
-	dw MOONLIGHT
-	dw LEAF_STORM
-	dw SKILL_SWAP
-	dw MAGICAL_LEAF
-	dw -1 ; end
-
-CuboneEggMoves:
-	dw ROCK_SLIDE
-	dw ANCIENTPOWER
-	dw SCREECH
-	dw SKULL_BASH
-	dw PERISH_SONG
-	dw SWORDS_DANCE
-	dw -1 ; end
-
-LickitungEggMoves:
-	dw MAGNITUDE
-	dw HAMMER_ARM
-	dw SLEEP_TALK
-	dw SNORE
-	dw -1 ; end
-
-KoffingEggMoves:
-	dw SCREECH
-	dw PSYBEAM
-	dw SPITE
-	dw TOXIC_SPIKES
-	dw -1 ; end
-
-RhyhornEggMoves:
-	dw REVERSAL
-	dw THRASH
-	dw PURSUIT
-	dw COUNTER
-	dw MAGNITUDE
-	dw SUPERPOWER
-	dw -1 ; end
-
-TangelaEggMoves:
-	dw AMNESIA
-	dw CONFUSION
-	dw FLAIL
-	dw LEECH_SEED
-	dw REFLECT
-	dw -1 ; end
-
-KangaskhanEggMoves:
-	dw FORESIGHT
-	dw SAFEGUARD
-	dw DISABLE
-	dw HAMMER_ARM
-	dw FAKE_OUT
-	dw -1 ; end
-
-HorseaEggMoves:
-	dw FLAIL
-	dw DISABLE
-	dw HAZE
-	dw SIGNAL_BEAM
-	dw -1 ; end
-
-GoldeenEggMoves:
-	dw PSYBEAM
-	dw HAZE
-	dw MUD_SHOT
-	dw SIGNAL_BEAM
-	dw SKULL_BASH
-	dw SLEEP_TALK
-	dw -1 ; end
-
 StaryuEggMoves:
 	dw REFLECT
-	dw -1 ; end
-
-ScytherEggMoves:
-	dw COUNTER
-	dw SAFEGUARD
-	dw LIGHT_SCREEN
-	dw BUG_BUZZ
-	dw DEFOG
-	dw -1 ; end
-
-PinsirEggMoves:
-	dw FURY_ATTACK
-	dw FLAIL
-	dw REVERSAL
-	dw SUPERPOWER
-	dw -1 ; end
-
-TaurosEggMoves:
-	dw REVERSAL
-	dw ENDURE
-	dw ROCK_SLIDE
-	dw SLEEP_TALK
-	dw -1 ; end
-
-LaprasEggMoves:
-	dw AURORA_BEAM
-	dw FORESIGHT
-	dw ANCIENTPOWER
-	dw FISSURE
-	dw HORN_DRILL
-	dw SLEEP_TALK
-	dw -1 ; end
-
-EeveeEggMoves:
-	dw DETECT
-	dw ENDURE
-	dw FLAIL
-	dw HEAL_BELL
-	dw WISH
-	dw YAWN
 	dw -1 ; end
 
 PorygonEggMoves:
 	dw THUNDER_WAVE
 	dw -1 ; end
 
-OmanyteEggMoves:
-	dw SLAM
-	dw SUPERSONIC
-	dw HAZE
-	dw SPIKES
-	dw TOXIC_SPIKES
-	dw -1 ; end
-
-KabutoEggMoves:
-	dw BUBBLEBEAM
-	dw AURORA_BEAM
-	dw RAPID_SPIN
-	dw FLAIL
-	dw -1 ; end
-
-AerodactylEggMoves:
-	dw WHIRLWIND
-	dw PURSUIT
-	dw FORESIGHT
-	dw DRAGONBREATH
-	dw ROOST
-	dw -1 ; end
-
-DratiniEggMoves:
-	dw LIGHT_SCREEN
-	dw MIST
-	dw HAZE
-	dw SUPERSONIC
-	dw -1 ; end
-
 NoEggMoves1:
 	dw -1 ; end
 
-; Historical canonical breeding additions through SV.
-CanonicalBULBASAUREggMoves:
+BulbasaurEggMoves:
 	dw LIGHT_SCREEN
 	dw SKULL_BASH
 	dw SAFEGUARD
@@ -636,7 +189,7 @@ CanonicalBULBASAUREggMoves:
 	dw TOXIC
 	dw -1 ; end
 
-CanonicalCHARMANDEREggMoves:
+CharmanderEggMoves:
 	dw ANCIENTPOWER
 	dw ROCK_SLIDE
 	dw OUTRAGE
@@ -656,22 +209,7 @@ CanonicalCHARMANDEREggMoves:
 	dw WING_ATTACK
 	dw -1 ; end
 
-CanonicalSQUIRTLEEggMoves:
-	dw DARK_PULSE
-	dw FLIP_TURN
-	dw HAZE
-	dw MIRROR_COAT
-	dw MIST
-	dw AQUA_JET
-	dw AURA_SPHERE
-	dw DRAGON_PULSE
-	dw FAKE_OUT
-	dw FLAIL
-	dw FORESIGHT
-	dw YAWN
-	dw -1 ; end
-
-CanonicalPIDGEYEggMoves:
+PidgeyEggMoves:
 	dw PURSUIT
 	dw FEINT_ATTACK
 	dw FORESIGHT
@@ -682,7 +220,7 @@ CanonicalPIDGEYEggMoves:
 	dw STEEL_WING
 	dw -1 ; end
 
-CanonicalRATTATAEggMoves:
+RattataEggMoves:
 	dw SCREECH
 	dw FURY_SWIPES
 	dw COUNTER
@@ -694,7 +232,7 @@ CanonicalRATTATAEggMoves:
 	dw SWAGGER
 	dw -1 ; end
 
-CanonicalSPEAROWEggMoves:
+SpearowEggMoves:
 	dw FEINT_ATTACK
 	dw FALSE_SWIPE
 	dw SCARY_FACE
@@ -707,20 +245,7 @@ CanonicalSPEAROWEggMoves:
 	dw WHIRLWIND
 	dw -1 ; end
 
-CanonicalEKANSEggMoves:
-	dw PURSUIT
-	dw SLAM
-	dw SPITE
-	dw BEAT_UP
-	dw CRUNCH
-	dw DISABLE
-	dw IRON_TAIL
-	dw POISON_FANG
-	dw SCARY_FACE
-	dw SUCKER_PUNCH
-	dw -1 ; end
-
-CanonicalSANDSHREWEggMoves:
+SandshrewEggMoves:
 	dw FLAIL
 	dw SAFEGUARD
 	dw COUNTER
@@ -736,38 +261,7 @@ CanonicalSANDSHREWEggMoves:
 	dw SWORDS_DANCE
 	dw -1 ; end
 
-CanonicalNIDORAN_FEggMoves:
-	dw SUPERSONIC
-	dw DISABLE
-	dw TAKE_DOWN
-	dw FOCUS_ENERGY
-	dw CHARM
-	dw COUNTER
-	dw BEAT_UP
-	dw ENDURE
-	dw IRON_TAIL
-	dw POISON_FANG
-	dw PURSUIT
-	dw SKULL_BASH
-	dw -1 ; end
-
-CanonicalNIDORAN_MEggMoves:
-	dw SUPERSONIC
-	dw DISABLE
-	dw TAKE_DOWN
-	dw CONFUSION
-	dw AMNESIA
-	dw COUNTER
-	dw BEAT_UP
-	dw ENDURE
-	dw HEAD_SMASH
-	dw HORN_DRILL
-	dw IRON_TAIL
-	dw SUCKER_PUNCH
-	dw THRASH
-	dw -1 ; end
-
-CanonicalVULPIXEggMoves:
+VulpixEggMoves:
 	dw FLAIL
 	dw FLARE_BLITZ
 	dw HEX
@@ -783,7 +277,7 @@ CanonicalVULPIXEggMoves:
 	dw SPITE
 	dw -1 ; end
 
-CanonicalZUBATEggMoves:
+ZubatEggMoves:
 	dw QUICK_ATTACK
 	dw PURSUIT
 	dw FEINT_ATTACK
@@ -800,7 +294,7 @@ CanonicalZUBATEggMoves:
 	dw ZEN_HEADBUTT
 	dw -1 ; end
 
-CanonicalODDISHEggMoves:
+OddishEggMoves:
 	dw SWORDS_DANCE
 	dw RAZOR_LEAF
 	dw FLAIL
@@ -809,7 +303,7 @@ CanonicalODDISHEggMoves:
 	dw LEECH_SEED
 	dw -1 ; end
 
-CanonicalPARASEggMoves:
+ParasEggMoves:
 	dw FALSE_SWIPE
 	dw SCREECH
 	dw COUNTER
@@ -826,7 +320,7 @@ CanonicalPARASEggMoves:
 	dw SWEET_SCENT
 	dw -1 ; end
 
-CanonicalVENONATEggMoves:
+VenonatEggMoves:
 	dw SCREECH
 	dw GIGA_DRAIN
 	dw AGILITY
@@ -839,7 +333,7 @@ CanonicalVENONATEggMoves:
 	dw VENOSHOCK
 	dw -1 ; end
 
-CanonicalDIGLETTEggMoves:
+DiglettEggMoves:
 	dw FEINT_ATTACK
 	dw SCREECH
 	dw ANCIENTPOWER
@@ -853,7 +347,7 @@ CanonicalDIGLETTEggMoves:
 	dw ROCK_SLIDE
 	dw -1 ; end
 
-CanonicalMEOWTHEggMoves:
+MeowthEggMoves:
 	dw SPITE
 	dw CHARM
 	dw AMNESIA
@@ -865,7 +359,7 @@ CanonicalMEOWTHEggMoves:
 	dw TAIL_WHIP
 	dw -1 ; end
 
-CanonicalPSYDUCKEggMoves:
+PsyduckEggMoves:
 	dw CLEAR_SMOG
 	dw PSYBEAM
 	dw FORESIGHT
@@ -880,7 +374,7 @@ CanonicalPSYDUCKEggMoves:
 	dw PSYCHIC_M
 	dw -1 ; end
 
-CanonicalMANKEYEggMoves:
+MankeyEggMoves:
 	dw ROCK_SLIDE
 	dw FORESIGHT
 	dw MEDITATE
@@ -895,7 +389,7 @@ CanonicalMANKEYEggMoves:
 	dw SPITE
 	dw -1 ; end
 
-CanonicalGROWLITHEEggMoves:
+GrowlitheEggMoves:
 	dw BODY_SLAM
 	dw FIRE_SPIN
 	dw MORNING_SUN
@@ -911,7 +405,7 @@ CanonicalGROWLITHEEggMoves:
 	dw RAGING_FURY
 	dw -1 ; end
 
-CanonicalPOLIWAGEggMoves:
+PoliwagEggMoves:
 	dw MIST
 	dw HAZE
 	dw MIND_READER
@@ -923,7 +417,7 @@ CanonicalPOLIWAGEggMoves:
 	dw SPLASH
 	dw -1 ; end
 
-CanonicalABRAEggMoves:
+AbraEggMoves:
 	dw LIGHT_SCREEN
 	dw ENCORE
 	dw BARRIER
@@ -936,7 +430,7 @@ CanonicalABRAEggMoves:
 	dw THUNDERPUNCH
 	dw -1 ; end
 
-CanonicalMACHOPEggMoves:
+MachopEggMoves:
 	dw LIGHT_SCREEN
 	dw MEDITATE
 	dw ROLLING_KICK
@@ -952,7 +446,7 @@ CanonicalMACHOPEggMoves:
 	dw THUNDERPUNCH
 	dw -1 ; end
 
-CanonicalBELLSPROUTEggMoves:
+BellsproutEggMoves:
 	dw CLEAR_SMOG
 	dw SWORDS_DANCE
 	dw ENCORE
@@ -967,7 +461,7 @@ CanonicalBELLSPROUTEggMoves:
 	dw WEATHER_BALL
 	dw -1 ; end
 
-CanonicalTENTACOOLEggMoves:
+TentacoolEggMoves:
 	dw AURORA_BEAM
 	dw MIRROR_COAT
 	dw RAPID_SPIN
@@ -978,7 +472,7 @@ CanonicalTENTACOOLEggMoves:
 	dw KNOCK_OFF
 	dw -1 ; end
 
-CanonicalGEODUDEEggMoves:
+GeodudeEggMoves:
 	dw MEGA_PUNCH
 	dw HAMMER_ARM
 	dw IRON_DEFENSE
@@ -989,7 +483,7 @@ CanonicalGEODUDEEggMoves:
 	dw ROCK_SLIDE
 	dw -1 ; end
 
-CanonicalPONYTAEggMoves:
+PonytaEggMoves:
 	dw THRASH
 	dw CHARM
 	dw QUICK_ATTACK
@@ -1002,7 +496,7 @@ CanonicalPONYTAEggMoves:
 	dw LOW_KICK
 	dw -1 ; end
 
-CanonicalSLOWPOKEEggMoves:
+SlowpokeEggMoves:
 	dw SAFEGUARD
 	dw BELLY_DRUM
 	dw STOMP
@@ -1012,7 +506,7 @@ CanonicalSLOWPOKEEggMoves:
 	dw ZEN_HEADBUTT
 	dw -1 ; end
 
-CanonicalFARFETCH_DEggMoves:
+FarfetchDEggMoves:
 	dw QUICK_ATTACK
 	dw CURSE
 	dw FIRST_IMPRESSION
@@ -1023,7 +517,7 @@ CanonicalFARFETCH_DEggMoves:
 	dw STEEL_WING
 	dw -1 ; end
 
-CanonicalDODUOEggMoves:
+DoduoEggMoves:
 	dw SUPERSONIC
 	dw HAZE
 	dw FEINT_ATTACK
@@ -1035,7 +529,7 @@ CanonicalDODUOEggMoves:
 	dw WHIRLWIND
 	dw -1 ; end
 
-CanonicalSEELEggMoves:
+SeelEggMoves:
 	dw LICK
 	dw PERISH_SONG
 	dw DISABLE
@@ -1051,7 +545,7 @@ CanonicalSEELEggMoves:
 	dw WATER_PULSE
 	dw -1 ; end
 
-CanonicalGRIMEREggMoves:
+GrimerEggMoves:
 	dw HAZE
 	dw MEAN_LOOK
 	dw LICK
@@ -1062,7 +556,7 @@ CanonicalGRIMEREggMoves:
 	dw SHADOW_SNEAK
 	dw -1 ; end
 
-CanonicalSHELLDEREggMoves:
+ShellderEggMoves:
 	dw TAKE_DOWN
 	dw BARRIER
 	dw RAPID_SPIN
@@ -1076,7 +570,7 @@ CanonicalSHELLDEREggMoves:
 	dw WATER_PULSE
 	dw -1 ; end
 
-CanonicalGASTLYEggMoves:
+GastlyEggMoves:
 	dw CLEAR_SMOG
 	dw PERISH_SONG
 	dw HAZE
@@ -1094,7 +588,7 @@ CanonicalGASTLYEggMoves:
 	dw WILL_O_WISP
 	dw -1 ; end
 
-CanonicalONIXEggMoves:
+OnixEggMoves:
 	dw DEFENSE_CURL
 	dw FLAIL
 	dw HEAD_SMASH
@@ -1107,7 +601,7 @@ CanonicalONIXEggMoves:
 	dw HEAVY_SLAM
 	dw -1 ; end
 
-CanonicalDROWZEEEggMoves:
+DrowzeeEggMoves:
 	dw LIGHT_SCREEN
 	dw BARRIER
 	dw PSYCHO_CUT
@@ -1118,7 +612,7 @@ CanonicalDROWZEEEggMoves:
 	dw THUNDERPUNCH
 	dw -1 ; end
 
-CanonicalKRABBYEggMoves:
+KrabbyEggMoves:
 	dw HAZE
 	dw AMNESIA
 	dw ANCIENTPOWER
@@ -1136,7 +630,7 @@ CanonicalKRABBYEggMoves:
 	dw SWORDS_DANCE
 	dw -1 ; end
 
-CanonicalEXEGGCUTEEggMoves:
+ExeggcuteEggMoves:
 	dw MOONLIGHT
 	dw LEAF_STORM
 	dw SKILL_SWAP
@@ -1151,7 +645,7 @@ CanonicalEXEGGCUTEEggMoves:
 	dw SYNTHESIS
 	dw -1 ; end
 
-CanonicalCUBONEEggMoves:
+CuboneEggMoves:
 	dw ROCK_SLIDE
 	dw ANCIENTPOWER
 	dw SCREECH
@@ -1167,7 +661,7 @@ CanonicalCUBONEEggMoves:
 	dw LEER
 	dw -1 ; end
 
-CanonicalLICKITUNGEggMoves:
+LickitungEggMoves:
 	dw MAGNITUDE
 	dw HAMMER_ARM
 	dw SLEEP_TALK
@@ -1181,7 +675,7 @@ CanonicalLICKITUNGEggMoves:
 	dw ZEN_HEADBUTT
 	dw -1 ; end
 
-CanonicalKOFFINGEggMoves:
+KoffingEggMoves:
 	dw SCREECH
 	dw PSYBEAM
 	dw SPITE
@@ -1193,7 +687,7 @@ CanonicalKOFFINGEggMoves:
 	dw WILL_O_WISP
 	dw -1 ; end
 
-CanonicalRHYHORNEggMoves:
+RhyhornEggMoves:
 	dw REVERSAL
 	dw THRASH
 	dw PURSUIT
@@ -1213,7 +707,7 @@ CanonicalRHYHORNEggMoves:
 	dw THUNDER_FANG
 	dw -1 ; end
 
-CanonicalTANGELAEggMoves:
+TangelaEggMoves:
 	dw AMNESIA
 	dw CONFUSION
 	dw FLAIL
@@ -1224,7 +718,7 @@ CanonicalTANGELAEggMoves:
 	dw MEGA_DRAIN
 	dw -1 ; end
 
-CanonicalKANGASKHANEggMoves:
+KangaskhanEggMoves:
 	dw FORESIGHT
 	dw SAFEGUARD
 	dw DISABLE
@@ -1239,7 +733,7 @@ CanonicalKANGASKHANEggMoves:
 	dw SUBSTITUTE
 	dw -1 ; end
 
-CanonicalHORSEAEggMoves:
+HorseaEggMoves:
 	dw CLEAR_SMOG
 	dw FLAIL
 	dw DISABLE
@@ -1255,7 +749,7 @@ CanonicalHORSEAEggMoves:
 	dw WATER_PULSE
 	dw -1 ; end
 
-CanonicalGOLDEENEggMoves:
+GoldeenEggMoves:
 	dw PSYBEAM
 	dw HAZE
 	dw MUD_SHOT
@@ -1268,7 +762,7 @@ CanonicalGOLDEENEggMoves:
 	dw MUD_SLAP
 	dw -1 ; end
 
-CanonicalSCYTHEREggMoves:
+ScytherEggMoves:
 	dw COUNTER
 	dw SAFEGUARD
 	dw LIGHT_SCREEN
@@ -1282,7 +776,7 @@ CanonicalSCYTHEREggMoves:
 	dw STEEL_WING
 	dw -1 ; end
 
-CanonicalPINSIREggMoves:
+PinsirEggMoves:
 	dw FURY_ATTACK
 	dw FLAIL
 	dw REVERSAL
@@ -1295,7 +789,7 @@ CanonicalPINSIREggMoves:
 	dw THRASH
 	dw -1 ; end
 
-CanonicalTAUROSEggMoves:
+TaurosEggMoves:
 	dw REVERSAL
 	dw ENDURE
 	dw ROCK_SLIDE
@@ -1303,7 +797,7 @@ CanonicalTAUROSEggMoves:
 	dw CURSE
 	dw -1 ; end
 
-CanonicalLAPRASEggMoves:
+LaprasEggMoves:
 	dw AURORA_BEAM
 	dw FORESIGHT
 	dw ANCIENTPOWER
@@ -1320,7 +814,7 @@ CanonicalLAPRASEggMoves:
 	dw WHIRLPOOL
 	dw -1 ; end
 
-CanonicalEEVEEEggMoves:
+EeveeEggMoves:
 	dw DETECT
 	dw ENDURE
 	dw FLAIL
@@ -1333,7 +827,7 @@ CanonicalEEVEEEggMoves:
 	dw MUD_SLAP
 	dw -1 ; end
 
-CanonicalOMANYTEEggMoves:
+OmanyteEggMoves:
 	dw SLAM
 	dw SUPERSONIC
 	dw HAZE
@@ -1349,7 +843,7 @@ CanonicalOMANYTEEggMoves:
 	dw WHIRLPOOL
 	dw -1 ; end
 
-CanonicalKABUTOEggMoves:
+KabutoEggMoves:
 	dw BUBBLEBEAM
 	dw AURORA_BEAM
 	dw RAPID_SPIN
@@ -1366,7 +860,7 @@ CanonicalKABUTOEggMoves:
 	dw TAKE_DOWN
 	dw -1 ; end
 
-CanonicalAERODACTYLEggMoves:
+AerodactylEggMoves:
 	dw WHIRLWIND
 	dw PURSUIT
 	dw FORESIGHT
@@ -1376,7 +870,7 @@ CanonicalAERODACTYLEggMoves:
 	dw STEEL_WING
 	dw -1 ; end
 
-CanonicalDRATINIEggMoves:
+DratiniEggMoves:
 	dw LIGHT_SCREEN
 	dw MIST
 	dw HAZE
@@ -1391,7 +885,7 @@ CanonicalDRATINIEggMoves:
 	dw -1 ; end
 
 ; October 2026: source-verified breeding routes.
-CanonicalSQUIRTLEEggMoves2:
+SquirtleEggMoves:
 	dw FLIP_TURN
 	dw HAZE
 	dw MIRROR_COAT
@@ -1406,7 +900,7 @@ CanonicalSQUIRTLEEggMoves2:
 	dw WATER_SPOUT
 	dw -1 ; end
 
-CanonicalEKANSEggMoves2:
+EkansEggMoves:
 	dw PURSUIT
 	dw SLAM
 	dw SPITE
@@ -1420,7 +914,7 @@ CanonicalEKANSEggMoves2:
 	dw POISON_TAIL
 	dw -1 ; end
 
-CanonicalNIDORAN_FEggMoves2:
+NidoranFEggMoves:
 	dw SUPERSONIC
 	dw DISABLE
 	dw TAKE_DOWN
@@ -1436,7 +930,7 @@ CanonicalNIDORAN_FEggMoves2:
 	dw POISON_TAIL
 	dw -1 ; end
 
-CanonicalNIDORAN_MEggMoves2:
+NidoranMEggMoves:
 	dw SUPERSONIC
 	dw DISABLE
 	dw TAKE_DOWN
@@ -1453,7 +947,7 @@ CanonicalNIDORAN_MEggMoves2:
 	dw POISON_TAIL
 	dw -1 ; end
 
-CanonicalVOLTORBEggMoves2:
+VoltorbEggMoves:
 	dw AGILITY
 	dw REFLECT
 	dw RECYCLE

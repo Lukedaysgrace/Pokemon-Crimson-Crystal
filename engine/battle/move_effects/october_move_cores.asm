@@ -1,10 +1,8 @@
-; Requested October 2026 move mechanics.
-; Lives in Battle Effect Overflow, shared with the AI power predictor.
+; Effects of moves added in October 2026. Shared with the AI.
 
 BattleHPScaledPower_Core:
-; d = max(1, floor(150 * current HP / maximum HP)), capped at 150.
-; Preserve attack b, defense c, level e and hl. Use exact 24/16-bit division:
-; reducing a 16-bit HP denominator to one byte would round low-HP cases wrong.
+; d = max(1, 150 * HP / max HP), using exact division. Preserves b, c, e and
+; hl.
 	push bc
 	push de
 	push hl
@@ -145,7 +143,7 @@ WriteRecycleItem_Core::
 	ret
 
 BattleRecycle_Core:
-	; Check the actual held item, including a Klutz-suppressed item.
+	; Check the item itself, as Klutz hides its effect.
 	callfar GetUserItem
 	ld a, [hl]
 	and a
@@ -188,8 +186,7 @@ BattleRecycle_Core:
 	push bc
 .skip_party
 	pop bc
-	; It is held again: no outstanding consumable or Unburden bonus.
-	; Preserve pending Cud Chew and the one-use Berserk Gene flag.
+	; It is held again. Keep Cud Chew and the Berserk Gene flag.
 	push bc
 	farcall ReadItemStateFlags
 	ld a, b

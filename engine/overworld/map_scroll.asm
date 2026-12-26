@@ -1,6 +1,5 @@
-; The screen's persistent walking cache is the VRAM BG map. Decode only the
-; entering edge, then publish its addresses and data together to VBlank.
-; Full-screen consumers continue to use LoadMapPart / reanchoring.
+; Only decode the entering edge, then send its addresses and tiles in one
+; VBlank.
 
 ScrollMapUp::
 	call StreamMapEdge
@@ -111,8 +110,8 @@ UpdateBGMapColumn:
 	ret
 
 QueueMapTopLeftQuarter::
-; Draw metatile a's top-left 16x16 quarter at viewport row b, column c
-; (in movement tiles). Run from the overworld with the camera settled.
+; Draw metatile a's top-left quarter at viewport row b, column c. The player
+; must be standing still.
 	push af
 	push bc
 	call .wait_for_queue

@@ -1,5 +1,4 @@
-; Animation object graphics that no longer fit in bank21.
-; AnimObjGFX rows are dba (bank-aware), so these can live anywhere.
+; More animation graphics. These can be in any bank.
 
 SECTION "Battle Anim GFX 2", ROMX
 

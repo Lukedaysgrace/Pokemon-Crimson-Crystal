@@ -7,8 +7,7 @@ MintPlayerPalette:
 	RGB 03, 15, 30 ; blue (for a mint-green Mint, use RGB 10, 26, 19)
 
 HostessScarletPalette:
-; Shucks' Scarlet: the HOSTESS pic in the colours of hostess_red.png.
-; (Her overworld sprite now uses the regular red OBJ palette.)
+; Shucks' Scarlet: colors of hostess_red.png
 	RGB 30, 21, 18 ; skin
 	RGB 22, 08, 08 ; red
 
@@ -142,11 +141,8 @@ INCBIN "gfx/trainers/doubles/schoolboygirl.gbcpal", middle_colors ; SCHOOL_KIDS
 INCBIN "gfx/trainers/doubles/lasspicnick.gbcpal", middle_colors ; PICNIC_PALS
 
 KimonoGirlPalettes:
-; The Dance Theatre's Kimono Girls, indexed by trainer ID (NAOKO1 = 1).
-; Must directly follow the TrainerPalettes entries: GetTrainerPalettePointer
-; reaches these as extra TrainerPalettes indexes.
-; Skin from kimono_girl.png; kimono in each girl's overworld colour
-; (npc_sprites.pal day palettes, and DanceTheatrePinkPalette for Yumi).
+; Dance Theatre Kimono Girls, by trainer ID.
+; Must directly follow TrainerPalettes (see GetTrainerPalettePointer).
 ; Keep in sync with the object_event palettes in maps/DanceTheatre.asm.
 	RGB 29, 19, 15, 31, 07, 01 ; NAOKO1: red    (PAL_NPC_RED)
 	RGB 29, 19, 15, 31, 07, 01 ; NAOKO2: red    (PAL_NPC_RED)

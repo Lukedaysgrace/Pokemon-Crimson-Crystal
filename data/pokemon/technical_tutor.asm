@@ -1,4 +1,3 @@
-; Mainline history (including Legends) and Lumi 3.0; exact species/forms.
 SECTION "Technical Tutor Pointers", ROMX
 TechnicalTutorPointers::
 	dba TechnicalTutor_BULBASAUR ; BULBASAUR

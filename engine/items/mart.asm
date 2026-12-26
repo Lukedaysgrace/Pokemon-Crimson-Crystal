@@ -80,8 +80,7 @@ BuyOnlyMart:
 	call LoadStandardMenuHeader
 	call BuyMenu
 	ld hl, Text_Mart_ComeAgain
-	call MartTextbox
-	ret
+	jp MartTextbox
 
 RooftopSale:
 	ld b, BANK(RooftopSaleMart1)
@@ -630,9 +629,7 @@ StandardMartAskPurchaseQuantity:
 	ret
 
 ApplyHeldItemMarkup:
-; Mahogany held-item stock charges ten times the normal
-; item price. This legacy shop type is no longer used by Mahogany's granny.
-; de = price in/out; clobbers a and hl.
+; Unused. de = price, multiplied by ten. Clobbers a and hl.
 	ld a, [wMartType]
 	cp MARTTYPE_HELD_ITEMS
 	ret nz

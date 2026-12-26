@@ -153,9 +153,7 @@ BattleCommand_BeatUp:
 	call GetBaseData
 
 .damage
-	; Each eligible member supplies only power: 5 + base Attack / 10.
-	; The actual attacker supplies its live Attack, level, stat stages,
-	; status and held item against the target's normal Defense.
+	; Each member only supplies the power: 5 + base Attack / 10.
 	ld a, 1
 	ld [wBeatUpHitAtLeastOnce], a
 	ld a, [wBaseAttack]
@@ -181,8 +179,8 @@ BattleCommand_BeatUp:
 	jp SkipToBattleCommand
 
 .check_egg
-	; Withdrawn Eggs can have HP. Only the party species list marks
-	; them as Eggs. Return the slot in c and its species address in hl.
+	; Eggs can have HP, so check the species list. Returns c = slot, hl = its
+	; species.
 	ld a, [wd002]
 	ld c, a
 	ld b, 0

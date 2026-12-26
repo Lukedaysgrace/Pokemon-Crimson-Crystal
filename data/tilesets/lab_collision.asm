@@ -37,5 +37,5 @@
 	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WARP_CARPET_DOWN ; 24
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 25
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 26
-	tilecoll FLOOR, FLOOR, WALL, WALL ; 27 (copy of 06 with a walkable top row, for Oak's Lab)
-	tilecoll FLOOR, FLOOR, WALL, WALL ; 28 (copy of 07 with a walkable top row, for Oak's Lab)
+	tilecoll FLOOR, FLOOR, WALL, WALL ; 27 (06 with a walkable top row)
+	tilecoll FLOOR, FLOOR, WALL, WALL ; 28 (07 with a walkable top row)

@@ -1,21 +1,18 @@
-; The SAFARI ZONE game, rebuilt to work like Red/Blue's: pay at the gate,
-; get a fixed handful of SAFARI BALLs and a step allowance, and get
-; announced out of the preserve the moment either one runs out.
+; The Safari Zone game, as in Red/Blue: pay to get Safari Balls and a step
+; limit.
 
 SAFARI_ZONE_BALL_COUNT EQU 30
 SAFARI_ZONE_STEP_COUNT EQU 500 ; Red/Blue's allowance
 
 StartSafariGame::
-; special. Called from the SAFARI ZONE's new-map callback. Does nothing
-; if a game is already running, so saving and reloading inside the
-; preserve cannot refill the timer.
+; Called when entering the Safari Zone. Does nothing if a game is already
+; running.
 	ld hl, wStatusFlags2
 	bit STATUSFLAGS2_SAFARI_GAME_F, [hl]
 	ret nz
 	set STATUSFLAGS2_SAFARI_GAME_F, [hl]
-	; The lobby clears the fee every time it loads, so a player who walked
-	; straight back in through the door without paying gets a game with
-	; no balls and no steps, which DoSafariStep turns away on the first step.
+	; Without the fee, the player gets no balls or steps, so DoSafariStep ends the
+	; game.
 	ld de, EVENT_PAID_SAFARI_ZONE_FEE
 	ld b, CHECK_FLAG
 	call EventFlagAction
@@ -55,10 +52,7 @@ DoSafariStep::
 	bit STATUSFLAGS2_SAFARI_GAME_F, [hl]
 	jr z, .not_counting
 
-	; Only steps taken inside the preserve itself (the SAFARI ZONE and the
-	; SAFARI ZONE NORTH, which share a map group) count. Getting out any
-	; other way - ESCAPE ROPE, DIG, FLY, TELEPORT - ends the game on the
-	; first step somewhere else, so the flag can never get stranded.
+	; Only count steps in the Safari Zone. Leaving in any other way ends the game.
 	assert GROUP_SAFARI_ZONE == GROUP_SAFARI_ZONE_NORTH
 	ld a, [wMapGroup]
 	cp GROUP_SAFARI_ZONE
@@ -105,7 +99,7 @@ DoSafariStep::
 	ret
 
 .out_of_balls
-	; no balls and no steps at all: this game was never paid for
+	; this game was never paid for
 	ld hl, wSafariStepsRemaining
 	ld a, [hli]
 	or [hl]
@@ -136,8 +130,7 @@ SafariZoneTimesUpScript::
 	sjump SafariZoneReturnToGateScript
 
 SafariZoneOutOfBallsScript::
-; As in Red/Blue, running out of balls is announced in the battle that
-; used the last one; back in the preserve the PA just ends the game.
+; The battle already announced that the balls ran out.
 	playsound SFX_ELEVATOR_END
 	opentext
 	writetext SafariZoneGameOverText

@@ -1,6 +1,5 @@
-; What scripts can ask of the card game. All but CheckCardCollection fade the screen
-; out and in, so opentext or refreshscreen has to come before them, as for any
-; other game.
+; Specials for the card game. All but CheckCardCollection fade the screen, so
+; use opentext or refreshscreen first.
 
 CardDuel::
 ; [wScriptVar] = the opponent, a TCG_*_DECK (constants/tcg_constants.asm).
@@ -31,8 +30,8 @@ CardGameScreen::
 	jp RunTCG
 
 CardBoosters::
-; Open the booster packs won from an opponent, and receive the card that goes with them
-; if the player has never had it. [wScriptVar] = a TCG_*_DECK.
+; [wScriptVar] = TCG_*_DECK of the opponent. Open the packs won, and get the
+; card that goes with them if it is new.
 	call StartCardGame
 	ld a, [wScriptVar]
 	ld e, a
@@ -148,8 +147,7 @@ CheckCardCollection::
 	jp CloseSRAM
 
 GetCardDuelDeck:
-; a = what to put in wTCGPlayerDeck: the player's own deck if there is one, and
-; otherwise one to borrow. Preserves bc.
+; a = wTCGPlayerDeck: the player's own deck, or a borrowed one. Preserves bc.
 	push bc
 	call CheckCardCollection.Check
 	and a

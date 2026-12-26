@@ -5,11 +5,8 @@ ENDM
 
 ; entries correspond to constants/move_constants.asm
 ; negative entries first (see the constants file for details)
-	; Intro weather anims: same scripts as the move anims, but with
-	; negative IDs so BattleAnimRunScript takes the .play_anyway path
-	; and skips BattleAnimClearHud/BattleAnimRestoreHuds - the HUDs
-	; don't exist yet during BattleIntro, and drawing them from empty
-	; mon data corrupts the screen.
+; Weather at the start of battle: negative IDs don't touch the HUDs, which
+; aren't drawn yet.
 	banim BattleAnim_SafariBait  ; ANIM_SAFARI_BAIT
 	banim BattleAnim_SafariRock  ; ANIM_SAFARI_ROCK
 	banim BattleAnim_RainDance   ; ANIM_INTRO_RAIN
@@ -504,32 +501,6 @@ BattleAnim_0:
 BattleAnim_MirrorMove:
 	anim_ret
 
-BattleAnim_GigaHammer:
-; SameBoy reference: two gray metallic sweeps, a held wind-up, two pale
-; impact stars with a brief inverted flash, then rocks bursting outward.
-	anim_3gfx ANIM_GFX_REFLECT, ANIM_GFX_ROCKS, ANIM_GFX_HIT
-	anim_obp0 $e4
-	anim_call BattleAnim_TargetObj_1Row
-	anim_call BattleAnim_MetalClaw_branch_cbc43
-	anim_call BattleAnim_ShowMon_0
-	anim_wait 46
-	anim_resetobp0
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $3, $4
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_HIT, 128, 64, $0
-	anim_wait 6
-	anim_obj ANIM_OBJ_HIT_BIG, 128, 52, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $28
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $5c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $10
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $e8
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $9c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $d0
-	anim_wait 22
-	anim_ret
-
 BattleAnim_DisarmingVoice:
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BRIGHT_PINK
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_RED
@@ -573,8 +544,7 @@ BattleAnim_DrainingKiss:
 	anim_loop 5, .loop
 	anim_wait 32
 	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $0, $0
-; BattleAnimSub_Glimmer lives in "Move Animations 2" (another bank); anim_jump
-; cannot cross banks, so the glimmer is inlined here (same fix as _PC4 copies).
+; anim_jump can't cross banks, so this is a copy of BattleAnimSub_Glimmer.
 	anim_sound 0, 0, SFX_METRONOME
 	anim_obj ANIM_OBJ_GLIMMER,   5, 4,   8, 0, $0
 	anim_wait 5
@@ -688,7 +658,7 @@ BattleAnim_TripleAxel_branch_b:
 	anim_ret
 
 BattleAnim_StruggleBug:
-; Powder cloud rush + tremor, light finish hit (weak Bug special)
+; powder cloud and tremor, then a light hit
 	anim_3gfx ANIM_GFX_POWDER, ANIM_GFX_NOISE, ANIM_GFX_HIT
 	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
 	anim_sound 0, 1, SFX_MENU
@@ -1027,7 +997,6 @@ BattleAnim_InLove:
 	anim_ret
 
 BattleAnim_Hail:
-BattleAnim_InHail:
 	anim_1gfx ANIM_GFX_ICE
 	anim_bgeffect ANIM_BG_WHITE_HUES, $0, $8, $0
 	anim_obj ANIM_OBJ_HAIL, 88, 0, $0
@@ -1853,8 +1822,7 @@ BattleAnim_TripleKick_branch_caca5:
 	anim_ret
 
 BattleAnim_SpiderWeb:
-	; Poison bubbles begin with the web, then pop in a quick staggered burst.
-	; Four web/string objects + six bubbles fit the ten-object animation pool.
+	; poison bubbles pop around the web, using all ten object slots
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
 	anim_2gfx ANIM_GFX_WEB, ANIM_GFX_POISON
 	anim_bgeffect ANIM_BG_07, $0, $2, $0
@@ -2327,7 +2295,6 @@ BattleAnim_BeatUp:
 	anim_call BattleAnim_ShowMon_0
 	anim_ret
 
-BattleAnim_Explosion_branch_cbb62:
 BattleAnim_Selfdestruct_branch_cbb62:
 	anim_sound 0, 0, SFX_EGG_BOMB
 	anim_obj ANIM_OBJ_17, 24, 64, $0
@@ -2345,8 +2312,6 @@ BattleAnim_Selfdestruct_branch_cbb62:
 	anim_obj ANIM_OBJ_17, 40, 84, $0
 	anim_ret
 
-BattleAnim_Dynamicpunch_branch_cbb8f:
-BattleAnim_Explosion_branch_cbb8f:
 BattleAnim_Present_branch_cbb8f:
 BattleAnim_Selfdestruct_branch_cbb8f:
 	anim_sound 0, 1, SFX_EGG_BOMB
@@ -2365,8 +2330,6 @@ BattleAnim_Selfdestruct_branch_cbb8f:
 	anim_obj ANIM_OBJ_17, 132, 52, $0
 	anim_ret
 
-BattleAnim_Growl_branch_cbbbc:
-BattleAnim_Roar_branch_cbbbc:
 BattleAnim_Snore_branch_cbbbc:
 	anim_obj ANIM_OBJ_4B, 64, 76, $0
 	anim_obj ANIM_OBJ_4B, 64, 88, $1
@@ -2375,7 +2338,6 @@ BattleAnim_Snore_branch_cbbbc:
 
 BattleAnim_IcePunch_branch_cbbdf:
 BattleAnim_PowderSnow_branch_cbbdf:
-BattleAnim_TriAttack_branch_cbbdf:
 	anim_sound 0, 1, SFX_SHINE
 	anim_obj ANIM_OBJ_12, 128, 42, $0
 	anim_wait 6
@@ -2395,9 +2357,7 @@ BattleAnim_TriAttack_branch_cbbdf:
 	anim_obj ANIM_OBJ_12, 128, 70, $0
 	anim_ret
 
-BattleAnim_SludgeBomb_branch_cbc15:
 BattleAnim_Sludge_branch_cbc15:
-BattleAnim_Toxic_branch_cbc15:
 .loop
 	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_1A, 132, 72, $0
@@ -2412,9 +2372,6 @@ BattleAnim_Toxic_branch_cbc15:
 	anim_ret
 
 BattleAnim_Harden_branch_cbc43:
-BattleAnim_IronTail_branch_cbc43:
-BattleAnim_MetalClaw_branch_cbc43:
-BattleAnim_SteelWing_branch_cbc43:
 	anim_sound 0, 0, SFX_SHINE
 	anim_bgeffect ANIM_BG_17, $0, $1, $40
 	anim_wait 8
@@ -2425,7 +2382,6 @@ BattleAnim_SteelWing_branch_cbc43:
 	anim_incbgeffect ANIM_BG_17
 	anim_ret
 
-BattleAnim_MudSlap_branch_cbc5b:
 BattleAnim_SandAttack_branch_cbc5b:
 .loop
 	anim_sound 6, 2, SFX_MENU
@@ -2507,7 +2463,7 @@ BattleAnim_ShowMon_1:
 	anim_ret
 
 BattleAnim_Lunge:
-; Bug-quick dash: speed lines + powder trail, no hide-mon
+; quick dash with speed lines and powder
 	anim_3gfx ANIM_GFX_SPEED, ANIM_GFX_POWDER, ANIM_GFX_HIT
 	anim_sound 0, 0, SFX_MENU
 	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
@@ -2528,8 +2484,7 @@ BattleAnim_Lunge:
 	anim_ret
 
 BattleAnim_DracoMeteor:
-; from SourApple: rain streaks on a darkened sky, small meteors streak past,
-; then large meteors crash down on the target with explosions
+; from SourApple: rain, small meteors, then large ones hit the target
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_PULSE
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_DRAGON_PULSE
 	anim_3gfx ANIM_GFX_METEOR, ANIM_GFX_WATER, ANIM_GFX_EXPLOSION
@@ -2650,9 +2605,7 @@ BattleAnim_PixiePunch:
 	anim_ret
 
 BattleAnim_StatUp:
-; Generic stat raise animation (ported from Polished Crystal).
-; Rising bars + SFX; the mon pulses to black. Loops once per stage.
-; The arrows are tinted per stat by BattleAnimSub_StatChange.
+; Stat raise animation (from Polished Crystal). Loops once per stage.
 	anim_call BattleAnimSub_StatChange
 .loop
 	anim_sound 0, 0, SFX_STAT_UP
@@ -2664,7 +2617,7 @@ BattleAnim_StatUp:
 	anim_ret
 
 BattleAnim_StatDown:
-; Generic stat drop animation (ported from Polished Crystal).
+; Stat drop animation (from Polished Crystal).
 	anim_call BattleAnimSub_StatChange
 .loop
 	anim_sound 0, 0, SFX_STAT_DOWN
@@ -2676,11 +2629,9 @@ BattleAnim_StatDown:
 	anim_ret
 
 BattleAnimSub_StatChange:
-; Shared setup for BattleAnim_StatUp/StatDown (ported from Polished Crystal).
-; wBattleAnimParam holds the stat that changed (set by PlayStatChangeAnim_Core);
-; each stat recolors the arrows with its own palette from
-; gfx/battle_anims/custom.pal. Multi-stat flushes pass $f and stay gray.
-; ANIM_BG_19 = fade mon to black repeating (Polished's ANIM_BG_FADE_MON_TO_BLACK_REPEATING)
+; Shared by BattleAnim_StatUp and StatDown (from Polished Crystal).
+; wBattleAnimParam = stat, which picks the arrows' palette. $f stays gray.
+; ANIM_BG_19 = fade mon to black repeating
 	anim_1gfx ANIM_GFX_STATS
 	anim_bgeffect ANIM_BG_19, $0, $1, $40
 	anim_if_param_equal ATTACK, .attack
@@ -2718,10 +2669,7 @@ BattleAnimSub_StatChange:
 	anim_ret
 
 BattleAnim_FairyWind:
-; Sparkling gust like Gust but with fairy shimmer
-; (the shimmer used to be ANIM_OBJ_MOONLIGHT, which is the slanted solid
-; beam segment from Moonlight - it drew a yellow slab next to the target.
-; Use the Dazzling Gleam sparkles, tinted pink, instead.)
+; Like Gust, but with pink sparkles.
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BRIGHT_PINK
 	anim_3gfx ANIM_GFX_WIND, ANIM_GFX_SPEED, ANIM_GFX_SHINE
 	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0

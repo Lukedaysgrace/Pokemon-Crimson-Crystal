@@ -1,7 +1,6 @@
 BattleCommand_BellyDrum:
 ; bellydrum
-	; Belly Drum fails at +6 Attack before Contrary is applied, but may
-	; succeed at -6 with Contrary (paying HP even though the stage stays -6).
+; Fails at +6 Attack, but works at -6 with Contrary.
 	ld hl, wPlayerStatLevels + ATTACK
 	ldh a, [hBattleTurn]
 	and a

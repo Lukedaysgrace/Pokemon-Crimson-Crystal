@@ -253,8 +253,7 @@ LoadMapTimeOfDay:
 	farcall RefreshGoldenrodStreetlightTiles
 	call OverworldTextModeSwitch
 	call .ClearBGMap
-	call .PushAttrMap
-	ret
+	jp .PushAttrMap
 
 .ClearBGMap:
 	ld a, HIGH(vBGMap0)
@@ -316,10 +315,8 @@ LoadMapTimeOfDay:
 	ret
 
 ReapplyConnectionTileChanges:
-; MAPCALLBACK_TILES already ran in map_load_blocks, but SaveScreen then pasted
-; the previous screen over any of its changes in view (an open trash can, the
-; Mahogany snowman, Route 19's rocks). Run it again; if that alters anything
-; on screen, redraw the screen from the blocks so buffer and VRAM agree.
+; SaveScreen overwrote what MAPCALLBACK_TILES changed on screen, so run it
+; again and redraw if needed.
 	call BufferScreen
 	ld a, MAPCALLBACK_TILES
 	call RunMapCallback
@@ -361,15 +358,11 @@ ReapplyConnectionTileChanges:
 	xor a
 	ldh [hBGMapMode], a
 	call OverworldTextModeSwitch
-	farcall ReloadMapPart
-	ret
+	jp ReloadMapPart
 
 ResolveSavedScreenBorder:
-; Block 0 in the map buffer means "this map's border block". SaveScreen copies
-; the old screen into the next map, where a 0 would mean that map's border
-; instead: the screen kept showing the old border (Route 46's trees) while the
-; new buffer said otherwise, so it popped once the area scrolled out and back.
-; Pin the old map's real border block into the saved screen first.
+; Block 0 means the current map's border, so replace it with the old map's
+; border block before copying the screen.
 	ld a, [wMapBorderBlock]
 	and a
 	ret z
@@ -396,8 +389,7 @@ DEF CONNECTION_FADE_IN_FRAMES EQU 8
 DEF CONNECTION_FADE_IN_PENDING EQU $fe
 
 LoadConnectionGraphics:
-; The seamless path reuses the previous screen and expects its tileset in VRAM.
-; If the graphics changed, decode a fresh viewport before showing the new map.
+; If the graphics changed, draw the new screen before showing it.
 	call GetConnectionGraphicsID
 	ld hl, wConnectionSourceTileset
 	ld b, [hl] ; LoadTileset clears it but preserves bc
@@ -406,9 +398,7 @@ LoadConnectionGraphics:
 	call LoadTileset
 	pop af
 	jr z, .seamless
-	; Same tileset, different map-group roof: both IDs carry the roof flag
-	; and the same tileset bits. Swap the nine roof tiles with the LCD on
-	; instead of blanking the screen for a full reload.
+	; Only the roof differs, so swap its nine tiles with the LCD on.
 	ld c, a
 	cp -1
 	jr z, .reload
@@ -430,17 +420,13 @@ LoadConnectionGraphics:
 	call SaveScreen
 	farcall OceanMapBlocks
 	call ReapplyConnectionTileChanges
-	; Route 34 shares Goldenrod's tileset but loads the stock light-pool
-	; tiles, which are the lit night art. Swap in the current pool tiles.
+	; Route 34 always loads the night tiles for its lights, so fix them.
 	farcall RefreshGoldenrodStreetlightTiles
 	ret
 
 .reload
-	; A different tileset (e.g. Route 45 -> Blackthorn) needs the screen off to
-	; swap its graphics. Instead of cutting straight to white and back, fade
-	; the old map out to white first, so the screen-off frames are invisible,
-	; and fade the new map in once its palettes are ready
-	; (FollowerMapSetupKeepPalettes, via CONNECTION_FADE_IN_PENDING).
+	; Another tileset needs the LCD off, so fade to white first.
+	; FollowerMapSetupKeepPalettes fades back in.
 	ldh a, [hCGB]
 	and a
 	jr z, .faded_out
@@ -465,10 +451,8 @@ LoadConnectionGraphics:
 	ldh a, [hCGB]
 	and a
 	jp z, EnableLCD
-	; LoadMapTimeOfDay rebuilt the active palettes in full color. Keep the
-	; screen white until the fade-in. LoadTileset already cleared
-	; wConnectionSourceTileset, so it is free to carry the fade-in request
-	; (never a real graphics ID: those are below $80 or -1).
+	; Stay white until the fade-in. wConnectionSourceTileset now holds the
+	; request.
 	call ConnectionWhitePals
 	ld a, CONNECTION_FADE_IN_PENDING
 	ld [wConnectionSourceTileset], a
@@ -496,11 +480,9 @@ ConnectionWhitePals::
 	ret
 
 GetConnectionGraphicsID:
-; Return an ID that differs whenever two maps need different VRAM graphics.
-; Route 42 replaces tiles in the base Johto graphics when the map loads (-1).
-; Roof tilesets also swap in their map group's roof (see _CopyTilesetGFX):
-; those return 1, tileset bit, roof index (01ttt rrr), above every plain
-; tileset ID. A group without a roof keeps the plain tileset ID.
+; Return an ID for the map's graphics.
+; Route 42 changes tiles as it loads (-1). Roof tilesets return 01ttt rrr,
+; with t = tileset bit and r = roof.
 	assert TILESET_FUCHSIA_GYM < 1 << CONNECTION_GFX_ROOF_F ; those above are for indoor maps, without connections
 	assert TILESET_JOHTO < 8 && TILESET_JOHTO_MODERN < 8 && TILESET_BATTLE_TOWER_OUTSIDE < 8
 	farcall CheckRoute42TilesetVariant
@@ -537,8 +519,8 @@ GetConnectionGraphicsID:
 	ret
 
 LoadGraphics:
-	; The screen is off here, so no map-name sign can be showing. Clear its
-	; timer so the bank-0 sprite facing copies below are not deferred.
+	; The LCD is off, so there is no sign. Clear its timer, or the sprite copies
+	; below would wait.
 	xor a
 	ld [wLandmarkSignTimer], a
 	call LoadTileset
@@ -549,11 +531,8 @@ LoadGraphics:
 	ldh [hTileAnimFrame], a
 	farcall RefreshSprites
 	call LoadFontsExtra
-	farcall LoadOverworldFont
-	; The textbox frame ($ba-$c4) and map-name font ($dc-$ff) just overwrote
-	; the step frames of any walker in VRAM bank 0. CloseText puts them back
-	; after a textbox, but nothing did after a warp, battle or Continue, so
-	; those NPCs walked around with textbox borders for legs.
+	call LoadOverworldFont
+	; The text box and sign fonts overwrote these step frames, so reload them.
 	farcall ReloadBank0SpriteFacings
 	ret
 

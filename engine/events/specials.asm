@@ -38,10 +38,7 @@ GameCornerPrizeMonCheckDex:
 	ret
 
 CheckCaughtMew:
-; Returns TRUE in wScriptVar if MEW is registered as caught in the #DEX.
-; Used by the Route 25 cape event to tell "caught it" apart from "KO'd it or
-; ran away", since a wild battle reports WIN either way.
-; MEW is a 16-bit species index, not a runtime species ID.
+; wScriptVar = TRUE if Mew is registered as caught.
 	ld de, MEW
 	call CheckCaughtMonIndex
 	jr z, .not_caught
@@ -55,9 +52,8 @@ CheckCaughtMew:
 	ret
 
 CheckCaughtWildMon:
-; Returns TRUE in wScriptVar if the last battle ended with the wild mon caught.
-; A wild battle reports WIN whether the mon was caught or knocked out, so
-; scripted encounters that only end on a catch need this instead.
+; wScriptVar = TRUE if the last wild mon was caught, as a wild battle always
+; reports a win.
 	ld a, [wBattleResult]
 	bit BATTLERESULT_CAUGHT, a
 	jr z, .not_caught
@@ -236,7 +232,7 @@ MemoryGame:
 	ret c
 	ld a, BANK(_MemoryGame)
 	ld hl, _MemoryGame
-	jp StartGameCornerGame
+	; fallthrough
 
 StartGameCornerGame:
 	call FarQueueScript
@@ -458,8 +454,8 @@ TrainerHouse:
 	jp CloseSRAM
 
 SetLastPartyMonMale:
-; Force the most recently added party Pokemon to be male while preserving
-; its shiny flag. The caller must ensure that the party is not empty.
+; Make the last party mon male, keeping its shiny flag. The party can't be
+; empty.
 	ld a, [wPartyCount]
 	dec a
 	ld hl, wPartyMon1DVs

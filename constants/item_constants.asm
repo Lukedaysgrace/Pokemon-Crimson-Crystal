@@ -285,7 +285,7 @@ ENDM
 	add_hm WATERFALL    ; fe
 NUM_HMS EQU const_value - HM01
 
-; Use the old $ff placeholder so every existing TM and HM keeps its item index.
+; Uses the old $ff placeholder, so TMs and HMs keep their indexes.
 	add_tm DREAM_EATER
 NUM_TMS EQU NUM_TMS_BEFORE_HMS + 1
 

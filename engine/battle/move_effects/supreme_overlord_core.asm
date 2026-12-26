@@ -1,8 +1,5 @@
-; Supreme Overlord snapshots the side's capped faint history on entry.
-; Reviving a teammate does not erase its faint, and a later faint counts
-; again. These helpers always restore the active WRAM bank and turn.
-; The same battle-scoped storage keeps Rage Fist's hit history per party
-; member through switching and revival, without passing it to teammates.
+; Supreme Overlord counts its side's faints on entry, even of revived mons.
+; Rage Fist's hit count per party member is also kept here.
 
 InitSupremeHistory_Core::
 	push bc
@@ -50,14 +47,13 @@ InitializeSupremeHistory:
 	ld a, b
 	and a
 	ret nz
-	; Party HP is now loaded. Include teammates already fainted at the
-	; start of this cartridge battle as well as later battle KOs.
+	; Include mons that had already fainted before the battle.
 	ldh a, [hBattleTurn]
 	push af
-	farcall SetPlayerTurn
+	call SetPlayerTurn
 	farcall CountFaintedAllies
 	call .store_count
-	farcall SetEnemyTurn
+	call SetEnemyTurn
 	farcall CountFaintedAllies
 	call .store_count
 	pop af
@@ -89,9 +85,7 @@ InitializeSupremeHistory:
 	ret
 
 RecordFaintHistoryBoth_Core::
-	; Double battles count each faint once in DB_HandleFaint
-	; (DB_RecordFaint_Core): their working areas also hold empty or
-	; already-fainted positions at 0 HP, which would count again and again.
+	; Doubles count faints in DB_HandleFaint, as empty positions also have 0 HP.
 	ld a, [wDoubleBattle]
 	and a
 	ret nz
@@ -110,9 +104,9 @@ RecordFaintHistoryBoth_Core::
 	jr z, .done ; no active battlers before the first entry
 	ldh a, [hBattleTurn]
 	push af
-	farcall SetPlayerTurn
+	call SetPlayerTurn
 	call .side
-	farcall SetEnemyTurn
+	call SetEnemyTurn
 	call .side
 	pop af
 	ldh [hBattleTurn], a
@@ -149,8 +143,7 @@ RecordFaintHistoryBoth_Core::
 	ret
 
 DB_RecordFaint_Core::
-; Double battles: a = side (0 player, 1 enemy) of a battler that just
-; fainted. Add it to that side's capped faint history.
+; Doubles: a = side of a battler that fainted.
 	push bc
 	push de
 	ld b, a
@@ -209,8 +202,7 @@ SupremeHistoryAddrs:
 	ret
 
 LoadUserRageFistHistory_Core::
-; Entry resets the active tally, then restores this mon's own battle
-; history. Baton Pass does not transfer the outgoing mon's tally.
+; Restore this mon's own Rage Fist count. Baton Pass doesn't transfer it.
 	push bc
 	push de
 	call RageFistHistorySlot

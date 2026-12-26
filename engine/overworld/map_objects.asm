@@ -30,8 +30,7 @@ Function437b:
 	call .CheckObjectStillVisible
 	ret c
 	call .HandleStepType
-	call .HandleObjectAction
-	ret
+	jp .HandleObjectAction
 
 .CheckObjectStillVisible:
 	ld hl, OBJECT_FLAGS2
@@ -166,7 +165,7 @@ asm_4448:
 	cp SPRITEMOVEDATA_ANIMATED_DOWN
 	jp z, SetFacingStepAction
 	ld de, ObjectActionPairPointers + 2 ; use second column
-	jr _HandleObjectAction
+	; fallthrough
 
 _HandleObjectAction:
 ; call [4 * wObjectStructs[ObjInd, OBJECT_ACTION] + de]
@@ -181,8 +180,7 @@ _HandleObjectAction:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call _hl_
-	ret
+	jp _hl_
 
 INCLUDE "engine/overworld/map_object_action.asm"
 
@@ -209,8 +207,7 @@ CopyNextCoordsTileToStandingCoordsTile:
 	ld hl, OBJECT_NEXT_TILE
 	add hl, bc
 	ld a, [hl]
-	call UselessAndA
-	ret
+	jp UselessAndA
 
 Function462a:
 	ld hl, OBJECT_MAP_X
@@ -380,11 +377,9 @@ GetStepVector:
 
 StepVectors:
 ; x,  y, duration, speed
-; 60fps: pixel deltas halved and durations doubled, so real-world speeds
-; are unchanged but the screen scrolls in 1px steps. The slow tier cannot
-; halve 1px, so slow steps apply their vector on alternate frames instead
-; (see AddStepVector).
-	; slow
+; For 60fps: half the distance for twice the duration. Slow steps can't be
+; halved, so they move on alternate frames.
+; slow
 	db  0,  1, 32, 1
 	db  0, -1, 32, 1
 	db -1,  0, 32, 1
@@ -399,8 +394,7 @@ StepVectors:
 	db  0, -2,  8, 2
 	db -2,  0,  8, 2
 	db  2,  0,  8, 2
-	; fourth tier (Crystal Clear 01:4BCA, 8px x 2 at 30fps), used by the
-	; party follower's ledge jump while the player is on the Bicycle
+	; fastest: the follower's ledge jump behind the Bicycle
 	db  0,  4,  4, 4
 	db  0, -4,  4, 4
 	db -4,  0,  4, 4
@@ -622,9 +616,7 @@ MapObjectMovementPattern:
 	call EndSpriteMovement
 	ld hl, OBJECT_ACTION
 	add hl, bc
-	; Keep the BG-aligned action (Goldenrod's neon Shuckle): replacing it with
-	; OBJECT_ACTION_STAND left the sprite 4px too high whenever the object was
-	; spawned by scrolling in over a map connection instead of a warp.
+	; Keep the BG-aligned action, as OBJECT_ACTION_STAND is 4px higher.
 	ld a, [hl]
 	cp OBJECT_ACTION_STAND_BG_ALIGNED
 	jr z, .standing_keep_action
@@ -727,52 +719,37 @@ MapObjectMovementPattern:
 	ret
 
 .MovementBigStanding:
-	call EndSpriteMovement
-	ld hl, OBJECT_DIRECTION_WALKING
-	add hl, bc
-	ld [hl], STANDING
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_BIG_DOLL_SYM
-	ld hl, OBJECT_STEP_TYPE
-	add hl, bc
-	ld [hl], STEP_TYPE_04
-	ret
+	ld a, OBJECT_ACTION_BIG_DOLL_SYM
+	jr .StandWithAction
 
 .MovementSnorlaxSleep:
-; as .MovementBigStanding, but keeps the sleeping SNORLAX animating
-	call EndSpriteMovement
-	ld hl, OBJECT_DIRECTION_WALKING
-	add hl, bc
-	ld [hl], STANDING
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_SNORLAX_SLEEP
-	ld hl, OBJECT_STEP_TYPE
-	add hl, bc
-	ld [hl], STEP_TYPE_04
-	ret
+	ld a, OBJECT_ACTION_SNORLAX_SLEEP
+	jr .StandWithAction
 
 .MovementFishingBoat:
-	call EndSpriteMovement
-	ld hl, OBJECT_DIRECTION_WALKING
-	add hl, bc
-	ld [hl], STANDING
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_FISHING_BOAT
-	ld hl, OBJECT_STEP_TYPE
-	add hl, bc
-	ld [hl], STEP_TYPE_04
-	ret
+	ld a, OBJECT_ACTION_FISHING_BOAT
+	jr .StandWithAction
 
 .MovementApricorn:
 	ld a, OBJECT_ACTION_APRICORN
-	jr .MovementApricornAction
+	jr .StandWithAction
 
 .MovementApricornOneTone:
 	ld a, OBJECT_ACTION_APRICORN_ONE_TONE
-.MovementApricornAction:
+	jr .StandWithAction
+
+.MovementAnimatedStanding:
+; Cycle the walking sheet's facing frames without leaving the map tile.
+	ld a, OBJECT_ACTION_STEP
+	jr .StandWithAction
+
+.MovementBouncing:
+	ld a, OBJECT_ACTION_BOUNCE
+	jr .StandWithAction
+
+.MovementSlowBouncing:
+	ld a, OBJECT_ACTION_SLOW_BOUNCE
+.StandWithAction:
 	push af
 	call EndSpriteMovement
 	ld hl, OBJECT_DIRECTION_WALKING
@@ -782,46 +759,6 @@ MapObjectMovementPattern:
 	ld hl, OBJECT_ACTION
 	add hl, bc
 	ld [hl], a
-	ld hl, OBJECT_STEP_TYPE
-	add hl, bc
-	ld [hl], STEP_TYPE_04
-	ret
-
-.MovementAnimatedStanding:
-; Cycle the walking sheet's facing frames without leaving the map tile.
-	call EndSpriteMovement
-	ld hl, OBJECT_DIRECTION_WALKING
-	add hl, bc
-	ld [hl], STANDING
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_STEP
-	ld hl, OBJECT_STEP_TYPE
-	add hl, bc
-	ld [hl], STEP_TYPE_04
-	ret
-
-.MovementBouncing:
-	call EndSpriteMovement
-	ld hl, OBJECT_DIRECTION_WALKING
-	add hl, bc
-	ld [hl], STANDING
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_BOUNCE
-	ld hl, OBJECT_STEP_TYPE
-	add hl, bc
-	ld [hl], STEP_TYPE_04
-	ret
-
-.MovementSlowBouncing:
-	call EndSpriteMovement
-	ld hl, OBJECT_DIRECTION_WALKING
-	add hl, bc
-	ld [hl], STANDING
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_SLOW_BOUNCE
 	ld hl, OBJECT_STEP_TYPE
 	add hl, bc
 	ld [hl], STEP_TYPE_04
@@ -856,8 +793,7 @@ MapObjectMovementPattern:
 	ld hl, OBJECT_STEP_TYPE
 	add hl, bc
 	ld [hl], STEP_TYPE_03
-	call IncrementObjectMovementByteIndex
-	ret
+	jp IncrementObjectMovementByteIndex
 
 .MovementSpinTurnLeft:
 	ld de, .DirectionData_Counterclockwise
@@ -889,8 +825,7 @@ MapObjectMovementPattern:
 	ld a, [hl]
 	pop hl
 	ld [hl], a
-	call DecrementObjectMovementByteIndex
-	ret
+	jp DecrementObjectMovementByteIndex
 
 .MovementShadow:
 	call ._MovementShadow_Grass_Emote_BoulderDust
@@ -1160,8 +1095,7 @@ StepTypeFollowerReact:
 	ret
 
 StepTypeFollowerJump:
-; Crystal Clear step type $1A (01:5363): NPCJump with a lower arc, used by
-; the party follower to jump a ledge after the player has landed
+; Crystal Clear 01:5363: a lower jump for the follower's ledges
 	call Field1cAnonymousJumptable
 ; anonymous dw
 	dw .Jump
@@ -1264,8 +1198,7 @@ NPCJump:
 	ld hl, OBJECT_FLAGS2
 	add hl, bc
 	res OVERHEAD_F, [hl]
-	call IncrementObjectStructField1c
-	ret
+	jp IncrementObjectStructField1c
 
 .Land:
 	call AddStepVector
@@ -1306,8 +1239,7 @@ PlayerJump:
 	ld hl, wPlayerStepFlags
 	set PLAYERSTEP_STOP_F, [hl]
 	set PLAYERSTEP_MIDAIR_F, [hl]
-	call IncrementObjectStructField1c
-	ret
+	jp IncrementObjectStructField1c
 
 .initland
 	call GetNextTile
@@ -1353,8 +1285,7 @@ TeleportFrom:
 	add hl, bc
 	dec [hl]
 	ret nz
-	call IncrementObjectStructField1c
-	ret
+	jp IncrementObjectStructField1c
 
 .InitSpinRise:
 	ld hl, OBJECT_STEP_FRAME
@@ -1415,8 +1346,7 @@ TeleportTo:
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], 32 ; 60fps: was 16
-	call IncrementObjectStructField1c
-	ret
+	jp IncrementObjectStructField1c
 
 .DoWait:
 	ld hl, OBJECT_STEP_DURATION
@@ -1434,8 +1364,7 @@ TeleportTo:
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], 16
-	call IncrementObjectStructField1c
-	ret
+	jp IncrementObjectStructField1c
 
 .DoDescent:
 	ld hl, OBJECT_ACTION
@@ -1461,8 +1390,7 @@ TeleportTo:
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], 32 ; 60fps: was 16
-	call IncrementObjectStructField1c
-	ret
+	jp IncrementObjectStructField1c
 
 .DoFinalSpin:
 	ld hl, OBJECT_ACTION
@@ -1732,7 +1660,7 @@ PlayerOrNPCTurnStep:
 	ld hl, OBJECT_STEP_FRAME
 	add hl, bc
 	ld a, [hl]
-	ld [hl], 4 ; 60fps: was 2 (walk-anim divisor doubled too)
+	ld [hl], 4 ; 60fps
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], 4 ; 60fps: was 2
@@ -1864,8 +1792,7 @@ StepType15:
 	ret
 
 .ok
-	call DeleteMapObject
-	ret
+	jp DeleteMapObject
 
 .GetSign:
 	ld hl, OBJECT_1E
@@ -1942,35 +1869,26 @@ Stubbed_Function4fb2:
 UpdateJumpPosition:
 	call GetStepVector
 UpdateJumpPositionInPlace:
-	push af
-	ld a, h
-	ld hl, OBJECT_1F
-	add hl, bc
-	ld e, [hl]
-	add e
-	ld [hl], a
-	pop af
-	cp 32 ; slow-tier jump? (its arc counter ticks 2x per pixel)
-	jr nz, .not_slow
-	srl e
-.not_slow
-	srl e
-	ld d, 0
-	ld hl, .y
-	add hl, de
-	ld a, [hl]
-	ld hl, OBJECT_SPRITE_Y_OFFSET
-	add hl, bc
-	ld [hl], a
-	ret
+	ld de, .Arc
+	jr ApplyJumpArc
 
-.y
+.Arc
 	db  -4,  -6,  -8, -10, -11, -12, -12, -12
 	db -11, -10,  -9,  -8,  -6,  -4,   0,   0
 
 UpdateFollowerJumpPosition:
 ; UpdateJumpPosition with Crystal Clear's lower follower arc (01:5BB4)
 	call GetStepVector
+	ld de, .Arc
+	jr ApplyJumpArc
+
+.Arc
+	db  -1,  -2,  -3,  -4,  -5,  -5,  -4,  -3
+	db  -2,  -1,   0,   0,   0,   0,   0,   0
+
+ApplyJumpArc:
+; a = step duration, h = step speed, de = y offsets
+	push de
 	push af
 	ld a, h
 	ld hl, OBJECT_1F
@@ -1985,17 +1903,13 @@ UpdateFollowerJumpPosition:
 .not_slow
 	srl e
 	ld d, 0
-	ld hl, .y
+	pop hl
 	add hl, de
 	ld a, [hl]
 	ld hl, OBJECT_SPRITE_Y_OFFSET
 	add hl, bc
 	ld [hl], a
 	ret
-
-.y
-	db  -1,  -2,  -3,  -4,  -5,  -5,  -4,  -3
-	db  -2,  -1,   0,   0,   0,   0,   0,   0
 
 Function5000: ; unscripted?
 ; copy [wPlayerNextMovement] to [wPlayerMovement]
@@ -2011,8 +1925,7 @@ Function5000: ; unscripted?
 
 GetMovementByte:
 	ld hl, wMovementDataBank
-	call _GetMovementByte
-	ret
+	jp _GetMovementByte
 
 Function5015:
 	ld hl, OBJECT_MOVEMENT_BYTE_INDEX
@@ -2359,15 +2272,13 @@ Function5602:
 	jr z, .ok
 	call Function5629 ; respawn opponent
 .ok
-	call _UpdateSprites
-	ret
+	jp _UpdateSprites
 
 Function561d:
 	call Function5645 ; clear sprites
 	ld a, PLAYER
 	call Function5629 ; respawn player
-	call _UpdateSprites
-	ret
+	jp _UpdateSprites
 
 Function5629:
 	cp NUM_OBJECTS
@@ -2383,8 +2294,7 @@ Function5629:
 	call GetObjectStruct
 	call DoesObjectHaveASprite
 	ret z
-	call Function5673
-	ret
+	jp Function5673
 
 Function5645:
 	xor a
@@ -2420,14 +2330,14 @@ Function565c:
 	call Function56a3
 	jr c, SetFacing_Standing
 	call Function5688
-	farcall Function4440
+	call Function4440
 	xor a
 	ret
 
 Function5673:
 	call Function56a3
 	jr c, SetFacing_Standing
-	farcall Function4440 ; no need to farcall
+	call Function4440
 	xor a
 	ret
 
@@ -2451,8 +2361,7 @@ Function5688:
 	ld hl, OBJECT_NEXT_TILE
 	add hl, bc
 	ld [hl], a
-	farcall UpdateTallGrassFlags ; no need to farcall
-	ret
+	jp UpdateTallGrassFlags
 
 Function56a3:
 	ld hl, OBJECT_NEXT_MAP_X
@@ -2558,7 +2467,7 @@ Function56cd:
 .ok7
 	ld a, d
 	ldh [hFFBF], a
-	; In an ordinary speech window, the upper rows still contain scenery.
+	; Above a text box, the map is still visible.
 	ld a, [wVramState]
 	bit VRAMSTATE_SPEECH_TEXTBOX_F, a
 	jr z, .loop
@@ -2659,8 +2568,7 @@ RefreshPlayerSprite:
 	call .TryResetPlayerAction
 	farcall CheckWarpFacingDown
 	call c, SpawnInFacingDown
-	call .SpawnInCustomFacing
-	ret
+	jp .SpawnInCustomFacing
 
 .TryResetPlayerAction:
 	ld hl, wPlayerSpriteSetupFlags
@@ -2687,8 +2595,7 @@ SpawnInFacingDown:
 	ld a, 0
 ContinueSpawnFacing:
 	ld bc, wPlayerStruct
-	call SetSpriteDirection
-	ret
+	jp SetSpriteDirection
 
 _SetPlayerPalette:
 	ld a, d
@@ -2762,7 +2669,7 @@ ResetFollower:
 	cp -1
 	ret z
 	call GetObjectStruct
-	farcall Function58e3 ; no need to bankswitch
+	call Function58e3
 	ld a, -1
 	ld [wObjectFollow_Follower], a
 	ret
@@ -2902,13 +2809,8 @@ _UpdateSprites::
 	ld a, [wVramState]
 	bit 0, a
 	ret z
-	; A map connection clears every NPC object struct (the follower's too)
-	; when it loads the new map's objects, and FollowerMapSetupFinish only
-	; respawns the follower afterwards. Anything that rebuilt OAM in between,
-	; like a disappear in the new map's MAPCALLBACK_OBJECTS script, dropped
-	; the follower for several frames while the player stayed drawn. The
-	; screen does not scroll during the setup, so keep the last frame's OAM
-	; until it ends (see also FollowerMapSetupKeepPalettes).
+	; During a map connection, keep the last frame's OAM until the follower's
+	; object exists again.
 	ldh a, [hMapEntryMethod]
 	cp MAPSETUP_CONNECTION
 	ret z
@@ -2918,33 +2820,13 @@ _UpdateSprites::
 	push af
 	ld a, 1
 	ldh [hOAMUpdate], a
-	ld a, [wMapGroup]
-	cp GROUP_GOLDENROD_CITY
-	jr nz, .ordinary
-	ld a, [wMapNumber]
-	cp MAP_GOLDENROD_CITY
-	jr nz, .ordinary
-	farcall BeginGoldenrodStreetlightPalettes
-	call .draw
-	farcall EndGoldenrodStreetlightPalettes
-	ld e, a
-	pop af
-	ldh [hOAMUpdate], a
-	ld a, e
-	ldh [hCGBPalUpdate], a
-	ret
-
-.ordinary
 	call .draw
 	pop af
 	ldh [hOAMUpdate], a
 	ret
 
 .draw
-	; Cherry blossom petals claim the lowest OAM indices so they fall in front
-	; of the player and NPCs; every other weather layers behind the map objects
-	; and is drawn after them. Whichever call owns the current weather is also
-	; the one that ticks its timers, so nothing advances twice.
+	; Cherry blossoms are drawn in front of objects, other weather behind them.
 	farcall DoOverworldWeatherInFront
 	call InitSprites
 	farcall DoOverworldWeather
@@ -3147,8 +3029,7 @@ InitSprites:
 	ld a, [wPlayerBGMapOffsetX]
 	add e
 	ldh [hFFBF], a
-	; Active object structs extend beyond the visible screen. Do not let
-	; fully off-screen objects consume the limited hardware OAM slots.
+	; Don't use up OAM slots on objects that are fully off screen.
 	cp SCREEN_WIDTH_PX + TILE_WIDTH
 	jp nc, .done
 	ld hl, OBJECT_SPRITE_Y
@@ -3175,26 +3056,6 @@ InitSprites:
 	ldh [hFFC0], a
 	cp SCREEN_HEIGHT_PX + 2 * TILE_WIDTH
 	jp nc, .done
-	ld a, [wMapGroup]
-	cp GROUP_GOLDENROD_CITY
-	jr nz, .normal_palette
-	ld a, [wMapNumber]
-	cp MAP_GOLDENROD_CITY
-	jr nz, .normal_palette
-	push bc
-	push de
-	ld a, d
-	and PALETTE_MASK
-	farcall_a GoldenrodStreetlightObjectPalette
-	pop de
-	pop bc
-	jr nc, .normal_palette
-	ld h, a
-	ld a, d
-	and $ff ^ PALETTE_MASK
-	or h
-	ld d, a
-.normal_palette
 	ld hl, OBJECT_FACING_STEP
 	add hl, bc
 	ld a, [hl]

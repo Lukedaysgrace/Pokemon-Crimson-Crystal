@@ -92,8 +92,8 @@ GetItemIndexFromID::
 GetItemIDFromIndex::
 	___conversion_table_homecall write, _GetItemIDFromIndex
 
-; Like cp TM01/HM01 for the legacy catalogue, but extended ordinary items
-; sort below TMs. Preserve the runtime ID in a and every other register.
+; Like cp TM01/HM01, but newer items also count as below TMs. Preserves all
+; registers.
 CompareItemWithTM01::
 	push hl
 	push bc
@@ -135,8 +135,7 @@ CompareItemWithHM01::
 	ret
 
 GetValidItemIndexFromID::
-; Table readers use the existing '?' placeholder for missing/corrupt IDs.
-; Inventory and storage codecs use the raw conversion to retain NO_ITEM.
+; Missing IDs return the '?' item.
 	call GetItemIndexFromID
 	ld a, h
 	cp HIGH(NUM_ITEM_INDEXES + 1)

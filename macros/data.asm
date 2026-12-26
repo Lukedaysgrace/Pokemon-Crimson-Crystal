@@ -116,7 +116,7 @@ ENDM
 
 dbsprite: MACRO
 ; x tile, y tile, x pixel, y pixel, vtile offset, attributes
-; (polishedcrystal-style variant of dsprite with x/y argument order swapped)
+; (like dsprite, with x and y swapped)
 	db (\2 * 8) % $100 + \4, (\1 * 8) % $100 + \3, \5, \6
 ENDM
 

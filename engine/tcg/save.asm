@@ -1,25 +1,20 @@
-; The card collection in the save file.
-;
-; What the card game works on is the live block, sCardBlock, in an SRAM bank that is
-; otherwise unused. It would survive turning the game off by itself, but then
-; players could keep cards while going back to an earlier save, so it only counts
-; once it has been copied here, along with everything else that is saved: the main
-; copy with the main copy and the backup with the backup. Loading copies it back.
-;
-; Each copy has a magic number, a version and a checksum. A file saved before
-; there were cards has something else there, which means: no cards.
-;
-; Version 1 is from before the cards of the second game: a collection of 256 and decks
-; of one byte for each card. ConvertCardSave makes the present kind out of it.
+; Saves the card collection.
+; The card game works on sCardBlock. It is copied to the save file and its
+; backup along with everything else, and copied back on load, so cards always
+; match the save.
+; Each copy has a magic number, a version and a checksum. Without them, there
+; are no cards.
+; Version 1 had 256 cards, with one byte per card in a deck. ConvertCardSave
+; upgrades it.
 
 CARD_SAVE_MAGIC   EQU $c4d5
 CARD_SAVE_VERSION EQU 2
 CARD_SAVE_DATA    EQU 5 ; bytes before the block itself
 
 copy_card_block: MACRO
-; Copy the card block from hl in SRAM bank \2 to de in bank \3, a byte at a time
-; because there is nowhere to put it in between. \1 (h or d) is the high byte of
-; the pointer to sCardBlock, whose end is at a page boundary.
+; Copy the card block from hl in SRAM bank \2 to de in bank \3, byte by byte.
+; \1 (h or d) is the high byte of the pointer to sCardBlock, which ends at a
+; page boundary.
 .copy
 	ld a, \2
 	ld [MBC3SRamBank], a
@@ -158,8 +153,8 @@ ReadCardSave:
 	ret
 
 CheckCardSaveSum:
-; hl = the sum that belongs to the bc bytes after it. Returns z if it is right, and hl
-; at those bytes.
+; hl = checksum, followed by bc bytes. z if it is right. Returns hl = the
+; data.
 	ld a, [hli]
 	ld e, a
 	ld a, [hli]

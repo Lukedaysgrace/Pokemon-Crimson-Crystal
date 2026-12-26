@@ -7,8 +7,7 @@ GiveParkBalls:
 	ld [wContestMonBallsUsed], a
 	ld a, 20
 	ld [wParkBallsRemaining], a
-	farcall StartBugContestTimer
-	ret
+	jp StartBugContestTimer
 
 BugCatchingContestBattleScript::
 	loadvar VAR_BATTLETYPE, BATTLETYPE_CONTEST

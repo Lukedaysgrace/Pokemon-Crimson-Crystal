@@ -1,8 +1,6 @@
 ; Talking to the follower (Crystal Clear 7F:4BF9 onward).
-; The selection order is the same as Crystal Clear's: status, then HP, then a
-; recent terrain event, then a random topic that is not the same as the last
-; one (wFollowerTalkLast). The lines themselves are placeholders written for
-; Crimson Crystal; add more per topic in the text section below.
+; Picks by status, HP, recent terrain event, then a random topic that isn't
+; the last one.
 
 	const_def
 	const FOLLOWER_TOPIC_GENERIC    ; 0
@@ -196,8 +194,7 @@ FollowerTalkStatus:
 	jr nz, .set
 	ld hl, FollowerParalyzedText
 	bit PAR, a
-	jr nz, .set
-	ret
+	ret z
 .set
 	call FollowerSetText
 	ld a, 1
@@ -256,8 +253,7 @@ FollowerTalkRecentEvent:
 	jr z, .set
 	ld hl, FollowerLedgeText
 	cp FOLLOWER_REACT_LEDGE
-	jr z, .set
-	ret
+	ret nz
 .set
 	jp FollowerSetText
 
@@ -291,6 +287,11 @@ FollowerTalkHappinessText:
 	ld hl, wPartyMon1Happiness
 	call GetPartyLocation
 	ld a, [hl]
+	cp 200
+	jr c, .find
+	ld hl, wFollowerTalkHappy
+	ld [hl], TRUE
+.find
 	ld hl, FollowerHappinessTexts
 .loop
 	cp [hl]
@@ -304,17 +305,6 @@ FollowerTalkHappinessText:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, [wFollowerPartyIndex]
-	push hl
-	ld hl, wPartyMon1Happiness
-	call GetPartyLocation
-	ld a, [hl]
-	pop hl
-	cp 200
-	jr c, .set
-	ld a, TRUE
-	ld [wFollowerTalkHappy], a
-.set
 	jp FollowerSetText
 
 FollowerTalkTimeText:
@@ -404,9 +394,7 @@ FollowerTalkTileText:
 	ld hl, FollowerIceText
 	cp COLL_ICE
 	jr z, .set
-	; water beside the player, who stands next to the follower to talk to
-	; it (the player's own tile is never water while the follower is out,
-	; and HI_NYBBLE_WATER would also match ice there)
+	; check for water next to the player
 	ld hl, FollowerWaterText
 	ld de, wTileDown ; wTileDown, wTileUp, wTileLeft, wTileRight
 	ld c, NUM_DIRECTIONS

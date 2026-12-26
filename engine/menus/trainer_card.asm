@@ -524,8 +524,7 @@ TrainerCard_Page1_PrintGameTime:
 	ret
 
 TrainerCard_Page1_PrintLevelCap:
-; Refresh from the same progression rules used by EXP and Rare Candies,
-; including old saves whose cached cap predates their newest badge.
+; Update the level cap for the latest badge.
 	ld de, ENGINE_HARD_MODE
 	ld b, CHECK_FLAG
 	farcall EngineFlagAction
@@ -555,7 +554,7 @@ TrainerCard_Page2_3_AnimateBadges:
 	jr TrainerCard_Page2_3_OAMUpdate
 
 TrainerCard_Page2_3_OAMUpdate:
-; hl = badge OAM template data (Polished Crystal format)
+; hl = badge OAM template data
 ; copy flag array pointer
 	ld a, [hli]
 	ld e, a

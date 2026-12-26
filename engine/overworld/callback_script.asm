@@ -1,14 +1,11 @@
 SECTION "Map Callback Runner", ROMX
 
 _ExecuteCallbackScript::
-; Do map callback de and return to script bank b. Moved out of ROM0 (home/map.asm).
-; The script position and stack depth are restored afterwards (a callback that
-; ends normally with `return` restores exactly these), so a callback that stops
-; early - for example by calling a subroutine that ends in `return`, which stops
-; the whole callback - can't leave a stale stack frame behind, or leave the
-; script that loaded the map resuming inside the callback.
+; Run map callback de and return to script bank b.
+; Restores the script position and stack depth afterwards, in case the
+; callback stops early.
 	ld a, [wScriptStackSize]
-	cp 5 ; CallCallback refuses a full stack; don't run the current script instead
+	cp 5 ; CallCallback refuses a full stack
 	ret nc
 	push af
 	ld a, [wScriptBank]

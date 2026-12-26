@@ -1,14 +1,4 @@
-; Ability battle engine.
-; Port of Polished Crystal's engine/battle/abilities.asm, adapted to the
-; vanilla-style Supreme Silver battle engine.
-;
-; Ported categories: entry, status-heal, status prevention, end-of-turn,
-; post-battle, contact/on-hit, nullification/absorb, damage/stat/accuracy/
-; priority modifiers, faint abilities, Magic Bounce, Synchronize, trapping
-; (Shadow Tag/Arena Trap/Magnet Pull), switch-out (Natural Cure/
-; Regenerator), Serene Grace/Sheer Force/Skill Link/Prankster/Armor Tail/
-; Analytic/Cursed Body/Berserk/Weak Armor/Justified/Aftermath/Cute Charm/
-; Iron Barbs.
+; Ability battle engine, ported from Polished Crystal.
 
 ; ==== Turn and jumptable helpers =========================================
 
@@ -22,8 +12,8 @@ SwitchTurn::
 	ret
 
 StackCallOpponentTurn::
-; Inserts SwitchTurn into the call stack so the following function pointer
-; is "wrapped" by SwitchTurns. See Polished Crystal home/battle.asm.
+; Insert SwitchTurn into the call stack, so the function pointer after this is
+; wrapped by SwitchTurns.
 	add sp, -2
 	push de
 	push hl
@@ -133,9 +123,8 @@ GetOpponentAbility::
 	ld b, a
 	jr .gas_active
 .user_gas
-	; A fainted Neutralizing Gas holder no longer suppresses the field,
-	; except while its committed Selfdestruct hit is still resolving.
-	; Keep the opponent's ability in b while checking the current user.
+	; A fainted Neutralizing Gas holder only counts while its own Selfdestruct is
+	; resolving.
 	push bc
 	ld b, a
 	call UserHasFainted
@@ -233,21 +222,12 @@ AbilityCanBeTraced::
 	pop bc
 	ret
 
-; ==== Bank-safe name buffering =============================================
-; wStringBuffer1 and wNamedObjectIndexBuffer both live in banked WRAM
-; ($D000+), so every access goes through whatever rSVBK currently selects.
-; Ability messages print at points in the battle flow - switch-in, banner
-; dismissal, post-damage held item handling - where rSVBK is not guaranteed
-; to be back on bank 1. Buffer names in bank 1, then copy them immediately
-; to unbanked wBattleDynamicNameBuffer for the eventual text_ram command.
-;
-; This keeps the name safe across banners, animations, frame waits, and
-; rSVBK changes. Never park an id in wNamedObjectIndexBuffer across them:
-; it is a shared scratch byte.
+; ==== Name buffering ====
+; rSVBK may not be 1 when ability text prints, so names are copied from
+; wStringBuffer1 to the unbanked wBattleDynamicNameBuffer.
 
 AbilityCopyBufferedName:
-; Copy wStringBuffer1 from WRAM bank 1 to unbanked battle text storage.
-; Called with bank 1 selected. Preserves bc, de, and hl.
+; Expects WRAM bank 1. Preserves bc, de and hl.
 	push hl
 	push de
 	ld hl, wStringBuffer1
@@ -318,9 +298,7 @@ AbilityBufferAbilityName::
 ; ==== Activation framework ================================================
 
 ShowAbilityBannerBrief::
-; Full banner presentation, held briefly, then dismissed. Use this before
-; effects that redraw the HUD or play animations (they corrupt a live
-; banner on the player's side).
+; Show the banner, then dismiss it. Use before HUD redraws or animations.
 	call BeginAbility
 	call ShowAbilityActivation
 BannerHoldAndDismiss::
@@ -336,8 +314,7 @@ ShowEnemyAbilityBannerBrief::
 	jr BannerHoldAndDismiss
 
 ShowOffPairAbilityBanner:
-; a = position of a live holder outside the working pair. Leave the move
-; and both battlers in place while the banner uses the holder's name.
+; a = position of a living holder outside the loaded pair.
 	ld c, a
 	ldh a, [hBattleTurn]
 	push af
@@ -382,9 +359,7 @@ EndAbility::
 	ret
 
 AbilityRestoreUserHP::
-; bc = amount. The battle core's RestoreHP heals the side OPPOSITE to
-; hBattleTurn (see its use by Leech Seed and Leftovers), so wrap it in
-; SwitchTurns to heal the turn holder (the ability's owner).
+; bc = amount. RestoreHP heals the opposite side, hence the turn switch.
 	call SwitchTurn
 	farcall RestoreHP
 	jp SwitchTurn
@@ -421,8 +396,7 @@ ShowAbilityReplacement::
 	ret
 
 ShowPotentialAbilityActivation::
-; Only shows the banner if we're within an ability execution (BeginAbility)
-; and this side hasn't shown its banner yet. Avoids duplicate slideouts.
+; Shows the banner once per ability execution.
 	ld a, [wInAbility]
 	and a
 	ret z
@@ -451,16 +425,12 @@ ShowPotentialAbilityActivation::
 ; ==== Entry abilities =====================================================
 
 RunEntryAbilities::
-; Check the incoming mon's healing item after entry effects and Gas
-; reactivation, so Trace/Ripen and item suppression use its active ability.
-	; The foe may still be awaiting its own initial entry effects.
+; Run after entry effects, so Trace, Ripen and item suppression are settled.
 	call RunEntryAbilitiesInner
 	farcall CheckIllusionSuppression
 	call CheckNeutralizingGasEnded
 	call RunPendingTraceUpdatesBoth
-	; During battle, the existing battler also needs an item update when
-	; Gas/Unnerve leaves or the incoming mon changes field suppression.
-	; On initial entry the foe may still be awaiting Trace and entry effects.
+	; Gas or Unnerve may have changed, so update the other battler's item too.
 	ld a, [wBattleHasJustStarted]
 	and a
 	jp z, RunHealingItemUpdatesBoth
@@ -490,9 +460,7 @@ RunEntryAbilitiesInner::
 	jp BattleJumptable
 
 CheckNeutralizingGasEnded:
-; Turn = the battler that just entered. Once no Neutralizing Gas holder is
-; left on the field, the other battler's on-entry abilities (blocked while
-; it was out, e.g. Intimidate or Drizzle) activate, as in Gen 8+.
+; Once Neutralizing Gas is gone, the other battlers' entry abilities activate.
 	ld a, [wNeutralizingGasActive]
 	and a
 	ret z
@@ -546,8 +514,7 @@ ResumeSuppressedAbility:
 	jp RunStatusHealAbilities
 
 ResumeFieldAbilities:
-; The entrant (or former Gas holder) already runs its own entry logic.
-; Revisit every other living holder, even when the loaded foe fainted.
+; The entrant runs its own entry logic; visit every other living holder.
 	ld hl, NeutralizingGasWoreOffText
 	call StdBattleTextbox
 	farcall DB_StoreLoaded
@@ -611,9 +578,8 @@ GasEndedAbilitiesNoTarget:
 	dbw -1, -1
 
 RunDelayedEntryAbilities::
-; After a double KO the first replacement is sent out while the other side's
-; slot is still empty, so its foe-targeting entry abilities (Intimidate,
-; Trace, Download, ...) were skipped. Run them once the foe is out.
+; After a double KO the first replacement had no foe yet. Run its
+; foe-targeting entry abilities now.
 	call UserHasFainted
 	ret z
 	call OppHasFainted
@@ -678,13 +644,8 @@ PressureAbility:
 	jp NotificationAbilities
 
 OpponentHasPressure::
-; Return z if the move target has Pressure. Pressure is not an ignorable
-; defensive ability, so Mold Breaker does not bypass its extra PP cost.
-; Moves that only affect the user, its side or its team (stat boosts,
-; recovery, Protect, screens, Sticky Web...) cost 1 PP. Moves that target
-; the foe, the whole field (weather, Trick Room, Haze, Perish Song) or the
-; foe's side with a forced-Pressure hazard (Spikes, Toxic Spikes, Stealth
-; Rock) cost 1 extra, as in Gen V onward.
+; z if the target has Pressure and the move targets the foe, the field or sets
+; a foe-side hazard. Mold Breaker doesn't bypass it.
 	call GetOpponentAbility
 	cp PRESSURE
 	ret nz
@@ -713,7 +674,7 @@ OpponentHasPressure::
 	pop bc
 	call SwitchTurn
 	ld a, GHOST
-	call OpponentIsType ; z if the (switched) opponent, i.e. the user, is Ghost
+	call OpponentIsType ; is the user a Ghost?
 	call SwitchTurn
 	jr z, .applies
 .exempt
@@ -794,8 +755,7 @@ NotificationAbilities:
 	jp StdBattleTextbox
 
 TraceAbility:
-; Doubles (Gen V+): copy a random foe's ability, among those that can be
-; traced. With none, wait as in singles (the loaded foe's search).
+; Doubles: copy a random foe's traceable ability, or wait as in singles.
 	ld a, [wDoubleBattle]
 	and a
 	jr z, TraceLoadedFoe
@@ -843,8 +803,7 @@ TraceAbility:
 	ret
 
 TraceLoadedFoe:
-	; Start a new search. No Ability ends it; an untraceable ability leaves
-	; it pending until the foe acquires a traceable ability or switches.
+	; An untraceable ability leaves the search pending; No Ability ends it.
 	call GetUserSide
 	call ReadItemStateFlags
 	res 4, b
@@ -904,10 +863,8 @@ RunPendingTraceUpdatesBoth:
 	jp TraceAbility
 
 ImposterAbility:
-; Banner briefly, then Transform (wave deform + sprite swap).
-; BattleCommand_Transform plays the anim itself; skip TransformedText.
-	; Doubles: only the foe directly opposite. With nobody there, Imposter
-	; does not transform.
+; BattleCommand_Transform plays the animation. Doubles: only the foe opposite
+; can be copied.
 	ld a, [wDoubleBattle]
 	and a
 	jr z, .transform
@@ -922,9 +879,7 @@ ImposterAbility:
 	ld hl, .transform
 	jp RunWithAbilityPair
 .transform
-	; Imposter simply does not activate when the copy is impossible (an
-	; active Illusion, a transformed or semi-invulnerable target, or one
-	; behind a Substitute): no banner and no "But it failed!".
+	; Fails silently if the target can't be copied.
 	farcall CheckTransformFails
 	ret nz
 	call ShowAbilityBannerBrief
@@ -1002,9 +957,7 @@ PlayWeatherAnimDE:
 	ret
 
 PlayPerTurnWeatherAnim::
-; Called from HandleWeather each turn (via farcall). Rain and sun replay
-; their animation; sandstorm and hail already animate via their own
-; between-turn damage path, so they are skipped here.
+; Replays rain and sun. Sandstorm and hail animate with their damage.
 	ld a, [wBattleWeather]
 	; Raw compare (no mask): while Cloud Nine suppresses weather, the
 	; suppression bit makes these fail, matching every gameplay check.
@@ -1017,8 +970,7 @@ PlayPerTurnWeatherAnim::
 	jr PlayWeatherAnimDE
 
 IntimidateAbility:
-; One banner, then the Attack drop on each foe (in double battles the second
-; foe gets its drop without the banner showing again).
+; One banner, then the Attack drop on each foe.
 	xor a
 	ld [wIntimidateBannerShown], a
 	ld hl, .one
@@ -1034,9 +986,7 @@ IntimidateAbility:
 	call GetAbilityFlags
 	and ABILFLAG_NO_INTIMIDATE
 	jr z, .intimidate_ok
-	; blocked: show both abilities and print the resist text.
-	; NOTE: buffer the resisting ability's name AFTER the banners -
-	; the banner GFX clobbers wStringBuffer1
+	; Buffer the name after the banners, which clobber wStringBuffer1.
 	ld a, b
 	push af
 	call BeginAbility
@@ -1066,9 +1016,7 @@ IntimidateAbility:
 	ld [wEffectFailed], a
 	ld b, ATTACK
 	call AbilityLowerOppStat
-	; Rattled reacts to Intimidate's Attack drop unless something blocked it
-	; (Substitute, Mist, Clear Body & co.). Showdown's AfterBoost still sees
-	; the drop when Attack was already at -6, so "won't go lower" (3) counts.
+	; Rattled still reacts if Attack was already at -6 (wFailedMessage 3).
 	ld a, [wFailedMessage]
 	and a
 	jr z, .rattled
@@ -1107,9 +1055,7 @@ FriskAbility:
 	ld a, b
 	and a
 	ret z ; no item
-	; Carry the item on the stack, not in wNamedObjectIndexBuffer: that is a
-	; shared scratch byte and the banner runs ~30 frames of animation before
-	; we get back here. Buffer the name after the banner, like Polished does.
+	; Kept on the stack: the banner can overwrite wNamedObjectIndexBuffer.
 	push af
 	call ShowAbilityBannerBrief
 	pop af
@@ -1118,9 +1064,7 @@ FriskAbility:
 	jp StdBattleTextbox
 
 ScreenCleanerAbility:
-	; only Reflect/Light Screen count - the screens bytes also hold
-	; Safeguard, Spikes and Toxic Spikes bits, which are none of Screen
-	; Cleaner's business
+	; the other bits are Safeguard, Spikes and Toxic Spikes
 	ld a, [wPlayerScreens]
 	and (1 << SCREENS_REFLECT) | (1 << SCREENS_LIGHT_SCREEN)
 	jr nz, .screens_up
@@ -1139,8 +1083,7 @@ ScreenCleanerAbility:
 	ret
 
 .do_it
-	; the "<side> #MON's REFLECT faded!" texts start with wStringBuffer1,
-	; which still holds the banner's ability name: put the side there
+	; the text starts with the side's name from wStringBuffer1
 	ldh a, [hBattleTurn]
 	and a
 	ld de, .Your
@@ -1176,13 +1119,11 @@ ScreenCleanerAbility:
 	db "Enemy@"
 
 SetBattleWeatherFromB::
-; farcall-safe entry: the farcall macro clobbers a (bank) and hl (address),
-; so cross-bank callers must pass the weather type in b instead.
+; For farcalls: b = WEATHER_*.
 	ld a, b
 	; fallthrough
 SetBattleWeatherPreservingSuppression::
-; in: a = WEATHER_*. Keep Cloud Nine's field-suppression bit intact.
-; Only same-bank callers may use this entry point with a as the input.
+; a = WEATHER_*. Keeps the Cloud Nine bit.
 	push bc
 	ld b, a
 	ld a, [wBattleWeather]
@@ -1215,9 +1156,7 @@ SetWeatherDurationFromUserItem::
 	ret
 
 RefreshWeatherSuppression::
-; Recompute Cloud Nine's field state after entry or an ability change.
-; Fainted holders do not suppress weather; Neutralizing Gas is respected
-; by the effective-ability helpers.
+; Recompute whether Cloud Nine is suppressing the weather.
 	ld a, [wDoubleBattle]
 	and a
 	jr z, .singles
@@ -1257,8 +1196,7 @@ RefreshWeatherSuppression::
 ; ==== Stat change helpers =================================================
 
 StatUpAbility::
-; Force-raise stat b of the user. Shows the banner briefly, dismisses it,
-; then applies the stat change (anims corrupt a live player-side banner).
+; Raise the user's stat b, after showing its banner.
 	push bc
 	call BeginAbility
 	call ShowPotentialAbilityActivation
@@ -1281,21 +1219,12 @@ AbilityRaiseStat::
 	ret
 
 AbilityLowerOppStat::
-; b = stat. Lowers the user's opponent's stat; respects Mist.
-; Prints the text on success; the generic stat-down animation
-; plays from BattleCommand_StatDownMessage itself.
-; Flags the drop as ability-driven so StatDown skips the vanilla
-; 25% computer-miss roll (it randomly ate Mirror Armor reflections
-; and enemy Intimidate).
+; Lower the opponent's stat b. Respects Mist, skips the 25% AI miss roll.
 	push hl
 	ld hl, wDisguiseBusted
 	set 6, [hl]
-	; wAbilityStatDropFlag marks the whole drop+message+reaction sequence
-	; as ability-driven: the move-effect byte is stale here, so StatDown
-	; must not use it for the self-drop/Mist shortcuts and
-	; RunStatDropReaction must not let it veto Defiant/Competitive.
-	; (Bit 6 above can't serve: .ComputerMiss consumes it mid-sequence;
-	; both wDisguiseBusted bytes' other bits are per-slot disguise data.)
+	; Marks the whole drop as ability-driven, because the move effect byte is
+	; stale here.
 	ld hl, wAbilityStatDropFlag
 	ld [hl], 1
 	pop hl
@@ -1313,10 +1242,8 @@ AbilityLowerOppStat_Message:
 	ret
 
 AbilityLowerOppStatSelfInflicted:
-; b = stat. Like AbilityLowerOppStat, for an ability lowering its own
-; holder's stat (Weak Armor) from the opponent's perspective: the holder
-; is the source too, so its own Mist does not stop the drop. The holder's
-; ability is the dropping one, so no stat-drop ability applies either.
+; b = stat. Lowers the holder's own stat; Mist and drop-blocking abilities
+; don't apply.
 	push hl
 	ld hl, wDisguiseBusted
 	set 6, [hl] ; resolved here: no substitute recheck in StatDown
@@ -1337,9 +1264,7 @@ RunStatusHealAbilities::
 	jp BattleJumptable
 
 RunStatusHealAbilitiesBoth::
-; Move-end update: an immunity bypassed by Mold Breaker cures the status
-; before the holder's next action. Never cure a fainted mon or a suppressed
-; ability. Preserve the caller's turn through both banners and stat recalcs.
+; At move end, cure a status that got past an immunity through Mold Breaker.
 	ldh a, [hBattleTurn]
 	push af
 	call SetPlayerTurn
@@ -1355,18 +1280,15 @@ RunStatusHealAbilitiesBoth::
 	jp RunStatusHealAbilities
 
 RunPostActionAbilityUpdates::
-; The full move has completed and the committed Gas-explosion marker is
-; clear. Reactivate field abilities/items before either battler acts again.
+; The move is over: reactivate field abilities and items.
 	call RunPendingTraceUpdatesBoth
 	call RunFaintAbilities
 	jp RunStatusHealAbilitiesBoth
 
 RunHealingItemUpdatesBoth::
-; Resolve live holders in effective Speed order, preserving perspective.
-; Each healing item handler expects the holder to be the current opponent.
+; In Speed order. Item handlers expect the holder as the opponent.
 	farcall HandleBerserkGene
-	; Only roll a Speed tie when both holders can actually consume an item.
-	; Empty update events must not advance the battle/link RNG stream.
+	; Only roll the Speed tie if both can use an item, to keep the RNG in sync.
 	ldh a, [hBattleTurn]
 	push af
 	call SetPlayerTurn
@@ -1502,15 +1424,12 @@ HealStatusAbility:
 	xor a
 	ld [hl], a
 	pop bc
-	; Curing poison must also clear Toxic's field-only marker and counter;
-	; otherwise a later ordinary poison can inherit toxic escalation.
-	; Bit test, not equality: Shed Skin/Hydration cure with ALL_STATUS,
-	; which never equals 1 << PSN exactly.
+	; Curing poison also ends Toxic. ALL_STATUS cures land here too, so test the
+	; bit.
 	ld a, b
 	and 1 << PSN
 	call nz, .clear_toxic
-	; Sleep cures end Nightmare immediately, just like the ordinary wake-up
-	; paths. Leaving the marker armed makes a later sleep inherit damage.
+	; Waking up also ends Nightmare.
 	ld a, b
 	and SLP
 	call nz, .clear_nightmare
@@ -1524,8 +1443,7 @@ HealStatusAbility:
 	jr nz, .update_enemy
 	call UpdateBattleMonInParty
 	pop bc
-	; Recalculate to undo the stored PAR/BRN/frostbite stat penalty that
-	; was applied before this switch-in ability cured the status.
+	; The stored stats still include the cured status's penalty.
 	ld a, b
 	and (1 << PAR) | (1 << BRN) | (1 << FRZ)
 	ret z
@@ -1601,13 +1519,9 @@ ObliviousAbility:
 	ld hl, BattleText_ShookOffTheTaunt
 	jp StdBattleTextbox
 
-; Status prevention: called from effect commands with hBattleTurn = attacker.
-; Each returns carry if the DEFENDER's ability prevents the status
-; (and shows the ability banner).
-; Reflection is handled once by the move interpreter before targeting checks.
-; NOTE: de must be preserved on the no-carry path (SleepTarget keeps its
-; status pointer in de across the farcall). The carry paths all jump
-; straight to failure handling, so de is free to clobber there.
+; ==== Status prevention ====
+; Called on the attacker's turn. Return carry if the defender's ability blocks
+; the status. Must preserve de when not blocking.
 
 PartnerHasPastelVeil:
 ; z and a = position when the user's partner protects it from poison.
@@ -1628,8 +1542,7 @@ PartnerHasPastelVeil:
 	ret
 
 GetUserPoisonGuard_b::
-; Toxic Orb, Baneful Bunker and entry hazards ignore the attacker's
-; Mold Breaker. Let a partner's veil substitute for the user's own guard.
+; Toxic Orb, Baneful Bunker and hazards ignore Mold Breaker.
 	call PartnerHasPastelVeil
 	jp nz, GetTrueUserAbility_b
 	ld b, PASTEL_VEIL
@@ -1642,8 +1555,7 @@ AbilityPreventsSleep::
 	db INSOMNIA, VITAL_SPIRIT, LEAF_GUARD, -1
 
 AbilityPreventsSleepResidual::
-; Yawn's delayed sleep is not part of the originating move. The active
-; foe's Mold Breaker cannot suppress the drowsy holder's sleep immunity.
+; Yawn's sleep isn't part of the move, so ignore the foe's Mold Breaker.
 	ld hl, AbilityPreventsSleep.abilities
 	call GetOpponentAbility
 	jr CheckStatusPrevention.got_ability
@@ -1683,9 +1595,7 @@ AbilityPreventsBurn::
 	call GetOpponentIgnorableAbility
 	cp FLASH_FIRE
 	jr nz, .ordinary
-	; Ability-inflicted burns (Flame Body, Synchronize) have no move behind
-	; them: the turn-keyed move type read below would be the holder's own
-	; stale last move (audit 2026-08-28 #15). The guard bit marks those.
+	; No move caused this burn, so skip the move type check.
 	ld a, [wDisguiseBusted + 1]
 	bit 6, a
 	jr nz, .ordinary
@@ -1744,9 +1654,7 @@ CheckStatusPrevention:
 	jr nz, .no_match
 	ld a, b
 .not_leaf_guard
-	; prevented. Thermal Exchange's Fire hit already shows its own Atk-up
-	; banner via the on-hit path, so suppress this (redundant) second
-	; banner for it - the burn is still blocked, just silently.
+	; Thermal Exchange already showed its banner for the Attack boost.
 	cp THERMAL_EXCHANGE
 	jr z, .prevented_no_banner
 	; show the defender's banner
@@ -1761,8 +1669,7 @@ CheckStatusPrevention:
 ; ==== End-of-turn abilities ==============================================
 
 RunEndTurnStatusAbility::
-; Residual order 5 (with Leftovers): the current battler's Shed Skin or
-; Hydration cures its status before Leech Seed and status damage.
+; Shed Skin and Hydration act before Leech Seed and status damage.
 	call UserHasFainted
 	ret z
 	call GetTrueUserAbility
@@ -1770,8 +1677,7 @@ RunEndTurnStatusAbility::
 	jp BattleJumptable
 
 RunEndTurnAbilitiesBoth::
-; Late residual abilities (Speed Boost, Bad Dreams, Harvest, Cud Chew) share
-; one pass in effective Speed order, after Perish Song and Trick Room's end.
+; Speed Boost, Bad Dreams, Harvest and Cud Chew share one pass in Speed order.
 	ld hl, EndTurnAbilities
 	ldh a, [hBattleTurn]
 	push af
@@ -1813,9 +1719,8 @@ EndTurnAbilities:
 	dbw -1, -1
 
 RunWeatherResidualAbilitiesBoth::
-; Each holder's weather chip/healing precedes Wish, Leftovers and status chip.
-; Resolve living holders by effective Speed (reversed under Trick Room).
-; Doubles run this once per pair, so DB_EndOfTurn plays the animation.
+; In Speed order, before Wish, Leftovers and status damage. Doubles run this
+; once per pair.
 	ld a, [wDoubleBattle]
 	and a
 	call z, PlayPerTurnWeatherAnim
@@ -1879,8 +1784,7 @@ BadDreamsEndTurnAbility:
 	ret
 
 RunForAllFoes:
-; Run the ability in hl for each live foe. This also handles activations
-; outside send-out, such as Trace, Skill Swap and the end of Gas.
+; Run the ability in hl for each living foe.
 	ld a, [wDoubleBattle]
 	and a
 	jp z, _hl_
@@ -1907,8 +1811,7 @@ RunForAllFoes:
 	; fallthrough
 
 RunWithAbilityPair:
-; Run hl with user b and target c, then restore the actual pair, orientation
-; and targeting scratch. A mirrored Skill Swap can run either ally's ability.
+; Run hl with user b and target c, then restore the loaded pair.
 	ldh a, [hBattleTurn]
 	push af
 	ld a, [wDBTmpUser]
@@ -1946,9 +1849,8 @@ RunWithAbilityPair:
 	ret
 
 GetResidualFirstSide::
-; a = first side for residual effects (0 player, 1 enemy). End-of-turn
-; order uses effective Speed and random ties; Trick Room reverses it, as
-; it does move order (Showdown's residual handlers use action speed).
+; a = first side for residual effects (0 player, 1 enemy). Trick Room reverses
+; it.
 	push bc
 	call CompareSpeedsWithAbilities
 	ld b, 0
@@ -1966,10 +1868,7 @@ GetResidualFirstSide::
 	ret
 
 SpeedBoostAbility:
-	; A holder that entered after its side's action has not been active for a
-	; full turn and must not receive Speed Boost yet. The First Impression
-	; freshness flag is consumed at the mon's first action opportunity even if
-	; sleep, flinching, paralysis, or an item prevents an actual move.
+	; No Speed Boost on the turn the holder entered after its side had acted.
 	ld hl, wPlayerFirstImpressionFresh
 	ldh a, [hBattleTurn]
 	and a
@@ -2179,10 +2078,7 @@ RunPostBattleAbilities::
 	add 9
 	call SimpleDivide
 	pop hl
-	; success iff (level + 9) >= 10 * roll, i.e. quotient >= 10 - this makes
-	; the chance floor((level + 9) / 10) * 5%, matching the formula above
-	; (cp 11 was an off-by-one: it gave 0% below level 2 and ~5% less
-	; everywhere else)
+	; chance = floor((level + 9) / 10) * 5%
 	ld a, b
 	cp 10
 	jr c, .next
@@ -2218,32 +2114,20 @@ GetRandomPickupItem:
 	db ELIXER
 
 RunNullificationAbilities::
-; Called at the end of BattleCommand_Stab, on the attacker's turn, after
-; wCurDamage and wTypeModifier are final. First checks type nullification;
-; if the move goes through, applies ability damage modifiers to wCurDamage.
-	; The AI reuses BattleCommand_Stab to PREDICT damage for each move it
-	; is scoring (see AIDamageCalc). During that prediction we STILL run the
-	; pure damage calc below - type/ability nullification and ability damage
-	; modifiers - so the AI won't pick a move the target absorbs and it
-	; accounts for boosts like Huge Power. Every LIVE side effect (banners,
-	; heals, stat boosts, ability activations, wAttackMissed and flag writes)
-	; is individually guarded by wAIDamagePrediction so it only fires on a
-	; real hit; e.g. Motor Drive won't proc once per scored Electric move.
+; Runs at the end of BattleCommand_Stab: nullification, then ability damage
+; modifiers. The AI also uses it to predict damage, so every side effect must
+; check wAIDamagePrediction.
 	ld a, [wAIDamagePrediction]
 	and a
 	jr nz, .prediction
-	; clear a stale Disguise presentation flag (set by a move that missed
-	; after damage calc and never reached its kingsrock command)
+	; clear a stale Disguise flag from a move that missed
 	ld hl, wDisguiseBusted + 1
 	res 7, [hl]
-	; Protect and semi-invulnerability resolve before every hook below
-	; (stab precedes checkhit, which then reports the miss): a protected
-	; or airborne/underground target absorbs nothing and shows no banner.
+	; An unreachable target absorbs nothing.
 	call TargetEvadesTryHitAbilities
 	jp c, RunDamageModifiers
 .prediction
-	; Stun Spore runs stab before checkhit. Grass typing blocks it here,
-	; except that Sap Sipper absorbs it first (see GrassBlocksCurrentPowder).
+	; Grass types block Stun Spore here, unless Sap Sipper absorbs it.
 	call GrassBlocksCurrentPowder
 	ret c
 	call CheckAirBalloonImmunity
@@ -2261,9 +2145,7 @@ RunNullificationAbilities::
 	and $7f
 	ld a, b
 	jr nz, .not_immune
-	; Absorbers and move-class blockers resolve before natural type
-	; immunity. A Ground Lightning Rod/Volt Absorb holder still gains its
-	; boost/heal. Levitate and Disguise instead belong after that immunity.
+	; Absorbers resolve before type immunity; Levitate and Disguise after it.
 	cp LEVITATE
 	jr z, .not_immune_done
 	cp DISGUISE
@@ -2271,10 +2153,7 @@ RunNullificationAbilities::
 .not_immune
 	cp DISGUISE
 	jr nz, .not_disguise
-	; Disguise only blocks damage. Status scripts run `stab` but never
-	; `checkfaint`, so arming the deferred bust from Toxic/Thunder Wave
-	; leaked the flag onto the next checkfaint-only move and busted the
-	; wrong Pokemon (audit 2026-08-28 #5).
+	; Status moves never bust Disguise.
 	push bc
 	call GetMoveCategory
 	cp CATEGORIZE_STATUS
@@ -2292,9 +2171,7 @@ RunNullificationAbilities::
 .loop
 	ld a, [hli]
 	cp -1
-	jr nz, .check
-	jr .list_abilities ; type table exhausted; try move-list blockers
-.check
+	jr z, .list_abilities ; type table exhausted; try move-list blockers
 	cp b
 	jr nz, .next
 	ld a, [hli]
@@ -2309,15 +2186,12 @@ RunNullificationAbilities::
 	inc hl
 	jr .loop
 .found
-	; nullified: cancel the hit outright, like a natural immunity
-	; (wTypeModifier alone does not stop applydamage - wCurDamage has
-	; already been through the type-chart multiplication by now)
+	; wTypeModifier alone doesn't cancel damage that is already calculated
 	xor a
 	ld [wTypeModifier], a
 	ld [wCurDamage], a
 	ld [wCurDamage + 1], a
-	; AI prediction: damage is zeroed above; skip the live absorb proc,
-	; banner and miss flag so scoring stays a pure calculation.
+	; AI prediction: damage is already 0, so skip the live effects.
 	ld a, [wAIDamagePrediction]
 	and a
 	scf ; nullified
@@ -2417,9 +2291,7 @@ AISwitchAbilityAwareness:
 	ret
 
 AIActiveEnemyAbilityNullifiesTypeFar::
-; in: c = type of a player's move
-; out: carry if the ACTIVE enemy mon's effective ability nullifies that
-;      type (respecting the player's Mold Breaker and Neutralizing Gas).
+; c = player's move type. Carry if the enemy's ability nullifies it.
 	call AISwitchAbilityAwareness
 	jr nc, .no
 	ld a, [wPlayerAbility]
@@ -2435,9 +2307,7 @@ AIActiveEnemyAbilityNullifiesTypeFar::
 	ret
 
 AIPlayerAbilityNullifiesTypeFar::
-; in: c = type of an enemy's move
-; out: carry if the player's effective ability nullifies that type
-;      (respecting the enemy's Mold Breaker and Neutralizing Gas).
+; c = enemy's move type. Carry if the player's ability nullifies it.
 	call AISwitchAbilityAwareness
 	jr nc, .no
 	ld a, [wEnemyAbility]
@@ -2453,9 +2323,7 @@ AIPlayerAbilityNullifiesTypeFar::
 	ret
 
 AIPartyIndexAbilityNullifiesTypeFar::
-; in: d = OT party index (0-5), c = move type
-; out: carry if that party mon's ability nullifies the type
-;      (respecting the player's Mold Breaker).
+; d = OT party index, c = move type. Carry if that mon's ability nullifies it.
 	call AISwitchAbilityAwareness
 	jr nc, .no
 	ld a, [wPlayerAbility]
@@ -2481,16 +2349,8 @@ AIPartyIndexAbilityNullifiesTypeFar::
 	ret
 
 AIScoredMoveFails_Core::
-; AI scoring: hBattleTurn = enemy, wEnemyMoveStruct = the scored move.
-; Carry if the player's ability or typing stops that move outright, the
-; way the live targeting checks would (AbilityPreHitTargetBlock, its
-; pre-execution twin, and stab's absorbs for status moves): Armor Tail /
-; Queenly Majesty against raised priority, our Prankster status move
-; against a Dark type, powder against Grass/Overcoat, Soundproof, Wind
-; Rider, and a type-absorbing ability against a status move (Thunder Wave
-; into Volt Absorb/Lightning Rod/Motor Drive, Spore into Sap Sipper, ...).
-; Damaging moves' absorbs already predict zero damage, so they only need
-; the priority check. Respects Mold Breaker and Neutralizing Gas.
+; AI: carry if the player's ability or typing blocks the scored move (priority
+; shields, Prankster vs. Dark, powder, sound, wind, absorbed status moves).
 	call GetMoveCategory
 	cp CATEGORIZE_STATUS
 	jr nz, .priority
@@ -2571,8 +2431,7 @@ AIScoredMoveFails_Core::
 	ret
 
 AIFoeTargetedStatusEffects:
-; Status effects aimed at the opposing Pokemon that pass the live targeting
-; checks (checkhit, or the pre-execution block for those without it).
+; Status effects aimed at the foe.
 	db EFFECT_SLEEP
 	db EFFECT_POISON
 	db EFFECT_TOXIC
@@ -2614,10 +2473,7 @@ AIFoeTargetedStatusEffects:
 	db -1
 
 AbilityNullifiesType::
-; in: b = ability, c = move type
-; out: carry if the ability grants a full immunity to that move type.
-; Pure table lookup over NullificationAbilities (no live-battle state);
-; farcalled by the switch AI. Preserves bc, de.
+; b = ability, c = move type. Carry if immune. Preserves bc and de.
 	push hl
 	ld hl, NullificationAbilities
 .loop
@@ -2692,9 +2548,8 @@ AbsorbNothing:
 	ret
 
 FlashFireRaiseHigherAttack:
-; Custom Flash Fire: absorb Fire and raise the holder's higher current
-; offensive stat one stage. Compare the live, big-endian battle stats;
-; Special Attack wins ties. These are normal, stacking stat stages.
+; Flash Fire here raises the higher of Attack and Sp. Atk by one stage. Ties
+; go to Sp. Atk.
 	ld hl, wBattleMonAttack
 	ld de, wBattleMonSpclAtk
 	ldh a, [hBattleTurn]
@@ -2727,9 +2582,7 @@ FlashFireRaiseHigherAttackStatus:
 	ret
 
 CheckPlayerMoveRestrictions_Core:
-; b = selected move. Carry + hl = reason text if the Assault Vest, Taunt
-; or Torment forbids selecting it. (Replaces the old Assault Vest-only
-; CheckPlayerAssaultVestMove_Core.)
+; b = selected move. Carry and hl = reason text if it can't be selected.
 	ld a, [wPlayerGigaHammerLock]
 	and a
 	jr z, .not_giga_locked
@@ -2787,10 +2640,7 @@ CheckPlayerMoveRestrictions_Core:
 	ret
 
 PlayerMustStruggleExtra_Core:
-; Carry if PP, Disable, status restrictions and the effective held item
-; leave no selectable move. Check their intersection, without setting a
-; Choice lock while merely scanning the menu. This runs before MoveInfoBox
-; sets the player's turn, so preserve the caller's turn explicitly.
+; Carry if no move is selectable. Runs before the player's turn is set.
 	ldh a, [hBattleTurn]
 	push af
 	xor a
@@ -2856,8 +2706,7 @@ PlayerMustStruggleExtra_Core:
 	ret z
 	cp b
 	ret z
-	; A move overwritten by Mimic/Sketch no longer enforces an old lock,
-	; matching CheckPlayerChoiceLock_Core when a selection is made.
+	; Mimic or Sketch may have replaced the locked move.
 	ld hl, wBattleMonMoves
 	ld b, NUM_MOVES
 .find_lock
@@ -2903,10 +2752,7 @@ CheckPlayerChoiceLock_Core:
 	and a
 	ret
 .blocked
-; a = locked move id, b = selected move id.
-; If the locked move can't be used anymore (no PP or disabled), the
-; holder must Struggle - like the enemy handler - instead of leaving
-; the player soft-locked in the move menu.
+; a = locked move, b = selected move. Struggle if the locked move is unusable.
 	ld c, a
 	ld a, [wDisabledMove]
 	cp c
@@ -2926,8 +2772,7 @@ CheckPlayerChoiceLock_Core:
 	inc de
 	dec b
 	jr nz, .find_locked
-	; No usable copy: distinguish exhausted duplicates from an overwritten
-	; move before releasing the lock. A later copy may have its own PP.
+	; Was the move replaced, or just out of PP? A later copy has its own PP.
 	pop bc
 	ld a, c
 	ld hl, wBattleMonMoves
@@ -2956,9 +2801,7 @@ CheckPlayerChoiceLock_Core:
 
 
 ResolvePlayerEncoreSlot_Core::
-; Keep a valid selected duplicate. If the moves were reordered/replaced,
-; recover Encore's move slot before PP is checked or charged. Use the same
-; first-match lookup as Encore application, without skipping exhausted copies.
+; Find the Encored slot again if the moves changed.
 	ld a, [wLastPlayerMove]
 	ld b, a
 	and a
@@ -3007,8 +2850,7 @@ HandleEnemyHeldMoveLocks_Core:
 	and a
 	jr nz, .use_locked
 .new_choice
-	; Choose a move that meets all restrictions before establishing a new
-	; lock. Selection still establishes the lock even if execution fails.
+	; Pick a legal move before locking. The lock holds even if the move fails.
 	call SelectLegalEnemyMove
 	ld a, [wCurEnemyMove]
 	push af
@@ -3027,17 +2869,14 @@ HandleEnemyHeldMoveLocks_Core:
 	ld a, c
 	cp NUM_MOVES
 	jr nz, ForceEnemyStruggle
-	; Mimic/Sketch can overwrite the locked move. Match the player's
-	; selection path: a missing move releases the stale lock, whereas
-	; a present move with no PP or Disable still forces Struggle.
+	; If the locked move was overwritten, release the lock.
 	xor a
 	ld [wEnemyChoiceLockedMove], a
 	jr .new_choice
 .check_locked
 	ld a, b
 	ld [wCurEnemyMove], a
-	; Taunt and Torment cannot release an existing Choice lock. If the
-	; locked move is forbidden, the holder has to use Struggle.
+	; Struggle if Taunt or Torment forbids the locked move.
 	call EnemyMoveMeetsRestrictions
 	ret c
 	jr ForceEnemyStruggle
@@ -3072,13 +2911,11 @@ ForceEnemyStruggle:
 	ret
 
 SelectedEnemyMoveWithPP:
-; Preserve a valid selected slot: Mimic can create duplicate move IDs,
-; and choosing the second copy must spend that copy's PP. Encore may
-; leave a stale slot number, in which case locate its selected move.
+; Keep a valid slot so the right copy loses PP.
 	ld a, [wCurEnemyMoveNum]
 	cp NUM_MOVES
 	jr nc, FindEnemyMoveWithPP
-	ld c, a ; distinguish a present unusable move from a missing Choice lock
+	ld c, a ; present but unusable, or no lock?
 	ld e, a
 	ld d, 0
 	ld hl, wEnemyMonMoves
@@ -3101,8 +2938,7 @@ SelectedEnemyMoveWithPP:
 	ret
 
 FindEnemyMoveWithPP:
-; b = move id. Carry if the enemy can use it. On failure c = NUM_MOVES
-; when absent, or its slot when present but exhausted/disabled.
+; b = move. Carry if usable; otherwise c = its slot, or NUM_MOVES if absent.
 	ld hl, wEnemyMonMoves
 	ld de, wEnemyMonPP
 	ld c, 0
@@ -3128,9 +2964,7 @@ FindEnemyMoveWithPP:
 	ld a, c
 	cp NUM_MOVES
 	jr c, .loop
-	; A full PP scan can fail even when the move is present in several
-	; exhausted slots. Check presence separately before releasing a stale
-	; Choice lock: only an absent move may leave c = NUM_MOVES on failure.
+	; Only an absent move returns NUM_MOVES.
 	ld hl, wEnemyMonMoves
 	ld c, 0
 .presence
@@ -3146,9 +2980,7 @@ FindEnemyMoveWithPP:
 	ret
 
 FindLegalEnemyMove:
-; Carry if a selectable move was found and loaded into wCurEnemyMove(Num).
-; Check PP, Disable, Taunt, Torment and Assault Vest together: replacing a
-; move for one restriction must never bypass a different restriction.
+; Carry if a usable move was loaded into wCurEnemyMove and wCurEnemyMoveNum.
 	ld hl, wEnemyMonMoves
 	ld de, wEnemyMonPP
 	ld c, 0
@@ -3183,8 +3015,7 @@ FindLegalEnemyMove:
 	ret
 
 EnemyMoveMeetsRestrictions:
-; b = candidate move. Carry if Taunt, Torment and the effective item
-; allow it. Preserve all registers needed by the moves/PP slot scan.
+; b = move. Carry if Taunt, Torment and the held item allow it.
 	ld a, [wEnemyGigaHammerLock]
 	and a
 	jr z, .not_giga_locked
@@ -3236,19 +3067,14 @@ EnemyMoveMeetsRestrictions:
 	ret
 
 ApplySameTypeAttackBonus::
-; Called only for a real type match, before the type chart. Adaptability
-; replaces the 1.5x multiplier here so it never boosts typeless Struggle.
-; Preserve de (defending types) for BattleCommand_Stab.
+; STAB with Adaptability. Preserves de.
 	call GetTrueUserAbility
 	cp ADAPTABILITY
 	jp z, DoubleDamage
 	jp DamageX1_5
 
 RunDamageModifiers:
-; Apply ability-based damage modifiers to wCurDamage.
-; Attacker = current turn holder. Physical/special moves only.
-	; A minimum-one reduction cannot turn a type immunity back into damage.
-	; This also keeps the AI's pure estimate at zero for an immune target.
+; Apply ability modifiers to wCurDamage. Leaves 0 damage at 0.
 	ld hl, wCurDamage
 	ld a, [hli]
 	or [hl]
@@ -3336,7 +3162,7 @@ RunDamageModifiers:
 	jp .defender
 
 .huge_power
-	; Attack modifier (Showdown ModifyAtk): Body Press reads Defense instead.
+	; Body Press uses Defense instead.
 	ld a, e
 	and a ; CATEGORIZE_PHYSICAL == 0
 	jp nz, .defender
@@ -3349,8 +3175,7 @@ RunDamageModifiers:
 	ld a, e
 	and a
 	jp nz, .defender
-	; Guts' x1.5 modifies Attack, which Body Press doesn't use; its burn
-	; exemption was already applied to Body Press's Defense read.
+	; Body Press doesn't use Attack, so Guts doesn't boost it.
 	call CurrentMoveIsBodyPress
 	jp z, .defender
 	ld a, BATTLE_VARS_STATUS
@@ -3547,8 +3372,8 @@ RunDamageModifiers:
 	jp .defender
 
 .sheer_force
-	; x1.3 only when the move has a removable secondary effect. MOVE_CHANCE
-	; alone is not enough: guaranteed self-drops and Thief also use that byte.
+	; Only moves with a removable secondary effect. Self-drops and Thief also use
+	; MOVE_CHANCE.
 	call CurrentMoveHasSheerForceEffect
 	jp nc, .defender
 	ld a, 130
@@ -3635,8 +3460,7 @@ RunDamageModifiers:
 	jp .defender
 
 .fur_coat_body_press
-	; Showdown runs the user's own ModifyDef for Body Press, so the
-	; attacker's Defense abilities boost it: Fur Coat x2 ...
+	; Body Press attacks with Defense, so Fur Coat applies.
 	call CurrentMoveIsBodyPress
 	jp nz, .defender
 	call DoubleDamage
@@ -3681,9 +3505,7 @@ RunDamageModifiers:
 	jp .defender
 
 CurrentMoveIsBodyPress:
-; z if the current move is Body Press, whose offense is the user's Defense:
-; Attack modifiers (Huge Power, Hustle, Guts) skip it and Defense
-; modifiers (Fur Coat, Marvel Scale) apply. Preserves bc, de, hl.
+; z if the current move is Body Press. Preserves bc, de and hl.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_BODY_PRESS
@@ -3811,8 +3633,8 @@ CheckUserThirdHP:
 
 ; ---- wCurDamage fraction helpers ----
 DamagePercent:
-; a = percent multiplier for wCurDamage. Preserve zero damage, otherwise
-; clamp to 1..$ffff like the other damage helpers. Preserves bc/de/hl.
+; a = percent. Scales wCurDamage within 1..$ffff, leaving 0 alone. Preserves
+; bc, de and hl.
 	push hl
 	push bc
 	push de
@@ -4012,14 +3834,11 @@ HalveDamage:
 	ret
 
 ContraryInvertsSelfDrop::
-; Self-inflicted drops (Superpower & co.) arrive through switchturn, so
-; the drop's target is the turn holder's opponent = the move's own user.
-; Canon: Contrary inverts those drops into raises. Carry if inverted
-; (the raise is fully resolved; the caller silences the down-message).
+; Contrary turns the user's own drops into raises. Carry if it did.
 	ld a, [wAttackMissed]
 	and a
 	jr z, .try
-	; move missed / was absorbed: no drop happens, nothing to invert
+	; the move missed or was absorbed
 	and a ; nc
 	ret
 .try
@@ -4036,10 +3855,7 @@ ContraryInvertsSelfDrop::
 AbilityProtectsStatDrop::
 	farcall ModernClearAmulet_Core
 	ret c
-; Carry if the opponent's (stat-drop target's) ability protects the stat
-; in wLoweredStat. Shows the ability banner when it does.
-	; Entry hazards have no attacking Mold Breaker, even if the active foe
-	; happens to have it. Neutralizing Gas still suppresses these abilities.
+; Carry if the target's ability protects wLoweredStat. Shows its banner.
 	ld a, [wEntryWebStatDrop]
 	and a
 	jr z, .move_ability
@@ -4094,9 +3910,7 @@ AbilityProtectsStatDrop::
 	ret
 
 .contrary
-	; Contrary: drops on the holder become raises (any source, incl.
-	; Intimidate). The bit-7 marker stops ContraryCheckRaise from
-	; re-inverting the synthetic raise.
+	; The marker bit stops ContraryCheckRaise from inverting it again.
 	call ShowEnemyAbilityBannerBrief
 	ld a, [wLoweredStat]
 	and $1f
@@ -4114,14 +3928,12 @@ AbilityProtectsStatDrop::
 	ret
 
 .mirror_armor
-	; bounce the drop back at its source (no ping-pong between two
-	; Mirror Armors: while the guard bit is set, take the drop instead)
+	; don't bounce between two Mirror Armors
 	ld a, [wDisguiseBusted]
 	bit 7, a
 	jr nz, .no
 	call ShowEnemyAbilityBannerBrief
-	; A web may outlive its setter. Block the drop but do not reflect it
-	; onto an unrelated active Pokemon (or a fainted setter).
+	; A web has no attacker to reflect the drop to.
 	ld a, [wEntryWebStatDrop]
 	and a
 	jr z, .reflect_drop
@@ -4173,10 +3985,7 @@ AbilityImmuneToHail::
 	farcall ModernGogglesUser_Core
 	pop hl
 	jr z, WeatherImmune
-; Carry if the current turn holder's ability grants hail immunity.
-; Unlike Sand Rush in sandstorm, Slush Rush only boosts Speed: it grants
-; no hail immunity (its holders here are Ice-types, but a transferred
-; Slush Rush must not shield a non-Ice holder).
+; Carry if the user's ability blocks hail damage. Slush Rush doesn't.
 	call GetTrueUserAbility
 	cp ICE_BODY
 	jr z, WeatherImmune
@@ -4194,13 +4003,9 @@ WeatherImmune:
 	scf
 	ret
 
-; ==== Reachability before TryHit-stage abilities ==========================
-; Gen V onward resolves a move against its target in this order: semi-
-; invulnerability, then TryHit handlers (Protect first, then Magic Bounce and
-; the absorbing/blocking abilities), then type immunity and accuracy. The
-; `stab` command (where Volt Absorb, Flash Fire, Levitate, Disguise, ... live)
-; runs before `checkhit` (Protect, Fly/Dig), so those hooks must first ask
-; whether the target is even reachable.
+; ==== Reachability ====
+; stab runs before checkhit, so ability hooks must check for Protect and
+; semi-invulnerability themselves.
 
 NoGuardOnField_Core::
 ; Carry if the user's or the target's effective ability is No Guard.
@@ -4217,11 +4022,8 @@ NoGuardOnField_Core::
 	ret
 
 SemiInvulnerableMiss_Core::
-; nz if the opponent's semi-invulnerable state (Fly, Bounce, Dig, Phantom
-; Force) keeps the current move from reaching it; z otherwise. No Guard on
-; either side reaches any semi-invulnerable target (Gen V onward). Lock-On
-; is resolved separately (checkhit consumes it). Side-effect free.
-; Farcalled by checkhit's .FlyDigMoves.
+; nz if the target is semi-invulnerable to the current move. Lock-On is
+; handled by checkhit.
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
 	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
@@ -4267,8 +4069,7 @@ CurrentMoveHitsUnderground_Core::
 	ret
 
 DrainedHPAmount_Core::
-; bc = HP a draining move restores from wCurDamage. Showdown heals
-; round(damage * drain): drain is 1/2, or 3/4 for Draining Kiss. At least 1.
+; bc = HP drained: half of wCurDamage, or 3/4 for Draining Kiss. At least 1.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	call GetMoveIndexFromID
@@ -4318,8 +4119,7 @@ DrainedHPAmount_Core::
 	ret
 
 PursuitInterceptsSwitch::
-; Carry while the opponent is leaving. An incoming Baton Pass recipient is
-; already in play, so use normal power and accuracy against it.
+; Carry while the opponent is switching out.
 	ld hl, wEnemyIsSwitching
 	ldh a, [hBattleTurn]
 	and a
@@ -4331,12 +4131,7 @@ PursuitInterceptsSwitch::
 	ret
 
 CurrentMoveSkipsAccuracy_Core::
-; Carry if checkhit should skip the accuracy roll: the move never misses in
-; Showdown (`accuracy: true`), Pursuit intercepting a switch,
-; a Poison-type user's Toxic (Gen VIII+), or a
-; Minimize-punishing move (Stomp, Body Slam, Heavy Slam, Heat Crash) against
-; a minimized target. Protect and semi-invulnerability were already
-; resolved. Clobbers bc and hl.
+; Carry if the move can't miss. Clobbers bc and hl.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_PURSUIT
@@ -4360,8 +4155,7 @@ CurrentMoveDoublesOnMinimize_Core::
 	jp CurrentMoveInList
 
 PoisonTypeUsingToxic:
-; Carry if the user is Poison-type and using Toxic: Showdown (Gen VIII+)
-; skips both the accuracy check and semi-invulnerability for it.
+; Carry if a Poison type is using Toxic.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_TOXIC
@@ -4398,8 +4192,7 @@ OpponentIsMinimized:
 	ret
 
 NeverMissMoves:
-; Targeted moves with `accuracy: true` in Showdown that still run checkhit
-; here (Swift, Aerial Ace, ... use EFFECT_ALWAYS_HIT instead).
+; Moves that never miss, but still run checkhit.
 	dw WHIRLWIND
 	dw ROAR
 	dw LOCK_ON
@@ -4420,8 +4213,7 @@ MinimizeBoostMoves:
 	dw -1
 
 FlyHittingMoves:
-; moves that hit a target using Fly or Bounce (Showdown's Fly/Bounce
-; onInvulnerability list; Whirlwind only reached it in Gen I-IV)
+; moves that hit a target using Fly or Bounce
 	dw GUST
 	dw THUNDER
 	dw TWISTER
@@ -4430,18 +4222,14 @@ FlyHittingMoves:
 	dw -1
 
 DigHittingMoves:
-; moves that hit a target using Dig (Showdown: Earthquake and Magnitude;
-; Fissure only reached it in Gen I-IV)
+; moves that hit a target using Dig
 	dw EARTHQUAKE
 	dw MAGNITUDE
 	dw -1
 
 TargetEvadesTryHitAbilities:
-; Carry if the opponent's Protect or semi-invulnerability stops the current
-; move before its TryHit-stage ability reactions (absorbs, Levitate,
-; Soundproof-style blocks, Disguise, Air Balloon). checkhit reports the
-; miss itself. Mirrors checkhit's Protect bypasses and Lock-On rule
-; without consuming Lock-On. Side-effect free; preserves bc and de.
+; Carry if Protect or semi-invulnerability stops the move before ability
+; reactions. Preserves bc and de.
 	push bc
 	push de
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
@@ -4471,8 +4259,7 @@ TargetEvadesTryHitAbilities:
 	cp LOW(PHANTOMFORCE)
 	jr nz, .evades
 .reachability
-	; Lock-On reaches a semi-invulnerable target, except that Earthquake &
-	; co. still can't reach one in the sky (checkhit's Gen II rule).
+	; Lock-On doesn't let Earthquake and co. reach the sky.
 	farcall DB_AimedAtOpponent
 	jr nz, .no_lock_on
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
@@ -4495,8 +4282,7 @@ TargetEvadesTryHitAbilities:
 	ret
 
 GrassBlocksCurrentPowder:
-; Grass typing and Safety Goggles block powders after Sap Sipper has
-; a chance to absorb Grass moves, unless Mold Breaker bypasses it.
+; Grass types and Safety Goggles block powder, after Sap Sipper.
 	push bc
 	push hl
 	call SwitchTurn
@@ -4530,24 +4316,18 @@ GrassBlocksCurrentPowder:
 	ret
 
 AbilityPreHitTargetBlock::
-; Carry if an opponent-targeted move is blocked before accuracy handling.
-; This must run at the very start of checkhit so Lock-On, X Accuracy,
-; always-hit effects and weather accuracy shortcuts cannot bypass it.
+; Carry if the move is blocked outright. Must run first in checkhit.
 	call GrassBlocksCurrentPowder
 	ret c
-	; The delayed strike is an end-of-turn event, not this turn's selected
-	; action. It cannot inherit priority or Prankster from an unrelated move.
+	; Future Sight's hit has no priority.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_FUTURE_SIGHT
 	ret z ; cp equality also clears carry
-	; Give Sap Sipper and Wind Rider the same chance to absorb a status
-	; move as the earlier stab hook gives them for moves like Stun Spore.
+	; Let Sap Sipper and Wind Rider absorb status moves.
 	call AbilityAccuracyMods.status_class_block
 	ret c
-	; Since Gen VII, Dark-type opponents are immune to status moves whose
-	; priority was raised by Prankster. This hook only receives moves that
-	; target another Pokemon. An ally is not an opposing Dark type.
+	; Dark types are immune to foes' Prankster status moves.
 	ld a, [wDBMirror]
 	and a
 	ret nz ; nc
@@ -4564,11 +4344,10 @@ AbilityPreHitTargetBlock::
 .not_prankster
 	; Armor Tail / Queenly Majesty fail increased-priority moves outright.
 	; "Priority" is EFFECTIVE priority, counting Prankster/Gale Wings/Triage.
-	jp AbilityPriorityTargetBlock
+	; fallthrough
 
 AbilityPriorityTargetBlock::
-; Priority shields also block global Perish Song. Keep this check separate
-; from Prankster's Dark immunity and ordinary foe-targeted status classes.
+; Priority shields also block Perish Song.
 	call FindPriorityShield
 	ret nc
 	call AbilityAccuracyMods.armor_tail_blocks
@@ -4585,8 +4364,8 @@ AbilityPriorityTargetBlock::
 	ret
 
 FindPriorityShield:
-; Carry if Armor Tail or Queenly Majesty protects the target. b is the
-; partner's position or DB_NO_POSITION for the target's own shield.
+; Carry if Armor Tail or Queenly Majesty protects the target. b = the
+; partner's position, or DB_NO_POSITION for its own shield.
 	ld a, [wDBMirror]
 	and a
 	ret nz ; allies' moves are allowed
@@ -4617,12 +4396,8 @@ FindPriorityShield:
 	ret
 
 AbilityPreExecutionTargetBlock::
-; Stop priority-immune damaging actions before charge/self-faint commands,
-; and cover selected-foe status moves without checkhit. Side/user-targeting
-; status moves remain excluded; stored Bide and delayed Future Sight are
-; independent of ordinary immediate damage targeting.
-; Preserves bc, de and hl so BattleCommand_DoTurn can keep its PP/status
-; pointers live across this farcall.
+; Stop blocked priority moves before charging or self-fainting. Preserves bc,
+; de and hl.
 	push hl
 	push de
 	push bc
@@ -4689,18 +4464,12 @@ AbilityPreExecutionTargetBlock::
 	db -1
 
 AbilityAccuracyMods::
-; b = hit chance (0-255, -1 = never miss). Modify per abilities.
-	; Apply accuracy boosts after reductions. Otherwise capping a 100%
-	; move at $ff discards Wide Lens and Compound Eyes before evasion.
+; b = hit chance (-1 = never miss). Apply boosts last so they aren't capped
+; early.
 	call .abilities
 	jp ApplyWideLensAccuracy_Core
 .abilities
-	; Priority immunities and status Soundproof/Wind Rider are handled by
-	; AbilityPreHitTargetBlock before checkhit's unconditional-hit exits.
-	; True always-hit effects, Lock-On, X Accuracy, and weather guarantees
-	; have already returned in the caller. Here $ff can be an ordinary 100%
-	; move, which evasion and accuracy abilities must still modify.
-	; No Guard on either side: always hits
+	; No Guard on either side: always hit.
 	call GetTrueUserAbility
 	cp NO_GUARD
 	jp z, .always_hit
@@ -4725,20 +4494,15 @@ AbilityAccuracyMods::
 	ret
 
 .status_class_block
-	; Damaging sound/wind/Grass moves are nullified after damage
-	; calculation, but status moves never reach that hook. Block them
-	; during accuracy setup.
-	; If an earlier command already failed the move, don't block (and
-	; banner/boost) a second time: DoParalyze runs stab before checkhit,
-	; so Sap Sipper absorbs Stun Spore from the Stab nullification hook.
+	; Block status moves here. Skip it if the move already failed, so nothing
+	; blocks twice.
 	ld a, [wAttackMissed]
 	and a
 	jr nz, .class_not_blocked
 	call GetMoveCategory
 	cp CATEGORIZE_STATUS
 	jr nz, .class_not_blocked
-	; Protect and semi-invulnerability come first: let checkhit report
-	; the miss instead of absorbing (Sap Sipper) or showing a banner.
+	; Let checkhit report a miss before anything absorbs the move.
 	call TargetEvadesTryHitAbilities
 	jr c, .class_not_blocked
 	call GetOpponentIgnorableAbility
@@ -4767,8 +4531,7 @@ AbilityAccuracyMods::
 	scf
 	ret
 .sap_sipper_status
-	; Sap Sipper absorbs any Grass move targeting the holder; the status
-	; ones (Sleep Powder, Spore, Cotton Spore, Leech Seed...) land here
+	; Sap Sipper absorbs Grass status moves.
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar
 	cp GRASS
@@ -4864,13 +4627,11 @@ ReduceAccuracyQuarter_Defender:
 ReduceAccuracyQuarter:
 ; Exact 80% accuracy multiplier.
 	ld a, 80
-	jr AccuracyPercent
+	; fallthrough
 
 AccuracyPercent:
-; a = percent, b = hit chance. Returns floor(b * a / 100) in b. A result of
-; 100% or more caps at $ff, which checkhit treats as a sure hit - as in
-; Showdown, where any accuracy of 100 or above never misses (e.g. Compound
-; Eyes on a 100% or 90% move). Preserves c, de, hl.
+; a = percent, b = hit chance. Returns the product in b, capped at $ff (sure
+; hit). Preserves c, de and hl.
 	push hl
 	push de
 	push bc
@@ -4915,11 +4676,7 @@ ApplyWideLensAccuracy_Core::
 	jp AccuracyPercent
 
 WonderSkinBaseAccuracy_Core::
-; Showdown's Wonder Skin (ModifyAccuracy, priority 10) replaces a status
-; move's numeric accuracy with 50 before accuracy/evasion stages and the
-; other accuracy modifiers (Compound Eyes, ...) apply. checkhit calls this
-; just before .StatModifiers scales the move struct's accuracy byte; the
-; always-hit paths have already returned by then.
+; Wonder Skin sets a status move's accuracy to 50% before other modifiers.
 	call GetOpponentIgnorableAbility
 	cp WONDER_SKIN
 	ret nz
@@ -4936,9 +4693,8 @@ WonderSkinBaseAccuracy_Core::
 	ret
 
 DefenderUnawareAccuracy_Core::
-; b = the user's accuracy stage. The target's Unaware ignores the user's
-; accuracy stages, raised or lowered, unless the user's Mold Breaker
-; ignores Unaware: return b = neutral then. Preserves c, de and hl.
+; b = the user's accuracy stage. Unaware makes it neutral. Preserves c, de and
+; hl.
 	call GetOpponentIgnorableAbility
 	cp UNAWARE
 	ret nz
@@ -4946,11 +4702,7 @@ DefenderUnawareAccuracy_Core::
 	ret
 
 AbilityIgnoresOpponentEvasion::
-; Carry if the user's ability ignores the opponent's evasion stage.
-; Keen Eye, Mind's Eye (Gen VI+ ignoreEvasion) and Unaware ignore the
-; stage in both directions, so a lowered evasion is ignored as well.
-; cp leaves carry set whenever a < the compared constant, so every
-; "no" path must clear carry explicitly before returning.
+; Carry if the user's ability ignores evasion.
 	call GetTrueUserAbility
 	cp KEEN_EYE
 	jr z, .ignore
@@ -5000,8 +4752,7 @@ CompareSpeedsWithAbilities::
 	ret
 
 GetBattleEffectiveSpeeds::
-; Return player effective speed in hl, enemy in de. Shared by turn order
-; and Gyro Ball; Trick Room changes ordering, not either actual speed.
+; Returns effective speeds: hl = player, de = enemy.
 	call GetPlayerAbilityEffective
 	ld c, a
 	ld a, [wBattleMonStatus]
@@ -5081,9 +4832,7 @@ GetBattleEffectiveSpeeds::
 	ret
 
 .UnburdenBoost:
-; d = side (0 player, 1 enemy). Doubles the effective speed in hl if the
-; side's mon has Unburden, currently holds nothing, and has used or lost
-; an item since entering.
+; d = side (0 player, 1 enemy). Doubles the speed in hl if Unburden is active.
 	ld a, d
 	and a
 	jr nz, .unburden_enemy
@@ -5126,8 +4875,7 @@ GetBattleEffectiveSpeeds::
 	ret
 
 .quick_feet
-	; Quick Feet uses 1.5 times staged Speed when statused. Recalculate
-	; an exact staged Speed when paralysis has already halved the stored one.
+	; Quick Feet: 1.5x Speed when statused, undoing the paralysis halving.
 	ld a, b
 	and a
 	ret z
@@ -5161,9 +4909,7 @@ CheckAirBalloonImmunity:
 	call GetBattleVar
 	cp GROUND
 	jr nz, .no
-	; A Flying type is already immune: the type chart's "doesn't affect"
-	; is the whole message. Levitate reports the immunity itself (Showdown
-	; isGrounded: Flying, then Levitate, then Air Balloon).
+	; Flying types already get the type chart's message.
 	ld a, [wTypeModifier]
 	and $7f
 	jr z, .no
@@ -5196,9 +4942,8 @@ CheckAirBalloonImmunity:
 	ret
 
 RunPostDamageDefenderHeldItems:
-	; a hit taken by a Substitute doesn't touch the holder:
-	; no balloon pop, policy proc or helmet chip through a sub. Infiltrator
-	; routes damage to the holder, so those reactions apply normally.
+	; A Substitute takes the hit, so no item reactions. Infiltrator hits the
+	; holder.
 	ld a, [wHitSubstitute]
 	and a
 	ret nz
@@ -5214,10 +4959,8 @@ RunPostDamageDefenderHeldItems:
 	jp RockyHelmetDamage
 
 LifeOrbRecoil::
-	; Once after the full move and defender's after-move ability, so
-	; Pickpocket can take the Orb before its recoil event.
-	; Double battles: a spread move runs this once per target; the recoil
-	; waits until all targets are done (DB_DoMove -> LifeOrbRecoil_Apply).
+	; After the defender's after-move abilities, so Pickpocket can take the Orb
+	; first. Spread moves apply the recoil once, after all targets.
 	ld a, [wDBSpread]
 	and a
 	jr z, LifeOrbRecoil_Apply
@@ -5226,8 +4969,7 @@ LifeOrbRecoil::
 	ret
 
 RunSpreadMoveEnd::
-; Double battles: b = DB_MOVEEND_* a spread move's user is due, now that
-; every target was hit (the singles order of RunAfterMoveAbilities_Core).
+; Doubles: b = DB_MOVEEND_* effects due after a spread move's last target.
 	push bc
 	bit DB_MOVEEND_SPRAY_F, b
 	jr z, .no_spray
@@ -5260,8 +5002,7 @@ LifeOrbRecoil_Apply::
 	ret z
 	cp SHEER_FORCE
 	jr nz, .do_recoil
-	; A Sheer Force-boosted move also suppresses Life Orb recoil. Use the
-	; exact same eligibility test as the damage and effect-suppression paths.
+	; Sheer Force also stops Life Orb recoil.
 	call CurrentMoveHasSheerForceEffect
 	ret c
 .do_recoil
@@ -5275,7 +5016,7 @@ LifeOrbRecoil_Apply::
 
 AirBalloonPop:
 	call OppHasFainted
-	ret z ; the balloon goes down with its holder, no pop message
+	ret z ; the balloon goes down with its holder
 	callfar GetOpponentItem
 	ld a, b
 	cp HELD_AIR_BALLOON
@@ -5288,7 +5029,7 @@ AirBalloonPop:
 
 WeaknessPolicyBoost:
 	call OppHasFainted
-	ret z ; no boost if the holder didn't survive the hit (canon)
+	ret z ; no boost if the holder fainted
 	ld a, [wTypeModifier]
 	and $7f
 	cp EFFECTIVE + 1
@@ -5297,8 +5038,7 @@ WeaknessPolicyBoost:
 	ld a, b
 	cp HELD_WEAKNESS_POLICY
 	ret nz
-	; A capped item boost is independent of the hit that activated it.
-	; Keep its failure from stopping the remaining hits or secondaries.
+	; A maxed-out stat mustn't stop the remaining hits or secondary effects.
 	ld a, [wAttackMissed]
 	push af
 	ld a, [hl]
@@ -5345,12 +5085,8 @@ RockyHelmetDamage:
 	jp StdBattleTextbox
 
 GetUserMaxHPFraction:
-; d = divisor. Returns bc = max(1, max HP / d).
-; Also refreshes wBuffer1-2 (= wCurHPAnimMaxHP) with the USER's max HP, the
-; way GetMaxHP does, so a following SubtractHPFromUser animates the bar
-; against the right maximum. Without this the bar scales the user's HP
-; against whatever max was last left in the buffer (the just-KO'd defender's
-; on the Aftermath/Rocky Helmet/Life Orb paths), garbling the HP bar.
+; d = divisor. bc = max(1, max HP / d). Also sets wBuffer1-2 to the user's max
+; HP for the HP bar animation.
 	ld hl, wBattleMonMaxHP
 	ldh a, [hBattleTurn]
 	and a
@@ -5380,9 +5116,8 @@ GetUserMaxHPFraction:
 	ret
 
 PsywaveDamage_Core::
-; b = user's level -> b = Psywave damage: floor(level * (50..150) / 100),
-; at least 1 (Showdown: random(50, 151)).
-	; Estimate the 100% roll without advancing battle RNG.
+; b = level. Returns Psywave damage in b: level * 50-150%, at least 1. The AI
+; assumes 100% and leaves the RNG alone.
 	ld a, [wAIDamagePrediction]
 	and a
 	ret nz
@@ -5427,8 +5162,7 @@ ENDC
 	ret
 
 JumpKickCrashDamage_Core::
-; wCurDamage = Jump Kick / High Jump Kick crash damage: half the user's max
-; HP, at least 1 (Showdown: damage(source.baseMaxhp / 2)).
+; Crash damage: half the user's max HP, at least 1.
 	ld d, 2
 	call GetUserMaxHPFraction
 	ld a, b
@@ -5438,14 +5172,8 @@ JumpKickCrashDamage_Core::
 	ret
 
 RunContactAbilitiesHook::
-; Runs after damage is applied. Turn = attacker.
-; effectchance has already rolled this hit's secondary effect, and the
-; command that applies it (paralyzetarget, flinchtarget, a stat drop, ...)
-; runs after checkfaint. The reactions below reset wEffectFailed so their own
-; capped stat changes cannot leak, which also erased a failed roll: any hit
-; that triggered Stamina, Weak Armor, Justified, Rattled, Toxic Debris,
-; Tangling Hair, a Weakness Policy or an Illusion reveal then applied its
-; secondary effect every time. Keep the roll's result across the whole hook.
+; After damage, on the attacker's turn. wEffectFailed is saved because the
+; reactions below reset it before the move's secondary effect is applied.
 	ld a, [wEffectFailed]
 	push af
 	call RunContactAbilitiesHookBody
@@ -5454,8 +5182,7 @@ RunContactAbilitiesHook::
 	ret
 
 RunContactAbilitiesHookBody:
-	; deferred Disguise reveal: now that the move animation has played,
-	; bust the disguise, swap the sprite and print the texts
+	; the animation is over, so show the busted Disguise
 	ld hl, wDisguiseBusted + 1
 	bit 7, [hl]
 	call nz, DisguisePresentation
@@ -5487,12 +5214,9 @@ RunContactAbilitiesHookBody:
 	call GetTrueUserAbility
 	cp STENCH
 	call z, StenchAbility
-	; defender on-hit abilities (any damaging move, contact or not)
-	; Thermal Exchange's Fire-hit boost is ignorable too, not just its burn
-	; immunity. Other reactions below have no IGNORABLE flag and still run.
+	; On-hit abilities, contact or not. Only Thermal Exchange is ignorable.
 	call GetOpponentIgnorableAbility
-	; Cursed Body and Toxic Debris still have a useful effect when the hit
-	; knocks their holder out. Stat-changing reactions do not.
+	; These still work when the hit knocks out the holder.
 	cp CURSED_BODY
 	jp z, .cursed_body
 	cp TOXIC_DEBRIS
@@ -5516,10 +5240,8 @@ RunContactAbilitiesHookBody:
 .contact
 	call CheckContactMove
 	jr nc, .check_aftermath
-	; hold the Magic Bounce anti-rebounce guard set across the contact
-	; status procs (Poison Touch, Static, Flame Body, Poison Point, Effect
-	; Spore, Cute Charm) - see RunGuardedStatusProc. Both branches below
-	; converge on the matching clear.
+	; keep Magic Bounce from reflecting contact statuses (see
+	; RunGuardedStatusProc)
 	ld hl, wDisguiseBusted + 1
 	set 6, [hl]
 	; attacker on-contact abilities
@@ -5530,9 +5252,7 @@ RunContactAbilitiesHookBody:
 	call z, PoisonTouchAbility
 	; defender on-contact abilities (perspective switches to the defender)
 .defender_contact
-	; Explicit SwitchTurn pair: StackCallOpponentTurn would leave the turn
-	; flipped until the enclosing ret, running .check_aftermath/.aftermath/
-	; .life_orb from the defender's perspective on every contact path.
+	; Not StackCallOpponentTurn: the turn must flip back right after this.
 	call SwitchTurn
 	call _RunDefenderContactAbilities
 	call SwitchTurn
@@ -5563,8 +5283,8 @@ RunContactAbilitiesHookBody:
 	ld b, ATTACK
 	jr .on_hit_stat_up
 .rattled
-	; Dark-, Ghost-, and Bug-type hits raise Speed. Intimidate's separate
-	; Rattled trigger remains in IntimidateAbility above.
+	; Dark, Ghost and Bug moves raise Speed. Intimidate's trigger is in
+	; IntimidateAbility.
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar
 	cp DARK
@@ -5627,9 +5347,7 @@ RunContactAbilitiesHookBody:
 	jp .contact
 
 .toxic_debris
-	; a physical hit makes the holder scatter Toxic Spikes on the attacker's
-	; side (max 2 layers). Turn = attacker, so the attacker's own screens are
-	; wPlayerScreens when hBattleTurn == 0, else wEnemyScreens.
+	; Toxic Debris: scatter Toxic Spikes on the attacker's side (max 2 layers).
 	call GetMoveCategory
 	and a ; CATEGORIZE_PHYSICAL
 	jp nz, .contact
@@ -5637,9 +5355,8 @@ RunContactAbilitiesHookBody:
 	bit SCREENS_TOXIC_SPIKES_2, [hl]
 	jp nz, .contact ; already two layers down
 	call ShowEnemyAbilityBannerBrief
-	; play the Toxic Spikes move animation. AbilityStatusAnim flips to the
-	; holder's (defender's) perspective before PlayBattleAnim, so the spikes
-	; render on the attacker's field - exactly the side we just spiked.
+	; The animation plays from the holder's side, so the spikes land on the
+	; attacker's.
 	ld de, TOXIC_SPIKES
 	call AbilityStatusAnim
 	call .toxic_debris_screens ; the banner + anim clobbered hl
@@ -5669,7 +5386,7 @@ RunContactAbilitiesHookBody:
 	call GetOpponentAbility
 	cp AFTERMATH
 	jr nz, .life_orb
-	; a Damp attacker suffers no Aftermath damage (canon)
+	; a Damp attacker suffers no Aftermath damage
 	call GetTrueUserAbility
 	cp DAMP
 	jr z, .life_orb
@@ -5698,8 +5415,7 @@ RunAfterMoveAbilities_Core::
 	ld a, b
 	and a
 	jr z, .berserk
-	; A stand-in for an absent Future Sight caster did not attack.
-	; Keep the defender's reaction, but skip attacker rewards and recoil.
+	; The Future Sight caster has left: no attacker rewards or recoil.
 	ld a, [wDBSourcePass]
 	cp DB_FUTURE_NO_USER
 	jr z, .berserk
@@ -5709,8 +5425,8 @@ RunAfterMoveAbilities_Core::
 .berserk
 	call ApplyBerserkMoveEnd
 	farcall ClearMoveDamageToHolder_Core
-	; Single-hit Berserk resolves before an HP Berry can erase its crossing.
-	; Multi-hit moves eat between hits and use their final HP instead.
+	; Single hits trigger Berserk before the HP Berry. Multi-hit moves check at
+	; the end.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBerserkBerryPending)
@@ -5730,8 +5446,7 @@ RunAfterMoveAbilities_Core::
 	ret
 
 RunPickpocketMoveEnd:
-; Turn = attacker. Pickpocket is an AfterMoveSecondary event, after all
-; hits, recoil and item-removal commands; boosted Sheer Force suppresses it.
+; Pickpocket acts after the whole move, unless Sheer Force boosted it.
 	farcall ReadMoveDamageToHolder_Core
 	ld a, b
 	or c
@@ -5746,8 +5461,7 @@ RunPickpocketMoveEnd:
 	call GetBattleVar
 	cp EFFECT_CIRCLE_THROW
 	jr nz, .contact
-	; A phazed target skips Pickpocket; a target with no replacement stays
-	; and can steal. U-turn's user is still present for this event.
+	; No steal if the target was forced out.
 	call UserHasFainted
 	jr z, .contact
 	ldh a, [hBattleTurn]
@@ -5773,8 +5487,7 @@ RunPickpocketMoveEnd:
 	jp SwitchTurn
 
 CheckBerserkBerryDelay_Core::
-; Carry when a single-hit move must delay its target's HP Berry until the
-; after-move Berserk event. Sheer Force and multi-hit moves don't delay it.
+; Carry if the target's HP Berry must wait for Berserk.
 	call GetOpponentAbility
 	cp BERSERK
 	jr nz, .no
@@ -5817,9 +5530,8 @@ CheckBerserkBerryDelay_Core::
 	ret
 
 ApplyBerserkMoveEnd:
-; Berserk is an after-move ability. A multi-hit move can cross half HP,
-; consume a Berry, and then KO the holder; only its final surviving state
-; matters. The total excludes damage absorbed by a Substitute.
+; For multi-hit moves, only the final HP matters. Excludes damage to a
+; Substitute.
 	call GetOpponentAbility
 	cp BERSERK
 	ret nz
@@ -5923,8 +5635,7 @@ AngerPointEffect:
 	jp SwitchTurn
 
 CursedBodyEffect:
-; Turn = attacker. Disables the attacker's current move for 4 turns.
-	; not if the attacker already has a disabled move
+; Cursed Body: disable the attacker's move for 4 turns, unless one already is.
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .player_attacker
@@ -5961,9 +5672,7 @@ CursedBodyEffect:
 	pop hl
 	cp b
 	ret z
-	; Disable the move in the slot that was used, not the executed move: after
-	; Mirror Move / Metronome / Sleep Talk the executed move isn't in the
-	; moveset, and the AI scans the moveset for the disabled move id.
+	; Disable the slot that was used, not a move called by Metronome and co.
 	push hl
 	ldh a, [hBattleTurn]
 	and a
@@ -5997,8 +5706,8 @@ CursedBodyEffect:
 	jp SwitchTurn
 
 _RunDefenderContactAbilities:
-	; Turn = defender. Its contact ability can still activate if the holder
-	; fainted, but there is nothing to affect if the attacker also fainted.
+	; Defender's turn. Works even if the holder fainted, but not if the attacker
+	; did.
 	call OppHasFainted
 	ret z
 	call GetTrueUserAbility
@@ -6036,10 +5745,8 @@ CheckContactMove::
 	ret
 
 CheckContactMoveID::
-; carry if the move whose 8-bit ID is in c makes contact.
-; This is the base flag before held items. For Shell Side Arm, the turn holder's
-; move struct must contain its resolved category (live or AI-predicted).
-; Preserves hl, de, bc.
+; c = 8-bit move ID. Carry if it makes contact, before held items. Shell Side
+; Arm uses its resolved category. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -6095,10 +5802,7 @@ CheckContactMoveID::
 	ret
 
 PoisonTouchAbility:
-; attacker ability: 30% to poison the defender
-	; Poison Touch is not a move secondary, but both Covert Cloak and
-	; Shield Dust specifically block it. Use the effective held-item getter
-	; so a Cloak disabled by Klutz does not protect its holder.
+; Poison Touch: 30% to poison. Covert Cloak and Shield Dust block it.
 	farcall ModernCloakOpp_Core
 	ret z
 	call GetOpponentAbility
@@ -6122,7 +5826,7 @@ TryParalyzeOpponent:
 	and a
 	ret nz
 	call SafeCheckSafeguard_Core
-	ret nz ; Safeguard blocks ability-inflicted status too (audit 2026-08-28 #10)
+	ret nz
 	call OpponentIsElectricType
 	ret z ; Electric-types cannot be paralyzed
 	call AbilityPreventsParalysis
@@ -6132,9 +5836,7 @@ TryParalyzeOpponent:
 	call GetBattleVarAddr
 	set PAR, [hl]
 	call UpdateOpponentInParty
-	; CallBattleCore lives in the Effect Commands bank - a plain call from
-	; this bank jumps into garbage and crashes. farcall does the same job
-	; with the target's own bank.
+	; CallBattleCore only works from the Effect Commands bank.
 	farcall ApplyPrzEffectOnSpeed
 	ld de, ANIM_PAR
 	call AbilityStatusAnim
@@ -6155,7 +5857,7 @@ TryBurnOpponent:
 	and a
 	ret nz
 	call SafeCheckSafeguard_Core
-	ret nz ; Safeguard blocks ability-inflicted status too (audit 2026-08-28 #10)
+	ret nz
 	call OpponentIsFireType
 	ret z ; Fire-types can't be burned (move burns already ensure this
 	      ; via CheckTargetType; this covers the ability paths)
@@ -6185,7 +5887,7 @@ TryPoisonOpponentContact:
 	and a
 	ret nz
 	call SafeCheckSafeguard_Core
-	ret nz ; Safeguard blocks ability-inflicted status too (audit 2026-08-28 #10)
+	ret nz
 	call OpponentIsPoisonImmuneType
 	ret z
 	call AbilityPreventsPoison
@@ -6204,14 +5906,13 @@ TryPoisonOpponentContact:
 	jp FinishSynchronizableStatus
 
 TryToxicOpponent:
-; Badly poison the turn holder's opponent. Used by Synchronize and Magic
-; Bounce so Toxic does not get degraded into regular poison.
+; Badly poison the opponent, for Synchronize and Magic Bounce.
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
 	and a
 	ret nz
 	call SafeCheckSafeguard_Core
-	ret nz ; Safeguard blocks ability-inflicted status too (audit 2026-08-28 #10)
+	ret nz
 	call OpponentIsPoisonImmuneType
 	ret z
 	call AbilityPreventsPoison
@@ -6259,8 +5960,7 @@ EffectSporeAbility:
 	call GetBattleVar
 	and a
 	ret nz
-	; Cumulative thresholds give poison (9%), paralysis (10%), or sleep
-	; (11%) from one byte. Reducing the byte modulo 100 biases all three.
+	; One roll: poison (9%), paralysis (10%) or sleep (11%).
 	call BattleRandom
 	cp 9 percent + 1
 	jp c, TryPoisonOpponentContact
@@ -6277,7 +5977,7 @@ TrySleepOpponent:
 	and a
 	ret nz
 	call SafeCheckSafeguard_Core
-	ret nz ; Safeguard blocks ability-inflicted status too (audit 2026-08-28 #10)
+	ret nz
 	call AbilityPreventsSleep
 	ret c
 	call ShowAbilityBannerBrief
@@ -6301,13 +6001,8 @@ TrySleepOpponent:
 	jp FinishAbilityMajorStatus
 
 FinishSynchronizableStatus:
-; hl = the Try* helper that just burned, paralyzed or poisoned the turn
-; holder's opponent. Finish as usual, then let the target's Synchronize pass
-; the same status back (Showdown onAfterSetStatus: any burn, paralysis or
-; poison another Pokemon inflicts, so Static, Flame Body, Poison Point,
-; Effect Spore and Poison Touch count too). Nothing is passed back to a
-; fainted inflicter, and an already-statused one is skipped by the helper,
-; so two Synchronize holders can't loop.
+; hl = the Try* helper that inflicted the status. Lets the target's
+; Synchronize pass it back; statused inflicters are skipped, so it can't loop.
 	push hl
 	call FinishAbilityMajorStatus
 	pop hl
@@ -6317,8 +6012,7 @@ FinishSynchronizableStatus:
 	call UserHasFainted
 	ret z
 	call SwitchTurn
-	; Inside the contact block the Magic Bounce guard is already held; leave
-	; it set for the procs that follow (see RunGuardedStatusProc).
+	; Leave the guard set for the procs that follow.
 	ld a, [wDisguiseBusted + 1]
 	bit 6, a
 	jr nz, .guarded
@@ -6329,9 +6023,7 @@ FinishSynchronizableStatus:
 	jp SwitchTurn
 
 FinishAbilityMajorStatus:
-; Contact abilities, Synchronize and Magic Bounce all use the Try* helpers.
-; Status-curing held items must therefore activate here just as they do for
-; statuses inflicted by ordinary move commands.
+; Berries and other status-curing items react here too.
 	farcall UseHeldStatusHealingItem
 	jp EndAbility
 
@@ -6342,7 +6034,7 @@ TryConfuseOpponent:
 	bit SUBSTATUS_CONFUSED, a
 	ret nz
 	call SafeCheckSafeguard_Core
-	ret nz ; Safeguard blocks confusion (audit 2026-08-28 #10)
+	ret nz
 	call AbilityPreventsConfusion
 	ret c
 	farcall ModernConfuseCharmOpp_Core
@@ -6461,11 +6153,8 @@ ContactChance:
 	ret
 
 AbilityStatusAnim::
-; de = status anim id (ANIM_PAR/BRN/PSN/SLP). Plays it on the turn
-; holder's opponent (the mon that just got the status). Same mechanism as
-; Effect Commands' PlayOpponentBattleAnim, which is in another bank.
-; Safe here: every caller uses ShowAbilityBannerBrief, so the banner is
-; already dismissed before the animation redraws the scene.
+; de = status animation. Plays it on the opponent. The banner must be gone by
+; now.
 	ld a, e
 	ld [wFXAnimID], a
 	ld a, d
@@ -6532,15 +6221,13 @@ OpponentIsPoisonImmuneType:
 INCLUDE "data/moves/contact_moves.asm"
 
 AbilityConvertMoveType::
-; "-ate" abilities: the user's Normal-type moves become their
-; element (Galvanize/Pixilate/Refrigerate/Aerilate). Runs right after the
-; move struct is loaded for this use. Struggle is exempt.
+; Galvanize, Pixilate, Refrigerate and Aerilate: change the user's Normal
+; moves. Struggle is exempt.
 	call GetTrueUserAbility
 	and a
 	ret z
 	ld b, a
-	; Weather Ball and Hidden Power determine their own type and are never
-	; converted, including Weather Ball's Normal form without weather.
+	; Weather Ball and Hidden Power are never converted.
 	push bc
 	ld hl, AteTypeExcludedMoves
 	call CurrentMoveInList
@@ -6590,9 +6277,7 @@ AteTypeExcludedMoves:
 	dw -1
 
 CheckAteAbilityBoost:
-; carry if the attacker has an "-ate" ability and this move was converted
-; (its original type is Normal and its live type matches that ability).
-; The live-type check matters for Weather Ball under active weather.
+; Carry if the user's ability converted this move.
 	push bc
 	call GetTrueUserAbility
 	ld c, ELECTRIC
@@ -6615,14 +6300,11 @@ CheckAteAbilityBoost:
 .check_original
 	push hl
 	push de
-	; Hidden Power is stored as Normal but its live type is the user's own
-	; chosen type - it is never "-ate"-converted, so it never gets the boost.
+	; Hidden Power is stored as Normal but never converted.
 	ld hl, AteTypeExcludedMoves
 	call CurrentMoveInList
 	jr c, .no_boost_after_push
-	; Original type straight from the move data via GetMoveAttribute (the
-	; Moves table is indirect with 7-byte entries; the old flat *9 read
-	; fetched garbage).
+	; The move's original type.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld l, a
@@ -6648,8 +6330,7 @@ CheckAteAbilityBoost:
 	ret
 
 AbilityCapCore::
-; ABILITY CAP key item: cycle the chosen mon's ability through its
-; available slots (1 -> 2 -> 3 -> 1), skipping empty ones.
+; ABILITY CAP: cycle through the mon's abilities, skipping empty slots.
 	ld b, PARTYMENUACTION_HEALING_ITEM
 	callfar UseItem_SelectMon
 	ret c ; cancelled
@@ -6748,9 +6429,7 @@ RunFaintAbilities::
 	; Generic faint cleanup runs for direct and indirect KOs alike.
 	farcall RecordFaintHistoryBoth_Core
 	call RefreshWeatherSuppression
-	; Suppressed entry abilities resume as soon as the gas holder faints,
-	; including when no replacement exists. The faint hooks do not guarantee
-	; hBattleTurn identifies the fainted side, so establish that perspective.
+	; The faint hooks may not have the right turn set.
 	ld a, [wNeutralizingGasActive]
 	and a
 	jp z, RunHealingItemUpdatesBoth
@@ -6777,16 +6456,13 @@ RunFaintAbilities::
 	jp RunHealingItemUpdatesBoth
 
 RunMoveKOAbilities:
-; Called only after a completed damaging move, after recoil and reactive
-; damage resolve. If the attacker survived and its target fainted, run Moxie.
-	; A fainted Cloud Nine holder stops suppressing the underlying weather
-	; via RunFaintAbilities later; this path is only for move-caused KO rewards.
+; After a damaging move: Moxie, if the attacker survived and the target
+; fainted.
 	call UserHasFainted
 	ret z
 	call OppHasFainted
 	ret nz ; opponent alive; the fainter was the user's side
-	; Double battles: the boost of a spread move's KO comes after its last
-	; target, or it would strengthen the hits still to come.
+	; Doubles: wait for a spread move's last target.
 	ld b, ATTACK
 	ld a, [wDBSpread]
 	and a
@@ -6837,9 +6513,8 @@ CheckUserFullHP:
 ; ==== Session 4 additions ================================================
 
 AbilityCriticalMods::
-; Called from BattleCommand_Critical before the normal crit roll.
-; Returns carry if the crit decision is final (wCriticalHit already set):
-; Battle Armor/Shell Armor block crits; Merciless always crits poisoned foes.
+; Carry if an ability decided the critical hit: Battle Armor and Shell Armor
+; block it, Merciless forces it on poisoned targets.
 	call GetOpponentIgnorableAbility
 	cp BATTLE_ARMOR
 	jr z, .blocked
@@ -6866,10 +6541,8 @@ AbilityCriticalMods::
 	ret
 
 AbilityCompareMovePriority::
-; Replaces the body of CompareMovePriority (Battle Core).
-; Returns carry if the player goes first, z if the priorities match.
-; Applies Gale Wings (X/Y behavior: all Flying moves +1, no HP condition)
-; and Triage (+3 to HP-restoring moves).
+; Carry if the player goes first, z if priorities match. Gale Wings gives
+; Flying moves +1 at any HP, Triage gives healing moves +3.
 	ld a, [wCurPlayerMove]
 	ld e, a
 	farcall GetMovePriority_e
@@ -6897,8 +6570,8 @@ AbilityCompareMovePriority::
 	ret
 
 .Adjust:
-; b = move id, c = ability, d = priority, e = whose move it is (0 = the
-; player's, 1 = the enemy's). Returns adjusted priority in d.
+; b = move, c = ability, d = priority, e = side (0 player, 1 enemy). Returns
+; the adjusted priority in d.
 	ld a, b
 	and a
 	ret z ; no move chosen (switch/item)
@@ -6908,10 +6581,7 @@ AbilityCompareMovePriority::
 	cp TRIAGE
 	jr z, .triage
 	cp PRANKSTER
-	jr z, .prankster
-	ret
-
-.prankster
+	ret nz
 	; +1 priority for status moves
 	push hl
 	ld l, b
@@ -6924,9 +6594,7 @@ AbilityCompareMovePriority::
 	ret
 
 .gale_wings
-	; +1 priority for Flying-type moves: the type stored in the move data,
-	; or for Hidden Power the type that mon carries (the move table only
-	; holds its Normal placeholder, so a Flying Hidden Power was skipped).
+	; Hidden Power uses the mon's own type.
 	push hl
 	farcall GaleWingsMoveIsFlying ; z if Flying; preserves bc, de
 	pop hl
@@ -7026,9 +6694,8 @@ SupremeOverlordBoost:
 ; ==== Disguise (Sun/Moon behavior) ========================================
 
 DisguiseBlock:
-; Jumped to from .CheckNullification with the defender's ability = DISGUISE.
-; Blocks the damage of the first hit outright (no HP loss - S/M behavior),
-; but not the move's other effects. Returns carry if the hit was blocked.
+; Disguise blocks the first hit's damage, but not its other effects. Carry if
+; blocked.
 	call SwitchTurn ; user = the Disguise holder from here
 	ldh a, [hBattleTurn]
 	and a
@@ -7043,8 +6710,7 @@ DisguiseBlock:
 	ld a, h
 	cp HIGH(MIMIKYU)
 	jr nz, .no_block
-	; Match damage routing: sound moves and Infiltrator reach the holder
-	; through Substitute, so Disguise must absorb that first direct hit.
+	; Sound moves and Infiltrator hit the holder through a Substitute.
 	call SwitchTurn
 	call UserMoveBypassesSubstitute_Core
 	call SwitchTurn
@@ -7071,9 +6737,7 @@ DisguiseBlock:
 	ld a, [wAIDamagePrediction]
 	and a
 	jr nz, .predicted
-	; the bust + presentation are DEFERRED to DisguisePresentation (run
-	; from the kingsrock hook), so the move's animation plays first and a
-	; move that misses after damage calc doesn't break the disguise
+	; DisguisePresentation shows it after the animation, and only if the move hits
 	ld hl, wDisguiseBusted + 1
 	set 7, [hl]
 .predicted
@@ -7095,8 +6759,7 @@ DisguisePresentation:
 	and a
 	ret nz
 	call SwitchTurn ; the Disguise holder's side
-	; guard: only ever bust an actual Mimikyu with an intact disguise
-	; (audit 2026-08-28 #5)
+	; only bust an actual Mimikyu with an intact disguise
 	ldh a, [hBattleTurn]
 	and a
 	ld a, [wBattleMonSpecies]
@@ -7129,8 +6792,8 @@ DisguisePresentation:
 	jp SwitchTurn
 
 GetDisguiseFlag:
-; For the current turn holder: hl = its wDisguiseBusted byte,
-; a = the bit mask for its current party slot (wild mons use bit 0).
+; hl = the turn holder's wDisguiseBusted byte, a = its party slot's bit (bit 0
+; if wild).
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .player
@@ -7160,7 +6823,7 @@ GetDisguiseFlag:
 	ret
 
 ReapplyBrokenDisguiseIn::
-; b = area (0 player, 1 enemy) whose battler's pic was just reloaded.
+; b = area whose pic was just reloaded
 	ldh a, [hBattleTurn]
 	push af
 	ld a, b
@@ -7171,9 +6834,7 @@ ReapplyBrokenDisguiseIn::
 	ret
 
 ReapplyBrokenDisguise:
-; If the entering turn holder is a Mimikyu whose disguise busted earlier
-; this battle, restore the broken sprite (the switch-in loaded the normal
-; pic).
+; A Mimikyu that was already busted re-enters with the broken sprite.
 	ldh a, [hBattleTurn]
 	and a
 	ld a, [wBattleMonSpecies]
@@ -7193,13 +6854,8 @@ ReapplyBrokenDisguise:
 	; fallthrough
 
 LoadBrokenDisguisePic:
-; Load the broken-disguise pic for the current turn holder.
-; Foe: animated 5x5 frontpic padded to 7x7 at vTiles2 $00 (+ animation
-; tiles in VRAM bank 1, mirroring GetAnimatedFrontpic's layout).
-; Player's: 6x6 backpic at vTiles2 $31.
-; Double battles: a right-hand battler has its own slot in VRAM bank 1, a
-; partner hit by its ally sits in the other side's area, and the animation
-; tiles' place in bank 1 belongs to the HUDs and banners.
+; Load the busted pic: a 5x5 frontpic padded to 7x7, or a 6x6 backpic.
+; Doubles: right-hand battlers have their pic in VRAM bank 1.
 	push hl
 	push de
 	push bc
@@ -7267,8 +6923,7 @@ LoadBrokenDisguisePic:
 	ret
 
 .pic_dest:
-; de = the singles address of the turn holder's pic -> hl = where it is
-; (double battles: rVBK = 1 for a right-hand battler)
+; de = singles pic address. Returns its real address in hl, with rVBK set.
 	ld h, d
 	ld l, e
 	ld a, [wDoubleBattle]
@@ -7280,9 +6935,7 @@ LoadBrokenDisguisePic:
 	ret
 
 .Pad5x5To7x7:
-; de = source (25 tiles, column-major), hl = dest (49 tiles).
-; Mirrors PadFrontpic's 5x5 layout: 1 blank column, 5x (2 blank tiles +
-; 5 pic tiles), 1 blank column.
+; de = 5x5 pic, hl = 7x7 destination. Same layout as PadFrontpic.
 	xor a
 	ld c, 7 * 16
 	call .fill
@@ -7320,10 +6973,7 @@ RunSynchronizeBrn::
 	ld hl, TryBurnOpponent
 	jr RunSynchronize
 RunSynchronizePsn::
-; Called right after the attacker's move poisoned the defender.
-; Doubles as the Poison Puppeteer hook - both react to "this move just
-; poisoned the target" (primary Toxic/Poison Gas/Powder via the Poison
-; body, secondaries via PoisonTarget/ToxicTarget).
+; The attacker's move just poisoned the defender.
 	call RunPoisonPuppeteer
 	ld hl, TryPoisonOpponentContact
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
@@ -7333,8 +6983,7 @@ RunSynchronizePsn::
 	ld hl, TryToxicOpponent
 	; fallthrough
 RunSynchronize:
-; If the defender has Synchronize, pass the status back to the attacker.
-; Turn = attacker; the Try* helpers run from the defender's perspective.
+; Synchronize passes the status back. Attacker's turn.
 	call GetOpponentAbility
 	cp SYNCHRONIZE
 	ret nz
@@ -7343,24 +6992,15 @@ RunSynchronize:
 	jp SwitchTurn
 
 RunPoisonPuppeteer:
-; Poison Puppeteer: a target poisoned by the holder's move also becomes
-; confused (no species requirement here, unlike canon Pecharunt).
-; Turn = attacker = the Puppeteer holder; TryConfuseOpponent handles the
-; banner, the already-confused/Own Tempo guards, count, anim and text.
+; Poison Puppeteer: the target also becomes confused.
 	call GetTrueUserAbility
 	cp POISON_PUPPETEER
 	ret nz
 	ld hl, TryConfuseOpponent
 	; fallthrough
 RunGuardedStatusProc:
-; Call the status helper at hl with bit 6 of wDisguiseBusted+1 (the Magic
-; Bounce anti-rebounce guard) held set: an ability-inflicted status has no
-; status move behind it, so CheckStatusPrevention's Magic Bounce path -
-; which decides move-ness from a (stale) move-category read - must not
-; "reflect" it back onto the ability holder. The clear below runs on every
-; body exit, so the bit can't leak set. StatDown's ability-drop flag is
-; bit 6 of the OTHER byte (wDisguiseBusted + 0), so the two can't collide.
-; res/ld don't touch flags: the helper's F flag reaches the caller intact.
+; Run the status helper in hl with the Magic Bounce guard set, so an ability's
+; status isn't reflected. Preserves the helper's flags.
 	push hl
 	ld hl, wDisguiseBusted + 1
 	set 6, [hl]
@@ -7373,9 +7013,8 @@ RunGuardedStatusProc:
 AbilityEffectChanceMods::
 	farcall ModernCloakOpp_Core
 	jr z, .cloak_or_dust
-; b = secondary effect chance. Serene Grace doubles it; Sheer Force
-; suppresses it (carry) - its damage boost lives in RunDamageModifiers.
-; The defender's Shield Dust suppresses it outright.
+; b = effect chance. Serene Grace doubles it. Carry if Sheer Force or Shield
+; Dust removes it.
 	push bc
 	call GetOpponentIgnorableAbility
 	pop bc
@@ -7425,15 +7064,12 @@ AbilityEffectChanceMods::
 	ret
 
 CurrentMoveHasSheerForceEffect::
-; Carry if the current damaging move has a removable secondary effect.
-; This is the single eligibility contract for Sheer Force's damage boost,
-; secondary suppression, Life Orb exception and King's Rock interaction.
-; Preserves bc, de and hl. All no-match paths return with carry clear.
+; Carry if the move has a secondary effect Sheer Force can remove. Preserves
+; bc, de and hl.
 	push hl
 	push de
 	push bc
-	; A shared effect can back both an ordinary move and a secondary-effect
-	; move (HEX / INFERNAL PARADE), so a nonzero chance is still required.
+	; Some effects are shared with moves that have no secondary effect.
 	ld hl, wPlayerMoveStruct + MOVE_CHANCE
 	ldh a, [hBattleTurn]
 	and a
@@ -7467,23 +7103,19 @@ CurrentMoveHasSheerForceEffect::
 	ret
 
 UserSheerForceSuppresses_Core::
-; Carry if the user's Sheer Force removes the current move's additional
-; effects (the same contract as the damage boost). Preserves bc and de.
+; Carry if the user's Sheer Force removes this move's effects. Preserves bc
+; and de.
 	push bc
 	call GetTrueUserAbility
 	pop bc
 	cp SHEER_FORCE
-	jr nz, .no
-	jp CurrentMoveHasSheerForceEffect
-.no
+	jp z, CurrentMoveHasSheerForceEffect
 	and a ; nc
 	ret
 
 SheerForceEffects:
-; Effect classes with a removable additional effect. Deliberately excludes
-; primary effects (such as Thief), recoil/thawing and user drawbacks. Mortal
-; Spin is included: Sheer Force removes its poison and, as in Showdown
-; (onAfterHit checks hasSheerForce), its hazard/trap/Leech Seed clearing.
+; Excludes primary effects (Thief), recoil, thawing and user drawbacks.
+; Includes Mortal Spin's hazard clearing.
 	db EFFECT_POISON_HIT
 	db EFFECT_BURN_HIT
 	db EFFECT_FREEZE_HIT
@@ -7539,15 +7171,13 @@ GetTrueUserAbility_b::
 	ret
 
 GetUserMoveWeather_b::
-; Only the user's moves see Mega Sol's sun. Apply it at the weather step
-; so Solar Beam keeps full power and Fire/Water only get rounded once.
+; Mega Sol only affects the user's own moves.
 	call GetUserMoveWeather
 	ld b, a
 	ret
 
 GetUserMoveWeather:
 ; a = the weather the user's moves see. Preserves bc, de and hl.
-; Cloud Nine doesn't stop Mega Sol: it changes no real weather.
 	call GetTrueUserAbility
 	cp MEGA_SOL
 	ld a, WEATHER_SUN
@@ -7561,9 +7191,8 @@ FoeUnnerveCheck_b::
 	call StackCallOpponentTurn
 	; fallthrough
 UnnerveCheck_b::
-; b = TRUE if the turn holder's effective ability is Unnerve, which stops its
-; opponent (the held-item holder) from eating Berries. A fainted Unnerve
-; holder no longer makes anyone nervous, and Cud Chew's replay ignores it.
+; b = TRUE if the turn holder's Unnerve stops its opponent from eating
+; Berries.
 	call CudChewReplaying_b
 	ld a, b
 	and a
@@ -7581,8 +7210,7 @@ UnnerveCheck_b::
 	inc b
 	ret
 .doubles
-	; The Berry holder is the target, including in a mirrored pair.
-	; Check both real foes, even if one of their slots is empty.
+	; Check both foes, even if a slot is empty.
 	push hl
 	farcall DB_TargetPosition
 	and 1
@@ -7622,22 +7250,15 @@ GetEnemyAbilityEffective_b::
 	ret
 
 GetAbilityFlags_b::
-; farcall-safe wrapper: the flags for ability b, returned in b.
-; (The farcall macro clobbers a, so the input must arrive in b.)
+; For farcalls: b = ability. Returns its flags in b.
 	ld a, b
 	call GetAbilityFlags
 	ld b, a
 	ret
 
 TransformCopyAbility::
-; Transform/Imposter also copies the target's ability (canon), unless
-; that ability can't be acquired by transforming (ABILFLAG_NO_TRANSFORM:
-; Neutralizing Gas, and Disguise, which can't work while transformed) -
-; then the user keeps its own ability.
-; The copy lasts until the mon leaves the field: send-out recomputes
-; the ability from species and personality.
-; A different copied ability starts once the transformation is shown
-; (TransformedAbilityStart).
+; Transform copies the target's ability, unless it has ABILFLAG_NO_TRANSFORM.
+; The new ability starts in TransformedAbilityStart.
 	push hl
 	push bc
 	ld c, FALSE ; start pending?
@@ -7672,17 +7293,8 @@ TransformCopyAbility::
 	ret
 
 TransformedAbilityStart::
-; Farcalled by BattleCommand_Transform once the transformation is shown.
-; As in Gen V onward, an ability Transform/Imposter just copied starts as
-; if it had entered: Intimidate, weather, Download, Trace, Frisk, ... It is
-; not re-run when the user already had that ability, nor for Imposter
-; itself (a switch-in-only trigger). After the move, live holders' healing
-; items update (Klutz/Unnerve/Ripen may have come or gone); Imposter's
-; own entry processing already does that.
-	; A Neutralizing Gas holder that just transformed no longer has Gas.
-	; End the field suppression now, as a switch or faint would, so the
-	; foe's blocked entry ability (Intimidate, weather, ...) resumes at once
-	; instead of waiting for the next entry. No-op while Gas is still out.
+; Start the copied ability as if the mon had just entered, unless it already
+; had it. Also ends Neutralizing Gas if its holder transformed.
 	call CheckNeutralizingGasEnded
 	ldh a, [rSVBK]
 	push af
@@ -7722,15 +7334,8 @@ RecordDamageCalcPower_Core::
 	ret
 
 TechnicianBoostsCurrentHit:
-; Carry if the current hit's base power is 60 or less, as Technician sees
-; it after every base-power change. damagecalc records the variable-power
-; moves' computed power (Return, Frustration, Present, Magnitude, Flail,
-; Reversal, Gyro Ball, Rage Fist; Weather Ball's struct power). Fury Cutter,
-; Rollout, Acrobatics, Avalanche, Hex/Infernal Parade, Barb Barrage and
-; Pursuit double damage after stab, so count those doublings here. They are
-; base-power multipliers in the modern games, which Technician sees.
-; (Gust/Twister/Stomp/Magnitude-style doubling against a semi-invulnerable
-; or minimized target is a damage modifier, so it doesn't count.)
+; Carry if the move's base power is 60 or less. Moves that double their damage
+; after stab are counted here.
 	push bc
 	push de
 	push hl
@@ -7800,7 +7405,7 @@ TechnicianBoostsCurrentHit:
 	ret
 
 .avalanche
-	; AI prediction uses ordinary power before this turn's attacks.
+	; The AI predicts before the turn's attacks, so use normal power.
 	ld a, [wAIDamagePrediction]
 	and a
 	ret nz
@@ -7828,8 +7433,7 @@ TechnicianBoostsCurrentHit:
 	ret
 
 .fury_cutter
-	; furycutter raises the use count after stab (except on Parental Bond's
-	; second hit), then doubles damage min(count, 3) - 1 times.
+	; Fury Cutter doubles min(count, 3) - 1 times.
 	ld hl, wPlayerFuryCutterCount
 	ldh a, [hBattleTurn]
 	and a
@@ -7854,8 +7458,7 @@ TechnicianBoostsCurrentHit:
 	ret
 
 .rollout
-	; rolloutpower raises the count after stab, then doubles damage
-	; (count + Defense Curl - 1) times; a sleeping user doesn't roll.
+	; Rollout doubles count + Defense Curl - 1 times.
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVar
 	and SLP
@@ -7875,9 +7478,7 @@ TechnicianBoostsCurrentHit:
 	ret
 
 CheckPlayerIsTrapped::
-; Carry if the player's mon can't be recalled: Wrap, Mean Look, or an
-; enemy trapping ability. (Lives here to keep Battle Core bytes down.)
-; Double battles: checked against each foe on the field in turn.
+; Carry if the player's mon is trapped. Doubles: check each foe.
 	ld a, [wDoubleBattle]
 	and a
 	jr z, CheckPlayerIsTrapped_One
@@ -8133,10 +7734,8 @@ DoRegenerator:
 ; ==== Session 7 additions ================================================
 
 ContraryCheckRaise::
-; Hooked at the top of RaiseStat. b = stat id ($10: two, $20: three).
-; Carry if Contrary converted the turn holder's raise into a drop
-; (fully resolved, "fell" message printed; wLoweredStat bit 7 tells the
-; pending statupmessage to stay quiet).
+; b = stat ($10: two stages, $20: three). Carry if Contrary turned the raise
+; into a drop.
 	ld a, [wLoweredStat]
 	add a ; bit 7 -> carry
 	jr c, .no ; this raise IS a Contrary inversion - don't recurse
@@ -8154,8 +7753,7 @@ ContraryCheckRaise::
 	ret
 .invert
 	call SwitchTurn
-	; from here the holder is the "opponent"; drop its stat via the
-	; StatDown core, skipping Mist/protection (self-inflicted, canon)
+	; Lower the holder's own stat, skipping Mist and other protection.
 	ld hl, wDisguiseBusted
 	set 6, [hl] ; skip the AI 25% miss roll
 	ld a, b
@@ -8176,8 +7774,7 @@ ContraryCheckRaise::
 	ret
 
 AbilityPiercesGhosts::
-; Carry if the user's ability lets Normal/Fighting hit Ghosts
-; (Scrappy, Mind's Eye) - hooked at the type chart's Foresight marker.
+; Carry if Scrappy or Mind's Eye lets Normal and Fighting moves hit Ghosts.
 	call GetTrueUserAbility
 	cp SCRAPPY
 	jr z, .yes
@@ -8236,8 +7833,7 @@ AbilityCritLevelMods::
 AbilityPreventsFlinch::
 	farcall ModernCloakOpp_Core
 	jr z, .block
-; Carry if the defender's ability blocks this additional flinch effect.
-; Canon: no message is shown.
+; Carry if the defender's ability blocks this flinch. No message.
 	call GetOpponentIgnorableAbility
 	cp INNER_FOCUS
 	jr z, .block
@@ -8271,24 +7867,15 @@ RunStatDropReaction::
 	ld a, [wFailedMessage]
 	and a
 	ret nz
-	; A mirrored pair puts the user's partner in the opposing area.
-	; Friendly stat drops still land but never trigger these abilities.
+	; Drops from a partner never trigger these abilities.
 	ld a, [wDBMirror]
 	and a
 	ret nz
-	; Ability-driven drops (Intimidate & co.) always come from the
-	; opponent; the move-effect byte is stale then and must not be allowed
-	; to veto Defiant/Competitive (e.g. enemy's last move was Superpower).
+	; Ability-driven drops always come from the opponent.
 	ld a, [wAbilityStatDropFlag]
 	and a
 	jr nz, .from_opponent
-	; Self-inflicted drops (Superpower & co. lower the user through
-	; switchturn, so the "victim" here is the move's own user) never
-	; trigger Defiant/Competitive - only opponent-caused drops do.
-	; The message runs with the turn flipped, so a raw read of
-	; BATTLE_VARS_MOVE_EFFECT would be the OPPONENT's move (audit
-	; 2026-08-28 #4); CheckSelfInflictedStatDrop recovers the originating
-	; effect from the savemiss snapshot instead.
+	; Self-inflicted drops never trigger Defiant or Competitive.
 	farcall CheckSelfInflictedStatDrop
 	ret z
 .from_opponent
@@ -8315,8 +7902,7 @@ RunStatDropReaction::
 	ret
 
 AbilityPreventsSelfdestruct::
-; Carry if Damp anywhere on the field blocks the user's selfdestructing move.
-; Sets the missed/failed flags so the rest of the script fizzles.
+; Carry if Damp blocks the user's selfdestructing move, which then fails.
 	call GetOpponentIgnorableAbility
 	cp DAMP
 	jr z, .blocked_opp
@@ -8379,9 +7965,7 @@ GetOppIgnorableAbility_b::
 	ret
 
 RunResidualStatusAbilities::
-; Called from ResidualDamage before poison/burn chip is applied.
-; Carry = skip the damage: Magic Guard ignores it, Poison Heal replaces
-; it with healing.
+; Carry if Magic Guard ignores the damage or Poison Heal replaces it.
 	call GetTrueUserAbility
 	cp MAGIC_GUARD
 	jr z, .no_damage
@@ -8408,10 +7992,8 @@ RunResidualStatusAbilities::
 	ret
 
 CheckGenderMatchup::
-; For the two active battlers: a = 0 if same gender, 1 if opposite
-; genders, 2 if either is genderless/unknown.
-; Double battles: when a battler targets its partner, the partner sits in the
-; other side's area (wDBMirror), so read its gender from its own party.
+; a = 0 for same gender, 1 for opposite, 2 if either is genderless. A mirrored
+; partner's gender comes from its own party.
 	ld a, MON_SPECIES
 	call BattlePartyAttr
 	ld a, [hl]
@@ -8421,7 +8003,7 @@ CheckGenderMatchup::
 	ld a, [wDBMirror]
 	and 1 << DB_MIRROR_PLAYER_AREA_F
 	assert PARTYMON == 0 && OTPARTYMON == 1
-	ld [wMonType], a ; PARTYMON, or OTPARTYMON for a foe in the player area
+	ld [wMonType], a ; or OTPARTYMON
 	farcall GetGender
 	jr c, .genderless
 	ld b, 1
@@ -8443,9 +8025,7 @@ CheckGenderMatchup::
 .enemy_gender
 	ld a, [wTempEnemyMonSpecies]
 	ld [wCurPartySpecies], a
-	; The enemy's gender lives in wEnemyMonShinyGenderFlags (wild and trainer
-	; mons alike), which is what the WILDMON path of GetGender reads. The old
-	; TEMPMON path read a stale wTempMonUnused byte instead.
+	; Both wild and trainer mons keep it in wEnemyMonShinyGenderFlags.
 	ld a, WILDMON
 .got_type
 	ld [wMonType], a
@@ -8463,8 +8043,7 @@ CheckGenderMatchup::
 	ret
 
 BattleCommand_EffectChance_Core::
-; Relocated from effect_commands.asm; adds Serene Grace (double chance)
-; and Sheer Force (suppress the secondary effect).
+; Includes Serene Grace and Sheer Force.
 	xor a
 	ld [wEffectFailed], a
 	; Attacker-beneficial secondaries still activate on a Substitute hit.
@@ -8495,8 +8074,7 @@ BattleCommand_EffectChance_Core::
 	call AbilityEffectChanceMods
 	jr c, .failed ; Sheer Force
 
-	; $ff is the data encoding for a guaranteed secondary effect. Handle it
-	; before the RNG comparison so a roll of $ff cannot make it fail.
+	; $ff is guaranteed, so skip the roll.
 	ld a, b
 	cp $ff
 	ret z
@@ -8511,10 +8089,7 @@ BattleCommand_EffectChance_Core::
 	ret
 
 BattleDefSpDefDownHit_Core::
-; OCTAZOOKA: a single effect-chance roll lowers both the target's DEFENSE
-; and SPCL.DEF by one stage, with one combined "fell!" message. resetmiss
-; between the two keeps a DEFENSE already at -6 from blocking the SPCL.DEF
-; drop (the move is known to have hit and the roll to have passed).
+; Octazooka: one roll lowers both defenses, with one message.
 	callfar BattleCommand_EffectChance
 	ld a, [wEffectFailed]
 	and a
@@ -8532,8 +8107,8 @@ BattleDefSpDefDownHit_Core::
 	ret
 
 BattleOHKO_Core::
-; Relocated from effect_commands.asm; adds Sturdy's OHKO immunity.
-	callfar ResetDamage
+; Includes Sturdy.
+	call ResetDamage
 	ld a, [wTypeModifier]
 	and $7f
 	jr z, .no_effect
@@ -8583,14 +8158,13 @@ BattleOHKO_Core::
 	ret
 
 BattleRecoil_Core::
-; Relocated from effect_commands.asm; adds Rock Head / Magic Guard.
+; Includes Rock Head and Magic Guard.
 	ld a, [wAttackMissed]
 	and a
 	ret nz
 	call UserHasFainted
 	ret z
-	; Struggle recoil is direct damage: neither immunity ability stops it,
-	; and it is based on the user's max HP rather than damage dealt.
+	; Struggle recoil: a share of max HP that no ability stops.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	call GetMoveIndexFromID
@@ -8612,8 +8186,7 @@ BattleRecoil_Core::
 	ret z
 	cp ROCK_HEAD
 	ret z
-	; Most modern recoil attacks use 33%; Take Down and Submission use
-	; 25%, while Head Smash uses 50%. Keep move IDs as 16-bit indexes.
+	; Recoil is 33%, except Take Down and Submission (25%) and Head Smash (50%).
 	ld a, b
 	cp HIGH(HEAD_SMASH)
 	jr nz, .not_head_smash
@@ -8795,7 +8368,7 @@ PowderMoves:
 	dw -1
 
 BiteMoves:
-; Strong Jaw: biting moves (canon list, restricted to moves in this game)
+; Strong Jaw: biting moves
 	dw BITE
 	dw CRUNCH
 	dw HYPER_FANG
@@ -8808,8 +8381,7 @@ BiteMoves:
 	dw -1
 
 TryEnemyFlee_Core::
-; Relocated from core.asm ("Battle Core" was full). Carry = the wild
-; enemy flees. farcall preserves flags on return.
+; Carry if the wild mon flees.
 	ld a, [wBattleMode]
 	dec a
 	jr nz, .Stay
@@ -8829,12 +8401,12 @@ TryEnemyFlee_Core::
 	and a
 	jr nz, .Stay
 
-	; trapping abilities (Shadow Tag/Arena Trap/Magnet Pull); same bank now
+	; trapping abilities
 	call CheckPlayerTrapsEnemy
 	jr c, .Stay
 .CanFlee
 	ld a, [wEnemyMonStatus]
-	and SLP ; frostbite no longer immobilizes; only sleep pins a wild mon
+	and SLP ; only sleep pins a wild mon
 	jr nz, .Stay
 
 	ld a, [wTempEnemyMonSpecies]
@@ -8858,7 +8430,7 @@ TryEnemyFlee_Core::
 	jr c, .Flee
 
 	ld a, d
-	cp 20 percent ; double the value because of the previous add a, a
+	cp 20 percent ; doubled by the add a, a above
 	jr nc, .Stay
 
 	ld de, 2
@@ -8877,7 +8449,7 @@ TryEnemyFlee_Core::
 INCLUDE "data/wild/flee_mons.asm"
 
 TriageMoves:
-; Triage: HP-restoring moves (canon list, restricted to moves in this game)
+; Triage: HP-restoring moves
 	dw ABSORB
 	dw MEGA_DRAIN
 	dw GIGA_DRAIN
@@ -8900,8 +8472,7 @@ TriageMoves:
 	dw -1
 
 UserCantRest::
-; carry if the user's own ability prevents Rest's self-sleep (canon:
-; Insomnia / Vital Spirit users fail Rest). Returns nc otherwise.
+; Carry if the user's ability prevents Rest.
 	call GetTrueUserAbility
 	cp INSOMNIA
 	jr z, .prevented
@@ -8921,20 +8492,9 @@ UserCantRest::
 
 INCLUDE "data/abilities/flags.asm"
 
-; Keep compressed art out of the nearly full executable ability bank. The
-; loader already uses BANK(label) + FarDecompress, so these are bank-safe.
-; ==== 2026-08-13 worklist batch ===========================================
-; Gluttony, Run Away, Infiltrator, Leaf Guard, Early Bird, Unaware, Stench,
-; Anticipation, Pickpocket, Shield Dust, Corrosion, Harvest, Download,
-; Suction Cups, Sticky Hold, Unburden, Klutz, Ripen, Cud Chew, Forewarn,
-; Supersweet Syrup.
-; (Heavy Metal and Light Metal were removed from the game entirely: no
-; weight mechanics exist in this engine.)
 
-; --- Banked item-state access ---------------------------------------------
-; wPlayer/wEnemyItemStateFlags + wPlayer/wEnemyConsumedItem live in WRAM
-; bank 2 (WRAM0 is full). All access goes through these helpers, which
-; save and restore rSVBK. c = side: 0 = player, 1 = enemy.
+; ==== Item state (WRAM bank 2) ====
+; c = side (0 player, 1 enemy)
 
 GetItemStateAddrs:
 ; c = side -> hl = flags addr, de = consumed-item addr
@@ -9033,8 +8593,7 @@ InitAbilityItemState::
 	ld c, 0
 	call WriteItemStateFlags
 	call WriteConsumedItem
-	ld b, 0
-	ld c, 1
+	ld bc, 1
 	call WriteItemStateFlags
 	call WriteConsumedItem
 	; Supersweet Syrup is once per battle for each party member.
@@ -9060,15 +8619,12 @@ ClearUserItemState:
 	ret
 
 ClearUserItemState_Core::
-; Farcall entry used by the real switch-in path before entry hazards. Keeping
-; the reset out of RunEntryAbilities prevents Skill Swap from erasing state.
+; Called on switch-in only, so Skill Swap can't erase the state.
 	jp ClearUserItemState
 
 RecordConsumedItem::
-; Farcalled from ConsumeHeldItem right before it zeroes the item slot.
-; There, de points at the holder's battle item byte (the holder is the
-; turn holder's OPPONENT, per the Get*OpponentItem convention). Records
-; the item id, sets the "consumed" flag, and arms Cud Chew.
+; Called before ConsumeHeldItem clears the item. de = the holder's item.
+; Records it and arms Cud Chew.
 	push hl
 	push de
 	push bc
@@ -9087,8 +8643,7 @@ RecordConsumedItem::
 	farcall WriteRecycleItem_Core
 	call ReadItemStateFlags
 	set 0, b ; consumed a held item
-	; arm Cud Chew (replays at the end of the NEXT turn) if the holder
-	; has the ability and this was an HP-restoring Berry
+	; Cud Chew replays HP Berries at the end of the next turn
 	push bc
 	ld a, c
 	and a
@@ -9101,8 +8656,7 @@ RecordConsumedItem::
 	cp CUD_CHEW
 	pop bc
 	jr nz, .store
-	; Any Berry (not Berry Juice): match the actual item ids, since held-effect
-	; codes are shared with non-Berry items.
+	; Any Berry. Check item IDs, as other items share the held effects.
 	push bc
 	ld b, e
 	call IsBerryItem_Core
@@ -9119,8 +8673,8 @@ RecordConsumedItem::
 ; --- Entry abilities ------------------------------------------------------
 
 DownloadAbility:
-; Raises Atk or SpA depending on which of the foe's unmodified defenses
-; is lower (ties raise SpA, like the original games).
+; Download: raise Attack or Sp. Atk, whichever faces the lower defense. Ties
+; go to Sp. Atk.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wEnemyMonDefense)
@@ -9178,8 +8732,7 @@ DownloadAbility:
 	jp EndAbility
 
 SupersweetSyrupAbility:
-; The scent lowers the foe's evasion on entry, once per party member per
-; battle. The bitset survives switches but is reset by InitAbilityItemState.
+; Lowers evasion on entry, once per party member per battle.
 	call CheckAndMarkSupersweetSyrup
 	ret c
 	call ShowAbilityBannerBrief
@@ -9196,9 +8749,7 @@ SupersweetSyrupAbility:
 	jp EndAbility
 
 CheckAndMarkSupersweetSyrup:
-; Carry if this party member already activated Supersweet Syrup.
-	; wCurBattleMon is in WRAM bank 1, so read the slot before selecting the
-	; bank-2 bitset. wCurOTMon is unbanked.
+; Carry if this party member already used it.
 	ldh a, [hBattleTurn]
 	and a
 	jr nz, .enemy_index
@@ -9268,10 +8819,8 @@ CopyOppMovesToBuffer:
 	ret
 
 ForewarnAbility:
-; Reveals the strongest move among all foes (Showdown: highest Forewarn
-; power, ties picked at random over every foe's moves). Status moves rank 0
-; and are never revealed, so foes with nothing but status moves give no
-; warning at all.
+; Reveal the foes' strongest move. Status moves are never revealed; ties are
+; random.
 	xor a
 	ld [wDBScanBest], a
 	ld [wDBScanMove], a
@@ -9351,8 +8900,7 @@ ForewarnScanFoe:
 	ret
 
 ForewarnMovePower:
-; a = move id. Forewarn uses special rankings for OHKO, counter and
-; variable/fixed-damage moves, rather than their placeholder base power.
+; a = move. OHKO, counter and variable-power moves have special ranks.
 	push de
 	ld e, a
 	ld l, a
@@ -9431,9 +8979,7 @@ AnticipationScanFoe:
 	ld [wBuffer5], a
 	ld a, [hl]
 	ld [wBuffer6], a
-	; scan the foe's moves (bounded to NUM_MOVES, like Forewarn: with a
-	; full moveset the old zero-terminated scan ran into wBuffer5/6 and
-	; live WRAM beyond - audit 2026-08-28 #13)
+	; at most NUM_MOVES: a full moveset has no terminator
 	ld hl, wBuffer1
 	ld c, NUM_MOVES
 .scan
@@ -9449,8 +8995,7 @@ AnticipationScanFoe:
 	call GetMoveAttribute
 	cp EFFECT_OHKO
 	jr z, .shudder
-	; only damaging moves count - by category, as in Showdown, so fixed- and
-	; variable-damage moves (Seismic Toss, Counter, ...) are included
+	; by category, so fixed-damage moves count too
 	ld l, e
 	ld a, MOVE_CATEGORY
 	call GetMoveAttribute
@@ -9483,8 +9028,7 @@ AnticipationScanFoe:
 	ret
 
 AnticipationMoveType:
-; e = foe's move id. Hidden Power uses the foe's stored type, not the
-; Normal placeholder in the move table. Preserves de.
+; e = foe's move. Hidden Power uses its stored type. Preserves de.
 	push de
 	ld a, e
 	call GetMoveIndexFromID
@@ -9516,13 +9060,10 @@ AnticipationMoveType:
 ; --- On-hit abilities -----------------------------------------------------
 
 StenchAbility:
-; 10% chance for the attacker's damaging hits to flinch. Doesn't stack
-; with moves that already have a flinch chance; Inner Focus blocks it.
-; Canon: silent (no banner or message until the flinch itself).
+; Stench: 10% flinch chance, unless the move already has one.
 	call OppHasFainted
 	ret z
-	; A foe that already acted cannot flinch this turn. Leaving the bit set
-	; would instead steal its action on the following turn.
+	; Too late to flinch if the foe already moved.
 	callfar CheckOpponentWentFirst
 	ret nz
 	ld a, BATTLE_VARS_MOVE_EFFECT
@@ -9540,11 +9081,8 @@ StenchAbility:
 	call BattleRandomRange
 	and a
 	ret nz
-	; Reuse the regular handler for sleep, Substitute/Infiltrator, action
-	; order, Shield Dust/Inner Focus and recharge handling.
-	; Stench's successful roll is independent of the move's own secondary
-	; roll. A failed Ember burn must not cancel this flinch, and this proc
-	; must not turn that failed burn into a success later in the script.
+	; This roll is independent of the move's own secondary effect, so save its
+	; result.
 	ld a, [wEffectFailed]
 	push af
 	xor a
@@ -9564,9 +9102,7 @@ StenchAbility:
 	db -1
 
 PickpocketAbility:
-; Move-end reaction, turn = the defending Pickpocket holder. Steals the
-; attacker's held item when the holder has none. Sticky Hold protects
-; the attacker; mail can't be taken.
+; Move end, on the holder's turn. Sticky Hold and mail can't be stolen.
 	call UserHasFainted
 	ret z
 	; the holder's item slot must be empty
@@ -9581,7 +9117,7 @@ PickpocketAbility:
 	ret nz
 	; Sticky Hold keeps the attacker's item where it is
 	call OppHasFainted
-	jr z, .attacker_item ; a fainted source's Sticky Hold no longer protects it
+	jr z, .attacker_item ; a fainted holder's Sticky Hold doesn't count
 	call GetOpponentAbility
 	cp STICKY_HOLD
 	ret z
@@ -9779,14 +9315,10 @@ BerryItems:
 	db -1
 
 CudChewAbility:
-; The end of the turn after its holder ate a Berry, eats it again: any Berry,
-; as in Showdown (HP, status, confusion and PP Berries alike). It stays
-; silent when eating the Berry again would do nothing.
+; Cud Chew: eat the last Berry again. Silent if it would do nothing.
 	call GetUserSide
 	call ReadItemStateFlags
-	; Bit 2 (armed) becomes bit 3 (due) at the start of the next turn (see
-	; PromoteCudChewFlags), so a Berry eaten mid-turn (right after a hit) is
-	; not replayed until the end of the following turn.
+	; Armed (bit 2) becomes due (bit 3) at the start of the next turn.
 	bit 3, b
 	ret z
 	res 2, b
@@ -9838,8 +9370,7 @@ CudChewAbility:
 	call ShowAbilityBannerBrief
 	pop de
 	pop bc
-	; Borrow the item slot for the usual status Berry text/animation. Replaying
-	; Eat must not consume an item acquired since the original Berry was eaten.
+	; Borrow the item slot for the Berry text, then restore the current item.
 	ld hl, wBattleMonItem
 	ldh a, [hBattleTurn]
 	and a
@@ -9932,9 +9463,8 @@ StatusBerryMasks:
 	db -1
 
 SetCudChewReplay:
-; a = TRUE while Cud Chew re-eats a Berry: UnnerveCheck_b lets it through
-; (the Berry is eaten again directly, not "tried" - Showdown's Unnerve only
-; stops TryEatItem). Preserves bc, de and hl.
+; a = TRUE while Cud Chew re-eats a Berry, which Unnerve can't stop. Preserves
+; bc, de and hl.
 	push bc
 	ld b, a
 	ldh a, [rSVBK]
@@ -9961,8 +9491,7 @@ CudChewReplaying_b::
 	ret
 
 PromoteCudChewFlags::
-; Called at the start of every turn: a Berry eaten before this turn is due
-; for Cud Chew at this turn's end.
+; At the start of each turn: Berries eaten earlier are now due.
 	ld c, 0
 	call .side
 	ld c, 1
@@ -10003,9 +9532,8 @@ CheckAmuletCoin_Core::
 	ret
 
 CheckRunAwayEscape_Core::
-; Farcalled from TryToRunAwayFromBattle after the trainer-battle check.
-; Carry if the player's mon flees with Run Away (ignores trapping). When it
-; does not, b reports whether effective Klutz suppresses its Smoke Ball.
+; Carry if Run Away lets the player's mon flee. Otherwise b = whether Klutz
+; disables its Smoke Ball.
 	call GetPlayerAbilityEffective
 	cp RUN_AWAY
 	jr z, .escape
@@ -10039,12 +9567,10 @@ SuctionCupsBlock_Core::
 	scf
 	ret
 
-; --- Relocated Effect Commands bodies -------------------------------------
+; --- Effect Commands routines ---
 
 EarlyBirdPlayerSleep::
-; Replaces "dec a / ld [wBattleMonStatus], a / and SLP" in the player's
-; sleep path of BattleCommand_CheckTurn. Early Bird ticks twice.
-; Returns the remaining sleep count's flags (and the count in c).
+; Tick the sleep counter, twice with Early Bird. Returns it in c, with flags.
 	ld a, [wBattleMonStatus]
 	and SLP
 	dec a
@@ -10080,17 +9606,14 @@ EarlyBirdEnemySleep::
 	ret
 
 CheckSubstituteOpp_Core::
-; Relocated body of CheckSubstituteOpp. nz = a Substitute is in the way.
-; The attacker's Infiltrator ignores it.
-	; An ability-driven stat drop has no move. A previous sound move
-	; (even one used by a switched-out battler) cannot pierce the sub
-	; for Intimidate, and a previous hit cannot keep a broken sub alive.
+; nz if a Substitute is in the way. Infiltrator and sound moves ignore it, but
+; not for ability-driven stat drops.
 	ld a, [wAbilityStatDropFlag]
 	and a
 	jr nz, .check_sub
 	ld a, [wHitSubstitute]
 	and a
-	ret nz ; the just-completed hit struck even a now-broken Substitute
+	ret nz ; the last hit may have broken it
 	call UserMoveBypassesSubstitute_Core
 	jr c, .pierce
 .check_sub
@@ -10103,8 +9626,7 @@ CheckSubstituteOpp_Core::
 	ret
 
 AbilitySubBypass_Core::
-; Replaces "ld c, FALSE" before the damage application: c = TRUE when
-; the attacker's Infiltrator makes the hit go through a Substitute.
+; c = TRUE if the move hits through a Substitute.
 	call UserMoveBypassesSubstitute_Core
 	ld c, FALSE
 	ret nc
@@ -10112,9 +9634,8 @@ AbilitySubBypass_Core::
 	ret
 
 UserMoveBypassesSubstitute_Core::
-; Carry if the current move reaches its target through a Substitute.
-; Since Gen VI, sound moves bypass it independently of Infiltrator.
-; Preserves bc/de/hl for accuracy, damage, and secondary-effect callers.
+; Carry if the move bypasses a Substitute (sound or Infiltrator). Preserves
+; bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -10137,8 +9658,7 @@ UserMoveBypassesSubstitute_Core::
 	ret
 
 SafeCheckSafeguard_Core::
-; Relocated body of SafeCheckSafeguard; nz = Safeguard protects the
-; opponent. The attacker's Infiltrator ignores Safeguard.
+; nz if Safeguard protects the opponent. Infiltrator ignores it.
 	push hl
 	call GetTrueUserAbility
 	cp INFILTRATOR
@@ -10158,9 +9678,7 @@ SafeCheckSafeguard_Core::
 	ret
 
 CheckPoisonTypeImmunity_Core::
-; Relocated body of CheckIfTargetIsPoisonType.
-; z = the target's typing (Poison/Steel) blocks poison. The attacker's
-; Corrosion ignores that typing.
+; z if the target's type blocks poison. Corrosion ignores this.
 	call GetTrueUserAbility
 	cp CORROSION
 	jr z, .corrosion
@@ -10208,8 +9726,7 @@ CorrosionPiercesCurrentMove_Core::
 	ret
 
 GetUserItem_Core::
-; Relocated GetUserItem: hl = item addr, bc = effect/param.
-; A Klutz holder's item has no effect (b = 0), though it stays held.
+; hl = the user's item address, bc = effect and param. b = 0 with Klutz.
 	ld hl, wBattleMonItem
 	ldh a, [hBattleTurn]
 	and a
@@ -10220,7 +9737,7 @@ GetUserItem_Core::
 	cp KLUTZ
 	jr z, .klutz
 	ld b, [hl]
-	push hl ; the farcall macro clobbers hl; callers need the item addr
+	push hl ; farcall clobbers hl
 	farcall GetItemHeldEffect
 	pop hl
 	ret
@@ -10230,8 +9747,7 @@ GetUserItem_Core::
 	ret
 
 GetOpponentItem_Core::
-; Relocated GetOpponentItem: hl = item addr, bc = effect/param.
-; A Klutz holder's item has no effect (b = 0), though it stays held.
+; hl = the opponent's item address, bc = effect and param. b = 0 with Klutz.
 	ld hl, wEnemyMonItem
 	ldh a, [hBattleTurn]
 	and a
@@ -10242,7 +9758,7 @@ GetOpponentItem_Core::
 	cp KLUTZ
 	jr z, .klutz
 	ld b, [hl]
-	push hl ; the farcall macro clobbers hl; callers need the item addr
+	push hl ; farcall clobbers hl
 	farcall GetItemHeldEffect
 	pop hl
 	ret
@@ -10252,14 +9768,9 @@ GetOpponentItem_Core::
 	ret
 
 BerryThresholdCheck_Core::
-; Farcalled from HandleHPHealingItem in place of its inline HP compare.
-; The holder is the turn holder's OPPONENT (held-item convention).
-; Returns carry when the Berry should be eaten: at or below 1/2 max HP.
-; The supported HP Berries already use the half-HP threshold; Gluttony
-; only advances quarter-HP pinch Berries, which are not in this item set.
-; Doubles the heal amount (c) for Ripen, except for Berry Juice.
-; Exit contract (the caller's heal code depends on it): hl = max HP ptr,
-; de = current HP low-byte ptr, current HP mirrored into wBuffer3/4.
+; Carry if the opponent should eat its HP Berry (half HP or less).
+; Doubles the amount in c for Ripen, except Berry Juice.
+; Returns hl = max HP, de = current HP low byte, HP in wBuffer3-4.
 	ld de, wEnemyMonHP + 1
 	ld hl, wEnemyMonMaxHP
 	ldh a, [hBattleTurn]
@@ -10283,8 +9794,7 @@ BerryThresholdCheck_Core::
 	ld a, [hli]
 	ld d, a
 	ld e, [hl]
-	; HELD_BERRY is also used by Berry Juice. Keep the actual item id so
-	; Ripen only modifies real Berries.
+	; Berry Juice shares HELD_BERRY, but Ripen doesn't affect it.
 	ldh a, [hBattleTurn]
 	and a
 	ld a, [wEnemyMonItem]

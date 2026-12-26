@@ -21,7 +21,7 @@ REST_SLEEP_TURNS EQU 2
 TREEMON_SLEEP_TURNS EQU 7
 
 ; default move priority
-BASE_PRIORITY EQU 7 ; room for the modern -7..+5 brackets
+BASE_PRIORITY EQU 7 ; room for brackets -7 to +5
 
 ; wPlayerIsSwitching / wEnemyIsSwitching. Bit 0 means the outgoing
 ; battler is still on the field, so Pursuit can intercept it.
@@ -259,8 +259,7 @@ SCREENS_HAZARDS_MASK EQU (1 << SCREENS_SPIKES) | SCREENS_TOXIC_SPIKES_MASK | (1 
 	const WEATHER_SUN_END
 	const WEATHER_SANDSTORM_END
 
-; Cloud Nine leaves the underlying weather and its timer intact while
-; suppressing every mechanical effect. The low bits remain WEATHER_*.
+; The low bits are WEATHER_*. Cloud Nine only suppresses the effects.
 WEATHER_TYPE_MASK EQU %00000111
 WEATHER_SUPPRESSED_F EQU 7
 WEATHER_SUPPRESSED EQU 1 << WEATHER_SUPPRESSED_F

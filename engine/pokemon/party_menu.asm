@@ -33,16 +33,13 @@ InitPartyMenuLayout:
 	call InitPartyMenuWithCancel
 	call InitPartyMenuGFX
 	call WritePartyMenuTilemap
-	call PrintPartyMenuText
-	ret
+	jp PrintPartyMenuText
 
 LoadPartyMenuGFX:
-	; clear any sprites left over from the summary screen (page squares,
-	; caught ball icon) so they can't leak into battle or the overworld
+	; clear sprites left by the summary screen
 	call ClearSprites
 	call LoadFontsBattleExtra
-	; (the caught ball tile is no longer loaded here: party menu balls
-	; were removed, and the load overwrote a battle backpic tile)
+	; (don't load the caught ball tile here, as it would overwrite the backpic)
 	callfar InitPartyMenuPalettes ; engine/color.asm
 	callfar ClearSpriteAnims2
 	ret
@@ -69,8 +66,6 @@ WritePartyMenuTilemap:
 	pop hl
 	jr .loop
 .end
-	; Caught balls are no longer shown here; the summary screen's
-	; orange page displays the caught ball instead.
 	farcall FollowerDrawPartyMarkers
 	pop af
 	ld [wOptions], a
@@ -99,10 +94,7 @@ PlacePartyNicknames:
 	push bc
 	push hl
 	push hl
-; Eggs always render as EGG rather than whatever sits in their nickname slot.
-; The stats screen already hardcodes the name the same way, and this is the
-; only screen that ever prints an Egg's stored nickname, so a slot written by
-; older code (or left half-initialised) can't show up as a truncated name here.
+; Always show EGG, whatever the stored nickname is.
 	ld hl, wPartySpecies
 	ld e, b
 	ld d, 0
@@ -115,7 +107,7 @@ PlacePartyNicknames:
 	ld a, b
 	call GetNick
 	ld a, "@"
-	ld [wStringBuffer1 + 10], a ; cap the name so it can't run into the HP column
+	ld [wStringBuffer1 + 10], a ; keep the name out of the HP column
 .got_name
 	pop hl
 	call PlaceString
@@ -568,73 +560,6 @@ PlacePartyMonMobileBattleSelection:
 .Strings_1_2_3:
 	db "１@", "２@", "３@" ; 1st, 2nd, 3rd
 
-PlacePartyMonCaughtBalls:
-; Show each party mon's caught ball at the left edge of its second row,
-; colored through BG palettes 4-6 (see gfx/stats/caught_balls.pal).
-	ld a, [wPartyCount]
-	and a
-	ret z
-	ld c, a
-	ld b, 0
-	hlcoord 12, 1 ; right edge aligned with the HP label
-.loop
-	push bc
-	push hl
-	call PartyMenuCheckEgg
-	jr z, .next ; eggs haven't been caught in anything yet
-	; a = this mon's caught ball
-	ld a, b
-	push hl
-	ld hl, wPartyMon1Personality
-	ld bc, PARTYMON_STRUCT_LENGTH
-	call AddNTimes
-	ld a, [hl]
-	pop hl
-	and CAUGHT_BALL_MASK
-	cp NUM_CAUGHT_BALLS
-	jr c, .got_ball
-	xor a ; CAUGHTBALL_POKE_BALL
-.got_ball
-	ld e, a
-	ld a, PARTYMENU_BALL_TILE
-	ld [hl], a ; tilemap
-	; color it in the attr map
-	ld d, 0
-	ld hl, CaughtBallPalMap
-	add hl, de
-	ld a, [hl]
-	pop hl
-	push hl
-	ld de, wAttrMap - wTileMap
-	add hl, de
-	ld [hl], a ; attr map
-.next
-	pop hl
-	ld de, 2 * SCREEN_WIDTH
-	add hl, de
-	pop bc
-	inc b
-	dec c
-	jr nz, .loop
-	farcall ApplyAttrMap
-	ret
-
-CaughtBallPalMap:
-; entries correspond to CAUGHTBALL_* constants: BG palette for each ball
-	db 3 ; POKE (red)
-	db 4 ; GREAT (blue)
-	db 2 ; ULTRA (yellow)
-	db 1 ; MASTER (green)
-	db 5 ; HEAVY (gray)
-	db 6 ; LEVEL (brown)
-	db 4 ; LURE (blue)
-	db 2 ; FAST (yellow)
-	db 2 ; FRIEND (yellow)
-	db 5 ; MOON (gray)
-	db 3 ; LOVE (red)
-	db 5 ; PARK (gray)
-	db 1 ; SAFARI (green)
-
 PartyMenuCheckEgg:
 	ld a, LOW(wPartySpecies)
 	add b
@@ -869,14 +794,6 @@ TeachWhichPKMNString:
 
 MoveToWhereString:
 	db "Move to where?@"
-
-ChooseAFemalePKMNString:
-; unused
-	db "Choose a ♀<PK><MN>.@"
-
-ChooseAMalePKMNString:
-; unused
-	db "Choose a ♂<PK><MN>.@"
 
 ToWhichPKMNString:
 	db "To which <PK><MN>?@"

@@ -31,7 +31,7 @@ MahoganyMart1F_MapScripts:
 	return
 
 .Shopkeepers:
-; Also refresh old saves whose hideout was cleared before the shop moved.
+; Older saves may still have the shop closed.
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
 	iffalse .HideGranny
 	setevent EVENT_MAHOGANY_MART_ROCKETS
@@ -199,9 +199,8 @@ MovementData_0x6c412:
 	slow_step RIGHT
 	step_end
 
-; Only one ordinary follow pair exists. Dragonite leads the player while
-; Lance walks a second, map-local RAM movement stream one tile ahead.
-; wc2e6 is the existing secondary movement pointer (SPRITEMOVEDATA_0D).
+; Dragonite leads the player with the normal follow command, while Lance walks
+; one tile ahead with his own movement data (wc2e6).
 MahoganyMartProcessionFirstLeg:
 	ld hl, .LanceMovement
 	ld bc, .End - .LanceMovement
@@ -273,16 +272,6 @@ MahoganyMartStopLanceMovement:
 	add hl, bc
 	ld [hl], STEP_TYPE_00
 	ret
-
-UnknownText_0x6c414:
-	text "Hello, kiddo!"
-
-	para "How would you like"
-	line "some RAGECANDYBAR?"
-
-	para "It's the thing to"
-	line "eat in MAHOGANY!"
-	done
 
 MahogayMart1FPharmacistText_LanceEntered:
 	text "Arrgh… You found"

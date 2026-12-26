@@ -1,9 +1,7 @@
-; Illusion is presentation only. Never replace a battle species, types, DVs,
-; stats, moves, held item, or saved party data with the disguise's data.
-; Slots are stored plus one; zero means no active illusion. Rebuilt on entry.
+; Illusion only changes how the mon looks, never its battle or party data.
+; Slots are stored plus one (0 = no illusion).
 
 InitBattleMonWithIllusion::
-; Relocated from the full Battle Core bank to leave room for display hooks.
 	ld a, MON_SPECIES
 	call GetPartyParamLocation
 	ld de, wBattleMonSpecies
@@ -140,9 +138,8 @@ InitEnemyIllusion::
 InitUserIllusion:
 	xor a
 	call SetUserIllusionSlot
-	; The first enemy is drawn before the player has entered. Its old ability
-	; byte can still belong to the previous battle; check suppression once
-	; both real battlers are installed by RunEntryAbilities instead.
+	; The first enemy is drawn before the player's data is loaded, so
+	; RunEntryAbilities checks suppression later.
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .effective
@@ -227,8 +224,7 @@ InitUserIllusion:
 	jp CopyBytes
 
 OverridePlayerIllusionAppearance::
-; b = fallback species. Returns cosmetic species/DVs in b/hl.
-; Set hl here: the farcall macro uses hl to dispatch, not to pass arguments.
+; b = real species. Returns the shown species in b and DVs in hl.
 	ld hl, wBattleMonDVs
 	call GetPlayerIllusionSlot
 	jr nz, .disguised
@@ -285,9 +281,8 @@ IllusionGender:
 	ld a, d
 	call IllusionGenderRatio
 	ld d, a
-	; GetGenderFromFlags also needs the cosmetic species' gender ratio.
-	; Restore the real ratio immediately: the HUD's EXP bar needs the real
-	; base data, so loading the disguise's full base data here is incorrect.
+	; Use the disguise's gender ratio, then restore it, as the HUD needs the real
+	; base data.
 	ld a, [wBaseGender]
 	push af
 	ld a, d
@@ -330,8 +325,7 @@ CheckIllusionTransformBlocked::
 	ret
 
 IllusionDirectHit::
-; Called only after a connected damaging hit reached the holder, including
-; fainting hits, fixed damage, Future Sight and every hit of a multi-hit move.
+; Called when a damaging hit reached the holder, including a KO.
 	farcall SwitchTurn
 	call GetUserIllusionSlot
 	jr z, .done
@@ -361,8 +355,7 @@ GetUserIllusionSlot:
 	jp GetEnemyIllusionSlot
 
 CheckIllusionSuppression::
-; Ability loss/suppression reveals without the direct-hit Speed reward.
-; Losing Gas never creates a new disguise; only a new entry does that.
+; Losing the ability reveals the mon without the Speed boost.
 	call .side
 	farcall SwitchTurn
 	call .side
@@ -376,13 +369,13 @@ CheckIllusionSuppression::
 	cp ILLUSION
 	ret z
 	; A replacement has already loaded new data; entry clears its slot.
-	jp RevealUserIllusion
+	; fallthrough
 
 RevealUserIllusion:
 	; Keep copied graphics/palette/name active until the in-animation swap cue.
 	call PlayIllusionBreakAnimation
 .animation_done
-	; With battle animations disabled the in-script cue was skipped.
+	; Without battle animations, the cue in the script is skipped.
 	call GetUserIllusionSlot
 	call nz, IllusionRevealDuringWarp
 	; Refresh animated frontpic frames only after LCD distortion has ended.
@@ -392,8 +385,7 @@ RevealUserIllusion:
 	jp StdBattleTextbox
 
 IllusionRevealDuringWarp::
-; Invoked at Transform's picture-update cue while the wave settles. The
-; interpreter has WRAM5 selected, but battler/party data is in WRAM1.
+; The animation has WRAM bank 5 selected, but the data is in bank 1.
 	ldh a, [rSVBK]
 	push af
 	ldh a, [hLCDCPointer]
@@ -413,8 +405,7 @@ IllusionRevealDuringWarp::
 	ld a, [wCurOTMon]
 	ld de, wEnemyMonNick
 .name_area
-	; The destination is the working area. The source belongs to the
-	; actual side, which differs for a partner hit by its ally.
+	; The source belongs to the battler's real side, not its working area.
 	push af
 	ldh a, [hBattleTurn]
 	farcall_a DB_AreaHoldsPlayerMon
@@ -443,8 +434,7 @@ IllusionRevealDuringWarp::
 	ret
 
 IllusionPicDest:
-; hl = a singles pic VRAM address -> de = where it is for the [hBattleTurn]
-; battler (double battles: rVBK = 1 for a right-hand battler)
+; hl = singles pic address. Returns the battler's own in de.
 	ld d, h
 	ld e, l
 	ld a, [wDoubleBattle]
@@ -460,8 +450,8 @@ IllusionPicDest:
 	ret
 
 PrepareIllusionRevealPic::
-; Buffer the real pic before arming the wave, as Transform does. Never wait
-; for graphics with WRAM1 selected while the bank-5 LCD effect is running.
+; Buffer the real pic first, as in Transform. Don't wait with WRAM bank 1
+; selected while the LCD effect runs.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wEnemyMon)
@@ -542,8 +532,7 @@ PrepareIllusionRevealPic::
 	ret
 
 PlayIllusionBreakAnimation:
-; This presentation must not consume a hit or overwrite the attacking move's
-; animation context, particularly during multi-hit and secondary-effect moves.
+; Preserve the attacking move's animation state.
 	ld a, [wNumHits]
 	push af
 	ld a, [wBattleAnimParam]
@@ -571,11 +560,9 @@ PlayIllusionBreakAnimation:
 	ret
 
 BattleAnim_IllusionBreak:
-; Transform's wave grows, the real sprite/palette appears at its update cue,
-; then the wave contracts around the real Pokemon. No palette flash.
+; Transform's wave, revealing the real mon at its peak.
 	anim_1gfx ANIM_GFX_HIT
-	; Inline Transform's opposite-mon protection: animation calls are local
-	; to their script bank, while this script lives beside the Illusion code.
+	; Copied from Transform, as animation calls can't leave their bank.
 	anim_battlergfx_1row
 	anim_bgeffect ANIM_BG_BATTLEROBJ_2ROW, $0, $0, $0
 	anim_wait 6

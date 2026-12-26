@@ -71,19 +71,15 @@ PORTRAIT_HEIGHT       EQU 7 ; tiles
 PORTRAIT_NUM_TILES    EQU PORTRAIT_WIDTH * PORTRAIT_HEIGHT
 PORTRAIT_MAX_MOUTH    EQU 8 ; tiles that may change between the two frames
 PORTRAIT_HEADER_SIZE  EQU 1 + 2 * 2 + PORTRAIT_MAX_MOUTH ; count, 2 colors, cells
-; The portrait sits flush against the right edge of the screen, directly on
-; top of the speech textbox, so it can never cover the NPC being spoken to (who
-; is always beside, above or below the player). Its frame is drawn into the
-; portrait's own outer pixels by tools/trainer_portrait.py, so the frame hugs
-; the picture and takes no extra tiles.
+; At the right edge, on top of the text box. The frame is part of the picture
+; (tools/trainer_portrait.py).
 PORTRAIT_X            EQU SCREEN_WIDTH - PORTRAIT_WIDTH ; 13
 PORTRAIT_Y            EQU (SCREEN_HEIGHT - 6) - PORTRAIT_HEIGHT ; 5 (TEXTBOX_Y is 12)
 PORTRAIT_FRAME_X      EQU PORTRAIT_X
 PORTRAIT_FRAME_Y      EQU PORTRAIT_Y
 PORTRAIT_FRAME_SIZE   EQU PORTRAIT_WIDTH
-; Tiles live in VRAM bank 1 just below the weather tiles. That is the top of
-; the table bank-1 NPCs keep their walking frames in; those are restored when
-; the portrait goes away (only the sprites that actually overlap are touched).
+; VRAM bank 1 tiles below the weather's. NPC walking frames there are restored
+; afterwards.
 PORTRAIT_VTILE        EQU WEATHER_TILE - (PORTRAIT_NUM_TILES + PORTRAIT_MAX_MOUTH) ; $bb
 PORTRAIT_TALK_FRAMES  EQU 8 ; mouth keeps moving this long after the last letter
 PORTRAIT_MOUTH_FRAMES EQU 6 ; frames per mouth open/closed step

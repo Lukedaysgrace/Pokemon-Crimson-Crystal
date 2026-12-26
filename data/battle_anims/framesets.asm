@@ -1,6 +1,5 @@
 ; Battle anim OAM framesets.
-; 3-byte entries (word OAM set id + duration byte) so more than 255 OAM sets
-; can be used (format ported from polishedcrystal).
+; 3-byte entries: OAM set (word), duration.
 
 oamframe: MACRO
 	dw \1
@@ -318,7 +317,7 @@ BattleAnimFrameData:
 	dw .SET_AVALANCHE_ICE_SMALL ; BATTLEANIMFRAMESET_AVALANCHE_ICE_SMALL
 	dw .SET_METEOR_BIG ; BATTLEANIMFRAMESET_METEOR_BIG
 	dw .SET_METEOR_SMALL ; BATTLEANIMFRAMESET_METEOR_SMALL
-; mae-pokeorange ports (2026-07 move expansion animations)
+; ported from mae-pokeorange
 	dw .SET_SMELLINGSALT_L ; BATTLEANIMFRAMESET_SMELLINGSALT_L
 	dw .SET_SMELLINGSALT_R ; BATTLEANIMFRAMESET_SMELLINGSALT_R
 	dw .SET_PALM_STILL ; BATTLEANIMFRAMESET_PALM_STILL
@@ -1384,9 +1383,7 @@ BattleAnimFrameData:
 	oamendanim
 
 .Frameset_a3:
-; Morning Sun's sparkle. BATTLEANIMOAMSET_BD was redefined by the
-; polishedcrystal Gyro Ball port (14 sprites at vtile $29), which made this
-; vanilla frameset draw 14 tiles of garbage past the end of the shine gfx.
+; Morning Sun's sparkle.
 	oamframe BATTLEANIMOAMSET_MORNING_SUN_SPARKLE, 11
 	oamframe BATTLEANIMOAMSET_BE, 11
 	oamframe BATTLEANIMOAMSET_1B, 11
@@ -2142,7 +2139,7 @@ BattleAnimFrameData:
 	oamframe BATTLEANIMOAMSET_95, 60
 	oamdelanim
 
-; mae-pokeorange ports (2026-07 move expansion animations)
+; ported from mae-pokeorange
 .SET_SMELLINGSALT_L:
 	oamframe BATTLEANIMOAMSET_BB, 4
 	oamdelanim
@@ -2388,8 +2385,7 @@ BattleAnimFrameData:
 	oamframe BATTLEANIMOAMSET_E2_PO19,  6
 	oamframe BATTLEANIMOAMSET_E3_PO19,  6
 	oamframe BATTLEANIMOAMSET_E4_PO19,  6
-	; Four complete 32x32 sprites cover half a revolution. Rotate the full
-	; layouts through the other half so each colored arrow follows one arc.
+	; Four sprites cover half a turn, then flipped ones the other half.
 	oamframe BATTLEANIMOAMSET_E1_PO19,  6, OAM_X_FLIP, OAM_Y_FLIP
 	oamframe BATTLEANIMOAMSET_E2_PO19,  6, OAM_X_FLIP, OAM_Y_FLIP
 	oamframe BATTLEANIMOAMSET_E3_PO19,  6, OAM_X_FLIP, OAM_Y_FLIP
@@ -2435,8 +2431,8 @@ BattleAnimFrameData:
 	oamframe BATTLEANIMOAMSET_DISCHARGE_DIAGONAL_REF, 2, OAM_Y_FLIP
 	oamrestart
 
-; mae-pokeorange (sour-apple): the knot loops loosely around the target's
-; feet, then cinches tight (grassknot.png frames $12 -> $09 -> $00).
+; the knot loops around the target's feet, then tightens (frames $12 -> $09 ->
+; $00)
 .Frameset_GRASS_KNOT:
 	oamframe BATTLEANIMOAMSET_GRASS_KNOT_LOOSE, 22
 	oamframe BATTLEANIMOAMSET_CE, 2
@@ -2751,9 +2747,7 @@ BattleAnimFrameData:
 	oamdelanim
 
 .Frameset_TwinBeamGlow:
-; Twin Beam's charge orb: grows quickly through the three glow sizes, then
-; pulses at full size. The charge-up's last clearobjs hands over to
-; .Frameset_TwinBeamOrbFull mid-pulse, so the orb never visibly resets.
+; Twin Beam's orb grows, then pulses. .Frameset_TwinBeamOrbFull continues it.
 	oamframe BATTLEANIMOAMSET_55, 5
 	oamframe BATTLEANIMOAMSET_54, 6
 	oamframe BATTLEANIMOAMSET_53, 4

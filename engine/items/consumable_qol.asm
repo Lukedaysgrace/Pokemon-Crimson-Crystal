@@ -17,8 +17,8 @@ UsePartyItemRepeatedly::
 	push de
 	call GetRepeatableConsumableQuantity
 	pop de
-	ret nc ; exhausted, or no longer in the field
-	; Repeat only if an item was consumed. Cancel and no-effect cases exit.
+	ret nc ; used up, or not in the field
+	; Only repeat if an item was used up.
 	ld a, c
 	sub e
 	ld a, b

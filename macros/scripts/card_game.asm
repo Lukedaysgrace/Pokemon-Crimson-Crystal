@@ -1,6 +1,5 @@
-; Scripts of the card clubs' people. The specials are in engine/tcg/specials.asm, and
-; what is called by callasm in engine/tcg/progress.asm: bank 3 has no room for more
-; specials.
+; Scripts of the card clubs. See engine/tcg/specials.asm and
+; engine/tcg/progress.asm.
 
 checkcardevent: MACRO
 	setval \1 ; CARD_EVENT_*
@@ -23,10 +22,10 @@ addcardcounter: MACRO
 ENDM
 
 card_trade: MACRO
-; Somebody who wants one card for another, once.
-; \1: name, for \1AskText (which ends in a question), \1NoText, \1NoneText (the player
-;     has none), \1InDeckText (only in a deck), \1YesText, \1TradedText and \1AfterText
-; \2, \3: the card given and the one received, TCG_CARD_*
+; Trades one card for another, once.
+; \1: name, for \1AskText (a question), \1NoText, \1NoneText (has none),
+; \1InDeckText (only in a deck), \1YesText, \1TradedText and \1AfterText
+; \2, \3: card given and card received, TCG_CARD_*
 ; \4: CARD_EVENT_*
 	faceplayer
 	opentext
@@ -74,10 +73,9 @@ card_trade: MACRO
 ENDM
 
 card_duelist: MACRO
-; \1: name, for \1AskText (which ends in a question), \1NoText, \1YesText, \1WonText,
-;     \1AfterText (after the packs), \1LostText and \1AgainText (instead of Ask, once
-;     they have been beaten)
-; \2: deck, a TCG_*_DECK
+; \1: name, for \1AskText (a question), \1NoText, \1YesText, \1WonText,
+; \1AfterText (after the packs), \1LostText and \1AgainText (Ask, once beaten)
+; \2: TCG_*_DECK
 	faceplayer
 	opentext
 	setval \2
@@ -123,7 +121,8 @@ card_duelist: MACRO
 ENDM
 
 card_club_master: MACRO
-; the same, for a Club Master who first wants the members beaten, and gives a medal
+; A Club Master: like above, but needs the members beaten first and gives a
+; medal.
 ; \3, \4, \5: the members' decks
 ; Also needs \1LockedText and \1MedalText.
 	faceplayer
@@ -221,7 +220,7 @@ card_club_visitor: MACRO
 ENDM
 
 card_deck_machine: MACRO
-; an Auto Deck Machine that needs a medal
+; An Auto Deck Machine that needs a medal.
 ; \1: name, for \1Text (a question) and \1OffText; \2: the Master's deck
 ; \3: TCG_*_MACHINE
 	opentext
@@ -255,8 +254,8 @@ card_duel_aaron: MACRO
 ENDM
 
 card_cup_round: MACRO
-; A round of the Challenge Cup, for TcgHallClerk1Script. \1: the round, from 0
-; \2: who is next (wStringBuffer3); \3: the player has won; \4: where to go if not
+; A round of the Challenge Cup. \1: round, from 0
+; \2: opponent (wStringBuffer3); \3: the player won; \4: where to go if not
 	setval \1
 	callasm PickCupOpponent
 	special LoadUsedSpritesGFX
@@ -281,8 +280,8 @@ card_cup_round: MACRO
 ENDM
 
 card_dome_enter: MACRO
-; A Grand Master comes to the table. They stand too far up to be on the screen, and
-; what is not on the screen can't walk, so start them at the gate.
+; A Grand Master comes to the table. Objects off screen can't walk, so start
+; at the gate.
 	disappear \1
 	moveobject \1, 8, 3
 	appear \1

@@ -205,8 +205,7 @@ DragonShrineElder1Script:
 	end
 
 .ChooseReward:
-; Offer to teach EXTREMESPEED instead of handing out a DRATINI if the player
-; already has one of its line.
+; If the player already has a Dratini, offer to teach ExtremeSpeed instead.
 	special CheckPartyForDratiniLine
 	ifequal TRUE, .OfferExtremeSpeed
 

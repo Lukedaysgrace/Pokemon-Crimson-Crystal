@@ -1,8 +1,6 @@
-; Custom follower colors (colors 1 and 2 of the follower's OBJ
-; palette; color 0 is transparent and color 3 is black), normal then shiny.
-; Loaded into a sprite palette slot the current map leaves free (see
-; FollowerChooseColorSlot). Species without custom colors use 0s and
-; fall back to FollowerPalettes / FollowerShinyPalettes.
+; Follower colors 1 and 2, normal then shiny. Color 0 is transparent and 3 is
+; black.
+; Species with 0s use FollowerPalettes / FollowerShinyPalettes instead.
 
 FollowerColors::
 	RGB 12,27,23, 31,10, 6, 19,27, 9, 31,10, 6 ; BULBASAUR

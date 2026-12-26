@@ -1,13 +1,5 @@
-; Rocket Executive Theme v1 (first version) - Crimson Crystal. Archive copy, not hooked up.
-; A minor / A Phrygian. tempo 156, notetype 12: ~123 BPM.
-; Intro 4 | A 8 (deep main melody) | B 8 (command) | Build 4 (lead-up,
-; one beat of silence) | Break It Down 8 (bass drop, half-time hook)
-; | Break It Down 2 8 (wub bass, shadowed hook, tom run) | loop to A.
-; Loop: 576 sixteenths, ~4212 sound updates (~70.5 s).
-; Built on the grunt battle theme: its chromatic slither (intro/riser),
-; its A-A-C-Bb hammer rhythm (ostinato/hook) and its A-G#-E melody cell.
-; Ch1: swells / ostinato / pads / riser / hook octave; Ch2: lead;
-; Ch3: saw bass (wave 11); Ch4: drumkit 6 (Rocket kit in drumkits.asm).
+; Rocket Executive Theme v1. Not used in the game.
+; A minor / A Phrygian, tempo 156 (~123 BPM).
 
 Music_RocketExecutiveThemeV1:
 	musicheader 4, 1, Music_RocketExecutiveThemeV1_Ch1

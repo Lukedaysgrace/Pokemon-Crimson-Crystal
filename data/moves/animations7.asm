@@ -1,10 +1,8 @@
-; Sour Apple move upgrades, 2026-10-27.
-; PiaCarrot/mae-pokeorange @ 41a44630a3f712f3f45a157874361234e13e68ca.
-; Bank-local helper scripts and append-only resource ids.
+; Move animations from mae-pokeorange (sour-apple branch). Helpers are copied
+; here, as anim_call can't cross banks.
 
 BattleAnim_Gust_SourApple:
 
-BattleAnim_Sonicboom_SourApple:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GRAY
 	anim_2gfx ANIM_GFX_WIND, ANIM_GFX_HIT
 .loop
@@ -811,8 +809,8 @@ BattleAnim_Poison_Bubble_branch_short_3_SourApple:
 	anim_wait 48
 	anim_ret
 
-; Two deep Crush Claw strikes: violet gashes and bubbles, then mirrored
-; acid-green gashes and bubbles. Clear the first phase before recoloring.
+; Two Crush Claw strikes, violet then green. Clear the first before
+; recoloring.
 BattleAnim_DireClaw_Custom:
 	anim_3gfx ANIM_GFX_TEAR, ANIM_GFX_POISON, ANIM_GFX_HIT
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE

@@ -1,7 +1,5 @@
 BattleTripleKick_Core:
-; triplekick body. Lives in the Battle Effect Overflow bank; the command
-; dispatcher jumps with the Effect Commands bank active, so the command
-; itself is a callfar stub over there (see BattleCommand_TripleKick).
+; triplekick
 
 	ld a, [wKickCounter]
 	ld b, a

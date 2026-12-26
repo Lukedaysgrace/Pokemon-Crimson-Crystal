@@ -62,10 +62,8 @@ GetTrainerAttributes:
 	ld a, [hl]
 	ld [wEnemyTrainerBaseReward], a
 
-; Cache the 16-bit AI flags word in wEnemyTrainerAIFlags so any bank can
-; test AI bits (notably AI_ELITE) without a far read. Battle Tower
-; trainers use the first trainer class's attributes, mirroring the
-; override in AIChooseMove/AI_SwitchOrTryItem.
+; Cache the AI flags, so any bank can check them. Battle Tower uses the first
+; class's.
 	ld hl, TrainerClassAttributes + TRNATTR_AI_MOVE_WEIGHTS
 	ld a, [wInBattleTowerBattle]
 	and a

@@ -2,9 +2,7 @@ SECTION "Abilities", ROMX
 
 GetAbilityName::
 ; in: b = ability constant
-; out: ability name copied to wStringBuffer1
-; wStringBuffer1 lives in banked WRAM ($D000+). Select its bank only for the
-; copy, then restore rSVBK so battle text (<USER>, etc.) still reads WRAM0.
+; out: ability name copied to wStringBuffer1, which is in banked WRAM
 	push hl
 	push de
 	push bc

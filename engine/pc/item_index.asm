@@ -1,10 +1,9 @@
-; Parallel item-index high bytes, one per physical PokeDB record. Copy-on-write
-; storage owns these bytes exactly as it owns the corresponding record. This
-; preserves the 57-byte record layout and all old storage/snapshot pointers.
+; High bytes of the item indexes, one per PokeDB record. Kept separate, so
+; records stay 57 bytes long.
 
 SavedItemHighAddress:
-; hl = physical record address in the currently open bank. Returns carry if
-; it is not a PokeDB record; otherwise opens the sidecar bank and returns hl.
+; hl = record address in the open bank. Returns hl = its high byte with the
+; bank opened, or carry if it isn't a record.
 	ldh a, [hSRAMBank]
 	sub BANK(sBoxMons1A)
 	cp 4

@@ -171,8 +171,7 @@ GetHallOfFameParty:
 	ld a, l
 	ld [de], a
 	inc de
-	; there is no room for the shiny/gender flags in a HoF record, so they
-	; ride in the unused top two bits of the species index
+	; the shiny/gender flags are in the top two bits of the species index
 	push hl
 	ld hl, MON_UNUSED
 	add hl, bc
@@ -234,9 +233,8 @@ GetHallOfFameParty:
 	ret
 
 HOF_GetSpeciesAndFlags:
-; hl = a HoF record's species index. Returns the species ID in a, hl pointing
-; past the index, and the mon's shiny/gender flags in wTempMonUnused (where
-; GetGender and CheckShininess look for a TEMPMON's).
+; hl = species index in a HoF record. Returns a = species ID, hl = the next
+; field, wTempMonUnused = the mon's flags.
 	ld a, [hli]
 	push hl
 	ld h, [hl]
@@ -512,8 +510,7 @@ DisplayHOFMon:
 	ld [hl], "<DOT>"
 	ld a, [wCurPartySpecies]
 	call GetPokemonIndexFromID
-	; show the same regional number as the Pokédex and summary screen
-	; (farcall clobbers hl, so pass the species index in de)
+	; show the regional number (farcall clobbers hl, so use de)
 	ld d, h
 	ld e, l
 	farcall GetRegionalDexNumber_DE

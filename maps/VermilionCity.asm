@@ -21,7 +21,7 @@ VermilionCityTeacherScript:
 	jumptextfaceplayer VermilionCityTeacherText
 
 VermilionCityElmCallScript:
-; Ring on the gym's exit tile, with the ordinary step handler as a fallback.
+; Ring here, or in the step handler if this is skipped.
 	checkflag ENGINE_THUNDERBADGE
 	iffalse .Done
 	checkevent EVENT_ELM_CALLED_AFTER_SURGE
@@ -96,8 +96,7 @@ VermilionCityChantzScript:
 	end
 
 VermilionCityChantzChallenge:
-; Runs straight off the back of the SNORLAX battle, and again if the player
-; talks to him after losing to him.
+; Right after the Snorlax battle, or when talking to him after losing.
 	checkevent EVENT_BEAT_COOLTRAINERM_CHANTZ
 	iftrue .Done
 	checkevent EVENT_VERMILION_CITY_CHANTZ_LEFT

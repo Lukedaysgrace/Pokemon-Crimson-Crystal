@@ -96,9 +96,8 @@ CheckDailyResetTimer::
 	call UpdateShucksReserveStock
 	pop af
 	ret nc
-	; Shucks' Friday show runs past midnight: the reset that first reaches
-	; Saturday's overnight hours (one day after the last reset) keeps that
-	; shift's state, and any other reset clears it.
+	; Shucks' Friday show runs past midnight, so keep its state for the reset
+	; after midnight.
 	ld b, 0
 	ld a, [wDaysSince]
 	cp 1
@@ -153,10 +152,10 @@ UpdateShucksReserveStock:
 	ret z
 	cp SHUCKS_RESERVE_SOLD_LEGACY
 	jr nz, .check_day
-	; Older saves stored a calendar-day flag. Use the saved hour to place
-	; that purchase in the evening or the previous night's overnight hours.
+	; Older saves stored a calendar day, so use the saved hour to place the
+	; purchase.
 	ld a, [wRTC + 1]
-	cp MORN_HOUR ; same split as the purchase in mart.asm (stays right now that NITE_HOUR is 8 PM)
+	cp MORN_HOUR ; same split as in mart.asm
 	ld a, SHUCKS_RESERVE_SOLD_OVERNIGHT
 	jr c, .migrate
 	ld a, SHUCKS_RESERVE_SOLD_EVENING
@@ -253,7 +252,7 @@ CheckPokerusTick::
 	and a
 	jr z, .done ; not even a day has passed since game start
 	ld b, a
-	farcall ApplyPokerusTick
+	call ApplyPokerusTick
 .done
 	xor a
 	ret
@@ -264,19 +263,6 @@ CheckUnusedTwoDayTimer:
 	call GetDaysSince
 	ld hl, wUnusedTwoDayTimer
 	call UpdateTimeRemaining
-	ret
-
-; unused
-	ld hl, wDailyFlags1
-	set DAILYFLAGS1_FISH_SWARM_F, [hl]
-	ret
-
-; unused
-	and a
-	ld hl, wDailyFlags1
-	bit DAILYFLAGS1_FISH_SWARM_F, [hl]
-	ret nz
-	scf
 	ret
 
 RestartLuckyNumberCountdown:

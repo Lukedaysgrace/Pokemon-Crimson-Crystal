@@ -1,7 +1,5 @@
-; More cries imported from Polished Coral (classic note-based versions).
-; Lives in its own bank because "Cries" and "Cries 2" are full.
-; Cry_Espeon is Polished Coral's CRY_ESPEON slot (Crystal's original
-; Tyrogue cry data), which this game had replaced with Aipom's cry.
+; More cries from Polished Coral.
+; Cry_Espeon is Crystal's original Tyrogue cry.
 
 Cry_Exeggutor:
 	musicheader 3, 5, Cry_Exeggutor_Ch5

@@ -1,6 +1,5 @@
-; Background palettes for the five Elite Four chambers and Cerulean Gym. Each
-; has its own tileset (TILESET_KOGAS_ROOM .. TILESET_CERULEAN_GYM, consecutive),
-; so these palettes never touch any other map. Palette 7 stays the text palette.
+; Palettes for the Elite Four rooms and Cerulean Gym (TILESET_KOGAS_ROOM to
+; TILESET_CERULEAN_GYM). Palette 7 is for text.
 
 SECTION "League Room Palettes", ROMX
 

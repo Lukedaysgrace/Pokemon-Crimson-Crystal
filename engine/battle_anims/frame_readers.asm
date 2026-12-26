@@ -1,6 +1,5 @@
 GetBattleAnimFrame::
-; Returns the current frame's OAM set id (16-bit) in hl.
-; Special values (see framesets.asm): $fcff delanim, $fdff dowait,
+; Return the current frame's OAM set in hl, or $fcff delanim, $fdff dowait,
 ; $feff restart, $ffff endanim.
 .loop
 	ld hl, BATTLEANIMSTRUCT_DURATION

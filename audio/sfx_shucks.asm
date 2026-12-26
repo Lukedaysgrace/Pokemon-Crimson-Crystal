@@ -1,5 +1,4 @@
-; Shucks' stage curtains sweep open for the Friday-night show: a fabric
-; whoosh on the noise channel under a quick rolled "ta-da" on pulse 1.
+; Shucks' curtains opening, with a quick "ta-da" on pulse 1.
 
 Sfx_CurtainOpen:
 	musicheader 2, 5, .Fanfare

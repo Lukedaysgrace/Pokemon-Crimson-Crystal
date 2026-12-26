@@ -102,8 +102,7 @@ EvosAttacksPointers2::
 	dw HoOhEvosAttacks
 	dw CelebiEvosAttacks
 
-; CHARMANDER_CLONE through VENUSAUR_CLONE are handled by EvosAttacksPointers2D,
-; which lives in the same bank as their data (see "Evolutions and Attacks 2B").
+; CHARMANDER_CLONE through VENUSAUR_CLONE are in EvosAttacksPointers2D.
 
 ChikoritaEvosAttacks:
 	dbbw EVOLVE_LEVEL, 16, BAYLEEF
@@ -3230,9 +3229,7 @@ GorochuEvosAttacks:
 	dbw 58, VOLT_TACKLE
 	db 0 ; no more level-up moves
 
-; Keep this data in the bank of EvosAttacksPointers2C.
-; Luminescent Platinum level-up moves, filtered to implemented moves.
-; Rest retains its latest canonical level (63); see tools/testdata/jirachi.json.
+; Must be in the bank of EvosAttacksPointers2C.
 JirachiEvosAttacks:
 	db 0 ; no more evolutions
 	dbw 1, WISH
@@ -3338,7 +3335,6 @@ MienshaoEvosAttacks:
 	dbw 66, HI_JUMP_KICK
 	db 0 ; no more level-up moves
 
-; Luminescent 3.0 spine plus missing canonical natural moves.
 HippopotasEvosAttacks:
 	dbbw EVOLVE_LEVEL, 34, HIPPOWDON
 	db 0 ; no more evolutions
@@ -3364,7 +3360,6 @@ HippopotasEvosAttacks:
 	dbw 55, SUPERPOWER
 	db 0 ; no more level-up moves
 
-; Luminescent 3.0 spine plus missing canonical natural moves.
 HippowdonEvosAttacks:
 	db 0 ; no more evolutions
 	dbw 1, SAND_ATTACK

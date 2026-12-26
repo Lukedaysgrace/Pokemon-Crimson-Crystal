@@ -1,6 +1,3 @@
-; 8 unique 56x56 frames, numbered by row in front.png (top row = 0).
-; Original GIF order and holds; rounded cumulatively to 59.7275 Hz.
-; Plays one complete GIF cycle, then returns control to the game.
 	frame 0,  6 ; GIF frame  0: 100 ms
 	frame 1,  9 ; GIF frame  1: 150 ms
 	frame 0,  9 ; GIF frame  2: 150 ms

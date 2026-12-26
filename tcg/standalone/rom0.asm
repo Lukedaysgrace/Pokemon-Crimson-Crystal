@@ -1,10 +1,7 @@
-; ROM0 for a ROM that holds nothing but the TCG banks, for testing them without
-; the rest of Crimson Crystal and for comparing them with the original game.
-; tools/tcg/standalone.py builds it. It does what engine/tcg/swap.asm and
-; Crimson's interrupt vectors do, in the same way, and nothing else.
-;
-; The parameters come from RAM the test harness can write before boot code
-; copies them: SRAM bank 0, a000 up, in the order of wTCGParameters.
+; ROM0 for testing the TCG banks on their own, built by
+; tools/tcg/standalone.py. Does the same as engine/tcg/swap.asm.
+; The parameters are read from SRAM bank 0 at a000, in the order of
+; wTCGParameters.
 
 INCLUDE "constants/hardware.inc"
 INCLUDE "../bin/entry.asm"

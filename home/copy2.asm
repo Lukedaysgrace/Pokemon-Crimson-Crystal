@@ -1,12 +1,10 @@
-; Keep the unrolled loops in ROM0, including when the source is banked ROM.
-; This section fits in the unused space between the vectors and ROM header.
+; Placed in the free space between the vectors and the header.
 PUSHS
 SECTION "Memory copy helpers", ROM0
 
 CopyBytes::
-; Copy bc bytes from hl to de, forwards. Zero length is a no-op.
-; Adapted from Polished Crystal's four-byte loop (home/copy.asm).
-; Preserve carry as the original routine did, including through far callers.
+; Copy bc bytes from hl to de. Preserves af.
+; Unrolled, based on Polished Crystal.
 	push af
 	inc b
 	srl c
@@ -46,8 +44,8 @@ endr
 	ret
 
 ByteFill::
-; Fill bc bytes at hl with a. Preserves a and de; zero length is a no-op.
-; Adapted from Polished Crystal's four-byte loop (home/copy.asm).
+; Fill bc bytes at hl with a. Preserves a and de.
+; Unrolled, based on Polished Crystal.
 	push af
 	inc b
 	srl c

@@ -1,6 +1,5 @@
 ConsumeHeldItem:
-	; Cud Chew only replays Eat; it does not consume the current held item,
-	; overwrite the party item, or record another consumption.
+	; Cud Chew's replay doesn't consume the current item.
 	push hl
 	push bc
 	farcall CudChewReplaying_b

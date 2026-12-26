@@ -114,8 +114,7 @@ StartMenu_DrawSafariStatusBox:
 	hlcoord 0, 0
 	ld b, 3
 	ld c, 7
-	call Textbox
-	ret
+	jp Textbox
 
 StartMenu_PrintSafariStatus:
 ; Steps and balls left in the SAFARI ZONE game, laid out like Red/Blue's:

@@ -12,8 +12,7 @@ OlivineGym_MapScripts:
 	callback MAPCALLBACK_OBJECTS, .LassesCallback
 
 .LassesCallback:
-; The gym trainers only appear once Jasmine has returned to the gym
-; from the lighthouse (after the sick Ampharos event).
+; The trainers come back together with Jasmine.
 	checkevent EVENT_JASMINE_RETURNED_TO_GYM
 	iftrue .ShowLasses
 	disappear OLIVINEGYM_DANIELLE

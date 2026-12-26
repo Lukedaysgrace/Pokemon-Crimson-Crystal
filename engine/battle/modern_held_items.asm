@@ -1,6 +1,4 @@
-; Modern items share the ordinary effective-item getters (including Klutz),
-; consumption history (Harvest/Recycle/Unburden) and native switch paths.
-; METRONOME_ITEM is named separately from the move METRONOME.
+; METRONOME_ITEM is the item, METRONOME is the move.
 
 ModernConsumeUserItem_Core::
 	callfar GetUserItem
@@ -204,16 +202,14 @@ ModernCustapOrder_Core::
 	ret
 
 ModernMetronomeMove_Core::
-; Called once per executed move script, never once per hit.
-	; Landing a delayed strike isn't another action by the current battler.
+; Called once per move. Delayed hits don't count as actions.
 	ld a, [wDBSourcePass]
 	and a
 	ret nz
 	; A new move never inherits another move's Blunder Policy miss.
 	xor a
 	ld [wBlunderPolicyPending], a
-	; A completed charging turn is a successful use: the release gets the
-	; next Metronome boost even though charging dealt no damage.
+	; A completed charging turn counts as a successful use.
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
 	bit SUBSTATUS_CHARGED, a
@@ -236,8 +232,7 @@ ModernMetronomeMove_Core::
 	inc de
 	inc bc
 .got
-	; Gen V+: the chain only continues if the previous use landed. A miss,
-	; a failed move or a turn lost before moving (see DoTurn) resets it.
+	; A miss, failure or lost turn resets the chain.
 	ld a, [bc]
 	push af
 	xor a
@@ -346,8 +341,7 @@ ModernGloveContact_Core::
 ModernQuickPowder_Core::
 	ld h, d
 	ld l, e
-; b = side, hl = effective Speed. Original Ditto identity, exactly as
-; Metal Powder: the multiplier survives Transform (custom Gen II rule).
+; b = side, hl = Speed. Ditto keeps the boost after Transform.
 	push hl
 	ldh a, [hBattleTurn]
 	push af
@@ -464,9 +458,7 @@ ModernScreenDuration_Core::
 	ret
 
 ModernPowerHerbCheck_Core::
-; Carry if the user's Power Herb skips this charge turn. Reached from the
-; charge command, so checkobedience/doturn (PP) have already run, and a
-; sunny Solar Beam has already skipped the charge (item kept).
+; Carry if Power Herb skips the charge turn.
 	callfar GetUserItem
 	ld a, b
 	cp HELD_POWER_HERB
@@ -497,8 +489,7 @@ ModernPowerHerbUse_Core::
 	ret
 
 ModernBlunderPolicy_Core::
-; Only reached by the accuracy roll, never Protect/type/semi-invulnerability.
-; OHKO misses and later Triple Kick/Axel misses do not activate the item.
+; Only accuracy misses count, not OHKO moves or Triple Kick's later hits.
 	ld a, [wAttackMissed]
 	and a
 	ret nz ; an earlier command already blocked the move
@@ -532,8 +523,7 @@ ModernBlunderPolicyMoveEnd_Core::
 	ld a, b
 	cp HELD_BLUNDER_POLICY
 	ret nz
-	; Later commands still see this move's miss state. The failure-text
-	; hook also runs this before Jump Kick's crash damage, so preserve it.
+	; Preserve the miss state for later commands.
 	ld a, [wCurDamage]
 	ld d, a
 	ld a, [wCurDamage + 1]
@@ -569,8 +559,7 @@ ModernThroatSpray_Core::
 	ret nz
 	farcall ModernSoundMoveCheck_Core
 	ret nc
-	; A landed damaging sound move is a successful use even when its
-	; secondary drop then fails (which sets wAttackMissed after the hit).
+	; A damaging sound move succeeds even if its secondary drop fails.
 	farcall ReadAfterMoveAbilitiesPending_Core
 	ld a, b
 	and a
@@ -599,9 +588,7 @@ ModernThroatSpray_Apply::
 	cp HELD_THROAT_SPRAY
 	ret nz
 ModernThroatSpray_Boost:
-	; A successful sound move uses the item even if its boost is capped.
-	; Contrary may lower Special Attack from +6, so the ordinary stat
-	; command must resolve the direction and cap after consumption.
+	; The item is used even if the boost is capped.
 	ld a, [wAttackMissed]
 	push af
 	ld a, [wEffectFailed]
@@ -684,7 +671,7 @@ ModernBigRoot_Core::
 	ret
 
 ModernRecordHit_Core::
-; Called after actual direct HP damage, never Substitute damage.
+; Called after direct HP damage, never Substitute damage.
 	push hl
 	push de
 	push bc
@@ -763,8 +750,8 @@ ModernReactiveSwitch_Core::
 	ld b, 1
 	ret
 .red_trainer
-	; Random forced switch uses the native phazing path. Its ability marker
-	; allows either move order and prevents the incoming mon acting now.
+	; Force a random switch through the phazing code. The marker lets it work in
+	; either move order.
 	ldh a, [hBattleTurn]
 	push af
 	farcall SwitchTurn
@@ -797,7 +784,7 @@ ModernReactiveSwitch_Core::
 	ld b, 1
 	ret
 .mark_action_spent
-	; Mark the replaced side as having spent its old mon's action.
+	; The replaced mon's action is used up.
 	call GetBattleVarAddr
 	ld [hl], $ff
 	ld b, 1
@@ -830,8 +817,7 @@ ModernBerryAnimUser_Core::
 	ret
 
 ModernMoveSuppressesSecondary_Core:
-; Sheer Force removes these move-end item events for boosted moves, just
-; as it removes Pickpocket and Life Orb recoil in the existing engine.
+; Sheer Force removes these effects.
 	farcall GetTrueUserAbility_b
 	ld a, b
 	cp SHEER_FORCE
@@ -889,8 +875,8 @@ ModernHPItemEligibleOpp_Core::
 	ret
 
 ModernCudChewBerry_Core::
-; b is Gold Berry or Salac's held effect. Replay Eat without a held-item
-; threshold, Unnerve check, consumption, or changes to a newly held item.
+; b = Gold Berry's or Salac Berry's effect. Eats it again without consuming
+; anything.
 	ld a, b
 	cp HELD_SALAC_BERRY
 	jr z, .salac
@@ -938,8 +924,7 @@ ModernCudChewBerry_Core::
 	ret
 
 BerryAnimationParam_Core::
-; b = runtime item. Return animation color parameter in b. Unknown berries
-; retain the existing brown palette; non-Berries use parameter 0 upstream.
+; b = item. Returns the animation's color parameter in b. Non-Berries use 0.
 	ld a, b
 	call GetItemIndexFromID
 	ld a, h

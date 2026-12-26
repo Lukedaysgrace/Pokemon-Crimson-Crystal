@@ -1,13 +1,8 @@
 BattleCommand_Mimic:
 ; mimic
-; Gen 1 (Red/Blue) Mimic:
-; - The player picks any one of the target's moves from a menu.
-;   The AI (and both sides of a link battle, to stay in sync) copies a
-;   random one of the target's moves instead.
-; - The copied move replaces Mimic until the battle ends or the user
-;   switches out, and it uses up Mimic's own PP (no fresh 5 PP).
-; - Mimic never misses: its effect script has no checkhit, and it ignores
-;   Fly/Dig-style semi-invulnerability.
+; As in Gen 1: pick any of the target's moves from a menu (random for the AI
+; and in link battles).
+; It lasts until the user switches out, uses Mimic's PP and never misses.
 
 	call ClearLastMove
 	call BattleCommand_MoveDelay
@@ -29,8 +24,7 @@ BattleCommand_Mimic:
 	pop hl
 	ld b, a
 
-; Prefer the slot that was actually used (like Gen 1). Fall back to the
-; first Mimic slot if that slot does not hold Mimic.
+; Use the slot that was selected, or the first one with Mimic.
 	ld a, c
 	cp NUM_MOVES
 	jr nc, .search_mimic
@@ -64,8 +58,7 @@ BattleCommand_Mimic:
 	and a
 	jp z, FailMimic
 	ld b, a
-; Never copy Struggle, and never copy Sketch: Sketch rewrites the permanent
-; party slot it occupies, which here would permanently overwrite Mimic.
+; Sketch would permanently overwrite Mimic's party slot.
 	push bc
 	ld bc, STRUGGLE
 	call CompareMove
@@ -95,8 +88,7 @@ BattleCommand_Mimic:
 	and a
 	jr nz, .random_from_enemy
 IF DEF(DEBUG_BATTLE)
-; Battle tester auto mode has no one to press buttons: copy the foe's
-; first move instead of opening the menu.
+; Battle tester: copy the first move without the menu.
 	ldh a, [hDebugActive]
 	and a
 	jr z, .no_debug_auto

@@ -19,8 +19,8 @@ HiddenPowerGuy:
 	writetext HiddenPowerGuyText2
 	buttonsound
 .ChooseType:
-; Each Pokémon keeps its own Hidden Power type: pick one, hear its current
-; type, then choose the new one (see engine/events/hidden_power_type.asm).
+; Pick a mon, hear its type, then choose a new one (see
+; engine/events/hidden_power_type.asm).
 	writetext HiddenPowerGuyWhichMonText
 	buttonsound
 	special HiddenPowerSelectMon

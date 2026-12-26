@@ -1,7 +1,7 @@
 MACRO portrait
 	db \1 ; tileset
 	db \2 ; palette
-	dw NULL ; was the Super Game Boy palettes, \3
+	dw NULL
 ENDM
 
 PortraitGfxData:

@@ -19,7 +19,7 @@ Route4_MapScripts:
 	return
 
 Route4CeruleanCaveEntrance:
-	; The mouth has a coordinate script instead of an automatic door warp.
+	; Entered through a script, not a warp.
 	special CheckCaughtMew
 	iffalse .Blocked
 	checkpoke MEW
@@ -269,7 +269,7 @@ Route4_MapEvents:
 
 	db 2 ; warp events
 	warp_event  2,  5, MOUNT_MOON, 2
-	; Return anchor on ordinary floor; entry uses the mouth script above.
+	; The exit's destination.
 	warp_event 34,  4, CERULEAN_CAVE_1F, 1
 
 	db 1 ; coord events

@@ -160,17 +160,23 @@ MoveDeletion:
 MoveReminder:
 	ld hl, MoveReminder_IntroText
 	call MoveTutorShared_RemindStart
-	jr c, MoveReminder_CancelNoText
+	jr c, MoveTutorShared_Cancelled
 	ld hl, MoveReminder_WhichMonText
 	call MoveTutorShared_SelectMon
-	jr c, MoveReminder_CancelNoText
+	jr c, MoveTutorShared_Cancelled
 	call MoveReminder_GetRemindableMoves
-	jr z, MoveReminder_NoMoves
+	ld hl, MoveReminder_NoMovesText
+	jr z, MoveTutorShared_PrintCancelled
 	ld hl, MoveReminder_WhichMoveText
+	; fallthrough
+
+MoveTutorShared_TeachMove:
+; Print text hl, then let the player pick a move from the list and teach it.
+; wScriptVar = 0 if the move was learned, or -1 if not.
 	call PrintText
 	call JoyWaitAorB
 	call MoveTutorShared_ChooseMoveToLearn
-	jr c, MoveReminder_SkipLearn
+	jr c, .skip
 	ld a, [wMenuSelection]
 	ld [wPutativeTMHMMove], a
 	ld [wNamedObjectIndexBuffer], a
@@ -179,41 +185,43 @@ MoveReminder:
 	predef LearnMove
 	ld a, b
 	and a
-	jr z, MoveReminder_SkipLearn
+	jr z, .skip
 	call ReturnToMapWithSpeechTextbox
-	xor a ; FALSE
+	xor a
 	ld [wScriptVar], a
 	ret
 
-MoveReminder_SkipLearn:
+.skip
 	call ReturnToMapWithSpeechTextbox
-	ld hl, MoveReminder_CancelText
-	call PrintText
-	jr MoveReminder_CancelNoText
+	ld hl, MoveTutorShared_CancelText
+	; fallthrough
 
-MoveReminder_NoMoves:
-	ld hl, MoveReminder_NoMovesText
+MoveTutorShared_PrintCancelled:
 	call PrintText
-	jr MoveReminder_CancelNoText
+	; fallthrough
 
-MoveReminder_CancelNoText:
+MoveTutorShared_Cancelled:
 	ld a, -1
 	ld [wScriptVar], a
 	ret
 
-MoveReminder_GetRemindableMoves:
+MoveTutorShared_InitList:
+; Empty the move list and load the chosen mon's species.
 	ld hl, wMoveReminderMoveList
 	xor a
 	ld [hli], a
 	dec a
 	ld [hli], a
-	xor a
+	inc a
 	ld [hl], a
-
 	ld a, MON_SPECIES
 	call GetPartyParamLocation
 	ld a, [hl]
 	ld [wCurPartySpecies], a
+	ret
+
+MoveReminder_GetRemindableMoves:
+	call MoveTutorShared_InitList
 
 	ld a, MON_LEVEL
 	call GetPartyParamLocation
@@ -227,7 +235,7 @@ MoveReminder_GetRemindableMoves:
 	push hl
 	call .AddSpeciesMoves
 	pop hl
-	; Follow only this species' actual ancestors, never sibling branches.
+	; Only follow this species' own pre-evolutions.
 	add hl, hl
 	ld bc, PreEvolutionSpecies - 2
 	add hl, bc
@@ -289,7 +297,7 @@ MoveReminder_GetNextEvoAttackByte:
 MoveTutorShared_RemindStart:
 	call PrintText
 	call YesNoBox
-	jp c, MoveTutorShared_RemindCancel
+	jr c, MoveTutorShared_RemindCancel
 	ret
 
 MoveTutorShared_SelectMon:
@@ -389,7 +397,7 @@ MoveTutorShared_AddMoveToList:
 	ld e, a
 	ld d, 0
 	sla e
-	rl d ; full 16-bit offset for historical lists with more than 128 moves
+	rl d ; 16-bit offset, as the list can have over 128 moves
 	inc de
 	add hl, de
 	ld [hl], b
@@ -414,8 +422,8 @@ MoveTutorShared_ChooseMoveToLearn:
 	call SetPalettes
 	; FadeToMenu hides overworld sprites; keep them hidden over the move list.
 	call ClearSprites
-	; NPC text can leave OAM transfers locked. Flush the cleared sprite buffer
-	; for one frame, then preserve the caller's lock throughout the menu.
+	; Text can block OAM updates, so allow one to clear the sprites, then restore
+	; the flag.
 	ldh a, [hOAMUpdate]
 	push af
 	xor a
@@ -503,30 +511,14 @@ MoveReminder_WhichMoveText:
 	line "it learn?"
 	done
 
-MoveReminder_CancelText:
-	text "Come back anytime."
-	done
-
 MoveTutorShared_CancelText:
 	text "Come back anytime."
-	done
-
-.EggText:
-	text "Hey! What am I"
-	line "supposed to teach"
-	cont "an EGG?"
 	done
 
 MoveTutorShared_EggText:
 	text "Hey! What am I"
 	line "supposed to teach"
 	cont "an EGG?"
-	done
-
-.NoMonText:
-	text "You don't have a"
-	line "#MON that can"
-	cont "remember a move."
 	done
 
 MoveTutorShared_NoMonText:
@@ -544,59 +536,18 @@ MoveReminder_NoMovesText:
 EggMoveTutor:
 	ld hl, EggMoveTutorIntroText
 	call MoveTutorShared_RemindStart
-	jr c, EggMoveTutorCancelNoText
+	jp c, MoveTutorShared_Cancelled
 	ld hl, MoveTutorShared_WhichMonText
 	call MoveTutorShared_SelectMon
-	jr c, EggMoveTutorCancelNoText
+	jp c, MoveTutorShared_Cancelled
 	call EggMoveTutor_GetTeachableMoves
-	jr z, EggMoveTutorNoMoves
-	ld hl, EggMoveTutorWhichMoveText
-	call PrintText
-	call JoyWaitAorB
-	call MoveTutorShared_ChooseMoveToLearn
-	jr c, EggMoveTutorSkipLearn
-	ld a, [wMenuSelection]
-	ld [wPutativeTMHMMove], a
-	ld [wNamedObjectIndexBuffer], a
-	call GetMoveName
-	call CopyName1
-	predef LearnMove
-	ld a, b
-	and a
-	jr z, EggMoveTutorSkipLearn
-	call ReturnToMapWithSpeechTextbox
-	xor a ; FALSE
-	ld [wScriptVar], a
-	ret
-
-EggMoveTutorSkipLearn:
-	call ReturnToMapWithSpeechTextbox
-	ld hl, EggMoveTutorCancelText
-	call PrintText
-
-EggMoveTutorCancelNoText:
-	ld a, -1
-	ld [wScriptVar], a
-	ret
-
-EggMoveTutorNoMoves:
 	ld hl, EggMoveTutorNoMovesText
-	call PrintText
-	jr EggMoveTutorCancelNoText
+	jp z, MoveTutorShared_PrintCancelled
+	ld hl, EggMoveTutorWhichMoveText
+	jp MoveTutorShared_TeachMove
 
 EggMoveTutor_GetTeachableMoves:
-	ld hl, wMoveReminderMoveList
-	xor a
-	ld [hli], a
-	dec a
-	ld [hli], a
-	xor a
-	ld [hl], a
-
-	ld a, MON_SPECIES
-	call GetPartyParamLocation
-	ld a, [hl]
-	ld [wCurPartySpecies], a
+	call MoveTutorShared_InitList
 
 	callfar GetLowestEvolutionStage
 
@@ -615,16 +566,11 @@ EggMoveTutor_GetTeachableMoves:
 	call GetFarHalfword
 	ld b, h
 	ld c, l
+	pop hl
 	ld a, b
-	cp HIGH(-1)
-	jr nz, .check_move
-	ld a, c
-	cp LOW(-1)
-	jr nz, .check_move
-	pop hl
-	jr .done_moves
-.check_move
-	pop hl
+	and c
+	inc a ; -1 ends the list
+	jr z, .done_moves
 	inc hl
 	inc hl
 	call MoveTutorShared_CheckAlreadyInList
@@ -654,10 +600,6 @@ EggMoveTutorIntroText:
 
 EggMoveTutorWhichMoveText:
 	text "Which move?"
-	done
-
-EggMoveTutorCancelText:
-	text "Come back anytime."
 	done
 
 EggMoveTutorNoMovesText:

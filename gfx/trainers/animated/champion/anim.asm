@@ -1,7 +1,4 @@
-; Lance (CHAMPION / CHAMPION_REMATCH) battle picture animation.
-; frame <index in front.png>, <duration in frames>
-; Timing follows the supplied 10 fps source animation (one source frame
-; is about 6 Game Boy frames). The last frame is held on screen afterwards.
+; Lance's animation: frame index, duration. The last frame stays on screen.
 	frame 0, 18 ; cape closed
 	frame 1, 12 ; cape closed, shifting
 	frame 2, 06 ; cape opening

@@ -1,6 +1,5 @@
 AI_EnemyIsTrapped::
-; Double battles (DB_CheckEnemyTrapped): carry if the loaded player battler
-; keeps the loaded enemy in, by the same rules as AI_SwitchOrTryItem.
+; Doubles: carry if the loaded player mon traps the loaded enemy.
 	ld a, [wEnemyMonType1]
 	cp GHOST
 	jr z, .ability
@@ -33,8 +32,7 @@ AI_SwitchOrTryItem:
 	farcall CheckEnemyLockedIn
 	ret nz
 
-	; Ghosts ignore binding and Mean Look, just as on the player's switch
-	; path. CheckPlayerTrapsEnemy below also exempts them from abilities.
+	; Ghosts can't be trapped.
 	ld a, [wEnemyMonType1]
 	cp GHOST
 	jr z, .check_trap_ability
@@ -54,7 +52,7 @@ AI_SwitchOrTryItem:
 	jr c, DontSwitch
 
 	ld hl, TrainerClassAttributes + TRNATTR_AI_ITEM_SWITCH
-	ld a, [wInBattleTowerBattle] ; always load the first trainer class in wTrainerClass for BattleTower-Trainers
+	ld a, [wInBattleTowerBattle] ; Battle Tower trainers all use the first class
 	and a
 	jr nz, .ok
 
@@ -63,7 +61,7 @@ AI_SwitchOrTryItem:
 	ld bc, NUM_TRAINER_ATTRIBUTES
 	call AddNTimes
 .ok
-	; elite trainers switch deliberately, never on a dice roll
+	; elite trainers never switch at random
 	call AIEliteCheck
 	jp c, AIEliteSwitchOrItem
 	bit SWITCH_OFTEN_F, [hl]
@@ -79,7 +77,7 @@ DontSwitch:
 	ret
 
 SwitchOften:
-	callfar CheckAbleToSwitch
+	call CheckAbleToSwitch
 	ld a, [wEnemySwitchMonParam]
 	and $f0
 	jp z, DontSwitch
@@ -114,7 +112,7 @@ SwitchOften:
 	jp AI_TrySwitch
 
 SwitchRarely:
-	callfar CheckAbleToSwitch
+	call CheckAbleToSwitch
 	ld a, [wEnemySwitchMonParam]
 	and $f0
 	jp z, DontSwitch
@@ -148,7 +146,7 @@ SwitchRarely:
 	jp AI_TrySwitch
 
 SwitchSometimes:
-	callfar CheckAbleToSwitch
+	call CheckAbleToSwitch
 	ld a, [wEnemySwitchMonParam]
 	and $f0
 	jp z, DontSwitch
@@ -391,12 +389,12 @@ AI_Items:
 	ld a, [bc]
 	bit CONTEXT_USE_F, a
 	jr nz, .CheckHalfOrQuarterHP
-	callfar AICheckEnemyHalfHP
+	call AICheckEnemyHalfHP
 	jp c, .DontUse
 	ld a, [bc]
 	bit UNKNOWN_USE_F, a
 	jp nz, .CheckQuarterHP
-	callfar AICheckEnemyQuarterHP
+	call AICheckEnemyQuarterHP
 	jp nc, .UseHealItem
 	call BattleRandom
 	cp 50 percent + 1
@@ -404,7 +402,7 @@ AI_Items:
 	jp .DontUse
 
 .CheckQuarterHP:
-	callfar AICheckEnemyQuarterHP
+	call AICheckEnemyQuarterHP
 	jp c, .DontUse
 	call BattleRandom
 	cp 20 percent - 1
@@ -412,9 +410,9 @@ AI_Items:
 	jr .UseHealItem
 
 .CheckHalfOrQuarterHP:
-	callfar AICheckEnemyHalfHP
+	call AICheckEnemyHalfHP
 	jp c, .DontUse
-	callfar AICheckEnemyQuarterHP
+	call AICheckEnemyQuarterHP
 	jp nc, .UseHealItem
 	call BattleRandom
 	cp 20 percent - 1
@@ -445,7 +443,7 @@ AI_Items:
 	jp .Use
 
 .asm_382ae ; This appears to be unused
-	callfar AICheckEnemyMaxHP
+	call AICheckEnemyMaxHP
 	jr c, .dont_use
 	push bc
 	ld de, wEnemyMonMaxHP + 1
@@ -462,7 +460,7 @@ AI_Items:
 	ld a, c
 	cp b
 	jp c, .check_50_percent
-	callfar AICheckEnemyQuarterHP
+	call AICheckEnemyQuarterHP
 	jr c, .check_40_percent
 
 .check_50_percent
@@ -736,10 +734,8 @@ AI_Switch:
 	call PrintText
 
 .skiptext
-	; Natural Cure / Regenerator for the outgoing mon. This must run AFTER
-	; the battle->party status/HP copy above (which would overwrite the
-	; heal) and after Pursuit resolved, matching canon order. Covers every
-	; enemy switch path: AI switches, link switches, EnemyMonEntrance.
+	; Natural Cure and Regenerator. Must run after the HP copy above, which would
+	; overwrite the heal.
 	farcall RunEnemySwitchOutAbilities
 	ld a, 1
 	ld [wBattleHasJustStarted], a
@@ -760,12 +756,6 @@ AI_Switch:
 TextJump_EnemyWithdrew:
 	text_far Text_EnemyWithdrew
 	text_end
-
-Function384d5: ; This appears to be unused
-	call AIUsedItemSound
-	call AI_HealStatus
-	ld a, FULL_HEAL_RED ; X_SPEED
-	jp PrintText_UsedItemOn_AND_AIUpdateHUD
 
 AI_HealStatus:
 	ld a, [wCurOTMon]

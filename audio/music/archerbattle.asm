@@ -1,11 +1,5 @@
-; Archer Battle - Crimson Crystal. Extended v3 / v1 arrangement.
-; A minor / A Phrygian; tempo 156, notetype 12 (~123 BPM).
-; Intro 4 | Main 8 | v3 Lead-up 8 | Wobble 4 | Toccata 4
-; | adapted v1 Command bridge 4 | v1 Rise 4 | v1 Half-time hook 8
-; | v3 Breakdown 4 | v3 Final drop 4 | loop to intro bar 3.
-; First pass: 52 bars (~101.9 s). Loop: 50 bars, 800 sixteenths (~97.9 s).
-; All four channels stay aligned, including the 32nd-note bass/snare runs.
-; The originals remain in rocketexecutivethemev1.asm and v3.asm.
+; Archer Battle: v3's arrangement with parts of v1.
+; A minor / A Phrygian, tempo 156 (~123 BPM). Loops from intro bar 3.
 
 Music_ArcherBattle:
 	musicheader 4, 1, Music_ArcherBattle_Ch1
@@ -512,8 +506,7 @@ Music_ArcherBattle_Ch1_Toccata:
 
 ; CommandBridge: 4 bars (v1).
 Music_ArcherBattle_Ch1_CommandBridge:
-; Clean A-minor landing: one pulse lead over rounded bass; no counterline.
-; Keep the lead pitches in the surrounding register into v1's F3 phrase.
+; One lead over the bass, near the range of v1's F3 phrase.
 	notetype 12, $94
 	note __, 16
 	notetype 12, $77
@@ -1458,8 +1451,6 @@ Music_ArcherBattle_Ch2_Toccata:
 
 ; CommandBridge: 4 bars (v1).
 Music_ArcherBattle_Ch2_CommandBridge:
-; Clean A-minor landing: one pulse lead over rounded bass; no counterline.
-; Keep the lead pitches in the surrounding register into v1's F3 phrase.
 	notetype 12, $a4
 	sound_duty 2, 2, 2, 2
 	vibrato 0, 0
@@ -2704,8 +2695,6 @@ Music_ArcherBattle_Ch3_Toccata:
 
 ; CommandBridge: 4 bars (v1).
 Music_ArcherBattle_Ch3_CommandBridge:
-; Clean A-minor landing: one pulse lead over rounded bass; no counterline.
-; Keep the lead pitches in the surrounding register into v1's F3 phrase.
 	notetype 12, $10
 	octave 1
 	note A_, 2
@@ -3638,8 +3627,6 @@ Music_ArcherBattle_Ch4_Toccata:
 
 ; CommandBridge: 4 bars (v1).
 Music_ArcherBattle_Ch4_CommandBridge:
-; Clean A-minor landing: one pulse lead over rounded bass; no counterline.
-; Keep the lead pitches in the surrounding register into v1's F3 phrase.
 	notetype 12
 	note C_, 2
 	note D#, 1

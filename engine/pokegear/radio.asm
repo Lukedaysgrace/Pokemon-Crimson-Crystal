@@ -203,8 +203,7 @@ OaksPKMNTalk4:
 	push de
 	farcall LookUpGrassJohtoWildmons
 
-	; Generate a number, either 0, 1, or 2, to choose a time of day.
-	; Can't pick 3 since dusk does not have wild data.
+	; Pick a time of day. Dusk has no wild data.
 .loop2
 	call Random
 	maskbits NUM_DAYTIMES
@@ -1877,7 +1876,6 @@ CopyRadioTextToRAM:
 	jp CopyBytes
 
 .far
-; (formerly FarCopyRadioText in home/battle.asm; moved out of ROM0)
 	inc hl
 	ld a, [hli]
 	ld e, a

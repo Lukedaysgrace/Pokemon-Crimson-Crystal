@@ -18,8 +18,7 @@ CopyMonToTempMon:
 	ld bc, PARTYMON_STRUCT_LENGTH
 	cp OTPARTYMON
 	jr z, .copywholestruct
-	; BOXMON: stored mons are decoded into wTempMon by the storage backend
-	; (GetStorageBoxMon) before any consumer runs, so there is nothing to copy.
+	; BOXMON: already decoded into wTempMon by GetStorageBoxMon.
 	jr .done
 
 .copywholestruct

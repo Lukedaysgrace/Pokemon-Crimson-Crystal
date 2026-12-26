@@ -1,7 +1,5 @@
-; Hostess Battle - Crimson Crystal. Shucks' Friday-night stage show.
-; D minor (harmonic), tempo 156, notetype 12 (~123 BPM club groove).
-; Intro 4 | A (melody) 8 | B (club riff) 8 | Build 4 | Drop 8 | Bridge 4 | loop to A.
-; First pass: 36 bars (~70 s). Loop: 32 bars. All four channels stay aligned.
+; Hostess Battle: Shucks' Friday night show.
+; D minor, tempo 156 (~123 BPM).
 
 Music_HostessBattle:
 	musicheader 4, 1, Music_HostessBattle_Ch1

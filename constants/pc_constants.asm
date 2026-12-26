@@ -42,7 +42,7 @@ NUM_BILLS_PC_THEMES EQU const_value
 	const RELEASE_OK
 	const RELEASE_LAST_HEALTHY
 	const RELEASE_EGG
-	const RELEASE_HM ; reserved: Polished defines it but never returns it; neither do we
+	const RELEASE_HM ; unused
 	const RELEASE_EMPTY
 
 ; SwapStorageBoxSlots results
@@ -64,7 +64,7 @@ NUM_BILLS_PC_THEMES EQU const_value
 	const PCSTORE_CUR_BOX       ; placed in the current box
 	const PCSTORE_OTHER_BOX     ; current box full; placed in another box (wCurBox switched)
 	const PCSTORE_FULL          ; every logical slot is full
-	const PCSTORE_SAVE_REQUIRED ; logical room exists but the database is full until a save
+	const PCSTORE_SAVE_REQUIRED ; there is a free slot, but no free record until a save
 
 ; Cursor modes
 	const_def
@@ -98,6 +98,6 @@ PCANIM_QUICKFRAMES EQU  9
 	const PAL_PC_SHADOW
 
 ; Save file format
-SAVE_FORMAT_BEFORE_TM55 EQU 8 ; Beldum line added, Dex flag arrays grew to 64 bytes
+SAVE_FORMAT_BEFORE_TM55 EQU 8 ; Dex flag arrays grew to 64 bytes
 SAVE_FORMAT_VERSION EQU 9 ; TM55 uses a reserved byte. Version 8 still loads.
-; 7: Bloodmoon Teddiursa/Ursaring removed, species IDs after Aegislash shifted; clean break (older versions, including the old v3/v4 upgrade path, are rejected)
+; 7: species IDs after Aegislash shifted; older versions are rejected

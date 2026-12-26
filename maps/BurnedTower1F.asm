@@ -142,8 +142,8 @@ BurnedTowerRivalBattleScript:
 	warpcheck
 	end
 
-; The original G/S approach scene can run in every tower scene, before or
-; after the rival. Talking to Dick also starts his one-time battle.
+; Can start before or after the rival battle, in every scene. Talking to Dick
+; also starts it.
 FirebreatherDickFight:
 	checkevent EVENT_BEAT_FIREBREATHER_DICK
 	iftrue .Done

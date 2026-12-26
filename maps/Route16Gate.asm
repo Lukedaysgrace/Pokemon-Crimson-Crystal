@@ -16,9 +16,7 @@ Route16GateOfficerScript:
 Route16GateBicycleCheck:
 	checkitem BICYCLE
 	iftrue .HasRide
-	; The Bike Shop hands out a SKATEBOARD instead if the player picks it,
-	; and the BICYCLE is then never offered again. Cycling Road forces the
-	; player onto a bike anyway, so either one gets them through.
+	; The Bike Shop gives out a Bicycle or a Skateboard, so accept either.
 	checkitem SKATEBOARD
 	iffalse .NoBicycle
 .HasRide:

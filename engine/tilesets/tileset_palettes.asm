@@ -94,8 +94,7 @@ LoadSpecialMapPalette:
 	cp TOWN
 	jr z, .outdoor_ok
 	cp ROUTE
-	jr z, .outdoor_ok
-	jp .do_nothing
+	jp nz, .do_nothing
 .outdoor_ok
 ; hl = base palette; add (time of day) * 8 palettes.
 	ld a, [wTimeOfDayPal]
@@ -114,7 +113,7 @@ LoadSpecialMapPalette:
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
 	farcall ApplyOceanPalette ; open-sea maps: sand-coloured foam on the normal water palette
-	farcall ApplyGlassyPondPalette ; glassy ponds: still water in colour 0, under the cloud reflections
+	farcall ApplyGlassyPondPalette ; still water in color 0
 	call ApplyPuddlePalettes
 	call ApplySafariNorthPlantPalette
 	farcall LoadGoldenrodStreetlightPalette
@@ -184,24 +183,12 @@ LoadSpecialMapPalette:
 	and a
 	ret
 
-; Puddle blocks draw the ground around the water in their own palette, so
-; the ground at their edges matches the blocks around them. This sets that
-; palette up on the maps that have puddles. Everything is copied from the
-; palettes just loaded, so it follows johto.pal / johto_modern.pal /
-; kanto.pal at every time of day, and the weather tint (which treats colours
-; 1-3 alike) still keeps the edges matching.
-;  - Path puddles use the water palette, with the grey dots of the dirt path
-;    in colour 3. Water itself only uses colours 0-2 on these maps (and on the
-;    edges of their neighbours that show on screen), so colour 3 is set to
-;    the dot grey (gray colour 1).
-;  - Grass puddles (Lake of Rage) use the red slot, unused there, set to the
-;    three grass colours plus the puddle's water (water colour 1). Their rim
-;    is drawn in the darkest grass colour.
-;  - The SAFARI ZONE needs its red slot (entrance mat, pink trees), so its
-;    grass puddles are block $F0, a copy of $D7 in the yellow slot, which gets
-;    the same colours (PUDDLES_GRASS_YELLOW).
-; A map listed here must not use the colour it gives up (see above), or show
-; another map's edge that does; Route 43 is the one exception, handled by
+; Puddle palettes, built from the loaded ones so the edges match the ground:
+; - Path puddles: water color 3 becomes the path's gray.
+; - Grass puddles (Lake of Rage): the red slot gets the grass colors and the
+; water.
+; - Safari Zone: same, but in the yellow slot (block $F0).
+; Maps listed here can't use the replaced colors. See also
 ; UpdateRoute43PuddlePalette.
 
 DEF PUDDLES_PATH  EQU 0
@@ -230,16 +217,13 @@ PuddlePaletteMaps:
 	puddle_map FUCHSIA_CITY,  PUDDLES_PATH
 	db -1
 
-; Route 43 runs straight into Mahogany Town, whose snowy trees need water
-; colour 3 to stay black. From this row down, Mahogany's top edge can be on
-; screen, and the southern puddle (block row 22) no longer can.
+; From this row down, Mahogany's snowy trees can be on screen and need water
+; color 3 to be black.
 DEF ROUTE_43_MAHOGANY_VIEW_Y EQU 50
 
 ApplySafariNorthPlantPalette:
-; SAFARI ZONE NORTH's lily pads ($BE-$C0) draw in the roof slot, like the
-; OLIVINE FISHING COVE's, so that slot gets the cove's floating plant colours
-; for the current time of day (LoadMapRoofPalette leaves it alone there).
-; The flowers share the slot, so they look like the cove's flowers too.
+; Safari Zone North's lily pads use the roof slot with the cove's plant
+; colors.
 	ld a, [wMapGroup]
 	cp GROUP_SAFARI_ZONE_NORTH
 	ret nz
@@ -263,8 +247,7 @@ ApplySafariNorthPlantPalette:
 	jp FarCopyWRAM
 
 ApplyPuddlePalettes:
-; (wMapGroup, wMapNumber and wYCoord are in another WRAM bank than wBGPals1,
-; so everything that reads them happens before switching banks.)
+; The map variables are in another WRAM bank, so read them first.
 	call GetPuddleMapType
 	ret c
 	cp PUDDLES_GRASS
@@ -359,10 +342,8 @@ Route43ShowsMahogany:
 	ret
 
 UpdateRoute43PuddlePalette::
-; Called every overworld frame on Route 43's map group. Gives water colour 3
-; the path dots' grey while the puddles can be on screen and back its own
-; black while Mahogany Town's edge can be, rebuilding the shown palettes
-; only when that changes.
+; Called every frame on Route 43's map group. Switches water color 3 between
+; the path's gray and black, depending on what is on screen.
 	ld a, [wMapNumber]
 	cp MAP_ROUTE_43
 	ret nz
@@ -422,8 +403,7 @@ LoadBattleTowerPalette:
 	ld de, wBGPals1
 	ld hl, BattleTowerPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jp FarCopyWRAM
 
 BattleTowerPalette:
 INCLUDE "gfx/tilesets/battle_tower.pal"

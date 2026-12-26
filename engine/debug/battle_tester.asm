@@ -1,28 +1,17 @@
-; Battle tester (debug builds only; assembled when DEBUG_BATTLE is defined).
-;
-; Three consumers, one mechanism:
-;   1. A DEBUG entry on the start menu opens an editor for both sides of a
-;      wild battle: species, level, ability, item, moves, DVs, HP, status.
-;   2. The Python harness (tools/battletest/) writes the same request block
-;      (wDebugMagic..wDebugEnemy, WRAMX bank 2) directly and drives the game
-;      through it with no button input at all.
-;   3. In auto mode (DEBUGFLAG_AUTO) the battle plays itself: the battle menu
-;      is skipped and player moves come from wDebugMoveScript. The engine
-;      pauses at wDebugTurnTarget so the harness can read WRAM and assert.
-;
-; The request describes mons by their true 16-bit species/move indexes; this
-; module converts them to the 8-bit runtime IDs (engine/16/) and builds mons
-; through the engine's own init paths (TryAddMonToParty, LoadEnemyMon), so
-; every derived stat is derived by the same code the real game uses.
-;
-; State machine (wDebugState):
-;   $00 IDLE   not in tester
-;   $01 MENU   debug menu open, awaiting a request (fixture point)
-;   $02 INIT   request consumed, battle initialising
-;   $03 READY  both mons in, entry abilities done, overrides applied
-;   $04 WAIT   requested turn count complete - assertion point
-;   $05 DONE   battle over, party restored
-;   $FF ERROR  request rejected
+; Battle tester (only if DEBUG_BATTLE is defined).
+; Runs from the DEBUG start menu entry, or from tools/battletest/, which
+; writes the same request (wDebugMagic to wDebugEnemy).
+; With DEBUGFLAG_AUTO, the battle plays itself using wDebugMoveScript and
+; stops at wDebugTurnTarget.
+; Requests use 16-bit IDs, and mons are built with the game's own code.
+; wDebugState:
+; $00 IDLE   not in tester
+; $01 MENU   debug menu open, awaiting a request
+; $02 INIT   battle initialising
+; $03 READY  both mons in, overrides applied
+; $04 WAIT   requested turns done
+; $05 DONE   battle over, party restored
+; $FF ERROR  request rejected
 
 DEBUGSTATE_IDLE  EQU $00
 DEBUGSTATE_MENU  EQU $01
@@ -34,27 +23,26 @@ DEBUGSTATE_ERROR EQU $FF
 
 DEBUGFLAG_AUTO EQU 0 ; bit of wDebugBattleFlags
 DEBUGFLAG_DOUBLE EQU 1 ; double battle (engine/battle/double_battle*.asm)
-DEBUGFLAG_SIX EQU 2 ; six-Pokemon teams: slots 5 and 6 reuse the slot 3/4 blocks (harness hook)
+DEBUGFLAG_SIX EQU 2 ; slots 5 and 6 reuse the blocks of 3 and 4
 
-; Scripted actions in wDebugMoveScript. Values 1..4 select move slots and
-; $80..$83 switch to party slots 1..4; $ff attempts to run from battle.
+; wDebugMoveScript: 1-4 use a move, $80-$83 switch to a party slot, $ff runs.
 DEBUGACTION_RUN EQU $ff
 
-; wDebugControl commands (written by the harness while state is WAIT)
+; wDebugControl commands, written by the test tools
 DEBUGCTL_CONTINUE EQU 1 ; raised wDebugTurnTarget; run more turns
 DEBUGCTL_END      EQU 2 ; end the battle now
 
 ; Offsets into a per-side request block (wDebugPlayer1/2, wDebugEnemy)
-dbg_SPECIES      EQU  0 ; dw, 16-bit index; 0 = slot unused (player 2 only)
+dbg_SPECIES      EQU  0 ; dw, 0 = unused (player 2 only)
 dbg_LEVEL        EQU  2
-dbg_ABILSLOT     EQU  3 ; 0 = slot 1, 1 = slot 2, 2 = hidden
+dbg_ABILSLOT     EQU  3 ; 0-1, or 2 = hidden ability
 dbg_ABILOVERRIDE EQU  4 ; 0 = none, $ff = NO_ABILITY, else forced post-entry
 dbg_ITEM         EQU  5
-dbg_MOVES        EQU  6 ; 4 x dw, 16-bit indexes; all zero = keep learnset
+dbg_MOVES        EQU  6 ; 4 x dw, all 0 = keep learnset
 dbg_DVS          EQU 14 ; dw
 dbg_HPPCT        EQU 16 ; 1-100; 0 = 100
 dbg_STATUS       EQU 17 ; raw status byte
-dbg_STATLEVELS   EQU 18 ; ds 7; [0] = 0 -> no stat stage override
+dbg_STATLEVELS   EQU 18 ; ds 7; [0] = 0 -> keep
 dbg_SUBSTATUS    EQU 25 ; ds 5; ORed into w{Player,Enemy}SubStatus1-5
                         ; post-entry (player1/enemy only; player2's field
                         ; is ignored - substatus belongs to the active mon)
@@ -69,9 +57,8 @@ DEBUG_ABILITY_LOG_ENTRIES EQU 16
 SECTION "Debug Battle Tester", ROMX, BANK[$8F]
 
 DebugLogTextRam::
-; de = the RAM string TextCommand_RAM is about to render. Record exactly the
-; bytes PlaceString will see, including the active WRAM bank. This routine is
-; debug-build-only and preserves every register.
+; de = string for TextCommand_RAM. Records its bytes for the harness.
+; Preserves all registers.
 	ldh a, [hDebugActive]
 	and a
 	ret z
@@ -133,9 +120,7 @@ DebugLogTextRam::
 	ret
 
 DebugLogAbilityActivation::
-; b = ability id whose banner is about to be presented. Debug-only semantic
-; trace for banners, which do not pass their labels through TextCommand_RAM.
-; Preserve every register so this can be farcalled from the battle engine.
+; b = ability. Records its banner for the harness. Preserves all registers.
 	ldh a, [hDebugActive]
 	and a
 	ret z
@@ -322,8 +307,7 @@ DebugBattleSetup::
 
 	call DebugBackupParty
 
-	; double battles started from the DEBUG menu: a missing second mon on
-	; either side is a copy of the first, so one page of setup is enough
+	; doubles from the menu: copy the first mon if the second is missing
 	ld hl, wDebugBattleFlags
 	call DebugPeek
 	bit DEBUGFLAG_DOUBLE, a
@@ -366,8 +350,7 @@ DebugBattleSetup::
 	ld de, wDebugPlayer4
 	ld b, 3
 	call .maybe_mon
-	; six-Pokemon teams: the harness refills the slot 3/4 blocks with the
-	; fifth and sixth Pokemon at this hook, then they are built again
+	; the harness puts mons 5 and 6 in the slot 3/4 blocks here
 	ld hl, wDebugBattleFlags
 	call DebugPeek
 	bit DEBUGFLAG_SIX, a
@@ -406,12 +389,9 @@ DebugBattleSetup::
 	call DebugPeek
 	or b
 	jr z, .wild
-	; any existing class/ID works; the read party is replaced from the
-	; request by DebugModifyOTParty (hooked after ReadTrainerParty).
-	; SCHOOLBOY: SWITCH_OFTEN AI, no items - the AI will actually use
-	; its second mon, which is the point of trainer mode. A request may
-	; name another class (wDebugEnemyClass, e.g. FALKNER for AI_ELITE) to
-	; exercise the smarter scoring layers; the party is still replaced.
+	; DebugModifyOTParty replaces the party, so any trainer works.
+	; SCHOOLBOY has no items and switches often. wDebugEnemyClass picks another
+	; class.
 	ld hl, wDebugEnemyClass
 	call DebugPeek
 	and a
@@ -511,10 +491,8 @@ DebugBasePtr:
 	ret
 
 DebugBuildPartyMon:
-; de = request block (debug bank), b = target party slot (must equal
-; current wPartyCount). Builds the mon with the engine's own code, then
-; applies the request's overrides and re-derives stats.
-	; stash the request base
+; de = request block, b = party slot (must be wPartyCount). Builds the mon,
+; then applies the overrides.
 	ld a, e
 	ldh [hDebugNum], a
 	ld a, d
@@ -698,7 +676,7 @@ DebugBuildPartyMon:
 	ld c, dbg_HPPCT
 	call DebugReqByte
 	pop bc
-	call DebugHPFromPercent ; bc = maxhp, a = pct -> bc = hp
+	call DebugHPFromPercent ; a = percent
 	push bc
 	ld bc, MON_HP
 	call DebugBasePtr
@@ -709,8 +687,7 @@ DebugBuildPartyMon:
 	ret
 
 DebugHPFromPercent:
-; bc = max HP (big endian b=high), a = percent (0 or >100 -> 100)
-; returns bc = HP (big endian)
+; bc = max HP, a = percent (0 or >100 -> 100). Returns bc = HP.
 	and a
 	jr z, .full
 	cp 100
@@ -749,9 +726,7 @@ DebugHPFromPercent:
 ; ==============================================================
 
 DebugModifyOTParty::
-; Replace the trainer's read party with the request's enemy mons. The
-; send-out then flows through the engine's own LoadEnemyMon, so entry
-; abilities, status and items behave exactly as a real trainer's would.
+; Replace the trainer's party with the requested mons.
 	call DebugGetState
 	cp DEBUGSTATE_INIT
 	ret nz
@@ -761,7 +736,7 @@ DebugModifyOTParty::
 	inc hl
 	call DebugPeek
 	or b
-	ret z ; wild-mode request that stumbled into a trainer: leave it be
+	ret z ; not a trainer request
 
 	xor a
 	ld [wOTPartyCount], a
@@ -1035,9 +1010,8 @@ DebugBattleTurnHook::
 	ret
 
 DebugApplyPostEntry:
-; Runs once, after switch-in and entry abilities: stat stages, weather,
-; screens, ability overrides. Only fields the request explicitly set.
-	; player stat stages
+; Runs once, after entry abilities: stat stages, weather, screens, abilities.
+; player stat stages
 	ld hl, wDebugPlayer1 + dbg_STATLEVELS
 	call DebugPeek
 	and a
@@ -1046,8 +1020,7 @@ DebugApplyPostEntry:
 	ld de, wPlayerStatLevels
 	ld c, NUM_LEVEL_STATS
 	call DebugCopyFromRequest
-	; Battle damage uses the derived stat words, not just the stage bytes.
-	; Recompute them so stage fixtures exercise the same state as real boosts.
+	; Recalculate the stats from their new stages.
 	xor a ; player
 	ld [wApplyStatLevelMultipliersToEnemy], a
 	farcall ApplyStatLevelMultiplierOnAllStats
@@ -1111,9 +1084,7 @@ DebugApplyPostEntry:
 	ld de, wEnemySubStatus1
 	call DebugApplySubstatus
 
-	; ability overrides (for testing an ability on a species that can't
-	; legally have it; entry abilities will already have run as the real
-	; ability, so prefer legal slots when that matters)
+	; ability overrides. Entry abilities have already run with the real ones.
 	ld hl, wDebugPlayer1 + dbg_ABILOVERRIDE
 	call DebugPeek
 	and a
@@ -1137,9 +1108,7 @@ DebugApplyPostEntry:
 	ret
 
 DebugApplyBenchAbilityOverride::
-; Arbitrary bench ability fixtures used to revert to the species' ability
-; on switch-in. Apply only slot 2's requested override here, before hazards;
-; lead overrides retain their established post-entry timing.
+; Override slot 2's ability when it enters, before hazards.
 	ldh a, [hDebugActive]
 	and a
 	ret z
@@ -1194,13 +1163,10 @@ DebugApplySubstatus:
 ; ==============================================================
 
 DebugPickPartyMon::
-; Replaces the in-battle party menu in auto mode: pick the first party
-; slot that is fit to fight and not already out, without any UI. Covers
-; the post-faint forced switch, Baton Pass and U-turn. Returns nc
-; ("a choice was made"; the interactive menu's cancel path is carry).
+; Auto mode: pick the first fit mon that isn't out. Returns nc.
 	farcall CheckAnyOtherAlivePartyMons
 	jr nz, .found
-	ld c, 0 ; no fit mon (callers should have checked); fall back to 0
+	ld c, 0 ; no fit mon
 .found
 	ld a, c
 	ld [wCurPartyMon], a
@@ -1250,7 +1216,7 @@ DebugChoosePlayerMove::
 	ld hl, wDebugSwitchBlocked
 	call DebugPoke
 	pop af
-	ld a, 1 ; trapped: make a legal slot-1 move instead of looping menus
+	ld a, 1 ; trapped: use the first move instead
 	jr .move
 .switch_allowed
 	pop af
@@ -1259,8 +1225,7 @@ DebugChoosePlayerMove::
 	ld hl, wDebugSwitchBlocked
 	call DebugPoke
 	pop af
-	; $80..$83 script a voluntary switch to party slot 1..4. The normal
-	; battle action path performs trapping checks and switch-out abilities.
+	; $80-$83: switch to party slot 1-4
 	and 3
 	ld [wCurPartyMon], a
 	ld a, BATTLEPLAYERACTION_SWITCH
@@ -1275,9 +1240,7 @@ DebugChoosePlayerMove::
 	scf
 	ret
 .run
-	; Exercise the retail escape path (including Run Away) without opening
-	; the battle menu. A successful escape returns carry and ends the battle.
-	; A chance-based failure spends the turn; a menu-level denial re-chooses.
+	; Try to run. Carry if it worked. A failed attempt uses up the turn.
 	farcall DebugTryToRunAwayFromBattle
 	jr nc, .run_failed
 	ld a, 1
@@ -1285,14 +1248,11 @@ DebugChoosePlayerMove::
 	scf
 	ret
 .run_failed
-	; A failed random escape sets USEITEM and spends the turn. Trainer/trap
-	; failures leave USEMOVE because the retail menu lets the player choose
-	; again; auto mode deterministically chooses slot 1 for that re-prompt.
+	; If running wasn't allowed at all, use the first move instead.
 	ld a, [wBattlePlayerAction]
 	and a
 	jr z, .run_rechoose
-	; nz/nc tells ParsePlayerAction to take its ordinary non-move action path,
-	; which selects the enemy move before the failed escape spends this turn.
+	; nz and nc: a non-move action, so the enemy still picks a move.
 	ret
 .run_rechoose
 	ld a, 1
@@ -1318,11 +1278,7 @@ DebugChoosePlayerMove::
 	ld [wCurMoveNum], a
 	pop af
 .have_move
-	; Auto mode has no move menu to fall back on, so never script a move the
-	; retail selection screen would refuse: Giga Hammer twice in a row fails
-	; and reopens the move menu, which would hang the harness. Take the first
-	; other non-empty slot instead (if there is none, leave it to the retail
-	; path).
+	; Giga Hammer twice in a row would reopen the menu, so use another move.
 	ld b, a
 	ld a, [wPlayerGigaHammerLock]
 	and a
@@ -1356,8 +1312,7 @@ DebugChoosePlayerMove::
 	ret
 
 DebugChooseDoubleTarget::
-; Double battles: this turn's scripted target for the choosing Pokemon.
-; Returns a = position, or $ff for the default target.
+; Double battles: a = this turn's target position, or $ff for the default.
 	ld hl, wDebugTurnsDone
 	call DebugPeek
 	and a
@@ -1391,8 +1346,7 @@ DebugChooseDoubleTarget::
 ; ==============================================================
 
 DebugBattleTeardown::
-	; Pickup and Honey Gather run after the battle state has been cleaned up.
-	; Preserve their party result before restoring the user's real party.
+	; Save items from Pickup and Honey Gather before restoring the real party.
 	ld hl, wPartyMon1Item
 	ld de, wDebugResultParty1Item
 	ld c, 1
@@ -1400,8 +1354,7 @@ DebugBattleTeardown::
 	xor a
 	ldh [hDebugActive], a
 	ldh [hDebugRNGMode], a
-	; a lost test battle must not white out the real save (half the money,
-	; warp to the last Pokémon Center): report it as a draw instead
+	; report a loss as a draw, so the player doesn't black out
 	ld a, [wBattleResult]
 	and ~BATTLERESULT_BITMASK
 	cp LOSE
@@ -1479,9 +1432,7 @@ DebugRestoreParty:
 ; ==============================================================
 
 DebugBattleTesterUI::
-; Returns carry to launch the battle, nc to close the menu.
-	; (no diagnostic write to wDebugMenuStep here: DebugInitDefaults keys
-	; off it, and overwriting it reset every setting on each open)
+; Carry to launch the battle, nc to close the menu.
 	call DebugInitDefaults
 	ld a, DEBUGSTATE_MENU
 	call DebugSetState
@@ -1611,11 +1562,7 @@ DebugMenuRedraw:
 	call ClearTileMap
 	; fallthrough
 DebugMenuRedrawSoft:
-; Redraw without ClearTileMap. Labels and values overwrite themselves
-; in place (fixed widths), so only the cursor column and the footer can
-; hold stale tiles - clear just those. The old code cleared the whole
-; tilemap on EVERY input, which blanked the screen for a frame and made
-; navigation strobe.
+; Values overwrite themselves, so only clear the cursor column and footer.
 	hlcoord 0, 1
 	ld de, SCREEN_WIDTH
 	ld b, 12
@@ -1755,8 +1702,7 @@ DebugPrintWord:
 	ret
 
 DebugGetRowSpec:
-; c = row (0-11), de = block base
-; out: hl = value address (debug bank), b = 1 if 16-bit else 0
+; c = row (0-11), de = block. Returns hl = value address, b = 1 if 16-bit.
 	ld b, 0
 	ld a, c
 	and a
@@ -1825,8 +1771,8 @@ DebugGetRowSpec:
 	ret
 
 DebugPrintRowValue:
-; hl = value ptr (debug bank), b = 16-bit flag, c = row
-	; read the value into hDebugNum (big endian) first, while hl is live
+; hl = value, b = 16-bit flag, c = row.
+; Read the value into hDebugNum first.
 	push bc
 	call DebugPeek ; low byte (clobbers c)
 	ldh [hDebugNum + 1], a
@@ -1976,12 +1922,8 @@ DebugSpeciesNameByIndex:
 	ret
 
 DebugMoveNameByIndex:
-; hl = 16-bit move index -> wStringBuffer1
-; MUST NOT rst Bankswitch: this code executes in bank $8F's $4000-7FFF,
-; so switching that region out from under the PC lands in another bank's
-; bytes (the old version did exactly that and froze the menu the moment
-; a move row had a nonzero value). Walk MoveNames with GetFarByte, which
-; does its own switch-and-restore from the home bank.
+; hl = 16-bit move -> wStringBuffer1
+; Don't switch banks here, as this code would be switched out.
 	ld a, l
 	or h
 	jr z, .bad

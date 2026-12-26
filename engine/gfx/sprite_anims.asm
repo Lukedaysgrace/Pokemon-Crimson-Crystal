@@ -200,8 +200,7 @@ DoAnimFrame:
 	ret
 
 .asm_8d356
-	call DeinitializeSprite
-	ret
+	jp DeinitializeSprite
 
 .GSIntroHoOh
 	ld hl, SPRITEANIMSTRUCT_0C
@@ -276,8 +275,7 @@ DoAnimFrame:
 .asm_8d3ba
 	ld a, $1
 	ld [wcf64], a
-	call DeinitializeSprite
-	ret
+	jp DeinitializeSprite
 
 .GSIntroSparkle
 	ld hl, SPRITEANIMSTRUCT_0C
@@ -353,8 +351,7 @@ DoAnimFrame:
 	ret
 
 .asm_8d41e
-	call DeinitializeSprite
-	ret
+	jp DeinitializeSprite
 
 .SlotsGolem:
 	callfar Slots_AnimateGolem
@@ -368,8 +365,7 @@ DoAnimFrame:
 	ret nz
 	ld [hl], $3
 	ld a, SPRITE_ANIM_FRAMESET_SLOTS_CHANSEY_2
-	call _ReinitSpriteAnimFrame
-	ret
+	jp _ReinitSpriteAnimFrame
 
 .SlotsChanseyEgg:
 	ld hl, SPRITEANIMSTRUCT_JUMPTABLE_INDEX
@@ -389,8 +385,7 @@ DoAnimFrame:
 	ld a, $4
 	ld [wcf64], a
 	ld de, SFX_PLACE_PUZZLE_PIECE_DOWN
-	call PlaySFX
-	ret
+	jp PlaySFX
 
 .move_right
 	inc [hl]
@@ -517,8 +512,7 @@ DoAnimFrame:
 	sub $c
 	ld [hl], a
 	ld de, SFX_SWITCH_POKEMON
-	call PlaySFX
-	ret
+	jp PlaySFX
 
 .asm_8d51c
 	xor a
@@ -526,12 +520,10 @@ DoAnimFrame:
 	ld hl, SPRITEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld [hl], a
-	call .IncrementJumptableIndex
-	ret
+	jp .IncrementJumptableIndex
 
 .TradePokeBall_five
-	call DeinitializeSprite
-	ret
+	jp DeinitializeSprite
 
 .TradeTubeBulge
 	ld hl, SPRITEANIMSTRUCT_XCOORD
@@ -544,12 +536,10 @@ DoAnimFrame:
 	and $3
 	ret nz
 	ld de, SFX_POKEBALLS_PLACED_ON_TABLE
-	call PlaySFX
-	ret
+	jp PlaySFX
 
 .delete
-	call DeinitializeSprite
-	ret
+	jp DeinitializeSprite
 
 .TrademonInTube
 	callfar TradeAnim_AnimateTrademonInTube
@@ -589,8 +579,7 @@ DoAnimFrame:
 	ret
 
 .finish_EggShell
-	call DeinitializeSprite
-	ret
+	jp DeinitializeSprite
 
 .RadioTuningKnob:
 	callfar AnimateTuningKnob
@@ -700,8 +689,7 @@ DoAnimFrame:
 	ret
 
 .delete_leaf
-	call DeinitializeSprite
-	ret
+	jp DeinitializeSprite
 
 .FlyTo:
 	ld hl, SPRITEANIMSTRUCT_YCOORD
@@ -746,9 +734,7 @@ DoAnimFrame:
 .IntroSuicune
 	ld a, [wIntroSceneTimer]
 	and a
-	jr nz, .asm_8d645
-	ret
-.asm_8d645
+	ret z
 	ld hl, SPRITEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld [hl], $0
@@ -767,8 +753,7 @@ DoAnimFrame:
 	add hl, bc
 	ld [hl], a
 	ld a, SPRITE_ANIM_FRAMESET_INTRO_SUICUNE_2
-	call _ReinitSpriteAnimFrame
-	ret
+	jp _ReinitSpriteAnimFrame
 
 .IntroPichuWooper
 	ld hl, SPRITEANIMSTRUCT_0C
@@ -821,8 +806,7 @@ DoAnimFrame:
 	cp $40
 	ret nz
 	ld a, SPRITE_ANIM_FRAMESET_INTRO_UNOWN_F_2
-	call _ReinitSpriteAnimFrame
-	ret
+	jp _ReinitSpriteAnimFrame
 
 .IntroSuicuneAway
 	ld hl, SPRITEANIMSTRUCT_YCOORD
@@ -844,8 +828,7 @@ DoAnimFrame:
 	farcall UpdateCelebiFlybyPosition
 	ret
 
-; Bill's PC sprites: the logic lives with the UI (engine/pc/bills_pc_ui.asm)
-; so it can read the PC workspace directly; bc = sprite anim struct.
+; Bill's PC. bc = sprite anim struct.
 .PcCursor
 	farcall BillsPC_AnimSeq_Cursor
 	ret
@@ -887,9 +870,7 @@ DoAnimFrame:
 	ret
 
 .Sprites_Sine:
-	call Sprites_Sine
-	ret
+	jp Sprites_Sine
 
 .Sprites_Cosine:
-	call Sprites_Cosine
-	ret
+	jp Sprites_Cosine

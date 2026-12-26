@@ -3,8 +3,7 @@
 INCLUDE "engine/battle/move_effects/magnitude.asm"
 
 BattlePressureCost_Core::
-; Return the extra PP cost in a. Check each targeted foe once, even for
-; field/side moves whose effect runs just once. Allies never charge PP.
+; Return the extra PP cost in a, counting each targeted foe once.
 	push bc
 	push de
 	call .count
@@ -113,13 +112,7 @@ BattleCheckRampage_Core:
 	farcall ModernConfuseCharmUser_Core
 	jr z, .continue_rampage
 
-	; NOTE: the callfar/farcall macros above load their TARGET ADDRESS
-	; into hl, so the SUBSTATUS3 pointer fetched at the top of this
-	; routine is long gone by here - the old "set ..., [hl]" wrote bit 7
-	; into a ROM address (an MBC register poke) and fatigue confusion
-	; never landed on ANY rampage user (found 2026-08-09 by the battle
-	; tester's Thrash probe). Re-fetch the address. de (ConfuseCount
-	; pointer - 1) is not touched by these calls and survives.
+	; The calls above clobber hl, so fetch it again.
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	set SUBSTATUS_CONFUSED, [hl]
@@ -202,18 +195,9 @@ BattleCheckHitLoadedDiceTripleKick_Core:
 	ret
 
 BattleMultiHitRoll_Core:
-; Leave the final endloop loop count in wPredefTemp.
-; Must not return it in a: callfar clobbers a while restoring the bank.
-; NOTE: BattleRandom itself stores its result in wPredefTemp + 1 (see
-; home/random.asm), so that byte can never carry flags out of here.
-; (A previous version did exactly that - the "skip inc" flag came back
-; as random garbage, loop counts of 0 underflowed to 255 in endloop,
-; and multi-hit moves pummeled the target until it fainted.)
-	; Skill Link always hits 5 times.
-	; MUST preserve bc: EndLoop keeps its hit-counter pointer in bc across
-	; this callfar, and farcall passes the callee's final bc back to the
-	; caller (clobbering b here wrote the hit count to a stray address -
-	; VRAM pixel garbage + "Hit 0 times!").
+; Leave the final endloop count in wPredefTemp, as a is clobbered on return
+; and wPredefTemp + 1 by BattleRandom. Preserve bc for EndLoop.
+; Skill Link always hits 5 times.
 	push bc
 	farcall GetTrueUserAbility_b
 	ld a, b
@@ -243,7 +227,7 @@ BattleMultiHitRoll_Core:
 
 
 
-; ==== 2026-07 move expansion cores ====
+; ==== Effects of added moves ====
 
 BattleBanefulBunker_Core:
 ; Protect variant: also poisons attackers that make contact.
@@ -271,8 +255,7 @@ BattleBanefulBunker_Core:
 	jp StdBattleTextbox
 
 BanefulBunkerPunish_Core:
-; Called from CheckHit's protect block: the current turn holder just got
-; its contact move blocked. Poison it if the block was a Baneful Bunker.
+; The user's contact move was just blocked. Poison it if by Baneful Bunker.
 	ld hl, wBunkerFlags
 	ldh a, [hBattleTurn]
 	and a
@@ -312,8 +295,7 @@ BanefulBunkerPunish_Core:
 	cp STEEL
 	jr nz, .ability_check
 .immune_type
-	; The Bunker holder is the current user's opponent and is the source of
-	; this poison; its Corrosion can poison an otherwise immune attacker.
+	; The Bunker user's Corrosion applies.
 	push hl
 	push de
 	farcall GetOpponentAbility_b
@@ -364,9 +346,7 @@ BanefulBunkerPunish_Core:
 	call RefreshBattleHuds
 	ld hl, UserWasPoisonedText
 	call StdBattleTextbox
-	; The poisoned attacker is the current turn holder. Switch to the
-	; Bunker user's perspective so Synchronize/Poison Puppeteer and the
-	; shared held-item handler all see the poisoned mon as the opponent.
+	; Switch to the Bunker user's side for the item and ability reactions.
 	farcall SwitchTurn
 	farcall RunSynchronizePsn
 	farcall UseHeldStatusHealingItem
@@ -458,11 +438,8 @@ BattleStealthRock_Core:
 	ret
 
 BattleStealthRockHit_Core:
-; Stone Axe: leave stealth rocks after a successful hit (silent if
-; stones are already floating). Its guaranteed hazard is a removable
-; secondary effect, so Sheer Force suppresses it on both ordinary hits
-; and the KO hook. Do not use EffectChance here: Stone Axe intentionally
-; lays rocks through Substitute, matching its after-sub-damage behavior.
+; Stone Axe sets rocks after a hit, even through a Substitute. Sheer Force
+; removes this.
 	farcall GetTrueUserAbility_b
 	ld a, b
 	cp SHEER_FORCE
@@ -470,8 +447,7 @@ BattleStealthRockHit_Core:
 	farcall CurrentMoveHasSheerForceEffect
 	ret c
 .apply
-	; Contact damage and Life Orb run from checkfaint before its Stone Axe
-	; KO hook. The hazard is not placed if those reactions fainted the user.
+	; Not if Life Orb or contact damage knocked out the user.
 	farcall UserHasFainted
 	ret z
 	ld a, [wAttackMissed]
@@ -485,8 +461,7 @@ BattleStealthRockHit_Core:
 	jp StdBattleTextbox
 
 StealthRockEntryDamage:
-; Hurt a mon switching in if pointed stones float on its side.
-; Like SpikesDamage, the victim is the current turn holder.
+; Stealth Rock damage to the mon switching in (the turn holder).
 	ld hl, wPlayerScreens
 	ldh a, [hBattleTurn]
 	and a
@@ -496,8 +471,7 @@ StealthRockEntryDamage:
 	bit SCREENS_STEALTH_ROCK, [hl]
 	ret z
 
-	; Magic Guard prevents hazard damage, but not the Toxic Spikes
-	; processing that follows when this routine returns to its caller.
+	; Toxic Spikes still run after this returns.
 	call UserHasMagicGuard_Core
 	ret z
 
@@ -508,16 +482,13 @@ StealthRockEntryDamage:
 	jr z, .got_types
 	ld hl, wEnemyMonType1
 .got_types
-	; callfar clobbers a and hl, so CheckTypeMatchup never saw its inputs
-	; and the scaling was dead (audit 2026-08-28 #3). Use the FarCall_de
-	; trampoline into CheckTypeMatchupFar (b = type, hl = types).
+	; callfar clobbers a and hl, so use the entry that takes b.
 	ld b, ROCK
 	ld a, BANK(CheckTypeMatchupFar)
 	ld de, CheckTypeMatchupFar
 	call FarCall_de
 
-	; Apply the complete fraction to max HP and round down once. Starting
-	; with an already-rounded eighth undercounts damage against weak types.
+	; Scale max HP once, as rounding an eighth first loses damage.
 	callfar GetMaxHP
 	ld a, [wTypeMatchup]
 	cp 40
@@ -552,8 +523,7 @@ StealthRockEntryDamage:
 	call StdBattleTextbox
 	pop bc
 	callfar SubtractHPFromTarget
-	call RefreshBattleHuds
-	ret
+	jp RefreshBattleHuds
 
 BattleDefog_Core:
 ; Blow away hazards on both sides and screens on the target's side.
@@ -619,8 +589,8 @@ BattleDefog_Core:
 	ret
 
 BattleGlaiveRush_Core:
-; After a landed Glaive Rush, the user can't avoid attacks and takes
-; double damage until the start of its next turn.
+; Glaive Rush: until its next turn, the user can't avoid attacks and takes
+; double damage.
 	ld a, [wAttackMissed]
 	and a
 	ret nz
@@ -657,8 +627,7 @@ ApplyBaseDamageModifiers_Core:
 	jp DoubleDamage_Core
 
 BattleFickleBeam_Core:
-; 30% of the time Fickle Beam fires at double power.
-	; runs after checkhit: don't roll (or print) once the move has missed
+; 30% chance for double power, unless the move missed.
 	ld a, [wAttackMissed]
 	and a
 	ret nz
@@ -696,10 +665,8 @@ BattleRageFistPower_Core:
 	ret
 
 BattleShellSideArm_Core:
-; Become physical or special, whichever would hit harder:
-; physical if Atk * target SpDef > SpAtk * target Def (ties go special).
-; Compare exact products: halving the stats can round a winning category
-; into a tie or even reverse the comparison. Use the stage-modified stats.
+; Physical if Atk * target SpDef > SpAtk * target Def, else special.
+; Compares exact products of the stage-modified stats.
 	ldh a, [hBattleTurn]
 	and a
 	jr nz, .enemy_user
@@ -794,15 +761,14 @@ BattleShellSideArm_Core:
 	ld hl, wEnemyMoveStructCategory
 .store_it
 	ld [hl], b
-	; wCurDamage was used as scratch; damagestats resets it anyway
+	; wCurDamage was used as scratch; damagestats resets it
 	xor a
 	ld [wCurDamage], a
 	ld [wCurDamage + 1], a
 	ret
 
 .MultiplyStats:
-; Unsigned bc * de -> big-endian hProduct (32 bits). hMathBuffer holds
-; the shifted multiplicand; no WRAM beyond the existing stat scratch is used.
+; hProduct = bc * de (32-bit)
 	xor a
 	ldh [hMathBuffer], a
 	ldh [hMathBuffer + 1], a
@@ -885,7 +851,7 @@ BattleEerieSpell_Core:
 	inc c
 	ld a, c
 	cp NUM_MOVES
-	ret nc ; not in the move list anymore (Mimic etc.) - no effect
+	ret nc ; the move is gone
 	ld a, [hli]
 	cp b
 	jr nz, .loop
@@ -940,7 +906,7 @@ BattleEerieSpell_Core:
 	jp StdBattleTextbox
 
 BattleTrapTarget_Core:
-; Body of BattleCommand_TrapTarget (moved here for bank space).
+; traptarget
 	ld a, [wAttackMissed]
 	and a
 	ret nz
@@ -964,8 +930,7 @@ BattleTrapTarget_Core:
 	pop hl
 	ret nz
 	call BattleRandom
-	; Modern binding lasts 4-5 turns. The first end-of-turn tick consumes
-	; one from this counter before applying damage.
+	; Lasts 4-5 turns. The first end-of-turn tick comes before any damage.
 	and 1
 	add 5
 	ld [hl], a
@@ -1004,9 +969,7 @@ BattleTrapTarget_Core:
 	dw WHIRLPOOL, WhirlpoolTrapText ; 'was trapped!'
 
 BattleScaleShotKO_Core:
-; Scale Shot still lowers the user's DEFENSE and raises its SPEED when
-; the final hit KOs the target (the script's endloop tail never runs in
-; that case). Called from BattleCommand_CheckFaint.
+; Scale Shot still changes the user's stats when it KOs the target.
 	callfar BattleCommand_SaveMiss
 	callfar BattleCommand_SwitchTurn
 	callfar BattleCommand_DefenseDown
@@ -1021,10 +984,7 @@ BattleScaleShotKO_Core:
 	ret
 
 BattleSuckerPunch_CheckCore:
-; Returns carry if Sucker Punch should fail:
-; - the target already acted this turn (moved, switched or used an item),
-; - the target is recharging, or
-; - the target chose a status move (or no move).
+; Carry if the target already acted, is recharging, or chose a status move.
 	ld a, [wEnemyGoesFirst] ; 0 if the player went first
 	ld b, a
 	ldh a, [hBattleTurn]    ; 0 if it's the player's turn
@@ -1057,11 +1017,7 @@ BattleSuckerPunch_CheckCore:
 	ret
 
 BattleBrickBreak_Core:
-; Shatter Reflect and Light Screen on the target's side once the move is
-; known to connect. (The damage itself already ignored them: see
-; ApplyDefensiveScreen_Core.) If the target is immune to the move (e.g. a
-; Ghost type against this Fighting move), protected, out of reach or
-; simply dodged it, the screens are spared.
+; Break the target's screens, but only if the move connected.
 	ld a, [wAttackMissed]
 	and a
 	ret nz
@@ -1126,11 +1082,10 @@ BattleDoubleUndergroundDamage_Core:
 	jr DoubleDamage_Core
 
 BattleDoubleMinimizeDamage_Core:
-; Stomp, Body Slam, Heavy Slam and Heat Crash double against a minimized
-; target. ParalyzeHit runs this for every paralyzing hit, so check the move.
+; ParalyzeHit uses this for all its moves, so check which one it is.
 	farcall CurrentMoveDoublesOnMinimize_Core
 	ret nc
-	jr DoubleDamage_Core
+	; fallthrough
 
 DoubleDamage_Core:
 	ld hl, wCurDamage + 1
@@ -1146,10 +1101,8 @@ DoubleDamage_Core:
 	ret
 
 MoveHitsDefense:
-; Z if the current special move hits the target's Defense instead of its
-; SPCL.DEF: always for Psyshock (EFFECT_PSYSTRIKE); for Kinesis, whenever the
-; target's current Defense (stat stages included) is lower than its SPCL.DEF.
-; A tie stays on SPCL.DEF. Preserves bc, de and hl.
+; z if this special move hits Defense: Psyshock always, Kinesis if Defense is
+; lower. Preserves bc, de and hl.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_PSYSTRIKE
@@ -1192,10 +1145,8 @@ MoveHitsDefense:
 	ret
 
 DefendedStatCategory:
-; Return in a which defense the current move hits: CATEGORIZE_PHYSICAL or
-; CATEGORIZE_SPECIAL. That's the move's category, except for Psystrike,
-; which is special but hits Defense, and Kinesis, which hits whichever
-; defense is lower (see MoveHitsDefense). Preserves bc, de and hl.
+; a = CATEGORIZE_PHYSICAL or CATEGORIZE_SPECIAL, the defense this move hits.
+; Preserves bc, de and hl.
 	call MoveHitsDefense
 	ld a, CATEGORIZE_PHYSICAL
 	ret z
@@ -1282,9 +1233,7 @@ HeldDefenseBoost_Core:
 	ret
 
 DittoMetalPowder_Core::
-; Apply Metal Powder's 1.5x defensive boost before the 16-to-8-bit stat
-; truncation. Applying it afterwards can increase damage when Defense has
-; already been scaled down, and the old bytewise math can overflow.
+; Apply Metal Powder before the stats are reduced to 8 bits.
 	ld a, MON_SPECIES
 	call BattlePartyAttr
 	ldh a, [hBattleTurn]
@@ -1341,9 +1290,7 @@ DittoMetalPowder_Core::
 EndureFocusSashInEffect_Core:
 ; Carry if ApplyDamage should proceed to damage. b = survival message id.
 	call DirectDamageDisguise_Core
-	; A hit its Substitute takes never reaches the holder's HP: Endure,
-	; Sturdy, Focus Sash and Focus Band don't come into play (a full-HP
-	; holder must not lose its Sash, or show Sturdy, to a Substitute hit).
+	; A hit on a Substitute never triggers these.
 	farcall CheckSubstituteOpp_Core
 	jp nz, .no_trigger
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
@@ -1361,21 +1308,7 @@ EndureFocusSashInEffect_Core:
 	ld a, b
 	cp STURDY
 	jr nz, .focus_sash
-	ld de, wEnemyMonHP
-	ld hl, wEnemyMonMaxHP
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .sturdy_got_hp
-	ld de, wBattleMonHP
-	ld hl, wBattleMonMaxHP
-.sturdy_got_hp
-	ld a, [de]
-	cp [hl]
-	jr nz, .focus_sash
-	inc de
-	inc hl
-	ld a, [de]
-	cp [hl]
+	call .OppAtFullHP
 	jr nz, .focus_sash
 	farcall BattleCommand_FalseSwipe
 	ld b, 0
@@ -1389,27 +1322,12 @@ EndureFocusSashInEffect_Core:
 	ld a, b
 	cp HELD_FOCUS_SASH
 	jr nz, .not_sash
-	ld de, wEnemyMonHP
-	ld hl, wEnemyMonMaxHP
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .got_hp
-	ld de, wBattleMonHP
-	ld hl, wBattleMonMaxHP
-.got_hp
-	ld a, [de]
-	cp [hl]
-	jr nz, .no_trigger
-	inc de
-	inc hl
-	ld a, [de]
-	cp [hl]
+	call .OppAtFullHP
 	jr nz, .no_trigger
 	farcall BattleCommand_FalseSwipe
 	ld b, 0
 	jr nc, .go_damage
-	; buffer the Sash's name now: ConsumeHeldItem zeroes the item slot,
-	; so the hung-on text in ApplyDamage can't re-read it after damage
+	; the item is gone by the time its text is shown
 	callfar GetOpponentItem
 	ld a, [hl]
 	ld [wNamedObjectIndexBuffer], a
@@ -1427,12 +1345,28 @@ EndureFocusSashInEffect_Core:
 	and a
 	ret
 
+.OppAtFullHP:
+; z if the opponent has full HP
+	ld de, wEnemyMonHP
+	ld hl, wEnemyMonMaxHP
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_hp
+	ld de, wBattleMonHP
+	ld hl, wBattleMonMaxHP
+.got_hp
+	ld a, [de]
+	cp [hl]
+	ret nz
+	inc de
+	inc hl
+	ld a, [de]
+	cp [hl]
+	ret
+
 DirectDamageDisguise_Core::
-; ApplyDamage only handles direct move hits; confusion and residual damage
-; use the underlying HP routines. Fixed, counter, stored and OHKO damage
-; can skip (or overwrite) stab's Disguise check, so enforce the shield here
-; too, without running any ordinary damage modifiers. The Gen II delayed
-; Future Sight path deliberately retains its existing stored-hit behavior.
+; Fixed, counter, stored and OHKO damage can skip Disguise's normal check, so
+; check it here too. Future Sight is excluded.
 	ld a, [wAttackMissed]
 	and a
 	ret nz
@@ -1473,9 +1407,9 @@ BattleStartHail_Core:
 WeatherDefenseBoost_Core:
 ; Raise the defending Pokémon's defense stat in bc by 50%
 ; if its type benefits from the current weather:
-; - Ice-types get 1.5x Defense against physical moves in hail.
-; - Rock-types get 1.5x Sp.Def against special moves in a sandstorm.
-; A Mega Sol attacker's moves see sun, so they ignore both boosts.
+; - Ice-types against physical moves in hail
+; - Rock-types against special moves in a sandstorm
+; Mega Sol attackers ignore this.
 	push de
 	push bc
 	farcall GetUserMoveWeather_b
@@ -1486,12 +1420,10 @@ WeatherDefenseBoost_Core:
 	cp WEATHER_SANDSTORM
 	jr nz, .done
 ; sandstorm
-	ld d, CATEGORIZE_SPECIAL
-	ld e, ROCK
+	lb de, CATEGORIZE_SPECIAL, ROCK
 	jr .got_weather
 .hail
-	ld d, CATEGORIZE_PHYSICAL
-	ld e, ICE
+	lb de, CATEGORIZE_PHYSICAL, ICE
 .got_weather
 	call DefendedStatCategory
 	cp d
@@ -1554,9 +1486,8 @@ BattleUTurn_Core:
 	farcall DB_PivotHook ; doubles: the switch happens after the move
 	ret c
 
-	; A slower Pursuit hits the outgoing mon. Let its normal turn run
-	; before switching: calling DoTurn inside a move would overwrite the
-	; shared script buffer. A faster Pursuit has already spent its turn.
+	; Let a slower Pursuit's normal turn run before switching. Calling DoTurn
+	; inside a move would overwrite the script buffer.
 	farcall OppHasFainted
 	jr z, .SwitchUser
 	ld hl, wEnemyGoesFirst
@@ -1585,8 +1516,7 @@ BattleUTurn_Core:
 	ret
 
 .CanSwitch
-	; Recoil, contact damage or Pursuit can KO the user before it leaves.
-	; With no usable bench, Pursuit must keep its ordinary power.
+	; The user may have fainted, or have no one to switch to.
 	farcall UserHasFainted
 	ret z
 	ldh a, [hBattleTurn]
@@ -1613,7 +1543,7 @@ BattleUTurn_Core:
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
 
-	callfar UpdateBattleMonInParty
+	call UpdateBattleMonInParty
 	call LoadStandardMenuHeader
 	farcall SetUpBattlePartyMenu_NoLoop
 	farcall ForcePickSwitchMonInBattle
@@ -1632,10 +1562,7 @@ BattleUTurn_Core:
 	farcall CheckMobileBattleError
 	ret c
 
-	; ForcePickSwitchMonInBattle stored the chosen slot in wCurPartyMon, but
-	; BattleMonEntrance keys off wCurBattleMon (and overwrites wCurPartyMon
-	; from it). Without this copy it re-sends the U-turn user. The normal
-	; switch path (TryPlayerSwitch) does the same copy before entering.
+	; BattleMonEntrance uses wCurBattleMon, but the menu sets wCurPartyMon.
 	ld a, [wCurPartyMon]
 	ld [wCurBattleMon], a
 
@@ -1645,7 +1572,7 @@ BattleUTurn_Core:
 	ret
 
 .enemy
-	callfar UpdateEnemyMonInParty
+	call UpdateEnemyMonInParty
 	; switch-out abilities for the outgoing enemy mon
 	farcall RunEnemySwitchOutAbilities
 	callfar BatonPass_LinkEnemySwitch
@@ -1653,13 +1580,8 @@ BattleUTurn_Core:
 	farcall CheckMobileBattleError
 	ret c
 
-	; Audit 2026-08-28 #2: this used to jump straight to EnemySwitch, which
-	; only loads the mon. Do the full send-out bookkeeping every other enemy
-	; entrance path does (EnemyPartyMonEntrance / AI_Switch / Baton Pass):
-	; pick the replacement fresh (never reuse a stale wEnemySwitchMonIndex,
-	; which could re-send the pivoting mon as itself), clear volatile
-	; status and stat stages, and run hazards + entry abilities.
-	; EnemySwitch_SetMode also avoids the Shift-mode prompt mid-script.
+	; Do a full send-out: pick a new mon, clear statuses and stages, then run
+	; hazards and entry abilities.
 	callfar AIPickPostKOSwitchIn
 	callfar NewEnemyMonStatus
 	callfar ResetEnemyStatLevels
@@ -1668,12 +1590,11 @@ BattleUTurn_Core:
 	ld a, BANK("Battle Core")
 	rst FarCall
 	callfar ResetBattleParticipants
-	callfar SetEnemyTurn
+	call SetEnemyTurn
 	callfar SpikesDamageAndEntryAbilities
 	ret
 
 BattleParalyze_Core:
-; Relocated from effect_commands.asm; in-bank calls became callfar.
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
 	bit PAR, a
@@ -1716,16 +1637,11 @@ BattleParalyze_Core:
 	call GetBattleVarAddr
 	set PAR, [hl]
 	call UpdateOpponentInParty
-	; CallBattleCore lives in the Effect Commands bank; this file is in the
-	; Battle Effect Overflow bank, so a plain call to it jumps into garbage
-	; and crashes (every move-inflicted paralysis that LANDED did this).
-	; farcall does the same job with the target's own bank.
+	; CallBattleCore only works from the Effect Commands bank.
 	farcall ApplyPrzEffectOnSpeed
 	call UpdateBattleHuds
 	callfar PrintParalyze
-	; Synchronize passes move-inflicted paralysis back (this body covers
-	; the pure status moves - Thunder Wave/Glare/Stun Spore - which were
-	; the one paralysis path missing the hook)
+	; Synchronize passes the paralysis back.
 	farcall RunSynchronizePar
 	farcall UseHeldStatusHealingItem
 	ret
@@ -1744,12 +1660,9 @@ BattleParalyze_Core:
 	callfar PrintDoesntAffect
 	ret
 
-; (BattleCommand_EffectChance_Core, BattleOHKO_Core and BattleRecoil_Core
-; live in the Abilities Engine bank - this bank was full.)
 
 BattleParalyzeTarget_Core:
-; Relocated from effect_commands.asm. Adds the missing ability check
-; (Limber - secondary paralysis used to bypass it) and Synchronize.
+; Includes Limber and Synchronize.
 	xor a
 	ld [wNumHits], a
 	callfar CheckSubstituteOpp
@@ -1788,9 +1701,7 @@ BattleParalyzeTarget_Core:
 	ret
 
 HandleStatusOrbs_Core:
-; FLAME ORB / TOXIC ORB: status the holder at the end of the turn.
-; Self-inflicted, so Safeguard doesn't block it (canon).
-; Farcalled from HandleBetweenTurnEffects (core.asm).
+; Flame Orb and Toxic Orb. Self-inflicted, so Safeguard doesn't block them.
 	ldh a, [hSerialConnectionStatus]
 	cp USING_EXTERNAL_CLOCK
 	jr z, .DoEnemyFirst
@@ -1938,8 +1849,7 @@ HandleStatusOrbs_Core:
 	ret
 
 .OrbAnim
-; de = anim id. Like ToxicSpikesPoison's poison_anim, the victim is the
-; current turn holder, so PlayBattleAnim renders it on the right mon.
+; de = animation. The victim is the turn holder.
 	ld a, e
 	ld [wFXAnimID], a
 	ld a, d
@@ -1950,9 +1860,8 @@ HandleStatusOrbs_Core:
 	ret
 
 CheckSpikesUngrounded_Core:
-; Carry if the turn holder avoids Spikes: Flying-type, Levitate,
-; Air Balloon, or Magic Guard. Body lives here because
-; the Battle Core bank is full. Clobbers b, hl.
+; Carry if the turn holder avoids Spikes (Flying, Levitate, Air Balloon or
+; Magic Guard). Clobbers b and hl.
 	ld hl, wBattleMonType
 	ldh a, [hBattleTurn]
 	and a
@@ -1988,16 +1897,10 @@ UserHasMagicGuard_Core::
 	cp MAGIC_GUARD
 	ret
 
-; ==================================================================
-; Stat change messages (moved here from the full Effect Commands bank).
-;
-; Normal (single-stat) moves behave as before: anim + "X went up!" per
-; stat. Multi-stat moves (Bulk Up, Shell Smash, Close Combat, Curse,
-; Ancient Power, ...) wrap their stat changes in deferstatmessages /
-; flushstatmessages: each raise/drop is recorded in a bitmask, then the
-; flush plays the stat up anim ONCE with one combined message listing
-; every raised stat, and likewise the stat down anim once for the drops.
-; ==================================================================
+; ==== Stat change messages ====
+; Single-stat moves print each change. Multi-stat moves use deferstatmessages
+; and flushstatmessages to record changes, then show one animation and message
+; for the raises and one for the drops.
 
 StatUpMessage_Core:
 	ld a, [wFailedMessage]
@@ -2106,8 +2009,8 @@ StatDownMessage_Core:
 	text_end
 
 RecordDeferredStat:
-; Record the stat change in wLoweredStat instead of printing it.
-; hl = "+1" bitmask (the "sharply" bitmask follows it), de = side byte.
+; Record the change in wLoweredStat instead of printing it.
+; hl = "+1" bitmask, followed by the "sharply" one. de = side byte.
 	ldh a, [hBattleTurn]
 	ld [de], a
 	ld a, [wLoweredStat]
@@ -2171,7 +2074,7 @@ FlushStatMessages_Core::
 	ret
 
 .UpsBody:
-	; anim loops twice ("sharply") if any +2 was recorded
+	; loops twice if any stat changed "sharply"
 	ld b, $00
 	ld a, [wDeferredUps2]
 	and a
@@ -2235,9 +2138,7 @@ FlushStatMessages_Core::
 	ld hl, DeferredDownListText
 	call PrintStatList
 .reaction
-	; Defiant / Competitive react to each stat actually lowered, even
-	; when their messages are combined. A later capped/blocked stat must
-	; not suppress the reaction to a successful earlier drop.
+	; Defiant and Competitive react to each stat that dropped.
 	ld a, [wDeferredDowns1]
 	ld b, a
 	ld a, [wDeferredDowns2]
@@ -2271,11 +2172,9 @@ PrintStatList:
 	jp BattleTextbox
 
 BuildStatListString:
-; Build "NAME1,<CONT>NAME2 and<CONT>NAME3 verb!<PROMPT>" into wStringBuffer2.
-; b = bitmask of stat ids (must be nonzero).
-; Worst case ("ATTACK, DEFENSE, SPEED, SPCL.ATK and SPCL.DEF sharply rose!")
-; is 54 bytes, which fits in wStringBuffer2-4 (57 contiguous bytes).
-	; popcount of b -> wDeferredCount
+; Build "NAME1,<CONT>NAME2 and<CONT>NAME3 verb!<PROMPT>" in wStringBuffer2.
+; b = stat bitmask (nonzero). At most 54 bytes of the 57 available.
+; wDeferredCount = number of stats
 	push bc
 	ld c, 0
 	ld a, b
@@ -2438,15 +2337,13 @@ PlayStatChangeAnim_Core:
 	pop bc
 	pop de
 	ret c
-	; Tell the animation which stat changed, so BattleAnimSub_StatChange can
-	; tint the arrows with that stat's palette (ported from Polished Crystal).
-	; The in-progress move's own anim param is saved and restored around it.
+	; Pass the stat to the animation for its palette, saving the current
+	; parameter.
 	ld a, [wBattleAnimParam]
 	push af
 	xor a
 	ld [wNumHits], a
-	; (wKickCounter is the same byte as wBattleAnimParam, so it's set by
-	; the stat id below rather than zeroed after it)
+	; wKickCounter is the same byte as wBattleAnimParam.
 	ld a, [wLoweredStat]
 	and $f
 	ld [wBattleAnimParam], a
@@ -2534,9 +2431,7 @@ ApplyDefensiveScreen_Core::
 	rr l
 	jr .store
 .doubles
-	; Gen 9 rounds 2732/4096 to nearest, ties down. Compute
-	; (683 * damage + 511) >> 10 one multiplier bit at a time.
-	; Shift the carry out of each addition into the high bit.
+	; damage * 2732/4096, computed as (683 * damage + 511) >> 10.
 	ld hl, 511
 	ld bc, 683
 .bit
@@ -2557,13 +2452,9 @@ ApplyDefensiveScreen_Core::
 	ld [wCurDamage + 1], a
 	ret
 
-UnawareStats_Player:
-; Runs right before the held-item boost in the player's damage-stat core.
-; hl = attacking stat ptr, bc = defending stat value, d = move power.
-; - the defender's Unaware ignores the attacker's stat stages: swap hl to
-;   the unmodified stat.
-; - the attacker's Unaware ignores the defender's stat stages: reload bc
-;   from the unmodified defense.
+UnawareStats:
+; hl = attacking stat pointer, bc = defense, d = power.
+; Unaware makes the other side use its unmodified stat.
 	push de
 	push bc
 	push hl
@@ -2573,7 +2464,8 @@ UnawareStats_Player:
 	pop bc
 	cp UNAWARE
 	jr nz, .no_defender_unaware
-	call .SwapToUnboosted
+	ld de, .UnboostedStats
+	call UnawareSwapScan
 .no_defender_unaware
 	push bc
 	push hl
@@ -2589,136 +2481,41 @@ UnawareStats_Player:
 	cp EFFECT_SACRED_SWORD
 	jr nz, .done
 .ignore_def_stages
-	call .ReloadUnboostedDef
+	push hl
+	ld hl, wEnemyDefense
+	ld de, wEnemySpDef
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_target
+	ld hl, wPlayerDefense
+	ld de, wPlayerSpDef
+.got_target
+	call DefendedStatCategory
+	cp CATEGORIZE_SPECIAL
+	jr nz, .got_defense
+	ld h, d
+	ld l, e
+.got_defense
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	pop hl
 .done
 	pop de
 	ret
 
-.SwapToUnboosted
-	ld de, .swap_table
-	jp UnawareSwapScan
-
-.swap_table
+.UnboostedStats
 	dw wBattleMonAttack,  wPlayerAttack
 	dw wBattleMonSpclAtk, wPlayerSpAtk
 	dw wBattleMonDefense, wPlayerDefense
 	dw wEnemyMonAttack,   wEnemyAttack
-	dw 0
-
-.ReloadUnboostedDef
-	; Psystrike is special but explicitly targets physical Defense.
-	call MoveHitsDefense
-	jr z, .physical
-	; special when the attacking stat is a Sp.Atk pointer
-	ld a, h
-	cp HIGH(wPlayerSpAtk)
-	jr nz, .check_raw_spatk
-	ld a, l
-	cp LOW(wPlayerSpAtk)
-	jr z, .special
-.check_raw_spatk
-	ld a, h
-	cp HIGH(wBattleMonSpclAtk)
-	jr nz, .physical
-	ld a, l
-	cp LOW(wBattleMonSpclAtk)
-	jr z, .special
-.physical
-	push hl
-	ld hl, wEnemyDefense
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-	pop hl
-	ret
-.special
-	push hl
-	ld hl, wEnemySpDef
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-	pop hl
-	ret
-
-UnawareStats_Enemy:
-; Enemy-core twin of UnawareStats_Player.
-	push de
-	push bc
-	push hl
-	farcall GetOppIgnorableAbility_b
-	ld a, b
-	pop hl
-	pop bc
-	cp UNAWARE
-	jr nz, .no_defender_unaware
-	call .SwapToUnboosted
-.no_defender_unaware
-	push bc
-	push hl
-	farcall GetTrueUserAbility_b
-	ld a, b
-	pop hl
-	pop bc
-	cp UNAWARE
-	jr z, .ignore_def_stages
-	; Sacred Sword ignores the target's defensive stat stages too
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_SACRED_SWORD
-	jr nz, .done
-.ignore_def_stages
-	call .ReloadUnboostedDef
-.done
-	pop de
-	ret
-
-.SwapToUnboosted
-	ld de, .swap_table
-	jp UnawareSwapScan
-
-.swap_table
-	dw wEnemyMonAttack,   wEnemyAttack
 	dw wEnemyMonSpclAtk,  wEnemySpAtk
 	dw wEnemyMonDefense,  wEnemyDefense
-	dw wBattleMonAttack,  wPlayerAttack
 	dw 0
 
-.ReloadUnboostedDef
-	call MoveHitsDefense
-	jr z, .physical
-	ld a, h
-	cp HIGH(wEnemySpAtk)
-	jr nz, .check_raw_spatk
-	ld a, l
-	cp LOW(wEnemySpAtk)
-	jr z, .special
-.check_raw_spatk
-	ld a, h
-	cp HIGH(wEnemyMonSpclAtk)
-	jr nz, .physical
-	ld a, l
-	cp LOW(wEnemyMonSpclAtk)
-	jr z, .special
-.physical
-	push hl
-	ld hl, wPlayerDefense
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-	pop hl
-	ret
-.special
-	push hl
-	ld hl, wPlayerSpDef
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-	pop hl
-	ret
-
 UnawareSwapScan:
-; de = table of (boosted ptr, unboosted ptr) pairs, 0-terminated.
-; If hl matches a boosted ptr, replace hl with its unboosted twin.
+; de = table of (boosted, unboosted) pointers, 0-terminated. Swaps hl for its
+; unboosted version.
 	push bc
 .loop
 	ld a, [de]
@@ -2759,9 +2556,8 @@ BattleDamageStats_Core:
 	; fallthrough
 
 PlayerAttackDamage_Core:
-; Return power d, level e, defense c and attack b. Critical hits choose
-; offense and defense independently: retain positive offense and negative
-; defense, ignore negative offense and positive defense.
+; Return power d, level e, defense c and attack b.
+; Critical hits ignore the attacker's drops and the defender's boosts.
 	call ResetDamage
 	ld a, [wPlayerMoveStructPower]
 	ld d, a
@@ -2794,7 +2590,7 @@ PlayerAttackDamage_Core:
 .physical_offense
 	call CriticalOffensePointer_Core
 	pop de
-	call UnawareStats_Player
+	call UnawareStats
 	call ReadOffensiveStat_Core
 	call ThickClubBoostValue_Core
 	call LightBallBoostValue
@@ -2821,16 +2617,16 @@ PlayerAttackDamage_Core:
 	ld a, [wPlayerSAtkLevel]
 	call CriticalOffensePointer_Core
 	pop de
-	call UnawareStats_Player
+	call UnawareStats
 	call ReadOffensiveStat_Core
 	call LightBallBoostValue
 .done
 	push hl
-	callfar WeatherDefenseBoost_Core
+	call WeatherDefenseBoost_Core
 	pop hl
 	push hl
-	callfar HeldDefenseBoost_Core
-	callfar DittoMetalPowder_Core
+	call HeldDefenseBoost_Core
+	call DittoMetalPowder_Core
 	pop hl
 	call TruncateHLBC_Ovf
 	ld a, [wBattleMonLevel]
@@ -2883,10 +2679,8 @@ CriticalDefensePointer_Core:
 	ret
 
 ReadOffensiveStat_Core:
-; hl = selected attacking-stat pointer. Return its value in hl, applying
-; the user's burn/frostbite even when critical hits or Unaware chose a raw
-; stat. Foul Play borrows the target's Attack without borrowing its burn.
-; Body Press still takes the user's physical burn penalty.
+; hl = attacking stat pointer. Returns the stat in hl with the user's burn or
+; frostbite applied. Foul Play uses the target's Attack, but not its burn.
 	push bc
 	push de
 	ld a, BATTLE_VARS_MOVE_EFFECT
@@ -2895,8 +2689,7 @@ ReadOffensiveStat_Core:
 	jr z, .read_other_stat
 	cp EFFECT_FOUL_PLAY
 	jr z, .foul_play
-	; Facade and Guts ignore burn. Recover Attack at its selected stage
-	; before damage rounding, without changing the stored battle stat.
+	; Facade and Guts ignore burn, so recover the full Attack.
 	ld b, a
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVar
@@ -2949,8 +2742,7 @@ ReadOffensiveStat_Core:
 	jr z, .done
 	jr .halve
 .foul_play
-	; Recalculate the borrowed Attack from raw stats + its selected stage
-	; instead of doubling the target's rounded, burn-halved stored stat.
+	; Recalculate the target's Attack without its burn.
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
 	bit BRN, a
@@ -2995,10 +2787,8 @@ ReadStatValue_Core:
 	ret
 
 RebuildUnburnedAttack_Core:
-; hl = the selected raw or staged Attack pointer. Restore a burned
-; Attack from its raw value and only the stage actually selected by
-; critical-hit/Unaware handling. Doubling the halved stat loses odd HP
-; rounding and cannot safely restore stats at the 999 cap.
+; hl = Attack pointer. Recalculate it without the burn, as doubling the halved
+; stat would lose precision.
 	ld a, h
 	cp HIGH(wBattleMonAttack)
 	jr nz, .check_enemy
@@ -3122,10 +2912,8 @@ TruncateHLBC_Ovf:
 	ret
 
 LightBallBoostValue:
-; Double the stat value already in hl if the attacking monster is Pikachu
-; holding a Light Ball. The physical path uses this after ThickClubBoost,
-; which has already read the stat pointer into hl.
-	; Light Ball modifies Attack/Sp. Atk; Body Press's offense is Defense.
+; Double hl if the attacker is a Pikachu holding a Light Ball. Body Press uses
+; Defense, so it's excluded.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_BODY_PRESS
@@ -3163,9 +2951,7 @@ DoubleStatIfSpeciesHoldingItem:
 	cp c
 	ret nz
 
-	; These species items have HELD_NONE, so their raw ID is needed below.
-	; GetUserItem still returns that ID's address when Klutz suppresses it.
-	; Check the effective ability explicitly before reading the raw item.
+	; Klutz still returns these items, so check for it first.
 	push hl
 	farcall GetTrueUserAbility_b
 	ld a, b
@@ -3195,9 +2981,8 @@ DoubleStatIfSpeciesHoldingItem:
 	ret
 
 EnemyAttackDamage_Core:
-; Return power d, level e, defense c and attack b. Critical hits choose
-; offense and defense independently: retain positive offense and negative
-; defense, ignore negative offense and positive defense.
+; Return power d, level e, defense c and attack b.
+; Critical hits ignore the attacker's drops and the defender's boosts.
 	call ResetDamage
 	ld a, [wEnemyMoveStructPower]
 	ld d, a
@@ -3230,7 +3015,7 @@ EnemyAttackDamage_Core:
 .physical_offense
 	call CriticalOffensePointer_Core
 	pop de
-	call UnawareStats_Enemy
+	call UnawareStats
 	call ReadOffensiveStat_Core
 	call ThickClubBoostValue_Core
 	call LightBallBoostValue
@@ -3257,16 +3042,16 @@ EnemyAttackDamage_Core:
 	ld a, [wEnemySAtkLevel]
 	call CriticalOffensePointer_Core
 	pop de
-	call UnawareStats_Enemy
+	call UnawareStats
 	call ReadOffensiveStat_Core
 	call LightBallBoostValue
 .done
 	push hl
-	callfar WeatherDefenseBoost_Core
+	call WeatherDefenseBoost_Core
 	pop hl
 	push hl
-	callfar HeldDefenseBoost_Core
-	callfar DittoMetalPowder_Core
+	call HeldDefenseBoost_Core
+	call DittoMetalPowder_Core
 	pop hl
 	call TruncateHLBC_Ovf
 	ld a, [wEnemyMonLevel]
@@ -3286,10 +3071,9 @@ EnemyAttackDamage_Core:
 	ld c, [hl]
 	ret
 
-; ==== Toxic slot tracking (modern badly-poison persistence) ==============
-; Badly-poisoned state persists across switches (Gen 5+). One bit per party
-; slot, set when Toxic is applied, cleared when poison is cured, restored
-; (with a reset counter) when the mon re-enters. See wPlayerToxicSlots.
+; ==== Toxic slots ====
+; Bad poison persists across switches: one bit per party slot in
+; wPlayerToxicSlots and wEnemyToxicSlots.
 
 ToxicMarkUser_Core::
 ; Set the toxic slot bit for the side currently taking its turn.
@@ -3369,17 +3153,13 @@ ToxicSlotMask:
 	ret
 
 ToxicRestorePlayer_Core::
-; Called at the tail of NewBattleMonStatus, after the substatus wipe, with
-; the incoming mon's data already in wBattleMon and wCurBattleMon updated.
-; Also resets the per-mon Taunt and Yawn state for the incoming mon
-; (Wish is per-side and deliberately NOT touched).
+; Called from NewBattleMonStatus once the new mon is loaded.
+; Also resets Taunt and Yawn. Wish belongs to the side, so keep it.
 	xor a
 	ld [wPlayerTauntCount], a
 	ld [wPlayerYawnCount], a
-; If this slot was badly poisoned and is still poisoned, restore
-; SUBSTATUS_TOXIC and restart the toxic counter (canon: the counter
-; resets on switching). If the poison was cured while benched, drop the
-; stale slot bit instead.
+; If still poisoned, restore bad poison and restart its counter. Otherwise
+; clear the slot's bit.
 	ld a, [wCurBattleMon]
 	call ToxicSlotMask
 	ld hl, wPlayerToxicSlots
@@ -3387,31 +3167,22 @@ ToxicRestorePlayer_Core::
 	ret z ; slot was never badly poisoned
 	ld a, [wBattleMonStatus]
 	bit PSN, a
-	jr z, .stale
+	jr z, ToxicClearPlayer_Core
 	ld hl, wPlayerSubStatus5
 	set SUBSTATUS_TOXIC, [hl]
 	xor a
 	ld [wPlayerToxicCount], a
 	ret
-.stale
-	jr ToxicClearPlayer_Core
 
 PassedBattleMonFixups_Core::
-; Farcalled from PassedBattleMonEntrance (the player's Baton Pass switch-in),
-; after the stat stage multipliers were applied.
-; - per-mon Taunt/Yawn state and the toxic slot, as a normal switch-in does
-;   (the enemy's Baton Pass path already runs ToxicRestoreEnemy_Core)
-; - the multipliers rebuild the stats from the unmodified ones: re-apply the
-;   status penalties InitBattleMon had applied
+; Called after the player's Baton Pass. The stats were rebuilt, so apply the
+; status penalties again.
 	call ToxicRestorePlayer_Core
 	callfar ApplyStatusEffectOnPlayerStats
 	ret
 
 ToxicRestoreEnemy_Core::
-; Enemy-side mirror of ToxicRestorePlayer_Core. Must run with the incoming
-; mon already in wEnemyMon and wCurOTMon updated (called from
-; Function_SetEnemyMonAndSendOutAnimation since audit 2026-08-28 #7).
-; Also resets the per-mon Taunt and Yawn state for the incoming mon.
+; Same as ToxicRestorePlayer_Core. The new mon must already be in wEnemyMon.
 	xor a
 	ld [wEnemyTauntCount], a
 	ld [wEnemyYawnCount], a
@@ -3422,11 +3193,9 @@ ToxicRestoreEnemy_Core::
 	ret z
 	ld a, [wEnemyMonStatus]
 	bit PSN, a
-	jr z, .stale
+	jr z, ToxicClearEnemy_Core
 	ld hl, wEnemySubStatus5
 	set SUBSTATUS_TOXIC, [hl]
 	xor a
 	ld [wEnemyToxicCount], a
 	ret
-.stale
-	jr ToxicClearEnemy_Core

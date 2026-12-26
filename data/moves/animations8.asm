@@ -1,13 +1,9 @@
-; Creative move showcase.
-; Every animation loads all of its graphics up front, so no phase swaps tile
-; data while old sprites are still on screen. Objects are allowed to finish
-; their own motion instead of being cut off, there is at most one short
-; flash per move, and recolored battlers are restored before the move ends.
-; Helpers are bank-local: anim_call cannot reach other animation banks.
+; Custom animations. Each loads all its graphics up front, so no tiles change
+; while sprites are on screen.
+; anim_call can't cross banks, so helpers are copied here.
 
 BattleAnim_ArmorCannon_Creative:
-; Fire gathers in the user's armor, a molten shell is fired, and the impact
-; sprays glowing metal shards and flame.
+; fire gathers, then a molten shell bursts into shards
 	anim_5gfx ANIM_GFX_CHARGE, ANIM_GFX_GLOW, ANIM_GFX_EXPLOSION, ANIM_GFX_ROCKS, ANIM_GFX_FIRE
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_HEAT_WAVE
@@ -51,8 +47,7 @@ BattleAnim_ArmorCannon_Creative:
 	anim_ret
 
 BattleAnim_AppleAcid_Creative:
-; A sour apple is lobbed at the foe; on impact, lime acid bubbles up from
-; underneath it, swelling and popping as they rise.
+; an apple hits the target, then acid bubbles rise from below
 	anim_2gfx ANIM_GFX_CREATIVE_APPLE, ANIM_GFX_ACID_BUBBLE
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_APPLE
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_APPLE_LEAF
@@ -81,8 +76,7 @@ BattleAnim_AppleAcid_Creative:
 	anim_ret
 
 BattleAnim_FieryDance_Creative:
-; The user twirls inside a rising spiral of flame, unrolls it into a
-; wavering fire ribbon and wraps the foe in a spinning blaze.
+; the user twirls in flames, which then wrap the target
 	anim_1gfx ANIM_GFX_FIRE
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
 	anim_sound 0, 0, SFX_EMBER
@@ -113,8 +107,7 @@ BattleAnim_FieryDance_Creative:
 	anim_ret
 
 BattleAnim_FoulPlay_Creative:
-; The user melts into a shadow that slips under the foe, rakes it twice from
-; behind with its own strength, then rises back out of the dark.
+; the user's shadow slips under the target and strikes twice from behind
 	anim_4gfx ANIM_GFX_SHADOW_SNEAK_SA, ANIM_GFX_CUT, ANIM_GFX_HIT, ANIM_GFX_STARS
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DARK_PULSE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DARK_PULSE
@@ -154,9 +147,7 @@ BattleAnim_FoulPlay_Creative:
 	anim_ret
 
 BattleAnim_GigaHammer_Creative:
-; The user's body takes on a steel sheen and a giant steel sledgehammer appears
-; high beside the foe. It hangs there for a second, leans back to wind up, then
-; swings over and smashes down onto the foe.
+; a giant hammer appears beside the target, swings back, then smashes down
 	anim_1gfx ANIM_GFX_REFLECT
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_METALLIC
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_GIGATON_STEEL
@@ -166,8 +157,7 @@ BattleAnim_GigaHammer_Creative:
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_HARDEN, 58, 84, $0
 	anim_wait 28
-; The shine is done. Every hammer pose together needs most of the tile space,
-; so the hammer's graphics are loaded on their own (debris comes at the impact).
+; The hammer needs most of the tile space, so load it alone.
 	anim_2gfx ANIM_GFX_GIGATON_HAMMER, ANIM_GFX_GIGATON_HAMMER_SWING
 	anim_sound 0, 1, SFX_SWORDS_DANCE
 	anim_obj ANIM_OBJ_GIGATON_HAMMER, 136, 56, $0
@@ -180,8 +170,7 @@ BattleAnim_GigaHammer_Creative:
 	anim_sound 0, 1, SFX_EGG_BOMB
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $2, $2
 	anim_wait 1
-; Hit-stop: loading the impact star's graphics holds the frame for a moment
-; (the smash pose only uses the first hammer tiles, which stay put).
+; Loading the impact star holds the frame for a moment.
 	anim_4gfx ANIM_GFX_GIGATON_HAMMER, ANIM_GFX_GIGATON_ROCKS, ANIM_GFX_SMOKE_PUFF, ANIM_GFX_HIT
 	anim_obj ANIM_OBJ_GIGATON_IMPACT_STAR, 129, 66, $0
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $14, $6, $0
@@ -203,8 +192,7 @@ BattleAnim_GigaHammer_Creative:
 	anim_ret
 
 BattleAnim_GravApple_Creative:
-; Gravity bears down on the foe and pulls a huge apple out of the sky; it
-; hangs for a beat, then plummets and craters the ground.
+; a huge apple hangs above the target, then crashes down
 	anim_4gfx ANIM_GFX_CREATIVE_APPLE, ANIM_GFX_BIG_RINGS, ANIM_GFX_ROCKS, ANIM_GFX_SMOKE_PUFF
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_APPLE
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_APPLE_LEAF
@@ -235,8 +223,7 @@ BattleAnim_GravApple_Creative:
 	anim_ret
 
 BattleAnim_HeatCrash_Creative:
-; Flames spiral up around the user and it launches out of sight, then it
-; crashes back down onto the foe as a blazing comet: a fiery blast and smoke.
+; the user launches in flames, then falls onto the target like a comet
 	anim_4gfx ANIM_GFX_FIRE, ANIM_GFX_METEOR, ANIM_GFX_EXPLOSION, ANIM_GFX_SMOKE_PUFF
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
@@ -280,8 +267,7 @@ BattleAnim_HeatCrash_Creative:
 	anim_ret
 
 BattleAnim_InfernalParade_Creative:
-; A ghost leads a procession of violet will-o'-wisps across the field; they
-; circle the foe and flare up as it is scorched by spectral fire.
+; a ghost leads will-o'-wisps around the target, which flare up
 	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_ANGELS
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SHADOW_BALL
@@ -311,9 +297,7 @@ BattleAnim_InfernalParade_Creative:
 	anim_ret
 
 BattleAnim_Poltergeist:
-; A black shadow slides under the foe and opens into a black portal. A purple ghost
-; rises out of it, the screen shakes as it strikes, and wisps peel off it
-; before it pales and flickers away into the dark.
+; a ghost rises from a portal under the target, strikes, then fades away
 	anim_3gfx ANIM_GFX_SHADOW_SNEAK_SA, ANIM_GFX_POLTERGEIST_GHOST, ANIM_GFX_FIRE
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_POLTERGEIST_PORTAL
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_POLTERGEIST_GHOST
@@ -347,8 +331,7 @@ BattleAnim_Poltergeist:
 	anim_ret
 
 BattleAnim_QuiverDance_Creative:
-; Luminous wings beat around the user while pink, gold and blue
-; scales drift up together for the three stats it raises.
+; bright wings beat while colored scales rise for the three stats
 	anim_3gfx ANIM_GFX_BUG_BUZZ, ANIM_GFX_SHINE, ANIM_GFX_SPEED
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_SP_ATTACK
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SP_DEFENSE
@@ -421,10 +404,8 @@ BattleAnim_SolarBlade_Creative:
 	anim_ret
 
 BattleAnim_TailGlow_Creative:
-; The user's tail kindles like a firefly: the glow swells, the body
-; brightens once and sparks drift upward.
-; The real battle's following stat message supplies exactly three
-; Special Attack rises via wLoweredStat=$23. Do not duplicate those here.
+; the tail's glow swells and sparks rise
+; The message after it shows the three Special Attack raises.
 	anim_3gfx ANIM_GFX_GLOW, ANIM_GFX_CHARGE, ANIM_GFX_SHINE
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GLOW_YELLOW
 	anim_sound 0, 0, SFX_GAME_FREAK_LOGO_GS

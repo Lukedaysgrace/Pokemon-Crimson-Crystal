@@ -21,19 +21,11 @@ InitCrystalData:
 
 INCLUDE "mobile/mobile_12.asm"
 
-; Character select screen, in the style of Polished Crystal: all four player
-; trainer pics are drawn side by side. First pick the boy/girl pair, then
-; pick one of the two trainers in that pair. wBuffer1 is 0/1 for these stages.
-;
-; Each pic is 7x7 tiles, but four of those would need 196 tiles and only 128
-; are addressable for the BG. The middle five columns of each pic are used
-; instead (5 * 7 = 35 tiles each, 20 tiles wide on screen, exactly the width
-; of the screen). Three of them fit in VRAM bank 0; the fourth is loaded into
-; VRAM bank 1 and reached through the bank bit in the attribute map.
-;
-; Each character gets its own BG palette so everyone keeps their own colors.
-; Unselected trainers have their colors blended halfway to white; in the
-; first stage both trainers in the selected pair keep their full colors.
+; Character select screen, in the style of Polished Crystal.
+; Pick the boy or girl pair, then one of its two trainers. wBuffer1 = stage.
+; Only the middle five columns of each pic are shown, and the fourth pic is in
+; VRAM bank 1, so that all four fit.
+; Each has its own palette. Unselected ones are blended with white.
 
 NUM_CHARSELECT_CHOICES     EQU 4
 CHARSELECT_PIC_WIDTH       EQU 5 ; tiles
@@ -43,14 +35,12 @@ CHARSELECT_PIC_LEFT_COLUMN EQU 7 ; tiles skipped: the pic's blank left column
 CHARSELECT_PIC_ROW         EQU 4
 CHARSELECT_ARROW_ROW       EQU CHARSELECT_PIC_ROW - 1
 
-CHARSELECT_TILE_0 EQU $01 ; tile $00 is left alone for the other setup screens
+CHARSELECT_TILE_0 EQU $01 ; tile $00 is used by other setup screens
 CHARSELECT_TILE_1 EQU CHARSELECT_TILE_0 + CHARSELECT_PIC_TILES
 CHARSELECT_TILE_2 EQU CHARSELECT_TILE_1 + CHARSELECT_PIC_TILES
 CHARSELECT_TILE_3 EQU $01 ; in VRAM bank 1
 
-; This screen uses a plain white background, so every character palette shares
-; white as its color 0 and the pics sit flush on it with no box around them.
-; The background is drawn with the blank textbox tile, which is solid color 0.
+; Every palette has white as color 0, to match the background.
 CHARSELECT_BG_COLOR EQU palred 31 + palgreen 31 + palblue 31
 
 InitGender:
@@ -106,7 +96,6 @@ CharSelect_Loop:
 	jr nz, .accept
 	bit B_BUTTON_F, a
 	jr nz, .back
-	ldh a, [hJoyPressed]
 	bit D_RIGHT_F, a
 	jr nz, .right
 	bit D_LEFT_F, a
@@ -192,8 +181,7 @@ CharSelect_Loop:
 	done
 
 CharSelect_LoadPics:
-; VRAM is written directly with the LCD off, so the fourth pic can go into
-; VRAM bank 1 (the vblank tile-request handler always writes to bank 0).
+; Write to VRAM with the LCD off, as the fourth pic goes in bank 1.
 	call DisableLCD
 
 	ld c, 0
@@ -214,8 +202,7 @@ CharSelect_LoadPics:
 	xor a
 	ldh [rVBK], a
 
-	call EnableLCD
-	ret
+	jp EnableLCD
 
 .LoadOne:
 ; c = choice index, hl = destination in VRAM
@@ -231,31 +218,20 @@ CharSelect_PlacePics:
 	ld [wBoxAlignment], a
 
 	ld a, CHARSELECT_TILE_0
-	ldh [hGraphicStartTile], a
 	hlcoord 0, CHARSELECT_PIC_ROW
-	lb bc, CHARSELECT_PIC_WIDTH, CHARSELECT_PIC_HEIGHT
-	predef PlaceGraphic
-
+	call .PlacePic
 	ld a, CHARSELECT_TILE_1
-	ldh [hGraphicStartTile], a
 	hlcoord 5, CHARSELECT_PIC_ROW
-	lb bc, CHARSELECT_PIC_WIDTH, CHARSELECT_PIC_HEIGHT
-	predef PlaceGraphic
-
+	call .PlacePic
 	ld a, CHARSELECT_TILE_2
-	ldh [hGraphicStartTile], a
 	hlcoord 10, CHARSELECT_PIC_ROW
-	lb bc, CHARSELECT_PIC_WIDTH, CHARSELECT_PIC_HEIGHT
-	predef PlaceGraphic
-
+	call .PlacePic
 	ld a, CHARSELECT_TILE_3
-	ldh [hGraphicStartTile], a
 	hlcoord 15, CHARSELECT_PIC_ROW
-	lb bc, CHARSELECT_PIC_WIDTH, CHARSELECT_PIC_HEIGHT
-	predef PlaceGraphic
+	call .PlacePic
 
-; One BG palette per character. The fourth pic's tiles are in VRAM bank 1,
-; so its cells set the bank bit as well.
+; One palette per character. The fourth pic also needs the bank bit. The
+; cursor row keeps palette 0.
 	hlcoord 0, CHARSELECT_PIC_ROW, wAttrMap
 	ld a, 1
 	call CharSelect_FillPicAttrs
@@ -267,11 +243,12 @@ CharSelect_PlacePics:
 	call CharSelect_FillPicAttrs
 	hlcoord 15, CHARSELECT_PIC_ROW, wAttrMap
 	ld a, 4 | (1 << 3) ; palette 4, VRAM bank 1
-	call CharSelect_FillPicAttrs
+	jr CharSelect_FillPicAttrs
 
-; The cursor row keeps palette 0, which is white through black: a black arrow
-; on the white background, and nothing showing in the slots that are empty.
-	ret
+.PlacePic:
+	ldh [hGraphicStartTile], a
+	lb bc, CHARSELECT_PIC_WIDTH, CHARSELECT_PIC_HEIGHT
+	predef_jump PlaceGraphic
 
 CharSelect_FillPicAttrs:
 ; fill one pic-sized box of wAttrMap at hl with a
@@ -331,25 +308,21 @@ CharSelect_FillBackground:
 	hlcoord 0, 0
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	ld a, " " ; the blank textbox tile: solid color 0, i.e. white
-	call ByteFill
-	ret
+	jp ByteFill
 
 CharSelect_ClearAttrMap:
 	hlcoord 0, 0, wAttrMap
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	xor a
-	call ByteFill
-	ret
+	jp ByteFill
 
 CharSelect_LoadTextPalette:
-; The textbox draws itself with PAL_BG_TEXT, so give that palette something
-; readable rather than leaving whatever the last screen happened to have.
+; The text box needs a readable palette.
 	ld hl, .Palette
 	ld de, wBGPals1 palette PAL_BG_TEXT
 	ld bc, 1 palettes
 	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
-	ret
+	jp FarCopyWRAM
 
 .Palette:
 	RGB 31, 31, 31
@@ -358,8 +331,7 @@ CharSelect_LoadTextPalette:
 	RGB 00, 00, 00
 
 CharSelect_LoadCharPals:
-; Rebuild BG palettes 1-4, highlighting the current pair or single trainer.
-; wPlayerGender is read here, before rSVBK is switched to the palette bank.
+; Rebuild palettes 1-4, highlighting the selection.
 	ld a, [wPlayerGender]
 	call CharSelectOrderLookup
 	ld d, a
@@ -443,8 +415,7 @@ CharSelect_LoadOneCharPal:
 	ret
 
 CharSelect_LightenColors:
-; Blend a colors at hl halfway to white: every 5-bit channel becomes
-; channel / 2 + 16, which is one masked shift and one or on the whole word.
+; Blend a colors at hl halfway to white: each channel becomes c / 2 + 16.
 	push bc
 	ld b, a
 .loop
@@ -467,8 +438,7 @@ CharSelect_LightenColors:
 	ret
 
 CharSelectOrderLookup:
-; Maps a choice index to its wPlayerGender value and back again: swapping
-; Mark and Lyra is its own inverse, so one table serves both directions.
+; Convert between choices and wPlayerGender. The table is its own inverse.
 	push hl
 	push de
 	ld l, a
@@ -575,13 +545,3 @@ LoadGenderScreenPal:
 
 .Palette:
 INCLUDE "gfx/new_game/gender_screen.pal"
-
-LoadGenderScreenLightBlueTile:
-	ld de, .LightBlueTile
-	ld hl, vTiles2 tile $00
-	lb bc, BANK(.LightBlueTile), 1
-	call Get2bpp
-	ret
-
-.LightBlueTile:
-INCBIN "gfx/new_game/gender_screen.2bpp"

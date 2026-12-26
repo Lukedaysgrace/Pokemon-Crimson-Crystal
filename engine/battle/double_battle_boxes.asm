@@ -1,10 +1,6 @@
-; Double battles: boxes opened over the field (the level-up stats, YES/NO and
-; the "which move should be forgotten?" list).
-;
-; The field's right-hand pics and HUD texts are drawn from VRAM bank 1, so a
-; box cell changes its attribute (palette and VRAM bank) as well as its tile.
-; Singles can send the tiles alone; here that showed the box's letters as
-; pieces of a pic, and the pics as letters once the box closed.
+; Double battles: boxes opened over the field.
+; The right-hand pics and HUD text use VRAM bank 1, so a box must change
+; attributes along with tiles.
 
 SECTION "Double Battle Boxes", ROMX
 
@@ -27,8 +23,8 @@ DB_FieldIsUp:
 	ret
 
 DB_HoldTilemap::
-; Before drawing a box: nothing of it is sent until DB_ApplyTilemap.
-; Does nothing outside the doubles field. Preserves bc and de.
+; Call before drawing a box, to hold transfers until DB_ApplyTilemap.
+; Preserves bc and de.
 	call DB_FieldIsUp
 	ret z
 	xor a
@@ -36,8 +32,8 @@ DB_HoldTilemap::
 	ret
 
 DB_ApplyTilemap::
-; Send the tiles together with their attributes. Carry if this was the
-; doubles field; otherwise nothing is done. Preserves bc and de.
+; Send tiles and attributes together. Carry if in the doubles field. Preserves
+; bc and de.
 	call DB_FieldIsUp
 	ret z ; (nc)
 	push bc

@@ -269,8 +269,7 @@ SECTION "CryEd Cries", ROMX
 
 INCLUDE "audio/cries_cryed.asm"
 
-; Songs with night versions. Each file holds the day song plus its night
-; version (which reuses the day song's code), so they share a section.
+; Night versions reuse their day song's code, so they share a section.
 SECTION "Night Music newbarktown", ROMX
 INCLUDE "audio/music/newbarktown.asm"
 

@@ -71,10 +71,7 @@ endr
 	ret
 
 CelebiFlybyEvent:
-; Celebi drifts across the screen from right to left, once, then leaves.
-; Unlike CelebiShrineEvent this does not set up a battle, and it holds a
-; single two-frame flap (celebi/1.2bpp and 2.2bpp) the whole way across
-; instead of cycling all four gfx frames.
+; Celebi flies across the screen once, without a battle.
 	call DelayFrame
 	ld a, [wVramState]
 	push af
@@ -94,11 +91,9 @@ CelebiFlybyEvent:
 	add hl, bc
 	ld a, SPRITE_ANIM_FRAMESET_CELEBI_FLYBY
 	call ReinitSpriteAnimFrame
-	ld a, 61 ; frame count: 61 * 3px == the full 184px sweep
+	ld a, 61 ; 61 * 3px = 183px
 	ld [wFrameCounter], a
-	; CelebiEvent_CountDown ends the loop by setting bit 7 here; clear
-	; whatever the last menu or jumptable left behind first, or the flyby
-	; can end before it starts.
+	; CelebiEvent_CountDown sets bit 7 to end the loop, so clear it first.
 	xor a
 	ld [wJumptableIndex], a
 .loop
@@ -118,8 +113,7 @@ CelebiFlybyEvent:
 .done
 	pop af
 	ld [wVramState], a
-	call CelebiShrineEvent.RestorePlayerSprite_DespawnLeaves
-	ret
+	jp CelebiShrineEvent.RestorePlayerSprite_DespawnLeaves
 
 UpdateCelebiFlybyPosition:
 ; Slide left a few pixels per frame, bobbing gently up and down.

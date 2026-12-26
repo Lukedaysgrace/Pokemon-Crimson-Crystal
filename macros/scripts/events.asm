@@ -1083,11 +1083,10 @@ set_object_priority: MACRO
 ENDM
 
 
-; Double battles (docs/double-battles.md). These expand to existing commands,
-; so they need no new script opcodes. Put them right before the battle:
-;	doublebattle                  ; the next trainer battle is a double
-;	tagbattle CLASS, ID           ; ...and a second trainer fights alongside
-;	tagwintext TextLabel          ; (optional) the partner's line when beaten
+; Double battles (docs/double-battles.md). Put these right before the battle:
+; doublebattle                  ; the next trainer battle is a double
+; tagbattle CLASS, ID           ; ...with a second trainer
+; tagwintext TextLabel          ; (optional) the partner's defeat text
 doublebattle: MACRO
 	callasm ScriptRequestDoubleBattle
 ENDM

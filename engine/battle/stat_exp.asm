@@ -2,8 +2,7 @@ TRAINER_STAT_EXP_DEFAULT_PERCENT EQU 25
 TRAINER_STAT_EXP_POINT_BONUS EQU 2
 
 ApplyTrainerStatExpCore::
-; de = mon's party-struct base. Called before CalcMonStats constructs its
-; actual stats. This never changes levels, moves, DVs, badges or save fields.
+; de = party struct. Called before CalcMonStats.
 	ld a, [wMonType]
 	and $f
 	cp OTPARTYMON
@@ -77,9 +76,8 @@ GetTrainerStatExpMatchingPolicy::
 	ret
 
 GetPlayerTopTwoStatExp::
-; c = Stat EXP byte offset. Return the highest word in de and the second
-; highest in hl. Count fainted mons, skip Eggs, and use a sole mon twice.
-; Preserves bc.
+; c = Stat EXP offset. Returns the party's highest value in de and the second
+; highest in hl. Skips Eggs, and uses a lone mon twice. Preserves bc.
 	push bc
 	ld de, 0
 	ld hl, 0
@@ -168,9 +166,8 @@ GetPlayerTopTwoStatExp::
 	ret
 
 CalculateTrainerStatExp::
-; de, hl = top two raw words, b = percentage or legacy point bonus.
-; Average their training points and square (4 * average) for the raw
-; baseline. Return the scaled raw value in de. Preserves bc.
+; de, hl = top two values, b = percentage or point bonus. Returns the scaled
+; value in de. Preserves bc.
 	push bc
 	push bc
 	push hl
@@ -244,8 +241,7 @@ MarkPartyStatExpRecalculation::
 	jr SetPartyStatExpRecalculationFlag
 
 ClearPartyStatExpRecalculation::
-; Level-ups already calculated all stats using the latest Stat EXP. A later
-; award (including the EXP Share pass of the same KO) can mark this slot again.
+; Stats are now up to date, but a later award can mark this again.
 	push bc
 	ld b, RESET_FLAG
 SetPartyStatExpRecalculationFlag:
@@ -257,9 +253,7 @@ SetPartyStatExpRecalculationFlag:
 	ret
 
 RecalculatePartyStatExpAfterBattle::
-; Only actual recipients need refreshing. Fainted recipients of an earlier
-; KO still need their stats updated, but must stay fainted. Never read battle
-; stats: they may contain stages, status penalties, Transform or Blade form.
+; Recalculate stats for mons that got Stat EXP. Fainted ones stay fainted.
 	ld a, [wPendingStatExpRecalcs]
 	and a
 	ret z
@@ -331,8 +325,7 @@ RecalculatePartyStatExpAfterBattle::
 	ld a, [hl]
 	sbc b
 	ld d, a
-	; Stat EXP only increases stats. Guard against stale/inconsistent old
-	; maxima as well, so recalculation itself cannot knock a living mon out.
+	; Don't let bad old data knock out a living mon.
 	jr c, .minimum_hp
 	or e
 	jr nz, .store_hp
@@ -377,9 +370,7 @@ DivideExperienceAndStatExp::
 	inc e
 	dec c
 	jr nz, .count_loop
-; EXP excludes capped participants, but Stat EXP must still be divided
-; among every living participant. Otherwise switching in capped mons
-; duplicates training (all six capped participants used to get a full award).
+; Capped mons get no EXP, but still take their share of the Stat EXP.
 	ld a, [wBattleParticipantsNotFainted]
 	ld b, a
 	ld c, PARTY_LENGTH
@@ -394,9 +385,7 @@ DivideExperienceAndStatExp::
 	ld hl, wEnemyMonBaseStats
 	ld c, wEnemyMonShinyGenderFlags - wEnemyMonBaseStats ; fits wBackupEnemyMonBaseStats
 .base_stat_division_loop
-; The last byte is base EXP; the preceding base-stat/catch-rate bytes use
-; the Stat EXP recipient count. A zero denominator has no recipients, so
-; leaving those unused bytes undivided is harmless and avoids Divide by zero.
+; The last byte is the base EXP. Avoid dividing by zero with no recipients.
 	ld a, c
 	cp 1
 	ld a, d

@@ -257,15 +257,13 @@ ExpRelayValidatePair:
 	pop bc
 	ld a, [hl]
 	cp EGG
-	jr z, .invalid
-	jp IsAPokemon
+	jp nz, IsAPokemon
 .invalid
 	scf
 	ret
 
 ExpRelayTransfer::
-; Atomic after confirmation. Five unsigned big-endian words, saturating at
-; $ffff. Uses no saved scratch fields; never changes regular EXP or DVs.
+; Five big-endian words, capped at $ffff. Never changes EXP or DVs.
 	push bc
 	call ExpRelayValidatePair
 	pop bc
@@ -334,8 +332,7 @@ ExpRelayRecalculate:
 	ld a, [hl]
 	ld [wCurPartyLevel], a
 	callfar UpdateStatsAfterItem
-	; Preserve current HP unless the new maximum is smaller. Never revive or
-	; heal the recipient, and never leave a donor above its new maximum HP.
+	; Keep the current HP, capped at the new maximum.
 	ld a, MON_HP
 	call GetPartyParamLocation
 	ld a, [hli]

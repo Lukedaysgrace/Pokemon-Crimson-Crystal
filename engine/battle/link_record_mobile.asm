@@ -1,5 +1,4 @@
-; Moved out of Battle Core (engine/battle/core.asm) to make room for the
-; double battle hooks. Only reached through farcall from DisplayLinkBattleResult.
+; Farcalled from DisplayLinkBattleResult.
 
 AddLastMobileBattleToLinkRecord:
 	ld hl, wOTPlayerID
@@ -54,8 +53,7 @@ AddLastMobileBattleToLinkRecord:
 
 .done
 	call .StoreResult
-	call .FindOpponentAndAppendRecord
-	ret
+	jp .FindOpponentAndAppendRecord
 .StoreResult:
 	ld a, [wBattleResult]
 	and $f
@@ -176,8 +174,7 @@ AddLastMobileBattleToLinkRecord:
 	ld hl, wd002
 	ld bc, 18
 	pop de
-	call CopyBytes
-	ret
+	jp CopyBytes
 
 .LoadPointer:
 	ld e, $0

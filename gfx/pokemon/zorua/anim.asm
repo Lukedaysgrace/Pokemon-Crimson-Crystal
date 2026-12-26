@@ -1,5 +1,4 @@
-; GIF reveal: blank, wisps, face, body, then the tail sway.
-; Frame 8 is blank; frame 0 stays the ordinary fully visible frontpic.
+; Frame 8 is blank, for the reveal.
 	frame 8, 18
 	frame 1, 06
 	frame 2, 12

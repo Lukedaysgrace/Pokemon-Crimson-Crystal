@@ -245,9 +245,7 @@ TreeMonSet_Rock:
 	db -1
 
 TreeMonSet_RockCave:
-; Inland caves. Krabby has no business here, and Dark Cave's Violet side is a
-; level 4-6 area, so a level 15 encounter was an 11-level spike over everything
-; around it.
+; inland caves
 	dbbw 90,  6, GEODUDE
 	dbbw 10,  6, ONIX
 	db -1

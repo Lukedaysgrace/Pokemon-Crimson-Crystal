@@ -24,12 +24,11 @@ SaveMenu:
 
 SaveAfterLinkTrade:
 	call PauseGameLogic
-	farcall StageRTCTimeForSave
+	call StageRTCTimeForSave
 	farcall BackupMysteryGift
 	call SavePokemonData
 	call SaveIndexTables
-	; Use the normal recovery path if power is lost after the traded party
-	; becomes valid but before its backup and mail are committed.
+	; If power is lost before the backup is written, recover on the next load.
 	ld a, 1
 	call SetSavePhase
 	call SaveChecksum
@@ -39,7 +38,7 @@ SaveAfterLinkTrade:
 	call SaveBackupChecksum
 	xor a
 	call SetSavePhase
-	farcall SaveRTC
+	call SaveRTC
 	call ResumeGameLogic
 	ret
 
@@ -113,8 +112,6 @@ SaveTheGame_yesorno:
 	ld a, [wMenuCursorY]
 	dec a
 	call CloseWindow
-	push af
-	pop af
 	and a
 	ret
 
@@ -154,11 +151,8 @@ SavedTheGame:
 	done
 
 ForceGameSave::
-; Saves without the "save the game?" question (Bill's PC: the storage database
-; needs a snapshot; the PC already asked). Still goes through the overwrite
-; check so a different save file is never replaced silently, and so the first
-; save of a new game erases the old file's leftovers (ErasePreviousSave).
-; Prints the usual "Saving…" / "saved the game" text. Carry if refused.
+; Save without asking first, for Bill's PC. Still asks before replacing
+; another save file. Carry if refused.
 	call AskOverwriteSaveFile
 	ret c
 	call PauseGameLogic
@@ -168,22 +162,21 @@ ForceGameSave::
 SaveGameData:
 	ld a, TRUE
 	ld [wSaveFileExists], a
-	farcall StageRTCTimeForSave
+	call StageRTCTimeForSave
 	farcall BackupMysteryGift
 	call ValidateSave
 	call SaveOptions
 	call SavePlayerData
 	call SavePokemonData
 	call SaveIndexTables
-	; Mark the backup copy as being (re)written. Set only now: earlier it could
-	; make the load routine use a half-written main copy; later and the main
-	; copy could be valid with a stale backup snapshot.
+	; Mark the backup as being written. Must come after the main copy is done, but
+	; before the backup changes.
 	ld a, 1
 	call SetSavePhase
 	call SaveChecksum
 	call WriteBackupSave
 	call UpdateStackTop
-	farcall SaveRTC
+	call SaveRTC
 	ld a, BANK(sBattleTowerChallengeState)
 	call GetSRAMBank
 	ld a, [sBattleTowerChallengeState]
@@ -196,8 +189,8 @@ SaveGameData:
 	ret
 
 WriteBackupSave:
-; Runs after the main copy is valid: commits the storage snapshot and mail,
-; then writes the backup game data. Rerun on load if it was interrupted.
+; The main copy is valid, so save the boxes, mail and backup. Runs again on
+; load if interrupted.
 	farcall SaveStorageSystem ; active box metadata -> backup snapshot
 	farcall BackupPartyMonMail
 	farcall BackupMobileEventIndex
@@ -553,8 +546,7 @@ TryLoadSaveFile:
 	call LoadPokemonData
 	call LoadIndexTables
 	farcall NormalizeLoadedRoster
-	; If the reset happened while the backup copy was being written, finish it
-	; now (the main copy is good and the storage snapshot must match it).
+	; Finish writing the backup if a reset interrupted it.
 	call WasMidSaveAborted
 	call z, WriteBackupSave
 	farcall LoadStorageSystem
@@ -609,10 +601,7 @@ TryLoadSaveData:
 	and a
 	jr z, .backup
 
-	; A reset during the last save's backup phase leaves the live box list as
-	; the only up-to-date copy of the boxes. Finish that backup now, before
-	; NEW GAME can clear the live list (InitializeBoxes) and a later CONTINUE
-	; would copy the emptied list over the backup.
+	; Finish the backup now, before a new game can clear the boxes.
 	call WasMidSaveAborted
 	jr nz, .no_pending_backup
 	call VerifyChecksum
@@ -660,8 +649,7 @@ TryLoadSaveData:
 	ld de, wOptions
 	ld bc, wOptionsEnd - wOptions
 	call CopyBytes
-	call PanicResetClock
-	ret
+	jp PanicResetClock
 
 INCLUDE "data/default_options.asm"
 

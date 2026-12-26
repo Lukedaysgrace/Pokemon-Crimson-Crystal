@@ -111,18 +111,3 @@ UnknownText_0x17520a:
 	para "Please come as"
 	line "soon as you can!"
 	done
-
-UnknownText_0x17529c:
-	text "What's wrong?"
-
-	para "Don't you want"
-	line "this gift?"
-
-	para "Catch up to me on"
-	line "@"
-	text_ram wStringBuffer5
-	text ","
-
-	para "and I'll let you"
-	line "have it."
-	done

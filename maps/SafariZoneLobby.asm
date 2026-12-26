@@ -20,16 +20,13 @@ SafariZoneLobby_MapScripts:
 .DummyScene:
 	end
 
-; The fee is per visit, just like GEN 1 - it resets every time the map loads.
-; Coming back through this room also ends the game and hands back any
-; SAFARI BALLS the player did not use.
+; The fee is per visit. Coming back here ends the game.
 .ResetFee:
 	clearevent EVENT_PAID_SAFARI_ZONE_FEE
 	special EndSafariGame
 	return
 
-; Left officer (at 6,3): triggers at 8,3 and 9,3.
-; Player ends up at 8,3 - two tiles in front of him - facing him.
+; Left officer at (6, 3). The player ends up at (8, 3), facing him.
 SafariZoneLobbyGateTrigger1:
 	checkevent EVENT_PAID_SAFARI_ZONE_FEE
 	iftrue .Skip
@@ -52,8 +49,7 @@ SafariZoneLobbyGateTrigger1Approach:
 .Skip:
 	end
 
-; Right officer (at 13,3): triggers at 10,3 and 11,3.
-; Player ends up at 11,3 - two tiles in front of him - facing him.
+; Right officer at (13, 3). The player ends up at (11, 3), facing him.
 SafariZoneLobbyGateTrigger2Approach:
 	checkevent EVENT_PAID_SAFARI_ZONE_FEE
 	iftrue .Skip
@@ -76,8 +72,7 @@ SafariZoneLobbyGateTrigger2:
 .Skip:
 	end
 
-; Between the officers and the door. Stops anyone who has just come back
-; out of the preserve from walking straight back in without paying again.
+; Stops players from going back in without paying again.
 SafariZoneLobbyInnerGateTrigger:
 	checkevent EVENT_PAID_SAFARI_ZONE_FEE
 	iftrue .Skip

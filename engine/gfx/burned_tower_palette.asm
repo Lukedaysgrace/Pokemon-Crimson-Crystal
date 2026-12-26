@@ -1,6 +1,5 @@
 LoadBurnedTowerAshesPalette:
-; Dick used G/S's gray emote palette. This hack's regular silver palette
-; is nearly white, so restore the original shading only inside his tower.
+; The usual silver palette is nearly white, so use G/S's gray here.
 	ld a, [wMapGroup]
 	cp GROUP_BURNED_TOWER_1F
 	ret nz

@@ -138,10 +138,8 @@ _GetVarAction::
 	ret
 
 .BoxFreeSpace:
-; 0 if a caught mon can't be stored right now (every box is full, or the
-; database needs a save first). Otherwise the number of free slots in the box
-; the next stored mon goes to (the current box, or the next one with room).
-; Most scripts only compare this against 0; Bill's phone call prints it.
+; 0 if a caught mon can't be stored, otherwise the free slots in the box it
+; goes to. Bill's phone call prints it.
 	farcall CheckStorageSpaceForCapture
 	ld a, 0
 	jr c, .got_box_space

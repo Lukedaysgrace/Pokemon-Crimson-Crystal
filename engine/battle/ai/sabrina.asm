@@ -1,37 +1,9 @@
-; ==== Sabrina's psychic AI (Sabrina only) =================================
-; Sabrina reads minds. She keeps every elite tactic (elite_tactics.asm) but
-; drops its "fair genius" limits:
-; - She knows all four moves of the player's active Pokemon, not just the
-;   ones it has used, and every damaging type they carry. (The AI already
-;   sees the player's real abilities for every trainer.)
-; - She waits until the player has committed to the turn, then reads that
-;   choice before picking her own move:
-;   * the exact move the player chose: its real damage, priority, type and
-;     category; or
-;   * that no hit is coming this turn: a switch, an item, a recharge turn,
-;     the charging turn of a two-turn move, or Future Sight.
-; - When the player switches, she sees the incoming Pokemon before she picks,
-;   and Pursuit (if she has it) catches the one that leaves.
-; - She plays the moves a true read makes decisive - Counter into a physical
-;   hit, Mirror Coat into a special one, Destiny Bond into a hit that KOs her
-;   after she moves, Safeguard ahead of a status move, Protect when a KO would
-;   land before she acts - and drops them when the read says they would fail.
-; - She switches to a Pokemon that walls the exact hit she has read.
-;
-; Hooks:
-; - ParsePlayerAction (core.asm) -> AISabrinaMindRead, right before
-;   ParseEnemyAction, so move order, Choice locks and the Protect / Fury
-;   Cutter / Rage counters all follow her final pick.
-; - PlayerSwitch (core.asm) -> AISabrinaReadsSwitch, then after the switch-in
-;   AISabrinaMindRead and ParseEnemyAction.
-; - AIElitePredictPlayerThreat, AIEliteBuildThreatTypes -> psychic threat.
-; - AIEliteAssess, AIEliteDoomed -> no-hit-this-turn adjustments.
-; - AI_UniversalLayer -> AI_SabrinaPsychicLayer.
-; - AIEliteSwitchOrItem, AIEliteDecideSwitch -> read-aware switching.
-;
-; wAISabrinaRead holds SABRINA_READ_ATTACK or SABRINA_READ_IDLE only during
-; one of her decisions (it shares the credits-only scratch with the elite
-; AI). AISabrinaRead turns anything else into SABRINA_READ_MOVESET.
+; ==== Sabrina's psychic AI ====
+; On top of the elite tactics, Sabrina knows the player's four moves and reads
+; this turn's action before choosing her own. She punishes it with Counter,
+; Mirror Coat, Destiny Bond, Safeguard or Protect, or switches to a mon that
+; walls it.
+; wAISabrinaRead is only valid during her decisions.
 
 AISabrinaCheck:
 ; carry if the opponent is Sabrina in an ordinary trainer battle.
@@ -68,8 +40,8 @@ AISabrinaRead:
 	ret
 
 AISabrinaReadAction:
-; a = SABRINA_READ_ATTACK if the player's committed action is a move that
-; can hit this turn, else SABRINA_READ_IDLE. Preserves bc, de, hl.
+; a = SABRINA_READ_ATTACK if the player's action can hit this turn, else
+; SABRINA_READ_IDLE. Preserves bc, de and hl.
 	ld a, [wPlayerIsSwitching]
 	and a
 	jr nz, .idle
@@ -84,8 +56,7 @@ AISabrinaReadAction:
 	jr z, .idle
 	inc a
 	jr z, .idle ; $ff: no move this turn
-; A charged two-turn move fires now; otherwise its first turn, like Future
-; Sight, deals nothing yet.
+; A charged move hits now. Otherwise, the first turn deals nothing.
 	ld a, [wPlayerSubStatus3]
 	bit SUBSTATUS_CHARGED, a
 	jr nz, .attack
@@ -146,9 +117,8 @@ AISabrinaReadAction:
 ; ==== Entry points from the battle engine =================================
 
 AISabrinaMindRead:
-; The player has committed to this turn's action and the enemy's choice is
-; about to be parsed: Sabrina reads the action and picks her move again.
-; ParseEnemyAction then applies Encore, Struggle and lock-ins over any pick.
+; The player's action is set, so pick the move again. ParseEnemyAction still
+; applies Encore, Struggle and locks.
 	call AISabrinaCheck
 	ret nc
 	call AISabrinaReadAction
@@ -159,11 +129,8 @@ AISabrinaMindRead:
 	ret
 
 AISabrinaReadsSwitch:
-; The player is switching out. carry: Sabrina picks her move only once the
-; incoming Pokemon is out (PlayerSwitch then calls AISabrinaMindRead and
-; parses her action). No carry: parse as usual, before the switch - always
-; for anyone else, and for Sabrina when she is locked into a move, or when
-; she holds Pursuit: she sees the switch coming and selects it here.
+; The player is switching. Carry if Sabrina should wait and see what comes in,
+; unless she is locked in or has Pursuit.
 	call AISabrinaCheck
 	ret nc
 	ld a, [wEnemySubStatus4]
@@ -220,7 +187,7 @@ AISabrinaPredictThreat:
 	jp AISabrinaAddMovesetTypes
 
 .moveset
-; No action to read (or none that hits now): she still knows all four moves.
+; Nothing to read, but she still knows all four moves.
 	ld a, [wPlayerChoiceLockedMove]
 	and a
 	jp nz, AIElitePredictPlayerThreat.TryRevealedMove
@@ -253,9 +220,8 @@ AISabrinaPredictThreat:
 	ret
 
 AISabrinaAddMovesetTypes:
-; Add the type of each damaging move of the player's active mon to
-; wAIEliteThreatTypes. The caller saves and restores the player's move
-; struct, wBattleAnimParam and hBattleTurn.
+; Add the types of the player's damaging moves to wAIEliteThreatTypes. The
+; caller restores the player's move state.
 	ld hl, wBattleMonMoves
 	ld b, NUM_MOVES
 .loop
@@ -273,10 +239,7 @@ AISabrinaAddMovesetTypes:
 	ret
 
 AISabrinaIdleTurn:
-; Called by AIEliteAssess once the threat flags are set. When Sabrina knows
-; no hit comes this turn, nothing lands before she acts: every hit of hers
-; counts as striking first, and no priority attack threatens her now. The
-; full-moveset threat (next turn's) still shapes setup and switching.
+; If no hit is coming this turn, every hit of hers counts as going first.
 	call AISabrinaRead
 	cp SABRINA_READ_IDLE
 	ret nz
@@ -287,9 +250,7 @@ AISabrinaIdleTurn:
 	ret
 
 AISabrinaLoadReadMove:
-; d = effect and e = category of the move the player committed to, with its
-; live type and category (Weather Ball, "-ate" abilities, Hidden Power).
-; Preserves bc, hl, hBattleTurn and the player's move struct.
+; d = effect, e = category of the player's chosen move. Preserves bc and hl.
 	push hl
 	push bc
 	ldh a, [hBattleTurn]
@@ -342,9 +303,8 @@ AISabrinaBeatsReadMove:
 ; Each returns carry and c = the slot of the move the read makes decisive.
 
 AISabrinaReflectRead:
-; Counter into a physical hit, Mirror Coat into a special one: the read hit
-; lands on her (no Substitute in the way), she survives it, the reflected
-; type can touch the player, and twice the hit beats her best attack.
+; Counter or Mirror Coat, if she survives the hit and reflecting it beats her
+; best attack.
 	call AISabrinaRead
 	cp SABRINA_READ_ATTACK
 	jr nz, .no
@@ -384,8 +344,7 @@ AISabrinaReflectRead:
 	ret
 
 AISabrinaReflectWorthIt:
-; carry if twice the read hit's damage is at least what any usable direct
-; attack of ours (Counter and Mirror Coat aside) deals. Preserves bc.
+; Carry if reflecting the hit beats our other attacks. Preserves bc.
 	push bc
 	ld a, [wAIElitePlayerDmg]
 	ld d, a
@@ -456,8 +415,7 @@ AISabrinaSlotIsReflector:
 	ret
 
 AISabrinaDestinyBondRead:
-; Destiny Bond when the read hit KOs her and her Destiny Bond goes up first:
-; the player's Pokemon goes down with hers.
+; Destiny Bond, if the hit KOs her and she moves first.
 	call AISabrinaRead
 	cp SABRINA_READ_ATTACK
 	jr nz, .no
@@ -518,8 +476,7 @@ AISabrinaSafeguardRead:
 	db -1 ; end
 
 AISabrinaProtectRead:
-; Protect (or Baneful Bunker, or Endure) when the read hit would KO her before
-; she can act: blocking it at least buys her a turn.
+; Protect or Endure, if the hit would KO her before she acts.
 	call AISabrinaRead
 	cp SABRINA_READ_ATTACK
 	jr nz, .no
@@ -541,8 +498,7 @@ AISabrinaProtectRead:
 	ret
 
 AISabrinaKeyRead:
-; carry and c = the slot of the move Sabrina's read makes decisive, best
-; first. Used by both her move choice and her switch decision.
+; Carry and c = slot of the move her read makes decisive.
 	call AISabrinaReflectRead
 	ret c
 	call AISabrinaDestinyBondRead
@@ -550,10 +506,7 @@ AISabrinaKeyRead:
 	jp AISabrinaSafeguardRead
 
 AISabrinaHeavyHitRead:
-; carry if Sabrina has read a hit that takes half her HP or more and she is
-; losing that exchange (her switch decision then looks for a Pokemon that
-; walls it): the hit lands before she acts, or no hit of hers takes half the
-; player's HP back.
+; Carry if the hit takes half her HP and she is losing the exchange.
 	call AISabrinaRead
 	cp SABRINA_READ_ATTACK
 	jr nz, .no
@@ -600,10 +553,8 @@ AISabrinaHeavyHitRead:
 	ret
 
 AISabrinaFindUsableEffect:
-; a = move effect. carry and c = slot of a move of ours with that effect that
-; can be selected this turn (PP, Disable, Choice, Taunt and the other
-; restrictions, and no target-side failure); wEnemyMoveStruct holds it.
-; Preserves hBattleTurn.
+; a = effect. Carry and c = slot of a usable move with it, loaded in
+; wEnemyMoveStruct.
 	ld e, a
 	ldh a, [hBattleTurn]
 	push af
@@ -665,10 +616,8 @@ AI_SabrinaPsychicLayer:
 	ret
 
 AISabrinaDropWastedMoves:
-; The read says these fail, so each gets +10 (as AIDiscourageMove):
-; - Counter / Mirror Coat, unless it is the one the read makes decisive;
-; - Destiny Bond, unless the read makes it decisive;
-; - Protect, Detect, Baneful Bunker and Endure when no hit is coming.
+; Discourage reflecting moves and Destiny Bond unless decisive, and Protect
+; moves when no hit is coming.
 	call AISabrinaReflectRead
 	jr c, .got_reflect
 	ld c, $ff

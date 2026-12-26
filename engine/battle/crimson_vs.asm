@@ -1,6 +1,4 @@
-; Important-trainer VS interstitial. All temporary frame data uses WRAM6;
-; party/save data and the streamed overworld cache are never used as scratch.
-; Bank-1 picture tiles survive the bank-0 frame uploads. No ROM0 additions.
+; VS screen for important trainers. Frame data is built in WRAM bank 6.
 
 CRIMSON_VS_TILES EQU 112
 CRIMSON_VS_MAP EQUS "wDecompressScratch + CRIMSON_VS_TILES * 16"
@@ -13,19 +11,13 @@ CRIMSON_VS_PAL EQUS "wTileMap + 16 * SCREEN_WIDTH + 2" ; raise palettes with the
 CRIMSON_VS_STAMP EQUS "wTileMap + 16 * SCREEN_WIDTH + 3" ; hVBlankCounter at the last commit
 ; Bank-1 tiles 0-$76: player and opponent pictures, 20 name glyphs, a blank.
 CRIMSON_VS_PORTRAITS EQU 2 * 7 * 7 + 21
-; After the authored frames, CrimsonVSLoopFrames (one seamless streak period)
-; cycles for the final hold, then keeps cycling through the white fade so the
-; streaks never stop before the screen is fully white. Each loop frame is
-; prefetched straight after the previous commit, so the loop runs at a fixed
-; four-frame period: commit (V), two free VBlanks, then the tile GDMA. Fade
-; steps land on V (raised with the map commit) and V+2, every second frame:
-; twelve steps at the native two-frame cadence, 24 frames as before.
+; The loop frames repeat through the final hold and the white fade.
+; A frame takes 4 VBlanks, with a fade step every 2.
 CRIMSON_VS_LOOP_HOLD EQU 7 ; loop frames shown before the fade starts
 CRIMSON_VS_FADE_STEPS EQU 12
 
 CrimsonVSWillPlay::
-; Returns carry if this battle opens with the VS interstitial. DoBattleTransition
-; asks first, so these battles cut straight from the overworld into the VS.
+; Carry if this battle opens with the VS screen.
 	ldh a, [hCGB]
 	and a
 	ret z
@@ -44,11 +36,7 @@ CrimsonVSWillPlay::
 	jp CrimsonVSIsBoss
 
 CrimsonVSFlash::
-; DoBattleTransition asks this first. For VS battles, play the ordinary
-; trainer-battle flash (three flashes of the overworld's own palettes, as
-; StartTrainerBattle_Flash does) and return carry, so the caller skips the
-; spin/wave/speckle outro and cuts straight to black and into the VS.
-; Otherwise return nc and the normal transition runs.
+; For VS battles: flash as usual and return carry to skip the transition.
 	call CrimsonVSWillPlay
 	ret nc
 	ld a, [wTimeOfDayPalset]
@@ -64,7 +52,7 @@ CrimsonVSFlash::
 	push bc
 	push hl
 	call DmgToCgbBGPals
-	ld c, 2 ; the native jumptable advances one table entry every two frames
+	ld c, 2 ; same speed as the usual jumptable
 	call DelayFrames
 	pop hl
 	pop bc
@@ -117,10 +105,8 @@ CrimsonVSIntro::
 	ldh [hWY], a
 	ldh [rWY], a
 	call ClearSprites
-	; The LCD stays on: a CGB with its LCD off shows white, which would blink
-	; between the transition and the VS. The transition left every BG colour
-	; black, so nothing loaded below is visible until the first frame and its
-	; palettes are committed. Sprites are simply switched off.
+	; Keep the LCD on, as turning it off would flash white. BG colors are black,
+	; so loading stays hidden.
 	ld hl, rLCDC
 	res rLCDC_SPRITES_ENABLE, [hl]
 	res rLCDC_WINDOW_ENABLE, [hl]
@@ -146,18 +132,15 @@ CrimsonVSIntro::
 	jr .next
 
 .settled
-	; The settled screen keeps its streaks moving: one full loop period as
-	; the final hold, then the loop continues underneath the white fade.
+	; Keep the streaks moving through the final hold and the fade.
 	ld hl, CrimsonVSLoopFrames
 	call .load_loop
-	ld d, CRIMSON_VS_LOOP_HOLD + CRIMSON_VS_FADE_STEPS / 2 ; loop commits
-	ld e, CRIMSON_VS_FADE_STEPS ; fade steps remaining
+	lb de, CRIMSON_VS_LOOP_HOLD + CRIMSON_VS_FADE_STEPS / 2, CRIMSON_VS_FADE_STEPS ; loop commits, fade steps
 .loop
 	ld a, d
 	cp CRIMSON_VS_FADE_STEPS / 2 + 1
 	jr nc, .commit_loop
-	; This step is raised between the tile GDMA and the map commit, so it
-	; appears together with the new frame.
+	; Shown together with the new map.
 	call .fade_step
 	ld a, 1
 	ld [CRIMSON_VS_PAL], a
@@ -171,9 +154,7 @@ CrimsonVSIntro::
 	pop hl
 	pop bc
 	pop de
-	; The second step of each frame shows two frames after the first. It is
-	; prepared now (the first step has just been uploaded) and raised once
-	; the next VBlank has passed.
+	; The frame's second fade step, two frames later.
 	ld a, d
 	cp CRIMSON_VS_FADE_STEPS / 2 + 1
 	call c, .fade_step
@@ -195,8 +176,7 @@ CrimsonVSIntro::
 	call .wait ; until the frame's hold has elapsed
 	dec d
 	jr nz, .loop
-	; The last step was white: hold it one more frame, as the native fade's
-	; final two-frame step does, before the ordinary trainer slide.
+	; Hold white for one more frame, like the usual fade.
 	call DelayFrame
 	jr .white
 
@@ -268,8 +248,8 @@ CrimsonVSIntro::
 	ret
 
 CrimsonVSShowFrame:
-; hl = frame descriptor. At the -1 terminator, return carry. Otherwise show
-; the frame and play its cue; return nc, hl = next descriptor, c = hold time.
+; hl = frame. Shows it and plays its sound. Returns hl = next frame, c = hold
+; time, or carry at the end.
 	call CrimsonVSLoadFrame
 	ret c
 	push bc
@@ -296,9 +276,8 @@ CrimsonVSShowFrame:
 	ret
 
 CrimsonVSLoadFrame:
-; hl = frame descriptor. At the -1 terminator, return carry. Otherwise copy
-; the frame (and the name row) into WRAM6 for CrimsonVSCommit; return nc,
-; hl = next descriptor, c = hold time, b = flags.
+; hl = frame. Copies it to WRAM bank 6. Returns hl = next frame, c = hold
+; time, b = flags, or carry at the end.
 	ld a, [hli]
 	cp -1
 	jr nz, .frame
@@ -313,7 +292,7 @@ CrimsonVSLoadFrame:
 	ld a, [hli]
 	ld c, a ; visible hold time
 	ld a, [hli]
-	ld b, a ; bit 0: names; bits 1/2: crystal impact / formation sounds
+	ld b, a ; bit 0: names; bits 1-2: sounds
 	push hl
 	push bc
 	ld h, d
@@ -343,8 +322,7 @@ CrimsonVSLoadFrame:
 	ret
 
 CrimsonVSIsBoss:
-; Important individuals only. IsGymLeader covers every Johto/Kanto leader,
-; the Elite Four, Lance, all rematches, Red, Blue, Blue (cloak) and Green.
+; IsGymLeader covers all leaders, the Elite Four, Red, Blue and Green.
 	ld a, [wOtherTrainerClass]
 	and a
 	ret z
@@ -374,9 +352,7 @@ CrimsonVSIsBoss:
 	db -1
 
 CrimsonVSSound:
-; Both cues live on the noise channel alone, so pulse 1/2 and wave music
-; voices are never muted. Themes with their own drums (Crystal, Rocket
-; Executive) keep the noise channel too: the VS then plays silently over them.
+; Only play them if the music isn't using the noise channel.
 	ld a, [wChannel4Flags1]
 	bit SOUND_CHANNEL_ON, a
 	ret nz
@@ -389,9 +365,8 @@ CrimsonVSSound:
 	ret
 
 CrimsonVSLoadPictures:
-; Gather bank-1 tiles 0-$76 (both pictures; name glyphs are added later) in
-; WRAM6. CrimsonVSUploadPortraits then copies them during VBlank. The player
-; and trainer selectors live in WRAM1, so they are read before switching.
+; Gather both portraits in WRAM bank 6. The IDs are in bank 1, so read them
+; first.
 	ldh a, [rSVBK]
 	push af
 	ld a, 1
@@ -457,8 +432,7 @@ CrimsonVSLoadPictures:
 	ret
 
 CrimsonVSUploadPortraits:
-; Copy the WRAM6 portrait buffer to bank-1 tiles 0-$76 with two GDMAs, each
-; started at the top of its own VBlank (immediately if the LCD is off).
+; Upload the portraits with two DMAs, each in its own VBlank.
 	ldh a, [rSVBK]
 	push af
 	ldh a, [rVBK]
@@ -579,7 +553,7 @@ CrimsonVSPrepareNames:
 	call .position
 	jp .draw
 .length
-	; Keep the actual spelling/case entered by the player, up to the field limit.
+	; Keep the player's own capitalization.
 	push de
 	ld b, c
 	ld c, 0
@@ -596,8 +570,7 @@ CrimsonVSPrepareNames:
 	pop de
 	ret
 .position
-	; Center names below their seven-tile portraits. Longer opponent names may
-	; extend inward onto the space below the crystal, never onto its artwork.
+	; Center names under the portraits. Long ones may extend inward.
 	ld a, 7
 	sub c
 	sra a
@@ -628,8 +601,7 @@ CrimsonVSPrepareNames:
 	push de
 	push hl
 	push af
-	; Name map position selects a private glyph slot, so all legal name
-	; characters fit without reserving an entire font in visible VRAM.
+	; Each name position has its own glyph tile.
 	ld a, l
 	sub LOW(CRIMSON_VS_NAMES)
 	add $62
@@ -676,11 +648,8 @@ endr
 	ret
 
 CrimsonVSCommit:
-; Double-buffer graphics at $8800-$8eff across both VRAM banks. The visible
-; map continues using the previous bank while VBlank uploads the next one.
-; Portraits ($9000-$961f) and name glyphs ($9620-$976f) stay in bank 1.
-; A second VBlank commits both maps atomically: 72 blocks * 32 dots = 2304,
-; comfortably inside the 4560-dot VBlank. No visible VRAM writes or LCD flicker.
+; Double-buffered: tiles go to the hidden VRAM bank, then both maps switch in
+; one VBlank.
 	ld a, [CRIMSON_VS_BANK]
 	xor 1
 	ld [CRIMSON_VS_BANK], a
@@ -716,9 +685,7 @@ CrimsonVSCommit:
 	and a
 	jr nz, .wait
 	di
-	; A fade step queued for this frame uploads in the same VBlank as its
-	; maps (after them: 2304 dots of map DMA leave room for the palettes),
-	; never alongside the tile GDMA.
+	; The fade palettes fit in the same VBlank as the maps.
 	ld a, [CRIMSON_VS_PAL]
 	and a
 	jr z, .visible

@@ -1,7 +1,6 @@
 FishingContestMons:
-; Shared by every rod during the contest. Explicit weights sum to 99;
-; Feebas receives the remaining 1%. All fish have the same level range.
-	;      %, species, min, max
+; Used by every rod during the contest. The last mon gets the remaining 1%.
+; %, species, min, max
 	dbwbb 30, MAGIKARP, 10, 30
 	dbwbb 14, KRABBY,   10, 30
 	dbwbb 12, QWILFISH, 10, 30

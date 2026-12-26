@@ -1,5 +1,4 @@
-; Phantump and Trevenant cries from pkmncoraldev/polishedcoral.
-; Source: 2191e0eaad134b4cf006709be82f7362cf70248c/audio/cries_2.asm
+; Phantump and Trevenant cries, from Polished Coral.
 
 Cry_Phantump:
 	channel_count 3

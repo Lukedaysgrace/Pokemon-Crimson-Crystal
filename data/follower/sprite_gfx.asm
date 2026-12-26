@@ -1,7 +1,5 @@
-; Party follower walking sprites (16x96, six frames: down, up, left standing,
-; then down, up, left stepping), from Crystal Clear v2.5.10.
-; Sources: gfx/followers/*.png. Each sheet uses the PAL_OW_* palette listed for
-; its species in FollowerPalettes / FollowerShinyPalettes (data/follower/sprites.asm).
+; Follower sprites from Crystal Clear v2.5.10. Six frames: down, up and left,
+; standing, then stepping.
 
 
 SECTION "Follower Sprites 1", ROMX

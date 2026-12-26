@@ -44,12 +44,6 @@ TimesOfDay:
 	db MAX_HOUR,  NITE_F
 	db -1, MORN_F
 
-Unreferenced_1404e:
-	db 20, NITE_F
-	db 40, MORN_F
-	db 60, DAY_F
-	db -1, MORN_F
-
 StageRTCTimeForSave:
 	call UpdateTime
 	ld hl, wRTC
@@ -105,8 +99,7 @@ Function1409b:
 .set_bit_7
 	; Day count exceeds 16383
 	ld a, %10000000
-	call RecordRTCStatus ; set bit 7 on sRTCStatusFlags
-	ret
+	jp RecordRTCStatus ; set bit 7 on sRTCStatusFlags
 
 Function140ae:
 	call CheckRTCStatus
@@ -129,7 +122,7 @@ Function140ae:
 	farcall ClearDailyTimers
 	farcall Function170923
 ; mobile
-	ld a, MOBILE_DEAD_SRAM_BANK ; MBC30 bank used by JP Crystal; kept inaccessible (SRAM disabled) now that we have 8 banks
+	ld a, MOBILE_DEAD_SRAM_BANK ; always disabled, as this SRAM bank is now used
 	call GetSRAMBank
 	ld a, [$aa8c] ; address of MBC30 bank
 	inc a
@@ -137,8 +130,7 @@ Function140ae:
 	ld a, [$b2fa] ; address of MBC30 bank
 	inc a
 	ld [$b2fa], a ; address of MBC30 bank
-	call CloseSRAM
-	ret
+	jp CloseSRAM
 
 .dont_update
 	xor a
