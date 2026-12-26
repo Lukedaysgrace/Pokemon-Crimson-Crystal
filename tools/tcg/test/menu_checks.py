@@ -110,27 +110,25 @@ def main():
     saved = [block[n] | (block[60 + n // 8] >> n % 8 & 1) << 8 for n in range(60)]
     c.check(sorted(saved) == sorted(deck), 'the deck is saved with it')
 
-    # the album has the first game's sets on one page and the second game's on another
+    # the album: the seven packs and the promotional cards
     found = []
-    for page, sets in enumerate((5, 8)):
-        for n in range(sets):
-            failures = c.failures
-            c = Menus()
-            c.failures = failures
-            c.open(ALBUM)
-            c.key(*['right'] * page)
-            c.tick(80)
-            c.key(*['down'] * n, 'a')
-            c.tick(30)
-            cards = c.list('wFilteredCardList')
-            found += cards
-            c.key('a')
-            c.tick(20)
-            seen = [c.word('wLoadedCard1ID')]
-            for _ in cards[1:]:
-                c.key('down')
-                seen.append(c.word('wLoadedCard1ID'))
-            c.check(cards and seen == cards, f'album, page {page + 1}, set {n + 1}: {len(cards)} cards')
+    for n in range(8):
+        failures = c.failures
+        c = Menus()
+        c.failures = failures
+        c.open(ALBUM)
+        c.tick(80)
+        c.key(*['down'] * n, 'a')
+        c.tick(30)
+        cards = c.list('wFilteredCardList')
+        found += cards
+        c.key('a')
+        c.tick(20)
+        seen = [c.word('wLoadedCard1ID')]
+        for _ in cards[1:]:
+            c.key('down')
+            seen.append(c.word('wLoadedCard1ID'))
+        c.check(cards and seen == cards, f'album, set {n + 1}: {len(cards)} cards')
     c.check(set(found) == set(IDS), f'the album has all {len(IDS)} cards')
     print(f'{c.failures} failures')
     return c.failures

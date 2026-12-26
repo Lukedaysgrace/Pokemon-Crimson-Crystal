@@ -34,7 +34,6 @@ AIActionTable_ZappingSelfdestruct:
 .list_arena
 	db KANGASKHAN
 	db ELECTABUZZ_LV35
-	db TAUROS
 	db MAGNEMITE_LV13
 	db VOLTORB
 	db $00
@@ -43,7 +42,6 @@ AIActionTable_ZappingSelfdestruct:
 	db MAGNEMITE_LV13
 	db VOLTORB
 	db ELECTABUZZ_LV35
-	db TAUROS
 	db KANGASKHAN
 	db $00
 
@@ -58,7 +56,6 @@ AIActionTable_ZappingSelfdestruct:
 	ai_energy ELECTRODE_LV35,  3, +0
 	ai_energy ELECTABUZZ_LV35, 1, +0
 	ai_energy KANGASKHAN,      2, -2
-	ai_energy TAUROS,          3, +0
 	db $00
 
 .list_prize

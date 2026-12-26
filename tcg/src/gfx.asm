@@ -55,22 +55,6 @@ LaboratoryCGBTilemap::
 	db TRUE ; cgb mode
 	INCBIN "data/maps/tiles/cgb/laboratory.bgmap.lz"
 
-PlayerTilemap::
-	INCBIN "data/maps/tiles/dimensions/player.dimensions"
-	dw NULL
-	db FALSE ; cgb mode
-	INCBIN "data/maps/tiles/gb/player.bin.lz"
-
-OpponentTilemap::
-	INCBIN "data/maps/tiles/dimensions/opponent.dimensions"
-	dw NULL
-	db FALSE ; cgb mode
-	INCBIN "data/maps/tiles/gb/opponent.bin.lz"
-
-PlayerGfx::
-	dw 36
-	INCBIN "gfx/duelists/player.2bpp"
-
 DuelStarGfx::
 	dw $2
 	INCBIN "gfx/duel/anims/star.2bpp"
@@ -117,10 +101,6 @@ Mystery2Gfx::
 	dw 86
 	INCBIN "gfx/booster_packs/mystery2.2bpp"
 
-RonaldGfx::
-	dw 36
-	INCBIN "gfx/duelists/ronald.2bpp"
-
 DuelSparkGfx::
 	dw $3
 	INCBIN "gfx/duel/anims/spark.2bpp"
@@ -151,167 +131,11 @@ DuelSnowGfx::
 
 SECTION "Gfx 9", ROMX
 
-SamGfx::
-	dw 36
-	INCBIN "gfx/duelists/sam.2bpp"
-
-ImakuniGfx::
-	dw 36
-	INCBIN "gfx/duelists/imakuni.2bpp"
-
-NikkiGfx::
-	dw 36
-	INCBIN "gfx/duelists/nikki.2bpp"
-
-RickGfx::
-	dw 36
-	INCBIN "gfx/duelists/rick.2bpp"
-
-KenGfx::
-	dw 36
-	INCBIN "gfx/duelists/ken.2bpp"
-
-AmyGfx::
-	dw 36
-	INCBIN "gfx/duelists/amy.2bpp"
-
-IsaacGfx::
-	dw 36
-	INCBIN "gfx/duelists/isaac.2bpp"
-
-MitchGfx::
-	dw 36
-	INCBIN "gfx/duelists/mitch.2bpp"
-
-GeneGfx::
-	dw 36
-	INCBIN "gfx/duelists/gene.2bpp"
-
-MurrayGfx::
-	dw 36
-	INCBIN "gfx/duelists/murray.2bpp"
-
-CourtneyGfx::
-	dw 36
-	INCBIN "gfx/duelists/courtney.2bpp"
-
-SteveGfx::
-	dw 36
-	INCBIN "gfx/duelists/steve.2bpp"
-
-JackGfx::
-	dw 36
-	INCBIN "gfx/duelists/jack.2bpp"
-
-RodGfx::
-	dw 36
-	INCBIN "gfx/duelists/rod.2bpp"
-
-JosephGfx::
-	dw 36
-	INCBIN "gfx/duelists/joseph.2bpp"
-
-DavidGfx::
-	dw 36
-	INCBIN "gfx/duelists/david.2bpp"
-
-ErikGfx::
-	dw 36
-	INCBIN "gfx/duelists/erik.2bpp"
-
-JohnGfx::
-	dw 36
-	INCBIN "gfx/duelists/john.2bpp"
-
-AdamGfx::
-	dw 36
-	INCBIN "gfx/duelists/adam.2bpp"
-
-JonathanGfx::
-	dw 36
-	INCBIN "gfx/duelists/jonathan.2bpp"
-
-JoshuaGfx::
-	dw 36
-	INCBIN "gfx/duelists/joshua.2bpp"
-
-NicholasGfx::
-	dw 36
-	INCBIN "gfx/duelists/nicholas.2bpp"
-
-BrandonGfx::
-	dw 36
-	INCBIN "gfx/duelists/brandon.2bpp"
-
-MatthewGfx::
-	dw 36
-	INCBIN "gfx/duelists/matthew.2bpp"
-
-RyanGfx::
-	dw 36
-	INCBIN "gfx/duelists/ryan.2bpp"
-
-AndrewGfx::
-	dw 36
-	INCBIN "gfx/duelists/andrew.2bpp"
-
-ChrisGfx::
-	dw 36
-	INCBIN "gfx/duelists/chris.2bpp"
-
-MichaelGfx::
-	dw 36
-	INCBIN "gfx/duelists/michael.2bpp"
-
 DuelDrainGfx::
 	dw $2
 	INCBIN "gfx/duel/anims/drain.2bpp"
 
 SECTION "Gfx 10", ROMX
-
-DanielGfx::
-	dw 36
-	INCBIN "gfx/duelists/daniel.2bpp"
-
-RobertGfx::
-	dw 36
-	INCBIN "gfx/duelists/robert.2bpp"
-
-BrittanyGfx::
-	dw 36
-	INCBIN "gfx/duelists/brittany.2bpp"
-
-KristinGfx::
-	dw 36
-	INCBIN "gfx/duelists/kristin.2bpp"
-
-HeatherGfx::
-	dw 36
-	INCBIN "gfx/duelists/heather.2bpp"
-
-SaraGfx::
-	dw 36
-	INCBIN "gfx/duelists/sara.2bpp"
-
-AmandaGfx::
-	dw 36
-	INCBIN "gfx/duelists/amanda.2bpp"
-
-JenniferGfx::
-	dw 36
-	INCBIN "gfx/duelists/jennifer.2bpp"
-
-JessicaGfx::
-	dw 36
-	INCBIN "gfx/duelists/jessica.2bpp"
-
-StephanieGfx::
-	dw 36
-	INCBIN "gfx/duelists/stephanie.2bpp"
-
-AaronGfx::
-	dw 36
-	INCBIN "gfx/duelists/aaron.2bpp"
 
 DuelGlowGfx::
 	dw $b
@@ -1047,3 +871,305 @@ BoosterGROAMPal::
 	rgb 31, 31, 31
 	rgb 28,  0,  0
 	rgb  4,  0,  0
+
+; the duelists' portraits, from the second game. see engine/portraits.asm. each has:
+; - the number of expressions: 1, or 3 (normal, happy and sad, one above the other in the .png)
+; - three palettes
+; - which tile goes where, 36 bytes for each expression
+; - which of the palettes it has there, 36 bytes for each expression
+; - the tiles, each different one only once
+SECTION "Portraits", ROMX
+
+PlayerPortrait::
+	db 1
+	INCBIN "gfx/duelists/player.gbcpal"
+	INCBIN "gfx/duelists/player.tilemap"
+	INCBIN "gfx/duelists/player.attrmap"
+	INCBIN "gfx/duelists/player.2bpp"
+
+RonaldPortrait::
+	db 3
+	INCBIN "gfx/duelists/ronald.gbcpal"
+	INCBIN "gfx/duelists/ronald.tilemap"
+	INCBIN "gfx/duelists/ronald.attrmap"
+	INCBIN "gfx/duelists/ronald.2bpp"
+
+SamPortrait::
+	db 3
+	INCBIN "gfx/duelists/sam.gbcpal"
+	INCBIN "gfx/duelists/sam.tilemap"
+	INCBIN "gfx/duelists/sam.attrmap"
+	INCBIN "gfx/duelists/sam.2bpp"
+
+ImakuniPortrait::
+	db 3
+	INCBIN "gfx/duelists/imakuni.gbcpal"
+	INCBIN "gfx/duelists/imakuni.tilemap"
+	INCBIN "gfx/duelists/imakuni.attrmap"
+	INCBIN "gfx/duelists/imakuni.2bpp"
+
+NikkiPortrait::
+	db 3
+	INCBIN "gfx/duelists/nikki.gbcpal"
+	INCBIN "gfx/duelists/nikki.tilemap"
+	INCBIN "gfx/duelists/nikki.attrmap"
+	INCBIN "gfx/duelists/nikki.2bpp"
+
+RickPortrait::
+	db 3
+	INCBIN "gfx/duelists/rick.gbcpal"
+	INCBIN "gfx/duelists/rick.tilemap"
+	INCBIN "gfx/duelists/rick.attrmap"
+	INCBIN "gfx/duelists/rick.2bpp"
+
+KenPortrait::
+	db 3
+	INCBIN "gfx/duelists/ken.gbcpal"
+	INCBIN "gfx/duelists/ken.tilemap"
+	INCBIN "gfx/duelists/ken.attrmap"
+	INCBIN "gfx/duelists/ken.2bpp"
+
+AmyPortrait::
+	db 3
+	INCBIN "gfx/duelists/amy.gbcpal"
+	INCBIN "gfx/duelists/amy.tilemap"
+	INCBIN "gfx/duelists/amy.attrmap"
+	INCBIN "gfx/duelists/amy.2bpp"
+
+IsaacPortrait::
+	db 3
+	INCBIN "gfx/duelists/isaac.gbcpal"
+	INCBIN "gfx/duelists/isaac.tilemap"
+	INCBIN "gfx/duelists/isaac.attrmap"
+	INCBIN "gfx/duelists/isaac.2bpp"
+
+MitchPortrait::
+	db 3
+	INCBIN "gfx/duelists/mitch.gbcpal"
+	INCBIN "gfx/duelists/mitch.tilemap"
+	INCBIN "gfx/duelists/mitch.attrmap"
+	INCBIN "gfx/duelists/mitch.2bpp"
+
+GenePortrait::
+	db 3
+	INCBIN "gfx/duelists/gene.gbcpal"
+	INCBIN "gfx/duelists/gene.tilemap"
+	INCBIN "gfx/duelists/gene.attrmap"
+	INCBIN "gfx/duelists/gene.2bpp"
+
+MurrayPortrait::
+	db 3
+	INCBIN "gfx/duelists/murray.gbcpal"
+	INCBIN "gfx/duelists/murray.tilemap"
+	INCBIN "gfx/duelists/murray.attrmap"
+	INCBIN "gfx/duelists/murray.2bpp"
+
+CourtneyPortrait::
+	db 3
+	INCBIN "gfx/duelists/courtney.gbcpal"
+	INCBIN "gfx/duelists/courtney.tilemap"
+	INCBIN "gfx/duelists/courtney.attrmap"
+	INCBIN "gfx/duelists/courtney.2bpp"
+
+StevePortrait::
+	db 3
+	INCBIN "gfx/duelists/steve.gbcpal"
+	INCBIN "gfx/duelists/steve.tilemap"
+	INCBIN "gfx/duelists/steve.attrmap"
+	INCBIN "gfx/duelists/steve.2bpp"
+
+JackPortrait::
+	db 3
+	INCBIN "gfx/duelists/jack.gbcpal"
+	INCBIN "gfx/duelists/jack.tilemap"
+	INCBIN "gfx/duelists/jack.attrmap"
+	INCBIN "gfx/duelists/jack.2bpp"
+
+RodPortrait::
+	db 3
+	INCBIN "gfx/duelists/rod.gbcpal"
+	INCBIN "gfx/duelists/rod.tilemap"
+	INCBIN "gfx/duelists/rod.attrmap"
+	INCBIN "gfx/duelists/rod.2bpp"
+
+JosephPortrait::
+	db 3
+	INCBIN "gfx/duelists/joseph.gbcpal"
+	INCBIN "gfx/duelists/joseph.tilemap"
+	INCBIN "gfx/duelists/joseph.attrmap"
+	INCBIN "gfx/duelists/joseph.2bpp"
+
+DavidPortrait::
+	db 3
+	INCBIN "gfx/duelists/david.gbcpal"
+	INCBIN "gfx/duelists/david.tilemap"
+	INCBIN "gfx/duelists/david.attrmap"
+	INCBIN "gfx/duelists/david.2bpp"
+
+ErikPortrait::
+	db 3
+	INCBIN "gfx/duelists/erik.gbcpal"
+	INCBIN "gfx/duelists/erik.tilemap"
+	INCBIN "gfx/duelists/erik.attrmap"
+	INCBIN "gfx/duelists/erik.2bpp"
+
+JohnPortrait::
+	db 3
+	INCBIN "gfx/duelists/john.gbcpal"
+	INCBIN "gfx/duelists/john.tilemap"
+	INCBIN "gfx/duelists/john.attrmap"
+	INCBIN "gfx/duelists/john.2bpp"
+
+AdamPortrait::
+	db 3
+	INCBIN "gfx/duelists/adam.gbcpal"
+	INCBIN "gfx/duelists/adam.tilemap"
+	INCBIN "gfx/duelists/adam.attrmap"
+	INCBIN "gfx/duelists/adam.2bpp"
+
+JonathanPortrait::
+	db 3
+	INCBIN "gfx/duelists/jonathan.gbcpal"
+	INCBIN "gfx/duelists/jonathan.tilemap"
+	INCBIN "gfx/duelists/jonathan.attrmap"
+	INCBIN "gfx/duelists/jonathan.2bpp"
+
+JoshuaPortrait::
+	db 3
+	INCBIN "gfx/duelists/joshua.gbcpal"
+	INCBIN "gfx/duelists/joshua.tilemap"
+	INCBIN "gfx/duelists/joshua.attrmap"
+	INCBIN "gfx/duelists/joshua.2bpp"
+
+NicholasPortrait::
+	db 3
+	INCBIN "gfx/duelists/nicholas.gbcpal"
+	INCBIN "gfx/duelists/nicholas.tilemap"
+	INCBIN "gfx/duelists/nicholas.attrmap"
+	INCBIN "gfx/duelists/nicholas.2bpp"
+
+BrandonPortrait::
+	db 3
+	INCBIN "gfx/duelists/brandon.gbcpal"
+	INCBIN "gfx/duelists/brandon.tilemap"
+	INCBIN "gfx/duelists/brandon.attrmap"
+	INCBIN "gfx/duelists/brandon.2bpp"
+
+MatthewPortrait::
+	db 3
+	INCBIN "gfx/duelists/matthew.gbcpal"
+	INCBIN "gfx/duelists/matthew.tilemap"
+	INCBIN "gfx/duelists/matthew.attrmap"
+	INCBIN "gfx/duelists/matthew.2bpp"
+
+RyanPortrait::
+	db 3
+	INCBIN "gfx/duelists/ryan.gbcpal"
+	INCBIN "gfx/duelists/ryan.tilemap"
+	INCBIN "gfx/duelists/ryan.attrmap"
+	INCBIN "gfx/duelists/ryan.2bpp"
+
+AndrewPortrait::
+	db 3
+	INCBIN "gfx/duelists/andrew.gbcpal"
+	INCBIN "gfx/duelists/andrew.tilemap"
+	INCBIN "gfx/duelists/andrew.attrmap"
+	INCBIN "gfx/duelists/andrew.2bpp"
+
+ChrisPortrait::
+	db 3
+	INCBIN "gfx/duelists/chris.gbcpal"
+	INCBIN "gfx/duelists/chris.tilemap"
+	INCBIN "gfx/duelists/chris.attrmap"
+	INCBIN "gfx/duelists/chris.2bpp"
+
+MichaelPortrait::
+	db 3
+	INCBIN "gfx/duelists/michael.gbcpal"
+	INCBIN "gfx/duelists/michael.tilemap"
+	INCBIN "gfx/duelists/michael.attrmap"
+	INCBIN "gfx/duelists/michael.2bpp"
+
+DanielPortrait::
+	db 3
+	INCBIN "gfx/duelists/daniel.gbcpal"
+	INCBIN "gfx/duelists/daniel.tilemap"
+	INCBIN "gfx/duelists/daniel.attrmap"
+	INCBIN "gfx/duelists/daniel.2bpp"
+
+RobertPortrait::
+	db 3
+	INCBIN "gfx/duelists/robert.gbcpal"
+	INCBIN "gfx/duelists/robert.tilemap"
+	INCBIN "gfx/duelists/robert.attrmap"
+	INCBIN "gfx/duelists/robert.2bpp"
+
+BrittanyPortrait::
+	db 3
+	INCBIN "gfx/duelists/brittany.gbcpal"
+	INCBIN "gfx/duelists/brittany.tilemap"
+	INCBIN "gfx/duelists/brittany.attrmap"
+	INCBIN "gfx/duelists/brittany.2bpp"
+
+KristinPortrait::
+	db 3
+	INCBIN "gfx/duelists/kristin.gbcpal"
+	INCBIN "gfx/duelists/kristin.tilemap"
+	INCBIN "gfx/duelists/kristin.attrmap"
+	INCBIN "gfx/duelists/kristin.2bpp"
+
+HeatherPortrait::
+	db 3
+	INCBIN "gfx/duelists/heather.gbcpal"
+	INCBIN "gfx/duelists/heather.tilemap"
+	INCBIN "gfx/duelists/heather.attrmap"
+	INCBIN "gfx/duelists/heather.2bpp"
+
+SaraPortrait::
+	db 3
+	INCBIN "gfx/duelists/sara.gbcpal"
+	INCBIN "gfx/duelists/sara.tilemap"
+	INCBIN "gfx/duelists/sara.attrmap"
+	INCBIN "gfx/duelists/sara.2bpp"
+
+AmandaPortrait::
+	db 3
+	INCBIN "gfx/duelists/amanda.gbcpal"
+	INCBIN "gfx/duelists/amanda.tilemap"
+	INCBIN "gfx/duelists/amanda.attrmap"
+	INCBIN "gfx/duelists/amanda.2bpp"
+
+JenniferPortrait::
+	db 3
+	INCBIN "gfx/duelists/jennifer.gbcpal"
+	INCBIN "gfx/duelists/jennifer.tilemap"
+	INCBIN "gfx/duelists/jennifer.attrmap"
+	INCBIN "gfx/duelists/jennifer.2bpp"
+
+JessicaPortrait::
+	db 3
+	INCBIN "gfx/duelists/jessica.gbcpal"
+	INCBIN "gfx/duelists/jessica.tilemap"
+	INCBIN "gfx/duelists/jessica.attrmap"
+	INCBIN "gfx/duelists/jessica.2bpp"
+
+StephaniePortrait::
+	db 3
+	INCBIN "gfx/duelists/stephanie.gbcpal"
+	INCBIN "gfx/duelists/stephanie.tilemap"
+	INCBIN "gfx/duelists/stephanie.attrmap"
+	INCBIN "gfx/duelists/stephanie.2bpp"
+
+AaronPortrait::
+	db 3
+	INCBIN "gfx/duelists/aaron.gbcpal"
+	INCBIN "gfx/duelists/aaron.tilemap"
+	INCBIN "gfx/duelists/aaron.attrmap"
+	INCBIN "gfx/duelists/aaron.2bpp"
+
+LinkOpponentPortrait::
+	db 1
+	INCBIN "gfx/duelists/link_opponent.gbcpal"
+	INCBIN "gfx/duelists/link_opponent.tilemap"
+	INCBIN "gfx/duelists/link_opponent.attrmap"
+	INCBIN "gfx/duelists/link_opponent.2bpp"

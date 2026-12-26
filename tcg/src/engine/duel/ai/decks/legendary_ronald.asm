@@ -60,11 +60,9 @@ AIActionTable_LegendaryRonald:
 	db $00
 
 .list_energy
-	ai_energy FLAREON_LV22,   3, +0
+	ai_energy FLAREON_LV28,   3, +0
 	ai_energy MOLTRES_LV37,   3, +0
-	ai_energy VAPOREON_LV29,  3, +0
 	ai_energy ARTICUNO_LV37,  0, -8
-	ai_energy JOLTEON_LV24,   4, +0
 	ai_energy ZAPDOS_LV68,    0, -8
 	ai_energy KANGASKHAN,     4, -1
 	ai_energy EEVEE,          3, +0
@@ -78,7 +76,6 @@ AIActionTable_LegendaryRonald:
 	db ARTICUNO_LV37
 	db ZAPDOS_LV68
 	db DRAGONITE_LV41
-	db GAMBLER
 	db $00
 
 .store_list_pointers

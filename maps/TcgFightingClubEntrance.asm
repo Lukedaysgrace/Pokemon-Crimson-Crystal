@@ -27,9 +27,9 @@ TcgFightingClubEntranceImakuniScript:
 TcgFightingClubEntranceClerkText:
 	text "This is the"
 	line "FIGHTING CLUB."
-
-	para "Everybody in there"
-	line "is training."
+	cont "Towels to the"
+	cont "left, duels"
+	cont "inside!"
 	done
 
 TcgCollectorScript:
@@ -88,85 +88,69 @@ TcgCollectorScript:
 	end
 
 TcgCollectorAskText:
-	text "I'm not into"
-	line "dueling. I prefer"
-	cont "collecting cards."
+	text "I don't duel. I"
+	line "collect!"
 
-	para "I'm looking for"
-	line "@"
+	para "One page in my"
+	line "binder is empty."
+	cont "It's for"
+	cont "@"
 	text_ram wStringBuffer3
 	text "."
 
-	para "If you have one,"
-	line "would you give it"
-	cont "to me?"
+	para "Would you part"
+	line "with yours?"
 	done
 
 TcgCollectorNoText:
-	text "OK. I understand."
-	line "But if you should"
-	cont "change your mind,"
-	cont "please come see"
-	cont "me."
+	text "I'll leave the page"
+	line "open, just in"
+	cont "case."
 	done
 
 TcgCollectorNoneText:
-	text "But you don't have"
-	line "one! Come see me"
-	cont "again after you"
-	cont "get it."
+	text "You don't have one,"
+	line "either? It's a"
+	cont "tricky one!"
 	done
 
 TcgCollectorInDeckText:
-	text "But yours is in"
-	line "your deck. I can't"
-	cont "take a card that"
-	cont "you're playing"
-	cont "with!"
+	text "It's in your deck!"
+	line "I'd never break up"
+	cont "a team."
+
+	para "Do you have a"
+	line "spare?"
 	done
 
 TcgCollectorYesText:
-	text "You're going to"
-	line "give it to me?"
-
-	para "I'll put it in my"
-	line "collection right"
-	cont "away. I'll take"
-	cont "good care of this"
-	cont "card. Thank you!"
-
-	para "Thank you!!!"
+	text "Really? In it"
+	line "goes! A perfect"
+	cont "fit!"
 	done
 
 TcgCollectorMoreText:
-	text "There are some"
-	line "more cards I'm"
-	cont "looking for."
+	text "There's one more"
+	line "empty page,"
+	cont "though."
 
-	para "Please come see me"
+	para "Come and see me"
 	line "again!"
 	done
 
 TcgCollectorPikachuText:
-	text "Since you've been"
-	line "so kind and given"
-	cont "me so many cards,"
-	cont "please accept this"
-	cont "card as a gift"
-	cont "from me to you."
+	text "My binder's full,"
+	line "thanks to you!"
 
-	para "It's a <Lv>16"
-	line "Pikachu. Please"
-	cont "take good care of"
-	cont "it!"
+	para "Please take my"
+	line "spare <Lv>16"
+	cont "PIKACHU!"
 	done
 
 TcgCollectorDoneText:
-	text "Hi! Is the card I"
-	line "gave you coming in"
-	cont "handy? Thanks"
-	cont "again for being so"
-	cont "kind!"
+	text "I look through it"
+	line "every night. Thank"
+	cont "you!"
 	done
 
 

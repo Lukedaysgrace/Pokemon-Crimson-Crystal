@@ -144,29 +144,18 @@ DEF PROMOSTAR EQU $ff
 
 ; card set constants (set 1)
 	const_def
-	const CARD_SET_COLOSSEUM   ; $0
-	const CARD_SET_EVOLUTION   ; $1
-	const CARD_SET_MYSTERY     ; $2
-	const CARD_SET_LABORATORY  ; $3
-	const CARD_SET_PROMOTIONAL ; $4
-	const CARD_SET_ENERGY      ; $5
-	; the second game's
-	const CARD_SET_PREMIER     ; $6
-	const CARD_SET_LEGENDS     ; $7
-	const CARD_SET_LOST_ISLE   ; $8
-	const CARD_SET_ASSAULT     ; $9
-	const CARD_SET_FLIGHT      ; $a
-	const CARD_SET_ROCKET      ; $b
-	const CARD_SET_AMBITION    ; $c
-	const CARD_SET_PROMOS_2    ; $d
+	const CARD_SET_ENERGY      ; $0
+	const CARD_SET_PREMIER     ; $1
+	const CARD_SET_LEGENDS     ; $2
+	const CARD_SET_LOST_ISLE   ; $3
+	const CARD_SET_ASSAULT     ; $4
+	const CARD_SET_FLIGHT      ; $5
+	const CARD_SET_ROCKET      ; $6
+	const CARD_SET_AMBITION    ; $7
+	const CARD_SET_PROMOS_2    ; $8
 DEF NUM_CARD_SETS EQU const_value
 
 ; CARD_DATA_SET constants (set 1)
-DEF COLOSSEUM   EQU CARD_SET_COLOSSEUM   << 4
-DEF EVOLUTION   EQU CARD_SET_EVOLUTION   << 4
-DEF MYSTERY     EQU CARD_SET_MYSTERY     << 4
-DEF LABORATORY  EQU CARD_SET_LABORATORY  << 4
-DEF PROMOTIONAL EQU CARD_SET_PROMOTIONAL << 4
 DEF ENERGY      EQU CARD_SET_ENERGY      << 4
 DEF PREMIER     EQU CARD_SET_PREMIER     << 4
 DEF LEGENDS     EQU CARD_SET_LEGENDS     << 4

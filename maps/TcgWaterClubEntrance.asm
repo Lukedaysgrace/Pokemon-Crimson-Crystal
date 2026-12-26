@@ -26,77 +26,59 @@ TcgWaterClubEntranceImakuniScript:
 
 TcgWaterClubEntranceClerkText:
 	text "This is the WATER"
-	line "CLUB. No running"
-	cont "by the pool!"
+	line "CLUB. No running,"
+	cont "no diving, no"
+	cont "bluffing!"
 	done
 
 TcgLaprasGalScript:
 	card_trade TcgLaprasGal, TCG_CARD_LAPRAS, TCG_CARD_ARCANINE_LV34, CARD_EVENT_TRADED_LAPRAS
 
 TcgLaprasGalAskText:
-	text "We don't use Fire"
-	line "#MON cards here"
-	cont "at the Water Club."
+	text "Someone gave me an"
+	line "ARCANINE. At a"
+	cont "WATER club!"
 
-	para "I have this rare"
-	line "Arcanine, but I"
-	cont "prefer Lapras. If"
-	cont "you own a Lapras,"
-	cont "would you mind"
-	cont "trading it for my"
-	cont "Arcanine?"
+	para "Trade me a LAPRAS"
+	line "for it?"
 	done
 
 TcgLaprasGalNoText:
-	text "Aw, you're not"
-	line "going to trade"
-	cont "with me? Well,"
-	cont "that's too bad…"
-
-	para "But if you change"
-	line "your mind, come"
-	cont "look for me."
+	text "It keeps shedding"
+	line "on the towels, you"
+	cont "know."
 	done
 
 TcgLaprasGalNoneText:
-	text "Hey! What are you"
-	line "trying to pull?"
-
-	para "You don't have a"
-	line "Lapras!?! Come see"
-	cont "me when you get a"
-	cont "Lapras."
+	text "You don't have a"
+	line "LAPRAS. I'd have"
+	cont "noticed!"
 	done
 
 TcgLaprasGalInDeckText:
-	text "OK! Let's trade"
-	line "your Lapras for my"
-	cont "Arcanine… Oh! I"
-	cont "see your Lapras is"
-	cont "included in your"
-	cont "deck. I'd feel"
-	cont "guilty taking a"
-	cont "card from your"
-	cont "deck. Maybe next"
-	cont "time."
+	text "Your LAPRAS is in"
+	line "a deck! I'd feel"
+	cont "awful."
+
+	para "Come back when you"
+	line "have a spare!"
 	done
 
 TcgLaprasGalYesText:
-	text "OK then, let's"
-	line "trade your Lapras"
-	cont "for my Arcanine."
+	text "Deal! One"
+	line "ARCANINE, slightly"
+	cont "damp."
 	done
 
 TcgLaprasGalTradedText:
-	text "<PLAYER> traded a"
-	line "Lapras for an"
-	cont "Arcanine!"
+	text "<PLAYER> traded"
+	line "LAPRAS for"
+	cont "ARCANINE!"
 	done
 
 TcgLaprasGalAfterText:
-	text "Thanks! I'm taking"
-	line "good care of your"
-	cont "Lapras."
+	text "LAPRAS loves the"
+	line "pool!"
 	done
 
 

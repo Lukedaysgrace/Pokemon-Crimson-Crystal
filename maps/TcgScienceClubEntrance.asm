@@ -27,27 +27,23 @@ TcgScienceClubEntranceImakuniScript:
 TcgScienceClubEntranceClerkText:
 	text "This is the"
 	line "SCIENCE CLUB."
-
-	para "Don't touch the"
-	line "machines."
+	cont "Goggles are on the"
+	cont "wall."
 	done
 
 TcgScienceSpecsScript:
 	jumptextfaceplayer TcgScienceSpecsText
 
 TcgScienceSpecsText:
-	text "Which deck to use"
-	line "depends on whom"
-	cont "you duel. Grass is"
-	cont "weak against Fire,"
-	cont "Fire against"
-	cont "Water, and Water"
-	cont "against Lightning."
+	text "Fire beats Grass."
+	line "Water beats Fire."
+	cont "Lightning beats"
+	cont "Water."
 
-	para "A CLUB MASTER's"
-	line "deck is easier"
-	cont "with the right"
-	cont "cards!"
+	para "With the right"
+	line "type, even a"
+	cont "MASTER gets"
+	cont "easier!"
 	done
 
 

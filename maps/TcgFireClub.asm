@@ -1,4 +1,4 @@
-; The Fire Club. Made by tools/tcg/duelists.py from the original game.
+; The Fire Club.
 
 	object_const_def
 	const TCGFIRECLUB_JOHN
@@ -24,257 +24,178 @@ TcgKenScript:
 	card_club_master TcgKen, TCG_FIRE_CHARGE_DECK, TCG_ANGER_DECK, TCG_FLAMETHROWER_DECK, TCG_RESHUFFLE_DECK
 
 TcgJohnAskText:
-	text "This is the Fire"
-	line "Club, where guys"
-	cont "with a burning"
-	cont "passion for"
-	cont "#MON Trading"
-	cont "Cards get together"
-	cont "for heated duels!"
+	text "WHO MOVED MY"
+	line "CHAIR?! …Not you?"
+	cont "Well, I'm still"
+	cont "mad!"
 
-	para "Join the fiery"
-	line "fun!"
-
-	para "Would you like to"
-	line "duel John?"
+	para "Duel me?!"
 	done
 
 TcgJohnNoText:
-	text "If you're a real"
-	line "man, you gotta"
-	cont "compete in a"
-	cont "heated duel!"
+	text "NOW I'm mad at you!"
 	done
 
 TcgJohnYesText:
-	text "4 Prizes! Let's"
-	line "heat it up!"
+	text "4 Prizes! GRRR!"
 	done
 
 TcgJohnWonText:
-	text "Yeah! That was"
-	line "really Hot! You're"
-	cont "the greatest!"
-
-	para "Here, let me give"
-	line "you this! Let's"
-	cont "heat it up again!"
+	text "AAARGH! …I feel"
+	line "better, actually."
 	done
 
 TcgJohnAfterText:
-	text "Let's heat it up"
-	line "again!!!"
+	text "Thanks. I needed"
+	line "that."
 	done
 
 TcgJohnLostText:
-	text "I guess my deck"
-	line "was hotter than"
-	cont "yours this time!"
-
-	para "Let's heat it up"
-	line "again!!!"
+	text "HA! Take THAT,"
+	line "chair thief!"
 	done
 
 TcgJohnAgainText:
-	text "This is the Fire"
-	line "Club, where guys"
-	cont "with a burning"
-	cont "passion for"
-	cont "#MON Trading"
-	cont "Cards get together"
-	cont "for heated duels!"
+	text "They moved it"
+	line "AGAIN!"
 
-	para "Join the fiery"
-	line "fun!"
-
-	para "Would you like to"
-	line "duel John?"
+	para "Duel me?!"
 	done
 
 TcgAdamAskText:
-	text "Hey! Does everyone"
-	line "have the fever? Do"
-	cont "you have the"
-	cont "fever? If you have"
-	cont "#MON fever,"
-	cont "duel with me!!!"
+	text "Is it hot in here,"
+	line "or is it my deck?"
+	cont "It's my deck."
 
-	para "Would you like to"
-	line "duel Adam?"
+	para "Care to get"
+	line "singed?"
 	done
 
 TcgAdamNoText:
-	text "Why are you being"
-	line "so cold? Come on!"
-
-	para "Catch the fever!"
+	text "Brr! Shut the door"
+	line "on your way!"
 	done
 
 TcgAdamYesText:
-	text "A single Match"
-	line "with 4 Prizes!"
-
-	para "Come on, duel me!"
+	text "4 Prizes! Feel"
+	line "that heat!"
 	done
 
 TcgAdamWonText:
-	text "Whoa! I lost!!!"
-	line "Here, this Booster"
-	cont "Pack is yours!"
+	text "Doused!"
 	done
 
 TcgAdamAfterText:
-	text "Let's duel again!"
-	line "See ya!!!"
+	text "Got any ice?"
 	done
 
 TcgAdamLostText:
-	text "Yeah! I won! Am I"
-	line "Hot or what!?!"
-
-	para "Let's duel again!"
-	line "See ya!!"
+	text "Well done! Get it?"
+	line "WELL done?"
 	done
 
 TcgAdamAgainText:
-	text "Hey! Does everyone"
-	line "have the fever? Do"
-	cont "you have the"
-	cont "fever? If you have"
-	cont "#MON fever,"
-	cont "duel with me!!!"
+	text "You're back, and I'm"
+	line "all warmed up!"
 
-	para "Would you like to"
-	line "duel Adam?"
+	para "Duel me?"
 	done
 
 TcgJonathanAskText:
-	text "Come on, people,"
-	line "say Fire #MON!"
+	text "Gimme an F! Gimme"
+	line "an I! Gimme… How"
+	cont "do you spell fire?"
 
-	para "You! Come on, say"
-	line "Fire! Fire"
-	cont "#MON! OK! Let's"
-	cont "duel!!!"
-
-	para "Would you like to"
-	line "duel Jonathan?"
+	para "Never mind! Duel"
+	line "me?"
 	done
 
 TcgJonathanNoText:
-	text "Dang! You're icy"
-	line "cold! Come on! Say"
-	cont "Fire #MON!"
+	text "Gimme a B! For"
+	line "BOO!"
 	done
 
 TcgJonathanYesText:
-	text "A 4-prize match!"
-	line "Here we go! Fire"
-	cont "#MON!"
+	text "4 Prizes! Gimme a"
+	line "D, for DUEL!"
 	done
 
 TcgJonathanWonText:
-	text "That was a great"
-	line "duel! I want you"
-	cont "to have this!"
+	text "Gimme an L… for"
+	line "lost."
 	done
 
 TcgJonathanAfterText:
-	text "Let's duel again!"
-	line "Come on, people,"
-	cont "say Fire #MON!"
+	text "You were great!"
+	line "Gimme five!"
 	done
 
 TcgJonathanLostText:
-	text "That was a great"
-	line "duel! Let's duel"
-	cont "again! Fire"
-	cont "#MON!"
+	text "What's that spell?"
+	line "WINNER!"
 	done
 
 TcgJonathanAgainText:
-	text "Come on, people,"
-	line "say Fire #MON!"
+	text "I learned to spell"
+	line "it! F-I-R-E!"
 
-	para "You! Come on, say"
-	line "Fire! Fire"
-	cont "#MON! OK! Let's"
-	cont "duel!!!"
-
-	para "Would you like to"
-	line "duel Jonathan?"
+	para "Duel me?"
 	done
 
 TcgKenAskText:
-	text "I am Ken, the Fire"
-	line "Club Master! I see"
-	cont "you have collected"
-	cont "more cards! Then"
-	cont "let's begin our"
-	cont "duel!"
+	text "I'm Ken. BLACKTHORN"
+	line "gets cold, so I"
+	cont "keep this club"
+	cont "burning."
 
-	para "Would you like to"
-	line "duel Ken?"
+	para "Are you a spark,"
+	line "or just smoke?"
+	cont "Duel me?"
 	done
 
 TcgKenNoText:
-	text "Don't douse my"
-	line "burning desire for"
-	cont "competition!"
+	text "The fire will"
+	line "keep."
 	done
 
 TcgKenYesText:
-	text "We'll play with 6"
-	line "Prizes! If you"
-	cont "win, I'll give you"
-	cont "a Medal! Come on!"
-
-	para "Let's start the"
-	line "duel!"
+	text "6 Prizes! Burn"
+	line "bright!"
 	done
 
 TcgKenWonText:
-	text "That was a great"
-	line "duel! Here, let me"
-	cont "give you this!!!"
+	text "A spark? No, a"
+	line "blaze!"
+
+	para "Take the FIRE"
+	line "MEDAL. It's still"
+	cont "warm."
 	done
 
 TcgKenAfterText:
-	text "Let's play a"
-	line "heated duel again!"
-
-	para "See you later!!!"
+	text "Keep that flame"
+	line "lit, <PLAYER>."
 	done
 
 TcgKenLostText:
-	text "Hmmm… That was no"
-	line "good. It sure"
-	cont "wasn't a hot duel."
-
-	para "I can't give you a"
-	line "Medal for a"
-	cont "lukewarm"
-	cont "performance like"
-	cont "that!!!"
+	text "Only smoke. But"
+	line "smoke means there's"
+	cont "a fire somewhere!"
 	done
 
 TcgKenAgainText:
-	text "I am Ken, the Fire"
-	line "Club Master! Let"
-	cont "us play a heated"
-	cont "duel!"
+	text "There's my blaze!"
 
-	para "Would you like to"
-	line "duel Ken?"
+	para "Shall we heat"
+	line "things up?"
 	done
 
 TcgKenLockedText:
-	text "I only duel people"
-	line "who are fired up!"
+	text "Warm up by the"
+	line "fire first!"
 
-	para "Beat the members"
-	line "of my club, then"
-	cont "come back!"
+	para "Beat any two of my"
+	line "members."
 	done
 
 TcgKenMedalText:

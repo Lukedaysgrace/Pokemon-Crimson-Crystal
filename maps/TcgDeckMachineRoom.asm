@@ -68,52 +68,42 @@ TcgAaronScript:
 	db "CANCEL@"
 
 TcgAaronAskText:
-	text "Ho-ho! Won't you"
-	line "duel me to test"
-	cont "your deck? If you"
-	cont "win, I'll give you"
-	cont "a Booster Pack -"
-	cont "but it only"
-	cont "contains Energy"
-	cont "cards."
+	text "Ho-ho! Let's see if"
+	line "that deck holds"
+	cont "up."
 
-	para "Would you like to"
-	line "duel Aaron?"
+	para "Win, and I'll give"
+	line "you a pack of"
+	cont "Energy cards."
+
+	para "Duel me?"
 	done
 
 TcgAaronNoText:
-	text "It's important to"
-	line "know how your Deck"
-	cont "performs."
+	text "Ho-ho! Another"
+	line "day, then."
 	done
 
 TcgAaronChooseText:
-	text "Ho-ho! Please"
-	line "choose the deck"
-	cont "you wish to duel"
-	cont "against."
+	text "Which of my decks"
+	line "do you fancy?"
 	done
 
 TcgAaronYesText:
-	text "Ho-ho! OK, let's"
-	line "start a 4-prize"
-	cont "match!"
+	text "4 Prizes! Ho-ho,"
+	line "here we go!"
 	done
 
 TcgAaronWonText:
-	text "Ho-ho! You win!"
-	line "Here you go, as"
-	cont "promised!"
+	text "Ho-ho! It holds up"
+	line "fine! Your Energy,"
+	cont "as promised."
 	done
 
 TcgAaronAfterText:
-	text "Ho-ho! How about"
-	line "it? Did you get a"
-	cont "feel for your"
-	cont "Deck? Ho-ho! Come"
-	cont "again. I'll be"
-	cont "glad to duel you"
-	cont "any time."
+	text "My door's always"
+	line "open. The lock"
+	cont "broke. Ho-ho!"
 	done
 
 
@@ -121,15 +111,12 @@ TcgTech6Script:
 	jumptextfaceplayer TcgTech6Text
 
 TcgTech6Text:
-	text "Isn't the Auto"
-	line "Deck Machine"
-	cont "great? As long as"
-	cont "you have the"
-	cont "necessary cards,"
-	cont "this machine will"
-	cont "automatically"
-	cont "build a Deck for"
-	cont "you!"
+	text "If you own the"
+	line "cards, the machine"
+	cont "builds the deck."
+
+	para "Perfect for lazy"
+	line "days!"
 	done
 
 
@@ -137,12 +124,11 @@ TcgTech7Script:
 	jumptextfaceplayer TcgTech7Text
 
 TcgTech7Text:
-	text "You can keep 4"
-	line "decks in your DUEL"
-	cont "CASE. When I have"
-	cont "a new idea, I just"
-	cont "change the deck I"
-	cont "use the least."
+	text "The DUEL CASE"
+	line "holds 4 decks."
+
+	para "That's one more"
+	line "than I have ideas."
 	done
 
 
@@ -154,22 +140,19 @@ TcgTech8Script:
 	jumptextfaceplayer TcgTech8AllText
 
 TcgTech8Text:
-	text "Most of the Auto"
-	line "Deck Machines need"
-	cont "a MEDAL to work -"
-	cont "the MEDALS of the"
-	cont "CLUB MASTERS! With"
-	cont "each MEDAL you"
-	cont "win, you'll be"
-	cont "able to build new"
-	cont "decks!"
+	text "Most of these"
+	line "machines need a"
+	cont "MEDAL from a CLUB"
+	cont "MASTER."
+
+	para "Each MEDAL you win"
+	line "wakes one up!"
 	done
 
 TcgTech8AllText:
-	text "<PLAYER>, thanks to"
-	line "you, all the Auto"
-	cont "Deck Machines have"
-	cont "been activated!"
+	text "Every machine is"
+	line "running! Listen to"
+	cont "that hum…"
 	done
 
 
@@ -199,8 +182,7 @@ TcgAutoDeckMachineText:
 	text "It's an Auto Deck"
 	line "Machine."
 
-	para "Would you like to"
-	line "build a Deck?"
+	para "Build a deck?"
 	done
 
 
@@ -208,22 +190,17 @@ TcgFightingDeckMachine:
 	card_deck_machine TcgFightingDeckMachine, TCG_FIRST_STRIKE_DECK, TCG_FIGHTING_MACHINE
 
 TcgFightingDeckMachineOffText:
-	text "It's the FIGHTING"
-	line "MEDAL Auto Deck"
-	cont "Machine."
-
-	para "It isn't working"
-	line "without the"
+	text "The screen is"
+	line "dark. It needs the"
 	cont "FIGHTING MEDAL."
 	done
 
 TcgFightingDeckMachineText:
-	text "It's the FIGHTING"
-	line "MEDAL Auto Deck"
-	cont "Machine."
+	text "The FIGHTING MEDAL"
+	line "lights up the"
+	cont "screen!"
 
-	para "Would you like to"
-	line "build a Deck?"
+	para "Build a deck?"
 	done
 
 
@@ -231,22 +208,17 @@ TcgRockDeckMachine:
 	card_deck_machine TcgRockDeckMachine, TCG_ROCK_CRUSHER_DECK, TCG_ROCK_MACHINE
 
 TcgRockDeckMachineOffText:
-	text "It's the ROCK"
-	line "MEDAL Auto Deck"
-	cont "Machine."
-
-	para "It isn't working"
-	line "without the ROCK"
-	cont "MEDAL."
+	text "The screen is"
+	line "dark. It needs the"
+	cont "ROCK MEDAL."
 	done
 
 TcgRockDeckMachineText:
-	text "It's the ROCK"
-	line "MEDAL Auto Deck"
-	cont "Machine."
+	text "The ROCK MEDAL"
+	line "lights up the"
+	cont "screen!"
 
-	para "Would you like to"
-	line "build a Deck?"
+	para "Build a deck?"
 	done
 
 
@@ -254,22 +226,17 @@ TcgWaterDeckMachine:
 	card_deck_machine TcgWaterDeckMachine, TCG_GO_GO_RAIN_DANCE_DECK, TCG_WATER_MACHINE
 
 TcgWaterDeckMachineOffText:
-	text "It's the WATER"
-	line "MEDAL Auto Deck"
-	cont "Machine."
-
-	para "It isn't working"
-	line "without the WATER"
-	cont "MEDAL."
+	text "The screen is"
+	line "dark. It needs the"
+	cont "WATER MEDAL."
 	done
 
 TcgWaterDeckMachineText:
-	text "It's the WATER"
-	line "MEDAL Auto Deck"
-	cont "Machine."
+	text "The WATER MEDAL"
+	line "lights up the"
+	cont "screen!"
 
-	para "Would you like to"
-	line "build a Deck?"
+	para "Build a deck?"
 	done
 
 
@@ -277,22 +244,17 @@ TcgLightningDeckMachine:
 	card_deck_machine TcgLightningDeckMachine, TCG_ZAPPING_SELFDESTRUCT_DECK, TCG_LIGHTNING_MACHINE
 
 TcgLightningDeckMachineOffText:
-	text "It's the LIGHTNING"
-	line "MEDAL Auto Deck"
-	cont "Machine."
-
-	para "It isn't working"
-	line "without the"
+	text "The screen is"
+	line "dark. It needs the"
 	cont "LIGHTNING MEDAL."
 	done
 
 TcgLightningDeckMachineText:
-	text "It's the LIGHTNING"
-	line "MEDAL Auto Deck"
-	cont "Machine."
+	text "The LIGHTNING"
+	line "MEDAL lights up"
+	cont "the screen!"
 
-	para "Would you like to"
-	line "build a Deck?"
+	para "Build a deck?"
 	done
 
 
@@ -300,22 +262,17 @@ TcgGrassDeckMachine:
 	card_deck_machine TcgGrassDeckMachine, TCG_FLOWER_POWER_DECK, TCG_GRASS_MACHINE
 
 TcgGrassDeckMachineOffText:
-	text "It's the GRASS"
-	line "MEDAL Auto Deck"
-	cont "Machine."
-
-	para "It isn't working"
-	line "without the GRASS"
-	cont "MEDAL."
+	text "The screen is"
+	line "dark. It needs the"
+	cont "GRASS MEDAL."
 	done
 
 TcgGrassDeckMachineText:
-	text "It's the GRASS"
-	line "MEDAL Auto Deck"
-	cont "Machine."
+	text "The GRASS MEDAL"
+	line "lights up the"
+	cont "screen!"
 
-	para "Would you like to"
-	line "build a Deck?"
+	para "Build a deck?"
 	done
 
 
@@ -323,22 +280,17 @@ TcgPsychicDeckMachine:
 	card_deck_machine TcgPsychicDeckMachine, TCG_STRANGE_PSYSHOCK_DECK, TCG_PSYCHIC_MACHINE
 
 TcgPsychicDeckMachineOffText:
-	text "It's the PSYCHIC"
-	line "MEDAL Auto Deck"
-	cont "Machine."
-
-	para "It isn't working"
-	line "without the"
+	text "The screen is"
+	line "dark. It needs the"
 	cont "PSYCHIC MEDAL."
 	done
 
 TcgPsychicDeckMachineText:
-	text "It's the PSYCHIC"
-	line "MEDAL Auto Deck"
-	cont "Machine."
+	text "The PSYCHIC MEDAL"
+	line "lights up the"
+	cont "screen!"
 
-	para "Would you like to"
-	line "build a Deck?"
+	para "Build a deck?"
 	done
 
 
@@ -346,22 +298,17 @@ TcgScienceDeckMachine:
 	card_deck_machine TcgScienceDeckMachine, TCG_WONDERS_OF_SCIENCE_DECK, TCG_SCIENCE_MACHINE
 
 TcgScienceDeckMachineOffText:
-	text "It's the SCIENCE"
-	line "MEDAL Auto Deck"
-	cont "Machine."
-
-	para "It isn't working"
-	line "without the"
+	text "The screen is"
+	line "dark. It needs the"
 	cont "SCIENCE MEDAL."
 	done
 
 TcgScienceDeckMachineText:
-	text "It's the SCIENCE"
-	line "MEDAL Auto Deck"
-	cont "Machine."
+	text "The SCIENCE MEDAL"
+	line "lights up the"
+	cont "screen!"
 
-	para "Would you like to"
-	line "build a Deck?"
+	para "Build a deck?"
 	done
 
 
@@ -369,22 +316,17 @@ TcgFireDeckMachine:
 	card_deck_machine TcgFireDeckMachine, TCG_FIRE_CHARGE_DECK, TCG_FIRE_MACHINE
 
 TcgFireDeckMachineOffText:
-	text "It's the FIRE"
-	line "MEDAL Auto Deck"
-	cont "Machine."
-
-	para "It isn't working"
-	line "without the FIRE"
-	cont "MEDAL."
+	text "The screen is"
+	line "dark. It needs the"
+	cont "FIRE MEDAL."
 	done
 
 TcgFireDeckMachineText:
-	text "It's the FIRE"
-	line "MEDAL Auto Deck"
-	cont "Machine."
+	text "The FIRE MEDAL"
+	line "lights up the"
+	cont "screen!"
 
-	para "Would you like to"
-	line "build a Deck?"
+	para "Build a deck?"
 	done
 
 

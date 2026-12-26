@@ -113,191 +113,134 @@ CardClubRonaldScript::
 	end
 
 RonaldFirstMeetingText:
-	text "RONALD: Well,"
-	line "getting my first"
-	cont "MEDAL wasn't that"
-	cont "hard!"
+	text "RONALD: Hey, is"
+	line "that a deck? YOU"
+	cont "play?"
 
-	para "What? It's you,"
-	line "<PLAYER>! What are"
-	cont "you doing? Huh?"
+	para "I'm RONALD, and the"
+	line "Legendary Cards"
+	cont "are going to be"
+	cont "mine!"
 
-	para "That's a Deck! Are"
-	line "you… trying to get"
-	cont "the Legendary"
-	cont "#MON Cards?"
+	para "8 MEDALS, then 4"
+	line "GRAND MASTERS. I've"
+	cont "got one MEDAL"
+	cont "already!"
 
-	para "What!?! I can't"
-	line "believe it! You?"
-
-	para "The Legendary"
-	line "#MON Cards? Ha"
-	cont "ha ha ha ha! Don't"
-	cont "make me laugh!!!"
-
-	para "Alright! Listen"
-	line "up! I'll teach you"
-	cont "what it's about!"
-
-	para "To inherit the"
-	line "Legendary #MON"
-	cont "Cards, you must"
-	cont "defeat the 8 Club"
-	cont "Masters and get"
-	cont "the 8 Medals! Then"
-	cont "you have to go to"
-	cont "#MON Dome and"
-	cont "defeat all 4 of"
-	cont "the Grand Masters"
-	cont "there!!! There's"
-	cont "no way you can do"
-	cont "it!!! You might as"
-	cont "well just give up"
-	cont "and go home!"
-
-	para "'Cause the"
-	line "Legendary #MON"
-	cont "Cards are gonna be"
-	cont "mine! I already"
-	cont "won the first"
-	cont "Medal! See ya,"
-	cont "<PLAYER>! Ha ha ha"
-	cont "ha ha!!!"
+	para "<PLAYER>, huh? Try"
+	line "to keep up!"
 	done
 
 RonaldDuel1AskText:
-	text "Hi, <PLAYER>! How"
-	line "ya doin'?"
+	text "RONALD: Two"
+	line "MEDALS? Cute. I"
+	cont "had two before"
+	cont "lunch."
 
-	para "So you won the"
-	line "second Medal? You"
-	cont "must have been"
-	cont "really lucky! I'll"
-	cont "see how good you"
-	cont "really are! Come"
-	cont "on, let's duel!"
+	para "4 Prizes. Beat me,"
+	line "and you get a rare"
+	cont "card."
 
-	para "We'll play with 6"
-	line "Prizes! If you"
-	cont "win, I'll give you"
-	cont "a really rare"
-	cont "card!"
+	para "Duel me?"
 	done
 
 RonaldYesText:
-	text "RONALD: Then let's"
+	text "RONALD: Here we"
 	line "go!"
 	done
 
 RonaldNoText:
-	text "RONALD: Scared? Ha"
-	line "ha ha! I can wait!"
+	text "RONALD: Scared?"
+	line "I'll wait. I"
+	cont "brought a"
+	cont "sandwich."
 	done
 
 RonaldDuel1WonText:
-	text "I… I wasn't really"
-	line "trying that hard!"
+	text "RONALD: I was"
+	line "still chewing!"
 
-	para "Well, a loss is a"
-	line "loss, so I'll have"
-	cont "to give you this"
-	cont "card."
+	para "Fine. A deal's a"
+	line "deal."
 	done
 
 RonaldDuel1AfterText:
-	text "It won't be so"
-	line "easy next time!"
-
-	para "See ya!"
+	text "RONALD: Next time,"
+	line "I'm eating first!"
 	done
 
 RonaldDuel1LostText:
-	text "See! What did I"
-	line "tell you? It was"
-	cont "luck, wasn't it?"
+	text "RONALD: And I had"
+	line "a sandwich in one"
+	cont "hand!"
 
-	para "Now you know"
-	line "better than to try"
-	cont "and win the"
-	cont "Medals! See ya! Ha"
-	cont "ha ha ha ha ha!"
+	para "Come back when"
+	line "you're better."
 	done
 
 RonaldDuel2AskText:
-	text "Hi, <PLAYER>! Have"
-	line "you gotten any"
-	cont "better?"
+	text "RONALD: Five"
+	line "MEDALS… OK, that's"
+	cont "not luck."
 
-	para "I already won the"
-	line "sixth Medal! I'll"
-	cont "see how much"
-	cont "better you've"
-	cont "gotten! If you"
-	cont "win, I'll give you"
-	cont "another rare card!"
+	para "But I've got six!"
 
-	para "Come on!!! Let's"
-	line "duel! We'll play"
-	cont "with 6 Prizes!"
+	para "6 Prizes this"
+	line "time, and another"
+	cont "rare card."
+
+	para "Duel me?"
 	done
 
 RonaldDuel2WonText:
-	text "Shoot! I let you"
-	line "win! But a loss is"
-	cont "a loss, so I'll"
-	cont "give you this"
-	cont "card."
+	text "RONALD: No way! I"
+	line "planned for"
+	cont "everything!"
+
+	para "…Here. Take it."
 	done
 
 RonaldDuel2AfterText:
-	text "Don't get so cocky"
-	line "just because you"
-	cont "won. The Legendary"
-	cont "#MON Cards"
-	cont "belong to Me!!!"
+	text "RONALD: I'm off to"
+	line "the #MON DOME,"
+	cont "and I'm getting"
+	cont "there first!"
 	done
 
 RonaldDuel2LostText:
-	text "Huh?!? You're not"
-	line "even half as good"
-	cont "as I am! There's"
-	cont "no way you'll be"
-	cont "able to inherit"
-	cont "the Legendary"
-	cont "#MON Cards! Why"
-	cont "don't you just"
-	cont "give up!?! See ya!"
+	text "RONALD: See? That's"
+	line "how far ahead I"
+	cont "am."
 
-	para "Ha ha ha ha ha ha!"
+	para "Catch up, if you"
+	line "can!"
 	done
 
 RonaldAgainAskText:
-	text "RONALD: Oh, hi,"
-	line "<PLAYER>… I built a"
-	cont "new deck. Do you"
-	cont "want to duel?"
+	text "RONALD: There you"
+	line "are! New deck. No"
+	cont "sandwich."
+
+	para "Duel me?"
 	done
 
 RonaldAgainWonText:
-	text "RONALD: Shoot! And"
-	line "I thought this was"
-	cont "the one! Here,"
-	cont "take these cards."
+	text "RONALD: Argh! Back"
+	line "to the binder."
+	cont "Here, these are"
+	cont "yours."
 	done
 
 RonaldAgainAfterText:
-	text "RONALD: I'm going"
-	line "to build a better"
-	cont "deck than yours!"
-
-	para "We'll duel another"
-	line "time!"
+	text "RONALD: I'm not"
+	line "done with you,"
+	cont "<PLAYER>!"
 	done
 
 RonaldAgainLostText:
-	text "RONALD: Ha ha ha!"
-	line "See? This deck is"
-	cont "better than yours!"
+	text "RONALD: YES!"
+	line "Finally! Tell"
+	cont "everyone!"
 	done
 
 
@@ -376,83 +319,48 @@ CardClubImakuniScript::
 	step_end
 
 ImakuniAskText:
-	text "Huh? W..Who are"
-	line "you? Who? Me? You"
-	cont "don't know who I"
-	cont "am? I am the super"
-	cont "musical star,"
-	cont "Imakuni?! I'll"
-	cont "sing the PokéRap -"
-	cont "You dance! La di"
-	cont "da la di da La di"
-	cont "da la di da… Hey!"
+	text "La di da… Oh! A"
+	line "fan!"
 
-	para "Move those feet!"
-	line "What? Cards? You"
-	cont "want to duel me?"
+	para "I'm Imakuni?! Yes,"
+	line "the question mark"
+	cont "is part of it!"
 
-	para "OK, but if I win,"
-	line "you dance!"
-
-	para "Would you like to"
-	line "duel Imakuni??"
+	para "Duel Imakuni??"
 	done
 
 ImakuniYesText:
-	text "OK, a 1-match duel"
-	line "with 6 Prizes! …"
-
-	para "Whatever that"
-	line "means…"
+	text "6 Prizes! Is that"
+	line "a lot? It sounds"
+	cont "like a lot!"
 	done
 
 ImakuniNoText:
-	text "Come on, don't be"
-	line "cruel! You're"
-	cont "going to make me"
-	cont "cry!"
+	text "Not even an"
+	line "autograph?"
 	done
 
 ImakuniWonText:
-	text "Hey! You're pretty"
-	line "good! I'll give"
-	cont "you these Booster"
-	cont "Packs, so don't"
-	cont "tell anyone I"
-	cont "lost, OK?"
+	text "You win! Take"
+	line "these, and say I"
+	cont "let you!"
 	done
 
 ImakuniCardText:
-	text "Hey! You beat me!"
-	line "Does that make you"
-	cont "happy? Does it?"
-
-	para "I don't really"
-	line "want to give you"
-	cont "this, but here."
-
-	para "Take care of it."
+	text "You win! Have a"
+	line "card of my"
+	cont "favorite person."
+	cont "Me!"
 	done
 
 ImakuniAfterText:
-	text "In both Cards and"
-	line "Dance, soul and"
-	cont "rhythm are the"
-	cont "secret. Hey, that"
-	cont "sounds pretty"
-	cont "cool! Maybe I'll"
-	cont "become a poet!"
+	text "Time for my big"
+	line "exit. Watch the"
+	cont "feet!"
 	done
 
 ImakuniLostText:
-	text "Hmm… I win. You"
-	line "weren't too bad,"
-	cont "but since I won…"
-
-	para "Let's see you"
-	line "shake it! Come on,"
-	cont "shake it!!! La di"
-	cont "da la di da La di"
-	cont "da la di da… You"
-	cont "dance weird!"
+	text "I won? I WON!"
+	line "Quick, somebody"
+	cont "clap!"
 	done

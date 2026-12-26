@@ -26,10 +26,8 @@ TcgPsychicClubEntranceImakuniScript:
 
 TcgPsychicClubEntranceClerkText:
 	text "This is the"
-	line "PSYCHIC CLUB."
-
-	para "Please keep your"
-	line "voice down."
+	line "PSYCHIC CLUB. We"
+	cont "knew you'd come."
 	done
 
 TcgMewtwoPappyScript:
@@ -58,44 +56,28 @@ TcgMewtwoPappyScript:
 	end
 
 TcgMewtwoPappyText:
-	text "I don't like"
-	line "people who think"
-	cont "too highly of"
-	cont "themselves. That's"
-	cont "why I don't like"
-	cont "the members of the"
-	cont "Psychic Club."
+	text "They read my mind"
+	line "in there! It was"
+	cont "private!"
 
-	para "If you defeat"
-	line "Murray, the"
-	cont "Psychic Club"
-	cont "Master, I'll give"
-	cont "you something"
-	cont "really valuable!"
-
-	para "I'll be waiting"
-	line "here for you!"
+	para "Beat Murray, and"
+	line "I'll give you"
+	cont "something rare."
 	done
 
 TcgMewtwoPappyBeatenText:
-	text "What? Is that the"
-	line "Psychic Medal? Did"
-	cont "you defeat"
-	cont "Murray!?! I feel"
-	cont "so much better!"
+	text "The PSYCHIC MEDAL!"
+	line "He didn't see that"
+	cont "coming!"
 
-	para "Here, let me give"
-	line "you this Mewtwo"
-	cont "card."
+	para "Here, take this"
+	line "MEWTWO card."
 	done
 
 TcgMewtwoPappyDoneText:
-	text "I feel so much"
-	line "better since you"
-	cont "defeated Murray!"
-
-	para "Thank you for"
-	line "defeating Murray!"
+	text "My thoughts are my"
+	line "own again. Now,"
+	cont "what was I saying?"
 	done
 
 

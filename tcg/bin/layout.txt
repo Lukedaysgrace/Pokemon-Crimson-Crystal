@@ -1,24 +1,24 @@
 Bank  used  free  contents
-common block: 7459 bytes (130 of stubs), in each of 16 code banks
- $c0 16375     9  code: Duel 1 (66 stubs), AnimFrameTableGR_42
- $c1 16384     0  code: Duel 2 (53 stubs), AnimData93, AnimFrameTable77
- $c2 16383     1  code: Duel 3 (15 stubs), AnimFrameTable24
- $c3 16379     5  code: Duel 4 (28 stubs), Colosseum1Gfx, DuelDamageGfx
- $c4 16377     7  code: AI 1 (29 stubs), AnimFrameTable42
- $c5 16383     1  code: AI 2 (29 stubs), AnimData162, AnimFrameTable56
- $c6 16382     2  code: AI 3 (30 stubs), DuelFireSpinGfx, AnimData171
- $c7 16382     2  code: Effects 1 (28 stubs), AnimData149, AnimFrameTableGR_4C
- $c8 16384     0  code: Effects 2 (83 stubs), ColosseumBoosterPal
- $c9 16383     1  code: Effects 3 (115 stubs), AnimFrameTable36, AnimData173
- $ca 16382     2  code: Effects 4 (133 stubs), AnimFrameTable20
- $cb 16383     1  code: Collection (5 stubs), DuelHyperBeamGfx
- $cc 16382     2  code: Deck Menus (12 stubs), AnimFrameTable33
- $cd 16382     2  code: Menus (13 stubs), AnimFrameTable32, AnimData117
- $ce 16384     0  code: Graphics (0 stubs), AnimFrameTable23, LegendsPackGfx, AssaultPackGfx
- $cf 16382     2  code: Tables (15 stubs), Evolution1Gfx, DuelCoinGfx
- $d0 16384     0  AnimFrameTable50, AnimData166, Text 1
- $d1 16382     2  AnimData99, AnimFrameTableGR_3F, Text 2
- $d2 16382     2  AnimData71, AnimFrameTable47, DuelTailSlapGfx and 1 more
+common block: 7458 bytes (130 of stubs), in each of 16 code banks
+ $c0 16384     0  code: Duel 1 (66 stubs), AnimData93, Duel3dAttackGfx
+ $c1 16383     1  code: Duel 2 (53 stubs), AnimData166, AnimFrameTable77
+ $c2 16383     1  code: Duel 3 (15 stubs), DuelFlameGfx
+ $c3 16382     2  code: Duel 4 (28 stubs), LegendsPackTilemap, MurrayPortrait
+ $c4 16376     8  code: AI 1 (29 stubs), AnimData126
+ $c5 16384     0  code: AI 2 (29 stubs), AnimFrameTableGR_3C
+ $c6 16384     0  code: AI 3 (30 stubs), DuelFireSpinGfx, GlowPal, DefaultDmgPal
+ $c7 16381     3  code: Effects 1 (28 stubs), AnimData102, AnimFrameTableGR_4C
+ $c8 16384     0  code: Effects 2 (83 stubs), AnimData92
+ $c9 16384     0  code: Effects 3 (115 stubs), AnimFrameTable22
+ $ca 16384     0  code: Effects 4 (133 stubs), AnimFrameTable79
+ $cb 16384     0  code: Collection (5 stubs), AnimData98, AnimFrameTable37
+ $cc 16384     0  code: Deck Menus (12 stubs), BoosterOAMPal, AnimFrameTableGR_46
+ $cd 16382     2  code: Menus (13 stubs), AnimFrameTable31, GenePortrait
+ $ce 16384     0  code: Graphics (0 stubs), AnimData97, RobertPortrait, SaraPortrait
+ $cf 16375     9  code: Tables (15 stubs), AnimFrameTableGR_52, DavidPortrait
+ $d0 16382     2  AnimFrameTable24, Text 1
+ $d1 16381     3  DuelSonicboomGfx, KenPortrait, Text 2
+ $d2 16376     8  DuelTailSlapGfx, JonathanPortrait, Text 3
  $d3 16384     0  Text 4
  $d4 16384     0  Text 5
  $d5 16384     0  Text 6
@@ -27,37 +27,39 @@ common block: 7459 bytes (130 of stubs), in each of 16 code banks
  $d8 16379     5  AnimFrameTable70, Text 9
  $d9 16384     0  AnimFrameTable21, Text 10
  $da 16384     0  Gfx 1
- $db 16384     0  DuelFireBirdGfx, DuelPlanetGfx, DuelSkullGfx and 8 more
+ $db 16384     0  Colosseum1Gfx, Evolution1Gfx, AnimData172 and 6 more
  $dc 16384     0  AnimFrameTable49, Card Gfx 1
- $dd 16384     0  DuelWhirlwindGfx, GlowPal, DefaultDmgPal and 1 more
+ $dd 16382     2  AnimFrameTable34, AnimData170, Card Gfx 2
  $de 16381     3  AnimFrameTable29, ParalysisPal, Card Gfx 3
  $df 16383     1  AnimFrameTable58, Card Gfx 4
  $e0 16384     0  AnimFrameTable76, Card Gfx 5
- $e1 16381     3  DuelDrillGfx, SleepPal, Card Gfx 6
+ $e1 16381     3  DuelHyperBeamGfx, SleepPal, Card Gfx 6
  $e2 16383     1  AnimData247, Card Gfx 7
  $e3 16382     2  AnimFrameTableGR_45, Card Gfx 8
- $e4 16378     6  DuelCoinHurlGfx, Card Gfx 9
- $e5 16383     1  AnimFrameTable34, AnimFrameTableGR_3B, Card Gfx 10
- $e6 16384     0  AnimData172, AnimFrameTableGR_52, Card Gfx 11
+ $e4 16378     6  DuelDamageGfx, Card Gfx 9
+ $e5 16384     0  LostIslePackTilemap, AmyPortrait, Card Gfx 10
+ $e6 16383     1  AnimData162, AnimFrameTable59, Card Gfx 11
  $e7 16383     1  AnimData148, Card Gfx 12
- $e8 16381     3  DuelPsypunchGfx, Duel110Pal, Card Gfx 13
+ $e8 16381     3  DuelBigLightningGfx, AnimData163, Card Gfx 13
  $e9 16378     6  AnimFrameTable39, Card Gfx 14
- $ea 16384     0  AnimData170, AnimFrameTableGR_46, Card Gfx 15
- $eb 16378     6  DuelSlashGfx, Card Gfx 16
+ $ea 16384     0  AnimData111, AnimFrameTable63, Card Gfx 15
+ $eb 16382     2  AnimFrameTable72, AnimData171, Card Gfx 16
  $ec 16378     6  DuelStringGfx, Card Gfx 17
  $ed 16383     1  AnimData103, Card Gfx 18
- $ee 16376     8  AnimFrameTable59, Card Gfx 19
- $ef 16378     6  Mystery1Gfx, AnimFrameTable63, AnimFrameTableGR_4Bb and 1 more
+ $ee 16378     6  DuelCoinHurlGfx, Card Gfx 19
+ $ef 16382     2  DuelHydroPumpGfx, AnimFrameTableGR_4Bb, ImakuniPortrait and 1 more
  $f0 16384     0  DuelSpeedGfx, Audio 1
- $f1 16383     1  DuelFlameGfx, Audio 2
+ $f1 16383     1  DuelSlashGfx, Audio 2
  $f2 16377     7  AnimFrameTable61, Audio 3
- $f3 16377     7  Evolution2Gfx, Mystery2Gfx, Laboratory2Gfx and 4 more
+ $f3 16381     3  AnimFrameTable28, AnimFrameTableGR_3B, AnimFrameTableGR_3F and 4 more
  $f4 16384     0  NewCardPointers, PotionEnergyCard, FullHealEnergyCard and 221 more
- $f5 16384     0  CardPointers, BulbasaurCard, IvysaurCard and 229 more
- $f6 16376     8  CardsInOrder, CardOrders, DuelResultGfx and 14 more
- $f7 16384     0  PlayerGfx, RonaldGfx, SamGfx and 21 more
- $f8 16378     6  NikkiGfx, RickGfx, KenGfx and 26 more
- $f9 16384     0  BrittanyGfx, KristinGfx, HeatherGfx and 30 more
- $fa 16382     2  ColosseumCGBTilemap, EvolutionCGBTilemap, DuelGlowGfx and 77 more
- $fb 12619  3765  ColosseumTilemap, EvolutionTilemap, MysteryTilemap and 286 more
-60 banks, 3907 bytes free in them
+ $f5 16379     5  CardPointers, BulbasaurCard, IvysaurCard and 228 more
+ $f6 16377     7  Mystery1Gfx, Laboratory1Gfx, AnimData149 and 9 more
+ $f7 16381     3  DuelCoinGfx, RickPortrait, MitchPortrait and 9 more
+ $f8 16384     0  Colosseum2Gfx, Evolution2Gfx, Mystery2Gfx and 10 more
+ $f9 16375     9  DuelPlanetGfx, AnimFrameTable51, AnimFrameTable53 and 12 more
+ $fa 16379     5  CardsInOrder, CardOrders, DuelResultGfx and 17 more
+ $fb 16376     8  DuelPsychicGfx, DuelLeerGfx, DuelWhipGfx and 26 more
+ $fc 16382     2  DuelGlowGfx, DuelHitGfx, DuelThunderGfx and 60 more
+ $fd 15423   961  ColosseumTilemap, ColosseumCGBTilemap, EvolutionTilemap and 265 more
+62 banks, 1112 bytes free in them

@@ -76,7 +76,7 @@ The few cards of the second game that somebody gives have a `TCG_NEW_CARD_*` in
 | `tcg/src/engine/duel/effect_commands_gr.asm`, `effect_functions_gr*.asm` | their attacks, Powers and Trainers |
 | `tcg/src/text/text_gr*.asm` | their texts |
 | `tcg/src/gfx/cards/gr/` | their pictures: the `.png` and a `.cardpal` with the palettes |
-| `tcg/src/data/booster_packs.asm` | what is in which pack (`SecondGameCardSets` for the first game's cards in the second game's packs) |
+| `tcg/src/data/booster_packs.asm` | what is in which pack; which cards belong to a set is in the cards' own data, `; sets` |
 
 Three cards have the name and level of another one but aren't the same: Moltres Lv37 (Dry Up),
 Magnemite Lv15 (Magnet Move) and Meowth Lv14 (Clear Profit) are the second game's, `*_GB2_*`.
@@ -122,6 +122,7 @@ In `tools/tcg/test/`, with PyBoy. Those marked * compare with the original ROM a
 |---|---|
 | `swap_checks.py junk`, `duels`, `save` | does Crimson come back exactly as it was |
 | `collection_checks.py` | cards, starter decks, saving, power loss, and with `--v1-rom` saves from before the second game's cards |
+| `portrait_checks.py` | the duelists' portraits: every one with each expression against its .png, and what the opponent reacts to |
 | `menu_checks.py` | the deck builder with all cards: every card's page, and a deck with cards of both games |
 | `reward_checks.py` | what every opponent, pack and Challenge Cup gives |
 | `new_cards.py` | the second game's cards one by one, against their texts (`new_cards.txt`) |
@@ -137,3 +138,16 @@ In `tools/tcg/test/`, with PyBoy. Those marked * compare with the original ROM a
 | `room_checks.py` | are the clubs' tiles and colours in video memory the ones in the files |
 | `card_sources.py` | can every card be had (`--list` says where) |
 | `lockstep.py` *, `staged.py` *, `practice.py` * | is the card game still the original. Since the second game's cards came in it isn't in every byte: its damage calculation, animations and AI are the second game's |
+
+## The duelists' portraits
+
+`tcg/src/gfx/duelists/NAME.png` is in color, 48x48 for each expression: normal, happy and sad, one
+above the other. The player's and the link opponent's have only one. Each 8x8 block uses one of the
+three palettes in `NAME.gbcpal` (12 colors, two bytes each as on the Game Boy Color), so a color in
+the .png that isn't in one of them stops the build. The player's second
+palette also colors the deck and hand icons between the portraits.
+
+To add a duelist: the two files, a `NamePortrait` in `tcg/src/gfx.asm`, a `NAME_PIC` in
+`npc_constants.asm`, and a line in `data/duel/portraits.asm` and in `DuelistPersonalities` in
+`engine/duel/ai/expressions.asm`. The personality decides how much they show: `EMOTIONLESS` ones
+only react to the result.

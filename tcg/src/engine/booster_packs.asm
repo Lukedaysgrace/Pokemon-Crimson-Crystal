@@ -158,19 +158,6 @@ CheckCardInSetAndRarity:
 	and $0f
 	ld c, a
 	ld a, [wBoosterData_Set]
-	cp CARD_SET_PREMIER
-	jr c, .got_set
-	ld a, d
-	or a
-	jr nz, .got_set
-	; cards of the first game are in some of the second game's packs too
-	push hl
-	ld hl, SecondGameCardSets - 1
-	add hl, de
-	ld c, [hl]
-	pop hl
-.got_set
-	ld a, [wBoosterData_Set]
 	cp c
 	jr nz, .invalid_card
 .return_valid_card
@@ -396,55 +383,12 @@ GenerateRandomEnergyBooster:
 	jr nz, .generate_energy_loop
 	jr ZeroBoosterRarityData
 
-; generates a booster with 5 Lightning energies and 5 Fire energies
-GenerateEnergyBoosterLightningFire:
-	ld hl, EnergyBoosterLightningFireData
-	jr GenerateTwoTypesEnergyBooster
-
-; generates a booster with 5 Water energies and 5 Fighting energies
-GenerateEnergyBoosterWaterFighting:
-	ld hl, EnergyBoosterWaterFightingData
-	jr GenerateTwoTypesEnergyBooster
-
-; generates a booster with 5 Grass energies and 5 Psychic energies
-GenerateEnergyBoosterGrassPsychic:
-	ld hl, EnergyBoosterGrassPsychicData
-	jr GenerateTwoTypesEnergyBooster
-
-; generates a booster with 5 energies of 2 different types each
-GenerateTwoTypesEnergyBooster:
-	ld b, $02
-.add_two_energies_to_booster_loop
-	ld c, NUM_CARDS_IN_BOOSTER / 2
-.add_energy_to_booster_loop
-	push hl
-	push bc
-	ld a, [hl]
-	call AddBoosterEnergyToDrawnEnergies
-	pop bc
-	pop hl
-	dec c
-	jr nz, .add_energy_to_booster_loop
-	inc hl
-	dec b
-	jr nz, .add_two_energies_to_booster_loop
-;	fallthrough
-
 ZeroBoosterRarityData:
 	xor a
 	ld [wBoosterData_CommonAmount], a
 	ld [wBoosterData_UncommonAmount], a
 	ld [wBoosterData_RareAmount], a
 	ret
-
-EnergyBoosterLightningFireData:
-	db LIGHTNING_ENERGY, FIRE_ENERGY
-
-EnergyBoosterWaterFightingData:
-	db WATER_ENERGY, FIGHTING_ENERGY
-
-EnergyBoosterGrassPsychicData:
-	db GRASS_ENERGY, PSYCHIC_ENERGY
 
 ; add the (energy) card at [wBoosterCurrentCard] to wBoosterTempNonEnergiesDrawn and wTempCardCollection
 AddBoosterCardToDrawnEnergies:
@@ -608,34 +552,6 @@ FindBoosterDataPointer:
 
 BoosterDataJumptable:
 	table_width 2
-	dw BoosterPack_ColosseumNeutral
-	dw BoosterPack_ColosseumGrass
-	dw BoosterPack_ColosseumFire
-	dw BoosterPack_ColosseumWater
-	dw BoosterPack_ColosseumLightning
-	dw BoosterPack_ColosseumFighting
-	dw BoosterPack_ColosseumTrainer
-	dw BoosterPack_EvolutionNeutral
-	dw BoosterPack_EvolutionGrass
-	dw BoosterPack_EvolutionNeutralFireEnergy
-	dw BoosterPack_EvolutionWater
-	dw BoosterPack_EvolutionFighting
-	dw BoosterPack_EvolutionPsychic
-	dw BoosterPack_EvolutionTrainer
-	dw BoosterPack_MysteryNeutral
-	dw BoosterPack_MysteryGrassColorless
-	dw BoosterPack_MysteryWaterColorless
-	dw BoosterPack_MysteryLightningColorless
-	dw BoosterPack_MysteryFightingColorless
-	dw BoosterPack_MysteryTrainerColorless
-	dw BoosterPack_LaboratoryMostlyNeutral
-	dw BoosterPack_LaboratoryGrass
-	dw BoosterPack_LaboratoryWater
-	dw BoosterPack_LaboratoryPsychic
-	dw BoosterPack_LaboratoryTrainer
-	dw BoosterPack_EnergyLightningFire
-	dw BoosterPack_EnergyWaterFighting
-	dw BoosterPack_EnergyGrassPsychic
 	dw BoosterPack_RandomEnergies
 	dw BoosterPack_Premier
 	dw BoosterPack_Legends

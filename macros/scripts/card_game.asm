@@ -121,8 +121,8 @@ card_duelist: MACRO
 ENDM
 
 card_club_master: MACRO
-; A Club Master: like above, but needs the members beaten first and gives a
-; medal.
+; A Club Master: like above, but needs any two of the three members beaten first
+; and gives a medal.
 ; \3, \4, \5: the members' decks
 ; Also needs \1LockedText and \1MedalText.
 	faceplayer
@@ -132,13 +132,21 @@ card_club_master: MACRO
 	iftrue .again\@
 	setval \3
 	special CheckCardWin
-	iffalse .locked\@
+	iffalse .need_both\@
 	setval \4
 	special CheckCardWin
-	iffalse .locked\@
+	iftrue .ready\@
+.last_one\@
 	setval \5
 	special CheckCardWin
-	iffalse .locked\@
+	iftrue .ready\@
+	sjump .locked\@
+.need_both\@
+	setval \4
+	special CheckCardWin
+	iftrue .last_one\@
+	sjump .locked\@
+.ready\@
 	writetext \1AskText
 	yesorno
 	iffalse .no\@

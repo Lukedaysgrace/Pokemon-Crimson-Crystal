@@ -27,7 +27,7 @@ def make_packs(player, each):
     bank, start = player.tcg_sym['GenerateBoosterPack']
     code = bytes(player.pb.memory[bank, start:start + 64])
     ret = start + code.index(0xC9)
-    todo = [n for n in range(36) for _ in range(each)] + [0]  # the last one is not looked at
+    todo = [n for n in range(8) for _ in range(each)] + [0]  # the last one is not looked at
     packs = {}
     r = player.pb.register_file
     drawn = player.tcg_sym['wBoosterCardsDrawn'][1]
@@ -56,7 +56,7 @@ def make_packs(player, each):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--packs', type=int, default=80)
+    ap.add_argument('--packs', type=int, default=130)
     args = ap.parse_args()
     failures = 0
 

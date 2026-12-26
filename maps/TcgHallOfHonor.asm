@@ -29,48 +29,25 @@ TcgLegendaryCards:
 	jumptext TcgLegendaryCardsAgainText
 
 TcgLegendaryCardsText:
-	text "The 4 Legendary"
-	line "#MON Cards"
-	cont "float, glowing in"
-	cont "the air!"
+	text "Four cards hang in"
+	line "the air, glowing!"
 	done
 
 TcgLegendaryCardsSpeakText:
-	text "The Legendary"
-	line "#MON Cards"
-	cont "speak to you…“You"
-	cont "who have inherited"
-	cont "us… Great Card"
-	cont "Master! Our Master"
-	cont "must not forget:"
-	cont "Inheriting us does"
-	cont "not make you a"
-	cont "#MON Card"
-	cont "Master! A true"
-	cont "#MON Card"
-	cont "Master is one who"
-	cont "has the skill to"
-	cont "use the abilities"
-	cont "of the different"
-	cont "cards and the"
-	cont "courage to duel"
-	cont "powerful"
-	cont "opponents. And"
-	cont "most of all, the"
-	cont "ability to love"
-	cont "the #MON"
-	cont "Trading Card Game"
-	cont "no matter what -"
-	cont "win or lose! A new"
-	cont "journey has just"
-	cont "begun…”"
+	text "A voice fills your"
+	line "head…"
+
+	para "“You learned. You"
+	line "changed. You never"
+	cont "quit."
+
+	para "Win or lose, keep"
+	line "playing.”"
 	done
 
 TcgLegendaryCardsAgainText:
-	text "The place where"
-	line "the Legendary"
-	cont "#MON Cards"
-	cont "were."
+	text "The air still"
+	line "glows a little."
 	done
 
 
@@ -95,16 +72,15 @@ TcgLegendaryDeckMachine:
 
 TcgLegendaryDeckMachineText:
 	text "It's the Legendary"
-	line "Auto Deck Machine."
+	line "Auto Deck Machine!"
 
-	para "Would you like to"
-	line "build a Deck?"
+	para "Build a deck?"
 	done
 
 TcgLegendaryDeckMachineOffText:
 	text "It's an Auto Deck"
-	line "Machine. It's"
-	cont "turned off."
+	line "Machine. The"
+	cont "screen is dark."
 	done
 
 

@@ -118,3 +118,7 @@ SECTION "TCG fa", ROMX, BANK[$fa]
 INCBIN "tcg/bin/bank_fa.bin"
 SECTION "TCG fb", ROMX, BANK[$fb]
 INCBIN "tcg/bin/bank_fb.bin"
+SECTION "TCG fc", ROMX, BANK[$fc]
+INCBIN "tcg/bin/bank_fc.bin"
+SECTION "TCG fd", ROMX, BANK[$fd]
+INCBIN "tcg/bin/bank_fd.bin"

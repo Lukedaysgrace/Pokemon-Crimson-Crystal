@@ -499,11 +499,6 @@ TextOffsets::
 	textpointer DuelistDiscardPileText
 	textpointer EmptyLineText
 	textpointer BoosterPackTitleText
-	textpointer Item1ColosseumText
-	textpointer Item2EvolutionText
-	textpointer Item3MysteryText
-	textpointer Item4LaboratoryText
-	textpointer Item5PromotionalCardText
 	textpointer ViewWhichCardFileText
 	textpointer EmptyPromotionalCardText
 	textpointer SCardsText
@@ -717,10 +712,7 @@ TextOffsets::
 	textpointer ScienceClubMasterText
 	textpointer FireClubMasterText
 	textpointer EmptyText
-	textpointer ColosseumBoosterText
-	textpointer EvolutionBoosterText
-	textpointer MysteryBoosterText
-	textpointer LaboratoryBoosterText
+	textpointer EnergyBoosterText
 	textpointer RonaldNPCName
 	textpointer ImakuniNPCName
 	textpointer SamNPCName

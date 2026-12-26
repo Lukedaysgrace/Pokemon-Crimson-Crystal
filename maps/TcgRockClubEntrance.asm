@@ -26,10 +26,8 @@ TcgRockClubEntranceImakuniScript:
 
 TcgRockClubEntranceClerkText:
 	text "This is the ROCK"
-	line "CLUB. Rock decks"
-	cont "are sturdy: hit"
-	cont "them where it"
-	cont "hurts!"
+	line "CLUB. Watch your"
+	cont "toes!"
 	done
 
 TcgIshiharaScript:
@@ -46,194 +44,155 @@ TcgIshiharaScript:
 	card_trade TcgIshiharaChansey, TCG_CARD_CHANSEY, TCG_CARD_SURFING_PIKACHU_ALT_LV13, CARD_EVENT_TRADED_CHANSEY
 
 TcgIshiharaClefableAskText:
-	text "Hello, nice to"
-	line "meet you. I'm"
-	cont "ISHIHARA. I'm a"
-	cont "#MON Card"
-	cont "collector."
+	text "I'm ISHIHARA. I"
+	line "collect rare"
+	cont "cards."
 
-	para "I'm looking for a"
-	line "Clefable… I'm"
-	cont "thinking about"
-	cont "trading my Surfing"
-	cont "Pikachu for it. Do"
-	cont "you have a"
-	cont "Clefable?"
+	para "I'd trade my"
+	line "Surfing PIKACHU"
+	cont "for a CLEFABLE."
+
+	para "Do we have a deal?"
 	done
 
 TcgIshiharaClefableNoText:
-	text "Alright. I"
-	line "understand… Please"
-	cont "trade with me some"
-	cont "other time…"
+	text "I can wait."
+	line "Collectors always"
+	cont "do."
 	done
 
 TcgIshiharaClefableNoneText:
-	text "I appreciate your"
-	line "interest, but you"
-	cont "don't own that"
-	cont "card. Please trade"
-	cont "with me some other"
-	cont "time…"
+	text "I don't see a"
+	line "CLEFABLE on you."
+	cont "Keep looking!"
 	done
 
 TcgIshiharaClefableInDeckText:
-	text "Hmm, I see all the"
-	line "Clefable cards you"
-	cont "own are in your"
-	cont "Deck. I can't very"
-	cont "well take a card"
-	cont "you are using in"
-	cont "duels. Please"
-	cont "trade with me some"
-	cont "other time…"
+	text "Your CLEFABLE is"
+	line "in a deck. I"
+	cont "couldn't take it."
+
+	para "Do find a spare!"
 	done
 
 TcgIshiharaClefableYesText:
-	text "Oh wonderful! Then"
-	line "without delay…"
+	text "Marvelous! Careful"
+	line "with the corners…"
 	done
 
 TcgIshiharaClefableTradedText:
-	text "<PLAYER> traded a"
-	line "Clefable for a"
-	cont "Surfing Pikachu!"
+	text "<PLAYER> traded"
+	line "CLEFABLE for"
+	cont "Surfing PIKACHU!"
 	done
 
 TcgIshiharaClefableAfterText:
-	text "Thank you for this"
-	line "Clefable. You've"
-	cont "been a great help!"
+	text "What a fine"
+	line "CLEFABLE!"
+
+	para "Come again. I'll"
+	line "have another"
+	cont "offer."
 	done
 
 TcgIshiharaDittoAskText:
-	text "Hello, <PLAYER>."
-	line "Are you enjoying"
-	cont "the #MON"
-	cont "Trading Card Game?"
+	text "Welcome back! Now"
+	line "I'm after a DITTO."
 
-	para "I'm looking for a"
-	line "Ditto this time…"
+	para "I'd trade my Flying"
+	line "PIKACHU."
 
-	para "I'm thinking about"
-	line "trading my Flying"
-	cont "Pikachu for one."
-
-	para "Do you have a"
-	line "Ditto?"
+	para "Do we have a deal?"
 	done
 
 TcgIshiharaDittoNoText:
-	text "Alright. I"
-	line "understand… Please"
-	cont "trade with me some"
-	cont "other time…"
+	text "I can wait."
+	line "Collectors always"
+	cont "do."
 	done
 
 TcgIshiharaDittoNoneText:
-	text "Hmmm… I see you"
-	line "don't have a Ditto"
-	cont "card. I will only"
-	cont "trade my Flying"
-	cont "Pikachu for a"
-	cont "Ditto. Please"
-	cont "trade with me some"
-	cont "other time…"
+	text "No DITTO? Are you"
+	line "sure none of those"
+	cont "is one?"
 	done
 
 TcgIshiharaDittoInDeckText:
-	text "Hmmm… I see all"
-	line "your Ditto cards"
-	cont "are in your Deck."
+	text "Your DITTO is in a"
+	line "deck. I couldn't"
+	cont "take it."
 
-	para "I can't very well"
-	line "take a card you"
-	cont "are using in"
-	cont "duels. Please"
-	cont "trade with me some"
-	cont "other time…"
+	para "Do find a spare!"
 	done
 
 TcgIshiharaDittoYesText:
-	text "Oh wonderful! Then"
-	line "without delay…"
+	text "Marvelous! It's"
+	line "smiling at me!"
 	done
 
 TcgIshiharaDittoTradedText:
-	text "<PLAYER> traded a"
-	line "Ditto for a Flying"
-	cont "Pikachu!"
+	text "<PLAYER> traded"
+	line "DITTO for Flying"
+	cont "PIKACHU!"
 	done
 
 TcgIshiharaDittoAfterText:
-	text "Thank you for this"
-	line "Ditto. You've been"
-	cont "a great help!"
+	text "For a moment it"
+	line "looked just like"
+	cont "me."
+
+	para "Come again. There's"
+	line "one more!"
 	done
 
 TcgIshiharaChanseyAskText:
-	text "Hello, <PLAYER>."
-	line "Are you enjoying"
-	cont "the #MON"
-	cont "Trading Card Game?"
+	text "The last gap in my"
+	line "collection: a"
+	cont "CHANSEY!"
 
-	para "I'm looking for a"
-	line "Chansey this time!"
+	para "I'd trade another"
+	line "Surfing PIKACHU,"
+	cont "with new art."
 
-	para "I'm thinking about"
-	line "trading my Surfing"
-	cont "Pikachu for one."
-
-	para "This one has a"
-	line "different"
-	cont "illustration than"
-	cont "the last one. Do"
-	cont "you have a Chansey"
-	cont "to trade?"
+	para "Do we have a deal?"
 	done
 
 TcgIshiharaChanseyNoText:
-	text "Alright. I"
-	line "understand… Please"
-	cont "trade with me some"
-	cont "other time…"
+	text "I can wait."
+	line "Collectors always"
+	cont "do."
 	done
 
 TcgIshiharaChanseyNoneText:
-	text "Hmmm… I see you"
-	line "don't have a"
-	cont "Chansey. Please"
-	cont "trade with me some"
-	cont "other time…"
+	text "No CHANSEY yet?"
+	line "They never show up"
+	cont "when you want one."
 	done
 
 TcgIshiharaChanseyInDeckText:
-	text "Hmmm… I see all"
-	line "your Chansey are"
-	cont "in your Deck. I"
-	cont "can't very well"
-	cont "take a card you"
-	cont "are using in"
-	cont "duels. Please"
-	cont "trade with me some"
-	cont "other time…"
+	text "Your CHANSEY is in"
+	line "a deck. I couldn't"
+	cont "take it."
+
+	para "Do find a spare!"
 	done
 
 TcgIshiharaChanseyYesText:
-	text "Oh wonderful! Then"
-	line "without delay…"
+	text "Marvelous! I'll get"
+	line "my good gloves!"
 	done
 
 TcgIshiharaChanseyTradedText:
-	text "<PLAYER> traded a"
-	line "Chansey for a"
-	cont "Surfing Pikachu!"
+	text "<PLAYER> traded"
+	line "CHANSEY for"
+	cont "Surfing PIKACHU!"
 	done
 
 TcgIshiharaChanseyAfterText:
-	text "Thank you for this"
-	line "Chansey. You've"
-	cont "been a great help!"
+	text "My collection is"
+	line "complete! …Until"
+	cont "the next set comes"
+	cont "out."
 	done
 
 

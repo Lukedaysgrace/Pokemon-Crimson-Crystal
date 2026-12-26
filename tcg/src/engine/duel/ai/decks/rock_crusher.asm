@@ -51,16 +51,13 @@ AIActionTable_RockCrusher:
 
 .list_energy
 	ai_energy DIGLETT,  3, +1
-	ai_energy DUGTRIO,  4, +0
 	ai_energy GEODUDE,  2, +1
 	ai_energy GRAVELER, 3, +0
-	ai_energy GOLEM,    4, +0
 	ai_energy ONIX,     2, -1
 	ai_energy RHYHORN,  3, +0
 	db $00
 
 .list_prize
-	db ENERGY_REMOVAL
 	db RHYHORN
 	db $00
 

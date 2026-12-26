@@ -34,29 +34,19 @@ AIActionTable_LegendaryDragonite:
 .list_arena
 	db KANGASKHAN
 	db LAPRAS
-	db CHARMANDER
 	db DRATINI
-	db MAGIKARP
 	db $00
 
 .list_bench
-	db CHARMANDER
-	db MAGIKARP
 	db DRATINI
 	db LAPRAS
 	db KANGASKHAN
 	db $00
 
 .list_retreat
-	ai_retreat CHARMANDER, -1
-	ai_retreat MAGIKARP,   -5
 	db $00
 
 .list_energy
-	ai_energy CHARMANDER,     3, +1
-	ai_energy CHARMELEON,     4, +1
-	ai_energy CHARIZARD,      5, +0
-	ai_energy MAGIKARP,       3, +1
 	ai_energy GYARADOS,       4, -1
 	ai_energy DRATINI,        2, +0
 	ai_energy DRAGONAIR,      4, +0
@@ -66,7 +56,6 @@ AIActionTable_LegendaryDragonite:
 	db $00
 
 .list_prize
-	db GAMBLER
 	db DRAGONITE_LV41
 	db KANGASKHAN
 	db $00

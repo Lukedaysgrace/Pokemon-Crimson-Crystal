@@ -275,13 +275,13 @@ LoadScene::
 DrawPlayerPortrait::
 	ld a, PLAYER_PIC
 	ld [wCurPortrait], a
-	ld a, TILEMAP_PLAYER
+	xor a
 ;	fallthrough
 
 ; input:
-; a = TILEMAP_* constant
+; a = 0 for the player's portrait, 1 for the opponent's
 DrawPortrait::
-	ld [wCurTilemap], a
+	ld [wPortraitSlot], a
 	ldh a, [hBankROM]
 	push af
 	ld a, BANK(_DrawPortrait)
@@ -291,8 +291,8 @@ DrawPortrait::
 	call BankswitchROM
 	ret
 
-; draws opponent's portrait given in a at b,c
+; draws opponent's portrait given in a at b,c, with the expression in wOpponentExpression
 DrawOpponentPortrait::
 	ld [wCurPortrait], a
-	ld a, TILEMAP_OPPONENT
+	ld a, 1
 	jr DrawPortrait

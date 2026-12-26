@@ -26,9 +26,9 @@ TcgGrassClubEntranceImakuniScript:
 
 TcgGrassClubEntranceClerkText:
 	text "This is the GRASS"
-	line "CLUB. Watch out"
-	cont "for poison and"
-	cont "sleep!"
+	line "CLUB. If you feel"
+	cont "sleepy, that's the"
+	cont "pollen."
 	done
 
 TcgOddishLassScript:
@@ -45,169 +45,135 @@ TcgOddishLassScript:
 	card_trade TcgOddishLassCharizard, TCG_CARD_CHARIZARD, TCG_CARD_BLASTOISE, CARD_EVENT_TRADED_CHARIZARD
 
 TcgOddishLassOddishAskText:
-	text "Oddish, Oddish,"
-	line "Roly-Poly Oddish!"
+	text "I drew an ODDISH,"
+	line "but I want the"
+	cont "card!"
 
-	para "Oddish is so"
-	line "Roly-Poly and so"
-	cont "cute! I'll give"
-	cont "you this Vileplume"
-	cont "if you give me an"
-	cont "Oddish!"
+	para "Trade one for my"
+	line "VILEPLUME?"
 	done
 
 TcgOddishLassOddishNoText:
-	text "I want an Oddish!"
-	line "A Roly-Poly"
-	cont "Oddish!"
+	text "But it's so round!"
 	done
 
 TcgOddishLassOddishNoneText:
-	text "Excuse me… Do you"
-	line "have an Oddish…"
+	text "You don't have an"
+	line "ODDISH. I'll draw"
+	cont "you one!"
 	done
 
 TcgOddishLassOddishInDeckText:
-	text "Then let's trade!"
-	line "Vileplume for an"
-	cont "Oddish! Oops! Your"
-	cont "Oddish is in your"
-	cont "Deck! I can't take"
-	cont "that! Please trade"
-	cont "me some other"
-	cont "time."
+	text "Your ODDISH is in"
+	line "a deck!"
+
+	para "Come back when you"
+	line "have a spare!"
 	done
 
 TcgOddishLassOddishYesText:
-	text "OK then, let's"
-	line "trade! Vileplume"
-	cont "for an Oddish."
+	text "Yay! My round"
+	line "little ODDISH!"
 	done
 
 TcgOddishLassOddishTradedText:
-	text "<PLAYER> traded an"
-	line "Oddish for a"
-	cont "Vileplume!"
+	text "<PLAYER> traded"
+	line "ODDISH for"
+	cont "VILEPLUME!"
 	done
 
 TcgOddishLassOddishAfterText:
-	text "Thanks for the"
-	line "card! I'll take"
-	cont "good care of it!"
+	text "It's on my wall,"
+	line "next to the"
+	cont "drawing!"
 	done
 
 TcgOddishLassClefairyAskText:
-	text "Pika Pika Pika"
-	line "Pika Pikachu!"
+	text "Now I'm drawing the"
+	line "moon. It needs a"
+	cont "CLEFAIRY!"
 
-	para "Pikachu's cute,"
-	line "but I prefer"
-	cont "Clefairy! I'll"
-	cont "give you this"
-	cont "Pikachu if you"
-	cont "give me a"
-	cont "Clefairy!"
+	para "Trade one for my"
+	line "PIKACHU?"
 	done
 
 TcgOddishLassClefairyNoText:
-	text "I want a Clefairy!"
-	line "Fairy, fairy,"
-	cont "fairy!"
+	text "The moon looks"
+	line "lonely."
 	done
 
 TcgOddishLassClefairyNoneText:
-	text "Hi… Do you have a"
-	line "Clefairy…"
+	text "No CLEFAIRY? Try"
+	line "looking up at"
+	cont "night!"
 	done
 
 TcgOddishLassClefairyInDeckText:
-	text "Then let's trade!"
-	line "Pikachu for a"
-	cont "Clefairy! Oops!"
+	text "Your CLEFAIRY is"
+	line "in a deck!"
 
-	para "Your Clefairy is"
-	line "in your deck! I"
-	cont "can't take that!"
-
-	para "Please trade me"
-	line "another time!"
+	para "Come back when you"
+	line "have a spare!"
 	done
 
 TcgOddishLassClefairyYesText:
-	text "OK then let's"
-	line "trade! Pikachu for"
-	cont "Clefairy."
+	text "Moon party!"
 	done
 
 TcgOddishLassClefairyTradedText:
-	text "<PLAYER> traded a"
-	line "Clefairy for a"
-	cont "Pikachu!"
+	text "<PLAYER> traded"
+	line "CLEFAIRY for"
+	cont "PIKACHU!"
 	done
 
 TcgOddishLassClefairyAfterText:
-	text "Thanks for the"
-	line "card! I'll take"
-	cont "good care of it!"
+	text "It dances when I'm"
+	line "not looking."
 	done
 
 TcgOddishLassCharizardAskText:
-	text "Charizard!"
-	line "Charizard!"
+	text "My next drawing is"
+	line "HUGE. I need a"
+	cont "CHARIZARD!"
 
-	para "Charizard, light"
-	line "my fire! Blastoise"
-	cont "is cool, But I"
-	cont "prefer Charizard!"
-
-	para "I'll give you this"
-	line "Blastoise if you"
-	cont "give me a"
-	cont "Charizard!"
+	para "Trade one for my"
+	line "BLASTOISE?"
 	done
 
 TcgOddishLassCharizardNoText:
-	text "I want a"
-	line "Charizard!"
-
-	para "Charizard!"
-	line "Charizard!"
+	text "But I got a new"
+	line "red crayon!"
 	done
 
 TcgOddishLassCharizardNoneText:
-	text "Excuse me… Do you"
-	line "have a Charizard…"
+	text "No CHARIZARD? Me"
+	line "neither. That's the"
+	cont "problem."
 	done
 
 TcgOddishLassCharizardInDeckText:
-	text "Then let's trade!"
-	line "Blastoise for a"
-	cont "Charizard. Oops!"
+	text "Your CHARIZARD is"
+	line "in a deck!"
 
-	para "Your Charizard is"
-	line "in your Deck! I"
-	cont "can't take that."
-
-	para "Please trade me"
-	line "some other time!"
+	para "Come back when you"
+	line "have a spare!"
 	done
 
 TcgOddishLassCharizardYesText:
-	text "OK then, let's"
-	line "trade! Blastoise"
-	cont "for a Charizard!"
+	text "It won't even fit"
+	line "on the page!"
 	done
 
 TcgOddishLassCharizardTradedText:
-	text "<PLAYER> traded a"
-	line "Charizard for a"
-	cont "Blastoise!"
+	text "<PLAYER> traded"
+	line "CHARIZARD for"
+	cont "BLASTOISE!"
 	done
 
 TcgOddishLassCharizardAfterText:
-	text "Thanks for the"
-	line "card! I'll take"
-	cont "good care of it!"
+	text "I had to use the"
+	line "wall. Don't tell"
+	cont "Nikki!"
 	done
 
 

@@ -37,6 +37,8 @@ Duel_Init::
 	ld hl, OpponentDeckNameLabel
 	call PrintLabels ; LoadDeckName
 .skip_deck_name
+	xor a ; EXPRESSION_NORMAL
+	ld [wOpponentExpression], a
 	lb bc, 7, 3
 	ld a, [wOpponentPortrait]
 	call DrawOpponentPortrait

@@ -1,4 +1,4 @@
-; The Science Club. Made by tools/tcg/duelists.py from the original game.
+; The Science Club.
 
 	object_const_def
 	const TCGSCIENCECLUB_JOSEPH
@@ -24,266 +24,177 @@ TcgRickScript:
 	card_club_master TcgRick, TCG_WONDERS_OF_SCIENCE_DECK, TCG_FLYIN_POKEMON_DECK, TCG_LOVELY_NIDORAN_DECK, TCG_POISON_DECK
 
 TcgJosephAskText:
-	text "What? You're here"
-	line "again? You want to"
-	cont "duel me?"
+	text "Lift, drag,"
+	line "wingspan… You're on"
+	cont "my runway!"
 
-	para "Would you like to"
-	line "duel Joseph?"
+	para "Here to duel?"
 	done
 
 TcgJosephNoText:
-	text "Then get out of"
-	line "here!"
+	text "Then clear the"
+	line "runway!"
 	done
 
 TcgJosephYesText:
-	text "A single Match for"
-	line "4 Prizes! Let's"
-	cont "begin!"
+	text "4 Prizes! Cleared"
+	line "for takeoff!"
 	done
 
 TcgJosephWonText:
-	text "Shoot! I lost"
-	line "again! Here, take"
-	cont "this."
+	text "Mayday! Mayday!"
 	done
 
 TcgJosephAfterText:
-	text "Everyone in our"
-	line "Club is very busy,"
-	cont "so don't get in"
-	cont "anyone's way!"
+	text "Back to the wind"
+	line "tunnel."
 	done
 
 TcgJosephLostText:
-	text "Hah! I won! Just"
-	line "shows you who's"
-	cont "better!"
+	text "A smooth landing!"
 	done
 
 TcgJosephAgainText:
-	text "What? You're here"
-	line "again? You want to"
-	cont "duel me?"
+	text "Runway's clear."
 
-	para "Would you like to"
-	line "duel Joseph?"
+	para "Duel me?"
 	done
 
 TcgDavidAskText:
-	text "Hmmm… The machine…"
-	line "It's not quite"
-	cont "working right."
+	text "This machine built"
+	line "my perfect deck!"
 
-	para "Huh? Oh, this?"
-	line "This is a machine"
-	cont "that makes Decks."
-
-	para "It's much better"
-	line "than Dr. Mason's."
-
-	para "Hmmm… Let's see"
-	line "here… Do you want"
-	cont "to duel against"
-	cont "me?"
-
-	para "Would you like to"
-	line "duel David?"
+	para "It also built a"
+	line "toaster. Duel me?"
 	done
 
 TcgDavidNoText:
-	text "OK, Then I guess"
-	line "I'll fix the"
-	cont "machine."
+	text "Pass me that"
+	line "wrench, then."
 	done
 
 TcgDavidYesText:
-	text "Shall we begin the"
-	line "Match? It will be"
-	cont "a single Match for"
-	cont "4 Prizes."
+	text "4 Prizes."
+	line "Switching on!"
 	done
 
 TcgDavidWonText:
-	text "My theory is that"
-	line "the machine's"
-	cont "malfunctioning"
-	cont "caused it."
+	text "The screen says:"
+	line "TOAST."
 	done
 
 TcgDavidAfterText:
-	text "I've got to fix"
-	line "this machine…"
+	text "One screw left"
+	line "over. That's"
+	cont "normal, right?"
 	done
 
 TcgDavidLostText:
-	text "See! Isn't the"
-	line "Deck built by this"
-	cont "machine great?"
+	text "It works! It"
+	line "works!"
 	done
 
 TcgDavidAgainText:
-	text "Hmmm… The machine…"
-	line "It's not quite"
-	cont "working right."
+	text "I found where the"
+	line "screw goes."
 
-	para "Huh? Oh, this?"
-	line "This is a machine"
-	cont "that makes Decks."
-
-	para "It's much better"
-	line "than Dr. Mason's."
-
-	para "Hmmm… Let's see"
-	line "here… Do you want"
-	cont "to duel against"
-	cont "me?"
-
-	para "Would you like to"
-	line "duel David?"
+	para "Duel me?"
 	done
 
 TcgErikAskText:
-	text "We research"
-	line "#MON cards here"
-	cont "at the Science"
-	cont "Club, especially"
-	cont "Science #MON"
-	cont "Cards! Science"
-	cont "#MON are"
-	cont "exceedingly"
-	cont "strong. Would you"
-	cont "like to duel"
-	cont "against my Science"
-	cont "#MON Deck?"
+	text "Don't breathe in."
+	line "I'm testing"
+	cont "something."
 
-	para "Would you like to"
-	line "duel Erik?"
+	para "My deck works the"
+	line "same way. Duel me?"
 	done
 
 TcgErikNoText:
-	text "That's too bad. I"
-	line "hoped to show you"
-	cont "the results of my"
-	cont "research."
+	text "Wise. Wash your"
+	line "hands, too."
 	done
 
 TcgErikYesText:
-	text "We'll play with 4"
-	line "Prizes. Let's"
-	cont "begin."
+	text "4 Prizes. Watch"
+	line "for symptoms!"
 	done
 
 TcgErikWonText:
-	text "I can't believe my"
-	line "Science #MON"
-	cont "Deck could lose…"
+	text "An antidote?!"
+	line "Fascinating…"
 	done
 
 TcgErikAfterText:
-	text "I must research"
-	line "this further!"
+	text "I'll need a"
+	line "stronger sample."
 	done
 
 TcgErikLostText:
-	text "So how do you like"
-	line "the results of my"
-	cont "research?"
+	text "Test result:"
+	line "deadly."
 	done
 
 TcgErikAgainText:
-	text "We research"
-	line "#MON cards here"
-	cont "at the Science"
-	cont "Club, especially"
-	cont "Science #MON"
-	cont "Cards! Science"
-	cont "#MON are"
-	cont "exceedingly"
-	cont "strong. Would you"
-	cont "like to duel"
-	cont "against my Science"
-	cont "#MON Deck?"
+	text "New formula! I"
+	line "need a volunteer."
 
-	para "Would you like to"
-	line "duel Erik?"
+	para "Duel me?"
 	done
 
 TcgRickAskText:
-	text "I am Rick, the"
-	line "Master of the"
-	cont "Science Club."
+	text "I am Rick. My"
+	line "theory is that you"
+	cont "can't beat me."
 
-	para "Science rules"
-	line "nature! That is"
-	cont "why it is so"
-	cont "strong. Do you"
-	cont "wish to test the"
-	cont "strengths of"
-	cont "science by playing"
-	cont "against me?"
-
-	para "Would you like to"
-	line "duel Rick?"
+	para "A theory needs a"
+	line "test. Shall we?"
 	done
 
 TcgRickNoText:
-	text "It is regrettable"
-	line "that you do not"
-	cont "understand the"
-	cont "wonders of"
-	cont "science."
+	text "Then the question"
+	line "stays open."
 	done
 
 TcgRickYesText:
-	text "Alright, 6 Prizes!"
-	line "Let us begin!"
+	text "6 Prizes. Let the"
+	line "experiment begin!"
 	done
 
 TcgRickWonText:
-	text "There are, at"
-	line "times, problems"
-	cont "even science"
-	cont "cannot answer."
+	text "Theory disproved!"
+	line "How wonderful!"
 
-	para "Here, take this"
-	line "Medal. It is the"
-	cont "result of our"
-	cont "research."
+	para "Please accept the"
+	line "SCIENCE MEDAL."
 	done
 
 TcgRickAfterText:
-	text "I will keep"
-	line "researching the"
-	cont "Science #MON."
+	text "One result proves"
+	line "nothing. Come and"
+	cont "repeat it!"
 	done
 
 TcgRickLostText:
-	text "Ha ha ha! As"
-	line "expected! Science"
-	cont "is overpowering!"
-
-	para "The outcome will"
-	line "be the same! But I"
-	cont "will duel you"
-	cont "again, if you"
-	cont "wish."
+	text "Just as predicted."
+	line "I'd like more data,"
+	cont "though."
 	done
 
 TcgRickAgainText:
-	text "Hello! It's you"
-	line "again! Do you wish"
-	cont "to duel me!"
+	text "Ah, my best test"
+	line "subject!"
+
+	para "Shall we duel?"
 	done
 
 TcgRickLockedText:
-	text "Science goes step"
-	line "by step. First"
-	cont "test your deck"
-	cont "against the"
-	cont "members of my"
-	cont "club."
+	text "Proper order,"
+	line "please."
+
+	para "Beat any two of my"
+	line "members. Then we'll"
+	cont "experiment."
 	done
 
 TcgRickMedalText:

@@ -9,21 +9,14 @@ TcgPlateOfLegends:
 	jumptext TcgPlateOfLegendsText
 
 TcgPlateOfLegendsText:
-	text "“Those in search"
-	line "of the Legendary"
-	cont "#MON Cards…"
+	text "“Defeat the"
+	line "MASTERS of the 8"
+	cont "CLUBS. Then defeat"
+	cont "the GRAND MASTERS."
 
-	para "Defeat the Masters"
-	line "of the 8 Clubs and"
-	cont "attain the 8"
-	cont "Medals. Once"
-	cont "attained, defeat"
-	cont "the Grand Master"
-	cont "here at #MON"
-	cont "Dome… Then you"
-	cont "shall inherit the"
-	cont "Legendary #MON"
-	cont "Cards.”"
+	para "The Legendary"
+	line "Cards will choose"
+	cont "their heir.”"
 	done
 
 
@@ -37,7 +30,13 @@ TcgDomeDoor:
 	end
 
 .Open:
+	checkcardevent CARD_EVENT_LEGENDARY_CARDS
+	iftrue .Champion
+	writetext TcgDomeDoorRonaldText ; he is inside already
+	sjump .Enter
+.Champion:
 	writetext TcgDomeDoorOpenText
+.Enter:
 	waitbutton
 	closetext
 	playsound SFX_ENTER_DOOR
@@ -45,25 +44,29 @@ TcgDomeDoor:
 	end
 
 TcgDomeDoorClosedText:
-	text "Only those who"
-	line "have won all 8"
-	cont "Master Medals may"
-	cont "enter the Grand"
-	cont "Hall. You have not"
-	cont "won all the Master"
-	cont "Medals. Leave this"
-	cont "place!"
+	text "The door won't"
+	line "move."
+
+	para "“Only those with"
+	line "all 8 MEDALS may"
+	cont "enter.”"
+	done
+
+TcgDomeDoorRonaldText:
+	text "The 8 MEDALS glow…"
+	line "The door swings"
+	cont "open!"
+
+	para "The guest book"
+	line "beside it has one"
+	cont "new name today:"
+	cont "RONALD."
 	done
 
 TcgDomeDoorOpenText:
-	text "Only those who"
-	line "have won all 8"
-	cont "Master Medals may"
-	cont "enter the Grand"
-	cont "Hall. You have won"
-	cont "all 8 Master"
-	cont "Medals! Enter the"
-	cont "Grand Hall!"
+	text "The 8 MEDALS glow…"
+	line "The door swings"
+	cont "open!"
 	done
 
 
@@ -71,19 +74,16 @@ TcgDomeBookVol1:
 	jumptext TcgDomeBookVol1Text
 
 TcgDomeBookVol1Text:
-	text "The first of the"
-	line "Legendary #MON"
-	cont "Cards is <Lv>37"
-	cont "Moltres. With"
-	cont "Firegiver, you can"
-	cont "place Fire Energy"
-	cont "cards in your"
-	cont "hand! Also, Dive"
-	cont "Bomb is a powerful"
-	cont "attack! Grand"
-	cont "Master Courtney,"
-	cont "the Fire Queen,"
-	cont "owns this card!"
+	text "“The first"
+	line "Legendary Card is"
+	cont "<Lv>37 MOLTRES."
+
+	para "Firegiver puts"
+	line "Fire Energy in"
+	cont "your hand."
+
+	para "COURTNEY, the Fire"
+	line "Queen, holds it.”"
 	done
 
 
@@ -91,21 +91,15 @@ TcgDomeBookVol2:
 	jumptext TcgDomeBookVol2Text
 
 TcgDomeBookVol2Text:
-	text "The second"
-	line "Legendary #MON"
-	cont "Card is <Lv>68"
-	cont "Zapdos. With Peal"
-	cont "of Thunder, just"
-	cont "putting this card"
-	cont "on the bench"
-	cont "causes damage!"
+	text "“The second is"
+	line "<Lv>68 ZAPDOS."
 
-	para "Also, Big Thunder"
-	line "is a powerful"
-	cont "attack! The"
-	cont "Thunder Grand"
-	cont "Master, Steve,"
-	cont "owns this card!"
+	para "Peal of Thunder"
+	line "strikes as soon as"
+	cont "it's played."
+
+	para "STEVE, the Thunder"
+	line "Master, holds it.”"
 	done
 
 
@@ -113,21 +107,15 @@ TcgDomeBookVol3:
 	jumptext TcgDomeBookVol3Text
 
 TcgDomeBookVol3Text:
-	text "The third"
-	line "Legendary #MON"
-	cont "Card is <Lv>37"
-	cont "Articuno. Its"
-	cont "Quickfreeze will"
-	cont "paralyze"
-	cont "opponents' #MON"
-	cont "when the card is"
-	cont "put in play! Also,"
-	cont "Ice Breath is a"
-	cont "powerful Attack!"
+	text "“The third is <Lv>37"
+	line "ARTICUNO."
 
-	para "Grand Master Jack,"
-	line "the Ice-man, owns"
-	cont "this card!"
+	para "Quickfreeze can"
+	line "paralyze as soon"
+	cont "as it's played."
+
+	para "JACK, the Ice"
+	line "Master, holds it.”"
 	done
 
 
@@ -135,20 +123,16 @@ TcgDomeBookVol4:
 	jumptext TcgDomeBookVol4Text
 
 TcgDomeBookVol4Text:
-	text "The fourth"
-	line "Legendary #MON"
-	cont "Card is <Lv>41"
-	cont "Dragonite. Its"
-	cont "Healing Wind will"
-	cont "heal damage done"
-	cont "to #MON when"
-	cont "this card is"
-	cont "played! Also, Slam"
-	cont "is a powerful"
-	cont "attack! Rod,"
-	cont "Leader of the"
-	cont "Grand Masters,"
-	cont "owns this card!"
+	text "“The fourth is"
+	line "<Lv>41 DRAGONITE."
+
+	para "Healing Wind heals"
+	line "your #MON as"
+	cont "soon as it's"
+	cont "played."
+
+	para "ROD, their leader,"
+	line "holds it.”"
 	done
 
 
@@ -156,15 +140,13 @@ TcgDomeBookMasters:
 	jumptext TcgDomeBookMastersText
 
 TcgDomeBookMastersText:
-	text "Courtney, Steve,"
-	line "Jack and Rod - the"
-	cont "4 Grand Masters"
-	cont "who defend the"
-	cont "Legendary #MON"
-	cont "Cards - are all"
-	cont "master players of"
-	cont "the #MON"
-	cont "Trading Card Game!"
+	text "“COURTNEY, STEVE,"
+	line "JACK and ROD duel"
+	cont "one after another."
+
+	para "Lose to any of"
+	line "them, and you"
+	cont "start over.”"
 	done
 
 
@@ -172,20 +154,12 @@ TcgDomeBookMedals:
 	jumptext TcgDomeBookMedalsText
 
 TcgDomeBookMedalsText:
-	text "There are a total"
-	line "of 8 Master Medals"
-	cont "owned by the Club"
-	cont "Masters. It is"
-	cont "said that the"
-	cont "secret of their"
-	cont "Club's deck is"
-	cont "encrypted in the"
-	cont "Master Medals."
+	text "“Each MEDAL holds"
+	line "its club's deck"
+	cont "secrets."
 
-	para "Some say the"
-	line "medals were a gift"
-	cont "from the Grand"
-	cont "Masters."
+	para "Auto Deck Machines"
+	line "can read them.”"
 	done
 
 

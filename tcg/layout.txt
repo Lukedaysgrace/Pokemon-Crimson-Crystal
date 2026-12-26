@@ -122,7 +122,7 @@ code Deck Menus
 
 code Menus
 	Menus 1, Menus 4
-	scenes@, data/scenes@, data/portraits@
+	scenes@, data/scenes@, portraits@, data/portraits@
 	# only read by YourOrOppPlayAreaScreen_HandleInput, which is here
 	DeckConfigurationMenu_TransitionTable
 	menus/, copy_card_name@, data/glossary_menu_transitions@
@@ -180,6 +180,6 @@ block audio
 free
 	gfx@, data/cards@, Cards, data/cards_gr@, data/card_order@, Cards 2, Card Order
 	data/animations/anims, data/palettes1@, data/palettes2@, data/palettes_gr@
-	Gfx , Anims , Palettes1, Palettes2, Palettes GR
+	Gfx , Portraits, Anims , Palettes1, Palettes2, Palettes GR
 
 far DeckBuildingParams -> DeckConfigurationMenu_TransitionTable

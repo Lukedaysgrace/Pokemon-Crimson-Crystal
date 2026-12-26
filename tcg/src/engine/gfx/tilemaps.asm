@@ -105,8 +105,8 @@ Tilemaps:
 	removed_entry ; TILEMAP_JAPANESE_TITLE_SCREEN_2
 	removed_entry ; TILEMAP_JAPANESE_TITLE_SCREEN_2_CGB
 	removed_entry ; TILEMAP_SOLID_TILES_4
-	tilemap PlayerTilemap,                     TILESET_PLAYER                      ; TILEMAP_PLAYER
-	tilemap OpponentTilemap,                   TILESET_RONALD                      ; TILEMAP_OPPONENT
+	removed_entry ; TILEMAP_PLAYER
+	removed_entry ; TILEMAP_OPPONENT
 	removed_entry ; TILEMAP_TITLE_SCREEN
 	removed_entry ; TILEMAP_TITLE_SCREEN_CGB
 	removed_entry ; TILEMAP_COPYRIGHT

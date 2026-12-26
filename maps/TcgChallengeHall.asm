@@ -22,13 +22,10 @@ TcgHallClerk2Script:
 	jumptextfaceplayer TcgHallClerk2Text
 
 TcgHallClerk2Text:
-	text "We do not accept"
-	line "entrants at this"
-	cont "reception area."
-
-	para "Please go to the"
-	line "reception area to"
-	cont "the left."
+	text "This desk is just"
+	line "for show. Please"
+	cont "sign up on the"
+	cont "left!"
 	done
 
 
@@ -44,36 +41,30 @@ TcgHallGuideScript:
 	jumptextfaceplayer TcgHallGuideActiveText
 
 TcgHallGuidePreparingText:
-	text "The Challenge Cup"
-	line "is held here, at"
-	cont "the CHALLENGE"
-	cont "HALL. We're still"
-	cont "preparing for the"
-	cont "next one. Please"
-	cont "come back when you"
-	cont "have more MEDALS."
+	text "The next CHALLENGE"
+	line "CUP isn't open yet."
+
+	para "Come back with"
+	line "more MEDALS!"
 	done
 
 TcgHallGuideOverText:
-	text "The last Challenge"
-	line "Cup was a blast!"
+	text "Everyone's still"
+	line "talking about your"
+	cont "last Cup!"
 
-	para "The prize was"
-	line "really cool too!"
-
-	para "Challenge Cups are"
-	line "the best! I wonder"
-	cont "when the next one"
-	cont "will be?"
+	para "The next one is on"
+	line "its way."
 	done
 
 TcgHallGuideActiveText:
-	text "The Challenge Cup"
-	line "is now underway! 3"
-	cont "duels in a row for"
-	cont "a card you won't"
-	cont "find in any"
-	cont "Booster Pack!"
+	text "The CHALLENGE CUP"
+	line "is on!"
+
+	para "Win 3 duels in a"
+	line "row for a card"
+	cont "that's in no"
+	cont "booster pack!"
 	done
 
 
@@ -81,9 +72,9 @@ TcgHallHostScript:
 	jumptextfaceplayer TcgHallHostText
 
 TcgHallHostText:
-	text "Things are always"
-	line "heating up here at"
-	cont "the Challenge Cup!"
+	text "Quiet, please!"
+	line "Somebody's about to"
+	cont "lose."
 	done
 
 
@@ -239,83 +230,71 @@ TcgHallPrepare:
 	sjump TcgHallPrepare
 
 TcgHallNoDeckText:
-	text "But you have not"
-	line "chosen a deck of"
-	cont "60 cards!"
+	text "But you need a"
+	line "deck of 60 cards!"
 	done
 
 TcgHallClosedText:
-	text "This is the"
-	line "CHALLENGE HALL."
-
-	para "There is no"
-	line "Challenge Cup"
+	text "There's no"
+	line "CHALLENGE CUP"
 	cont "right now."
 
-	para "Collect some more"
-	line "MEDALS and visit"
-	cont "us another time!"
+	para "Win more MEDALS,"
+	line "and we'll save you"
+	cont "a seat!"
 	done
 
 TcgHallCup1Text:
-	text "The first"
-	line "Challenge Cup is"
-	cont "now underway!"
+	text "Welcome to the"
+	line "first CHALLENGE"
+	cont "CUP!"
 
-	para "Defeat 3 opponents"
-	line "to win the"
-	cont "wonderful prize of"
-	cont "a Lv.60 Mewtwo!"
+	para "The prize is a"
+	line "<Lv>60 MEWTWO!"
 	done
 
 TcgHallCup2Text:
-	text "The second"
-	line "Challenge Cup is"
-	cont "now underway!"
+	text "Welcome to the"
+	line "second CHALLENGE"
+	cont "CUP!"
 
-	para "Defeat 3 opponents"
-	line "to win the"
-	cont "wonderful prize of"
-	cont "a Lv.8 Mew!"
+	para "The prize is a <Lv>8"
+	line "MEW!"
 	done
 
 TcgHallCupText:
-	text "The Challenge Cup"
-	line "is now underway!"
+	text "Welcome to the"
+	line "CHALLENGE CUP!"
 
-	para "Defeat 3 opponents"
-	line "to win a fabulous"
-	cont "prize!"
+	para "The prize is a"
+	line "secret. A good"
+	cont "one!"
 	done
 
 TcgHallInviteText:
-	text "Every opponent is"
-	line "a 1-match duel! We"
-	cont "are now accepting"
-	cont "entrants here."
+	text "It's 3 opponents,"
+	line "one duel each."
+	cont "Lose once, and"
+	cont "you're out."
 
 	para "Will you enter?"
 	done
 
 TcgHallNoText:
-	text "Oh, that's too"
-	line "bad. Please do"
-	cont "visit us again."
+	text "We'll keep your"
+	line "seat warm!"
 	done
 
 TcgHallYesText:
-	text "Then please"
-	line "proceed to the"
-	cont "stage!"
+	text "Wonderful! Right"
+	line "this way!"
 	done
 
 TcgHallIntroText:
-	text "Well, things are"
-	line "heating up here at"
-	cont "the Challenge Cup!"
-
-	para "<PLAYER> is the new"
-	line "challenger!"
+	text "Ladies and"
+	line "gentlemen! Today's"
+	cont "challenger is"
+	cont "<PLAYER>!"
 	done
 
 TcgHallDeckText:
@@ -327,82 +306,71 @@ TcgHallDeckText:
 
 
 TcgHallRound1Text:
-	text "The first opponent"
-	line "is @"
+	text "First up is"
+	line "@"
 	text_ram wStringBuffer3
 	text "!"
 
-	para "OK!! Let the duel"
+	para "Let the duel"
 	line "begin!"
 	done
 
 TcgHallRound2Text:
-	text "Our new challenger"
-	line "is @"
+	text "Next up is"
+	line "@"
 	text_ram wStringBuffer3
 	text "!"
 
-	para "Let the second"
-	line "match begin!"
+	para "Let the duel"
+	line "begin!"
 	done
 
 TcgHallRound3Text:
-	text "The last opponent"
-	line "is @"
+	text "And in the final…"
+	line "@"
 	text_ram wStringBuffer3
 	text "!"
 
-	para "Let the third, and"
-	line "final, match"
-	cont "begin!"
+	para "Let the duel"
+	line "begin!"
 	done
 
 TcgHallWon1Text:
-	text "Congratulations!"
-	line "The Winner is"
-	cont "<PLAYER>! <PLAYER>"
-	cont "has defeated 1"
-	cont "opponent!!!"
+	text "One down! <PLAYER>"
+	line "stays in!"
 	done
 
 TcgHallWon2Text:
-	text "Way to go,"
-	line "<PLAYER>! That's 2"
-	cont "wins!!! One more"
-	cont "opponent to go"
-	cont "before winning the"
-	cont "Challenge Cup!"
+	text "Two down! Just one"
+	line "more for the Cup!"
 	done
 
 TcgHallWon3Text:
-	text "Congratulations!"
-	line "You've defeated 3"
-	cont "opponents!"
+	text "That's three!"
+	line "Unbelievable!"
 	done
 
 TcgHallWinnerText:
-	text "The Winner of this"
-	line "Challenge Cup is"
-	cont "<PLAYER>!!!"
+	text "The CHALLENGE CUP"
+	line "goes to <PLAYER>!"
 	done
 
 TcgHallPrizeText:
-	text "<PLAYER>, here is"
-	line "your prize!"
+	text "And here is your"
+	line "prize!"
 	done
 
 TcgHallCongratulationsText:
-	text "Congratulations,"
-	line "<PLAYER>!!!"
+	text "Come back and"
+	line "defend your title!"
 	done
 
 TcgHallLostText:
-	text "Too bad, <PLAYER>."
-	line "Have a safe trip"
-	cont "home!"
+	text "And <PLAYER> is"
+	line "out! What a shame."
 
 	para "You can enter"
-	line "again any time."
+	line "again right away!"
 	done
 
 

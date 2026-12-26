@@ -1566,26 +1566,6 @@ BoosterPackTitleText:
 	text "Booster Pack"
 	done
 
-Item1ColosseumText:
-	text "1. Colosseum"
-	done
-
-Item2EvolutionText:
-	text "2. Evolution"
-	done
-
-Item3MysteryText:
-	text "3. Mystery"
-	done
-
-Item4LaboratoryText:
-	text "4. Laboratory"
-	done
-
-Item5PromotionalCardText:
-	text "5. Promotional Card"
-	done
-
 ViewWhichCardFileText:
 	text "View which Card File?"
 	done

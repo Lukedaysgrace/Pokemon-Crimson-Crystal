@@ -42,13 +42,9 @@ CreateCardSetList:
 	jr .loop_all_cards
 
 .done_pkmn_cards
-; for the energy cards, put all basic energy cards in Colosseum
-; and Double Colorless energy in Mystery
+; put the basic energy cards in Premier
 	ld a, b
-	cp CARD_SET_MYSTERY
-	ld de, DOUBLE_COLORLESS_ENERGY
-	jr z, .add_energy_cards
-	or a
+	cp CARD_SET_PREMIER
 	jr nz, .skip_energy_cards
 	ld de, GRASS_ENERGY
 .add_energy_cards
@@ -128,44 +124,21 @@ CreateCardSetListAndInitListCoords:
 ; a = CARD_SET_* constant
 .GetEntryPrefix
 	push af
-	cp CARD_SET_PREMIER
-	jr nc, .second_game
-	cp CARD_SET_PROMOTIONAL
-	jr nz, .laboratory
-	ldfw de, "P"
-	jr .got_prefix
-.laboratory
-	cp CARD_SET_LABORATORY
-	jr nz, .mystery
-	ldfw de, "D"
-	jr .got_prefix
-.mystery
-	cp CARD_SET_MYSTERY
-	jr nz, .evolution
-	ldfw de, "C"
-	jr .got_prefix
-.evolution
-	cp CARD_SET_EVOLUTION
-	jr nz, .colosseum
-	ldfw de, "B"
-	jr .got_prefix
-.colosseum
+	sub CARD_SET_PREMIER
+	cp 4
+	jr c, .got_letter
+	inc a ; E is for energy cards
+.got_letter
 	ldfw de, "A"
+	add e
+	ld e, a
 
-.got_prefix
 	ld hl, wCurDeckName
 	ld [hl], d
 	inc hl
 	ld [hl], e
 	pop af
 	ret
-
-.second_game
-	sub CARD_SET_PREMIER
-	ldfw de, "F" ; E is for energy cards
-	add e
-	ld e, a
-	jr .got_prefix
 
 ; prints the cards being shown in the Card Album screen
 ; for the corresponding Card Set
@@ -540,55 +513,19 @@ CardAlbum:
 	ld [hffb4], a ; should be ldh
 
 	xor a
-	ld [wCardAlbumPage], a
 .booster_pack_menu
-	push af
 	ld hl, .BoosterPackMenuParams
-	ld a, [wCardAlbumPage]
-	or a
-	jr z, .got_menu_params
-	ld hl, .BoosterPackMenuParams_2
-.got_menu_params
-	pop af
 	call InitializeMenuParameters
 	call .ShowBoosterPackMenu
 .loop_input_1
 	call DoFrame
-	; the packs of each game are on a page of their own
-	ldh a, [hDPadHeld]
-	and PAD_LEFT | PAD_RIGHT
-	jr z, .no_page_change
-	ld a, SFX_CURSOR
-	call PlaySFX
-	ld a, [wCardAlbumPage]
-	xor 1
-	ld [wCardAlbumPage], a
-	xor a
-	jr .booster_pack_menu
-.no_page_change
 	call HandleMenuInput
 	jp nc, .loop_input_1 ; can be jr
 	ldh a, [hCurMenuItem]
 	cp MENU_CANCEL
 	ret z
 
-	; ignore input if this Card Set is unavailable
-	ld c, a
-	ld a, [wCardAlbumPage]
-	or a
-	jr z, .got_card_set
-	ld a, c
 	add CARD_SET_PREMIER
-	ld c, a
-.got_card_set
-	ld b, $0
-	ld hl, wUnavailableAlbumCardSets
-	add hl, bc
-	ld a, [hl]
-	or a
-	jr nz, .loop_input_1
-
-	ld a, c
 	ld [wSelectedCardSet], a
 	call CreateCardSetListAndInitListCoords
 	call .PrintCardCount
@@ -689,14 +626,6 @@ CardAlbum:
 
 .BoosterPackMenuParams:
 	db 3, 3 ; cursor x, cursor y
-	db 2 ; y displacement between items
-	db 5 ; number of items
-	db SYM_CURSOR_R ; cursor tile number
-	db SYM_SPACE ; tile behind cursor
-	dw NULL ; function pointer if non-0
-
-.BoosterPackMenuParams_2:
-	db 3, 3 ; cursor x, cursor y
 	db 1 ; y displacement between items
 	db NUM_CARD_SETS - CARD_SET_PREMIER ; number of items
 	db SYM_CURSOR_R ; cursor tile number
@@ -749,45 +678,18 @@ CardAlbum:
 
 ; print the total number of cards that are in the Card Set
 	ld a, [wSelectedCardSet]
-	cp CARD_SET_PREMIER
-	jr nc, .second_game
-	cp CARD_SET_PROMOTIONAL
-	jr nz, .check_laboratory
-; promotional
-	ldtx hl, Item5PromotionalCardText
-	ld e, NUM_CARDS_PROMOTIONAL - 2 ; minus the phantom cards
-	ld a, [wOwnedPhantomCardFlags]
-	bit VENUSAUR_OWNED_PHANTOM_F, a
-	jr z, .check_owns_mew
-	inc e
-.check_owns_mew
-	bit MEW_OWNED_PHANTOM_F, a
-	jr z, .has_card_set_count
-	inc e
-	jr .has_card_set_count
-.check_laboratory
-	cp CARD_SET_LABORATORY
-	jr nz, .check_mystery
-	ldtx hl, Item4LaboratoryText
-	ld e, NUM_CARDS_LABORATORY
-	jr .has_card_set_count
-.check_mystery
-	cp CARD_SET_MYSTERY
-	jr nz, .check_evolution
-	ldtx hl, Item3MysteryText
-	ld e, NUM_CARDS_MYSTERY
-	jr .has_card_set_count
-.check_evolution
-	cp CARD_SET_EVOLUTION
-	jr nz, .colosseum
-	ldtx hl, Item2EvolutionText
-	ld e, NUM_CARDS_EVOLUTION
-	jr .has_card_set_count
-.colosseum
-	ldtx hl, Item1ColosseumText
-	ld e, NUM_CARDS_COLOSSEUM
+	sub CARD_SET_PREMIER
+	add a
+	ld c, a
+	ld b, 0
+	ld hl, .SetNames
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [wNumCardsInCardSet]
+	ld e, a
 
-.has_card_set_count
 	push de
 	call ProcessTextFromID
 	call .CountOwnedCardsInSet
@@ -815,21 +717,7 @@ CardAlbum:
 	call EnableLCD
 	ret
 
-.second_game
-	sub CARD_SET_PREMIER
-	add a
-	ld c, a
-	ld b, 0
-	ld hl, .SecondGameSetNames
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ld a, [wNumCardsInCardSet]
-	ld e, a
-	jp .has_card_set_count
-
-.SecondGameSetNames
+.SetNames
 	tx Item1PremierText
 	tx Item2LegendsText
 	tx Item3LostIsleText
@@ -881,61 +769,14 @@ CardAlbum:
 	lb de, 0, 0
 	lb bc, 20, 13
 	call DrawRegularTextBox
-	ld a, [wCardAlbumPage]
-	or a
-	jr nz, .second_page
 	ld hl, .BoosterPacksMenuData
 	call PlaceTextItems
-
-	; set all Card Sets as available
-	ld a, NUM_CARD_SETS
-	ld hl, wUnavailableAlbumCardSets
-	call ClearMemory_Bank2
-
-	; check whether player has had promotional cards
-	call EnableSRAM
-	ld a, [sHasPromotionalCards]
-	call DisableSRAM
-	or a
-	jr nz, .has_promotional
-
-	; doesn't have promotional, check if
-	; this is still the case by checking the collection
-	ld a, CARD_SET_PROMOTIONAL
-	call CreateCardSetListAndInitListCoords
-	ld a, [wNumEntriesInCurFilter]
-	or a
-	jr nz, .set_has_promotional
-	; still has no promotional, print empty Card Set name
-	ld a, TRUE
-	ld [wUnavailableAlbumCardSets + CARD_SET_PROMOTIONAL], a
-	ld e, 11
-	ld d, 5
-	call InitTextPrinting
-	ldtx hl, EmptyPromotionalCardText
-	call ProcessTextFromID
-	jr .has_promotional
-
-.set_has_promotional
-	call EnableSRAM
-	ld a, TRUE
-	ld [sHasPromotionalCards], a
-	call DisableSRAM
-.has_promotional
 	ldtx hl, ViewWhichCardFile2Text
 	call DrawWideTextBox_PrintText
 	call EnableLCD
 	ret
 
-.second_page
-	ld hl, .BoosterPacksMenuData_2
-	call PlaceTextItems
-	ld a, NUM_CARD_SETS
-	ld hl, wUnavailableAlbumCardSets
-	call ClearMemory_Bank2
-	jr .has_promotional
-
-.BoosterPacksMenuData_2
+.BoosterPacksMenuData
 	textitem 7,  1, BoosterPackTitleText
 	textitem 5,  3, Item1PremierText
 	textitem 5,  4, Item2LegendsText
@@ -945,13 +786,4 @@ CardAlbum:
 	textitem 5,  8, Item6RocketText
 	textitem 5,  9, Item7AmbitionText
 	textitem 5, 10, Item8PromotionalCardsText
-	db $ff
-
-.BoosterPacksMenuData
-	textitem 7,  1, BoosterPackTitleText
-	textitem 5,  3, Item1ColosseumText
-	textitem 5,  5, Item2EvolutionText
-	textitem 5,  7, Item3MysteryText
-	textitem 5,  9, Item4LaboratoryText
-	textitem 5, 11, Item5PromotionalCardText
 	db $ff

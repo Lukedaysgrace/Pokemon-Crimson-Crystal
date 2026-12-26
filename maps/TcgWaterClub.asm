@@ -1,4 +1,4 @@
-; The Water Club. Made by tools/tcg/duelists.py from the original game.
+; The Water Club.
 
 	object_const_def
 	const TCGWATERCLUB_SARA
@@ -24,238 +24,178 @@ TcgAmyScript:
 	card_club_master TcgAmy, TCG_GO_GO_RAIN_DANCE_DECK, TCG_WATERFRONT_POKEMON_DECK, TCG_LONELY_FRIENDS_DECK, TCG_SOUND_OF_THE_WAVES_DECK
 
 TcgSaraAskText:
-	text "It feels so good"
-	line "to swim in the"
-	cont "pool! Do you want"
-	cont "to take a swim? Or"
-	cont "would you rather"
-	cont "duel?"
+	text "Fifty laps done!"
+	line "My fingers are too"
+	cont "wrinkly to"
+	cont "shuffle."
 
-	para "Would you like to"
-	line "duel Sara?"
+	para "Duel me anyway?"
 	done
 
 TcgSaraNoText:
-	text "No? Then maybe"
-	line "I'll go for a dip."
+	text "Then it's fifty"
+	line "more laps!"
 	done
 
 TcgSaraYesText:
-	text "There will be 2"
-	line "Prizes. The duel"
-	cont "will be 1 match."
-
-	para "OK, let's start!"
+	text "4 Prizes! On your"
+	line "marks!"
 	done
 
 TcgSaraWonText:
-	text "Uh-oh! I guess I"
-	line "lost… Maybe I"
-	cont "shouldn't have"
-	cont "been swimming so"
-	cont "much."
+	text "Glub…"
 	done
 
 TcgSaraAfterText:
-	text "I guess I have to"
-	line "practice more to"
-	cont "improve my #MON"
-	cont "card game."
+	text "You swim rings"
+	line "around me!"
 	done
 
 TcgSaraLostText:
-	text "It might look like"
-	line "all I can do is"
-	cont "swim, but I play a"
-	cont "pretty mean game"
-	cont "of #MON Trading"
-	cont "Cards! Do you want"
-	cont "to join the Water"
-	cont "Club?"
+	text "First to the wall!"
+	line "I win!"
 	done
 
 TcgSaraAgainText:
-	text "It feels so good"
-	line "to swim in the"
-	cont "pool! Do you want"
-	cont "to take a swim? Or"
-	cont "would you rather"
-	cont "duel?"
+	text "I've dried off this"
+	line "time."
 
-	para "Would you like to"
-	line "duel Sara?"
+	para "Duel me?"
 	done
 
 TcgAmandaAskText:
-	text "Doesn't it feel"
-	line "good to relax by"
-	cont "the pool? Isn't it"
-	cont "wonderful to duel"
-	cont "in a place like"
-	cont "this?"
+	text "Warm pool, comfy"
+	line "chair, and a deck"
+	cont "full of friends."
 
-	para "Would you like to"
-	line "duel Amanda?"
+	para "Care for a slow"
+	line "duel?"
 	done
 
 TcgAmandaNoText:
-	text "Why… How boring!"
+	text "Mind the towel on"
+	line "your way."
 	done
 
 TcgAmandaYesText:
-	text "OK, we'll play"
-	line "with 3 Prizes."
-
-	para "It'll be a 1-match"
-	line "duel!"
+	text "4 Prizes. No"
+	line "splashing!"
 	done
 
 TcgAmandaWonText:
-	text "Oops, I lost! Now"
-	line "I'm in trouble!"
+	text "And just like"
+	line "that, clouds."
 	done
 
 TcgAmandaAfterText:
-	text "Losing kind of"
-	line "destroys the"
-	cont "atmosphere of the"
-	cont "place."
+	text "Still a lovely"
+	line "day, isn't it?"
 	done
 
 TcgAmandaLostText:
-	text "Winning in such"
-	line "nice surroundings"
-	cont "makes it all the"
-	cont "more pleasurable!"
+	text "That calls for a"
+	line "cold drink."
 	done
 
 TcgAmandaAgainText:
-	text "Doesn't it feel"
-	line "good to relax by"
-	cont "the pool? Isn't it"
-	cont "wonderful to duel"
-	cont "in a place like"
-	cont "this?"
+	text "I saved you the"
+	line "chair with the"
+	cont "good view."
 
-	para "Would you like to"
-	line "duel Amanda?"
+	para "Duel me?"
 	done
 
 TcgJoshuaAskText:
-	text "You wish to duel"
-	line "against me?"
+	text "I'm the second best"
+	line "here! Nobody else"
+	cont "keeps a list, but"
+	cont "I do."
 
-	para "Would you like to"
-	line "duel Joshua?"
+	para "Duel me?"
 	done
 
 TcgJoshuaNoText:
-	text "You don't want to"
-	line "duel? Are you"
-	cont "afraid you won't"
-	cont "be able to defeat"
-	cont "me? That's"
-	cont "understandable"
-	cont "since I'm very"
-	cont "good!"
+	text "Noted. Under"
+	line "“scared”."
 	done
 
 TcgJoshuaYesText:
-	text "OK, this will be a"
-	line "1-match duel with"
-	cont "4 Prizes!"
+	text "4 Prizes! This"
+	line "goes on the list!"
 	done
 
 TcgJoshuaWonText:
-	text "What!?! How could"
-	line "I lose?"
+	text "Third best…?"
 	done
 
 TcgJoshuaAfterText:
-	text "How could this be?"
-	line "It must be luck!"
-
-	para "Yeah, that's what"
-	line "it was!"
+	text "I'm using a pencil"
+	line "from now on."
 	done
 
 TcgJoshuaLostText:
-	text "How's that! I win!"
-	line "Too bad for you,"
-	cont "but I'm the second"
-	cont "best player after"
-	cont "Amy!"
+	text "Still second! Ask"
+	line "anybody! Ask me!"
 	done
 
 TcgJoshuaAgainText:
-	text "You wish to duel"
-	line "against me?"
+	text "I've redone the"
+	line "list. Let's check"
+	cont "it."
 
-	para "Would you like to"
-	line "duel Joshua?"
+	para "Duel me?"
 	done
 
 TcgAmyAskText:
-	text "Aren't you"
-	line "<PLAYER>? So you"
-	cont "decided you want"
-	cont "to duel me?"
+	text "Mmh… I'm Amy. I"
+	line "just dreamed about"
+	cont "you."
 
-	para "Would you like to"
-	line "duel Amy?"
+	para "You lost. Shall we"
+	line "see?"
 	done
 
 TcgAmyNoText:
-	text "No? How boring! I"
-	line "was looking"
-	cont "forward to a game"
-	cont "of #MON Trading"
-	cont "Cards. Well, come"
-	cont "see me again!"
+	text "Good. Ten more"
+	line "minutes…"
 	done
 
 TcgAmyYesText:
-	text "OK! A 1-Match duel"
-	line "with 6 Prizes!"
-
-	para "Let's do it!"
+	text "6 Prizes. I'm awake"
+	line "now, so be"
+	cont "careful!"
 	done
 
 TcgAmyWonText:
-	text "Oh, no! I lost!?!"
+	text "I should've stayed"
+	line "asleep!"
+
+	para "Here's the WATER"
+	line "MEDAL. It floats."
+	cont "I checked."
 	done
 
 TcgAmyAfterText:
-	text "Come see me again!"
-	line "I'd like to duel"
-	cont "you again"
-	cont "sometime!"
+	text "Wake me for a"
+	line "rematch. Gently."
 	done
 
 TcgAmyLostText:
-	text "Hah! I'm the best!"
-	line "Come see me again"
-	cont "sometime! I'd like"
-	cont "another duel!"
+	text "Just like the"
+	line "dream! Good night!"
 	done
 
 TcgAmyAgainText:
-	text "Hi, <PLAYER>. Nice"
-	line "to see you"
-	cont "again!!! Did you"
-	cont "come to play the"
-	cont "#MON Trading"
-	cont "Card Game?"
+	text "Yaaawn… Oh, it's"
+	line "you."
 
-	para "Would you like to"
-	line "duel Amy?"
+	para "Duel me?"
 	done
 
 TcgAmyLockedText:
-	text "Zzz… Beat"
-	line "everybody by the"
-	cont "pool, then wake me"
-	cont "up…"
+	text "Zzz… Any two of"
+	line "them… then me…"
+	cont "zzz…"
 	done
 
 TcgAmyMedalText:

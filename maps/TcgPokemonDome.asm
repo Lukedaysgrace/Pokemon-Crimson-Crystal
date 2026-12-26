@@ -55,44 +55,36 @@ TcgRodScript:
 	jumptextfaceplayer TcgRodChampionText
 
 TcgGrandMasterText:
-	text "We are the 4 Grand"
-	line "Masters. Take your"
-	cont "place at the table"
-	cont "if you want to"
-	cont "challenge us."
+	text "Take your seat at"
+	line "the table when"
+	cont "you're ready to"
+	cont "face us."
 	done
 
 TcgCourtneyChampionText:
-	text "You're very good,"
-	line "<PLAYER>. Please"
-	cont "take care of my"
-	cont "card."
+	text "COURTNEY: Look"
+	line "after MOLTRES. It"
+	cont "hates being kept"
+	cont "in a box."
 	done
 
 TcgSteveChampionText:
-	text "Congratulations!"
-	line "You're the Champ!"
-
-	para "Please treasure my"
-	line "Zapdos card!"
+	text "STEVE: ZAPDOS"
+	line "picked you! I'm not"
+	cont "jealous! Much!"
 	done
 
 TcgJackChampionText:
-	text "You've really"
-	line "improved your"
-	cont "game, <PLAYER>. Use"
-	cont "my card to make it"
-	cont "better!"
+	text "JACK: ARTICUNO"
+	line "always did have"
+	cont "fine taste."
 	done
 
 TcgRodChampionText:
-	text "You played a"
-	line "wonderful match!"
-
-	para "The Legendary"
-	line "Cards seem pleased"
-	cont "to be passed on to"
-	cont "you."
+	text "ROD: I guarded"
+	line "DRAGONITE for"
+	cont "years. It never"
+	cont "looked this happy."
 	done
 
 
@@ -144,28 +136,23 @@ TcgDomeAsk:
 	end
 
 TcgDomeAskText:
-	text "Possessor of all 8"
-	line "Master Medals…"
+	text "Once the duels"
+	line "begin, there's no"
+	cont "turning back."
 
-	para "Enter the dueling"
-	line "Stage… However,"
-	cont "you will be unable"
-	cont "to turn back."
-
-	para "Enter the dueling"
-	line "Stage?"
+	para "Step onto the"
+	line "stage?"
 	done
 
 TcgDomeEnterText:
-	text "In that case…"
-	line "Enter the dueling"
-	cont "Stage."
+	text "The crowd goes"
+	line "quiet…"
 	done
 
 TcgDomeNoDeckText:
-	text "But you have not"
-	line "chosen a deck of"
-	cont "60 cards! Look in"
+	text "You haven't chosen"
+	line "a deck of 60"
+	cont "cards! Look in"
 	cont "your DUEL CASE."
 	done
 
@@ -432,337 +419,254 @@ TcgDomePrepareText:
 
 TcgDomeWelcomeText:
 	text "ROD: Welcome to"
-	line "the #MON DOME!"
+	line "the #MON DOME,"
+	cont "<PLAYER>!"
 
-	para "I am Rod, Leader"
-	line "of the Grand"
-	cont "Masters."
+	para "COURTNEY brings"
+	line "fire. STEVE brings"
+	cont "thunder."
 
-	para "This is Courtney,"
-	line "the Fire Queen."
+	para "JACK brings ice,"
+	line "and I bring"
+	cont "dragons."
 
-	para "Grand Master of"
-	line "Lightning, Thunder"
-	cont "Steve! And the"
-	cont "Grand Master of"
-	cont "Ice, Gentlemanly"
-	cont "Jack."
-
-	para "We are the 4 Grand"
-	line "Masters who guard"
-	cont "the Legendary"
-	cont "#MON Cards. If"
-	cont "you can defeat all"
-	cont "of us, then you"
-	cont "will have earned"
-	cont "the right to"
-	cont "inherit the"
-	cont "Legendary #MON"
-	cont "Cards!"
+	para "Beat all four of"
+	line "us, and the"
+	cont "Legendary Cards"
+	cont "are yours!"
 	done
 
 TcgDomeWelcomeBackText:
-	text "ROD: Welcome back,"
-	line "brave challenger!"
-
-	para "We will accept"
-	line "your challenge as"
-	cont "many times as you"
-	cont "wish!"
+	text "ROD: Back again!"
+	line "Good. It was too"
+	cont "quiet in here."
 	done
 
 TcgRodCourtneyText:
-	text "ROD: Your first"
-	line "opponent shall be"
-	cont "Courtney!"
+	text "ROD: First,"
+	line "COURTNEY!"
 	done
 
 TcgCourtneyYesText:
-	text "Hm-hmmm… I,"
-	line "Courtney, the Fire"
-	cont "Queen, shall be"
-	cont "your first"
-	cont "opponent! We shall"
-	cont "see if you can"
-	cont "take the heat. A"
-	cont "6-prizes match!"
+	text "COURTNEY: Nine"
+	line "challengers this"
+	cont "week, and nine"
+	cont "piles of ash."
 
-	para "Hm-hmm-hmm… Let's"
-	line "go to it!"
+	para "6 Prizes. Try not"
+	line "to melt!"
 	done
 
 TcgCourtneyWonText:
-	text "Hmm-hmm-hmm… I"
-	line "lose. But that's"
-	cont "no surprise,"
-	cont "seeing as how"
-	cont "you've come this"
-	cont "far. Your next"
-	cont "opponent is"
-	cont "waiting for you!"
+	text "COURTNEY: Burned"
+	line "at my own game! Go"
+	cont "on. It gets louder"
+	cont "from here."
 	done
 
 TcgCourtneyLostText:
-	text "Hm-hmm-hmm… I W I"
-	line "N ! Come back when"
-	cont "you've gotten a"
-	cont "little better. I"
-	cont "can't give a"
-	cont "Legendary #MON"
-	cont "Card to someone"
-	cont "who plays like"
-	cont "that!"
+	text "COURTNEY: That"
+	line "makes ten."
+	cont "Somebody fetch a"
+	cont "broom."
 	done
 
 TcgRodSteveText:
-	text "ROD: Very good,"
-	line "<PLAYER>! Your"
-	cont "second opponent is"
-	cont "Steve!"
+	text "ROD: One down!"
+	line "Next, STEVE!"
 	done
 
 TcgSteveIntroText:
-	text "I, Thunder Steve,"
-	line "am your next"
-	cont "opponent. Hey! Do"
-	cont "you want the"
-	cont "Legendary #MON"
-	cont "Cards!?! Then you"
-	cont "must defeat me"
-	cont "first!"
+	text "STEVE: Don't blink!"
+	line "I win before the"
+	cont "thunder catches"
+	cont "up!"
 	done
 
 TcgSteveYesText:
-	text "6 Prizes! Ready?"
-	line "Set! Go!"
+	text "STEVE: 6 Prizes!"
+	line "Go, go, go!"
 	done
 
 TcgSteveWonText:
-	text "You're the Winner!"
-	line "You're the"
-	cont "Greatest! With"
-	cont "that skill, I feel"
-	cont "we can give you"
-	cont "the Legendary"
-	cont "#MON Cards!"
+	text "STEVE: Whoa! You're"
+	line "faster than"
+	cont "lightning!"
 	done
 
 TcgSteveLostText:
-	text "You lose! You"
-	line "still have a long"
-	cont "way to go, but"
-	cont "don't give up!"
-
-	para "Challenge me"
-	line "again!"
+	text "STEVE: Flash!"
+	line "Boom! Over! Come"
+	cont "back for another!"
 	done
 
 TcgRodJackText:
-	text "ROD: Very good,"
-	line "<PLAYER>. Your next"
-	cont "opponent is Jack!"
+	text "ROD: Two down!"
+	line "Next, JACK!"
 	done
 
 TcgJackIntroText:
-	text "I, Jack, am your"
-	line "third opponent."
-
-	para "You shall not be"
-	line "able to defeat my"
-	cont "splendid deck!"
-
-	para "Come! I shall"
-	line "prove it to you!"
+	text "JACK: Good"
+	line "evening. Do sit."
+	cont "People tend to"
+	cont "freeze up around"
+	cont "me."
 	done
 
 TcgJackYesText:
-	text "Shall we start?"
-	line "There will be 6"
-	cont "Prizes!"
+	text "JACK: 6 Prizes."
+	line "Let's be civil"
+	cont "about it."
 	done
 
 TcgJackWonText:
-	text "I simply can't"
-	line "believe my"
-	cont "splendid deck"
-	cont "could lose… It is"
-	cont "a mortifying"
-	cont "thought, but it"
-	cont "appears you are"
-	cont "better than I."
+	text "JACK: How warm of"
+	line "you. I believe I'm"
+	cont "melting."
 
-	para "Very well! Now on"
-	line "to your final"
-	cont "test…"
+	para "Rod will see you"
+	line "now."
 	done
 
 TcgJackLostText:
-	text "What did I tell"
-	line "you? There was"
-	cont "absolutely no way"
-	cont "you could have"
-	cont "defeated my"
-	cont "splendid deck!"
+	text "JACK: Chilly, I"
+	line "know. Do wear a"
+	cont "coat next time."
 	done
 
 TcgRodIntroText:
-	text "Spectacular"
-	line "dueling! I, Rod,"
-	cont "will be your next"
-	cont "opponent!"
+	text "ROD: Three down."
+	line "That leaves this"
+	cont "old dragon keeper."
 	done
 
 TcgRodYesText:
-	text "This is your final"
-	line "duel! Show me what"
-	cont "you're made of! A"
-	cont "1-match duel for 6"
-	cont "Prizes!!!"
+	text "ROD: 6 Prizes!"
+	line "Come and wake the"
+	cont "dragon!"
 	done
 
 TcgRodWonText:
-	text "Wha-what on earth?"
-	line "Even I, Rod, have"
-	cont "been defeated?!?"
+	text "ROD: Ha ha!"
+	line "Beaten, and I"
+	cont "loved every"
+	cont "minute!"
 
-	para "Wonderful! This is"
-	line "wonderful!!"
+	para "The Legendary"
+	line "Cards are yours,"
+	cont "<PLAYER>! Except…"
 
-	para "Congratulations,"
-	line "<PLAYER>. You have"
-	cont "proven yourself"
-	cont "worthy enough to"
-	cont "inherit the"
-	cont "Legendary #MON"
-	cont "Cards!!! Except…"
-
-	para "We have a problem…"
-	line "There is another"
-	cont "who has defeated"
-	cont "us… You must duel"
-	cont "him…"
+	para "Well. Someone else"
+	line "beat us this"
+	cont "morning."
 	done
 
 TcgRodLostText:
-	text "That was close,"
-	line "but you came up a"
-	cont "little short."
+	text "ROD: So close! The"
+	line "dragon yawns, and"
+	cont "goes back to"
+	cont "sleep."
 	done
 
 TcgRodAgainWonText:
-	text "Congratulations,"
-	line "<PLAYER>! You're a"
-	cont "master duelist!"
+	text "ROD: Beaten again!"
+	line "You make it look"
+	cont "easy."
 	done
 
 TcgRodAgainAfterText:
-	text "Even I, Rod, am no"
-	line "longer any match"
-	cont "for you. Please,"
-	cont "enter the Hall of"
-	cont "Honor!"
+	text "ROD: Same time"
+	line "next week? The"
+	cont "Hall of Honor is"
+	cont "open to you."
 	done
 
 TcgDomeRonaldText:
-	text "Yeah! That's"
-	line "right! It's me!!!"
+	text "RONALD: Surprise!"
+	line "Did you miss me?"
 
-	para "Ronald!!! I have"
-	line "already inherited"
-	cont "the Legendary"
-	cont "#MON Cards!"
+	para "I've got the"
+	line "Legendary Cards"
+	cont "right here. You're"
+	cont "too late, <PLAYER>!"
 	done
 
 TcgRodRulesText:
-	text "ROD: No, Ronald!"
-	line "That cannot be"
-	cont "allowed! <PLAYER>,"
-	cont "too, has earned"
-	cont "the right to"
-	cont "inherit the"
-	cont "Legendary #MON"
-	cont "Cards!"
+	text "ROD: Two winners,"
+	line "but only one set"
+	cont "of cards."
 
-	para "You two must duel"
-	line "to determine who"
-	cont "will inherit them."
-
-	para "So say the Rules!"
+	para "The rules are"
+	line "clear. You two"
+	cont "will duel for"
+	cont "them. Now."
 	done
 
 TcgDomeRonaldYesText:
-	text "I was here first!"
-	line "The Legendary"
-	cont "#MON Cards"
-	cont "belong to me! I'll"
-	cont "make it all too"
-	cont "clear to you,"
-	cont "<PLAYER>!"
+	text "RONALD: Fine by"
+	line "me! I've wanted"
+	cont "this since the day"
+	cont "I saw you with a"
+	cont "deck."
+
+	para "No excuses,"
+	line "<PLAYER>. Let's go!"
 	done
 
 TcgDomeRonaldWonText:
-	text "No!!! How…? How"
-	line "could I lose!?!"
+	text "RONALD: No… I had"
+	line "all four of them."
+	cont "How did you…?"
 	done
 
 TcgRodRonaldText:
-	text "ROD: I'm sorry,"
-	line "but the Legendary"
-	cont "#MON Cards have"
-	cont "chosen <PLAYER>."
+	text "ROD: The cards"
+	line "don't just go to"
+	cont "the strongest,"
+	cont "RONALD. They"
+	cont "choose."
 	done
 
 TcgCardsVanishedText:
 	text "The Legendary"
-	line "#MON Cards"
-	cont "vanished from"
-	cont "Ronald's Deck!"
+	line "Cards slipped out"
+	cont "of RONALD's deck!"
 	done
 
 TcgDomeRonaldAfterText:
-	text "No! My… My"
-	line "Legendary #MON"
-	cont "Cards! No…!"
+	text "RONALD: …Take care"
+	line "of them, <PLAYER>."
 
-	para "Noooooo!!!"
+	para "I'm building a new"
+	line "deck. You'd better"
+	cont "be ready!"
 	done
 
 TcgDomeRonaldLostText:
-	text "Now do you know"
-	line "who the better"
-	cont "player is!?! The"
-	cont "Legendary #MON"
-	cont "Cards belong to"
-	cont "me! If you still"
-	cont "won't give up,"
-	cont "I'll take you on"
-	cont "again… But first,"
-	cont "you'll have to"
-	cont "defeat all 4 of"
-	cont "the Grand Masters"
-	cont "again!"
+	text "RONALD: Ha! Now"
+	line "THAT was"
+	cont "legendary!"
+
+	para "Go beat those four"
+	line "again, if you can."
+	cont "I'll be right here."
 	done
 
 TcgRodCongratulationsText:
 	text "ROD:"
 	line "Congratulations,"
-	cont "<PLAYER>! You are a"
-	cont "Card Master worthy"
-	cont "of inheriting the"
-	cont "Legendary #MON"
-	cont "Cards!"
+	cont "<PLAYER>!"
 
-	para "Now go through to"
-	line "the Hall of Honor"
-	cont "to receive the"
-	cont "Legendary Cards!"
+	para "The Hall of Honor"
+	line "is open. Go and"
+	cont "meet your cards!"
 	done
 
 TcgRodGoodbyeText:
-	text "ROD: I'm sorry,"
-	line "but you have to"
-	cont "leave. Well, take"
-	cont "care…"
+	text "ROD: That's all for"
+	line "today. Rest up,"
+	cont "and come back"
+	cont "swinging!"
 	done
 
 

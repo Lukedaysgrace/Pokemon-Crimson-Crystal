@@ -1,4 +1,4 @@
-; The Fighting Club. Made by tools/tcg/duelists.py from the original game.
+; The Fighting Club.
 
 	object_const_def
 	const TCGFIGHTINGCLUB_CHRIS
@@ -24,249 +24,186 @@ TcgMitchScript:
 	card_club_master TcgMitch, TCG_FIRST_STRIKE_DECK, TCG_MUSCLES_FOR_BRAINS_DECK, TCG_HEATED_BATTLE_DECK, TCG_LOVE_TO_BATTLE_DECK
 
 TcgChrisAskText:
-	text "Would you like to"
-	line "duel Chris?"
+	text "98… 99… Hey! You"
+	line "made me lose"
+	cont "count!"
+
+	para "Make up for it."
+	line "Duel me?"
 	done
 
 TcgChrisNoText:
-	text "Are you going to"
-	line "run!?! C'mon!"
-
-	para "Fight me!"
+	text "Then I start again"
+	line "from one!"
 	done
 
 TcgChrisYesText:
-	text "OK! A single Match"
-	line "with 4 Prizes! I'm"
-	cont "going to defeat"
-	cont "you!"
+	text "4 Prizes! I don't"
+	line "skip reps, and I"
+	cont "don't skip turns!"
 	done
 
 TcgChrisWonText:
-	text "No! I lost again!"
-	line "I can't start"
-	cont "training, yet!"
+	text "Flat on my back…"
 	done
 
 TcgChrisAfterText:
-	text "Shoot! I'm going"
-	line "to become a better"
-	cont "player!"
+	text "100 push-ups, then"
+	line "a rematch!"
 	done
 
 TcgChrisLostText:
-	text "Yeah! I won! I've"
-	line "gotten pretty"
-	cont "good, haven't I? I"
-	cont "think I'll start"
-	cont "training again."
+	text "Ha! That's what"
+	line "training does!"
 	done
 
 TcgChrisAgainText:
-	text "Would you like to"
-	line "duel Chris?"
+	text "You again? I've"
+	line "added 50 reps"
+	cont "since then!"
+
+	para "Duel me?"
 	done
 
 TcgMichaelAskText:
-	text "Hi, <PLAYER>. Would"
-	line "you duel me?"
+	text "Oh, hello. I lift"
+	line "boulders all day."
+	cont "Cards are a nice"
+	cont "rest."
 
-	para "Would you like to"
-	line "duel Michael?"
+	para "Would you duel me?"
 	done
 
 TcgMichaelNoText:
-	text "OK. But do duel me"
-	line "again sometime."
+	text "That's all right."
+	line "I'll go put the"
+	cont "boulder back."
 	done
 
 TcgMichaelYesText:
-	text "OK, a 1-match duel"
-	line "with 4 prizes!"
-
-	para "Let's do it!"
+	text "4 Prizes. I'll try"
+	line "not to bend the"
+	cont "cards."
 	done
 
 TcgMichaelWonText:
-	text "I guess I need to"
-	line "train more…"
+	text "You're stronger"
+	line "than you look!"
 	done
 
 TcgMichaelAfterText:
-	text "duel me again"
-	line "another time. See"
-	cont "ya!"
+	text "Drink some water,"
+	line "OK?"
 	done
 
 TcgMichaelLostText:
-	text "I guess my"
-	line "training has paid"
-	cont "off! duel me again"
-	cont "sometime. See ya!"
+	text "Are you hurt? No?"
+	line "Good duel, then."
 	done
 
 TcgMichaelAgainText:
-	text "I've been training"
-	line "since I lost to"
-	cont "you at the Grass"
-	cont "Club. How about a"
-	cont "rematch?"
+	text "I hoped you'd come"
+	line "by."
 
-	para "Would you like to"
-	line "duel Michael?"
+	para "Duel me again?"
 	done
 
 TcgJessicaAskText:
-	text "Training's so"
-	line "boring and out of"
-	cont "date. Why do I"
-	cont "have to do it? Why"
-	cont "me? I'm Jessica of"
-	cont "the Fighting Club."
+	text "I skip practice,"
+	line "and I still beat"
+	cont "everyone here."
 
-	para "Oh! You must be"
-	line "<PLAYER>. I heard"
-	cont "about you from"
-	cont "Mitch. Defeating"
-	cont "you should be more"
-	cont "fun than training!"
-
-	para "Would you like to"
-	line "duel Jessica?"
+	para "Want to be next?"
 	done
 
 TcgJessicaNoText:
-	text "Oh, OK. Well, I'm"
-	line "busy anyway. Bye!"
-
-	para "Training's so"
-	line "boring…"
+	text "Smart. Boring, but"
+	line "smart."
 	done
 
 TcgJessicaYesText:
-	text "OK! A single Match"
-	line "with 4 Prizes."
-
-	para "Let's go to it!"
+	text "4 Prizes. Try to"
+	line "keep me awake."
 	done
 
 TcgJessicaWonText:
-	text "Oops! I lost…"
-	line "Here! You can have"
-	cont "this!"
+	text "I lost? Do I have"
+	line "to train now?"
 	done
 
 TcgJessicaAfterText:
-	text "Don't talk to me,"
-	line "I'm busy!"
+	text "Don't tell Mitch"
+	line "about this."
 	done
 
 TcgJessicaLostText:
-	text "Hey, I won! Could"
-	line "this also be due"
-	cont "to my natural"
-	cont "ability? Well, I"
-	cont "hope I see you"
-	cont "around!"
+	text "And that's without"
+	line "trying!"
 	done
 
 TcgJessicaAgainText:
-	text "Training's so"
-	line "boring and out of"
-	cont "date. Why do I"
-	cont "have to do it? Why"
-	cont "me? I'm Jessica of"
-	cont "the Fighting Club."
+	text "Fine, I practiced."
+	line "Once."
 
-	para "Oh! You must be"
-	line "<PLAYER>. I heard"
-	cont "about you from"
-	cont "Mitch. Defeating"
-	cont "you should be more"
-	cont "fun than training!"
-
-	para "Would you like to"
-	line "duel Jessica?"
+	para "Duel me?"
 	done
 
 TcgMitchAskText:
-	text "So, you have"
-	line "defeated all of my"
-	cont "pupils! Let's see"
-	cont "if you have what"
-	cont "it takes to"
-	cont "inherit the"
-	cont "Legendary #MON"
-	cont "Cards! OK! Are you"
-	cont "ready?"
+	text "I'm Mitch! I get up"
+	line "at dawn to punch"
+	cont "the surf."
 
-	para "Would you like to"
-	line "duel Mitch?"
+	para "My pupils say you"
+	line "hit harder. Ready"
+	cont "to duel?"
 	done
 
 TcgMitchNoText:
-	text "What? Are you"
-	line "getting cold feet?"
-
-	para "Come see me again"
-	line "when you finally"
-	cont "work up enough"
-	cont "nerves!"
+	text "Catch your breath."
+	line "I'll hold this"
+	cont "stance."
 	done
 
 TcgMitchYesText:
-	text "Come on! Show me"
-	line "what you've got!"
-
-	para "We'll play with 6"
-	line "Prizes!"
+	text "6 Prizes! No"
+	line "holding back!"
 	done
 
 TcgMitchWonText:
-	text "Wonderful! Great"
-	line "Match! You're very"
-	cont "good. Here, take"
-	cont "this. It's the"
-	cont "Fighting Medal!"
+	text "Hah! Knocked me"
+	line "off my feet!"
 
-	para "You'll find the"
-	line "secret to the"
-	cont "Decks of this Club"
-	cont "encrypted in it."
+	para "Wear the FIGHTING"
+	line "MEDAL with pride!"
 	done
 
 TcgMitchAfterText:
-	text "I hope to duel"
-	line "someone like you"
-	cont "again someday!"
+	text "The surf hits"
+	line "softer than you"
+	cont "do!"
 	done
 
 TcgMitchLostText:
-	text "You must train"
-	line "harder! I'll be"
-	cont "waiting!"
+	text "Chin up! Back"
+	line "straight! And"
+	cont "again, when you're"
+	cont "ready!"
 	done
 
 TcgMitchAgainText:
-	text "You wish to duel"
-	line "the Fighting Club"
-	cont "Master again?"
+	text "My fists are"
+	line "itching for a"
+	cont "rematch!"
 
-	para "Would you like to"
-	line "duel Mitch?"
+	para "Duel me?"
 	done
 
 TcgMitchLockedText:
-	text "If you wish to"
-	line "duel me, you must"
-	cont "defeat my pupils"
-	cont "first! My pupils"
-	cont "are training at"
-	cont "the other Clubs!"
+	text "Warm up first!"
 
-	para "Go and see if you"
-	line "can defeat all 3"
-	cont "of my pupils!"
+	para "Beat any two of my"
+	line "pupils, then face"
+	cont "me."
 	done
 
 TcgMitchMedalText:

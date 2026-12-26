@@ -274,6 +274,8 @@ PortraitTexts:
 	db 0
 	dba GotMapCardText
 	db 0
+	dba GuideGentCardLabText
+	db 0
 	dba GuideGentGiftText
 	db 0
 	dba GuideGentInsistText

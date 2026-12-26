@@ -1,4 +1,4 @@
-; The Psychic Club. Made by tools/tcg/duelists.py from the original game.
+; The Psychic Club.
 
 	object_const_def
 	const TCGPSYCHICCLUB_ROBERT
@@ -24,280 +24,181 @@ TcgMurrayScript:
 	card_club_master TcgMurray, TCG_STRANGE_PSYSHOCK_DECK, TCG_GHOST_DECK, TCG_NAP_TIME_DECK, TCG_STRANGE_POWER_DECK
 
 TcgRobertAskText:
-	text "Hi, I'm Robert!"
-	line "I'm a member of"
-	cont "the Psychic Club."
+	text "BOO! …Nothing? Not"
+	line "even a flinch?"
 
-	para "My Ghost Deck is"
-	line "really strong! It"
-	cont "doesn't have any"
-	cont "weaknesses, and"
-	cont "it's difficult for"
-	cont "opponents' attacks"
-	cont "to cause damage!"
-
-	para "Would you like to"
-	line "duel me?"
-
-	para "Would you like to"
-	line "duel Robert?"
+	para "My ghosts will do"
+	line "better. Duel me?"
 	done
 
 TcgRobertNoText:
-	text "Oh, man! You're"
-	line "boring! Won't"
-	cont "anyone duel me?"
+	text "Now who's scared?"
 	done
 
 TcgRobertYesText:
-	text "A single match"
-	line "with 4 prizes!"
-
-	para "Come on, my"
-	line "precious ghosts!"
-
-	para "Let's make his"
-	line "#MON disappear!"
+	text "4 Prizes! Lights"
+	line "off!"
 	done
 
 TcgRobertWonText:
-	text "How could my Ghost"
-	line "Deck lose!?!"
+	text "You saw right"
+	line "through us!"
 	done
 
 TcgRobertAfterText:
-	text "I won't lose next"
-	line "time! Let's duel"
-	cont "again!"
+	text "I'll get you next"
+	line "time. From behind."
 	done
 
 TcgRobertLostText:
-	text "I told you my"
-	line "Ghost Deck was"
-	cont "strong! Please"
-	cont "duel me again"
-	cont "sometime, OK? Bye!"
+	text "BOO! Told you!"
 	done
 
 TcgRobertAgainText:
-	text "Hi, I'm Robert!"
-	line "I'm a member of"
-	cont "the Psychic Club."
+	text "B… You saw me"
+	line "coming, didn't you?"
 
-	para "My Ghost Deck is"
-	line "really strong! It"
-	cont "doesn't have any"
-	cont "weaknesses, and"
-	cont "it's difficult for"
-	cont "opponents' attacks"
-	cont "to cause damage!"
-
-	para "Would you like to"
-	line "duel me?"
-
-	para "Would you like to"
-	line "duel Robert?"
+	para "Duel me?"
 	done
 
 TcgDanielAskText:
-	text "Murray finally"
-	line "came up with a new"
-	cont "strategy. He's in"
-	cont "a very good mood,"
-	cont "so he'll probably"
-	cont "duel you now. By"
-	cont "the way, Would you"
-	cont "duel me?"
+	text "Zz… Oh. A visitor."
+	line "My deck puts"
+	cont "everyone to sleep."
+	cont "Even me."
 
-	para "Would you like to"
-	line "duel Daniel?"
+	para "Duel?"
 	done
 
 TcgDanielNoText:
-	text "Are you afraid to"
-	line "duel? Well, not"
-	cont "that I care!"
+	text "Fine by me… zz…"
 	done
 
 TcgDanielYesText:
-	text "Let's play with 4"
-	line "Prizes. OK, here"
-	cont "we go!"
+	text "4 Prizes… Wake me"
+	line "if I win."
 	done
 
 TcgDanielWonText:
-	text "You're no ordinary"
-	line "player if you can"
-	cont "defeat me!"
+	text "Nnh? Is it over?"
 	done
 
 TcgDanielAfterText:
-	text "Next time we play,"
-	line "I'm going to win!"
+	text "I'll sleep on it."
 	done
 
 TcgDanielLostText:
-	text "You're still not"
-	line "good enough to"
-	cont "defeat me! I'll"
-	cont "duel you any time"
-	cont "you want."
+	text "I won? In my"
+	line "sleep?"
 	done
 
 TcgDanielAgainText:
-	text "Murray finally"
-	line "came up with a new"
-	cont "strategy. He's in"
-	cont "a very good mood,"
-	cont "so he'll probably"
-	cont "duel you now. By"
-	cont "the way, Would you"
-	cont "duel me?"
+	text "Five more min… Oh."
+	line "It's you."
 
-	para "Would you like to"
-	line "duel Daniel?"
+	para "Duel?"
 	done
 
 TcgStephanieAskText:
-	text "I can see the"
-	line "future… You cannot"
-	cont "defeat me. But if"
-	cont "you win 2 Medals,"
-	cont "maybe… Then… I"
-	cont "would duel you…"
+	text "You'll say yes. I"
+	line "saw it in my tea"
+	cont "this morning."
 
-	para "Would you like to"
-	line "duel Stephanie?"
+	para "Duel me?"
 	done
 
 TcgStephanieNoText:
-	text "Yes, I understand."
-	line "Losing is scary,"
-	cont "isn't it?"
+	text "Hm. I must have"
+	line "used the wrong"
+	cont "cup."
 	done
 
 TcgStephanieYesText:
-	text "OK, a single Match"
-	line "with 4 Prizes!"
-
-	para "Here we go!"
+	text "As foretold. 4"
+	line "Prizes."
 	done
 
 TcgStephanieWonText:
-	text "I can't believe my"
-	line "prediction was"
-	cont "wrong…"
+	text "The tea said"
+	line "nothing about"
+	cont "this!"
 	done
 
 TcgStephanieAfterText:
-	text "I see a vision…"
-	line "You're dueling me"
-	cont "again."
+	text "You'll be back."
+	line "That part is never"
+	cont "wrong."
 	done
 
 TcgStephanieLostText:
-	text "I told you that"
-	line "you would lose… I"
-	cont "have the ability"
-	cont "to foretell the"
-	cont "future! I see a"
-	cont "vision… You're"
-	cont "dueling me again!"
+	text "As foretold!"
 	done
 
 TcgStephanieAgainText:
-	text "I can see the"
-	line "future… You cannot"
-	cont "defeat me. But if"
-	cont "you win 2 Medals,"
-	cont "maybe… Then… I"
-	cont "would duel you…"
+	text "You're three"
+	line "minutes late."
 
-	para "Would you like to"
-	line "duel Stephanie?"
+	para "Duel me?"
 	done
 
 TcgMurrayAskText:
-	text "Hi, I'm Murray,"
-	line "Master of the"
-	cont "Psychic Club."
+	text "If you play that,"
+	line "I do this, and…"
+	cont "Oh! You're here"
+	cont "already."
 
-	para "You're the one"
-	line "who's visiting the"
-	cont "Clubs to win the"
-	cont "Medals. How do I"
-	cont "know this? Because"
-	cont "I'm Psychic! OK,"
-	cont "let me test my new"
-	cont "card strategy…"
+	para "I'm Murray. I've"
+	line "planned 14 ways"
+	cont "this ends."
 
-	para "against your deck!"
-	line "Are you ready?"
-
-	para "Would you like to"
-	line "duel Murray?"
+	para "Duel me?"
 	done
 
 TcgMurrayNoText:
-	text "OK. Come back when"
-	line "you're ready."
+	text "That was number"
+	line "nine."
 	done
 
 TcgMurrayYesText:
-	text "When you duel me,"
-	line "it's for 6 Prizes."
-
-	para "Shall we start"
-	line "then!?!"
+	text "6 Prizes. Don't"
+	line "tell me your move."
+	cont "I know it."
 	done
 
 TcgMurrayWonText:
-	text "Huh!?! I lost!"
-	line "Hmmmm… Well, you"
-	cont "must be pretty"
-	cont "good if you're"
-	cont "trying to inherit"
-	cont "the Legendary"
-	cont "#MON Cards."
+	text "Number 15! There"
+	line "was a number 15!"
 
-	para "Here, take this"
-	line "Psychic Medal."
+	para "Take the PSYCHIC"
+	line "MEDAL, before I"
+	cont "plan for that,"
+	cont "too."
 	done
 
 TcgMurrayAfterText:
-	text "I'll think of a"
-	line "new strategy, so"
-	cont "come see me again!"
-
-	para "I'll be waiting!"
-	line "Ha ha ha ha ha…"
+	text "Now, if I'd played"
+	line "it the other way…"
 	done
 
 TcgMurrayLostText:
-	text "It seems you"
-	line "weren't really"
-	cont "ready. If you keep"
-	cont "playing like that,"
-	cont "You'll only"
-	cont "inherit the"
-	cont "Legendary #MON"
-	cont "Cards in your"
-	cont "dreams!"
+	text "Number three. A"
+	line "classic."
 	done
 
 TcgMurrayAgainText:
-	text "Hi! It's you"
-	line "again. Are you"
-	cont "ready for a duel?"
+	text "I'm up to 30"
+	line "endings now."
 
-	para "Would you like to"
-	line "duel Murray?"
+	para "Duel me?"
 	done
 
 TcgMurrayLockedText:
-	text "Let me see… if"
-	line "this happens… then"
-	cont "that… so… ummm…"
+	text "…then this, so"
+	line "that…"
+
+	para "Beat any two of my"
+	line "members. I need"
+	cont "time to plan."
 	done
 
 TcgMurrayMedalText:

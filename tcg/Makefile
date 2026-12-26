@@ -41,7 +41,7 @@ sources := $(shell find src -name '*.asm' -o -name '*.inc')
 
 # graphics named by INCBIN, less what is included as it is in the sources
 incbins := $(shell sed -n 's/^[[:space:]]*INCBIN "\([^"]*\)".*/\1/p' $(sources) | sort -u)
-graphics := $(filter %.2bpp %.1bpp %.lz %.bgmap %.card,$(incbins))
+graphics := $(filter %.2bpp %.1bpp %.lz %.bgmap %.card %.tilemap %.attrmap,$(incbins))
 
 tools/bgmap tools/compressor: tools/bgmap.c tools/compressor.c
 	$(MAKE) -C tools bgmap compressor
@@ -81,6 +81,14 @@ $B/src/%.2bpp: src/%.png | check-rgbds
 $B/src/%.1bpp: src/%.png | check-rgbds
 	@mkdir -p $(@D)
 	$(RGBGFX) --colors dmg $(GFXFLAGS) --depth 1 -o $@ $<
+
+# the duelists' portraits are in color: each 8x8 block uses one of the three palettes
+# in the .gbcpal, and blocks that are the same are only stored once
+portraits := $B/src/gfx/duelists
+$(portraits)/%.2bpp $(portraits)/%.tilemap $(portraits)/%.attrmap: src/gfx/duelists/%.png src/gfx/duelists/%.gbcpal | check-rgbds
+	@mkdir -p $(@D)
+	$(RGBGFX) --colors gbc:$(word 2,$^) --unique-tiles -o $(portraits)/$*.2bpp \
+	  -t $(portraits)/$*.tilemap -a $(portraits)/$*.attrmap $<
 
 # the cards' pictures. the second game's have their palettes in a .cardpal, and the
 # first's are made from the .png together with the picture

@@ -1,4 +1,4 @@
-; The Grass Club. Made by tools/tcg/duelists.py from the original game.
+; The Grass Club.
 
 	object_const_def
 	const TCGGRASSCLUB_BRITTANY
@@ -24,252 +24,183 @@ TcgNikkiScript:
 	card_club_master TcgNikki, TCG_FLOWER_POWER_DECK, TCG_ETCETERA_DECK, TCG_FLOWER_GARDEN_DECK, TCG_KALEIDOSCOPE_DECK
 
 TcgBrittanyAskText:
-	text "Taking care of"
-	line "plants is hard"
-	cont "work. Let me rest"
-	cont "for a while… Who?"
+	text "I'm on my break. It"
+	line "started this"
+	cont "morning."
 
-	para "The Master of the"
-	line "Grass Club? Do you"
-	cont "mean Nikki?"
-
-	para "Nikki's out. I"
-	line "need a break. Do"
-	cont "you want to play"
-	cont "the #MON"
-	cont "Trading Card Game"
-	cont "with me?"
-
-	para "Would you like to"
-	line "duel Brittany?"
+	para "A duel isn't work,"
+	line "is it?"
 	done
 
 TcgBrittanyNoText:
-	text "How boring…"
+	text "Good. More break"
+	line "for me."
 	done
 
 TcgBrittanyYesText:
-	text "OK! A single Match"
-	line "with 4 Prizes."
-
-	para "Let's start!"
+	text "3 Prizes. Don't"
+	line "make me stand up."
 	done
 
 TcgBrittanyWonText:
-	text "How could I lose?"
-	line "How!?!"
+	text "That was"
+	line "exhausting…"
 	done
 
 TcgBrittanyAfterText:
-	text "Humph! It's not"
-	line "much of a break if"
-	cont "I lose."
+	text "I need a break"
+	line "from my break."
 	done
 
 TcgBrittanyLostText:
-	text "Thanks! That was a"
-	line "nice little break!"
+	text "See? Rest pays"
+	line "off!"
 	done
 
 TcgBrittanyAgainText:
-	text "Caring for plants"
-	line "is hard work. You"
-	cont "think I'm slacking"
-	cont "off? How rude! I'm"
-	cont "only taking a"
-	cont "short break! You"
-	cont "need a gentle"
-	cont "heart to take care"
-	cont "of plants! Say,"
-	cont "would you play the"
-	cont "#MON Trading"
-	cont "Card Game with me?"
+	text "Still on my break."
 
-	para "Would you like to"
-	line "duel Brittany?"
+	para "Duel me?"
 	done
 
 TcgKristinAskText:
-	text "Hi, would you like"
-	line "to take care of"
-	cont "the plants with"
-	cont "me? We could duel"
-	cont "with cards if you"
-	cont "prefer…"
+	text "Careful, that's a"
+	line "seedling! I grew"
+	cont "my deck from seed,"
+	cont "too."
 
-	para "Would you like to"
-	line "duel Kristin?"
+	para "Want to see it"
+	line "bloom?"
 	done
 
 TcgKristinNoText:
-	text "If you'll excuse"
-	line "me, I have plants"
-	cont "to look after!"
+	text "Then hold this"
+	line "watering can."
 	done
 
 TcgKristinYesText:
-	text "We'll play a"
-	line "single Match with"
-	cont "4 Prizes. Don't"
-	cont "take me lightly"
-	cont "just because I'm a"
-	cont "girl!"
+	text "3 Prizes. Let's get"
+	line "our hands dirty."
 	done
 
 TcgKristinWonText:
-	text "Oh! I lost. Well,"
-	line "I guess this is"
-	cont "for you…"
+	text "Pulled up by the"
+	line "roots!"
 	done
 
 TcgKristinAfterText:
-	text "The #MON"
-	line "Trading Card Game"
-	cont "is fun, but so is"
-	cont "taking care of"
-	cont "trees!"
+	text "I'll prune it and"
+	line "try again."
 	done
 
 TcgKristinLostText:
-	text "Oh! I won. I told"
-	line "you not to take me"
-	cont "lightly. Now, if"
-	cont "you'll excuse me,"
-	cont "I have plants to"
-	cont "look after!"
+	text "In full bloom!"
 	done
 
 TcgKristinAgainText:
-	text "Hi, would you like"
-	line "to take care of"
-	cont "the plants with"
-	cont "me? We could duel"
-	cont "with cards if you"
-	cont "prefer…"
+	text "It's grown since"
+	line "you saw it."
 
-	para "Would you like to"
-	line "duel Kristin?"
+	para "Duel me?"
 	done
 
 TcgHeatherAskText:
-	text "Oh! It's you"
-	line "again. If you"
-	cont "don't mind, would"
-	cont "you duel with me?"
+	text "I can never pick"
+	line "one kind of"
+	cont "#MON, so I"
+	cont "picked them all!"
 
-	para "Would you like to"
-	line "duel Heather?"
+	para "Want to see what"
+	line "turns up?"
 	done
 
 TcgHeatherNoText:
-	text "I'll be glad to"
-	line "duel you any time"
-	cont "you like."
+	text "I can't decide,"
+	line "either. Later,"
+	cont "maybe?"
 	done
 
 TcgHeatherYesText:
-	text "Are 4 Prizes OK?"
-	line "Let's begin!"
+	text "3 Prizes! Or… no,"
+	line "3!"
 	done
 
 TcgHeatherWonText:
-	text "I can't believe I"
-	line "could lose…"
+	text "Maybe too many"
+	line "kinds?"
 	done
 
 TcgHeatherAfterText:
-	text "I need to practice"
-	line "more…"
+	text "I'll change one"
+	line "card. Or ten."
 	done
 
 TcgHeatherLostText:
-	text "Well, that wasn't"
-	line "much of a duel!"
-
-	para "I'll be glad to"
-	line "duel you any time"
-	cont "you like."
+	text "Surprised? So am"
+	line "I!"
 	done
 
 TcgHeatherAgainText:
-	text "Oh! It's you"
-	line "again. If you"
-	cont "don't mind, would"
-	cont "you duel with me?"
+	text "I've changed"
+	line "everything again!"
 
-	para "Would you like to"
-	line "duel Heather?"
+	para "Duel me?"
 	done
 
 TcgNikkiAskText:
-	text "I'm Nikki, the"
-	line "Master of the"
-	cont "Grass Club. I'm"
-	cont "sorry I kept you"
-	cont "waiting. Shall we"
-	cont "duel?"
+	text "Welcome. I'm Nikki."
+	line "You were kind to"
+	cont "my flowers, if not"
+	cont "to my members."
 
-	para "Would you like to"
-	line "duel Nikki?"
+	para "Shall we duel?"
 	done
 
 TcgNikkiNoText:
-	text "Oh… You do not"
-	line "wish to duel? I'll"
-	cont "be here at the"
-	cont "Club for a while,"
-	cont "so please come by"
-	cont "any time you like."
+	text "Do stay and enjoy"
+	line "the garden."
 	done
 
 TcgNikkiYesText:
-	text "Shall we play with"
-	line "6 Prizes? Please"
-	cont "go easy on me."
+	text "4 Prizes. Please"
+	line "don't go easy on"
+	cont "me. I won't."
 	done
 
 TcgNikkiWonText:
-	text "Oh, no! I lost!"
-	line "Well, you truly"
-	cont "are skilled. Maybe"
-	cont "one day you will"
-	cont "inherit the"
-	cont "Legendary #MON"
-	cont "Cards. Please"
-	cont "allow me to give"
-	cont "you this Grass"
-	cont "Medal."
+	text "How lovely! I"
+	line "haven't lost that"
+	cont "well in ages."
+
+	para "Please wear the"
+	line "GRASS MEDAL."
 	done
 
 TcgNikkiAfterText:
-	text "Please take this,"
-	line "too."
+	text "The garden is"
+	line "always open to"
+	cont "you."
 	done
 
 TcgNikkiLostText:
-	text "My duel with you"
-	line "was… quite fun!"
-
-	para "Please allow me to"
-	line "duel you again!"
+	text "Forgive me. I grow"
+	line "thorns when I"
+	cont "duel."
 	done
 
 TcgNikkiAgainText:
-	text "Hello, <PLAYER>."
-	line "Did you come for a"
-	cont "duel?"
+	text "The flowers opened"
+	line "when you came in."
 
-	para "Would you like to"
-	line "duel Nikki?"
+	para "Shall we duel?"
 	done
 
 TcgNikkiLockedText:
-	text "Oh, hello! Please"
-	line "duel the members"
-	cont "of my club first."
+	text "Please meet my"
+	line "members first."
 
-	para "I'll be waiting"
-	line "among the flowers."
+	para "Beat any two, and"
+	line "I'll pour the tea."
 	done
 
 TcgNikkiMedalText:

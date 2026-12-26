@@ -83,7 +83,7 @@ DeckIDDuelConfigurations:
 	db ROCK_CRUSHER_DECK_ID ; deck ID
 	db GENE_PIC ; NPC portrait
 	tx GeneNPCName ; name text ID
-	db PRIZES_6 ; number of prize cards
+	db PRIZES_4 ; number of prize cards
 	db MUSIC_DUEL_THEME_2 ; theme
 	tx ClubMasterText ; rank
 	tx ChallengeMachineFightingIconText ; element
@@ -99,7 +99,7 @@ DeckIDDuelConfigurations:
 	db ZAPPING_SELFDESTRUCT_DECK_ID ; deck ID
 	db ISAAC_PIC ; NPC portrait
 	tx IsaacNPCName ; name text ID
-	db PRIZES_6 ; number of prize cards
+	db PRIZES_4 ; number of prize cards
 	db MUSIC_DUEL_THEME_2 ; theme
 	tx ClubMasterText ; rank
 	tx ChallengeMachineLightningIconText ; element
@@ -107,7 +107,7 @@ DeckIDDuelConfigurations:
 	db FLOWER_POWER_DECK_ID ; deck ID
 	db NIKKI_PIC ; NPC portrait
 	tx NikkiNPCName ; name text ID
-	db PRIZES_6 ; number of prize cards
+	db PRIZES_4 ; number of prize cards
 	db MUSIC_DUEL_THEME_2 ; theme
 	tx ClubMasterText ; rank
 	tx ChallengeMachineGrassIconText ; element
@@ -139,7 +139,7 @@ DeckIDDuelConfigurations:
 	db IM_RONALD_DECK_ID ; deck ID
 	db RONALD_PIC ; NPC portrait
 	tx RonaldNPCName ; name text ID
-	db PRIZES_6 ; number of prize cards
+	db PRIZES_4 ; number of prize cards
 	db MUSIC_STOP ; theme
 	dw NULL ; rank
 	dw NULL ; element
@@ -203,7 +203,7 @@ DeckIDDuelConfigurations:
 	db BLISTERING_POKEMON_DECK_ID ; deck ID
 	db ANDREW_PIC ; NPC portrait
 	tx AndrewNPCName ; name text ID
-	db PRIZES_4 ; number of prize cards
+	db PRIZES_3 ; number of prize cards
 	db MUSIC_DUEL_THEME_1 ; theme
 	tx ClubMemberText ; rank
 	tx ChallengeMachineFightingIconText ; element
@@ -211,7 +211,7 @@ DeckIDDuelConfigurations:
 	db HARD_POKEMON_DECK_ID ; deck ID
 	db MATTHEW_PIC ; NPC portrait
 	tx MatthewNPCName ; name text ID
-	db PRIZES_4 ; number of prize cards
+	db PRIZES_3 ; number of prize cards
 	db MUSIC_DUEL_THEME_1 ; theme
 	tx ClubMemberText ; rank
 	tx ChallengeMachineFightingIconText ; element
@@ -219,7 +219,7 @@ DeckIDDuelConfigurations:
 	db WATERFRONT_POKEMON_DECK_ID ; deck ID
 	db SARA_PIC ; NPC portrait
 	tx SaraNPCName ; name text ID
-	db PRIZES_2 ; number of prize cards
+	db PRIZES_4 ; number of prize cards
 	db MUSIC_DUEL_THEME_1 ; theme
 	tx ClubMemberText ; rank
 	tx ChallengeMachineWaterIconText ; element
@@ -227,7 +227,7 @@ DeckIDDuelConfigurations:
 	db LONELY_FRIENDS_DECK_ID ; deck ID
 	db AMANDA_PIC ; NPC portrait
 	tx AmandaNPCName ; name text ID
-	db PRIZES_3 ; number of prize cards
+	db PRIZES_4 ; number of prize cards
 	db MUSIC_DUEL_THEME_1 ; theme
 	tx ClubMemberText ; rank
 	tx ChallengeMachineWaterIconText ; element
@@ -267,7 +267,7 @@ DeckIDDuelConfigurations:
 	db ETCETERA_DECK_ID ; deck ID
 	db BRITTANY_PIC ; NPC portrait
 	tx BrittanyNPCName ; name text ID
-	db PRIZES_4 ; number of prize cards
+	db PRIZES_3 ; number of prize cards
 	db MUSIC_DUEL_THEME_1 ; theme
 	tx ClubMemberText ; rank
 	tx ChallengeMachineGrassIconText ; element
@@ -275,7 +275,7 @@ DeckIDDuelConfigurations:
 	db FLOWER_GARDEN_DECK_ID ; deck ID
 	db KRISTIN_PIC ; NPC portrait
 	tx KristinNPCName ; name text ID
-	db PRIZES_4 ; number of prize cards
+	db PRIZES_3 ; number of prize cards
 	db MUSIC_DUEL_THEME_1 ; theme
 	tx ClubMemberText ; rank
 	tx ChallengeMachineGrassIconText ; element
@@ -283,7 +283,7 @@ DeckIDDuelConfigurations:
 	db KALEIDOSCOPE_DECK_ID ; deck ID
 	db HEATHER_PIC ; NPC portrait
 	tx HeatherNPCName ; name text ID
-	db PRIZES_4 ; number of prize cards
+	db PRIZES_3 ; number of prize cards
 	db MUSIC_DUEL_THEME_1 ; theme
 	tx ClubMemberText ; rank
 	tx ChallengeMachineGrassIconText ; element

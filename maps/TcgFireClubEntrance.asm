@@ -26,8 +26,9 @@ TcgFireClubEntranceImakuniScript:
 
 TcgFireClubEntranceClerkText:
 	text "This is the FIRE"
-	line "CLUB. It gets hot"
-	cont "in there!"
+	line "CLUB. Don't lean on"
+	cont "the walls. They're"
+	cont "hot!"
 	done
 
 TcgEnergyLadScript:
@@ -75,37 +76,29 @@ TcgEnergyLadScript:
 	end
 
 TcgEnergyLadAskText:
-	text "When you build a"
-	line "lot of decks, you"
-	cont "start to run out"
-	cont "of Energy cards."
+	text "I've built 30"
+	line "decks! There's no"
+	cont "Energy left for"
+	cont "number 31."
 
-	para "Please give me"
-	line "your Energy cards!"
-
-	para "Give me all the"
-	line "Energy cards that"
-	cont "aren't in your"
-	cont "Deck!!! Gimme,"
-	cont "Gimme! Gimme all"
-	cont "of 'em!!!"
-
-	para "Give him all the"
-	line "Energy cards that"
+	para "Could I have"
+	line "yours? All that"
 	cont "aren't in a deck?"
+
+	para "Give away ALL your"
+	line "loose Energy"
+	cont "cards?"
 	done
 
 TcgEnergyLadNoText:
-	text "You're so mean!"
-	line "It's OK! I'll wait"
-	cont "here. Meanie!"
+	text "30 decks is"
+	line "plenty, I guess…"
 	done
 
 TcgEnergyLadNoneText:
-	text "All your Energy"
-	line "cards are in your"
-	cont "Deck… Then I can't"
-	cont "ask for them. Bye!"
+	text "You have none"
+	line "loose? You're as"
+	cont "bad as me!"
 	done
 
 TcgEnergyLadGaveText:
@@ -115,28 +108,22 @@ TcgEnergyLadGaveText:
 	done
 
 TcgEnergyLadSlowpokeText:
-	text "Wow! Thanks! Since"
-	line "you were so nice,"
-	cont "you can have this."
-
-	para "I found it behind"
-	line "the bookcase!"
+	text "Number 31 lives!"
+	line "Here, I found this"
+	cont "behind the"
+	cont "bookcase."
 	done
 
 TcgEnergyLadDoneText:
-	text "Energy! Energy! I"
-	line "have so much"
-	cont "Energy now!"
+	text "Now I'm short for"
+	line "number 32…"
 	done
 
 TcgEnergyLadLaterText:
-	text "Energy! Energy!"
-	line "Energy cards are"
-	cont "very important!"
-
-	para "Come back and see"
-	line "me when you've won"
-	cont "3 MEDALS!"
+	text "Energy, Energy…"
+	line "Come back when you"
+	cont "have 3 MEDALS! I'll"
+	cont "need a favor."
 	done
 
 

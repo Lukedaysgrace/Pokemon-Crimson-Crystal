@@ -37,10 +37,6 @@ def cards():
         rarity, group = re.search(r'db (\w+) ; rarity', body), re.search(r'db (.*?) ; sets', body)
         if kind and rarity and group and name and name[1] in numbers:
             out[name[1]] = numbers[name[1]], kind[1], rarity[1], {group[1].split(' | ')[0].strip()}
-    # the second game's packs have cards of the first one too
-    text = read('tcg/src/data/booster_packs.asm')
-    for group, name in re.findall(r'\tdb CARD_SET_(\w+)\s*; (\w+)', text[text.index('SecondGameCardSets'):]):
-        out[name][3].add(group)
     return out
 
 

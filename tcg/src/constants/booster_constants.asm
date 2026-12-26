@@ -13,56 +13,24 @@ DEF NUM_CARDS_IN_BOOSTER EQU 10
 DEF NUM_BOOSTER_CARD_TYPES EQU const_value
 
 	const_def
-	const BOOSTER_COLOSSEUM  ; $00
-	const BOOSTER_EVOLUTION  ; $01
-	const BOOSTER_MYSTERY    ; $02
-	const BOOSTER_LABORATORY ; $03
-	const BOOSTER_PREMIER    ; $04
-	const BOOSTER_LEGENDS    ; $05
-	const BOOSTER_LOST_ISLE  ; $06
-	const BOOSTER_ASSAULT    ; $07
-	const BOOSTER_FLIGHT     ; $08
-	const BOOSTER_ROCKET     ; $09
-	const BOOSTER_AMBITION   ; $0a
+	const BOOSTER_ENERGY    ; $00
+	const BOOSTER_PREMIER   ; $01
+	const BOOSTER_LEGENDS   ; $02
+	const BOOSTER_LOST_ISLE ; $03
+	const BOOSTER_ASSAULT   ; $04
+	const BOOSTER_FLIGHT    ; $05
+	const BOOSTER_ROCKET    ; $06
+	const BOOSTER_AMBITION  ; $07
 
 	const_def
-	const BOOSTER_COLOSSEUM_NEUTRAL           ; $00
-	const BOOSTER_COLOSSEUM_GRASS             ; $01
-	const BOOSTER_COLOSSEUM_FIRE              ; $02
-	const BOOSTER_COLOSSEUM_WATER             ; $03
-	const BOOSTER_COLOSSEUM_LIGHTNING         ; $04
-	const BOOSTER_COLOSSEUM_FIGHTING          ; $05
-	const BOOSTER_COLOSSEUM_TRAINER           ; $06
-	const BOOSTER_EVOLUTION_NEUTRAL           ; $07
-	const BOOSTER_EVOLUTION_GRASS             ; $08
-	const BOOSTER_EVOLUTION_FIRE              ; $09
-	const BOOSTER_EVOLUTION_WATER             ; $0a
-	const BOOSTER_EVOLUTION_FIGHTING          ; $0b
-	const BOOSTER_EVOLUTION_PSYCHIC           ; $0c
-	const BOOSTER_EVOLUTION_TRAINER           ; $0d
-	const BOOSTER_MYSTERY_NEUTRAL             ; $0e
-	const BOOSTER_MYSTERY_GRASS_COLORLESS     ; $0f
-	const BOOSTER_MYSTERY_WATER_COLORLESS     ; $10
-	const BOOSTER_MYSTERY_LIGHTNING_COLORLESS ; $11
-	const BOOSTER_MYSTERY_FIGHTING_COLORLESS  ; $12
-	const BOOSTER_MYSTERY_TRAINER_COLORLESS   ; $13
-	const BOOSTER_LABORATORY_NEUTRAL          ; $14
-	const BOOSTER_LABORATORY_GRASS            ; $15
-	const BOOSTER_LABORATORY_WATER            ; $16
-	const BOOSTER_LABORATORY_PSYCHIC          ; $17
-	const BOOSTER_LABORATORY_TRAINER          ; $18
-	const BOOSTER_ENERGY_LIGHTNING_FIRE       ; $19
-	const BOOSTER_ENERGY_WATER_FIGHTING       ; $1a
-	const BOOSTER_ENERGY_GRASS_PSYCHIC        ; $1b
-	const BOOSTER_ENERGY_RANDOM               ; $1c
-	; the second game's
-	const BOOSTER_PREMIER_PACK                ; $1d
-	const BOOSTER_LEGENDS_PACK                ; $1e
-	const BOOSTER_LOST_ISLE_PACK              ; $1f
-	const BOOSTER_ASSAULT_PACK                ; $20
-	const BOOSTER_FLIGHT_PACK                 ; $21
-	const BOOSTER_ROCKET_PACK                 ; $22
-	const BOOSTER_AMBITION_PACK               ; $23
+	const BOOSTER_ENERGY_RANDOM  ; $00
+	const BOOSTER_PREMIER_PACK   ; $01
+	const BOOSTER_LEGENDS_PACK   ; $02
+	const BOOSTER_LOST_ISLE_PACK ; $03
+	const BOOSTER_ASSAULT_PACK   ; $04
+	const BOOSTER_FLIGHT_PACK    ; $05
+	const BOOSTER_ROCKET_PACK    ; $06
+	const BOOSTER_AMBITION_PACK  ; $07
 
 DEF NUM_BOOSTERS EQU const_value
 DEF NO_BOOSTER EQU $ff

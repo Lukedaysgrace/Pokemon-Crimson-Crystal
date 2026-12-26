@@ -333,8 +333,20 @@ def club(c, name):
     for number, (script, deck) in enumerate(zip(scripts[:3], members)):
         got = c.talk(room, script)
         c.check(won(c, got, deck), f'{name}: beat {script[3:-6]}: {got}')
-        if number < 2:
-            c.check(c.talk(room, scripts[3]) == [], f'{name}: the Master after {number + 1} wins')
+        if number == 0:
+            c.check(c.talk(room, scripts[3]) == [], f'{name}: the Master after 1 win')
+        if number == 1:  # any two members will do
+            c.win = False
+            for pair in ((0, 1), (0, 2), (1, 2)):
+                for k, member in enumerate(members):
+                    c.beaten(member, k in pair)
+                c.check(c.talk(room, scripts[3]) == [master], f'{name}: the Master after beating {pair}')
+            for k, member in enumerate(members):
+                c.beaten(member, k == 2)
+            c.check(c.talk(room, scripts[3]) == [], f'{name}: the Master after only the last member')
+            for k, member in enumerate(members):
+                c.beaten(member, k < 2)
+            c.win = True
     c.win = False
     c.check(c.talk(room, scripts[3]) == [master], f'{name}: lost to the Master')
     c.win = True
@@ -446,10 +458,10 @@ def rest(c, args):
     got = [c.talk(room, 'TcgMasonScript') for _ in range(3)]
     c.check([len(g) for g in got] == [3, 3, 0], f'Dr. Mason: packs for 5 medals {got}')
     got = c.talk(room, 'TcgTech1Script')
-    c.check(got in ([], ['BOOSTERS 28']), f'an assistant with Energy cards {got}')
+    c.check(got in ([], ['BOOSTERS 0']), f'an assistant with Energy cards {got}')
     room = enter(c, 'TCG_DECK_MACHINE_ROOM')
     got = c.talk(room, 'TcgAaronScript')
-    c.check(got == ['LIGHTNING_AND_FIRE', 'BOOSTERS 28'], f'Aaron: {got}')
+    c.check(got == ['LIGHTNING_AND_FIRE', 'BOOSTERS 0'], f'Aaron: {got}')
     works = {}
     for x, y, script in room.signs:
         works.setdefault(script, c.use(room, x, y))
@@ -507,7 +519,7 @@ def rest(c, args):
             wins.append(got)
             if len(wins) == 1:
                 picture('imakuni')
-    c.check([w[-1] for w in wins] == ['+IMAKUNI', '+COMPUTER_ERROR', '+IMAKUNI', 'BOOSTERS 6 13 35', 'BOOSTERS 6 13 35', '+IMAKUNI'],
+    c.check([w[-1] for w in wins] == ['+IMAKUNI', '+COMPUTER_ERROR', '+IMAKUNI', 'BOOSTERS 5 3 7', 'BOOSTERS 5 3 7', '+IMAKUNI'],
             f'Imakuni? in {visits} visits: {wins}')
 
     cups_and_dome(c, args, picture, masters, person, ronald)

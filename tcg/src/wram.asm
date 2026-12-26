@@ -1733,12 +1733,6 @@ wDecimalDigitsSymbols:: ; ceb6
 wCardFilterCounts:: ; cebb
 	ds NUM_FILTERS
 
-; whether a given Card Set is unavailable in the Card Album screen
-; used only for CARD_SET_PROMOTIONAL, in which case
-; if it's unavailable, will print "----------" as the Card Set name
-wUnavailableAlbumCardSets:: ; cec4
-	ds NUM_CARD_SETS
-
 ; number of visible entries
 ; when showing a list of cards
 wNumVisibleCardListEntries:: ; cecb
@@ -2758,6 +2752,14 @@ wSceneBaseY:: ; d61d
 wCurPortrait:: ; d61e
 	ds $1
 
+; whose portrait is drawn: 0 = the player's, 1 = the opponent's
+wPortraitSlot::
+	ds $1
+
+; EXPRESSION_* of the opponent's portrait
+wOpponentExpression::
+	ds $1
+
 wd61f:: ; d61f
 	ds $1
 
@@ -3029,10 +3031,6 @@ wUniqueDeckCardList::
 ; are visible in a given list
 wVisibleListCardIDs::
 	ds 2 * NUM_DECK_CONFIRMATION_VISIBLE_CARDS
-
-; which page of the Card Album's list of packs is shown
-wCardAlbumPage::
-	ds $1
 
 ; how many different cards there are in the set being viewed
 wNumCardsInCardSet::

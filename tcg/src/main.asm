@@ -14,6 +14,7 @@ SECTION "AI Logic 2", ROMX
 INCLUDE "engine/duel/ai/trainer_cards.asm"
 INCLUDE "engine/duel/ai/pkmn_powers.asm"
 INCLUDE "engine/duel/ai/common.asm"
+INCLUDE "engine/duel/ai/expressions.asm"
 
 ; these four mark the banks that pointers in engine/duel/effect_commands.asm
 ; refer to. which function goes in which bank is up to layout.txt
@@ -77,6 +78,7 @@ INCLUDE "engine/gfx/color.asm"
 INCLUDE "engine/gfx/default_palettes.asm"
 INCLUDE "engine/gfx/sprite_animations.asm"
 INCLUDE "engine/scenes.asm"
+INCLUDE "engine/portraits.asm"
 
 SECTION "Animation Commands", ROMX
 INCLUDE "engine/duel/animations/commands.asm"

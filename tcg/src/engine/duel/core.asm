@@ -90,6 +90,7 @@ MainDuelLoop:
 	ldtx hl, DecisionText
 	call DrawWideTextBox_WaitForInput
 	call EmptyScreen
+	farcall SetOpponentExpressionForResult
 	ldh a, [hWhoseTurn]
 	push af
 	ld a, PLAYER_TURN
@@ -1491,6 +1492,16 @@ DisplayDrawNCardsScreen:
 	ld hl, wNumCardsTryingToDraw
 	cp [hl]
 	jr c, .anim_drawing_cards_loop
+; let the opponent react to the cards
+	ld b, [hl] ; wNumCardsTryingToDraw
+	ld a, [wOpponentExpression]
+	push af
+	ld a, b
+	farcall UpdateOpponentExpression
+	pop af
+	ld hl, wOpponentExpression
+	cp [hl]
+	call nz, DrawOpponentPortraitInDuel
 	ld c, 30
 .wait_loop
 	call DoFrame
@@ -1608,22 +1619,27 @@ DeckAndHandIconsTileData:
 	db 13, 10, $fa, $fb,  0 ; player's hand icon
 	db $ff
 
+; the player's portrait has a palette with their colors
 DeckAndHandIconsCGBPalData:
 ; x, y, pals[], 0
-	db  8,  2, $02, $02, 0
-	db  8,  3, $02, $02, 0
-	db  2,  2, $02, $02, 0
-	db  2,  3, $02, $02, 0
-	db  7,  9, $02, $02, 0
-	db  7, 10, $02, $02, 0
-	db 13,  9, $02, $02, 0
-	db 13, 10, $02, $02, 0
+	db  8,  2, $03, $03, 0
+	db  8,  3, $03, $03, 0
+	db  2,  2, $03, $03, 0
+	db  2,  3, $03, $03, 0
+	db  7,  9, $03, $03, 0
+	db  7, 10, $03, $03, 0
+	db 13,  9, $03, $03, 0
+	db 13, 10, $03, $03, 0
 	db $ff
 
 ; draw the portraits of the two duelists and print their names.
 ; also draw an horizontal line separating the two sides.
 DrawDuelistPortraitsAndNames:
 	call LoadSymbolsFont
+	; the portraits need palettes 2 to 7
+	call SetDuelMainScenePalettes
+	xor a ; not drawing cards
+	farcall UpdateOpponentExpression
 	; player's name
 	ld de, wDefaultText
 	push de
@@ -1649,12 +1665,15 @@ DrawDuelistPortraitsAndNames:
 	pop hl
 	call ProcessText
 	; opponent's portrait
-	ld a, [wOpponentPortrait]
-	lb bc, 13, 1
-	call DrawOpponentPortrait
+	call DrawOpponentPortraitInDuel
 	; middle line
 	call DrawDuelHorizontalSeparator
 	ret
+
+DrawOpponentPortraitInDuel:
+	ld a, [wOpponentPortrait]
+	lb bc, 13, 1
+	jp DrawOpponentPortrait
 
 ; print the number of prizes left, of active Pokemon, and of cards left in the deck
 ; of both duelists. this is called when the duel ends.

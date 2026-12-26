@@ -21,7 +21,7 @@ BLOCK, SIZE = 0xB800, 0x500
 DECK = 0x200  # where the first deck is in it: its name, 60 cards and their high bits
 IDS = [*range(1, 229), *range(0x100, 0x1DC)]
 DECKS, ALBUM, GLOSSARY, SETTINGS = 1, 2, 3, 4
-BOOSTER_ENERGY_RANDOM = 28
+BOOSTER_ENERGY_RANDOM = 0
 
 
 class Player(Crimson):

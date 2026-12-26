@@ -48,52 +48,52 @@ Tilesets:
 	removed_entry ; TILESET_JAPANESE_TITLE_SCREEN_2
 	removed_entry ; TILESET_JAPANESE_TITLE_SCREEN_2_CGB
 	removed_entry ; TILESET_SOLID_TILES_2
-	tileset PlayerGfx,                      36 ; TILESET_PLAYER
-	tileset RonaldGfx,                      36 ; TILESET_RONALD
+	removed_entry ; TILESET_PLAYER
+	removed_entry ; TILESET_RONALD
 	removed_entry ; TILESET_TITLE_SCREEN
 	removed_entry ; TILESET_TITLE_SCREEN_CGB
 	removed_entry ; TILESET_COPYRIGHT
 	removed_entry ; TILESET_NINTENDO
 	removed_entry ; TILESET_COMPANIES
-	tileset SamGfx,                         36 ; TILESET_SAM
-	tileset ImakuniGfx,                     36 ; TILESET_IMAKUNI
-	tileset NikkiGfx,                       36 ; TILESET_NIKKI
-	tileset RickGfx,                        36 ; TILESET_RICK
-	tileset KenGfx,                         36 ; TILESET_KEN
-	tileset AmyGfx,                         36 ; TILESET_AMY
-	tileset IsaacGfx,                       36 ; TILESET_ISAAC
-	tileset MitchGfx,                       36 ; TILESET_MITCH
-	tileset GeneGfx,                        36 ; TILESET_GENE
-	tileset MurrayGfx,                      36 ; TILESET_MURRAY
-	tileset CourtneyGfx,                    36 ; TILESET_COURTNEY
-	tileset SteveGfx,                       36 ; TILESET_STEVE
-	tileset JackGfx,                        36 ; TILESET_JACK
-	tileset RodGfx,                         36 ; TILESET_ROD
-	tileset JosephGfx,                      36 ; TILESET_JOSEPH
-	tileset DavidGfx,                       36 ; TILESET_DAVID
-	tileset ErikGfx,                        36 ; TILESET_ERIK
-	tileset JohnGfx,                        36 ; TILESET_JOHN
-	tileset AdamGfx,                        36 ; TILESET_ADAM
-	tileset JonathanGfx,                    36 ; TILESET_JONATHAN
-	tileset JoshuaGfx,                      36 ; TILESET_JOSHUA
-	tileset NicholasGfx,                    36 ; TILESET_NICHOLAS
-	tileset BrandonGfx,                     36 ; TILESET_BRANDON
-	tileset MatthewGfx,                     36 ; TILESET_MATTHEW
-	tileset RyanGfx,                        36 ; TILESET_RYAN
-	tileset AndrewGfx,                      36 ; TILESET_ANDREW
-	tileset ChrisGfx,                       36 ; TILESET_CHRIS
-	tileset MichaelGfx,                     36 ; TILESET_MICHAEL
-	tileset DanielGfx,                      36 ; TILESET_DANIEL
-	tileset RobertGfx,                      36 ; TILESET_ROBERT
-	tileset BrittanyGfx,                    36 ; TILESET_BRITTANY
-	tileset KristinGfx,                     36 ; TILESET_KRISTIN
-	tileset HeatherGfx,                     36 ; TILESET_HEATHER
-	tileset SaraGfx,                        36 ; TILESET_SARA
-	tileset AmandaGfx,                      36 ; TILESET_AMANDA
-	tileset JenniferGfx,                    36 ; TILESET_JENNIFER
-	tileset JessicaGfx,                     36 ; TILESET_JESSICA
-	tileset StephanieGfx,                   36 ; TILESET_STEPHANIE
-	tileset AaronGfx,                       36 ; TILESET_AARON
+	removed_entry ; TILESET_SAM
+	removed_entry ; TILESET_IMAKUNI
+	removed_entry ; TILESET_NIKKI
+	removed_entry ; TILESET_RICK
+	removed_entry ; TILESET_KEN
+	removed_entry ; TILESET_AMY
+	removed_entry ; TILESET_ISAAC
+	removed_entry ; TILESET_MITCH
+	removed_entry ; TILESET_GENE
+	removed_entry ; TILESET_MURRAY
+	removed_entry ; TILESET_COURTNEY
+	removed_entry ; TILESET_STEVE
+	removed_entry ; TILESET_JACK
+	removed_entry ; TILESET_ROD
+	removed_entry ; TILESET_JOSEPH
+	removed_entry ; TILESET_DAVID
+	removed_entry ; TILESET_ERIK
+	removed_entry ; TILESET_JOHN
+	removed_entry ; TILESET_ADAM
+	removed_entry ; TILESET_JONATHAN
+	removed_entry ; TILESET_JOSHUA
+	removed_entry ; TILESET_NICHOLAS
+	removed_entry ; TILESET_BRANDON
+	removed_entry ; TILESET_MATTHEW
+	removed_entry ; TILESET_RYAN
+	removed_entry ; TILESET_ANDREW
+	removed_entry ; TILESET_CHRIS
+	removed_entry ; TILESET_MICHAEL
+	removed_entry ; TILESET_DANIEL
+	removed_entry ; TILESET_ROBERT
+	removed_entry ; TILESET_BRITTANY
+	removed_entry ; TILESET_KRISTIN
+	removed_entry ; TILESET_HEATHER
+	removed_entry ; TILESET_SARA
+	removed_entry ; TILESET_AMANDA
+	removed_entry ; TILESET_JENNIFER
+	removed_entry ; TILESET_JESSICA
+	removed_entry ; TILESET_STEPHANIE
+	removed_entry ; TILESET_AARON
 	; the second game's booster packs
 	tileset PremierPackGfx, 86
 	tileset LegendsPackGfx, 95

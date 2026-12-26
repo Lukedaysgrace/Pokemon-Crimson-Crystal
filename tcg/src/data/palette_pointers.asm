@@ -127,48 +127,48 @@ Palettes:
 	removed_entry ; PALETTE_CARD_POP_OAM
 	palette_pointer BoosterOAMPal,             1, 0 ; PALETTE_BOOSTER_OAM
 	removed_entry ; PALETTE_MEDALS
-	palette_pointer PlayerPicPal,              1, 0 ; PALETTE_PLAYER_PIC
-	palette_pointer LinkOppPicPal,             1, 0 ; PALETTE_LINK_OPP_PIC
-	palette_pointer RonaldPicPal,              1, 0 ; PALETTE_RONALD_PIC
-	palette_pointer SamPicPal,                 1, 0 ; PALETTE_SAM_PIC
-	palette_pointer ImakuniPicPal,             1, 0 ; PALETTE_IMAKUNI_PIC
-	palette_pointer NikkiPicPal,               1, 0 ; PALETTE_NIKKI_PIC
-	palette_pointer RickPicPal,                1, 0 ; PALETTE_RICK_PIC
-	palette_pointer KenPicPal,                 1, 0 ; PALETTE_KEN_PIC
-	palette_pointer AmyPicPal,                 1, 0 ; PALETTE_AMY_PIC
-	palette_pointer IsaacPicPal,               1, 0 ; PALETTE_ISAAC_PIC
-	palette_pointer MitchPicPal,               1, 0 ; PALETTE_MITCH_PIC
-	palette_pointer GenePicPal,                1, 0 ; PALETTE_GENE_PIC
-	palette_pointer MurrayPicPal,              1, 0 ; PALETTE_MURRAY_PIC
-	palette_pointer CourtneyPicPal,            1, 0 ; PALETTE_COURTNEY_PIC
-	palette_pointer StevePicPal,               1, 0 ; PALETTE_STEVE_PIC
-	palette_pointer JackPicPal,                1, 0 ; PALETTE_JACK_PIC
-	palette_pointer RodPicPal,                 1, 0 ; PALETTE_ROD_PIC
-	palette_pointer JosephPicPal,              1, 0 ; PALETTE_JOSEPH_PIC
-	palette_pointer DavidPicPal,               1, 0 ; PALETTE_DAVID_PIC
-	palette_pointer ErikPicPal,                1, 0 ; PALETTE_ERIK_PIC
-	palette_pointer JohnPicPal,                1, 0 ; PALETTE_JOHN_PIC
-	palette_pointer AdamPicPal,                1, 0 ; PALETTE_ADAM_PIC
-	palette_pointer JonathanPicPal,            1, 0 ; PALETTE_JONATHAN_PIC
-	palette_pointer JoshuaPicPal,              1, 0 ; PALETTE_JOSHUA_PIC
-	palette_pointer NicholasPicPal,            1, 0 ; PALETTE_NICHOLAS_PIC
-	palette_pointer BrandonPicPal,             1, 0 ; PALETTE_BRANDON_PIC
-	palette_pointer MatthewPicPal,             1, 0 ; PALETTE_MATTHEW_PIC
-	palette_pointer RyanPicPal,                1, 0 ; PALETTE_RYAN_PIC
-	palette_pointer AndrewPicPal,              1, 0 ; PALETTE_ANDREW_PIC
-	palette_pointer ChrisPicPal,               1, 0 ; PALETTE_CHRIS_PIC
-	palette_pointer MichaelPicPal,             1, 0 ; PALETTE_MICHAEL_PIC
-	palette_pointer DanielPicPal,              1, 0 ; PALETTE_DANIEL_PIC
-	palette_pointer RobertPicPal,              1, 0 ; PALETTE_ROBERT_PIC
-	palette_pointer BrittanyPicPal,            1, 0 ; PALETTE_BRITTANY_PIC
-	palette_pointer KristinPicPal,             1, 0 ; PALETTE_KRISTIN_PIC
-	palette_pointer HeatherPicPal,             1, 0 ; PALETTE_HEATHER_PIC
-	palette_pointer SaraPicPal,                1, 0 ; PALETTE_SARA_PIC
-	palette_pointer AmandaPicPal,              1, 0 ; PALETTE_AMANDA_PIC
-	palette_pointer JenniferPicPal,            1, 0 ; PALETTE_JENNIFER_PIC
-	palette_pointer JessicaPicPal,             1, 0 ; PALETTE_JESSICA_PIC
-	palette_pointer StephaniePicPal,           1, 0 ; PALETTE_STEPHANIE_PIC
-	palette_pointer AaronPicPal,               1, 0 ; PALETTE_AARON_PIC
+	removed_entry ; PALETTE_PLAYER_PIC
+	removed_entry ; PALETTE_LINK_OPP_PIC
+	removed_entry ; PALETTE_RONALD_PIC
+	removed_entry ; PALETTE_SAM_PIC
+	removed_entry ; PALETTE_IMAKUNI_PIC
+	removed_entry ; PALETTE_NIKKI_PIC
+	removed_entry ; PALETTE_RICK_PIC
+	removed_entry ; PALETTE_KEN_PIC
+	removed_entry ; PALETTE_AMY_PIC
+	removed_entry ; PALETTE_ISAAC_PIC
+	removed_entry ; PALETTE_MITCH_PIC
+	removed_entry ; PALETTE_GENE_PIC
+	removed_entry ; PALETTE_MURRAY_PIC
+	removed_entry ; PALETTE_COURTNEY_PIC
+	removed_entry ; PALETTE_STEVE_PIC
+	removed_entry ; PALETTE_JACK_PIC
+	removed_entry ; PALETTE_ROD_PIC
+	removed_entry ; PALETTE_JOSEPH_PIC
+	removed_entry ; PALETTE_DAVID_PIC
+	removed_entry ; PALETTE_ERIK_PIC
+	removed_entry ; PALETTE_JOHN_PIC
+	removed_entry ; PALETTE_ADAM_PIC
+	removed_entry ; PALETTE_JONATHAN_PIC
+	removed_entry ; PALETTE_JOSHUA_PIC
+	removed_entry ; PALETTE_NICHOLAS_PIC
+	removed_entry ; PALETTE_BRANDON_PIC
+	removed_entry ; PALETTE_MATTHEW_PIC
+	removed_entry ; PALETTE_RYAN_PIC
+	removed_entry ; PALETTE_ANDREW_PIC
+	removed_entry ; PALETTE_CHRIS_PIC
+	removed_entry ; PALETTE_MICHAEL_PIC
+	removed_entry ; PALETTE_DANIEL_PIC
+	removed_entry ; PALETTE_ROBERT_PIC
+	removed_entry ; PALETTE_BRITTANY_PIC
+	removed_entry ; PALETTE_KRISTIN_PIC
+	removed_entry ; PALETTE_HEATHER_PIC
+	removed_entry ; PALETTE_SARA_PIC
+	removed_entry ; PALETTE_AMANDA_PIC
+	removed_entry ; PALETTE_JENNIFER_PIC
+	removed_entry ; PALETTE_JESSICA_PIC
+	removed_entry ; PALETTE_STEPHANIE_PIC
+	removed_entry ; PALETTE_AARON_PIC
 	palette_pointer Duel110Pal, 1, 2 ; PALETTE_DUEL_110
 	palette_pointer Duel114Pal, 1, 2 ; PALETTE_DUEL_114
 	palette_pointer Duel115Pal, 1, 3 ; PALETTE_DUEL_115

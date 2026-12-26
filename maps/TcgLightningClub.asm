@@ -1,4 +1,4 @@
-; The Lightning Club. Made by tools/tcg/duelists.py from the original game.
+; The Lightning Club.
 
 	object_const_def
 	const TCGLIGHTNINGCLUB_JENNIFER
@@ -24,259 +24,183 @@ TcgIsaacScript:
 	card_club_master TcgIsaac, TCG_ZAPPING_SELFDESTRUCT_DECK, TCG_PIKACHU_DECK, TCG_BOOM_BOOM_SELFDESTRUCT_DECK, TCG_POWER_GENERATOR_DECK
 
 TcgJenniferAskText:
-	text "Isn't Pikachu"
-	line "totally cute? My"
-	cont "heart skips a beat"
-	cont "whenever I see"
-	cont "those cute little"
-	cont "eyes! Hey, do you"
-	cont "want to duel my"
-	cont "Pikachu Deck?"
+	text "My deck is all"
+	line "PIKACHU! Well, and"
+	cont "cards to look"
+	cont "after PIKACHU."
 
-	para "Would you like to"
-	line "duel Jennifer?"
+	para "Duel us?"
 	done
 
 TcgJenniferNoText:
-	text "Awww! Doesn't"
-	line "anyone want to"
-	cont "play with my"
-	cont "Pikachu Deck…?"
+	text "PIKACHU and I"
+	line "aren't upset. Much."
 	done
 
 TcgJenniferYesText:
-	text "OK then! Let's"
-	line "play with 4"
-	cont "Prizes!"
+	text "4 Prizes! Go,"
+	line "PIKACHU! And you,"
+	cont "PIKACHU!"
 	done
 
 TcgJenniferWonText:
-	text "Awww! My Pikachu"
-	line "lost!"
+	text "PIKACHU! Are you"
+	line "all right?!"
 	done
 
 TcgJenniferAfterText:
-	text "You have to take"
-	line "care of your"
-	cont "#MON cards!"
+	text "It wants a"
+	line "rematch. I can"
+	cont "tell by the"
+	cont "cheeks."
 	done
 
 TcgJenniferLostText:
-	text "My Pikachu's not"
-	line "only cute but"
-	cont "strong, too!"
+	text "Cute AND strong!"
 	done
 
 TcgJenniferAgainText:
-	text "Isn't Pikachu"
-	line "totally cute? My"
-	cont "heart skips a beat"
-	cont "whenever I see"
-	cont "those cute little"
-	cont "eyes! Hey, do you"
-	cont "want to duel my"
-	cont "Pikachu Deck?"
+	text "PIKACHU remembers"
+	line "you!"
 
-	para "Would you like to"
-	line "duel Jennifer?"
+	para "Duel us?"
 	done
 
 TcgNicholasAskText:
-	text "Lightning #MON"
-	line "can attack the"
-	cont "opponent's Bench!"
+	text "My #MON go"
+	line "BOOM. It isn't a"
+	cont "mistake. It's the"
+	cont "plan!"
 
-	para "Lightning #MON"
-	line "are the toughest"
-	cont "#MON! How about"
-	cont "it? You want to"
-	cont "duel me?"
-
-	para "Would you like to"
-	line "duel Nicholas?"
+	para "Want to see?"
 	done
 
 TcgNicholasNoText:
-	text "Tch! I was going"
-	line "to shock you with"
-	cont "my Lightning Deck!"
+	text "Probably safest."
 	done
 
 TcgNicholasYesText:
-	text "OK! Let's start! 1"
-	line "Match with 4"
-	cont "Prizes!"
+	text "4 Prizes! Stand"
+	line "back!"
 	done
 
 TcgNicholasWonText:
-	text "My Lightning Deck"
-	line "lost… I can't"
-	cont "believe it…"
+	text "Boom. But the"
+	line "wrong way."
 	done
 
 TcgNicholasAfterText:
-	text "I won't lose next"
-	line "time! I'm gonna"
-	cont "zap you!"
+	text "I need a bigger"
+	line "boom."
 	done
 
 TcgNicholasLostText:
-	text "Did I shock you?"
-	line "My Lightning Deck"
-	cont "is pretty strong!"
-
-	para "If you want to be"
-	line "shocked again,"
-	cont "come around… I'll"
-	cont "be waiting!"
+	text "KABOOM! Worth it!"
 	done
 
 TcgNicholasAgainText:
-	text "Lightning #MON"
-	line "can attack the"
-	cont "opponent's Bench!"
+	text "I've swept up since"
+	line "last time."
 
-	para "Lightning #MON"
-	line "are the toughest"
-	cont "#MON! How about"
-	cont "it? You want to"
-	cont "duel me?"
-
-	para "Would you like to"
-	line "duel Nicholas?"
+	para "Ready to go BOOM"
+	line "again?"
 	done
 
 TcgBrandonAskText:
-	text "What? a #MON"
-	line "Trading Card duel?"
+	text "You there! Got a"
+	line "minute? Got a"
+	cont "deck?"
 
-	para "I'll be glad to"
-	line "duel any time!"
-
-	para "Would you like to"
-	line "duel Brandon?"
+	para "Then you've got a"
+	line "duel! Right?"
 	done
 
 TcgBrandonNoText:
-	text "Oh, OK. I'll duel"
-	line "you any time."
+	text "I'll pencil you in"
+	line "for later!"
 	done
 
 TcgBrandonYesText:
-	text "OK, 4 Prizes!"
-	line "Ready? Let's do"
-	cont "it!"
+	text "4 Prizes! Clock's"
+	line "ticking!"
 	done
 
 TcgBrandonWonText:
-	text "Shoot! I lost!"
-	line "Well, no sense"
-	cont "crying over"
-	cont "spilled milk!"
+	text "Power's out…"
 	done
 
 TcgBrandonAfterText:
-	text "I'll duel you any"
-	line "time! Come see me"
-	cont "again!"
+	text "Give me ten"
+	line "minutes to"
+	cont "recharge!"
 	done
 
 TcgBrandonLostText:
-	text "Hey, don't take it"
-	line "so hard! I'm just"
-	cont "too good! I'll"
-	cont "duel you any time!"
-
-	para "Come see me again!"
+	text "Ha! And I've got"
+	line "another one at"
+	cont "three!"
 	done
 
 TcgBrandonAgainText:
-	text "What? a #MON"
-	line "Trading Card duel?"
+	text "Right on time!"
 
-	para "I'll be glad to"
-	line "duel any time!"
-
-	para "Would you like to"
-	line "duel Brandon?"
+	para "Duel me?"
 	done
 
 TcgIsaacAskText:
-	text "Well, that ought"
-	line "to do it. It was"
-	cont "hard work, but"
-	cont "here's our stage!"
+	text "Lights! Music! I'm"
+	line "Isaac, star of the"
+	cont "LIGHTNING CLUB!"
 
-	para "Got to keep it"
-	line "looking smart! I'm"
-	cont "the Lightning Club"
-	cont "Master! Sure! I'll"
-	cont "duel you!"
-
-	para "Would you like to"
-	line "duel Isaac?"
+	para "Care to share my"
+	line "stage?"
 	done
 
 TcgIsaacNoText:
-	text "I'm not busy any"
-	line "more, so I'll take"
-	cont "you on any time!"
+	text "The show can wait."
+	line "The star, not so"
+	cont "long."
 	done
 
 TcgIsaacYesText:
-	text "The sparks will"
-	line "fly with 6 Prizes!"
-
-	para "I'll show you what"
-	line "my Lightning"
-	cont "#MON Deck can"
-	cont "do!"
+	text "4 Prizes! Roll the"
+	line "thunder!"
 	done
 
 TcgIsaacWonText:
-	text "How could my"
-	line "Lightning Deck"
-	cont "lose!?! How"
-	cont "shocking…! Here,"
-	cont "take this"
-	cont "Lightning Medal as"
-	cont "proof of defeating"
-	cont "me."
+	text "They came to see"
+	line "me, and you stole"
+	cont "the show!"
+
+	para "Take a bow. And"
+	line "take the LIGHTNING"
+	cont "MEDAL."
 	done
 
 TcgIsaacAfterText:
-	text "I'm going to"
-	line "polish my card"
-	cont "skills, so come"
-	cont "duel again."
+	text "Next time, I get"
+	line "top billing."
 	done
 
 TcgIsaacLostText:
-	text "So? How's my Deck?"
-	line "Isn't it cool,"
-	cont "just like this"
-	cont "stage? Come"
-	cont "challenge my Deck"
-	cont "again!"
+	text "Thank you! Thank"
+	line "you! Same show"
+	cont "tomorrow!"
 	done
 
 TcgIsaacAgainText:
-	text "My Lightning"
-	line "#MON Deck is"
-	cont "the greatest! How"
-	cont "about it? You want"
-	cont "to see how good it"
-	cont "is?"
+	text "The crowd wants a"
+	line "sequel!"
 
-	para "Would you like to"
-	line "duel Isaac?"
+	para "Duel me?"
 	done
 
 TcgIsaacLockedText:
-	text "I'm a little busy"
-	line "at the moment!"
+	text "No ticket, no"
+	line "show!"
 
-	para "duel someone else!"
+	para "Beat any two of my"
+	line "members first."
 	done
 
 TcgIsaacMedalText:

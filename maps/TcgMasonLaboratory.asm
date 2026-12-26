@@ -129,9 +129,9 @@ TcgMasonScript:
 	writetext TcgMasonPacksText
 	buttonsound
 	setcardevent CARD_EVENT_MASON_PACKS_1
-	setval TCG_BOOSTER_COLOSSEUM_NEUTRAL
+	setval TCG_BOOSTER_LEGENDS_PACK
 	special CardBooster
-	setval TCG_BOOSTER_COLOSSEUM_TRAINER
+	setval TCG_BOOSTER_LOST_ISLE_PACK
 	special CardBooster
 	setval TCG_BOOSTER_PREMIER_PACK
 	special CardBooster
@@ -141,9 +141,9 @@ TcgMasonScript:
 	writetext TcgMasonPacksText
 	buttonsound
 	setcardevent CARD_EVENT_MASON_PACKS_2
-	setval TCG_BOOSTER_EVOLUTION_NEUTRAL
+	setval TCG_BOOSTER_ASSAULT_PACK
 	special CardBooster
-	setval TCG_BOOSTER_EVOLUTION_TRAINER
+	setval TCG_BOOSTER_FLIGHT_PACK
 	special CardBooster
 	setval TCG_BOOSTER_LEGENDS_PACK
 	special CardBooster
@@ -153,9 +153,9 @@ TcgMasonScript:
 	writetext TcgMasonPacksText
 	buttonsound
 	setcardevent CARD_EVENT_MASON_PACKS_3
-	setval TCG_BOOSTER_MYSTERY_NEUTRAL
+	setval TCG_BOOSTER_PREMIER_PACK
 	special CardBooster
-	setval TCG_BOOSTER_LABORATORY_TRAINER
+	setval TCG_BOOSTER_LOST_ISLE_PACK
 	special CardBooster
 	setval TCG_BOOSTER_FLIGHT_PACK
 	special CardBooster
@@ -175,200 +175,144 @@ TcgMasonScript:
 	db "BULBASAUR@"
 
 TcgMasonAskText:
-	text "Oh! Why the rush,"
-	line "<PLAYER>? I'm DR."
+	text "Hello! I'm DR."
+	line "MASON, and this is"
+	cont "my card lab!"
 
-	para "MASON, and this is"
-	line "my #MON Card"
-	cont "laboratory!"
+	para "Everyone else"
+	line "hunts #MON in"
+	cont "tall grass. I hunt"
+	cont "them in booster"
+	cont "packs."
 
-	para "Trading cards are"
-	line "a game of their"
-	cont "own: you duel"
-	cont "other people with"
-	cont "a deck of 60"
-	cont "cards."
-
-	para "Would you like to"
-	line "learn how to play"
-	cont "the #MON"
-	cont "Trading Card Game?"
+	para "It's a duel of wits"
+	line "with 60 cards."
+	cont "Care to learn?"
 	done
 
 TcgMasonNoText:
-	text "I see. Well, you"
-	line "know where to find"
-	cont "me if you change"
-	cont "your mind!"
+	text "Another time,"
+	line "then. The cards"
+	cont "aren't going"
+	cont "anywhere!"
 	done
 
 TcgMasonCaseText:
-	text "So you want to"
-	line "start playing the"
-	cont "card game! Then"
-	cont "you'll need this."
+	text "Splendid! You'll"
+	line "need somewhere to"
+	cont "keep them."
 	done
 
 TcgMasonNoRoomText:
 	text "Your PACK is full!"
-	line "Come back when you"
-	cont "have room for it."
+	line "Make some room,"
+	cont "then come back."
 	done
 
 TcgMasonChooseText:
 	text "Now, your first"
-	line "deck! I have three"
-	cont "of them here."
-
-	para "Which one would"
-	line "you like?"
+	line "deck. Which one"
+	cont "suits you?"
 	done
 
 TcgMasonMustChooseText:
-	text "You can't duel"
-	line "without a deck!"
-
-	para "Which one would"
-	line "you like?"
+	text "No deck, no duel!"
+	line "Which one will it"
+	cont "be?"
 	done
 
 TcgMasonCharmanderText:
-	text "Charmander and"
-	line "Friends! Fire hits"
-	cont "hard, but burns a"
-	cont "lot of Energy. Is"
-	cont "this the one?"
+	text "CHARMANDER &"
+	line "FRIENDS! Big hits,"
+	cont "big Energy bills."
+	cont "This one?"
 	done
 
 TcgMasonSquirtleText:
-	text "Squirtle and"
-	line "Friends! Water has"
-	cont "many ways to keep"
-	cont "going. Is this the"
-	cont "one?"
+	text "SQUIRTLE &"
+	line "FRIENDS! Steady,"
+	cont "and hard to put"
+	cont "down. This one?"
 	done
 
 TcgMasonBulbasaurText:
-	text "Bulbasaur and"
-	line "Friends! Grass"
-	cont "likes poison and"
-	cont "long duels. Is"
-	cont "this the one?"
+	text "BULBASAUR &"
+	line "FRIENDS! Poison"
+	cont "first, then"
+	cont "patience. This"
+	cont "one?"
 	done
 
 TcgMasonGotDeckText:
-	text "<PLAYER> received a"
-	line "deck and some more"
+	text "<PLAYER> got a deck"
+	line "and some spare"
 	cont "cards!"
 	done
 
 TcgMasonPracticeText:
-	text "It's all in the"
-	line "DUEL CASE. Use it"
-	cont "from the PACK to"
+	text "Use the DUEL CASE"
+	line "in your PACK to"
 	cont "see your cards and"
 	cont "build decks."
 
-	para "Well, dueling is"
-	line "more fun than just"
-	cont "collecting cards!"
+	para "Sam over there can"
+	line "teach you the"
+	cont "rules."
 
-	para "First, you should"
-	line "practice. Ask Sam"
-	cont "over there. He'll"
-	cont "teach you the"
-	cont "basics!"
+	para "8 CARD CLUBS"
+	line "across JOHTO each"
+	cont "have a MASTER with"
+	cont "a MEDAL to win."
 
-	para "And when you feel"
-	line "ready, there are 8"
-	cont "CARD CLUBS in"
-	cont "JOHTO. Each of"
-	cont "them has a CLUB"
-	cont "MASTER with a"
-	cont "MEDAL!"
+	para "No rush, though."
+	line "Duel when you feel"
+	cont "like it!"
 	done
 
 TcgMasonPacksText:
-	text "Oh, <PLAYER>! I"
-	line "heard about your"
-	cont "MEDALS. Well done!"
-
-	para "Here, these cards"
-	line "are for you."
+	text "You've been winning"
+	line "MEDALS! Here, put"
+	cont "these to good use."
 	done
 
 TcgMasonAdvice1Text:
-	text "First, learning"
-	line "how to use your"
-	cont "deck is very"
-	cont "important. duel"
-	cont "against many"
-	cont "people to check"
-	cont "your Deck's"
-	cont "performance. The"
-	cont "Auto Deck Machines"
-	cont "are handy when you"
-	cont "want to rebuild"
-	cont "your deck. If you"
-	cont "have the required"
-	cont "cards, it will"
-	cont "automatically"
-	cont "build a Deck for"
-	cont "you. Collect new"
-	cont "cards to build new"
-	cont "decks!"
+	text "If a card never"
+	line "helps you, swap it"
+	cont "out. Decks are"
+	cont "never finished!"
+
+	para "The nearest club"
+	line "is in VIOLET CITY."
 	done
 
 TcgMasonAdvice2Text:
-	text "Are you getting"
-	line "the hang of the"
-	cont "#MON Trading"
-	cont "Card Game? How"
-	cont "about building a"
-	cont "deck yourself?"
+	text "Find out what a"
+	line "club plays, then"
+	cont "bring its"
+	cont "weakness."
 
-	para "It's a great"
-	line "feeling to win"
-	cont "with a deck you"
-	cont "built on your own."
+	para "It isn't cheating."
+	line "It's homework!"
 	done
 
 TcgMasonAdvice3Text:
-	text "So, did you build"
-	line "your own Deck? The"
-	cont "strength or"
-	cont "weakness of your"
-	cont "deck depends only"
-	cont "on how you play!"
+	text "You're close to the"
+	line "#MON DOME now."
 
-	para "In other words, it"
-	line "all depends on the"
-	cont "skill of the"
-	cont "player! You must"
-	cont "become a skilled"
-	cont "Card Master!"
+	para "Bring your best"
+	line "deck. They won't go"
+	cont "easy on you there."
 	done
 
 TcgMasonChampionText:
-	text "Congratulations,"
-	line "<PLAYER>! I hear"
-	cont "you have inherited"
-	cont "the Legendary"
-	cont "#MON Cards! The"
-	cont "strength of a Deck"
-	cont "does not depend on"
-	cont "any single card,"
-	cont "But on how"
-	cont "skillfully you are"
-	cont "able to use that"
-	cont "card. The power of"
-	cont "the Legendary"
-	cont "#MON Cards"
-	cont "depends on you!"
+	text "The Legendary"
+	line "Cards! And it"
+	cont "began with one"
+	cont "deck in this very"
+	cont "room…"
 
-	para "You must become a"
-	line "skilled Card"
-	cont "Master!"
+	para "Ahem. Something in"
+	line "my eye."
 	done
 
 
@@ -517,260 +461,153 @@ TcgSamScript:
 	db "NOTHING@"
 
 TcgSamText:
-	text "Hello, <PLAYER>."
-	line "I'm Sam. What can"
-	cont "I do for you?"
+	text "Hi, <PLAYER>!"
+	line "What'll it be?"
 	done
 
 TcgSamNoCardsText:
-	text "Hello. I'm Sam,"
-	line "Dr. Mason's"
-	cont "assistant. Do you"
-	cont "want to play the"
-	cont "card game? Dr."
-
-	para "Mason can give you"
-	line "a deck."
+	text "I'm Sam. Get a deck"
+	line "from DR. MASON,"
+	cont "and I'll show you"
+	cont "how to use it."
 	done
 
 TcgSamPracticeText:
-	text "OK, let's start"
-	line "using the practice"
-	cont "Deck. Listen and"
-	cont "follow Dr. Mason's"
-	cont "instructions."
+	text "We'll use my"
+	line "practice decks."
+	cont "DR. MASON will"
+	cont "talk you through"
+	cont "it."
 
-	para "Practice with Sam?"
+	para "Ready to practice?"
 	done
 
 TcgSamNothingText:
-	text "Come see me any"
-	line "time. The basics"
-	cont "are very"
-	cont "important!"
+	text "I'm here all day if"
+	line "you need me."
 	done
 
 TcgSamPracticedText:
-	text "If you don't"
-	line "understand"
-	cont "something, talk to"
-	cont "Sam. It might be"
-	cont "helpful to"
-	cont "Practice again,"
-	cont "too. This time was"
-	cont "just practice, so"
-	cont "I had you follow"
-	cont "everything I said,"
-	cont "but there are"
-	cont "other styles of"
-	cont "play, so try them"
-	cont "out by choosing"
-	cont "Normal duel."
+	text "That was the"
+	line "scripted version!"
+	cont "Pick a normal duel"
+	cont "to try your own"
+	cont "moves."
 	done
 
 TcgSamDuelText:
-	text "OK, a 2-Prize"
-	line "duel, with your"
-	cont "own deck!"
+	text "Your deck against"
+	line "mine, for 2"
+	cont "Prizes."
 
-	para "Would you like to"
-	line "duel Sam?"
+	para "Shall we?"
 	done
 
 TcgSamWonText:
-	text "You're getting the"
-	line "hang of it!"
+	text "Hey, you've got it!"
 	done
 
 TcgSamAfterText:
-	text "Keep this up, and"
-	line "you should be able"
-	cont "to win some duels!"
+	text "Keep that up, and"
+	line "the clubs won't"
+	cont "know what hit"
+	cont "them."
 	done
 
 TcgSamLostText:
-	text "You need to"
-	line "practice more. If"
-	cont "you think things"
-	cont "through, you"
-	cont "should be able to"
-	cont "win. Why don't you"
-	cont "practice a little"
-	cont "more?"
+	text "Don't sweat it. I've"
+	line "lost to DR. MASON"
+	cont "for years."
 	done
 
 TcgSamRulesText:
-	text "What do you want"
-	line "to ask about?"
+	text "What should I"
+	line "explain?"
 	done
 
 TcgSamEnergyText:
-	text "In order to do"
-	line "anything, #MON"
-	cont "must have Energy"
-	cont "cards. If no"
-	cont "Energy cards are"
-	cont "attached, the"
-	cont "#MON will not"
-	cont "be able to attack"
-	cont "or retreat. There"
-	cont "are 7 types of"
-	cont "Energy cards:"
-	cont "Grass, Fire,"
-	cont "Water, Lightning,"
-	cont "Psychic, Fighting"
-	cont "and Colorless. The"
-	cont "type of Energy"
-	cont "required depends"
-	cont "on the #MON. Be"
-	cont "sure to learn"
-	cont "which #MON"
-	cont "require which type"
-	cont "of Energy!"
+	text "Attacks and"
+	line "retreats need"
+	cont "Energy cards. You"
+	cont "can attach one"
+	cont "each turn."
+
+	para "The symbols by an"
+	line "attack show what"
+	cont "it needs. For"
+	cont "Colorless, any"
+	cont "type will do."
 	done
 
 TcgSamAttackingText:
-	text "#MON damage the"
-	line "Defending #MON"
-	cont "by attacking. They"
-	cont "need Energy cards"
-	cont "in order to"
-	cont "attack."
+	text "An attack hits the"
+	line "other side's Active"
+	cont "#MON, and then"
+	cont "your turn is over."
 
-	para "For example,"
-	line "Seaking's"
-	cont "Waterfall needs 1"
-	cont "Water Energy card"
-	cont "and 1 more Energy"
-	cont "card of any type."
-
-	para "The Energy"
-	line "required differs"
-	cont "according to the"
-	cont "attack."
+	para "So do everything"
+	line "else first!"
 	done
 
 TcgSamRetreatingText:
-	text "To switch your"
+	text "RETREAT swaps your"
 	line "Active #MON"
-	cont "with a Bench"
-	cont "#MON, choose"
-	cont "the Retreat"
-	cont "command. If the"
-	cont "Active #MON is"
-	cont "in danger, move it"
-	cont "back to your"
-	cont "Bench. Energy is"
-	cont "required in order"
-	cont "to Retreat. The"
-	cont "number of Energy"
-	cont "cards required"
-	cont "varies, depending"
-	cont "on the #MON."
+	cont "with one on your"
+	cont "Bench."
+
+	para "It costs Energy,"
+	line "so don't leave it"
+	cont "too late."
 	done
 
 TcgSamEvolvingText:
-	text "There are 3 types"
-	line "of #MON cards:"
-	cont "Basic #MON,"
-	cont "Stage 1 #MON"
-	cont "and Stage 2"
-	cont "#MON. Squirtle"
-	cont "is a Basic,"
-	cont "Wartortle a Stage"
-	cont "1 and Blastoise a"
-	cont "Stage 2 #MON."
+	text "Basic #MON go"
+	line "straight into"
+	cont "play."
 
-	para "Basic #MON are"
-	line "the only cards"
-	cont "that can be put"
-	cont "directly into"
-	cont "play. A Basic"
-	cont "#MON in play"
-	cont "can be evolved to"
-	cont "a Stage 1 #MON."
+	para "A Stage 1 goes on"
+	line "top of its Basic,"
+	cont "and a Stage 2 on"
+	cont "top of its Stage"
+	cont "1."
 
-	para "A Stage 1 #MON"
-	line "in the Play Area"
-	cont "can then be"
-	cont "evolved to a Stage"
-	cont "2 #MON."
-
-	para "Therefore,"
-	line "Squirtle is needed"
-	cont "in order to play"
-	cont "Wartortle, and"
-	cont "Wartortle is"
-	cont "needed in order to"
-	cont "play Blastoise."
+	para "A #MON can't"
+	line "evolve on the turn"
+	cont "it was played."
 	done
 
 TcgSamPowersText:
 	text "Some #MON have"
-	line "special abilities"
-	cont "called #MON"
-	cont "Powers. Some"
-	cont "#MON Powers are"
-	cont "used as soon as"
-	cont "the #MON is"
-	cont "played, while"
-	cont "others must be"
-	cont "used by choosing"
-	cont "the PKMN Power"
-	cont "command. There are"
-	cont "many different"
-	cont "#MON Powers, so"
-	cont "read each card's"
-	cont "text carefully."
+	line "a #MON Power."
+	cont "It's not an attack,"
+	cont "so it doesn't end"
+	cont "your turn."
+
+	para "Read the card!"
+	line "They all work"
+	cont "differently."
 	done
 
 TcgSamEndOfTurnText:
-	text "Your Turn ends"
-	line "after you Attack."
+	text "Your turn ends"
+	line "when you attack."
 
-	para "If you do not have"
-	line "enough energy to"
-	cont "attack, or if your"
-	cont "Active #MON"
-	cont "cannot move due to"
-	cont "Paralysis or"
-	cont "Sleep, you can end"
-	cont "your turn by"
-	cont "choosing the DONE"
-	cont "command. This will"
-	cont "cause your turn to"
-	cont "end and your"
-	cont "opponent's turn to"
-	cont "begin. You should"
-	cont "choose DONE if you"
-	cont "are unable to do"
-	cont "anything."
+	para "Can't attack, or"
+	line "don't want to?"
+	cont "Choose DONE."
 	done
 
 TcgSamWinningText:
-	text "Generally, the win"
-	line "or loss of a duel"
-	cont "is decided by"
-	cont "prizes. Prizes are"
-	cont "cards that you may"
-	cont "draw when you"
-	cont "knock out one of"
-	cont "your opponent's"
-	cont "#MON. You win"
-	cont "if you Knock Out"
-	cont "as many of your"
-	cont "opponent's #MON"
-	cont "as there are"
-	cont "Prizes to be"
-	cont "drawn. You will"
-	cont "lose the duel if"
-	cont "you have no cards"
-	cont "in your deck at"
-	cont "the start of your"
-	cont "turn or if there"
-	cont "are no #MON in"
-	cont "your Play Area, so"
-	cont "be careful!"
+	text "Knock out a"
+	line "#MON, take a"
+	cont "Prize. Take them"
+	cont "all, and you win!"
+
+	para "You lose if you"
+	line "can't draw a card,"
+	cont "or if you have no"
+	cont "#MON left in"
+	cont "play."
 	done
 
 
@@ -797,28 +634,24 @@ TcgTech1Script:
 	end
 
 TcgTech1FewText:
-	text "Excuse me, but you"
-	line "don't seem to have"
-	cont "many Energy cards."
+	text "You're low on"
+	line "Energy cards! We"
+	cont "trip over them in"
+	cont "here."
 
-	para "Building a deck"
-	line "must be difficult"
-	cont "with so few Energy"
-	cont "cards. Here, take"
-	cont "these!"
+	para "Take some, please!"
 	done
 
 TcgTech1GoodbyeText:
-	text "Goodbye! Take"
-	line "care!"
+	text "Come back if you"
+	line "run low again!"
 	done
 
 TcgTech1EnoughText:
-	text "If you ever run"
-	line "out of Energy"
-	cont "cards, talk to me."
-
-	para "We have plenty!"
+	text "Short on Energy"
+	line "cards? Come see"
+	cont "me. We have boxes"
+	cont "of them."
 	done
 
 
@@ -830,32 +663,20 @@ TcgTech2Script:
 	jumptextfaceplayer TcgTech2ChampionText
 
 TcgTech2Text:
-	text "Are you also"
-	line "hoping to inherit"
-	cont "the Legendary"
-	cont "#MON Cards? If"
-	cont "you want them, you"
-	cont "must defeat the"
-	cont "Grand Masters."
+	text "All 8 MEDALS open"
+	line "the #MON DOME"
+	cont "at INDIGO PLATEAU."
 
-	para "To duel the Grand"
-	line "Masters, you must"
-	cont "first get the"
-	cont "MEDALS of the 8"
-	cont "CLUB MASTERS. Then"
-	cont "go to the #MON"
-	cont "DOME at INDIGO"
-	cont "PLATEAU!"
+	para "Four GRAND MASTERS"
+	line "guard the"
+	cont "Legendary Cards"
+	cont "there."
 	done
 
 TcgTech2ChampionText:
-	text "You finally"
-	line "inherited the"
-	cont "Legendary #MON"
-	cont "Cards! Amazing!"
-
-	para "Congratulations,"
-	line "<PLAYER>!!!"
+	text "You beat the GRAND"
+	line "MASTERS? Would you"
+	cont "sign my lab coat?"
 	done
 
 
@@ -863,21 +684,15 @@ TcgTech3Script:
 	jumptextfaceplayer TcgTech3Text
 
 TcgTech3Text:
-	text "When you defeat a"
-	line "Club Member,"
-	cont "you'll receive a"
-	cont "Booster Pack. Each"
-	cont "Booster Pack has"
-	cont "10 cards. The"
-	cont "cards differ"
-	cont "depending on the"
-	cont "Booster Pack you"
-	cont "receive. The type"
-	cont "of Booster Pack"
-	cont "differs depending"
-	cont "on who you duel,"
-	cont "so choose your"
-	cont "opponents well."
+	text "Beat somebody, and"
+	line "you get booster"
+	cont "packs, 10 cards"
+	cont "each."
+
+	para "What's inside"
+	line "depends on who you"
+	cont "beat. Rematches"
+	cont "count, too!"
 	done
 
 
@@ -889,33 +704,34 @@ TcgTech4Script:
 	jumptextfaceplayer TcgTech4ChampionText
 
 TcgTech4Text:
-	text "There are 8 CLUBS:"
-	line "Rock in VIOLET,"
-	cont "Grass in AZALEA,"
-	cont "Lightning in"
-	cont "GOLDENROD, Psychic"
-	cont "in ECRUTEAK,"
+	text "The 8 CLUBS? Rock's"
+	line "in VIOLET. Grass"
+	cont "is in AZALEA."
 
-	para "Water in OLIVINE,"
-	line "Fighting in"
-	cont "CIANWOOD, Science"
-	cont "in MAHOGANY and"
-	cont "Fire in"
-	cont "BLACKTHORN!"
+	para "Lightning's in"
+	line "GOLDENROD, and"
+	cont "Psychic's in"
+	cont "ECRUTEAK."
 
-	para "And there is a"
-	line "CHALLENGE HALL in"
-	cont "GOLDENROD, too."
+	para "Water's in OLIVINE,"
+	line "and Fighting's in"
+	cont "CIANWOOD."
+
+	para "Science is in"
+	line "MAHOGANY, and"
+	cont "Fire's in"
+	cont "BLACKTHORN."
+
+	para "GOLDENROD has the"
+	line "CHALLENGE HALL,"
+	cont "too."
 	done
 
 TcgTech4ChampionText:
-	text "Amazing! You beat"
-	line "the 8 Club"
-	cont "Masters! And you"
-	cont "even defeated the"
-	cont "4 Grand Masters!"
-
-	para "Amazing!"
+	text "8 CLUBS and 4"
+	line "GRAND MASTERS! I've"
+	cont "run out of map"
+	cont "pins!"
 	done
 
 
@@ -926,9 +742,10 @@ TcgMasonLaboratoryPC:
 	jumptext TcgMasonLaboratoryPCText
 
 TcgMasonLaboratoryPCText:
-	text "It's Dr. Mason's"
-	line "research on what"
-	cont "makes a good deck."
+	text "DR. MASON's notes:"
+	line "“How much Energy"
+	cont "is enough? 20? 25?"
+	cont "Ask Sam.”"
 	done
 
 

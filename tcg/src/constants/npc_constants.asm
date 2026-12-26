@@ -207,3 +207,16 @@ DEF NUM_NPCS EQU const_value
 DEF NPC_FLAG_DIRECTIONLESS EQU 1 << NPC_FLAG_DIRECTIONLESS_F
 DEF NPC_FLAG_MOVING        EQU 1 << NPC_FLAG_MOVING_F
 DEF NPC_FLAG_UNKNOWN       EQU 1 << NPC_FLAG_UNKNOWN_F
+
+; a portrait's expressions, in the order they are in its picture
+	const_def
+	const EXPRESSION_NORMAL ; $0
+	const EXPRESSION_HAPPY  ; $1
+	const EXPRESSION_SAD    ; $2
+
+; how much a duelist lets show. see engine/duel/ai/expressions.asm
+	const_def
+	const PERSONALITY_STANDARD    ; $0
+	const PERSONALITY_SERIOUS     ; $1
+	const PERSONALITY_EMOTIONAL   ; $2
+	const PERSONALITY_EMOTIONLESS ; $3

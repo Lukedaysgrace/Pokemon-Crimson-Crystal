@@ -52,16 +52,22 @@ CherrygroveCityGuideGent:
 	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement3
 	turnobject PLAYER, UP
 	opentext
-	writetext GuideGentRoute30Text
+	writetext GuideGentCardLabText
 	waitbutton
 	closetext
 	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement4
+	turnobject PLAYER, UP
+	opentext
+	writetext GuideGentRoute30Text
+	waitbutton
+	closetext
+	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement5
 	turnobject PLAYER, LEFT
 	opentext
 	writetext GuideGentSeaText
 	waitbutton
 	closetext
-	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement5
+	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement6
 	turnobject PLAYER, UP
 	pause 60
 	turnobject CHERRYGROVECITY_GRAMPS, LEFT
@@ -80,7 +86,7 @@ CherrygroveCityGuideGent:
 	stopfollow
 	special RestartMapMusic
 	turnobject PLAYER, UP
-	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement6
+	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement7
 	playsound SFX_ENTER_DOOR
 	disappear CHERRYGROVECITY_GRAMPS
 	clearevent EVENT_GUIDE_GENT_VISIBLE_IN_CHERRYGROVE
@@ -312,10 +318,7 @@ GuideGentMovement2:
 	turn_head UP
 	step_end
 
-GuideGentMovement3:
-	step LEFT
-	step LEFT
-	step LEFT
+GuideGentMovement3: ; to the card lab, next to the MART
 	step LEFT
 	step LEFT
 	step LEFT
@@ -327,6 +330,13 @@ GuideGentMovement4:
 	step LEFT
 	step LEFT
 	step LEFT
+	turn_head UP
+	step_end
+
+GuideGentMovement5:
+	step LEFT
+	step LEFT
+	step LEFT
 	step DOWN
 	step LEFT
 	step LEFT
@@ -335,7 +345,7 @@ GuideGentMovement4:
 	turn_head LEFT
 	step_end
 
-GuideGentMovement5:
+GuideGentMovement6:
 	step DOWN
 	step DOWN
 	step RIGHT
@@ -358,7 +368,7 @@ GuideGentMovement5:
 	turn_head UP
 	step_end
 
-GuideGentMovement6:
+GuideGentMovement7:
 	step UP
 	step UP
 	step_end
@@ -456,6 +466,18 @@ GuideGentMartText:
 
 	para "#MON and other"
 	line "useful items."
+	done
+
+GuideGentCardLabText:
+	text "This is DR. MASON's"
+	line "card laboratory."
+
+	para "Go on in, if you"
+	line "have any interest"
+	cont "in card games."
+
+	para "I'm too old for"
+	line "that nonsense!"
 	done
 
 GuideGentRoute30Text:

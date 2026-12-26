@@ -976,20 +976,8 @@ FireClubMasterText:
 EmptyText:
 	done
 
-ColosseumBoosterText:
-	text "COLOSSEUM"
-	done
-
-EvolutionBoosterText:
-	text "EVOLUTION"
-	done
-
-MysteryBoosterText:
-	text "MYSTERY"
-	done
-
-LaboratoryBoosterText:
-	text "LABORATORY"
+EnergyBoosterText:
+	text "ENERGY"
 	done
 
 RonaldNPCName:

@@ -27,84 +27,56 @@ TcgLightningClubEntranceImakuniScript:
 TcgLightningClubEntranceClerkText:
 	text "This is the"
 	line "LIGHTNING CLUB."
-
-	para "Mind the stage"
-	line "lights!"
+	cont "Mind the cables!"
 	done
 
 TcgElectabuzzChapScript:
 	card_trade TcgElectabuzzChap, TCG_CARD_ELECTABUZZ_LV35, TCG_CARD_ELECTABUZZ_LV20, CARD_EVENT_TRADED_ELECTABUZZ
 
 TcgElectabuzzChapAskText:
-	text "Hey! Kid! I've got"
-	line "a <Lv>20"
-	cont "Electabuzz, but"
-	cont "what I really want"
-	cont "is a <Lv>35"
-	cont "Electabuzz! Hey!"
+	text "Psst, kid. I have"
+	line "a <Lv>20 ELECTABUZZ."
+	cont "My act needs a"
+	cont "<Lv>35 one."
 
-	para "Kid! Do you have a"
-	line "<Lv>35 Electabuzz?"
+	para "Want to swap?"
 	done
 
 TcgElectabuzzChapNoText:
-	text "Whoa! Bummer! What"
-	line "a drag! Really"
-	cont "uncool, kid! See"
-	cont "ya, kid!"
+	text "The show must go"
+	line "on, I guess."
 	done
 
 TcgElectabuzzChapNoneText:
-	text "Hey, kid! It's not"
-	line "cool to lie! You"
-	cont "don't own a <Lv>35"
-	cont "Electabuzz! You"
-	cont "could get hurt"
-	cont "lying to me, kid!"
+	text "You don't have a"
+	line "<Lv>35 one, kid. I"
+	cont "know my"
+	cont "ELECTABUZZ."
 	done
 
 TcgElectabuzzChapInDeckText:
-	text "You're gonna trade"
-	line "me your <Lv>35"
-	cont "Electabuzz? Way"
-	cont "cool!… Hey! Wait,"
-	cont "kid! That card's"
-	cont "in your Deck! It"
-	cont "isn't cool to take"
-	cont "that card! You"
-	cont "take good care of"
-	cont "that card! That's"
-	cont "what's best for"
-	cont "that Electabuzz!"
+	text "It's in your deck,"
+	line "kid. Never break"
+	cont "up an act!"
+
+	para "Got a spare?"
 	done
 
 TcgElectabuzzChapYesText:
-	text "You're gonna trade"
-	line "me your <Lv>35"
-	cont "Electabuzz? Way"
-	cont "cool, kid! OK,"
-	cont "I'll trade you my"
-	cont "<Lv>20 Electabuzz"
-	cont "for it!"
+	text "That's show"
+	line "business!"
 	done
 
 TcgElectabuzzChapTradedText:
-	text "<PLAYER> traded a"
-	line "Lv.35 Electabuzz"
-	cont "for a Lv.20"
-	cont "Electabuzz!"
+	text "<PLAYER> traded"
+	line "ELECTABUZZ for"
+	cont "ELECTABUZZ!"
 	done
 
 TcgElectabuzzChapAfterText:
-	text "Whoa! Cool, kid!"
-	line "Thanks for that"
-	cont "<Lv>35 Electabuzz!"
-
-	para "My <Lv>20"
-	line "Electabuzz is a"
-	cont "cool card! Charge"
-	cont "it up with"
-	cont "Electabuzz!"
+	text "We open tomorrow,"
+	line "kid. Front row's"
+	cont "yours."
 	done
 
 
