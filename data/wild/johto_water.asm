@@ -140,7 +140,7 @@ JohtoWaterWildMons:
 	db 4 percent ; encounter rate
 	dbw 24, PSYDUCK
 	dbw 19, POLIWAG
-	dbw 24, GOLDUCK
+	dbw 24, PSYDUCK
 
 	map_id ROUTE_40
 	db 6 percent ; encounter rate
@@ -205,7 +205,7 @@ JohtoWaterWildMons:
 	map_id OLIVINE_CITY
 	db 6 percent ; encounter rate
 	dbw 28, TENTACOOL
-	dbw 23, GOLDUCK
+	dbw 23, PSYDUCK
 	dbw 28, SHELLDER
 
 	map_id ECRUTEAK_CITY

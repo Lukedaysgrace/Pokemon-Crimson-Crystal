@@ -267,18 +267,18 @@ CooltrainermJakeBeatenText:
 	done
 
 CooltrainermJakeAfterBattleText:
-	text "It's going to be"
-	line "tough to win at"
-	cont "the LEAGUE."
+	text "KANTO has eight"
+	line "more BADGES to"
+	cont "earn."
 
 	para "I need to do some"
 	line "more training."
 
 	para "I hear that the"
-	line "LEAGUE's ELITE"
+	line "GYM LEADERS here"
 
-	para "FOUR are tougher"
-	line "than GYM LEADERS."
+	para "are even tougher"
+	line "than JOHTO's."
 	done
 
 CooltrainermGaven3SeenText:

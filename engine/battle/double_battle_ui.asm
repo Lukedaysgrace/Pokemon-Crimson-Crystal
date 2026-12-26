@@ -432,9 +432,11 @@ DB_AISwitchHook::
 	ret
 .none
 	; nothing can come in after all: keep the chosen move
+	; (carry: AI_Switch must not go on to do a singles switch, which clears the
+	; chosen move; DB_AISwitchOrItem sees $ff and leaves the action as it was)
 	ld a, $ff
 	ld [wDBAISwitched], a
-	and a
+	scf
 	ret
 
 DB_AIValidSlot:

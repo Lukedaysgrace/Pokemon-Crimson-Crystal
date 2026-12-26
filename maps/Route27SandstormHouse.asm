@@ -43,8 +43,8 @@ SandstormHouseWomanText1:
 	text "Where are you off"
 	line "to with #MON?"
 
-	para "KANTO's GYMS? Or"
-	line "the LEAGUE?"
+	para "To challenge"
+	line "KANTO's GYMS?"
 
 	para "Are your #MON"
 	line "loyal enough for"
