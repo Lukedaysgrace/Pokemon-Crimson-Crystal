@@ -46,15 +46,12 @@ ViridianPokecenter1FCooltrainerMText:
 	done
 
 ViridianPokecenter1FCooltrainerMText_BlueReturned:
-	text "There are no GYM"
-	line "TRAINERS at the"
-	cont "VIRIDIAN GYM."
+	text "VIRIDIAN's GYM"
+	line "LEADER is back!"
 
-	para "The LEADER claims"
-	line "his policy is to"
-
-	para "win without having"
-	line "any underlings."
+	para "He picked every"
+	line "one of his GYM"
+	cont "TRAINERS himself."
 	done
 
 ViridianPokecenter1FCooltrainerFText:

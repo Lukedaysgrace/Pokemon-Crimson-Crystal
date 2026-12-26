@@ -237,7 +237,7 @@ FishGroups:
 	dbbw 100 percent,     29, MANTYKE
 .Safari_Super:
 	dbbw  22 percent,     30, GOLDEEN
-	dbbw  40 percent,     32, SEAKING
+	dbbw  40 percent,     33, SEAKING
 	dbbw  56 percent,     31, KRABBY
 	dbbw  70 percent,     31, PSYDUCK
 	dbbw  84 percent,     30, DRATINI
