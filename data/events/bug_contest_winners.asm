@@ -19,63 +19,64 @@ BugContestantPointers:
 ; dw 3rd-place mon, score
 ; ComputeAIContestantScores picks one of the three rows and adds 0-15. The
 ; maximum player score is 250.
+; Keep each score at least 15 below the most its mon can earn (rarity + 180).
 
 BugContestant_BugCatcherDon:
 	db BUG_CATCHER, DON
-	dw METAPOD,    152
-	dw CATERPIE,   138
-	dw WEEDLE,     119
+	dw METAPOD,    182
+	dw CATERPIE,   165
+	dw WEEDLE,     149
 
 BugContestant_BugCatcherEd:
 	db BUG_CATCHER, ED
-	dw BUTTERFREE, 168
-	dw KAKUNA,     149
-	dw CATERPIE,   127
+	dw BUTTERFREE, 198
+	dw KAKUNA,     179
+	dw CATERPIE,   157
 
 BugContestant_CooltrainerMNick:
 	db COOLTRAINERM, NICK
-	dw SCYTHER,    178
-	dw PINSIR,     172
-	dw BUTTERFREE, 160
+	dw SCYTHER,    208
+	dw PINSIR,     202
+	dw BUTTERFREE, 190
 
 BugContestant_PokefanMWilliam:
 	db POKEFANM, WILLIAM
-	dw PINSIR,     170
-	dw VENONAT,    158
-	dw PARAS,      144
+	dw PINSIR,     200
+	dw VENONAT,    188
+	dw PARAS,      174
 
 BugContestant_BugCatcherBenny:
 	db BUG_CATCHER, BUG_CATCHER_BENNY
-	dw BUTTERFREE, 165
-	dw WEEDLE,     141
-	dw CATERPIE,   125
+	dw BUTTERFREE, 195
+	dw WEEDLE,     165
+	dw CATERPIE,   155
 
 BugContestant_CamperBarry:
 	db CAMPER, BARRY
-	dw PINSIR,     175
-	dw BEEDRILL,   166
-	dw KAKUNA,     147
+	dw PINSIR,     205
+	dw BEEDRILL,   196
+	dw KAKUNA,     177
 
 BugContestant_PicnickerCindy:
 	db PICNICKER, CINDY
-	dw BUTTERFREE, 169
-	dw METAPOD,    153
-	dw CATERPIE,   132
+	dw BUTTERFREE, 199
+	dw METAPOD,    183
+	dw CATERPIE,   162
 
 BugContestant_BugCatcherJosh:
 	db BUG_CATCHER, JOSH
-	dw SCYTHER,    173
-	dw BUTTERFREE, 162
-	dw METAPOD,    148
+	dw SCYTHER,    203
+	dw BUTTERFREE, 192
+	dw METAPOD,    178
 
 BugContestant_YoungsterSamuel:
 	db YOUNGSTER, SAMUEL
-	dw CATERPIE,   171
-	dw WEEDLE,     135
-	dw KAKUNA,     121
+	dw CATERPIE,   165
+	dw WEEDLE,     165
+	dw KAKUNA,     151
 
 BugContestant_SchoolboyKipp:
 	db SCHOOLBOY, KIPP
-	dw VENONAT,    161
-	dw PARAS,      156
-	dw CATERPIE,   130
+	dw VENONAT,    190
+	dw PARAS,      186
+	dw CATERPIE,   160

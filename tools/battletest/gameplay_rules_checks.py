@@ -34,7 +34,7 @@ def new_game(h, rules=0, hard=False):
         if (m.read('wMapGroup'), m.read('wMapNumber'), m.read('wMapStatus')) == (24, 7, 2):
             h.tick(120)
             return completed
-        if 'WHICH MODE?' in text:
+        if 'WHICH MODE' in text:
             h.tick(40)
             if hard:
                 h.press('down', hold=4, wait=24)

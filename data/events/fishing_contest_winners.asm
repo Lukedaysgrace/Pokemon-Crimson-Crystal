@@ -15,66 +15,66 @@ FishingContestantPointers:
 
 FishingContestantJustin:
 	db FISHER, JUSTIN
-	dw MAGIKARP, 170
-	dw KRABBY,   151
-	dw HORSEA,   130
+	dw MAGIKARP, 165
+	dw KRABBY,   171
+	dw HORSEA,   150
 
 FishingContestantRalph:
 	db FISHER, RALPH1
-	dw QWILFISH, 177
-	dw CHINCHOU, 159
-	dw MAGIKARP, 134
+	dw QWILFISH, 190
+	dw CHINCHOU, 179
+	dw MAGIKARP, 154
 
 FishingContestantArnold:
 	db FISHER, ARNOLD
-	dw REMORAID, 180
-	dw HORSEA,   161
-	dw SHELLDER, 143
+	dw REMORAID, 200
+	dw HORSEA,   181
+	dw SHELLDER, 163
 
 FishingContestantKyle:
 	db FISHER, KYLE
-	dw CORSOLA,  175
-	dw KRABBY,   157
-	dw MAGIKARP, 132
+	dw CORSOLA,  195
+	dw KRABBY,   177
+	dw MAGIKARP, 152
 
 FishingContestantWilton:
 	db FISHER, WILTON1
-	dw MAREANIE, 178
-	dw QWILFISH, 160
-	dw SHELLDER, 140
+	dw MAREANIE, 198
+	dw QWILFISH, 180
+	dw SHELLDER, 160
 
 FishingContestantSamuel:
 	db YOUNGSTER, SAMUEL
-	dw KRABBY,   168
-	dw MAGIKARP, 149
-	dw HORSEA,   129
+	dw KRABBY,   188
+	dw MAGIKARP, 165
+	dw HORSEA,   149
 
 FishingContestantNick:
 	db COOLTRAINERM, NICK
-	dw REMORAID, 179
-	dw QWILFISH, 158
-	dw CHINCHOU, 139
+	dw REMORAID, 199
+	dw QWILFISH, 178
+	dw CHINCHOU, 159
 
 FishingContestantGwen:
 	db COOLTRAINERF, GWEN
-	dw CORSOLA,  176
-	dw HORSEA,   156
-	dw SHELLDER, 137
+	dw CORSOLA,  196
+	dw HORSEA,   176
+	dw SHELLDER, 157
 
 FishingContestantBarry:
 	db CAMPER, BARRY
-	dw HORSEA,   171
-	dw KRABBY,   153
-	dw MAGIKARP, 131
+	dw HORSEA,   190
+	dw KRABBY,   173
+	dw MAGIKARP, 151
 
 FishingContestantCindy:
 	db PICNICKER, CINDY
-	dw CHINCHOU, 173
-	dw SHELLDER, 155
-	dw MAGIKARP, 133
+	dw CHINCHOU, 190
+	dw SHELLDER, 175
+	dw MAGIKARP, 153
 
 FishingContestantWilliam:
 	db POKEFANM, WILLIAM
-	dw MAREANIE, 178
-	dw QWILFISH, 160
-	dw KRABBY,   142
+	dw MAREANIE, 198
+	dw QWILFISH, 180
+	dw KRABBY,   162
