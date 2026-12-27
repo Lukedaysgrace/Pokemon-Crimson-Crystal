@@ -194,6 +194,7 @@ TcgDomeDuels:
 	closetext
 	card_dome_enter TCGPOKEMONDOME_COURTNEY
 	opentext
+	scall TcgDomePrepare
 	writetext TcgCourtneyYesText
 	waitbutton
 	setval TCG_LEGENDARY_MOLTRES_DECK
