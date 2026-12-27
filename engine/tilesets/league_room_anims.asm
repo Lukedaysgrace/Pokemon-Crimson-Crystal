@@ -204,3 +204,6 @@ INCLUDE "data/tilesets/league_room_anims.asm"
 ; Cerulean Gym pool-ladder ripples, run from
 ; TilesetCeruleanGymAnim through LeagueRoomAnimTrampoline.
 INCLUDE "data/tilesets/cerulean_gym_anims.asm"
+
+; Shucks uses the same banked tile player as the gym.
+INCLUDE "data/tilesets/shucks_anims.asm"

@@ -351,7 +351,6 @@ TilesetHoOhWordRoomAnim:
 TilesetKabutoWordRoomAnim:
 TilesetOmanyteWordRoomAnim:
 TilesetAerodactylWordRoomAnim:
-TilesetShucksAnim:
 TilesetVioletGymAnim:
 TilesetGoldenrodGymAnim:
 TilesetMahoganyGymAnim:
@@ -382,6 +381,18 @@ TilesetTcgHallOfHonorAnim:
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  DoneTileAnimation
+
+; One tile per VBlank. Each mirrored panel uses a single animated quadrant.
+TilesetShucksAnim:
+	dw ShucksPanel0, LeagueRoomAnimTrampoline
+	dw ShucksPanel1, LeagueRoomAnimTrampoline
+	dw ShucksPanel2, LeagueRoomAnimTrampoline
+	dw ShucksPanel3, LeagueRoomAnimTrampoline
+	dw ShucksLight0, LeagueRoomAnimTrampoline
+	dw ShucksLight1, LeagueRoomAnimTrampoline
+	dw ShucksLight2, LeagueRoomAnimTrampoline
+	dw ShucksLight3, LeagueRoomAnimTrampoline
+	dw NULL, DoneTileAnimation
 
 TilesetPokeComCenterAnim:
 	dw ExpRelayAlternateStatic, AnimateExpRelayStatic

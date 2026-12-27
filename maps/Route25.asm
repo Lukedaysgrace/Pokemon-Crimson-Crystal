@@ -257,6 +257,8 @@ Route25CrystalBattle:
 	winlosstext Route25CrystalWinText, Route25CrystalLossText
 	setlasttalked ROUTE25_CRYSTAL
 	startbattle
+; After a loss, reloadmapafterbattle whites the player out and ends the script.
+; The event stays unset, so the scene plays again when they come back.
 	ifequal LOSE, .Lost
 	setevent EVENT_BEAT_CRYSTAL_CERULEAN_CAPE
 .Lost:
@@ -264,13 +266,7 @@ Route25CrystalBattle:
 	reloadmapafterbattle
 	playmusic MUSIC_CRYSTAL_ENCOUNTER
 	opentext
-	checkevent EVENT_BEAT_CRYSTAL_CERULEAN_CAPE
-	iffalse .TryAgain
 	farwritetext Route25CrystalAfterText
-	sjump .FinishText
-.TryAgain:
-	farwritetext Route25CrystalTryAgainText
-.FinishText:
 	waitbutton
 	closetext
 	turnobject ROUTE25_CRYSTAL, DOWN
@@ -665,8 +661,9 @@ MovementData_0x19f000:
 
 
 Route25CrystalWinText:
-	text "…All right. You"
-	line "earned it."
+	text "…That's it. I'm"
+	line "done keeping"
+	cont "score."
 	done
 
 Route25CrystalLossText:

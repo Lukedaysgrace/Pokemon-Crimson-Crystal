@@ -505,8 +505,8 @@ CianwoodCityCrystalBeforeText:
 CianwoodCityCrystalWinText:
 	text "What?"
 
-	para "I was sure I had"
-	line "you that time!"
+	para "But I trained for"
+	line "this exact battle!"
 	done
 
 CianwoodCityCrystalLossText:

@@ -52,3 +52,6 @@
 	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 33
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 34
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 35
+	tilecoll COUNTER, WALL, FLOOR, FLOOR ; 36
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 37
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 38

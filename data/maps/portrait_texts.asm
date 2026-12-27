@@ -2139,8 +2139,6 @@ PortraitTexts:
 	db PORTRAIT_CRYSTAL
 	dba Route25CrystalMewEscapedText
 	db PORTRAIT_CRYSTAL
-	dba Route25CrystalTryAgainText
-	db PORTRAIT_CRYSTAL
 	dba SetDayOfWeekConfirmText
 	db PORTRAIT_MOM
 	dba SetDayOfWeekWhatDayText

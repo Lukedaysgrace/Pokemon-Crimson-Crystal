@@ -395,27 +395,25 @@ VioletCityCrystalBeforeText:
 	cont "to help complete"
 	cont "the #DEX."
 
-	para "Since we're both"
+	para "So we're both"
 	line "working toward the"
-	cont "same goal…"
+	cont "same goal!"
 
-	para "I'd like to see"
-	line "how much progress"
-	cont "you've made."
+	para "I just filled half"
+	line "a notebook in the"
+	cont "ACADEMY."
 
-	para "A battle should"
-	line "tell me everything"
-	cont "I need to know."
+	para "But I learn more"
+	line "from one good"
+	cont "battle."
 
-	para "Let's see what"
-	line "you've got."
+	para "Show me what"
+	line "you've got!"
 	done
 
 VioletCityCrystalWinText:
-	text "I see…"
-
-	para "You're stronger"
-	line "than I expected."
+	text "Oh. That's not"
+	line "what I predicted."
 	done
 
 VioletCityCrystalLossText:
@@ -424,11 +422,8 @@ VioletCityCrystalLossText:
 	done
 
 VioletCityCrystalAfterText:
-	text "So that's where I"
-	line "stand."
-
-	para "Now I know what I"
-	line "need to improve."
+	text "I'll have to redo"
+	line "my notes on you."
 
 	para "Next time, I won't"
 	line "be as easy to"

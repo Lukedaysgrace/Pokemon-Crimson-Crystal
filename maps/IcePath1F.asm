@@ -97,19 +97,16 @@ IcePath1FCrystalLeaveMovement:
 	step_end
 
 IcePath1FCrystalBeforeText:
-	text "CRYSTAL: <PLAYER>!"
+	text "CRYSTAL: Whoa!"
 
-	para "I should've known"
-	line "you'd make it this"
-	cont "far."
+	para "…Hi, <PLAYER>."
+	line "I meant to slide"
+	cont "in like that."
 
 	para "BLACKTHORN is just"
-	line "ahead."
-
-	para "So before we move"
-	line "on… I want to"
-	cont "see how far we've"
-	cont "both come."
+	line "ahead. But you're"
+	cont "not getting there"
+	cont "without a battle!"
 	done
 
 IcePath1FCrystalWinText:
@@ -125,27 +122,22 @@ IcePath1FCrystalLossText:
 	done
 
 IcePath1FCrystalAfterText:
-	text "I thought I was"
-	line "prepared for this"
-	cont "battle. But I"
-	cont "still came up"
-	cont "short."
+	text "I had a whole page"
+	line "of notes on your"
+	cont "team."
 
-	para "I think I'll spend"
-	line "a little more time"
-	cont "here. There are"
+	para "I'm going to need"
+	line "a second page."
+
+	para "I'm staying here a"
+	line "while. There are"
 	cont "#MON in this"
 	cont "cave I haven't"
-	cont "finished studying."
-
-	para "When we meet"
-	line "again… I'll have"
-	cont "more than a few"
-	cont "new things to show"
-	cont "you."
+	cont "studied yet."
 
 	para "Take care,"
-	line "<PLAYER>."
+	line "<PLAYER>. Watch"
+	cont "your step!"
 	done
 
 IcePath1F_MapEvents:

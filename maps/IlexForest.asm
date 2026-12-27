@@ -1087,10 +1087,8 @@ IlexForestCrystalBeforeText:
 	done
 
 IlexForestCrystalWinText:
-	text "Oh!"
-
-	para "I wasn't"
-	line "expecting that…"
+	text "Wait! I had a plan"
+	line "for that!"
 	done
 
 IlexForestCrystalLossText:
@@ -1099,12 +1097,10 @@ IlexForestCrystalLossText:
 	done
 
 IlexForestCrystalAfterText:
-	text "Maybe I've been"
-	line "spending too much"
-	cont "time looking for"
-	cont "rare #MON and"
-	cont "should focus a bit"
-	cont "more on training."
+	text "I spent all day"
+	line "shaking trees. I"
+	cont "should've been"
+	cont "training."
 
 	para "There are plenty"
 	line "of trainers"
@@ -1112,10 +1108,8 @@ IlexForestCrystalAfterText:
 	cont "GOLDENROD."
 
 	para "I'll start with"
-	line "them."
-
-	para "I'll see you"
-	line "later, <PLAYER>!"
+	line "them. See you"
+	cont "later, <PLAYER>!"
 	done
 
 IlexForest_MapEvents:

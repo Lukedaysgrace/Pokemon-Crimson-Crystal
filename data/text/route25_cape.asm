@@ -10,11 +10,6 @@ Route25CrystalBeforeText::
 	para "…I'm trying not to"
 	line "shout."
 
-	para "We both want a"
-	line "chance to catch"
-	cont "it. Let's settle"
-	cont "this first."
-
 	para "One battle. Winner"
 	line "gets the first"
 	cont "try."
@@ -47,15 +42,6 @@ Route25CrystalGoCatchItText::
 	cont "observations!"
 	done
 
-Route25CrystalTryAgainText::
-	text "CRYSTAL: I won"
-	line "this round."
-
-	para "Rest your #MON."
-	line "We'll try again"
-	cont "when you're ready."
-	done
-
 Route25CrystalMewCaughtText::
 	text "CRYSTAL: You"
 	line "actually caught"
@@ -84,9 +70,12 @@ Route25CrystalMewCaughtText::
 	para "Take care of MEW,"
 	line "<PLAYER>."
 
-	para "And call me when"
-	line "you find something"
-	cont "impossible again!"
+	para "And the next time"
+	line "something keeps"
+	cont "disappearing…"
+
+	para "I'm calling you"
+	line "first!"
 	done
 
 Route25CrystalMewEscapedText::
