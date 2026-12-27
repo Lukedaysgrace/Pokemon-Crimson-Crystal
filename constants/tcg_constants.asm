@@ -267,7 +267,7 @@ ENDM
 	card_club_town SCIENCE_CLUB, MAHOGANY_TOWN, 6
 	card_club_town FIRE_CLUB, BLACKTHORN_CITY, 9
 	card_club_town CHALLENGE_HALL, GOLDENROD_CITY, 18
-	card_club_town POKEMON_DOME, INDIGO_PLATEAU_POKECENTER_1F, 5
+	card_club_town POKEMON_DOME, CELADON_CITY, 14
 
 ; the object in TCG_CHALLENGE_HALL that can look like any club member
 CUP_OPPONENT_OBJECT EQU 6

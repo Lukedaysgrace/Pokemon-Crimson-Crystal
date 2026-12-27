@@ -103,8 +103,8 @@ TcgTownSignPokemonDome::
 	jumptext .Text
 
 .Text:
-	text "This way to the"
-	line "#MON DOME"
+	text "#MON DOME"
+	line "TRADING CARD GAME"
 
 	para "Home of the four"
 	line "Grand Masters"

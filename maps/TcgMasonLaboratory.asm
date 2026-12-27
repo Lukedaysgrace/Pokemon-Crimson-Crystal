@@ -665,7 +665,7 @@ TcgTech2Script:
 TcgTech2Text:
 	text "All 8 MEDALS open"
 	line "the #MON DOME"
-	cont "at INDIGO PLATEAU."
+	cont "in CELADON CITY."
 
 	para "Four GRAND MASTERS"
 	line "guard the"

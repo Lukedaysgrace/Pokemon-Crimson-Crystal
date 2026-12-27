@@ -81,13 +81,13 @@ def main():
     c = Clubs()
     ids = map_ids()
     places = {name: [(2 * x + 1, 2 * y + 1) for _, (x, y), *_ in buildings] for name, buildings in towns.TOWNS.items()}
-    places[towns.DOME_MAP] = [(2 * towns.DOME_AT[0] + 1, 2 * towns.DOME_AT[1])]
+    places[towns.DOME_MAP] = towns.DOME_DOORS
     for name, doors in places.items():
         town = Town(name)
         center = next(((x, y) for x, y, to in town.warps if 'POKECENTER_1F' in to), None)
         if center is None:
-            center = town.warps[0][:2] if name == towns.DOME_MAP else town.warps[1][:2]
-        front = (center[0], center[1] - 1) if name == towns.DOME_MAP else (center[0], center[1] + 1)
+            center = town.warps[1][:2]
+        front = center[0], center[1] + 1
 
         if args.before:
             old = Town(name, args.before)
@@ -102,7 +102,8 @@ def main():
         for door in doors:
             to = next(t for x, y, t in town.warps if (x, y) == door)
             c.check(town.tiles[door] == 'DOOR', f'{name}: {door} is a door')
-            c.check((door[0] + (1 if name != towns.DOME_MAP else -1), door[1]) in town.signs, f'{name}: the sign beside it')
+            sign_x = door[0] - 1 if name == towns.DOME_MAP and door == doors[0] else door[0] + 1
+            c.check((sign_x, door[1]) in town.signs, f'{name}: the sign beside it')
             c.warp(town.constant, *front)
             c.tick(60)
             for attempt in range(8):  # people walk around
@@ -120,9 +121,11 @@ def main():
                 except RuntimeError:
                     c.tick(30)
             c.tick(40)
+            # picture() advances one frame. Keep NPC movement identical with or without --pictures.
+            exterior = c.picture()
             if args.pictures:
                 args.pictures.mkdir(exist_ok=True, parents=True)
-                c.picture().save(args.pictures / f'{name}_{door[0]}.png')
+                exterior.save(args.pictures / f'{name}_{door[0]}.png')
             c.press('up', 10, 14)
             for _ in range(200):
                 c.tick()
@@ -130,8 +133,9 @@ def main():
                     break
             inside = c.map == ids[to]
             c.tick(40)
+            interior = c.picture()
             if args.pictures:
-                c.picture().save(args.pictures / f'{name}_{door[0]}_in.png')
+                interior.save(args.pictures / f'{name}_{door[0]}_in.png')
             c.press('down', 10, 14)
             for _ in range(250):
                 c.tick()

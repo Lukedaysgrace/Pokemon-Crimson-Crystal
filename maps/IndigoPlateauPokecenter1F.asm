@@ -358,18 +358,14 @@ AbraText:
 	text "ABRA: Aabra…"
 	done
 
-IndigoPlateauTownSignPokemonDome:
-	farsjump TcgTownSignPokemonDome
-
 IndigoPlateauPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	db 4 ; warp events
 	warp_event  5, 13, ROUTE_23, 1
 	warp_event  6, 13, ROUTE_23, 2
 	warp_event  0, 13, POKECENTER_2F, 1
 	warp_event 14,  3, KOGAS_ROOM, 2
-	warp_event  9,  6, TCG_POKEMON_DOME_ENTRANCE, 1
 
 	db 4 ; coord events
 ; The only two tiles next to the stairs at (14, 3).
@@ -378,8 +374,7 @@ IndigoPlateauPokecenter1F_MapEvents:
 	coord_event 16,  4, SCENE_DEFAULT, PlateauRivalBattle1
 	coord_event 17,  4, SCENE_DEFAULT, PlateauRivalBattle2
 
-	db 1 ; bg events
-	bg_event  8,  6, BGEVENT_READ, IndigoPlateauTownSignPokemonDome
+	db 0 ; bg events
 
 	db 7 ; object events
 	object_event  3,  7, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IndigoPlateauPokecenter1FNurseScript, -1
