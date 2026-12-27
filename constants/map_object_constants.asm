@@ -181,6 +181,7 @@ MAPOBJECT_SCREEN_HEIGHT EQU (SCREEN_HEIGHT / 2) + 2
 	const SPRITEMOVEDATA_STILL_BG_ALIGNED     ; 2f; still, 4px lower to sit on BG tiles
 	const SPRITEMOVEDATA_ANIMATED_DOWN        ; 30; walking frames in place, including during text
 	const SPRITEMOVEDATA_PUDDLE               ; 31
+	const SPRITEMOVEDATA_DANCE_IN_PLACE       ; 32
 NUM_SPRITEMOVEDATA EQU const_value
 
 ; MapObjectMovementPattern.Pointers indexes (see engine/overworld/map_objects.asm)
@@ -280,6 +281,7 @@ NUM_SPRITEMOVEDATA EQU const_value
 	const OBJECT_ACTION_APRICORN_ONE_TONE ; 15
 	const OBJECT_ACTION_STAND_BG_ALIGNED  ; 16
 	const OBJECT_ACTION_PUDDLE_SPLASH     ; 17
+	const OBJECT_ACTION_DANCE_IN_PLACE    ; 18
 
 ; Facings indexes (see data/sprites/facings.asm)
 	const_def

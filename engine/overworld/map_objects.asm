@@ -780,13 +780,20 @@ MapObjectMovementPattern:
 	call EndSpriteMovement
 	call IncrementObjectMovementByteIndex
 .MovementSpinRepeat:
-	ld hl, OBJECT_ACTION
-	add hl, bc
-	ld [hl], OBJECT_ACTION_STAND
-	ld hl, OBJECT_RANGE
+	ld hl, OBJECT_MOVEMENTTYPE
 	add hl, bc
 	ld a, [hl]
-	ld a, $20 ; 60fps: was $10
+	cp SPRITEMOVEDATA_DANCE_IN_PLACE
+	ld d, OBJECT_ACTION_STAND
+	ld a, 32
+	jr nz, .spin_wait
+	; Three full walking cycles before each quarter turn.
+	ld d, OBJECT_ACTION_DANCE_IN_PLACE
+	ld a, 3 * 4 * DANCE_POSE_DURATION
+.spin_wait
+	ld hl, OBJECT_ACTION
+	add hl, bc
+	ld [hl], d
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], a

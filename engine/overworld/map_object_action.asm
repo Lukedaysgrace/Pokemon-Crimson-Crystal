@@ -24,6 +24,7 @@ ObjectActionPairPointers:
 	dw SetFacingApricornOneTone,       SetFacingApricornOneTone
 	dw SetFacingStandBGAligned,        SetFacingStandBGAligned
 	dw SetFacingPuddleSplash,          SetFacingStanding
+	dw SetFacingDanceInPlace,          SetFacingDanceInPlace
 
 SetFacingStanding:
 	ld hl, OBJECT_FACING_STEP
@@ -46,6 +47,22 @@ SetFacingStandAction:
 	and 1
 	jr nz, SetFacingStepAction
 	jp SetFacingCurrent
+
+DANCE_POSE_DURATION EQU 16
+
+SetFacingDanceInPlace:
+	ld hl, OBJECT_FLAGS1
+	add hl, bc
+	bit SLIDING_F, [hl]
+	jp nz, SetFacingCurrent
+	; Bits 4-5 select the walking pose at half the usual speed.
+	ld hl, OBJECT_STEP_FRAME
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	assert DANCE_POSE_DURATION == 1 << 4
+	swap a
+	jr SetFacingStepAction.show_pose
 
 SetFacingStepAction:
 	ld hl, OBJECT_FLAGS1
@@ -77,6 +94,7 @@ SetFacingStepAction:
 	rrca
 	rrca
 	rrca ; 60fps: one more shift (anim tick rate doubled)
+.show_pose
 	maskbits NUM_DIRECTIONS
 	ld d, a
 

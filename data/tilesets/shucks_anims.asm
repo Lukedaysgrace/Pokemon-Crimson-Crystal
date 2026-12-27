@@ -1,5 +1,5 @@
 ; The first eight tiles in shucks.png double as the initial lighting state
-; and the four brightness levels of each animation. The two rows pulse
+; and the four brightness levels of each animation. The three rows pulse
 ; together from the center out, without changing the curtain palette.
 shucks_light: MACRO
 	db LEAGUE_ANIM_TILE
