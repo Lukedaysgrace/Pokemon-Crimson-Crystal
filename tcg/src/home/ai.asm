@@ -1,22 +1,16 @@
 ; loads opponent deck at wOpponentDeckID to wOpponentDeck, and initializes wPlayerDuelistType.
-; on a duel against Sam, also loads PRACTICE_PLAYER_DECK to wPlayerDeck.
-; also, sets wRNG1, wRNG2, and wRNGCounter to $57.
+; on the practice duel against Sam, also loads PRACTICE_PLAYER_DECK to wPlayerDeck,
+; and sets wRNG1, wRNG2, and wRNGCounter to $57. his normal duel is like any other: the
+; player's own deck, shuffled, and the AI for general decks.
 LoadOpponentDeck::
 	xor a
 	ld [wIsPracticeDuel], a
 	ld a, [wOpponentDeckID]
-	cp SAMS_NORMAL_DECK_ID
-	jr z, .normal_sam_duel
 	or a ; cp SAMS_PRACTICE_DECK_ID
 	jr nz, .not_practice_duel
-; only practice duels will display help messages, but
-; any duel with Sam will force the PRACTICE_PLAYER_DECK
-;.practice_sam_duel
+; the scripted duel: help messages, and decks that are not shuffled
 	inc a
 	ld [wIsPracticeDuel], a
-.normal_sam_duel
-	xor a
-	ld [wOpponentDeckID], a
 	call SwapTurn
 	ld a, PRACTICE_PLAYER_DECK
 	call LoadDeck

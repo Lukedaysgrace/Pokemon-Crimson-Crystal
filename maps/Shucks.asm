@@ -1304,7 +1304,7 @@ Shucks_MapEvents:
 	bg_event  5, 10, BGEVENT_READ, ShucksPoolTableScript
 	bg_event  3,  9, BGEVENT_READ, ShucksPoolTableScript
 	bg_event  6,  9, BGEVENT_READ, ShucksPoolTableScript
-	bg_event  1,  9, BGEVENT_READ, ShucksCueRackScript
+	bg_event  1,  7, BGEVENT_READ, ShucksCueRackScript
 	bg_event  2,  3, BGEVENT_READ, ShucksBottleShelfScript
 	bg_event 11,  3, BGEVENT_READ, ShucksSpeakerScript
 	bg_event 19,  3, BGEVENT_READ, ShucksSpeakerScript

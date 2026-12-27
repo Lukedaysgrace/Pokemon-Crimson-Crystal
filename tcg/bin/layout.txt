@@ -1,19 +1,19 @@
 Bank  used  free  contents
 common block: 7458 bytes (130 of stubs), in each of 16 code banks
  $c0 16384     0  code: Duel 1 (66 stubs), AnimData93, Duel3dAttackGfx
- $c1 16383     1  code: Duel 2 (53 stubs), AnimData166, AnimFrameTable77
- $c2 16383     1  code: Duel 3 (15 stubs), DuelFlameGfx
+ $c1 16379     5  code: Duel 2 (53 stubs), AnimFrameTableGR_55
+ $c2 16383     1  code: Duel 3 (15 stubs), FlightPackTilemap
  $c3 16382     2  code: Duel 4 (28 stubs), LegendsPackTilemap, MurrayPortrait
- $c4 16376     8  code: AI 1 (29 stubs), AnimData126
+ $c4 16379     5  code: AI 1 (29 stubs), DuelSlashGfx
  $c5 16384     0  code: AI 2 (29 stubs), AnimFrameTableGR_3C
- $c6 16384     0  code: AI 3 (30 stubs), DuelFireSpinGfx, GlowPal, DefaultDmgPal
+ $c6 16384     0  code: AI 3 (30 stubs), DuelFireSpinGfx, AnimData166, DefaultDmgPal
  $c7 16381     3  code: Effects 1 (28 stubs), AnimData102, AnimFrameTableGR_4C
  $c8 16384     0  code: Effects 2 (83 stubs), AnimData92
- $c9 16384     0  code: Effects 3 (115 stubs), AnimFrameTable22
+ $c9 16384     0  code: Effects 3 (115 stubs), DuelLightningGfx
  $ca 16384     0  code: Effects 4 (133 stubs), AnimFrameTable79
  $cb 16384     0  code: Collection (5 stubs), AnimData98, AnimFrameTable37
  $cc 16384     0  code: Deck Menus (12 stubs), BoosterOAMPal, AnimFrameTableGR_46
- $cd 16382     2  code: Menus (13 stubs), AnimFrameTable31, GenePortrait
+ $cd 16382     2  code: Menus (13 stubs), AnimFrameTable22, GenePortrait
  $ce 16384     0  code: Graphics (0 stubs), AnimData97, RobertPortrait, SaraPortrait
  $cf 16375     9  code: Tables (15 stubs), AnimFrameTableGR_52, DavidPortrait
  $d0 16382     2  AnimFrameTable24, Text 1
@@ -29,11 +29,11 @@ common block: 7458 bytes (130 of stubs), in each of 16 code banks
  $da 16384     0  Gfx 1
  $db 16384     0  Colosseum1Gfx, Evolution1Gfx, AnimData172 and 6 more
  $dc 16384     0  AnimFrameTable49, Card Gfx 1
- $dd 16382     2  AnimFrameTable34, AnimData170, Card Gfx 2
- $de 16381     3  AnimFrameTable29, ParalysisPal, Card Gfx 3
+ $dd 16381     3  DuelWhirlwindGfx, AnimData170, Card Gfx 2
+ $de 16381     3  AnimFrameTable29, AnimData171, Card Gfx 3
  $df 16383     1  AnimFrameTable58, Card Gfx 4
  $e0 16384     0  AnimFrameTable76, Card Gfx 5
- $e1 16381     3  DuelHyperBeamGfx, SleepPal, Card Gfx 6
+ $e1 16381     3  DuelHyperBeamGfx, GlowPal, Card Gfx 6
  $e2 16383     1  AnimData247, Card Gfx 7
  $e3 16382     2  AnimFrameTableGR_45, Card Gfx 8
  $e4 16378     6  DuelDamageGfx, Card Gfx 9
@@ -43,13 +43,13 @@ common block: 7458 bytes (130 of stubs), in each of 16 code banks
  $e8 16381     3  DuelBigLightningGfx, AnimData163, Card Gfx 13
  $e9 16378     6  AnimFrameTable39, Card Gfx 14
  $ea 16384     0  AnimData111, AnimFrameTable63, Card Gfx 15
- $eb 16382     2  AnimFrameTable72, AnimData171, Card Gfx 16
+ $eb 16375     9  AnimData126, Card Gfx 16
  $ec 16378     6  DuelStringGfx, Card Gfx 17
  $ed 16383     1  AnimData103, Card Gfx 18
  $ee 16378     6  DuelCoinHurlGfx, Card Gfx 19
  $ef 16382     2  DuelHydroPumpGfx, AnimFrameTableGR_4Bb, ImakuniPortrait and 1 more
  $f0 16384     0  DuelSpeedGfx, Audio 1
- $f1 16383     1  DuelSlashGfx, Audio 2
+ $f1 16383     1  DuelFlameGfx, Audio 2
  $f2 16377     7  AnimFrameTable61, Audio 3
  $f3 16381     3  AnimFrameTable28, AnimFrameTableGR_3B, AnimFrameTableGR_3F and 4 more
  $f4 16384     0  NewCardPointers, PotionEnergyCard, FullHealEnergyCard and 221 more
@@ -60,6 +60,6 @@ common block: 7458 bytes (130 of stubs), in each of 16 code banks
  $f9 16375     9  DuelPlanetGfx, AnimFrameTable51, AnimFrameTable53 and 12 more
  $fa 16379     5  CardsInOrder, CardOrders, DuelResultGfx and 17 more
  $fb 16376     8  DuelPsychicGfx, DuelLeerGfx, DuelWhipGfx and 26 more
- $fc 16382     2  DuelGlowGfx, DuelHitGfx, DuelThunderGfx and 60 more
- $fd 15423   961  ColosseumTilemap, ColosseumCGBTilemap, EvolutionTilemap and 265 more
-62 banks, 1112 bytes free in them
+ $fc 16384     0  DuelGlowGfx, DuelHitGfx, DuelThunderGfx and 59 more
+ $fd 15479   905  ColosseumTilemap, ColosseumCGBTilemap, EvolutionTilemap and 268 more
+62 banks, 1063 bytes free in them

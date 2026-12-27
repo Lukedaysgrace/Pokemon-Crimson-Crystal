@@ -7,11 +7,20 @@ LoadShucksObjectPalette::
 	ld a, [wMapNumber]
 	cp MAP_SHUCKS
 	jr nz, LoadKarensRoomObjectPalette
+	; The stools use the otherwise unused rock slot in Shucks.
+	ld hl, .Cushion
+	ld de, wOBPals1 palette PAL_OW_ROCK color 1
+	ld bc, 3 * PAL_COLOR_SIZE
+	ld a, BANK(wOBPals1)
+	call FarCopyWRAM
 	ld hl, ShucksElektraPalette
 	ld de, wOBPals1 palette PAL_OW_PURPLE
 	ld bc, 1 palettes
 	ld a, BANK(wOBPals1)
 	jp FarCopyWRAM
+
+.Cushion:
+	RGB 21, 09, 13, 14, 04, 08, 09, 02, 05 ; highlight, chair red, shadow
 
 ShucksElektraPalette:
 	RGB 31,31,31, 31,19,10, 20,01,19, 00,00,00 ; Elektra: PAL_OW_PURPLE

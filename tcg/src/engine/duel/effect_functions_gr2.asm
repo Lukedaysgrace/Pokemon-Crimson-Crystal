@@ -1004,9 +1004,13 @@ FlameInferno_AIEffect:
 	call SetExpectedAIDamage
 	ret
 
+; output: [hTemp_ffa0] = number of cards to discard, and the cards in hTempList + 1,
+; $ff-terminated, like FlameInferno_PlayerSelectEffect
 FlameInferno_AISelectEffect:
 	xor a ; 0 cards
 	ldh [hTemp_ffa0], a
+	dec a ; $ff
+	ldh [hTempList + 1], a ; the list has to end even if nothing is chosen
 
 	call CreateListOfFireEnergyAttachedToArena
 	ret c ; no fire energies to discard
@@ -1015,7 +1019,7 @@ FlameInferno_AISelectEffect:
 	; first check if defending card can be KO'd with no discard
 	ld a, DUELVARS_ARENA_CARD_HP
 	call GetNonTurnDuelistVariable
-	cp 10
+	cp 20
 	ret c ; can be KO'd, no need to boost damage
 
 	; if defending card can be KO'd with 1 or 2 discards, then do it
@@ -1027,16 +1031,18 @@ FlameInferno_AISelectEffect:
 	jr c, .got_num_to_discard ; 40 <= hp < 60
 	; else, only discard if has more than 2 fire energies
 	ld a, c
-	cp 1
-	ret z ; only one fire, don't discard
+	cp 3
+	ret c
 .got_num_to_discard
-	ld hl, wDuelTempList
-	ld de, hTemp_ffa0
-	ld a, b
-	cp c
+	ld a, c
+	cp b
 	ret c ; need more cards to discard than has attached
+	ld a, b
+	ldh [hTemp_ffa0], a
 
 	; select first b cards to discard
+	ld hl, wDuelTempList
+	ld de, hTempList + 1
 .loop_select_cards
 	ld a, [hli]
 	ld [de], a

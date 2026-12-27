@@ -446,6 +446,13 @@ IsCurrentMapInWeatherArea:
 ; Particle graphics and animation
 
 LoadWeatherGraphics::
+	ld a, [wMapTileset]
+	cp TILESET_SHUCKS
+	jr nz, .weather
+	ld de, ShucksCushionGFX
+	ld c, 1
+	jr .load
+.weather
 	ldh a, [hCurWeather]
 	cp OW_WEATHER_RAIN
 	jr z, .rain
@@ -595,6 +602,9 @@ DoOverworldWeatherInFront::
 
 DoOverworldWeather::
 ; Called after InitSprites, for every weather that layers behind the map.
+	ld a, [wMapTileset]
+	cp TILESET_SHUCKS
+	jp z, RenderShucksCushions
 	call PetalsDrawInFront
 	ret c
 _DoOverworldWeather:
@@ -1203,6 +1213,110 @@ RenderPondReflections:
 	ld a, d
 	ld d, e
 	jp AppendWeatherParticle
+
+; The cushion crosses into the BG tiles containing the wooden legs.
+; Use one idle weather tile behind the patrons for the shaded upholstery.
+ShucksCushionGFX:
+	dw `00112200
+	dw `11122222
+	dw `12222222
+	dw `22222223
+	dw `32222333
+	dw `00333300
+	dw 0, 0
+
+RenderShucksCushions:
+	ld a, [wPlayerStepFlags]
+	and a
+	call z, SetPondCamera
+	call SetPondBase
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wGlassyPondBaseX)
+	ldh [rSVBK], a
+	ld hl, wGlassyPondBaseY
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld de, 4 * 16 + 5
+	add hl, de
+	call RenderPondReflections.OnScreenY
+	ld b, a
+	ld hl, wGlassyPondBaseX
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop af
+	ldh [rSVBK], a
+	ld a, b
+	and a
+	ret z
+	; Start with the empty stool on the right, then x = 5, 3, 1.
+	ld de, 7 * 16 + 4
+	add hl, de
+	; Even the rightmost stool is within 256 pixels of the left edge
+	; at the western map boundary. A negative position is offscreen.
+	ld a, h
+	and a
+	ret nz
+	ld e, 4
+.loop
+	ld a, l
+	and a
+	ret z
+	cp SCREEN_WIDTH_PX + TILE_WIDTH
+	jr nc, .next
+	ld c, a
+	ld a, [wVramState]
+	bit 6, a
+	jr z, .draw
+	push hl
+	push bc
+	call .CheckWindow
+	pop bc
+	pop hl
+	jr nc, .next
+.draw
+	ld d, VRAM_BANK_1 | PAL_OW_ROCK
+	ld a, WEATHER_TILE
+	call AppendWeatherParticle
+	ret c
+.next
+	ld a, l
+	sub 32
+	ret c
+	ld l, a
+	dec e
+	jr nz, .loop
+	ret
+
+.CheckWindow:
+; Like map objects, don't draw over text or menus. The stool spans two
+; columns and two rows in the stationary window tilemap.
+	ld a, c
+	sub TILE_WIDTH + 4
+	srl a
+	srl a
+	srl a
+	ld c, a
+	ld a, b
+	sub 2 * TILE_WIDTH + 5
+	srl a
+	srl a
+	srl a
+	ld b, a
+	call Coord2Tile
+	call .CheckRow
+	ret nc
+	ld bc, SCREEN_WIDTH - 1
+	add hl, bc
+.CheckRow:
+	ld a, [hli]
+	cp FIRST_REGULAR_TEXT_CHAR
+	ret nc
+	ld a, [hl]
+	cp FIRST_REGULAR_TEXT_CHAR
+	ret
 
 SetPondCamera:
 ; wGlassyPondCamera = wPlayerBGMapOffset + 16 * wX/YCoord. Call only while

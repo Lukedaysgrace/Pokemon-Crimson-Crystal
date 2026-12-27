@@ -4,7 +4,7 @@ DeckPointers::
 	dw UnnamedDeck2
 	dw SamsPracticeDeck
 	dw PracticePlayerDeck
-	dw SamsPracticeDeck
+	dw SamsNormalDeck
 	dw CharmanderAndFriendsDeck
 	dw CharmanderExtraDeck
 	dw SquirtleAndFriendsDeck
@@ -615,6 +615,27 @@ SamsPracticeDeck:
 	deck_list_end
 	tx SamsPracticeDeckName
 
+; Sam's duel for 2 Prizes, against whatever deck the player has. Easier than the clubs: only
+; Basic Pokemon
+SamsNormalDeck:
+	deck_list_start
+	card_item FIGHTING_ENERGY,         14
+	card_item LIGHTNING_ENERGY,        14
+	card_item PIKACHU_LV12,            2
+	card_item MAGNEMITE_LV15,          2
+	card_item VOLTORB,                 3
+	card_item SANDSHREW,               3
+	card_item DIGLETT,                 3
+	card_item SPEAROW,                 3
+	card_item MEOWTH_LV15,             3
+	card_item BILL,                    2
+	card_item ENERGY_SEARCH,           4
+	card_item SWITCH,                  2
+	card_item POTION,                  1
+	card_item FULL_HEAL,               4
+	deck_list_end
+	tx SamsPracticeDeckName
+
 CharmanderAndFriendsDeck:
 	deck_list_start
 	card_item FIRE_ENERGY,      10
@@ -936,11 +957,15 @@ LegendaryArticunoDeck:
 	deck_list_start
 	card_item WATER_ENERGY,     25
 	card_item SEEL,              4
-	card_item DEWGONG,           3
-	card_item LAPRAS,            4
-	card_item ARTICUNO_LV37,     2
-	card_item ARTICUNO_LV35,     2
-	card_item CHANSEY,           3
+	card_item DEWGONG,           1
+	card_item DEWGONG_LV24,      2
+	card_item LAPRAS,            2
+	card_item LAPRAS_LV24,       2
+	card_item MARILL,            1
+	card_item ARTICUNO_LV37,     1
+	card_item ARTICUNO_LV35,     1
+	card_item ARTICUNO_LV34,     2
+	card_item CHANSEY,           2
 	card_item DITTO,             2
 	card_item PROFESSOR_OAK,     2
 	card_item POKEMON_TRADER,    2
@@ -1102,9 +1127,9 @@ StrangePsyshockDeck:
 	card_item ALAKAZAM_LV45,            1
 	card_item MR_MIME,                  3
 	card_item JYNX_LV27,                3
+	card_item DROWZEE,                  2
 	card_item MEWTWO_LV54,              3
 	card_item MEWTWO_LV67,              1
-	card_item CHANSEY,                  2
 	card_item KANGASKHAN_LV36,          2
 	card_item PROFESSOR_OAK,            2
 	card_item BILL,                     3
@@ -1250,13 +1275,13 @@ LegendaryRonaldDeck:
 	card_item FIRE_ENERGY,             20
 	card_item DOUBLE_COLORLESS_ENERGY,  4
 	card_item FLAREON_LV28,             2
+	card_item FLAREON_LV22,             1
 	card_item MOLTRES_LV37,             2
-	card_item MOLTRES_LV40,             1
 	card_item ARTICUNO_LV37,            1
 	card_item ZAPDOS_LV68,              1
-	card_item KANGASKHAN,               2
+	card_item KANGASKHAN,               1
 	card_item KANGASKHAN_LV36,          2
-	card_item EEVEE,                    3
+	card_item EEVEE,                    4
 	card_item DRATINI,                  3
 	card_item DRAGONAIR,                2
 	card_item DRAGONITE_LV41,           2
@@ -1264,8 +1289,8 @@ LegendaryRonaldDeck:
 	card_item BILL,                     3
 	card_item POKEMON_TRADER,           1
 	card_item POKEMON_BREEDER,          2
-	card_item ENERGY_REMOVAL,           2
 	card_item SWITCH,                   2
+	card_item POTION,                   2
 	card_item SCOOP_UP,                 2
 	card_item PLUSPOWER,                1
 	deck_list_end
@@ -1356,10 +1381,10 @@ ExcavationDeck:
 	card_item OMASTAR,            1
 	card_item SANDSHREW,          2
 	card_item SANDSHREW_LV15,     2
-	card_item SANDSLASH,          1
+	card_item SANDSLASH,          2
 	card_item CUBONE,             3
 	card_item CUBONE_LV14,        1
-	card_item MAROWAK_LV32,       1
+	card_item MAROWAK_LV32,       2
 	card_item KABUTO,             2
 	card_item KABUTO_LV22,        1
 	card_item AERODACTYL_LV30,    1
@@ -1367,7 +1392,6 @@ ExcavationDeck:
 	card_item BILL,               2
 	card_item ENERGY_SEARCH,      2
 	card_item MYSTERIOUS_FOSSIL,  4
-	card_item FOSSIL_EXCAVATION,  2
 	card_item DEFENDER,           2
 	card_item POTION,             3
 	deck_list_end
@@ -1498,7 +1522,7 @@ SoundoftheWavesDeck:
 PikachuDeck:
 	deck_list_start
 	card_item WATER_ENERGY,              6
-	card_item LIGHTNING_ENERGY,         16
+	card_item LIGHTNING_ENERGY,         18
 	card_item PIKACHU_LV13,              1
 	card_item PIKACHU_LV14,              1
 	card_item PIKACHU_LV16,              1
@@ -1506,15 +1530,16 @@ PikachuDeck:
 	card_item FLYING_PIKACHU,            4
 	card_item SURFING_PIKACHU_LV13,      2
 	card_item SURFING_PIKACHU_ALT_LV13,  2
-	card_item RAICHU_LV33,               1
-	card_item RAICHU_LV40,               2
+	card_item RAICHU_LV40,               3
 	card_item RAICHU_LV45,               1
+	card_item PROFESSOR_OAK,             1
 	card_item BILL,                      4
-	card_item SWITCH,                    4
-	card_item POKE_BALL,                 4
+	card_item SWITCH,                    2
+	card_item POKE_BALL,                 3
+	card_item PLUSPOWER,                 3
 	card_item POTION,                    4
 	card_item SUPER_POTION,              2
-	card_item FULL_HEAL,                 4
+	card_item FULL_HEAL,                 1
 	deck_list_end
 	tx PikachuDeckName
 
@@ -1546,27 +1571,26 @@ BoomBoomSelfdestructDeck:
 PowerGeneratorDeck:
 	deck_list_start
 	card_item LIGHTNING_ENERGY,        25
-	card_item PIKACHU_LV5,              2
 	card_item PIKACHU_LV12,             2
 	card_item FLYING_PIKACHU_ALT_LV12,  1
-	card_item RAICHU_LV40,              1
+	card_item RAICHU_LV40,              2
+	card_item ELECTABUZZ_LV35,         3
 	card_item MAGNEMITE_LV13,           1
 	card_item MAGNEMITE_LV14,           2
 	card_item MAGNETON_LV28,            1
 	card_item VOLTORB,                  2
-	card_item VOLTORB_LV8,              2
-	card_item ELECTRODE_LV42,           1
+	card_item ELECTRODE_LV42,           2
 	card_item JOLTEON_LV29,             1
+	card_item ZAPDOS_LV40,             1
+	card_item ZAPDOS_LV64,             1
 	card_item EEVEE,                    2
-	card_item EEVEE_LV9,                2
-	card_item BILL,                     1
+	card_item PROFESSOR_OAK,           1
+	card_item BILL,                     2
 	card_item POKE_BALL,                2
 	card_item POKEMON_TRADER,           2
-	card_item ENERGY_SEARCH,            2
 	card_item SWITCH,                   3
 	card_item DEFENDER,                 1
 	card_item POTION,                   3
-	card_item FULL_HEAL,                1
 	deck_list_end
 	tx PowerGeneratorDeckName
 
@@ -1694,8 +1718,7 @@ NapTimeDeck:
 	card_item SWITCH,                   2
 	card_item PLUSPOWER,                3
 	card_item GUST_OF_WIND,             1
-	card_item SLEEP,                    1
-	card_item POTION,                   2
+	card_item POTION,                   3
 	deck_list_end
 	tx NapTimeDeckName
 
