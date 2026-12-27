@@ -6,9 +6,10 @@ Serial::
 	push de
 	push hl
 
+	; The Battle Tower menu sets this to ignore the link cable.
 	ldh a, [hMobileReceive]
 	and a
-	jr nz, .mobile
+	jr nz, .end
 
 	ld a, [wPrinterConnectionOpen]
 	bit 0, a
@@ -33,10 +34,6 @@ Serial::
 	ld a, (1 << rSC_ON) | (0 << rSC_CLOCK)
 	ldh [rSC], a
 	jr .player2
-
-.mobile
-	call MobileReceive
-	jr .end
 
 .printer
 	call PrinterReceive

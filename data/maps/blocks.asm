@@ -38,16 +38,6 @@ Route10South_Blocks:
 	INCBIN "maps/Route10South.ablk"
 
 Pokecenter2F_Blocks:
-CinnabarPokecenter2FBeta_Blocks:
-CeruleanPokecenter2FBeta_Blocks:
-Route10Pokecenter2FBeta_Blocks:
-VermilionPokecenter2FBeta_Blocks:
-PewterPokecenter2FBeta_Blocks:
-FuchsiaPokecenter2FBeta_Blocks:
-LavenderPokecenter2FBeta_Blocks:
-CeladonPokecenter2FBeta_Blocks:
-ViridianPokecenter2FBeta_Blocks:
-SaffronPokecenter2FBeta_Blocks:
 	INCBIN "maps/Pokecenter2F.ablk"
 
 Route41_Blocks:: ; also read by engine/tilesets/ocean_water.asm
@@ -934,12 +924,6 @@ GoldenrodPokecenter1F_Blocks:
 
 PokecomCenterAdminOfficeMobile_Blocks:
 	INCBIN "maps/PokecomCenterAdminOfficeMobile.ablk"
-
-MobileTradeRoom_Blocks:
-	INCBIN "maps/MobileTradeRoom.ablk"
-
-MobileBattleRoom_Blocks:
-	INCBIN "maps/MobileBattleRoom.ablk"
 
 BattleTowerHallway_Blocks:
 	INCBIN "maps/BattleTowerHallway.ablk"

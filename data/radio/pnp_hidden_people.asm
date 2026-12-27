@@ -6,7 +6,7 @@ PnPAlwaysHidden: MACRO
 	db RIVAL3
 	db PETREL_DIRECTOR
 	db AGATHA
-	db WILL ; retired League member
+	db UNUSED_CLASS_0B
 	db RED2
 	db BLUE_CLOAK
 	db GREEN

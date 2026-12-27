@@ -159,7 +159,3 @@ DoPoisonStep::
 .PoisonFaintText:
 	text_far UnknownText_0x1c0acc
 	text_end
-
-.PoisonWhiteOutText:
-	text_far UnknownText_0x1c0ada
-	text_end

@@ -89,7 +89,6 @@ TrainerStatExpMatchingPolicy:
 	db CAL, 2
 	db EXECUTIVEM, 2
 	db EXECUTIVEF, 2
-	db WILL, 2
 	db AGATHA, 2
 
 	db -1

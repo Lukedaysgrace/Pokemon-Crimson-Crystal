@@ -1,5 +1,3 @@
-GFX_49c0c:
-INCBIN "gfx/unknown/049c0c.2bpp"
 
 MainMenu:
 	; Fade out the last screen, then stay white until MainMenuJoypadLoop fades in.
@@ -50,16 +48,12 @@ MainMenu:
 	db "NEW GAME@"
 	db "OPTION@"
 	db "MYSTERY GIFT@"
-	db "MOBILE@"
-	db "MOBILE STUDIUM@"
 
 .Jumptable:
 	dw MainMenu_Continue
 	dw MainMenu_NewGame
 	dw MainMenu_Options
 	dw MainMenu_MysteryGift
-	dw MainMenu_Mobile
-	dw MainMenu_MobileStudium
 
 CONTINUE       EQU 0
 NEW_GAME       EQU 1
@@ -254,10 +248,6 @@ MainMenu_PrintCurrentTimeAndDay:
 	call PrintNum
 	ret
 
-.min
-; unused
-	db "min.@"
-
 .PrintTimeNotSet:
 	hlcoord 1, 14
 	ld de, .TimeNotSet
@@ -266,11 +256,6 @@ MainMenu_PrintCurrentTimeAndDay:
 
 .TimeNotSet:
 	db "TIME NOT SET@"
-
-.UnusedText:
-	; Clock time unknown
-	text_far UnknownText_0x1c5182
-	text_end
 
 .PlaceCurrentDay:
 	push de

@@ -166,11 +166,6 @@ DayCareAskDepositPokemon:
 	scf
 	ret
 
-.DummyText:
-	;
-	text_far _DaycareDummyText
-	text_end
-
 DayCare_DepositPokemonText:
 	ld a, DAYCARETEXT_DEPOSIT
 	call PrintDayCareText

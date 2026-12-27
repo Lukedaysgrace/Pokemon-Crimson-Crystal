@@ -11,7 +11,7 @@ TrainerClassDVs:
 	dn 15, 15, 15, 15 ; CLAIR
 	dn 15, 15, 15, 15 ; RIVAL1
 	dn  9,  8,  8,  8 ; POKEMON_PROF
-	dn 15, 15, 15, 15 ; WILL
+	dn 15, 15, 15, 15 ; UNUSED_CLASS_0B
 	dn 15, 15, 15, 15 ; CAL
 	dn 15, 15, 15, 15 ; BRUNO
 	dn 15, 15, 15, 15 ; KAREN

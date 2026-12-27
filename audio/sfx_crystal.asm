@@ -56,13 +56,6 @@ Sfx_DittoTransform_Ch5:
 	sound __,  5, $42, $04c2
 	endchannel
 
-Sfx_IntroSuicune1:
-	musicheader 1, 8, Sfx_IntroSuicune1_Ch8
-
-Sfx_IntroSuicune1_Ch8:
-	noise __,  2, $58, $59
-	noise __,  3, $91, $23
-	endchannel
 
 Sfx_IntroPichu:
 	musicheader 1, 5, Sfx_IntroPichu_Ch5
@@ -196,49 +189,6 @@ Sfx_TwoPcBeeps_Ch5:
 	sound __,  3, $28, $07c2
 	endchannel
 
-Sfx_4NoteDitty:
-	musicheader 3, 5, Sfx_4NoteDitty_Ch5
-	musicheader 1, 6, Sfx_4NoteDitty_Ch6
-	musicheader 1, 7, Sfx_4NoteDitty_Ch7
-
-Sfx_4NoteDitty_Ch5:
-	togglesfx
-	dutycycle $2
-	notetype $2, $e8
-	pitchoffset 0, D_
-	octave 4
-	note C_, 2
-	intensity $48
-	note C_, 2
-	intensity $e8
-	note G_, 2
-	intensity $48
-	note G_, 2
-	octave 5
-	intensity $e8
-	note E_, 2
-	intensity $48
-	note E_, 2
-	octave 6
-	intensity $e8
-	note C_, 2
-	intensity $43
-	note C_, 16
-	endchannel
-
-Sfx_4NoteDitty_Ch6:
-	togglesfx
-	notetype $2, $b8
-	note __, 9
-	note __, 16
-	endchannel
-
-Sfx_4NoteDitty_Ch7:
-	togglesfx
-	notetype $2, $b8
-	note __, 9
-	note __, 16
-	endchannel
 
 Sfx_Twinkle:
 	musicheader 1, 5, Sfx_Twinkle_Ch5

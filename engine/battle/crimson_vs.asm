@@ -347,8 +347,7 @@ CrimsonVSIsBoss:
 	db EXECUTIVEM
 	db EXECUTIVEF
 	db MYSTICALMAN ; Eusine
-	db WILL ; unused League classes, kept in case they return
-	db AGATHA
+	db AGATHA ; unused League class, kept in case she returns
 	db -1
 
 CrimsonVSSound:

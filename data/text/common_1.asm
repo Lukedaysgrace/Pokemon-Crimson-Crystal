@@ -107,53 +107,6 @@ _CameToItsSensesText::
 	line "to its senses."
 	done
 
-_EnterNewPasscodeText::
-	text "Please enter any"
-	line "four-digit number."
-	done
-
-_ConfirmPasscodeText::
-	text "Enter the same"
-	line "number to confirm."
-	done
-
-_PasscodesNotSameText::
-	text "That's not the"
-	line "same number."
-	done
-
-_PasscodeSetText::
-	text "Your PASSCODE has"
-	line "been set."
-
-	para "Enter this number"
-	line "next time to open"
-	cont "the CARD FOLDER."
-
-	para ""
-	done
-
-_FourZerosInvalidText::
-	text "0000 is invalid!"
-
-	para ""
-	done
-
-_EnterPasscodeText::
-	text "Enter the CARD"
-	next "FOLDER PASSCODE."
-	done
-
-_IncorrectPasscodeText::
-	text "Incorrect"
-	line "PASSCODE!"
-
-	para ""
-	done
-
-_CardFolderOpenText::
-	text "CARD FOLDER open.@"
-	text_end
 
 _OakTimeText1::
 	text "<……><……><……><……><……><……>"
@@ -399,59 +352,6 @@ _TradingText9::
 	text "."
 	done
 
-_TradingText10::
-	text_ram wPlayerTrademonSenderName
-	text " will"
-	line "trade @"
-	text_ram wPlayerTrademonSpeciesName
-	text_end
-
-	text_end ; unused
-
-_TradingText11::
-	text "for @"
-	text_ram wOTTrademonSenderName
-	text "'s"
-	line "@"
-	text_ram wOTTrademonSpeciesName
-	text "."
-	done
-
-_TradingText12::
-	text_ram wPlayerTrademonSenderName
-	text "'s"
-	line "@"
-	text_ram wPlayerTrademonSpeciesName
-	text " trade…"
-	done
-
-_TradingText13::
-	text "Take good care of"
-	line "@"
-	text_ram wOTTrademonSpeciesName
-	text "."
-	done
-
-_TradingText14::
-	text_ram wPlayerTrademonSenderName
-	text "'s"
-	line "@"
-	text_ram wPlayerTrademonSpeciesName
-	text " trade…"
-	done
-
-_TradingText15::
-	text "Take good care of"
-	line "@"
-	text_ram wOTTrademonSpeciesName
-	text "."
-	done
-
-_TradingText16::
-	text_ram wOTTrademonSpeciesName
-	text " came"
-	line "back!"
-	done
 
 ; Oak's Pokémon Talk
 
@@ -1076,42 +976,6 @@ Text_EnemyUsedOn::
 	text "!"
 	prompt
 
-UnknownText_0x1bd19a::
-	text "A new CARD arrived"
-	line "from @"
-	text_ram wStringBuffer2
-	text "."
-	done
-
-UnknownText_0x1bd1ba::
-	text "Put this CARD in"
-	line "the CARD FOLDER?"
-	done
-
-UnknownText_0x1bd1dd::
-	text_ram wStringBuffer2
-	text "'s CARD was"
-	line "listed as no.@"
-	text_decimal wStringBuffer1, 1, 2
-	text "."
-	prompt
-
-UnknownText_0x1bd211::
-	text "Link terminated."
-	done
-
-UnknownText_0x1bd223::
-	text "Closing link."
-	done
-
-UnknownText_0x1bd286::
-	text "Trading @"
-	text_ram wStringBuffer2
-	text_start
-	line "for @"
-	text_ram wStringBuffer1
-	text "…"
-	done
 
 UnknownText_0x1bd2bc::
 	text "Which floor?"
@@ -1492,9 +1356,6 @@ _MomVisitingText13::
 	line "you can."
 	done
 
-_DaycareDummyText::
-	text_start
-	done
 
 _DayCareManIntroText::
 	text "I'm the DAY-CARE"

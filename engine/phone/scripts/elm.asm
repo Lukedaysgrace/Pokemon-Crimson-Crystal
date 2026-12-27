@@ -127,11 +127,6 @@ ElmPhoneCallerScript:
 .ticket
 	sjump ElmPhoneReturnInvitationScript
 
-.unused
-	farwritetext ElmPhoneUnusedText
-	specialphonecall SPECIALCALL_NONE
-	end
-
 ElmPhoneReturnInvitationScript:
 	checkevent EVENT_ELM_CALLED_AFTER_SURGE
 	iftrue .Reminder

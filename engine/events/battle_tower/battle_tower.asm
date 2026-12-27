@@ -4,68 +4,6 @@ BattleTowerRoomMenu:
 	farcall _BattleTowerRoomMenu
 	ret
 
-Function1700ba:
-	call InitBattleTowerChallengeRAM
-	farcall Function11811a
-	ret
-
-Function1700c4:
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(w3_d202TrainerData) ; aka BANK(w3_dffc) and BANK(w3_d202Name)
-	ldh [rSVBK], a
-
-	call Function17042c
-
-	ld a, BANK(s5_be45) ; aka BANK(s5_be46) and BANK(s5_aa41) and BANK(s5_aa5d)
-	call GetSRAMBank
-	ld a, 1
-	ld [s5_be45], a
-	xor a
-	ld [s5_be46], a
-	ld hl, w3_dffc
-	ld de, s5_aa41
-	ld bc, 4
-	call CopyBytes
-	ld hl, w3_d202Name
-	ld de, s5_aa8e
-	ld bc, 7 * $cc ; length of battle tower struct from japanese games?
-	call CopyBytes
-	ld hl, s5_aa5d ; some sort of count
-	ld a, [hl]
-	inc [hl]
-	inc hl
-	sla a
-	sla a
-	ld e, a
-	ld d, 0
-	add hl, de
-	ld e, l
-	ld d, h
-	ld hl, w3_dffc
-	ld bc, 4
-	call CopyBytes
-	call CloseSRAM
-	pop af
-	ldh [rSVBK], a
-	ret
-
-Function170114:
-	call InitBattleTowerChallengeRAM
-	call .Function170121
-	farcall Function11805f
-	ret
-
-.Function170121:
-	ld a, BANK(s5_a948)
-	call GetSRAMBank
-	ld hl, s5_a948
-	ld de, wc608
-	ld bc, 246
-	call CopyBytes
-	call CloseSRAM
-	call Function170c8b
-	ret
 
 BattleTowerBattle:
 	xor a ; FALSE
@@ -87,8 +25,6 @@ BattleTowerBattle:
 	jr nz, .loop
 	ret
 
-DummySpecial_17021d:
-	ret
 
 InitBattleTowerChallengeRAM:
 	xor a
@@ -136,7 +72,6 @@ RunBattleTowerTrainer:
 
 	xor a
 	ld [wLinkMode], a
-	farcall StubbedTrainerRankings_Healings
 	farcall HealParty
 	call ReadBTTrainerParty
 	call Clears5_a89a
@@ -354,69 +289,6 @@ PerfectAndRecalculateBTParty:
 BT_ChrisName:
 	db "CHRIS@"
 
-Function17042c:
-	ld hl, w3_d202TrainerData
-	ld a, BATTLETOWER_STREAK_LENGTH
-.loop
-	push af
-	push hl
-	ld c, BATTLETOWER_TRAINERDATALENGTH / 2
-.loop2
-	; First byte is a comparison value.
-	ld a, [hli]
-	ld b, a
-	; Second byte is a lookup index.
-	ld a, [hli]
-	and a
-	jr z, .empty
-	cp 15
-	jr nc, .copy_data
-
-	push hl
-	ld hl, Unknown_170470
-	dec a
-	ld e, a
-	ld d, 0
-	add hl, de
-	ld a, [hl]
-	pop hl
-
-	; If Unknown_170470[a-1] <= b, overwrite the current trainer's data
-	; with Unknown17047e, and exit the inner loop.
-	cp b
-	jr c, .copy_data
-	jr z, .copy_data
-	jr .next_iteration
-
-.empty
-	; If a == 0 and b >= $fc, overwrite the current trainer's data with
-	; Unknown17047e, and exit the inner loop.
-	ld a, b
-	cp $fc
-	jr nc, .copy_data
-
-.next_iteration
-	dec c
-	jr nz, .loop2
-	jr .next_trainer
-
-.copy_data
-	pop de
-	push de
-	ld hl, Unknown_17047e
-	ld bc, BATTLETOWER_TRAINERDATALENGTH
-	call CopyBytes
-
-.next_trainer
-	pop hl
-	ld de, BATTLE_TOWER_STRUCT_LENGTH
-	add hl, de
-	pop af
-	dec a
-	jr nz, .loop
-	ret
-
-INCLUDE "data/battle_tower/unknown_levels.asm"
 
 CopyBTTrainer_FromBT_OT_TowBT_OTTemp:
 ; copy the BattleTower-Trainer data that lies at 'wBT_OTTrainer' to 'wBT_OTTemp'
@@ -443,273 +315,6 @@ CopyBTTrainer_FromBT_OT_TowBT_OTTemp:
 SkipBattleTowerTrainer:
 	ret
 
-Function1704e1:
-	call SpeechTextbox
-	call FadeToMenu
-	call InitBattleTowerChallengeRAM
-	call .JumptableLoop
-	call CloseSubmenu
-	ret
-
-.JumptableLoop:
-	call ClearBGPalettes
-	call ClearSprites
-	call ClearScreen
-.loop
-	call JoyTextDelay
-	ld a, [wJumptableIndex]
-	bit 7, a
-	jr nz, .done
-	call .DoJumptable
-	farcall ReloadMapPart
-	jr .loop
-
-.done
-	ret
-
-.DoJumptable:
-	ld a, [wJumptableIndex]
-	ld e, a
-	ld d, 0
-	ld hl, .dw
-	add hl, de
-	add hl, de
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	jp hl
-
-.dw
-	dw .Jumptable_0
-	dw .Jumptable_1
-	dw .Jumptable_2
-
-.Jumptable_0:
-	ld a, BANK(s5_a89c)
-	call GetSRAMBank
-
-	ld hl, s5_a89c
-	ld de, wStringBuffer3
-	ld bc, 22
-	call CopyBytes
-
-	ld hl, s5_a8b2
-	ld de, wc608
-	ld bc, 150
-	call CopyBytes
-
-	call CloseSRAM
-	hlcoord 1, 1
-	ld de, wStringBuffer3
-	call PlaceString
-	hlcoord 1, 3
-	ld de, .String_Mail
-	call PlaceString
-	hlcoord 4, 3
-	ld de, wStringBuffer4
-	call PlaceString
-	hlcoord 8, 3
-	ld de, .String_PastReaders
-	call PlaceString
-	call .DrawBorder
-	call .PlaceTextItems
-	jr .NextJumptableFunction
-
-.Jumptable_1:
-	call SetPalettes
-	call .NextJumptableFunction
-
-.Jumptable_2:
-	ld hl, hJoyPressed
-	ld a, [hl]
-	and A_BUTTON
-	jr nz, .pressed_a_or_b
-	ld a, [hl]
-	and B_BUTTON
-	jr nz, .pressed_a_or_b
-	ld a, [hl]
-	and D_UP
-	jr nz, .pressed_up
-	ld a, [hl]
-	and D_DOWN
-	jr nz, .pressed_down
-	ret
-
-.pressed_up
-	ld a, [wNrOfBeatenBattleTowerTrainers]
-	and a
-	ret z
-	sub 15
-	ld [wNrOfBeatenBattleTowerTrainers], a
-	call .PlaceTextItems
-	ret
-
-.pressed_down
-	ld a, [wNrOfBeatenBattleTowerTrainers]
-	cp 60
-	ret z
-	add 15
-	ld [wNrOfBeatenBattleTowerTrainers], a
-	call .PlaceTextItems
-	ret
-
-.pressed_a_or_b
-	ld hl, wJumptableIndex
-	set 7, [hl]
-	ret
-
-.NextJumptableFunction:
-	ld hl, wJumptableIndex
-	inc [hl]
-	ret
-
-.DrawBorder:
-	hlcoord 0, 4
-	ld a, "┌"
-	ld [hli], a
-	ld c, SCREEN_WIDTH - 2
-.top_border_loop
-	ld a, "─"
-	ld [hli], a
-	dec c
-	jr nz, .top_border_loop
-	ld a, "┐"
-	ld [hli], a
-	ld de, SCREEN_WIDTH
-	ld c, 12
-.left_border_loop
-	ld a, "│"
-	ld [hl], a
-	add hl, de
-	dec c
-	jr nz, .left_border_loop
-	ld a, "└"
-	ld [hli], a
-	ld c, SCREEN_WIDTH - 2
-.bottom_border_loop
-	ld a, "━"
-	ld [hli], a
-	dec c
-	jr nz, .bottom_border_loop
-	ld a, "┘"
-	ld [hl], a
-	ld de, -SCREEN_WIDTH
-	add hl, de
-	ld c, 12
-.right_border_loop
-	ld a, "┃"
-	ld [hl], a
-	add hl, de
-	dec c
-	jr nz, .right_border_loop
-	ret
-
-.PlaceTextItems:
-	call .ClearBox
-	call .PlaceUpDownArrows
-	ld a, $50
-	ld [wcd4e], a
-	ld hl, wc608
-	ld a, [wNrOfBeatenBattleTowerTrainers]
-	ld c, a
-	xor a
-	ld b, a
-	add hl, bc
-	push hl
-	pop bc
-	hlcoord 1, 6
-	ld a, 6
-.loop1
-	push af
-	push hl
-	ld a, 3
-.loop2
-	push af
-	ld de, wcd49
-	ld a, [bc]
-	and a
-	jr z, .fill_with_e3
-; .copy
-	ld a, 5
-.loop3a
-	push af
-	ld a, [bc]
-	ld [de], a
-	inc bc
-	inc de
-	pop af
-	dec a
-	jr nz, .loop3a
-	jr .rejoin
-
-.fill_with_e3
-	ld a, 5
-.loop3b
-	push af
-	ld a, $e3
-	ld [de], a
-	inc de
-	inc bc
-	pop af
-	dec a
-	jr nz, .loop3b
-
-.rejoin
-	ld de, wcd49
-	push bc
-	call PlaceString
-	ld de, NAME_LENGTH_JAPANESE
-	add hl, de
-	pop bc
-	pop af
-	dec a
-	jr nz, .loop2
-	pop hl
-	ld de, $28
-	add hl, de
-	pop af
-	dec a
-	jr nz, .loop1
-	ret
-
-.ClearBox:
-	hlcoord 1, 5
-	xor a
-	ld b, 12
-.clearbox_row
-	ld c, SCREEN_WIDTH - 2
-.clearbox_column
-	ld [hli], a
-	dec c
-	jr nz, .clearbox_column
-	inc hl
-	inc hl
-	dec b
-	jr nz, .clearbox_row
-	ret
-
-.PlaceUpDownArrows:
-	ld a, [wNrOfBeatenBattleTowerTrainers]
-	and a
-	jr z, .nope
-	hlcoord 18, 5
-	ld a, "▲"
-	ld [hl], a
-
-.nope
-	ld a, [wNrOfBeatenBattleTowerTrainers]
-	cp 60
-	ret z
-	hlcoord 18, 16
-	ld a, "▼"
-	ld [hl], a
-	ret
-
-.String_Mail:
-	db "ルーム@"
-
-.String_PastReaders:
-	db "れきだいりーダーいちらん@"
 
 BattleTowerAction:
 	ld a, [wScriptVar]
@@ -740,7 +345,7 @@ BattleTowerAction:
 	dw Function1708f0
 	dw BattleTowerAction_EggTicket
 	dw Function1709aa
-	dw Function1709bb
+	dw .Unused ; was mobile
 	dw Function170a9c
 	dw Function170aa0
 	dw Function170aaf
@@ -756,6 +361,9 @@ BattleTowerAction:
 	dw Function170729
 	dw BattleTower_RandomlyChooseReward
 	dw BattleTower_SaveOptions
+
+.Unused:
+	ret
 
 ; Reset the save memory for BattleTower-Trainers (Counter and all 7 TrainerBytes)
 ResetBattleTowerTrainersSRAM:
@@ -1117,128 +725,6 @@ Function1709aa: ; BattleTowerAction $0f
 	ldh [rSVBK], a
 	ret
 
-Function1709bb: ; BattleTowerAction $10
-	xor a ; FALSE
-	ld [wScriptVar], a
-	ld a, BANK(s5_a800)
-	call GetSRAMBank
-	ld a, [s5_a800]
-	call CloseSRAM
-	cp 6
-	jr nc, .invalid
-	ld e, a
-	ld d, 0
-	ld hl, .jumptable
-	add hl, de
-	add hl, de
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	jp hl
-
-.invalid
-	ld a, BANK(s5_a800)
-	call GetSRAMBank
-	xor a
-	ld [s5_a800], a
-	jp CloseSRAM
-
-.jumptable:
-	dw .NoAction
-	dw .NoAction
-	dw .DoAction1
-	dw .DoAction1
-	dw .Action4
-	dw .Action5
-
-.DoAction1:
-	ld a, BANK(s5_a800)
-	call GetSRAMBank
-	ld a, 1
-	ld [s5_a800], a
-	call CloseSRAM
-
-.NoAction:
-	ret
-
-.Action4:
-	ld a, BANK(s5_b023) ; aka BANK(s5_a825) and BANK(s5_a826)
-	call GetSRAMBank
-	ld hl, s5_b023
-	ld de, wc608
-	ld bc, 105
-	call CopyBytes
-	ld a, [s5_a825]
-	ld [wcd30], a
-	ld a, [s5_a826]
-	ld [wcd31], a
-	call CloseSRAM
-	farcall Function11b6b4
-	farcall Function17d0f3
-	ld a, TRUE
-	ld [wScriptVar], a
-	ret
-
-.Action5:
-	ld a, 0 ; ???
-	call GetSRAMBank
-	ld hl, wRTC
-	ld de, wc608
-	ld bc, 4
-	call CopyBytes
-	call CloseSRAM
-	ld a, BANK(s5_b08c)
-	call GetSRAMBank
-	ld hl, s5_b08c
-	ld de, wc608
-	ld c, 4
-.compare_loop
-	ld a, [de]
-	inc de
-	cp [hl]
-	jr nz, .different
-	inc hl
-	dec c
-	jr nz, .compare_loop
-	call CloseSRAM
-	ld a, [wMapGroup]
-	ld b, a
-	ld a, [wMapNumber]
-	ld c, a
-	call GetMapSceneID
-	ld a, d
-	or e
-	jr z, .no_scene
-	ld a, [de]
-	and a
-	ret nz
-
-.no_scene
-	ld a, TRUE
-	ld [wScriptVar], a
-	ret
-
-.different
-	call CloseSRAM
-	ld a, BANK(s5_a800)
-	call GetSRAMBank
-	xor a
-	ld [s5_a800], a
-	call CloseSRAM
-	ld [wScriptVar], a
-	ld a, [wMapGroup]
-	ld b, a
-	ld a, [wMapNumber]
-	ld c, a
-	call GetMapSceneID
-	ld a, d
-	or e
-	jr z, .no_scene_2
-	xor a
-	ld [de], a
-
-.no_scene_2
-	ret
 
 Function170a9c:
 	ld c, FALSE
@@ -1369,8 +855,6 @@ LoadOpponentTrainerAndPokemonWithOTSprite:
 
 INCLUDE "data/trainers/sprites.asm"
 
-DummySpecial_170bd2:
-	ret
 
 CheckForBattleTowerRules:
 	farcall _CheckForBattleTowerRules

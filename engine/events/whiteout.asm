@@ -67,7 +67,6 @@ BattleBGMap:
 LoseWhiteOutMoney:
 ; Losing to a trainer costs (badge factor) x (highest party level).
 ; hMoneyTemp = the amount lost
-	farcall StubbedTrainerRankings_WhiteOuts
 
 	; Read and clear the "lost a battle" flags, so they can't leak
 	; into a later overworld whiteout.

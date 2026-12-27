@@ -19,7 +19,6 @@ InitCrystalData:
 	ld [wd479], a
 	ret
 
-INCLUDE "mobile/mobile_12.asm"
 
 ; Character select screen, in the style of Polished Crystal.
 ; Pick the boy or girl pair, then one of its two trainers. wBuffer1 = stage.

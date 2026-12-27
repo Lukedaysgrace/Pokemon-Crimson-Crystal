@@ -257,13 +257,6 @@ CheckPokerusTick::
 	xor a
 	ret
 
-CheckUnusedTwoDayTimer:
-	ld hl, wUnusedTwoDayTimerStartDate
-	call CalcDaysSince
-	call GetDaysSince
-	ld hl, wUnusedTwoDayTimer
-	call UpdateTimeRemaining
-	ret
 
 RestartLuckyNumberCountdown:
 	call .GetDaysUntilNextFriday

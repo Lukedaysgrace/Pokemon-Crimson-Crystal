@@ -12,7 +12,7 @@ TrainerPicPointers::
 	dba ClairPic
 	dba Rival1Pic
 	dba PokemonProfPic
-	dba WillPic
+	dba CalPic ; UNUSED_CLASS_0B
 	dba CalPic
 	dba BrunoPic
 	dba KarenPic

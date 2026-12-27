@@ -35,7 +35,7 @@ PalletGroupSprites:
 	db SPRITE_RED
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_KAREN
 	db SPRITE_NURSE
 	db SPRITE_NONE ; free slot
@@ -85,7 +85,7 @@ PewterGroupSprites:
 	db SPRITE_COSPLAYER ; Route 3
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_KAREN
 	db SPRITE_NURSE
 	db SPRITE_NONE ; free slot
@@ -193,7 +193,7 @@ CeladonGroupSprites:
 	db SPRITE_BATTLE_GIRL ; Route 7
 	db SPRITE_CUEBALL ; Route 16 gang; replaces unused outdoor filler
 	db SPRITE_OFFICER ; Celadon glasses confrontation; replaces unused outdoor filler
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_KAREN
 	db SPRITE_NURSE
 	db SPRITE_NONE ; free slot
@@ -243,7 +243,7 @@ VermilionGroupSprites:
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_KAREN
 	db SPRITE_NURSE
 	db SPRITE_POKEFAN_F ; Route 6
@@ -293,7 +293,7 @@ IndigoGroupSprites:
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_KAREN
 	db SPRITE_NURSE
 	db SPRITE_NONE ; free slot
@@ -318,7 +318,7 @@ NewBarkGroupSprites:
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_PSYCHIC
 	db SPRITE_FAT_GUY ; non-trainer NPCs (was indoor-only NURSE)
 	db SPRITE_NONE ; free slot
@@ -343,7 +343,7 @@ CherrygroveGroupSprites:
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_KAREN
 	db SPRITE_WIMPOD ; Route 31 (indoor nurses load their own graphics)
 	db SPRITE_NONE ; free slot
@@ -369,7 +369,7 @@ SilverGroupSprites:
 	db SPRITE_NONE ; former Mt. Silver Agatha slot
 	db SPRITE_NONE ; former Mt. Silver Lorelei slot
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_KAREN
 	db SPRITE_NONE ; free slot
 	db SPRITE_NONE ; free slot (was SPRITE_OLD_LINK_RECEPTIONIST)
@@ -420,7 +420,7 @@ EcruteakGroupSprites:
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_JIRACHI ; wishing well; replaces unused outdoor console
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_KAREN
 	db SPRITE_MYSTICALMAN ; Ecruteak City Eusine event
 	db SPRITE_SWEEPY ; Dance Theatre entrance
@@ -445,7 +445,7 @@ AzaleaGroupSprites:
 	db SPRITE_APRICORN ; Azalea Town apricorn
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_HIKER
 	db SPRITE_NURSE
 	db SPRITE_NONE ; free slot
@@ -599,7 +599,7 @@ BlackthornGroupSprites:
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_HIKER
 	db SPRITE_NURSE
 	db SPRITE_NONE ; free slot
@@ -649,7 +649,7 @@ FastShipGroupSprites:
 	db SPRITE_MACHAMP ; Olivine Port; replaces unused trophy graphics
 	db SPRITE_FOSSIL ; Mt. Moon crater; replaces unused outdoor console
 	db SPRITE_POKEDEX
-	db SPRITE_WILL
+	db SPRITE_UNUSED_11
 	db SPRITE_KAREN
 	db SPRITE_NURSE
 	db SPRITE_NONE ; free slot

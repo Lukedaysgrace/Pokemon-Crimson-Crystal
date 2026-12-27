@@ -12,7 +12,7 @@ BTTrainerClassGenders:
 	db FEMALE ; CLAIR
 	db MALE   ; RIVAL1
 	db MALE   ; POKEMON_PROF
-	db MALE   ; WILL
+	db MALE   ; UNUSED_CLASS_0B
 	db MALE   ; CAL
 	db MALE   ; BRUNO
 	db FEMALE ; KAREN

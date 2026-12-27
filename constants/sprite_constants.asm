@@ -16,7 +16,7 @@
 	const SPRITE_REDS_MOM ; 0e
 	const SPRITE_DAISY ; 0f
 	const SPRITE_ELM ; 10
-	const SPRITE_WILL ; 11
+	const SPRITE_UNUSED_11 ; 11 (was Will)
 	const SPRITE_FALKNER ; 12
 	const SPRITE_WHITNEY ; 13
 	const SPRITE_BUGSY ; 14

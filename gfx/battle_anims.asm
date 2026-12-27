@@ -36,7 +36,6 @@ AnimObjStatusGFX:    INCBIN "gfx/battle_anims/status.2bpp.lz"
 AnimObjObjectsGFX:   INCBIN "gfx/battle_anims/objects.2bpp.lz"
 AnimObjShineGFX:     INCBIN "gfx/battle_anims/shine.2bpp.lz"
 AnimObjAngelsGFX:    INCBIN "gfx/battle_anims/angels.2bpp.lz"
-AnimObjWaveGFX:      INCBIN "gfx/battle_anims/wave.2bpp.lz"
 AnimObjAeroblastGFX: INCBIN "gfx/battle_anims/aeroblast.2bpp.lz"
 AnimObjStatsGFX:     INCBIN "gfx/battle_anims/stats.2bpp.lz"
 AnimObjAuraSphereGFX: INCBIN "gfx/battle_anims/aurasphere.2bpp.lz"
@@ -82,7 +81,6 @@ AnimObjMeteorGFX:     INCBIN "gfx/battle_anims/meteor.2bpp.lz"
 AnimObjRockPolishGFX: INCBIN "gfx/battle_anims/rockpolish.2bpp.lz"
 AnimObjBigGlowSpikedGFX: INCBIN "gfx/battle_anims/bigglowspiked.2bpp.lz"
 ; ported from polishedcoral
-AnimObjLuminaCrashGFX: INCBIN "gfx/battle_anims/luminacrash.2bpp.lz"
 ; ported from mae-pokeorange
 AnimObjWeatherBallGFX: INCBIN "gfx/battle_anims/weatherball.2bpp.lz"
 

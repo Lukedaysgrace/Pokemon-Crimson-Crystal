@@ -30,14 +30,6 @@ BattleTowerOutsideSailorScript:
 BattleTowerOutsideSign:
 	jumptext BattleTowerOutsideSignText
 
-BattleTowerOutsideYoungsterText_NotYetOpen:
-; unreferenced
-	text "Wow, the BATTLE"
-	line "TOWER is huge! My"
-
-	para "neck is tired from"
-	line "looking up at it."
-	done
 
 BattleTowerOutsideYoungsterText:
 	text "Wow, the BATTLE"

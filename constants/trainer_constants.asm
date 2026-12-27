@@ -78,12 +78,9 @@ LYRA EQU __enum__
 
 	trainerclass POKEMON_PROF ; a
 
-	trainerclass WILL ; b
-	const WILL1
-	const WILL2
+	trainerclass UNUSED_CLASS_0B ; b (was Will)
 
 	trainerclass CAL ; c
-	const CAL1
 	const CAL2
 	const CAL3 ; Trainer House, player's highest level below 60
 	const CAL4 ; Trainer House, highest level 60-69
@@ -146,15 +143,8 @@ LYRA EQU __enum__
 	const JACK1
 	const KIPP
 	const ALAN1
-	const JOHNNY
 	const DANNY
-	const TOMMY
-	const DUDLEY
-	const JOE
-	const BILLY
 	const CHAD1
-	const NATE
-	const RICKY
 	const JACK2
 	const JACK3
 	const ALAN2
@@ -176,7 +166,6 @@ LYRA EQU __enum__
 	const TOBY
 	const DENIS
 	const VANCE1
-	const HANK
 	const ROY
 	const BORIS
 	const BOB
@@ -190,24 +179,14 @@ LYRA EQU __enum__
 	const VANCE3
 
 	trainerclass LASS ; 19
-	const CARRIE
-	const BRIDGET
 	const KRISE
 	const CONNIE1
-	const LAURA
-	const SHANNON
 	const MICHELLE
 	const DANA1
-	const ELLEN
-	const CONNIE2
-	const CONNIE3
 	const DANA2
 	const DANA3
 	const DANA4
 	const DANA5
-	const DANIELLE
-	const KATHRYN
-	const PAIGE
 	const ELISE
 	const KIM
 
@@ -218,48 +197,35 @@ LYRA EQU __enum__
 	const NICK
 	const AARON
 	const PAUL
-	const CODY
 	const MIKE
 	const GAVEN1
 	const GAVEN2
 	const RYAN
 	const JAKE
 	const GAVEN3
-	const BLAKE
 	const BRIAN
-	const SEAN
 	const KEVIN
-	const ALLEN
-	const DARIN
 	const LARRY2
 	const SNOW
 	const CYANIDE
 	const CHANTZ
-	const ADRIAN
 
 	trainerclass COOLTRAINERF ; 1c
 	const GWEN
 	const LOIS
-	const FRAN
-	const LOLA
 	const KATE
 	const IRENE
 	const KELLY
 	const JOYCE
 	const BETH1
 	const REENA1
-	const MEGAN
 	const BETH2
-	const CAROL
 	const QUINN
 	const EMMA
-	const CYBIL
 	const JENN
 	const BETH3
 	const REENA2
 	const REENA3
-	const CARA
-	const SELENE
 	const COOLTRAINERF_MARGO
 
 	trainerclass BEAUTY ; 1d
@@ -310,7 +276,6 @@ LYRA EQU __enum__
 	trainerclass GENTLEMAN ; 20
 	const PRESTON
 	const EDWARD
-	const GREGORY
 	const ALFRED
 	const GENTLEMAN_WINSTON
 
@@ -416,13 +381,11 @@ LYRA EQU __enum__
 	const GARRETT
 	const KENNETH
 	const STANLY
-	const HARRY
 	const HUEY2
 	const HUEY3
 	const HUEY4
 
 	trainerclass SUPER_NERD ; 29
-	const STAN
 	const ERIC
 	const SAM
 	const TOM
@@ -462,9 +425,7 @@ LYRA EQU __enum__
 	const BAILEY
 	const ANTHONY3
 	const TIM
-	const NOLAND
 	const SIDNEY
-	const KENNY
 	const JIM
 	const DANIEL
 	const PARRY2
@@ -509,18 +470,12 @@ LYRA EQU __enum__
 	trainerclass JUGGLER ; 31
 	const IRWIN1
 	const FRITZ
-	const HORTON
-	const IRWIN2
-	const IRWIN3
-	const IRWIN4
 	const MARCO
 	const LEON
 	const SILAS
 
 	trainerclass BLACKBELT_T ; 32
-	const KENJI1
 	const YOSHI
-	const KENJI2
 	const LAO
 	const NOB
 	const KIYO
@@ -573,7 +528,6 @@ LYRA EQU __enum__
 	const IVAN
 	const ELLIOT
 	const BARRY
-	const LLOYD
 	const DEAN
 	const SID
 	const TED
@@ -618,19 +572,11 @@ LYRA EQU __enum__
 	const DEREK1
 	const ROBERT
 	const JOSHUA
-	const CARTER
-	const TREVOR
 	const BRANDON
-	const JEREMY
 	const COLIN
-	const DEREK2
-	const DEREK3
-	const ALEX
-	const REX
 	const ALLAN
 
 	trainerclass KIMONO_GIRL ; 3c
-	const NAOKO1
 	const NAOKO2
 	const SAYO
 	const ZUKI
@@ -650,16 +596,11 @@ LYRA EQU __enum__
 	const MEGANDPEG1
 	const MEGANDPEG2
 	const LEAANDPIA1
-	const LEAANDPIA2
 
 	trainerclass POKEFANF ; 3e
 	const BEVERLY1
 	const RUTH
-	const BEVERLY2
-	const BEVERLY3
-	const GEORGIA
 	const JAIME
-	const MILDRED
 
 	trainerclass RED ; 3f
 	const RED1
@@ -730,7 +671,6 @@ CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
 	const ARIANA2
 
 	trainerclass ARCHER ; 49
-	const ARCHER1
 	const ARCHER2
 
 	trainerclass PETREL_DIRECTOR ; 4a
@@ -742,7 +682,6 @@ CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
 	const LILITH
 
 	trainerclass COSPLAYER ; 4c
-	const COSPLAYER1
 	const COSPLAYER2
 	const COSPLAYER3
 	const COSPLAYER4
@@ -774,7 +713,6 @@ CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
 	trainerclass BATTLE_GIRL ; 53
 	const BATTLE_GIRL1
 	const BATTLE_GIRL2
-	const KIRA
 	const MINA
 	const BATTLE_GIRL_REI
 
@@ -785,8 +723,6 @@ CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
 	const ROLF
 
 	trainerclass SCHOOL_GIRL ; 55
-	const HOPE
-	const SHARON
 	const DEBRA
 	const HEIDI
 	const EDNA
@@ -808,7 +744,7 @@ RIVAL3_CYNDAQUIL EQU RIVAL2_2_CYNDAQUIL
 RIVAL3_TOTODILE EQU RIVAL2_2_TOTODILE
 
 ; --- Rematch classes ---
-; They share the base class's party group and constants (FALKNER2, WILL2,
+; They share the base class's party group and constants (FALKNER2, KOGA2,
 ; ...), but have their own stat exp.
 
 	trainerclass FALKNER_REMATCH

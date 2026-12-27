@@ -341,8 +341,6 @@ _CGB_StatsScreenHPPals:
 	ldh [hCGBPalUpdate], a
 	ret
 
-StatsScreenPagePals:
-INCLUDE "gfx/stats/pages.pal"
 
 StatsScreenPals:
 INCLUDE "gfx/stats/stats.pal"

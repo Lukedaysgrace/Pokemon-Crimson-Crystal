@@ -15,8 +15,6 @@ Special::
 
 INCLUDE "data/special_pointers.asm"
 
-DummySpecial_c224:
-	ret
 
 SetPlayerPalette:
 	ld a, [wScriptVar]
@@ -66,10 +64,6 @@ CheckCaughtWildMon:
 	ld [wScriptVar], a
 	ret
 
-UnusedSetSeenMon:
-	ld a, [wScriptVar]
-	call SetSeenMon
-	ret
 
 FindPartyMonAboveLevel:
 	ld a, [wScriptVar]
@@ -283,10 +277,6 @@ CheckCoinsAndCoinCase:
 	text_far _NoCoinCaseText
 	text_end
 
-ClearBGPalettesBufferScreen:
-	call ClearBGPalettes
-	call BufferScreen
-	ret
 
 ScriptReturnCarry:
 	jr c, .carry
@@ -298,11 +288,6 @@ ScriptReturnCarry:
 	ld [wScriptVar], a
 	ret
 
-UnusedCheckUnusedTwoDayTimer:
-	farcall CheckUnusedTwoDayTimer
-	ld a, [wUnusedTwoDayTimer]
-	ld [wScriptVar], a
-	ret
 
 ActivateFishingSwarm:
 	ld a, [wScriptVar]

@@ -1,29 +1,3 @@
-CheckForMobileBattleRules:
-	ld de, .PointerTables
-	call BattleTower_ExecuteJumptable
-	ret z
-	call BattleTower_PleaseReturnWhenReady
-	scf
-	ret
-
-.PointerTables:
-	db 2
-	dw .Functions
-	dw .TextPointers
-
-.Functions:
-	dw BattleTower_CheckPartyLengthIs3
-	dw BattleTower_CheckPartyHasThreeMonsThatAreNotEggs
-
-.TextPointers:
-	dw .ExcuseMeText
-	dw NeedAtLeastThreeMonText
-	dw EggDoesNotQualifyText
-
-.ExcuseMeText:
-	; Excuse me!
-	text_far UnknownText_0x1c5937
-	text_end
 
 _CheckForBattleTowerRules:
 	ld hl, wStringBuffer2
@@ -70,15 +44,6 @@ BattleTower_PleaseReturnWhenReady:
 	text_far UnknownText_0x1c5962
 	text_end
 
-NeedAtLeastThreeMonText:
-	; You need at least three #MON.
-	text_far _NeedAtLeastThreeMonText
-	text_end
-
-EggDoesNotQualifyText:
-	; Sorry, an EGG doesn't qualify.
-	text_far _EggDoesNotQualifyText
-	text_end
 
 OnlyThreeMonMayBeEnteredText:
 	; Only three #MON may be entered.
@@ -186,31 +151,6 @@ BattleTower_ExecuteJumptable:
 	pop bc
 	ret
 
-BattleTower_CheckPartyLengthIs3:
-	ld a, [wPartyCount]
-	cp BATTLETOWER_PARTY_LENGTH
-	ret
-
-BattleTower_CheckPartyHasThreeMonsThatAreNotEggs:
-	ld hl, wPartyCount
-	ld a, [hli]
-	ld b, 0
-	ld c, a
-.loop
-	ld a, [hli]
-	cp EGG
-	jr z, .egg
-	inc b
-
-.egg
-	dec c
-	jr nz, .loop
-	ld a, [wPartyCount]
-	cp b
-	ret z
-	ld a, b
-	cp BATTLETOWER_PARTY_LENGTH
-	ret
 
 Function_PartyCountEq3:
 	ld a, [wPartyCount]

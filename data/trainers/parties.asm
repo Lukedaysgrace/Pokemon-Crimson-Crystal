@@ -526,95 +526,10 @@ ClairGroup:
 
 PokemonProfGroup:
 
-WillGroup:
-	next_list_item ; WILL (1) WILL1 - unused
-	db "WILL@", TRAINERTYPE_ITEM_MOVES_ABILITY
-	db 67
-	dw XATU
-	db LEFTOVERS
-	db ABILITY_3
-	dw PSYCHIC_M, AIR_SLASH, ROOST, THUNDER_WAVE
-	db 68
-	dw FARIGIRAF
-	db ASSAULT_VEST
-	db ABILITY_1
-	dw PSYCHIC_M, CRUNCH, HYPER_VOICE, THUNDERBOLT
-	db 68
-	dw GALLADE
-	db LIFE_ORB
-	db ABILITY_2
-	dw PSYCHO_CUT, NIGHT_SLASH, LEAF_BLADE, SACRED_SWORD
-	db 69
-	dw SLOWKING
-	db LEFTOVERS
-	db ABILITY_3
-	dw SURF, PSYCHIC_M, FLAMETHROWER, SLACK_OFF
-	db 69
-	dw ESPEON
-	db WISE_GLASSES
-	db ABILITY_1
-	dw PSYCHIC_M, SHADOW_BALL, CALM_MIND, DAZZLING_GLEAM
-	db 70
-	dw WYRDEER
-	db MUSCLE_BAND
-	db ABILITY_1
-	dw ZEN_HEADBUTT, DOUBLE_EDGE, MEGAHORN, AGILITY
-	db -1 ; end
-
-	next_list_item ; WILL (2) WILL2 - unused
-	db "WILL@", TRAINERTYPE_ITEM_MOVES_ABILITY
-	db 83
-	dw XATU
-	db LEFTOVERS
-	db ABILITY_3
-	dw CALM_MIND, PSYCHIC_M, AIR_SLASH, ROOST
-	db 84
-	dw FARIGIRAF
-	db ASSAULT_VEST
-	db ABILITY_1
-	dw PSYCHIC_M, HYPER_VOICE, CRUNCH, THUNDERBOLT
-	db 84
-	dw GALLADE
-	db LIFE_ORB
-	db ABILITY_2
-	dw SWORDS_DANCE, PSYCHO_CUT, SACRED_SWORD, NIGHT_SLASH
-	db 85
-	dw SLOWKING
-	db LEFTOVERS
-	db ABILITY_3
-	dw CALM_MIND, PSYCHIC_M, SURF, SLACK_OFF
-	db 85
-	dw ESPEON
-	db WISE_GLASSES
-	db ABILITY_1
-	dw CALM_MIND, PSYCHIC_M, SHADOW_BALL, DAZZLING_GLEAM
-	db 85
-	dw GARDEVOIR
-	db LEFTOVERS
-	db ABILITY_3
-	dw CALM_MIND, PSYCHIC_M, DAZZLING_GLEAM, SHADOW_BALL
-	db -1 ; end
-
-	end_list_items
+UnusedGroup0B:
 
 PKMNTrainerGroup:
-	next_list_item ; CAL (1) CAL1 - Trainer House B1F (rematch)
-	db "CAL@", TRAINERTYPE_ITEM_MOVES
-	db 71
-	dw FLYGON
-	db SILVERPOWDER
-	dw EARTHQUAKE, DRAGON_CLAW, U_TURN, ROCK_SLIDE
-	db 71
-	dw URSALUNA
-	db GOLD_BERRY
-	dw HEADLONGRUSH, BODY_SLAM, CRUNCH, CLOSE_COMBAT
-	db 71
-	dw POLIWRATH
-	db BERRY
-	dw WATERFALL, CLOSE_COMBAT, ICE_PUNCH, HYPNOSIS
-	db -1 ; end
-
-	next_list_item ; CAL (2) CAL2 - Trainer House B1F
+	next_list_item ; CAL (1) CAL2 - Trainer House B1F
 	db "CAL@", TRAINERTYPE_ITEM_MOVES
 	db 71
 	dw SALAZZLE
@@ -632,7 +547,7 @@ PKMNTrainerGroup:
 
 	; ReadTrainerParty picks CAL3-CAL6 from the player's highest party level
 	; whenever the Trainer House loads CAL3.
-	next_list_item ; CAL (3) CAL3 - Trainer House B1F (highest level below 60)
+	next_list_item ; CAL (2) CAL3 - Trainer House B1F (highest level below 60)
 	db "CAL@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 50
 	dw MEGANIUM
@@ -651,7 +566,7 @@ PKMNTrainerGroup:
 	dw FLAMETHROWER, EARTH_POWER, FOCUS_BLAST, SHADOW_BALL
 	db -1 ; end
 
-	next_list_item ; CAL (4) CAL4 - Trainer House B1F (highest level 60-69)
+	next_list_item ; CAL (3) CAL4 - Trainer House B1F (highest level 60-69)
 	db "CAL@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 60
 	dw MEGANIUM
@@ -675,7 +590,7 @@ PKMNTrainerGroup:
 	dw FIRE_BLAST, DRAGON_PULSE, AIR_SLASH, ROOST
 	db -1 ; end
 
-	next_list_item ; CAL (5) CAL5 - Trainer House B1F (highest level 70-79)
+	next_list_item ; CAL (4) CAL5 - Trainer House B1F (highest level 70-79)
 	db "CAL@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 70
 	dw MEGANIUM
@@ -704,7 +619,7 @@ PKMNTrainerGroup:
 	dw ENERGY_BALL, SLUDGE_BOMB, SLEEP_POWDER, WEATHER_BALL
 	db -1 ; end
 
-	next_list_item ; CAL (6) CAL6 - Trainer House B1F (highest level 80+)
+	next_list_item ; CAL (5) CAL6 - Trainer House B1F (highest level 80+)
 	db "CAL@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 80
 	dw MEGANIUM
@@ -1407,17 +1322,7 @@ SchoolboyGroup:
 	dw CHINCHOU
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (4) JOHNNY - Route 15
-	db "JOHNNY@", TRAINERTYPE_MOVES
-	db 60
-	dw RATICATE
-	dw STRENGTH, CRUNCH, IRON_TAIL, QUICK_ATTACK
-	db 60
-	dw FEAROW
-	dw BRAVE_BIRD, FACADE, STEEL_WING, ROOST
-	db -1 ; end
-
-	next_list_item ; SCHOOLBOY (5) DANNY - Route 1
+	next_list_item ; SCHOOLBOY (4) DANNY - Route 1
 	db "DANNY@", TRAINERTYPE_MOVES
 	db 63
 	dw PERSIAN
@@ -1430,48 +1335,7 @@ SchoolboyGroup:
 	dw HYPER_VOICE, ICE_BEAM, FIRE_BLAST, PSYCHIC_M
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (6) TOMMY - Route 15
-	db "TOMMY@", TRAINERTYPE_MOVES
-	db 60
-	dw LOPUNNY
-	dw MEGA_KICK, HI_JUMP_KICK, QUICK_ATTACK, DIZZY_PUNCH
-	db 61
-	dw CHANSEY
-	dw HYPER_VOICE, ICE_BEAM, FIRE_BLAST, PSYCHIC_M
-	db -1 ; end
-
-	next_list_item ; SCHOOLBOY (7) DUDLEY - Route 25
-	db "DUDLEY@", TRAINERTYPE_NORMAL
-	db 52
-	dw ZANGOOSE
-	db 52
-	dw SHUCKLE
-	db -1 ; end
-
-	next_list_item ; SCHOOLBOY (8) JOE - Route 25
-	db "JOE@", TRAINERTYPE_MOVES
-	db 52
-	dw EXEGGUTOR
-	dw SLUDGE_BOMB, LEAF_STORM, WOOD_HAMMER, PSYCHIC_M
-	db 52
-	dw MESMERIA
-	dw PSYSHOCK, CALM_MIND, BLIZZARD, FUTURE_SIGHT
-	db -1 ; end
-
-	next_list_item ; SCHOOLBOY (9) BILLY - Route 15
-	db "BILLY@", TRAINERTYPE_MOVES
-	db 58
-	dw FARIGIRAF
-	dw PSYCHIC_M, STOMP, CRUNCH, PSYBEAM
-	db 58
-	dw WIGGLYTUFF
-	dw HYPER_VOICE, DRAINING_KISS, FIRE_BLAST, ICE_BEAM
-	db 60
-	dw PIDGEOT
-	dw HURRICANE, SWIFT, ROOST, QUICK_ATTACK
-	db -1 ; end
-
-	next_list_item ; SCHOOLBOY (10) CHAD1 - Route 38
+	next_list_item ; SCHOOLBOY (5) CHAD1 - Route 38
 	db "CHAD@", TRAINERTYPE_NORMAL
 	db 28
 	dw EEVEE
@@ -1479,27 +1343,7 @@ SchoolboyGroup:
 	dw VOLTORB
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (11) NATE - Fast Ship B1F
-	db "NATE@", TRAINERTYPE_MOVES
-	db 59
-	dw PORYGON2
-	dw TRI_ATTACK, ICE_BEAM, PSYCHIC_M, RECOVER
-	db 59
-	dw ALAKAZAM
-	dw PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, RECOVER
-	db -1 ; end
-
-	next_list_item ; SCHOOLBOY (12) RICKY - Fast Ship B1F
-	db "RICKY@", TRAINERTYPE_MOVES
-	db 59
-	dw SLOWKING
-	dw SURF, PSYCHIC_M, ICE_BEAM, SLACK_OFF
-	db 59
-	dw CHANSEY
-	dw HYPER_VOICE, ICE_BEAM, FLAMETHROWER, THUNDERBOLT
-	db -1 ; end
-
-	next_list_item ; SCHOOLBOY (13) JACK2 - National Park
+	next_list_item ; SCHOOLBOY (6) JACK2 - National Park
 	db "JACK@", TRAINERTYPE_NORMAL
 	db 28
 	dw TEDDIURSA
@@ -1509,7 +1353,7 @@ SchoolboyGroup:
 	dw STANTLER
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (14) JACK3 - National Park
+	next_list_item ; SCHOOLBOY (7) JACK3 - National Park
 	db "JACK@", TRAINERTYPE_NORMAL
 	db 41
 	dw URSARING
@@ -1519,7 +1363,7 @@ SchoolboyGroup:
 	dw WYRDEER
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (15) ALAN2 - Route 36
+	next_list_item ; SCHOOLBOY (8) ALAN2 - Route 36
 	db "ALAN@", TRAINERTYPE_NORMAL
 	db 28
 	dw PAWNIARD
@@ -1529,7 +1373,7 @@ SchoolboyGroup:
 	dw CORSOLA
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (16) ALAN3 - Route 36
+	next_list_item ; SCHOOLBOY (9) ALAN3 - Route 36
 	db "ALAN@", TRAINERTYPE_MOVES
 	db 39
 	dw BISHARP
@@ -1545,7 +1389,7 @@ SchoolboyGroup:
 	dw DOUBLE_EDGE, EARTHQUAKE, ZEN_HEADBUTT, ROCK_SLIDE
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (17) CHAD2 - Route 38
+	next_list_item ; SCHOOLBOY (10) CHAD2 - Route 38
 	db "CHAD@", TRAINERTYPE_NORMAL
 	db 33
 	dw EEVEE
@@ -1555,7 +1399,7 @@ SchoolboyGroup:
 	dw SCYTHER
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (18) CHAD3 - Route 38
+	next_list_item ; SCHOOLBOY (11) CHAD3 - Route 38
 	db "CHAD@", TRAINERTYPE_NORMAL
 	db 43
 	dw ESPEON
@@ -1565,7 +1409,7 @@ SchoolboyGroup:
 	dw SCYTHER
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (19) JACK4 - National Park
+	next_list_item ; SCHOOLBOY (12) JACK4 - National Park
 	db "JACK@", TRAINERTYPE_MOVES
 	db 74
 	dw URSALUNA
@@ -1581,7 +1425,7 @@ SchoolboyGroup:
 	dw CALM_MIND, PSYCHIC_M, DOUBLE_EDGE, HYPER_VOICE
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (20) JACK5 - National Park
+	next_list_item ; SCHOOLBOY (13) JACK5 - National Park
 	db "JACK@", TRAINERTYPE_MOVES
 	db 74
 	dw FURRET
@@ -1597,7 +1441,7 @@ SchoolboyGroup:
 	dw PSYCHIC_M, STOMP, CRUNCH, PSYBEAM
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (21) ALAN4 - Route 36
+	next_list_item ; SCHOOLBOY (14) ALAN4 - Route 36
 	db "ALAN@", TRAINERTYPE_MOVES
 	db 74
 	dw KINGAMBIT
@@ -1613,7 +1457,7 @@ SchoolboyGroup:
 	dw DOUBLE_EDGE, EARTHQUAKE, MEGAHORN, ZEN_HEADBUTT
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (22) ALAN5 - Route 36
+	next_list_item ; SCHOOLBOY (15) ALAN5 - Route 36
 	db "ALAN@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 74
 	dw KINGAMBIT
@@ -1637,7 +1481,7 @@ SchoolboyGroup:
 	dw RECOVER, POWER_GEM, SCALD, TOXIC
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (23) CHAD4 - Route 38
+	next_list_item ; SCHOOLBOY (16) CHAD4 - Route 38
 	db "CHAD@", TRAINERTYPE_MOVES
 	db 74
 	dw ESPEON
@@ -1653,7 +1497,7 @@ SchoolboyGroup:
 	dw WISH, PSYCHIC_M, HURRICANE, SKY_ATTACK
 	db -1 ; end
 
-	next_list_item ; SCHOOLBOY (24) CHAD5 - Route 38
+	next_list_item ; SCHOOLBOY (17) CHAD5 - Route 38
 	db "CHAD@", TRAINERTYPE_MOVES
 	db 72
 	dw SCIZOR
@@ -1735,17 +1579,7 @@ BirdKeeperGroup:
 	dw SKARMORY
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (8) HANK - unused
-	db "HANK@", TRAINERTYPE_MOVES
-	db 51
-	dw ARCHEOPS
-	dw HEAD_SMASH, DUALWINGBEAT, U_TURN, QUICK_ATTACK
-	db 51
-	dw CORVIKNIGHT
-	dw BRAVE_BIRD, IRON_HEAD, BODY_PRESS, ROOST
-	db -1 ; end
-
-	next_list_item ; BIRD_KEEPER (9) ROY - Route 14
+	next_list_item ; BIRD_KEEPER (8) ROY - Route 14
 	db "ROY@", TRAINERTYPE_MOVES
 	db 60
 	dw SKARMORY
@@ -1755,7 +1589,7 @@ BirdKeeperGroup:
 	dw PSYCHIC_M, HURRICANE, MOONBLAST, ROOST
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (10) BORIS - Route 18
+	next_list_item ; BIRD_KEEPER (9) BORIS - Route 18
 	db "BORIS@", TRAINERTYPE_MOVES
 	db 60
 	dw PIDGEOT
@@ -1768,7 +1602,7 @@ BirdKeeperGroup:
 	dw FOUL_PLAY, BRAVE_BIRD, SUCKER_PUNCH, STEEL_WING
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (11) BOB - Route 18
+	next_list_item ; BIRD_KEEPER (10) BOB - Route 18
 	db "BOB@", TRAINERTYPE_MOVES
 	db 60
 	dw DODRIO
@@ -1778,7 +1612,7 @@ BirdKeeperGroup:
 	dw PSYCHIC_M, HURRICANE, MOONBLAST, ROOST
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (12) JOSE1 - Route 27
+	next_list_item ; BIRD_KEEPER (11) JOSE1 - Route 27
 	db "JOSE@", TRAINERTYPE_MOVES
 	db 58
 	dw FARFETCH_D
@@ -1794,7 +1628,7 @@ BirdKeeperGroup:
 	dw ROOST, DREAM_EATER, HURRICANE, HYPNOSIS
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (13) PETER - Route 32
+	next_list_item ; BIRD_KEEPER (12) PETER - Route 32
 	db "PETER@", TRAINERTYPE_NORMAL
 	db 12
 	dw SPEAROW
@@ -1802,7 +1636,7 @@ BirdKeeperGroup:
 	dw HOOTHOOT
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (14) JOSE2 - Route 27
+	next_list_item ; BIRD_KEEPER (13) JOSE2 - Route 27
 	db "JOSE@", TRAINERTYPE_NORMAL
 	db 45
 	dw FARFETCH_D
@@ -1814,7 +1648,7 @@ BirdKeeperGroup:
 	dw HONCHKROW
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (15) PERRY - Route 13
+	next_list_item ; BIRD_KEEPER (14) PERRY - Route 13
 	db "PERRY@", TRAINERTYPE_MOVES
 	db 60
 	dw HONCHKROW
@@ -1824,7 +1658,7 @@ BirdKeeperGroup:
 	dw BRAVE_BIRD, FLARE_BLITZ, AGILITY, ROOST
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (16) BRET - Route 13
+	next_list_item ; BIRD_KEEPER (15) BRET - Route 13
 	db "BRET@", TRAINERTYPE_MOVES
 	db 59
 	dw HONCHKROW
@@ -1834,7 +1668,7 @@ BirdKeeperGroup:
 	dw BRAVE_BIRD, FLARE_BLITZ, U_TURN, ROOST
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (17) JOSE3 - Route 27
+	next_list_item ; BIRD_KEEPER (16) JOSE3 - Route 27
 	db "JOSE@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 74
 	dw FARFETCH_D
@@ -1863,7 +1697,7 @@ BirdKeeperGroup:
 	dw PSYCHIC_M, AIR_SLASH, ROOST, THUNDER_WAVE
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (18) VANCE2 - Route 44
+	next_list_item ; BIRD_KEEPER (17) VANCE2 - Route 44
 	db "VANCE@", TRAINERTYPE_NORMAL
 	db 71
 	dw TALONFLAME
@@ -1875,7 +1709,7 @@ BirdKeeperGroup:
 	dw DODRIO
 	db -1 ; end
 
-	next_list_item ; BIRD_KEEPER (19) VANCE3 - Route 44
+	next_list_item ; BIRD_KEEPER (18) VANCE3 - Route 44
 	db "VANCE@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 74
 	dw TALONFLAME
@@ -1902,22 +1736,7 @@ BirdKeeperGroup:
 	end_list_items
 
 LassGroup:
-	next_list_item ; LASS (1) CARRIE - Goldenrod Gym
-	db "CARRIE@", TRAINERTYPE_MOVES
-	db 20
-	dw JIGGLYPUFF
-	dw HEADBUTT, DISARMING_VOICE, SING, DEFENSE_CURL
-	db -1 ; end
-
-	next_list_item ; LASS (2) BRIDGET - Goldenrod Gym
-	db "BRIDGET@", TRAINERTYPE_NORMAL
-	db 18
-	dw SNUBBULL
-	db 18
-	dw MARILL
-	db -1 ; end
-
-	next_list_item ; LASS (3) KRISE - National Park
+	next_list_item ; LASS (1) KRISE - National Park
 	db "KRISE@", TRAINERTYPE_NORMAL
 	db 23
 	dw STEENEE
@@ -1925,7 +1744,7 @@ LassGroup:
 	dw TANGELA
 	db -1 ; end
 
-	next_list_item ; LASS (4) CONNIE1 - Olivine Lighthouse 4F
+	next_list_item ; LASS (2) CONNIE1 - Olivine Lighthouse 4F
 	db "CONNIE@", TRAINERTYPE_NORMAL
 	db 31
 	dw WOLFAN
@@ -1933,30 +1752,7 @@ LassGroup:
 	dw OCTILLERY
 	db -1 ; end
 
-	next_list_item ; LASS (5) LAURA - Route 25
-	db "LAURA@", TRAINERTYPE_MOVES
-	db 53
-	dw NIDOQUEEN
-	dw POISON_JAB, DRILL_RUN, AQUA_TAIL, EARTHQUAKE
-	db 53
-	dw JUMPLUFF
-	dw ACROBATICS, U_TURN, ENERGY_BALL, LEAF_STORM
-	db 53
-	dw RAPIDASH_GALARIAN
-	dw FLAMETHROWER, WILD_CHARGE, TAKE_DOWN, FLARE_BLITZ
-	db -1 ; end
-
-	next_list_item ; LASS (6) SHANNON - Route 25
-	db "SHANNON@", TRAINERTYPE_NORMAL
-	db 53
-	dw TOXICROAK
-	db 53
-	dw OCTILLERY
-	db 53
-	dw VICTREEBEL
-	db -1 ; end
-
-	next_list_item ; LASS (7) MICHELLE - Celadon Gym
+	next_list_item ; LASS (3) MICHELLE - Celadon Gym
 	db "MICHELLE@", TRAINERTYPE_MOVES
 	db 61
 	dw VILEPLUME
@@ -1969,7 +1765,7 @@ LassGroup:
 	dw LEAF_STORM, AIR_SLASH, SYNTHESIS, U_TURN
 	db -1 ; end
 
-	next_list_item ; LASS (8) DANA1 - Route 38
+	next_list_item ; LASS (4) DANA1 - Route 38
 	db "DANA@", TRAINERTYPE_MOVES
 	db 26
 	dw SWABLU
@@ -1979,37 +1775,7 @@ LassGroup:
 	dw DRAINING_KISS, EXTRASENSORY, ANCIENTPOWER, ENCORE
 	db -1 ; end
 
-	next_list_item ; LASS (9) ELLEN - Route 25
-	db "ELLEN@", TRAINERTYPE_MOVES
-	db 52
-	dw FLAPPLE
-	dw SUBSTITUTE, FLY, LEAF_STORM, SEED_BOMB
-	db 52
-	dw RAPIDASH_GALARIAN
-	dw FLAMETHROWER, WILD_CHARGE, TAKE_DOWN, FLARE_BLITZ
-	db -1 ; end
-
-	next_list_item ; LASS (10) CONNIE2 - Olivine Lighthouse 4F (rematch)
-	db "CONNIE@", TRAINERTYPE_NORMAL
-	db 42
-	dw WARWOLF
-	db 43
-	dw OCTILLERY
-	db 43
-	dw LANTURN
-	db -1 ; end
-
-	next_list_item ; LASS (11) CONNIE3 - Olivine Lighthouse 4F (rematch)
-	db "CONNIE@", TRAINERTYPE_NORMAL
-	db 55
-	dw WARWOLF
-	db 55
-	dw OCTILLERY
-	db 56
-	dw LANTURN
-	db -1 ; end
-
-	next_list_item ; LASS (12) DANA2 - Route 38
+	next_list_item ; LASS (5) DANA2 - Route 38
 	db "DANA@", TRAINERTYPE_MOVES
 	db 33
 	dw SWABLU
@@ -2022,7 +1788,7 @@ LassGroup:
 	dw BUBBLEBEAM, PLAY_ROUGH, DEFENSE_CURL, ROLLOUT
 	db -1 ; end
 
-	next_list_item ; LASS (13) DANA3 - Route 38
+	next_list_item ; LASS (6) DANA3 - Route 38
 	db "DANA@", TRAINERTYPE_MOVES
 	db 43
 	dw ALTARIA
@@ -2038,7 +1804,7 @@ LassGroup:
 	dw PLAY_ROUGH, CLOSE_COMBAT, OUTRAGE, WORK_UP
 	db -1 ; end
 
-	next_list_item ; LASS (14) DANA4 - Route 38
+	next_list_item ; LASS (7) DANA4 - Route 38
 	db "DANA@", TRAINERTYPE_MOVES
 	db 74
 	dw ALTARIA
@@ -2054,7 +1820,7 @@ LassGroup:
 	dw PLAY_ROUGH, CLOSE_COMBAT, OUTRAGE, WORK_UP
 	db -1 ; end
 
-	next_list_item ; LASS (15) DANA5 - Route 38
+	next_list_item ; LASS (8) DANA5 - Route 38
 	db "DANA@", TRAINERTYPE_MOVES
 	db 76
 	dw GRANBULL
@@ -2070,37 +1836,7 @@ LassGroup:
 	dw AIR_SLASH, MOONBLAST, AURA_SPHERE, NASTY_PLOT
 	db -1 ; end
 
-	next_list_item ; LASS (16) DANIELLE - Olivine Gym (after Jasmine returns)
-	db "DANIELLE@", TRAINERTYPE_NORMAL
-	db 31
-	dw LAIRON
-	db 31
-	dw FORRETRESS
-	db 31
-	dw SKARMORY
-	db -1 ; end
-
-	next_list_item ; LASS (17) KATHRYN - Olivine Gym (after Jasmine returns)
-	db "KATHRYN@", TRAINERTYPE_NORMAL
-	db 31
-	dw MAGNETON
-	db 31
-	dw SKARMORY
-	db 31
-	dw FORRETRESS
-	db -1 ; end
-
-	next_list_item ; LASS (18) PAIGE - unused
-	db "PAIGE@", TRAINERTYPE_MOVES
-	db 51
-	dw VAPOREON
-	dw HYDRO_PUMP, ICE_BEAM, SHADOW_BALL, ACID_ARMOR
-	db 52
-	dw DEWGONG
-	dw ICE_BEAM, SURF, MEGAHORN, AQUA_JET
-	db -1 ; end
-
-	next_list_item ; LASS (19) ELISE - Olivine Gym (after Jasmine returns)
+	next_list_item ; LASS (9) ELISE - Olivine Gym (after Jasmine returns)
 	db "ELISE@", TRAINERTYPE_MOVES_ABILITY
 	db 31
 	dw PERRSERKER
@@ -2120,7 +1856,7 @@ LassGroup:
 	dw BULLDOZE, METAL_CLAW, ROCK_TOMB, SUCKER_PUNCH
 	db -1 ; end
 
-	next_list_item ; LASS (20) KIM - Route 35
+	next_list_item ; LASS (10) KIM - Route 35
 	db "KIM@", TRAINERTYPE_MOVES
 	db 23
 	dw KIRLIA
@@ -2209,20 +1945,7 @@ CooltrainerMGroup:
 	dw DRAGON_PULSE, DRAGON_TAIL, U_TURN, AGILITY
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (4) CODY - Blackthorn Gym 2F
-	db "CODY@", TRAINERTYPE_MOVES
-	db 41
-	dw SEADRA
-	dw BUBBLEBEAM, TWISTER, SMOKESCREEN, AGILITY
-	db 42
-	dw AERODACTYL
-	dw ROCK_SLIDE, AERIAL_ACE, CRUNCH, AGILITY
-	db 43
-	dw SEADRA
-	dw SURF, ICE_BEAM, TWISTER, FOCUS_ENERGY
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERM (5) MIKE - Blackthorn Gym 1F
+	next_list_item ; COOLTRAINERM (4) MIKE - Blackthorn Gym 1F
 	db "MIKE@", TRAINERTYPE_MOVES
 	db 42
 	dw DRAGONAIR
@@ -2235,7 +1958,7 @@ CooltrainerMGroup:
 	dw DRAGON_PULSE, MOONBLAST, FLAMETHROWER, ROOST
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (6) GAVEN1 - Route 26
+	next_list_item ; COOLTRAINERM (5) GAVEN1 - Route 26
 	db "GAVEN@", TRAINERTYPE_MOVES
 	db 58
 	dw ELECTRODE
@@ -2254,7 +1977,7 @@ CooltrainerMGroup:
 	dw HYDRO_PUMP, BUBBLEBEAM, EARTH_POWER, ICE_BEAM
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (7) GAVEN2 - Route 26
+	next_list_item ; COOLTRAINERM (6) GAVEN2 - Route 26
 	db "GAVEN@", TRAINERTYPE_MOVES
 	db 74
 	dw ELECTRODE
@@ -2273,7 +1996,7 @@ CooltrainerMGroup:
 	dw HYDRO_PUMP, SCALD, EARTH_POWER, ICE_BEAM
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (8) RYAN - Route 45
+	next_list_item ; COOLTRAINERM (7) RYAN - Route 45
 	db "RYAN@", TRAINERTYPE_MOVES
 	db 42
 	dw GLIGAR
@@ -2286,7 +2009,7 @@ CooltrainerMGroup:
 	dw BRICK_BREAK, LOW_SWEEP, ROCK_SLIDE, BULK_UP
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (9) JAKE - Route 26
+	next_list_item ; COOLTRAINERM (8) JAKE - Route 26
 	db "JAKE@", TRAINERTYPE_MOVES
 	db 47
 	dw MILTANK
@@ -2305,7 +2028,7 @@ CooltrainerMGroup:
 	dw AQUA_TAIL, CRUNCH, NIGHT_SLASH, AGILITY
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (10) GAVEN3 - Route 26
+	next_list_item ; COOLTRAINERM (9) GAVEN3 - Route 26
 	db "GAVEN@", TRAINERTYPE_MOVES
 	db 46
 	dw ELECTRODE
@@ -2324,23 +2047,7 @@ CooltrainerMGroup:
 	dw HYDRO_PUMP, BUBBLEBEAM, EARTH_POWER, ICE_BEAM
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (11) BLAKE - Route 27
-	db "BLAKE@", TRAINERTYPE_MOVES
-	db 45
-	dw MANTINE
-	dw AIR_SLASH, BUBBLEBEAM, WATER_PULSE, ROOST
-	db 45
-	dw SLOWKING
-	dw SURF, PSYCHIC_M, FUTURE_SIGHT, NASTY_PLOT
-	db 46
-	dw WYRDEER
-	dw THRASH, TAKE_DOWN, ZEN_HEADBUTT, HYPNOSIS
-	db 46
-	dw AEGISLASH
-	dw IRON_HEAD, SHADOW_CLAW, SACRED_SWORD, KINGS_SHIELD
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERM (12) BRIAN - Route 27
+	next_list_item ; COOLTRAINERM (10) BRIAN - Route 27
 	db "BRIAN@", TRAINERTYPE_MOVES
 	db 46
 	dw XATU
@@ -2356,20 +2063,7 @@ CooltrainerMGroup:
 	dw DRILL_PECK, STEEL_WING, BODY_PRESS, ROOST
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (13) SEAN - Fast Ship Cabins_NNW_NNE_NE
-	db "SEAN@", TRAINERTYPE_MOVES
-	db 59
-	dw AEGISLASH
-	dw IRON_HEAD, SHADOW_CLAW, SACRED_SWORD, KINGS_SHIELD
-	db 59
-	dw GYARADOS
-	dw WATERFALL, AQUA_TAIL, OUTRAGE, DRAGON_DANCE
-	db 59
-	dw STARMIE
-	dw SURF, PSYCHIC_M, THUNDERBOLT, RECOVER
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERM (14) KEVIN - Route 25
+	next_list_item ; COOLTRAINERM (11) KEVIN - Route 25
 	db "KEVIN@", TRAINERTYPE_MOVES
 	db 52
 	dw SEAKING
@@ -2385,33 +2079,7 @@ CooltrainerMGroup:
 	dw PSYCHIC_M, EXTRASENSORY, AURA_SPHERE, MORNING_SUN
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (15) ALLEN - Route 44
-	db "ALLEN@", TRAINERTYPE_MOVES
-	db 39
-	dw SANDSLASH_ALOLAN
-	dw IRON_HEAD, CRUSH_CLAW, METAL_CLAW, HONE_CLAWS
-	db 41
-	dw DUSKNOIR
-	dw SHADOW_PUNCH, SHADOW_BALL, THUNDERPUNCH, WILL_O_WISP
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERM (16) DARIN - Dragons Den B1F
-	db "DARIN@", TRAINERTYPE_MOVES
-	db 46
-	dw FLYGON
-	dw EARTHQUAKE, DRAGON_CLAW, U_TURN, ROCK_SLIDE
-	db 46
-	dw KINGDRA
-	dw DRAGON_PULSE, BUBBLEBEAM, WATER_PULSE, AGILITY
-	db 46
-	dw EXEGGUTOR_ALOLAN
-	dw SEED_BOMB, ZEN_HEADBUTT, STOMP, SYNTHESIS
-	db 46
-	dw DIPPLIN
-	dw ENERGY_BALL, DRAGON_PULSE, DRAGONBREATH, RECOVER
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERM (17) LARRY2 - Viridian Gym
+	next_list_item ; COOLTRAINERM (12) LARRY2 - Viridian Gym
 	db "LARRY@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 67
 	dw SCOLIPEDE
@@ -2435,7 +2103,7 @@ CooltrainerMGroup:
 	dw WATER_PULSE, DARK_PULSE, AURA_SPHERE, ICE_BEAM
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (18) SNOW - Viridian Gym
+	next_list_item ; COOLTRAINERM (13) SNOW - Viridian Gym
 	db "SNOW@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 66
 	dw LAPRAS
@@ -2459,7 +2127,7 @@ CooltrainerMGroup:
 	dw FIRE_BLAST, DRAGON_PULSE, EARTHQUAKE, ROOST
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (19) CYANIDE - Viridian Gym
+	next_list_item ; COOLTRAINERM (14) CYANIDE - Viridian Gym
 	db "CY@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 67
 	dw KINGDRA
@@ -2483,7 +2151,7 @@ CooltrainerMGroup:
 	dw SLEEP_POWDER, GIGA_DRAIN, SLUDGE_BOMB, EARTH_POWER
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (20) CHANTZ - Vermilion City
+	next_list_item ; COOLTRAINERM (15) CHANTZ - Vermilion City
 	db "CHANTZ@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 51
 	dw PERSIAN
@@ -2507,25 +2175,6 @@ CooltrainerMGroup:
 	dw BODY_SLAM, CRUNCH, HAMMER_ARM, REST
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERM (21) ADRIAN - Victory Road
-	db "ADRIAN@", TRAINERTYPE_MOVES_ABILITY
-	db 67
-	dw SCIZOR
-	db ABILITY_1
-	dw BULLET_PUNCH, BUG_BITE, AERIAL_ACE, SWORDS_DANCE
-	db 68
-	dw KINGDRA
-	db ABILITY_2
-	dw SURF, DRAGON_PULSE, ICE_BEAM, FOCUS_ENERGY
-	db 69
-	dw AMPHAROS
-	db ABILITY_3
-	dw POWER_GEM, DRAGON_PULSE, BULLDOZE, THUNDER_WAVE
-	db 70
-	dw ALAKAZAM
-	db ABILITY_1
-	dw PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, RECOVER
-	db -1 ; end
 	end_list_items
 
 CooltrainerFGroup:
@@ -2555,36 +2204,7 @@ CooltrainerFGroup:
 	dw AQUA_TAIL, ZEN_HEADBUTT, HEADBUTT, CURSE
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (3) FRAN - Blackthorn Gym 2F
-	db "FRAN@", TRAINERTYPE_MOVES
-	db 41
-	dw KINGDRA
-	dw DRAGON_PULSE, BUBBLEBEAM, WATER_PULSE, AGILITY
-	db 41
-	dw APPLETUN
-	dw DRAGON_PULSE, MEGA_DRAIN, BODY_SLAM, RECOVER
-	db 41
-	dw ARCTIBAX
-	dw ICE_FANG, DRAGON_TAIL, TAKE_DOWN, FOCUS_ENERGY
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERF (4) LOLA - Blackthorn Gym 1F
-	db "LOLA@", TRAINERTYPE_MOVES
-	db 41
-	dw SHELGON
-	dw DRAGON_CLAW, CRUNCH, ZEN_HEADBUTT, DRAGON_DANCE
-	db 41
-	dw APPLETUN
-	dw DRAGON_PULSE, MEGA_DRAIN, BODY_SLAM, RECOVER
-	db 42
-	dw ZWEILOUS
-	dw BITE, CRUNCH, DRAGON_PULSE, FOCUS_ENERGY
-	db 42
-	dw FLYGON
-	dw DRAGON_PULSE, EARTH_POWER, U_TURN, ROCK_SLIDE
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERF (5) KATE - Route 34
+	next_list_item ; COOLTRAINERF (3) KATE - Route 34
 	db "KATE@", TRAINERTYPE_MOVES
 	db 18
 	dw CORSOLA
@@ -2594,7 +2214,7 @@ CooltrainerFGroup:
 	dw AVALANCHE, TAKE_DOWN, ICE_SHARD, REST
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (6) IRENE - Route 34
+	next_list_item ; COOLTRAINERF (4) IRENE - Route 34
 	db "IRENE@", TRAINERTYPE_MOVES
 	db 18
 	dw SLUGMA
@@ -2604,7 +2224,7 @@ CooltrainerFGroup:
 	dw FIRE_PUNCH, FLAME_WHEEL, FEINT_ATTACK, WILL_O_WISP
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (7) KELLY - Route 45
+	next_list_item ; COOLTRAINERF (5) KELLY - Route 45
 	db "KELLY@", TRAINERTYPE_MOVES_ABILITY
 	db 42
 	dw TALONFLAME
@@ -2624,7 +2244,7 @@ CooltrainerFGroup:
 	dw MOONBLAST, DRAINING_KISS, EXTRASENSORY, NASTY_PLOT
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (8) JOYCE - Route 26
+	next_list_item ; COOLTRAINERF (6) JOYCE - Route 26
 	db "JOYCE@", TRAINERTYPE_MOVES
 	db 46
 	dw DRIFBLIM
@@ -2643,7 +2263,7 @@ CooltrainerFGroup:
 	dw CROSS_POISON, WING_ATTACK, CRUNCH, TOXIC
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (9) BETH1 - Route 26
+	next_list_item ; COOLTRAINERF (7) BETH1 - Route 26
 	db "BETH@", TRAINERTYPE_MOVES
 	db 47
 	dw DONPHAN
@@ -2662,7 +2282,7 @@ CooltrainerFGroup:
 	dw EARTHQUAKE, ICICLE_CRASH, ICE_FANG, AMNESIA
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (10) REENA1 - Route 27
+	next_list_item ; COOLTRAINERF (8) REENA1 - Route 27
 	db "REENA@", TRAINERTYPE_MOVES
 	db 46
 	dw CROBAT
@@ -2681,23 +2301,7 @@ CooltrainerFGroup:
 	dw ROCK_SLIDE, EARTHQUAKE, STONE_EDGE, STEALTH_ROCK
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (11) MEGAN - Route 27
-	db "MEGAN@", TRAINERTYPE_MOVES
-	db 47
-	dw YANMEGA
-	dw SIGNAL_BEAM, AIR_SLASH, U_TURN, DETECT
-	db 47
-	dw AEGISLASH
-	dw IRON_HEAD, SHADOW_CLAW, SACRED_SWORD, KINGS_SHIELD
-	db 47
-	dw GLISCOR
-	dw EARTHQUAKE, ACROBATICS, KNOCK_OFF, ROOST
-	db 47
-	dw FERALIGATR
-	dw AQUA_TAIL, CRUNCH, NIGHT_SLASH, AGILITY
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERF (12) BETH2 - Route 26
+	next_list_item ; COOLTRAINERF (9) BETH2 - Route 26
 	db "BETH@", TRAINERTYPE_MOVES
 	db 58
 	dw DONPHAN
@@ -2716,20 +2320,7 @@ CooltrainerFGroup:
 	dw EARTHQUAKE, ICICLE_CRASH, ICE_FANG, AMNESIA
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (13) CAROL - Fast Ship Cabins_NNW_NNE_NE
-	db "CAROL@", TRAINERTYPE_MOVES
-	db 58
-	dw LANTURN
-	dw HYDRO_PUMP, THUNDERBOLT, BUBBLEBEAM, THUNDER_WAVE
-	db 58
-	dw HERACROSS
-	dw BRICK_BREAK, CLOSE_COMBAT, MEGAHORN, SWORDS_DANCE
-	db 59
-	dw AZUMARILL
-	dw HYDRO_PUMP, BUBBLEBEAM, PLAY_ROUGH, BELLY_DRUM
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERF (14) QUINN - Route 1
+	next_list_item ; COOLTRAINERF (10) QUINN - Route 1
 	db "QUINN@", TRAINERTYPE_MOVES
 	db 64
 	dw ELECTIVIRE
@@ -2742,27 +2333,14 @@ CooltrainerFGroup:
 	dw BUG_BUZZ, THUNDER, SIGNAL_BEAM, THUNDER_WAVE
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (15) EMMA - Union Cave B2F
+	next_list_item ; COOLTRAINERF (11) EMMA - Union Cave B2F
 	db "EMMA@", TRAINERTYPE_MOVES
 	db 46
 	dw TYRANITAR
 	dw ROCK_SLIDE, THRASH, BULLDOZE, SCREECH
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (16) CYBIL - Route 44
-	db "CYBIL@", TRAINERTYPE_MOVES
-	db 40
-	dw PRIMEAPE
-	dw CROSS_CHOP, BRICK_BREAK, SKULL_BASH, WORK_UP
-	db 41
-	dw CORSOLA
-	dw POWER_GEM, BUBBLEBEAM, EARTH_POWER, RECOVER
-	db 43
-	dw SCIZOR
-	dw IRON_HEAD, X_SCISSOR, BUG_BITE, SWORDS_DANCE
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERF (17) JENN - Route 34
+	next_list_item ; COOLTRAINERF (12) JENN - Route 34
 	db "JENN@", TRAINERTYPE_MOVES
 	db 18
 	dw HOUNDOUR
@@ -2772,7 +2350,7 @@ CooltrainerFGroup:
 	dw NIGHT_SHADE, HEX, SUCKER_PUNCH, CURSE
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (18) BETH3 - Route 26
+	next_list_item ; COOLTRAINERF (13) BETH3 - Route 26
 	db "BETH@", TRAINERTYPE_MOVES
 	db 74
 	dw DONPHAN
@@ -2791,7 +2369,7 @@ CooltrainerFGroup:
 	dw EARTHQUAKE, ICICLE_CRASH, ICE_SHARD, STONE_EDGE
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (19) REENA2 - Route 27
+	next_list_item ; COOLTRAINERF (14) REENA2 - Route 27
 	db "REENA@", TRAINERTYPE_MOVES
 	db 56
 	dw CROBAT
@@ -2810,7 +2388,7 @@ CooltrainerFGroup:
 	dw ROCK_SLIDE, EARTHQUAKE, STONE_EDGE, STEALTH_ROCK
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (20) REENA3 - Route 27
+	next_list_item ; COOLTRAINERF (15) REENA3 - Route 27
 	db "REENA@", TRAINERTYPE_MOVES
 	db 70
 	dw CROBAT
@@ -2829,43 +2407,7 @@ CooltrainerFGroup:
 	dw ROCK_SLIDE, EARTHQUAKE, STONE_EDGE, STEALTH_ROCK
 	db -1 ; end
 
-	next_list_item ; COOLTRAINERF (21) CARA - Dragons Den B1F
-	db "CARA@", TRAINERTYPE_MOVES
-	db 45
-	dw GYARADOS
-	dw WATERFALL, TWISTER, CRUNCH, DRAGON_DANCE
-	db 44
-	dw SEADRA
-	dw BUBBLEBEAM, TWISTER, SMOKESCREEN, WHIRLPOOL
-	db 44
-	dw SEADRA
-	dw BUBBLEBEAM, TWISTER, SMOKESCREEN, WHIRLPOOL
-	db 46
-	dw SEADRA
-	dw WATERFALL, TWISTER, SWIFT, AGILITY
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERF (22) SELENE - Victory Road
-	db "SELENE@", TRAINERTYPE_MOVES_ABILITY
-	db 67
-	dw CROBAT
-	db ABILITY_3
-	dw CROSS_POISON, BRAVE_BIRD, U_TURN, ROOST
-	db 68
-	dw MAMOSWINE
-	db ABILITY_1
-	dw EARTHQUAKE, ICICLE_CRASH, ICE_SHARD, ROCK_SLIDE
-	db 69
-	dw ESPEON
-	db ABILITY_3
-	dw PSYCHIC_M, DAZZLING_GLEAM, SHADOW_BALL, CALM_MIND
-	db 70
-	dw MILOTIC
-	db ABILITY_2
-	dw SURF, MOONBLAST, ICE_BEAM, RECOVER
-	db -1 ; end
-
-	next_list_item ; COOLTRAINERF (23) COOLTRAINERF_MARGO - Celadon Hotel Room 301
+	next_list_item ; COOLTRAINERF (16) COOLTRAINERF_MARGO - Celadon Hotel Room 301
 	db "MARGO@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 59
 	dw NINETALES_ALOLAN
@@ -3304,23 +2846,13 @@ GentlemanGroup:
 	dw SLASH, THUNDERBOLT, PLAY_ROUGH, IRON_TAIL
 	db -1 ; end
 
-	next_list_item ; GENTLEMAN (3) GREGORY - unused
-	db "GREGORY@", TRAINERTYPE_MOVES
-	db 57
-	dw RAICHU
-	dw THUNDERPUNCH, THUNDERBOLT, IRON_TAIL, NASTY_PLOT
-	db 57
-	dw ELECTABUZZ
-	dw THUNDERBOLT, THUNDER, CLOSE_COMBAT, THUNDER_WAVE
-	db -1 ; end
-
-	next_list_item ; GENTLEMAN (4) ALFRED - Olivine Lighthouse 2F
+	next_list_item ; GENTLEMAN (3) ALFRED - Olivine Lighthouse 2F
 	db "ALFRED@", TRAINERTYPE_NORMAL
 	db 34
 	dw PONYTA_GALARIAN
 	db -1 ; end
 
-	next_list_item ; GENTLEMAN (5) GENTLEMAN_WINSTON - Celadon Hotel Penthouse
+	next_list_item ; GENTLEMAN (4) GENTLEMAN_WINSTON - Celadon Hotel Penthouse
 	db "WINSTON@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 60
 	dw PERSIAN_ALOLAN
@@ -4320,13 +3852,7 @@ SailorGroup:
 	dw LANTURN
 	db -1 ; end
 
-	next_list_item ; SAILOR (10) HARRY - Route 38
-	db "HARRY@", TRAINERTYPE_NORMAL
-	db 28
-	dw POLIWHIRL
-	db -1 ; end
-
-	next_list_item ; SAILOR (11) HUEY2 - Olivine Lighthouse 2F
+	next_list_item ; SAILOR (10) HUEY2 - Olivine Lighthouse 2F
 	db "HUEY@", TRAINERTYPE_NORMAL
 	db 42
 	dw DEWGONG
@@ -4336,7 +3862,7 @@ SailorGroup:
 	dw QUAGSIRE
 	db -1 ; end
 
-	next_list_item ; SAILOR (12) HUEY3 - Olivine Lighthouse 2F
+	next_list_item ; SAILOR (11) HUEY3 - Olivine Lighthouse 2F
 	db "HUEY@", TRAINERTYPE_NORMAL
 	db 74
 	dw DEWGONG
@@ -4346,7 +3872,7 @@ SailorGroup:
 	dw QUAGSIRE
 	db -1 ; end
 
-	next_list_item ; SAILOR (13) HUEY4 - Olivine Lighthouse 2F
+	next_list_item ; SAILOR (12) HUEY4 - Olivine Lighthouse 2F
 	db "HUEY@", TRAINERTYPE_MOVES
 	db 77
 	dw DEWGONG
@@ -4362,13 +3888,7 @@ SailorGroup:
 	end_list_items
 
 SuperNerdGroup:
-	next_list_item ; SUPER_NERD (1) STAN - Ruins Of Alph Outside
-	db "STAN@", TRAINERTYPE_NORMAL
-	db 20
-	dw SLOWPOKE_GALARIAN
-	db -1 ; end
-
-	next_list_item ; SUPER_NERD (2) ERIC - Goldenrod Underground
+	next_list_item ; SUPER_NERD (1) ERIC - Goldenrod Underground
 	db "ERIC@", TRAINERTYPE_NORMAL
 	db 20
 	dw MAGNEMITE
@@ -4376,7 +3896,7 @@ SuperNerdGroup:
 	dw VOLTORB
 	db -1 ; end
 
-	next_list_item ; SUPER_NERD (3) SAM - Route 8
+	next_list_item ; SUPER_NERD (2) SAM - Route 8
 	db "SAM@", TRAINERTYPE_MOVES
 	db 60
 	dw MAGNEZONE
@@ -4386,7 +3906,7 @@ SuperNerdGroup:
 	dw THUNDERBOLT, EXTRASENSORY, SHADOW_BALL, QUICK_ATTACK
 	db -1 ; end
 
-	next_list_item ; SUPER_NERD (4) TOM - Route 8
+	next_list_item ; SUPER_NERD (3) TOM - Route 8
 	db "TOM@", TRAINERTYPE_MOVES
 	db 59
 	dw HYPNO
@@ -4399,7 +3919,7 @@ SuperNerdGroup:
 	dw SLUDGE_BOMB, FLAMETHROWER, WILL_O_WISP, PAIN_SPLIT
 	db -1 ; end
 
-	next_list_item ; SUPER_NERD (5) PAT - Route 25
+	next_list_item ; SUPER_NERD (4) PAT - Route 25
 	db "PAT@", TRAINERTYPE_MOVES
 	db 51
 	dw MAGNEZONE
@@ -4412,7 +3932,7 @@ SuperNerdGroup:
 	dw POWER_GEM, SLUDGE_BOMB, EARTH_POWER, STEALTH_ROCK
 	db -1 ; end
 
-	next_list_item ; SUPER_NERD (6) SHAWN - Fast Ship Cabins_SE_SSE_Captains Cabin
+	next_list_item ; SUPER_NERD (5) SHAWN - Fast Ship Cabins_SE_SSE_Captains Cabin
 	db "SHAWN@", TRAINERTYPE_MOVES
 	db 57
 	dw WEEZING
@@ -4425,7 +3945,7 @@ SuperNerdGroup:
 	dw TRI_ATTACK, THUNDERBOLT, ICE_BEAM, RECOVER
 	db -1 ; end
 
-	next_list_item ; SUPER_NERD (7) TERU - Goldenrod Underground
+	next_list_item ; SUPER_NERD (6) TERU - Goldenrod Underground
 	db "TERU@", TRAINERTYPE_NORMAL
 	db 19
 	dw SPINARAK
@@ -4435,14 +3955,14 @@ SuperNerdGroup:
 	dw EKANS
 	db -1 ; end
 
-	next_list_item ; SUPER_NERD (8) HUGH - Mount Mortar 2FInside
+	next_list_item ; SUPER_NERD (7) HUGH - Mount Mortar 2FInside
 	db "HUGH@", TRAINERTYPE_MOVES
 	db 38
 	dw MAGNETON
 	dw THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE, TRI_ATTACK
 	db -1 ; end
 
-	next_list_item ; SUPER_NERD (9) MARKUS - Mount Mortar 1FInside
+	next_list_item ; SUPER_NERD (8) MARKUS - Mount Mortar 1FInside
 	db "MARKUS@", TRAINERTYPE_MOVES
 	db 29
 	dw MAGNEMITE
@@ -4694,17 +4214,7 @@ HikerGroup:
 	dw EARTHQUAKE, POISON_JAB, THUNDERBOLT, ICE_PUNCH
 	db -1 ; end
 
-	next_list_item ; HIKER (14) NOLAND - unused
-	db "NOLAND@", TRAINERTYPE_MOVES
-	db 58
-	dw GOLEM
-	dw ROCK_SLIDE, EARTHQUAKE, BODY_PRESS, EXPLOSION
-	db 58
-	dw POLIWRATH
-	dw WATERFALL, BRICK_BREAK, EARTHQUAKE, MACH_PUNCH
-	db -1 ; end
-
-	next_list_item ; HIKER (15) SIDNEY - Route 9
+	next_list_item ; HIKER (14) SIDNEY - Route 9
 	db "SIDNEY@", TRAINERTYPE_MOVES
 	db 55
 	dw GOLEM
@@ -4714,23 +4224,7 @@ HikerGroup:
 	dw EARTHQUAKE, ICICLE_CRASH, ICE_SHARD, ANCIENTPOWER
 	db -1 ; end
 
-	next_list_item ; HIKER (16) KENNY - unused
-	db "KENNY@", TRAINERTYPE_MOVES
-	db 59
-	dw ARCANINE_HISUIAN
-	dw EXTREMESPEED, FIRE_BLAST, ROCK_SLIDE, PLAY_ROUGH
-	db 59
-	dw HERACROSS
-	dw CLOSE_COMBAT, MEGAHORN, EARTHQUAKE, AERIAL_ACE
-	db 60
-	dw HITMONCHAN
-	dw CLOSE_COMBAT, ICE_PUNCH, MACH_PUNCH, BULLET_PUNCH
-	db 60
-	dw STEELIX
-	dw EARTHQUAKE, IRON_TAIL, STONE_EDGE, BODY_PRESS
-	db -1 ; end
-
-	next_list_item ; HIKER (17) JIM - Route 10South
+	next_list_item ; HIKER (15) JIM - Route 10South
 	db "JIM@", TRAINERTYPE_MOVES
 	db 54
 	dw CLODSIRE
@@ -4740,13 +4234,13 @@ HikerGroup:
 	dw EARTHQUAKE, POISON_JAB, THUNDERBOLT, ICE_PUNCH
 	db -1 ; end
 
-	next_list_item ; HIKER (18) DANIEL - Union Cave 1F
+	next_list_item ; HIKER (16) DANIEL - Union Cave 1F
 	db "DANIEL@", TRAINERTYPE_NORMAL
 	db 14
 	dw WOOPER_PALDEAN
 	db -1 ; end
 
-	next_list_item ; HIKER (19) PARRY2 - Route 45
+	next_list_item ; HIKER (17) PARRY2 - Route 45
 	db "PARRY@", TRAINERTYPE_MOVES
 	db 77
 	dw SUDOWOODO
@@ -4762,7 +4256,7 @@ HikerGroup:
 	dw BRICK_BREAK, VITAL_THROW, STRENGTH, BULK_UP
 	db -1 ; end
 
-	next_list_item ; HIKER (20) PARRY3 - Route 45
+	next_list_item ; HIKER (18) PARRY3 - Route 45
 	db "PARRY@", TRAINERTYPE_NORMAL
 	db 43
 	dw SUDOWOODO
@@ -4772,7 +4266,7 @@ HikerGroup:
 	dw GOLEM
 	db -1 ; end
 
-	next_list_item ; HIKER (21) ANTHONY4 - Route 33
+	next_list_item ; HIKER (19) ANTHONY4 - Route 33
 	db "ANTHONY@", TRAINERTYPE_NORMAL
 	db 72
 	dw SANDSLASH
@@ -4786,7 +4280,7 @@ HikerGroup:
 	dw DONPHAN
 	db -1 ; end
 
-	next_list_item ; HIKER (22) ANTHONY5 - Route 33
+	next_list_item ; HIKER (20) ANTHONY5 - Route 33
 	db "ANTHONY@", TRAINERTYPE_MOVES
 	db 74
 	dw SANDSLASH
@@ -4808,7 +4302,7 @@ HikerGroup:
 	dw EARTHQUAKE, KNOCK_OFF, ROCK_SLIDE, RAPID_SPIN
 	db -1 ; end
 
-	next_list_item ; HIKER (23) DUSTIN - Route 25 (Nugget Bridge 2; was a Pokefan M)
+	next_list_item ; HIKER (21) DUSTIN - Route 25 (Nugget Bridge 2; was a Pokefan M)
 	db "DUSTIN@", TRAINERTYPE_MOVES
 	db 51
 	dw AZUMARILL
@@ -5056,76 +4550,7 @@ JugglerGroup:
 	dw PSYCHIC_M, POWER_GEM, SHADOW_BALL, MORNING_SUN
 	db -1 ; end
 
-	next_list_item ; JUGGLER (3) HORTON - unused
-	db "HORTON@", TRAINERTYPE_MOVES
-	db 57
-	dw ELECTIVIRE
-	dw CLOSE_COMBAT, WILD_CHARGE, QUICK_ATTACK, THUNDER_WAVE
-	db 57
-	dw AMPHAROS
-	dw THUNDERBOLT, DRAGON_PULSE, DAZZLING_GLEAM, THUNDER_WAVE
-	db 57
-	dw KAMITORA
-	dw EXTREMESPEED, THUNDERBOLT, EARTHQUAKE, AGILITY
-	db 57
-	dw ELECTRODE
-	dw LIGHT_SCREEN, THUNDERBOLT, SIGNAL_BEAM, THUNDER_WAVE
-	db -1 ; end
-
-	next_list_item ; JUGGLER (4) IRWIN2 - Route 35 (rematch)
-	db "IRWIN@", TRAINERTYPE_MOVES
-	db 43
-	dw ELECTRODE
-	dw LIGHT_SCREEN, SIGNAL_BEAM, THUNDERBOLT, EXPLOSION
-	db 43
-	dw AMBIPOM
-	dw BOUNCE, BODY_SLAM, TRIPLE_AXEL, TAKE_DOWN
-	db 43
-	dw RAPIDASH_GALARIAN
-	dw PLAY_ROUGH, FLAMETHROWER, WILD_CHARGE, TAKE_DOWN
-	db -1 ; end
-
-	next_list_item ; JUGGLER (5) IRWIN3 - Route 35 (rematch)
-	db "IRWIN@", TRAINERTYPE_MOVES
-	db 52
-	dw WIGGLYTUFF
-	dw HYPER_VOICE, MOONBLAST, THUNDER_WAVE, PROTECT
-	db 55
-	dw ELECTRODE
-	dw THUNDERBOLT, SIGNAL_BEAM, THUNDER_WAVE, EXPLOSION
-	db 54
-	dw AMBIPOM
-	dw BODY_SLAM, KNOCK_OFF, U_TURN, FAKE_OUT
-	db 56
-	dw RAPIDASH_GALARIAN
-	dw PSYCHIC_M, DAZZLING_GLEAM, MEGAHORN, WILL_O_WISP
-	db -1 ; end
-
-	next_list_item ; JUGGLER (6) IRWIN4 - Route 35 (rematch)
-	db "IRWIN@", TRAINERTYPE_ITEM_MOVES_ABILITY
-	db 58
-	dw ELECTRODE
-	db WISE_GLASSES
-	db ABILITY_1
-	dw THUNDERBOLT, SIGNAL_BEAM, THUNDER_WAVE, EXPLOSION
-	db 58
-	dw AMBIPOM
-	db MUSCLE_BAND
-	db ABILITY_1
-	dw BODY_SLAM, KNOCK_OFF, U_TURN, FAKE_OUT
-	db 58
-	dw WIGGLYTUFF
-	db LEFTOVERS
-	db ABILITY_1
-	dw HYPER_VOICE, MOONBLAST, THUNDER_WAVE, PROTECT
-	db 63
-	dw RAPIDASH_GALARIAN
-	db LIFE_ORB
-	db ABILITY_2
-	dw PSYCHIC_M, DAZZLING_GLEAM, MEGAHORN, WILL_O_WISP
-	db -1 ; end
-
-	next_list_item ; JUGGLER (7) MARCO - Route 9
+	next_list_item ; JUGGLER (3) MARCO - Route 9
 	db "MARCO@", TRAINERTYPE_MOVES
 	db 55
 	dw ESPEON
@@ -5135,7 +4560,7 @@ JugglerGroup:
 	dw MOONBLAST, FIRE_BLAST, ICE_BEAM, MOONLIGHT
 	db -1 ; end
 
-	next_list_item ; JUGGLER (8) LEON - Route 9
+	next_list_item ; JUGGLER (4) LEON - Route 9
 	db "LEON@", TRAINERTYPE_MOVES
 	db 54
 	dw XATU
@@ -5148,7 +4573,7 @@ JugglerGroup:
 	dw HYPER_VOICE, DRAINING_KISS, FIRE_BLAST, ICE_BEAM
 	db -1 ; end
 
-	next_list_item ; JUGGLER (9) SILAS - Route 25 (Nugget Bridge 4)
+	next_list_item ; JUGGLER (5) SILAS - Route 25 (Nugget Bridge 4)
 	db "SILAS@", TRAINERTYPE_MOVES
 	db 52
 	dw STARMIE
@@ -5167,64 +4592,21 @@ JugglerGroup:
 SECTION "Blackbelt Trainer Parties", ROMX
 
 BlackbeltGroup:
-	next_list_item ; BLACKBELT_T (1) KENJI1 - Route 45 (rematch)
-	db "KENJI@", TRAINERTYPE_MOVES_ABILITY
-	db 54
-	dw ANNIHILAPE
-	db ABILITY_3
-	dw CROSS_CHOP, BRICK_BREAK, SKULL_BASH, WORK_UP
-	db 56
-	dw HITMONTOP
-	db ABILITY_2
-	dw CLOSE_COMBAT, BRICK_BREAK, SUCKER_PUNCH, AGILITY
-	db 52
-	dw HERACROSS
-	db ABILITY_3
-	dw MEGAHORN, BRICK_BREAK, LOW_KICK, WORK_UP
-	db 54
-	dw CONKELDURR
-	db ABILITY_1
-	dw HAMMER_ARM, BRICK_BREAK, ROCK_SLIDE, BULK_UP
-	db 52
-	dw LUCARIO
-	db ABILITY_1
-	dw AURA_SPHERE, BRICK_BREAK, CRUNCH, CALM_MIND
-	db -1 ; end
-
-	next_list_item ; BLACKBELT_T (2) YOSHI - Cianwood Gym
+	next_list_item ; BLACKBELT_T (1) YOSHI - Cianwood Gym
 	db "YOSHI@", TRAINERTYPE_MOVES
 	db 30
 	dw PRIMEAPE
 	dw CROSS_CHOP, BRICK_BREAK, SKULL_BASH, FOCUS_ENERGY
 	db -1 ; end
 
-	next_list_item ; BLACKBELT_T (3) KENJI2 - Route 45 (rematch)
-	db "KENJI@", TRAINERTYPE_MOVES
-	db 60
-	dw ANNIHILAPE
-	dw CROSS_CHOP, BRICK_BREAK, SKULL_BASH, WORK_UP
-	db 61
-	dw HITMONTOP
-	dw CLOSE_COMBAT, BRICK_BREAK, SUCKER_PUNCH, AGILITY
-	db 60
-	dw HERACROSS
-	dw MEGAHORN, BRICK_BREAK, LOW_KICK, WORK_UP
-	db 61
-	dw CONKELDURR
-	dw HAMMER_ARM, BRICK_BREAK, ROCK_SLIDE, BULK_UP
-	db 63
-	dw LUCARIO
-	dw AURA_SPHERE, BRICK_BREAK, CRUNCH, CALM_MIND
-	db -1 ; end
-
-	next_list_item ; BLACKBELT_T (4) LAO - Cianwood Gym
+	next_list_item ; BLACKBELT_T (2) LAO - Cianwood Gym
 	db "LAO@", TRAINERTYPE_MOVES
 	db 30
 	dw HITMONTOP
 	dw LOW_SWEEP, ROLLING_KICK, SUCKER_PUNCH, AGILITY
 	db -1 ; end
 
-	next_list_item ; BLACKBELT_T (5) NOB - Cianwood Gym
+	next_list_item ; BLACKBELT_T (3) NOB - Cianwood Gym
 	db "NOB@", TRAINERTYPE_MOVES
 	db 28
 	dw MACHOKE
@@ -5234,7 +4616,7 @@ BlackbeltGroup:
 	dw SEED_BOMB, LOW_SWEEP, HEADBUTT, SPORE
 	db -1 ; end
 
-	next_list_item ; BLACKBELT_T (6) KIYO - unused
+	next_list_item ; BLACKBELT_T (4) KIYO - unused
 	db "KIYO@", TRAINERTYPE_MOVES
 	db 32
 	dw CROAGUNK
@@ -5244,7 +4626,7 @@ BlackbeltGroup:
 	dw LOW_SWEEP, ROCK_SLIDE, LOW_KICK, BULK_UP
 	db -1 ; end
 
-	next_list_item ; BLACKBELT_T (7) LUNG - Cianwood Gym
+	next_list_item ; BLACKBELT_T (5) LUNG - Cianwood Gym
 	db "LUNG@", TRAINERTYPE_MOVES_ABILITY
 	db 28
 	dw GURDURR
@@ -5260,7 +4642,7 @@ BlackbeltGroup:
 	dw VITAL_THROW, LOW_SWEEP, KNOCK_OFF, WORK_UP
 	db -1 ; end
 
-	next_list_item ; BLACKBELT_T (8) KENJI3 - Route 45
+	next_list_item ; BLACKBELT_T (6) KENJI3 - Route 45
 	db "KENJI@", TRAINERTYPE_MOVES_ABILITY
 	db 39
 	dw HERACROSS
@@ -5280,7 +4662,7 @@ BlackbeltGroup:
 	dw HAMMER_ARM, BRICK_BREAK, ROCK_SLIDE, BULK_UP
 	db -1 ; end
 
-	next_list_item ; BLACKBELT_T (9) WAI - Fast Ship B1F
+	next_list_item ; BLACKBELT_T (7) WAI - Fast Ship B1F
 	db "WAI@", TRAINERTYPE_MOVES_ABILITY
 	db 55
 	dw HITMONTOP
@@ -5296,7 +4678,7 @@ BlackbeltGroup:
 	dw HI_JUMP_KICK, CLOSE_COMBAT, SUCKER_PUNCH, STONE_EDGE
 	db -1 ; end
 
-	next_list_item ; BLACKBELT_T (10) DOJO_RIKU - Fighting Dojo
+	next_list_item ; BLACKBELT_T (8) DOJO_RIKU - Fighting Dojo
 	db "RIKU@", TRAINERTYPE_MOVES_ABILITY
 	db 61
 	dw PRIMEAPE
@@ -5312,7 +4694,7 @@ BlackbeltGroup:
 	dw HI_JUMP_KICK, STONE_EDGE, KNOCK_OFF, MACH_PUNCH
 	db -1 ; end
 
-	next_list_item ; BLACKBELT_T (11) DOJO_MASARU - Fighting Dojo
+	next_list_item ; BLACKBELT_T (9) DOJO_MASARU - Fighting Dojo
 	db "MASARU@", TRAINERTYPE_MOVES_ABILITY
 	db 62
 	dw POLIWRATH
@@ -5711,27 +5093,7 @@ PicnickerGroup:
 	end_list_items
 
 SchoolGirlGroup:
-	next_list_item ; SCHOOL_GIRL (1) HOPE - Route 4
-	db "HOPE@", TRAINERTYPE_MOVES
-	db 51
-	dw PORYGON_Z
-	dw TRI_ATTACK, THUNDERBOLT, PSYCHIC_M, RECOVER
-	db 52
-	dw TOGEKISS
-	dw AIR_SLASH, MOONBLAST, AURA_SPHERE, NASTY_PLOT
-	db -1 ; end
-
-	next_list_item ; SCHOOL_GIRL (2) SHARON - Route 4
-	db "SHARON@", TRAINERTYPE_MOVES
-	db 51
-	dw SMEARGLE
-	dw SPORE, SHELL_SMASH, BATON_PASS, EXTREMESPEED
-	db 52
-	dw ALTARIA
-	dw SING, DUALWINGBEAT, MOONBLAST, ROOST
-	db -1 ; end
-
-	next_list_item ; SCHOOL_GIRL (3) DEBRA - Fast Ship B1F
+	next_list_item ; SCHOOL_GIRL (1) DEBRA - Fast Ship B1F
 	db "DEBRA@", TRAINERTYPE_MOVES
 	db 56
 	dw LANTURN
@@ -5741,7 +5103,7 @@ SchoolGirlGroup:
 	dw SURF, MOONBLAST, RECOVER, MIRROR_COAT
 	db -1 ; end
 
-	next_list_item ; SCHOOL_GIRL (4) HEIDI - Route 9
+	next_list_item ; SCHOOL_GIRL (2) HEIDI - Route 9
 	db "HEIDI@", TRAINERTYPE_MOVES
 	db 55
 	dw CRADILY
@@ -5751,7 +5113,7 @@ SchoolGirlGroup:
 	dw X_SCISSOR, STONE_EDGE, EARTHQUAKE, SWORDS_DANCE
 	db -1 ; end
 
-	next_list_item ; SCHOOL_GIRL (5) EDNA - Route 9
+	next_list_item ; SCHOOL_GIRL (3) EDNA - Route 9
 	db "EDNA@", TRAINERTYPE_MOVES
 	db 55
 	dw FROSLASS
@@ -5761,7 +5123,7 @@ SchoolGirlGroup:
 	dw SHADOW_BALL, MOONBLAST, NASTY_PLOT, POWER_GEM
 	db -1 ; end
 
-	next_list_item ; SCHOOL_GIRL (6) TANYA - Celadon Gym
+	next_list_item ; SCHOOL_GIRL (4) TANYA - Celadon Gym
 	db "TANYA@", TRAINERTYPE_MOVES
 	db 61
 	dw LEAFEON
@@ -5774,7 +5136,7 @@ SchoolGirlGroup:
 	dw WOOD_HAMMER, ICE_BEAM, EARTH_POWER, LIGHT_SCREEN
 	db -1 ; end
 
-	next_list_item ; SCHOOL_GIRL (7) NADIA - Route 25 (Nugget Bridge 3)
+	next_list_item ; SCHOOL_GIRL (5) NADIA - Route 25 (Nugget Bridge 3)
 	db "NADIA@", TRAINERTYPE_MOVES
 	db 52
 	dw TINKATON
@@ -5827,15 +5189,7 @@ CamperGroup:
 	dw DONPHAN
 	db -1 ; end
 
-	next_list_item ; CAMPER (6) LLOYD - Route 25
-	db "LLOYD@", TRAINERTYPE_NORMAL
-	db 53
-	dw RATICATE
-	db 53
-	dw ARCANINE_HISUIAN
-	db -1 ; end
-
-	next_list_item ; CAMPER (7) DEAN - Route 9
+	next_list_item ; CAMPER (6) DEAN - Route 9
 	db "DEAN@", TRAINERTYPE_MOVES
 	db 55
 	dw TAUROS
@@ -5845,7 +5199,7 @@ CamperGroup:
 	dw EXTREMESPEED, PLAY_ROUGH, THUNDERPUNCH, QUICK_ATTACK
 	db -1 ; end
 
-	next_list_item ; CAMPER (8) SID - Route 9
+	next_list_item ; CAMPER (7) SID - Route 9
 	db "SID@", TRAINERTYPE_MOVES
 	db 55
 	dw STEELIX
@@ -5858,7 +5212,7 @@ CamperGroup:
 	dw HURRICANE, SWIFT, ROOST, QUICK_ATTACK
 	db -1 ; end
 
-	next_list_item ; CAMPER (9) TED - Route 46
+	next_list_item ; CAMPER (8) TED - Route 46
 	db "TED@", TRAINERTYPE_MOVES
 	db 44
 	dw MAROWAK
@@ -5871,7 +5225,7 @@ CamperGroup:
 	dw BRICK_BREAK, BODY_SLAM, CRUNCH, BODY_PRESS
 	db -1 ; end
 
-	next_list_item ; CAMPER (10) TODD2 - Route 34
+	next_list_item ; CAMPER (9) TODD2 - Route 34
 	db "TODD@", TRAINERTYPE_NORMAL
 	db 31
 	dw SWINUB
@@ -5881,7 +5235,7 @@ CamperGroup:
 	dw MAROWAK_ALOLAN
 	db -1 ; end
 
-	next_list_item ; CAMPER (11) TODD3 - Route 34
+	next_list_item ; CAMPER (10) TODD3 - Route 34
 	db "TODD@", TRAINERTYPE_NORMAL
 	db 43
 	dw CLODSIRE
@@ -5893,7 +5247,7 @@ CamperGroup:
 	dw KANGASKHAN
 	db -1 ; end
 
-	next_list_item ; CAMPER (12) JERRY - Pewter Gym
+	next_list_item ; CAMPER (11) JERRY - Pewter Gym
 	db "JERRY@", TRAINERTYPE_MOVES
 	db 48
 	dw GOLEM
@@ -5906,7 +5260,7 @@ CamperGroup:
 	dw STONE_EDGE, EARTHQUAKE, WOOD_HAMMER, ROCK_POLISH
 	db -1 ; end
 
-	next_list_item ; CAMPER (13) SPENCER - Route 43
+	next_list_item ; CAMPER (12) SPENCER - Route 43
 	db "SPENCER@", TRAINERTYPE_NORMAL
 	db 36
 	dw JUMPLUFF
@@ -5914,7 +5268,7 @@ CamperGroup:
 	dw SUNFLORA
 	db -1 ; end
 
-	next_list_item ; CAMPER (14) TODD4 - Route 34
+	next_list_item ; CAMPER (13) TODD4 - Route 34
 	db "TODD@", TRAINERTYPE_NORMAL
 	db 73
 	dw CLODSIRE
@@ -5926,7 +5280,7 @@ CamperGroup:
 	dw KANGASKHAN
 	db -1 ; end
 
-	next_list_item ; CAMPER (15) TODD5 - Route 34
+	next_list_item ; CAMPER (14) TODD5 - Route 34
 	db "TODD@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 76
 	dw CLODSIRE
@@ -5950,7 +5304,7 @@ CamperGroup:
 	dw DOUBLE_EDGE, DRAIN_PUNCH, SUCKER_PUNCH, CRUNCH
 	db -1 ; end
 
-	next_list_item ; CAMPER (16) QUENTIN - Route 45
+	next_list_item ; CAMPER (15) QUENTIN - Route 45
 	db "QUENTIN@", TRAINERTYPE_NORMAL
 	db 43
 	dw EXCADRILL
@@ -6215,52 +5569,13 @@ PokefanMGroup:
 	dw THUNDERBOLT, PSYCHIC_M, SURF, NASTY_PLOT
 	db -1 ; end
 
-	next_list_item ; POKEFANM (5) CARTER - Route 14
-	db "CARTER@", TRAINERTYPE_MOVES
-	db 61
-	dw BLASTOISE
-	dw SURF, FLASH_CANNON, ICE_BEAM, RAPID_SPIN
-	db 61
-	dw CHARIZARD
-	dw FLAMETHROWER, DRAGON_PULSE, AIR_SLASH, ROOST
-	db 61
-	dw VENUSAUR
-	dw GIGA_DRAIN, SLUDGE_BOMB, EARTH_POWER, SLEEP_POWDER
-	db -1 ; end
-
-	next_list_item ; POKEFANM (6) TREVOR - Route 14
-	db "TREVOR@", TRAINERTYPE_MOVES
-	db 61
-	dw PORYGON2
-	dw TRI_ATTACK, ICE_BEAM, PSYCHIC_M, RECOVER
-	db 61
-	dw PERSIAN
-	dw SLASH, THUNDERBOLT, PLAY_ROUGH, IRON_TAIL
-	db 61
-	dw GOLDUCK
-	dw SURF, ZEN_HEADBUTT, ICE_BEAM, CALM_MIND
-	db -1 ; end
-
-	next_list_item ; POKEFANM (7) BRANDON - Route 34
+	next_list_item ; POKEFANM (5) BRANDON - Route 34
 	db "BRANDON@", TRAINERTYPE_NORMAL
 	db 19
 	dw DIGLETT
 	db -1 ; end
 
-	next_list_item ; POKEFANM (8) JEREMY - Fast Ship Cabins_SE_SSE_Captains Cabin
-	db "JEREMY@", TRAINERTYPE_MOVES
-	db 57
-	dw WIGGLYTUFF
-	dw HYPER_VOICE, DAZZLING_GLEAM, SING, DOUBLE_EDGE
-	db 57
-	dw MILOTIC
-	dw SCALD, ICE_BEAM, RECOVER, CALM_MIND
-	db 59
-	dw PORYGON2
-	dw TRI_ATTACK, ICE_BEAM, THUNDERBOLT, RECOVER
-	db -1 ; end
-
-	next_list_item ; POKEFANM (9) COLIN - Fast Ship Cabins_SE_SSE_Captains Cabin
+	next_list_item ; POKEFANM (6) COLIN - Fast Ship Cabins_SE_SSE_Captains Cabin
 	db "COLIN@", TRAINERTYPE_MOVES
 	db 56
 	dw RATICATE_ALOLAN
@@ -6270,46 +5585,7 @@ PokefanMGroup:
 	dw TRI_ATTACK, THUNDERBOLT, SIGNAL_BEAM, RECOVER
 	db -1 ; end
 
-	next_list_item ; POKEFANM (10) DEREK2 - Route 39 (rematch)
-	db "DEREK@", TRAINERTYPE_NORMAL
-	db 43
-	dw PIKACHU
-	db 43
-	dw LANTURN
-	db -1 ; end
-
-	next_list_item ; POKEFANM (11) DEREK3 - Route 39 (rematch)
-	db "DEREK@", TRAINERTYPE_NORMAL
-	db 56
-	dw PIKACHU
-	db 56
-	dw ELECTABUZZ
-	db -1 ; end
-
-	next_list_item ; POKEFANM (12) ALEX - unused
-	db "ALEX@", TRAINERTYPE_MOVES
-	db 59
-	dw NIDOKING
-	dw EARTHQUAKE, SLUDGE_BOMB, ICE_BEAM, THUNDERBOLT
-	db 59
-	dw SLOWKING
-	dw SURF, PSYCHIC_M, FUTURE_SIGHT, NASTY_PLOT
-	db 59
-	dw KINGAMBIT
-	dw SUCKER_PUNCH, IRON_HEAD, SWORDS_DANCE, LOW_KICK
-	db -1 ; end
-
-	next_list_item ; POKEFANM (13) REX - Route 6
-	db "REX@", TRAINERTYPE_MOVES
-	db 55
-	dw PERSIAN
-	dw SLASH, THUNDERBOLT, POWER_GEM, SHADOW_BALL
-	db 56
-	dw DONPHAN
-	dw EARTHQUAKE, KNOCK_OFF, ROCK_SLIDE, ROLLOUT
-	db -1 ; end
-
-	next_list_item ; POKEFANM (14) ALLAN - Route 6
+	next_list_item ; POKEFANM (7) ALLAN - Route 6
 	db "ALLAN@", TRAINERTYPE_MOVES
 	db 54
 	dw SNORLAX
@@ -6322,63 +5598,50 @@ PokefanMGroup:
 	end_list_items
 
 KimonoGirlGroup:
-	next_list_item ; KIMONO_GIRL (1) NAOKO1 - Dance Theatre (rematch)
-	db "NAOKO@", TRAINERTYPE_MOVES
-	db 54
-	dw ESPEON
-	dw PSYSHOCK, TRICK, TRICK_ROOM, PSYCHIC_M
-	db 56
-	dw SYLVEON
-	dw SKILL_SWAP, HYPER_VOICE, AURA_SPHERE, MOONBLAST
-	db 56
-	dw FLAREON
-	dw CLOSE_COMBAT, FLARE_BLITZ, SUPERPOWER, LEER
-	db -1 ; end
-
-	next_list_item ; KIMONO_GIRL (2) NAOKO2 - Dance Theatre
+	next_list_item ; KIMONO_GIRL (1) NAOKO2 - Dance Theatre
 	db "NAOKO@", TRAINERTYPE_NORMAL
 	db 24
 	dw FLAREON
 	db -1 ; end
 
-	next_list_item ; KIMONO_GIRL (3) SAYO - Dance Theatre
+	next_list_item ; KIMONO_GIRL (2) SAYO - Dance Theatre
 	db "SAYO@", TRAINERTYPE_MOVES
 	db 24
 	dw ESPEON
 	dw PSYBEAM, SWIFT, REFLECT, LIGHT_SCREEN
 	db -1 ; end
 
-	next_list_item ; KIMONO_GIRL (4) ZUKI - Dance Theatre
+	next_list_item ; KIMONO_GIRL (3) ZUKI - Dance Theatre
 	db "ZUKI@", TRAINERTYPE_NORMAL
 	db 24
 	dw UMBREON
 	db -1 ; end
 
-	next_list_item ; KIMONO_GIRL (5) KUNI - Dance Theatre
+	next_list_item ; KIMONO_GIRL (4) KUNI - Dance Theatre
 	db "KUNI@", TRAINERTYPE_NORMAL
 	db 24
 	dw VAPOREON
 	db -1 ; end
 
-	next_list_item ; KIMONO_GIRL (6) MIKI - Dance Theatre
+	next_list_item ; KIMONO_GIRL (5) MIKI - Dance Theatre
 	db "MIKI@", TRAINERTYPE_NORMAL
 	db 24
 	dw JOLTEON
 	db -1 ; end
 
-	next_list_item ; KIMONO_GIRL (7) FUYU - Dance Theatre
+	next_list_item ; KIMONO_GIRL (6) FUYU - Dance Theatre
 	db "FUYU@", TRAINERTYPE_NORMAL
 	db 24
 	dw GLACEON
 	db -1 ; end
 
-	next_list_item ; KIMONO_GIRL (8) HANA - Dance Theatre
+	next_list_item ; KIMONO_GIRL (7) HANA - Dance Theatre
 	db "HANA@", TRAINERTYPE_NORMAL
 	db 24
 	dw LEAFEON
 	db -1 ; end
 
-	next_list_item ; KIMONO_GIRL (9) YUMI - Dance Theatre
+	next_list_item ; KIMONO_GIRL (8) YUMI - Dance Theatre
 	db "YUMI@", TRAINERTYPE_NORMAL
 	db 24
 	dw SYLVEON
@@ -6479,22 +5742,6 @@ TwinsGroup:
 	dw DRAGON_PULSE, BUBBLEBEAM, WATER_PULSE, AGILITY
 	db -1 ; end
 
-	next_list_item ; TWINS (10) LEAANDPIA2 - Dragons Den B1F (rematch)
-	db "LEA & PIA@", TRAINERTYPE_MOVES
-	db 55
-	dw ALTARIA
-	dw DRAGON_PULSE, MOONBLAST, FLAMETHROWER, ROOST
-	db 55
-	dw EXEGGUTOR_ALOLAN
-	dw SEED_BOMB, ZEN_HEADBUTT, STOMP, SLEEP_POWDER
-	db 56
-	dw KINGDRA
-	dw DRAGON_PULSE, BUBBLEBEAM, WATER_PULSE, AGILITY
-	db 56
-	dw DRAGONITE
-	dw DRAGON_PULSE, AQUA_TAIL, THUNDER_WAVE, DRAGON_DANCE
-	db -1 ; end
-
 	end_list_items
 
 PokefanFGroup:
@@ -6510,56 +5757,12 @@ PokefanFGroup:
 	dw ELEKID
 	db -1 ; end
 
-	next_list_item ; POKEFANF (3) BEVERLY2 - National Park (rematch)
-	db "BEVERLY@", TRAINERTYPE_NORMAL
-	db 43
-	dw GRANBULL
-	db -1 ; end
-
-	next_list_item ; POKEFANF (4) BEVERLY3 - National Park (rematch)
-	db "BEVERLY@", TRAINERTYPE_NORMAL
-	db 56
-	dw GRANBULL
-	db -1 ; end
-
-	next_list_item ; POKEFANF (5) GEORGIA - Fast Ship Cabins_SE_SSE_Captains Cabin
-	db "GEORGIA@", TRAINERTYPE_MOVES
-	db 57
-	dw ZANGOOSE
-	dw STRENGTH, CLOSE_COMBAT, ICE_PUNCH, QUICK_ATTACK
-	db 57
-	dw FEAROW
-	dw BRAVE_BIRD, FACADE, STEEL_WING, ROOST
-	db 57
-	dw MILTANK
-	dw BODY_SLAM, EARTHQUAKE, FIRE_PUNCH, MILK_DRINK
-	db 57
-	dw KANGASKHAN
-	dw BODY_SLAM, EARTHQUAKE, SUCKER_PUNCH, FAKE_OUT
-	db 59
-	dw SNORLAX
-	dw BODY_SLAM, EARTHQUAKE, HAMMER_ARM, SLACK_OFF
-	db -1 ; end
-
-	next_list_item ; POKEFANF (6) JAIME - Route 39
+	next_list_item ; POKEFANF (3) JAIME - Route 39
 	db "JAIME@", TRAINERTYPE_NORMAL
 	db 25
 	dw FLETCHINDER
 	db 25
 	dw MEOWTH
-	db -1 ; end
-
-	next_list_item ; POKEFANF (7) MILDRED - Route 13
-	db "MILDRED@", TRAINERTYPE_MOVES
-	db 59
-	dw NIDOKING
-	dw EARTHQUAKE, SLUDGE_BOMB, ICE_BEAM, THUNDERBOLT
-	db 59
-	dw SLOWKING
-	dw SURF, PSYCHIC_M, FUTURE_SIGHT, NASTY_PLOT
-	db 59
-	dw KINGAMBIT
-	dw SUCKER_PUNCH, IRON_HEAD, SWORDS_DANCE, LOW_KICK
 	db -1 ; end
 
 	end_list_items
@@ -6854,36 +6057,7 @@ ArianaGroup:
 	end_list_items
 
 ArcherGroup:
-	next_list_item ; ARCHER (1) ARCHER1 - Radio Tower 5F (rematch)
-	db "ARCHER@", TRAINERTYPE_ITEM_MOVES_ABILITY
-	db 43
-	dw CROBAT
-	db SHARP_BEAK
-	db ABILITY_1
-	dw TOXIC, CROSS_POISON, DUALWINGBEAT, ROOST
-	db 44
-	dw DUSKNOIR
-	db LEFTOVERS
-	db ABILITY_1
-	dw SHADOW_PUNCH, ICE_PUNCH, THUNDERPUNCH, WILL_O_WISP
-	db 44
-	dw KINGAMBIT
-	db BLACKGLASSES
-	db ABILITY_3
-	dw IRON_HEAD, NIGHT_SLASH, BRICK_BREAK, SLASH
-	db 44
-	dw KROOKODILE
-	db BLACKGLASSES
-	db ABILITY_1
-	dw EARTHQUAKE, CRUNCH, ROCK_SLIDE, TAUNT
-	db 44
-	dw HOUNDOOM
-	db CHARCOAL
-	db ABILITY_3
-	dw FLAMETHROWER, DARK_PULSE, SUCKER_PUNCH, TAUNT
-	db -1 ; end
-
-	next_list_item ; ARCHER (2) ARCHER2 - Radio Tower 5F
+	next_list_item ; ARCHER (1) ARCHER2 - Radio Tower 5F
 	db "ARCHER@", TRAINERTYPE_ITEM_MOVES_ABILITY
 	db 41
 	dw CROBAT
@@ -6994,26 +6168,7 @@ HexManiacGroup:
 	end_list_items
 
 CosplayerGroup:
-	next_list_item ; COSPLAYER (1) COSPLAYER1 - Route 3, Route 4 (rematch)
-	db "MAYA@", TRAINERTYPE_ITEM_MOVES_ABILITY
-	db 69
-	dw MR__RIME
-	db WISE_GLASSES
-	db ABILITY_2
-	dw ICE_BEAM, PSYCHIC_M, ENERGY_BALL, RAPID_SPIN
-	db 69
-	dw MIMIKYU
-	db LIFE_ORB
-	db ABILITY_1
-	dw SHADOW_CLAW, PLAY_ROUGH, SHADOW_SNEAK, SWORDS_DANCE
-	db 70
-	dw DITTO
-	db CHOICE_SCARF
-	db ABILITY_1
-	dw TRANSFORM, NO_MOVE, NO_MOVE, NO_MOVE
-	db -1 ; end
-
-	next_list_item ; COSPLAYER (2) COSPLAYER2 - Route 3
+	next_list_item ; COSPLAYER (1) COSPLAYER2 - Route 3
 	db "DAISY@", TRAINERTYPE_MOVES
 	db 51
 	dw DITTO
@@ -7023,7 +6178,7 @@ CosplayerGroup:
 	dw SHADOW_CLAW, PLAY_ROUGH, PHANTOMFORCE, HONE_CLAWS
 	db -1 ; end
 
-	next_list_item ; COSPLAYER (3) COSPLAYER3 - Route 3
+	next_list_item ; COSPLAYER (2) COSPLAYER3 - Route 3
 	db "MIMI@", TRAINERTYPE_MOVES
 	db 51
 	dw MIMIKYU
@@ -7033,7 +6188,7 @@ CosplayerGroup:
 	dw ICE_BEAM, PSYCHIC_M, SHADOW_BALL, SUCKER_PUNCH
 	db -1 ; end
 
-	next_list_item ; COSPLAYER (4) COSPLAYER4 - Route 4
+	next_list_item ; COSPLAYER (3) COSPLAYER4 - Route 4
 	db "PEARL@", TRAINERTYPE_MOVES
 	db 51
 	dw CLEFABLE
@@ -7043,7 +6198,7 @@ CosplayerGroup:
 	dw SHADOW_CLAW, PLAY_ROUGH, PHANTOMFORCE, HONE_CLAWS
 	db -1 ; end
 
-	next_list_item ; COSPLAYER (5) COSPLAYER5 - Route 4
+	next_list_item ; COSPLAYER (4) COSPLAYER5 - Route 4
 	db "PIXIE@", TRAINERTYPE_MOVES
 	db 51
 	dw SMEARGLE
@@ -7053,7 +6208,7 @@ CosplayerGroup:
 	dw MOONBLAST, HYPER_VOICE, AURA_SPHERE, WISH
 	db -1 ; end
 
-	next_list_item ; COSPLAYER (6) COSPLAYER6 - Route 25 (Nugget Bridge 1)
+	next_list_item ; COSPLAYER (5) COSPLAYER6 - Route 25 (Nugget Bridge 1)
 	db "NOELLE@", TRAINERTYPE_MOVES
 	db 51
 	dw SMEARGLE
@@ -7369,23 +6524,7 @@ BattleGirlGroup:
 	dw AURA_SPHERE, CLOSE_COMBAT, DRAGON_PULSE, CALM_MIND
 	db -1 ; end
 
-	next_list_item ; BATTLE_GIRL (3) KIRA - unused
-	db "KIRA@", TRAINERTYPE_MOVES_ABILITY
-	db 68
-	dw HITMONLEE
-	db ABILITY_1
-	dw HI_JUMP_KICK, DOUBLE_EDGE, SUCKER_PUNCH, FOCUS_ENERGY
-	db 69
-	dw BRELOOM
-	db ABILITY_1
-	dw MACH_PUNCH, BULLET_SEED, ROCK_TOMB, SPORE
-	db 70
-	dw LUCARIO
-	db ABILITY_1
-	dw CLOSE_COMBAT, BULLET_PUNCH, CRUNCH, SWORDS_DANCE
-	db -1 ; end
-
-	next_list_item ; BATTLE_GIRL (4) MINA - Victory Road
+	next_list_item ; BATTLE_GIRL (3) MINA - Victory Road
 	db "MINA@", TRAINERTYPE_MOVES_ABILITY
 	db 68
 	dw HERACROSS
@@ -7401,7 +6540,7 @@ BattleGirlGroup:
 	dw CLOSE_COMBAT, BRICK_BREAK, SUCKER_PUNCH, AGILITY
 	db -1 ; end
 
-	next_list_item ; BATTLE_GIRL (5) BATTLE_GIRL_REI - Route 13
+	next_list_item ; BATTLE_GIRL (4) BATTLE_GIRL_REI - Route 13
 	db "REI@", TRAINERTYPE_MOVES_ABILITY
 	db 59
 	dw BRELOOM

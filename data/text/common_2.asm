@@ -245,35 +245,6 @@ UnknownText_0x1c04fa::
 	text "'s home."
 	prompt
 
-UnknownText_0x1c051a::
-	text "Received"
-	line "@"
-	text_ram wc850
-	text "'s CARD."
-	prompt
-
-UnknownText_0x1c0531::
-	text_ram wc850
-	text "'s CARD was"
-	line "listed as no.@"
-	text_decimal wDeciramBuffer, 1, 2
-	text "."
-	prompt
-
-UnknownText_0x1c0555::
-	text "The CARD was not"
-	line "registered."
-	prompt
-
-UnknownText_0x1c0573::
-	text "The link has been"
-	line "cancelled."
-	prompt
-
-UnknownText_0x1c0591::
-	text "Communication"
-	line "error."
-	prompt
 
 _BadgeRequiredText::
 	text "Sorry! A new BADGE"
@@ -384,10 +355,6 @@ UnknownText_0x1c073b::
 	para ""
 	done
 
-UnknownText_0x1c0751::
-	text "A #MON is using"
-	line "STRENGTH already."
-	prompt
 
 UnknownText_0x1c0774::
 	text_ram wStringBuffer2
@@ -567,13 +534,6 @@ UnknownText_0x1c0acc::
 	line "fainted!"
 	prompt
 
-UnknownText_0x1c0ada::
-	text "<PLAYER> is out of"
-	line "useable #MON!"
-
-	para "<PLAYER> whited"
-	line "out!"
-	prompt
 
 UnknownText_0x1c0b03::
 	text_ram wStringBuffer3

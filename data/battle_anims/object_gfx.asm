@@ -44,7 +44,7 @@ AnimObjGFX:
 	anim_obj_gfx 21, AnimObjObjectsGFX
 	anim_obj_gfx 38, AnimObjShineGFX
 	anim_obj_gfx 35, AnimObjAngelsGFX
-	anim_obj_gfx 18, AnimObjWaveGFX
+	anim_obj_gfx  0, AnimObj00GFX ; unused
 	anim_obj_gfx 24, AnimObjAeroblastGFX
 	anim_obj_gfx  1, NULL
 	anim_obj_gfx  1, NULL
@@ -91,7 +91,7 @@ AnimObjGFX:
 	anim_obj_gfx  6, AnimObjRockPolishGFX
 	anim_obj_gfx 10, AnimObjBigGlowSpikedGFX
 ; ported from polishedcoral
-	anim_obj_gfx  8, AnimObjLuminaCrashGFX
+	anim_obj_gfx  0, AnimObj00GFX ; unused
 	anim_obj_gfx  8, AnimObjTauntGFX ; ported from pokeorange
 	anim_obj_gfx 16, AnimObjWeatherBallGFX ; ported from mae-pokeorange
 	anim_obj_gfx  9, AnimObjWoodHammerGFX
@@ -115,7 +115,7 @@ AnimObjGFX:
 
 	anim_obj_gfx 28, AnimObjCreativeAppleGFX
 	anim_obj_gfx 8, AnimObjGigatonHammerGFX
-	anim_obj_gfx 8, AnimObjInfestationBugGFX
+	anim_obj_gfx  0, AnimObj00GFX ; unused
 	anim_obj_gfx 10, AnimObjAcidBubbleGFX
 	anim_obj_gfx 12, AnimObjBerryGFX
 	anim_obj_gfx 16, AnimObjSpikeShieldGFX

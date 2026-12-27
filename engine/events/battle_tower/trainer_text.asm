@@ -73,7 +73,6 @@ BattleTowerText::
 	ldh [rSVBK], a
 	jp PlaceHLTextAtBC
 
-INCLUDE "mobile/fixed_words.asm"
 
 INCLUDE "data/trainers/genders.asm"
 

@@ -73,8 +73,6 @@ Sfx_Boat:
 	musicheader 2, 5, Sfx_Boat_Ch5
 	musicheader 1, 6, Sfx_Boat_Ch6
 
-Sfx_WallOpen:
-	musicheader 1, 5, Sfx_WallOpen_Ch5
 
 Sfx_PlacePuzzlePieceDown:
 	musicheader 1, 8, Sfx_PlacePuzzlePieceDown_Ch8
@@ -127,8 +125,6 @@ Sfx_Save_Ch6:
 	sound __, 16, $d2, $07e1
 	endchannel
 
-Sfx_Pokeflute:
-	musicheader 1, 7, Sfx_Pokeflute_Ch7
 
 Sfx_ElevatorEnd:
 	musicheader 1, 5, Sfx_ElevatorEnd_Ch5
@@ -155,11 +151,6 @@ Sfx_SlotMachineStart:
 Sfx_Call:
 	musicheader 1, 5, Sfx_Call_Ch5
 
-Sfx_Unknown60:
-	musicheader 1, 8, Sfx_Unknown60_Ch8
-
-Sfx_Unknown61:
-	musicheader 1, 8, Sfx_Unknown61_Ch8
 
 Sfx_SwitchPockets:
 	musicheader 1, 8, Sfx_SwitchPockets_Ch8
@@ -833,87 +824,6 @@ Sfx_DexFanfare80109_Ch8:
 	note __, 16
 	endchannel
 
-Sfx_Fanfare2:
-	musicheader 3, 5, Sfx_Fanfare2_Ch5
-	musicheader 1, 6, Sfx_Fanfare2_Ch6
-	musicheader 1, 8, Sfx_Fanfare2_Ch8
-
-UnusedSfx:
-	musicheader 4, 5, UnusedSfx_Ch5
-	musicheader 1, 6, UnusedSfx_Ch6
-	musicheader 1, 7, UnusedSfx_Ch7
-	musicheader 1, 8, UnusedSfx_Ch8
-
-UnusedSfx_Ch5:
-	togglesfx
-	tempo 124
-	volume $77
-	vibrato $8, $27
-	dutycycle $2
-	notetype $c, $b1
-	octave 4
-	note F_, 2
-	note F_, 1
-	note F_, 1
-	note C_, 2
-	note C_, 1
-	note C_, 1
-	note E_, 2
-	note G_, 1
-	note G_, 1
-	note C_, 2
-	note E_, 1
-	note E_, 1
-	intensity $a5
-	note F_, 16
-	endchannel
-
-UnusedSfx_Ch6:
-	togglesfx
-	vibrato $8, $27
-	dutycycle $2
-	notetype $c, $c1
-	octave 4
-	note A_, 2
-	note A_, 1
-	note A_, 1
-	note F_, 2
-	note F_, 1
-	note F_, 1
-	octave 5
-	note C_, 2
-	note C_, 1
-	note C_, 1
-	octave 4
-	note A#, 2
-	note A#, 1
-	note A#, 1
-	intensity $b5
-	note A_, 16
-	endchannel
-
-UnusedSfx_Ch7:
-	togglesfx
-	notetype $c, $25
-	octave 4
-	note F_, 8
-	note C_, 2
-	note E_, 2
-	note G_, 2
-	note A#, 2
-	note A_, 4
-	intensity $35
-	note A_, 3
-	note __, 9
-	endchannel
-
-UnusedSfx_Ch8:
-	togglesfx
-	sfxtogglenoise $4
-	notetype $c
-	note C_, 16
-	note __, 16
-	endchannel
 
 Sfx_Fanfare:
 	musicheader 3, 5, Sfx_Fanfare_Ch5
@@ -2106,20 +2016,6 @@ Sfx_Sketch_Ch5:
 	soundinput $8
 	endchannel
 
-Sfx_RainDance:
-	musicheader 1, 8, Sfx_RainDance_Ch8
-
-Sfx_RainDance_Ch8:
-	noise __, 12, $7d, $50
-	noise __,  7, $7d, $4f
-	noise __, 12, $7f, $47
-	noise __, 16, $6e, $22
-	loopchannel 3, Sfx_RainDance_Ch8
-	noise __,  7, $6d, $50
-	noise __,  6, $5d, $4f
-	noise __,  6, $4f, $47
-	noise __, 11, $32, $46
-	endchannel
 
 ; Weather uses half-length notes so WaitSFX cannot prolong the faster effect.
 Sfx_RainDanceFast:
@@ -2807,36 +2703,6 @@ Sfx_EggHatch_Ch5:
 	note B_, 7
 	endchannel
 
-Sfx_GsIntroCharizardFireball:
-	musicheader 1, 8, Sfx_GsIntroCharizardFireball_Ch8
-
-Sfx_GsIntroCharizardFireball_Ch8:
-	noise __,  9, $cf, $4d
-	noise __,  9, $f1, $37
-.loop
-	noise __,  2, $f8, $4f
-	noise __,  1, $c8, $26
-	noise __,  2, $d8, $5f
-	noise __,  1, $a8, $37
-	loopchannel 12, .loop
-	noise __,  4, $f8, $6f
-	noise __,  5, $d8, $5f
-	noise __, 13, $d8, $5c
-	noise C#,  9, $d3, $4f
-	endchannel
-
-Sfx_GsIntroPokemonAppears:
-	musicheader 1, 8, Sfx_GsIntroPokemonAppears_Ch8
-
-Sfx_GsIntroPokemonAppears_Ch8:
-	noise __,  2, $88, $4f
-	noise __,  3, $8f, $2
-	noise __,  3, $5f, $12
-	noise __,  3, $3f, $22
-	noise __,  1, $f8, $27
-	noise __,  2, $f8, $4f
-	noise __,  9, $f1, $0
-	endchannel
 
 Sfx_Flash:
 	musicheader 1, 5, Sfx_Flash_Ch5
@@ -3681,30 +3547,6 @@ Sfx_Menu_Ch8:
 	noise __,  9, $e1, $22
 	endchannel
 
-Sfx_Pokeflute_Ch7:
-	tempo 256
-	volume $77
-	togglesfx
-	vibrato $10, $14
-	notetype $c, $10
-	octave 5
-	note E_, 2
-	note F_, 2
-	note G_, 4
-	note A_, 2
-	note G_, 2
-	octave 6
-	note C_, 4
-	note C_, 2
-	note D_, 2
-	note C_, 2
-	octave 5
-	note G_, 2
-	note A_, 2
-	note F_, 2
-	note G_, 8
-	note __, 12
-	endchannel
 
 Sfx_PlacePuzzlePieceDown_Ch8:
 	noise __,  3, $f7, $24
@@ -4011,18 +3853,6 @@ Sfx_Boat_Ch6:
 	sound __, 16, $f2, $0482
 	endchannel
 
-Sfx_WallOpen_Ch5:
-	dutycycle $1
-	soundinput $3a
-	sound __,  5, $f2, $0500
-	soundinput $22
-	sound __,  5, $e2, $0500
-	soundinput $3a
-	sound __,  5, $f2, $0700
-	soundinput $22
-	sound __, 16, $e2, $0700
-	soundinput $8
-	endchannel
 
 Sfx_ElevatorEnd_Ch5:
 	dutycycle $2
@@ -4724,16 +4554,6 @@ Sfx_HyperBeam_Ch8:
 	loopchannel 26, Sfx_HyperBeam_Ch8
 	endchannel
 
-Sfx_Unknown60_Ch8:
-	noise __,  7, $20, $10
-	noise __,  7, $2f, $40
-	noise __,  7, $4f, $41
-	noise __,  7, $8f, $41
-	noise __,  7, $cf, $42
-	noise __,  9, $d7, $42
-	noise __, 16, $e7, $43
-	noise __, 16, $f2, $43
-	endchannel
 
 Sfx_IntroWhoosh_Ch8:
 	noise __,  2, $10, $10
@@ -4747,9 +4567,6 @@ Sfx_IntroWhoosh_Ch8:
 	noise __, 16, $94, $22
 	endchannel
 
-Sfx_Unknown61_Ch8:
-	noise __,  5, $d1, $41
-	endchannel
 
 Sfx_SwitchPockets_Ch8:
 	noise __,  5, $c1, $42
@@ -4830,70 +4647,6 @@ Sfx_Unknown5F_Ch6:
 	loopchannel 8, Sfx_Unknown5F_Ch5
 	endchannel
 
-Sfx_Fanfare2_Ch5:
-	togglesfx
-	sfxpriorityon
-	tempo 256
-	volume $77
-	tone $0001
-	dutycycle $3
-	notetype $6, $b5
-	octave 3
-	note G#, 4
-	notetype $4, $b2
-	note F_, 2
-	note G#, 2
-	note A_, 2
-	note A#, 2
-	note F#, 2
-	note A#, 2
-	octave 4
-	note C_, 4
-	note C_, 2
-	notetype $4, $b6
-	note C#, 12
-	sfxpriorityoff
-	endchannel
-
-Sfx_Fanfare2_Ch6:
-	togglesfx
-	dutycycle $2
-	notetype $6, $c5
-	octave 4
-	note C#, 6
-	notetype $4, $c1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	notetype $4, $c2
-	note D#, 2
-	note C#, 2
-	note D#, 2
-	note E_, 4
-	note E_, 2
-	notetype $4, $c6
-	note F_, 12
-	endchannel
-
-Sfx_Fanfare2_Ch8:
-	togglesfx
-	notetype $6
-	note C_, 1
-	octave 5
-	note C#, 2
-	note __, 2
-	note C#, 2
-	note __, 2
-	notetype $4
-	note C_, 1
-	note C#, 2
-	note __, 2
-	note C#, 2
-	note D#, 2
-	note __, 2
-	note F_, 2
-	note G#, 6
-	endchannel
 
 Sfx_Fanfare_Ch5:
 	togglesfx
@@ -5052,19 +4805,6 @@ Sfx_GlassTing_Ch5:
 	sound C#,  1, $d1, $07dc
 	endchannel
 
-Sfx_GlassTing2:
-	musicheader 2, 5, Sfx_GlassTing2_Ch5
-	musicheader 1, 6, Sfx_GlassTing2_Ch6
-
-Sfx_GlassTing2_Ch5:
-	dutycycle $2
-	sound C_,  1, $f1, $07dc
-	endchannel
-
-Sfx_GlassTing2_Ch6:
-	dutycycle $2
-	sound C_,  1, $d1, $07dd
-	endchannel
 
 Sfx_AbilitySlideout:
 	musicheader 1, 5, Sfx_AbilitySlideout_Ch5

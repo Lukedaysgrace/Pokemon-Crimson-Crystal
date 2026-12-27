@@ -532,7 +532,7 @@ def validate_stat_exp_matching_policy(classes):
 		     "JASMINE_REMATCH PRYCE_REMATCH CLAIR_REMATCH LORELEI_REMATCH KOGA_REMATCH BRUNO_REMATCH "
 		     "KAREN_REMATCH CHAMPION_REMATCH"),
 		(100, "GREEN RED RED2 BLUE_CLOAK"),
-		(2, "CAL EXECUTIVEM EXECUTIVEF WILL AGATHA"),
+		(2, "CAL EXECUTIVEM EXECUTIVEF UNUSED_CLASS_0B AGATHA"),
 	)
 	expected = {trainer_class: policy for policy, names in groups for trainer_class in names.split()}
 	seen = set()

@@ -4,7 +4,6 @@ _BugContestJudging:
 	ld [wBugContestPlayerScore], a
 	ldh a, [hProduct + 1]
 	ld [wBugContestPlayerScore + 1], a
-	farcall StubbedTrainerRankings_BugContestScore
 	call BugContest_JudgeContestants
 	ld a, [wBugContestThirdPlaceWinnerID]
 	call LoadContestantName

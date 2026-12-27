@@ -46,7 +46,6 @@ SpritePortraits:
 	db SPRITE_SILVER,      PORTRAIT_SILVER
 	db SPRITE_SURGE,       PORTRAIT_SURGE
 	db SPRITE_WHITNEY,     PORTRAIT_WHITNEY
-	db SPRITE_WILL,        PORTRAIT_WILL
 	db -1
 
 TrainerPortraitPointers:
@@ -82,7 +81,6 @@ TrainerPortraitPointers:
 	dba TrainerPortraitSilverGFX
 	dba TrainerPortraitSurgeGFX
 	dba TrainerPortraitWhitneyGFX
-	dba TrainerPortraitWillGFX
 	dba TrainerPortraitCrystalGFX
 	dba TrainerPortraitWhitneyCryingGFX
 	dba TrainerPortraitFalknerGFX
@@ -769,7 +767,6 @@ TrainerPortraitSabrinaGFX:    INCBIN "gfx/trainer_portraits/sabrina.portrait"
 TrainerPortraitSilverGFX:     INCBIN "gfx/trainer_portraits/silver.portrait"
 TrainerPortraitSurgeGFX:      INCBIN "gfx/trainer_portraits/surge.portrait"
 TrainerPortraitWhitneyGFX:    INCBIN "gfx/trainer_portraits/whitney.portrait"
-TrainerPortraitWillGFX:       INCBIN "gfx/trainer_portraits/will.portrait"
 TrainerPortraitCrystalGFX:    INCBIN "gfx/trainer_portraits/crystal.portrait"
 TrainerPortraitWhitneyCryingGFX: INCBIN "gfx/trainer_portraits/whitney_crying.portrait"
 

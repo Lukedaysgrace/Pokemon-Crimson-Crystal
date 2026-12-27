@@ -694,8 +694,6 @@ PortraitTexts:
 	db 0
 	dba EcruteakPokecenter1FPokefanMText
 	db 0
-	dba EcruteakPokecenter1FPokefanMTextMobile
-	db 0
 	dba EcruteakPokecenter1F_BillAlreadyMetText
 	db PORTRAIT_BILL
 	dba EcruteakPokecenter1F_BillText1
@@ -1654,8 +1652,6 @@ PortraitTexts:
 	dba Route40Lass2Text
 	db 0
 	dba Route40PokefanMText
-	db 0
-	dba Route40PokefanMText_Mobile
 	db 0
 	dba Route40SignText
 	db 0

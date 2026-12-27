@@ -29,7 +29,7 @@ SFX:
 	dba Sfx_Squeak
 	dba Sfx_Strength
 	dba Sfx_Boat
-	dba Sfx_WallOpen
+	dba Sfx_ReadText ; removed
 	dba Sfx_PlacePuzzlePieceDown
 	dba Sfx_EnterDoor
 	dba Sfx_SwitchPokemon
@@ -38,7 +38,7 @@ SFX:
 	dba Sfx_ExitBuilding
 	dba Sfx_Bump
 	dba Sfx_Save
-	dba Sfx_Pokeflute
+	dba Sfx_ReadText ; removed
 	dba Sfx_ElevatorEnd
 	dba Sfx_ThrowBall
 	dba Sfx_BallPoof
@@ -96,8 +96,8 @@ SFX:
 	dba Sfx_HyperBeam
 	dba Sfx_Shine
 	dba Sfx_Unknown5F
-	dba Sfx_Unknown60
-	dba Sfx_Unknown61
+	dba Sfx_ReadText ; removed
+	dba Sfx_ReadText ; removed
 	dba Sfx_SwitchPockets
 	dba Sfx_Unknown63
 	dba Sfx_Burn
@@ -113,7 +113,7 @@ SFX:
 	dba Sfx_Elevator
 	dba Sfx_Protect
 	dba Sfx_Sketch
-	dba Sfx_RainDance
+	dba Sfx_ReadText ; removed
 	dba Sfx_Aeroblast
 	dba Sfx_Spark
 	dba Sfx_Curse
@@ -146,7 +146,7 @@ SFX:
 	dba Sfx_MorningSun
 	dba Sfx_LevelUp
 	dba Sfx_KeyItem
-	dba Sfx_Fanfare2
+	dba Sfx_ReadText ; removed
 	dba Sfx_RegisterPhoneNumber
 	dba Sfx_3RdPlace
 	dba Sfx_GetEggFromDayCareMan
@@ -167,8 +167,8 @@ SFX:
 	dba Sfx_Evolved
 	dba Sfx_MasterBall
 	dba Sfx_EggHatch
-	dba Sfx_GsIntroCharizardFireball
-	dba Sfx_GsIntroPokemonAppears
+	dba Sfx_ReadText ; removed
+	dba Sfx_ReadText ; removed
 	dba Sfx_Flash
 	dba Sfx_GameFreakLogoGs
 	dba Sfx_NotVeryEffective
@@ -189,14 +189,14 @@ SFX:
 	dba Sfx_StopSlot
 	dba Sfx_2Boops
 	dba Sfx_GlassTing
-	dba Sfx_GlassTing2
+	dba Sfx_ReadText ; removed
 ; new to Crystal
 	dba Sfx_IntroUnown1
 	dba Sfx_IntroUnown2
 	dba Sfx_IntroUnown3
 	dba Sfx_DittoPopUp
 	dba Sfx_DittoTransform
-	dba Sfx_IntroSuicune1
+	dba Sfx_ReadText ; removed
 	dba Sfx_IntroPichu
 	dba Sfx_IntroSuicune2
 	dba Sfx_IntroSuicune3
@@ -206,7 +206,7 @@ SFX:
 	dba Sfx_Tingle
 	dba Sfx_IntroWhoosh
 	dba Sfx_TwoPcBeeps
-	dba Sfx_4NoteDitty
+	dba Sfx_ReadText ; removed
 	dba Sfx_Twinkle
 	dba Sfx_AbilitySlideout
 	dba Sfx_StatUp

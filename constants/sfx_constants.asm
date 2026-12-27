@@ -30,7 +30,7 @@
 	const SFX_SQUEAK                      ; 1a
 	const SFX_STRENGTH                    ; 1b
 	const SFX_BOAT                        ; 1c
-	const SFX_WALL_OPEN                   ; 1d
+	const SFX_UNUSED_1D                   ; 1d
 	const SFX_PLACE_PUZZLE_PIECE_DOWN     ; 1e
 	const SFX_ENTER_DOOR                  ; 1f
 	const SFX_SWITCH_POKEMON              ; 20
@@ -39,7 +39,7 @@
 	const SFX_EXIT_BUILDING               ; 23
 	const SFX_BUMP                        ; 24
 	const SFX_SAVE                        ; 25
-	const SFX_POKEFLUTE                   ; 26
+	const SFX_UNUSED_26                   ; 26
 	const SFX_ELEVATOR_END                ; 27
 	const SFX_THROW_BALL                  ; 28
 	const SFX_BALL_POOF                   ; 29
@@ -97,8 +97,8 @@
 	const SFX_HYPER_BEAM                  ; 5d
 	const SFX_SHINE                       ; 5e
 	const SFX_UNKNOWN_5F                  ; 5f
-	const SFX_UNKNOWN_60                  ; 60
-	const SFX_UNKNOWN_61                  ; 61
+	const SFX_UNUSED_60                   ; 60
+	const SFX_UNUSED_61                   ; 61
 	const SFX_SWITCH_POCKETS              ; 62
 	const SFX_UNKNOWN_63                  ; 63
 	const SFX_BURN                        ; 64
@@ -114,7 +114,7 @@
 	const SFX_ELEVATOR                    ; 6e
 	const SFX_PROTECT                     ; 6f
 	const SFX_SKETCH                      ; 70
-	const SFX_RAIN_DANCE                  ; 71
+	const SFX_UNUSED_71                   ; 71
 	const SFX_AEROBLAST                   ; 72
 	const SFX_SPARK                       ; 73
 	const SFX_CURSE                       ; 74
@@ -147,7 +147,7 @@
 	const SFX_MORNING_SUN                 ; 8f
 	const SFX_LEVEL_UP                    ; 90
 	const SFX_KEY_ITEM                    ; 91
-	const SFX_FANFARE_2                   ; 92
+	const SFX_UNUSED_92                   ; 92
 	const SFX_REGISTER_PHONE_NUMBER       ; 93
 	const SFX_3RD_PLACE                   ; 94
 	const SFX_GET_EGG_FROM_DAY_CARE_MAN   ; 95
@@ -168,8 +168,8 @@
 	const SFX_EVOLVED                     ; a4
 	const SFX_MASTER_BALL                 ; a5
 	const SFX_EGG_HATCH                   ; a6
-	const SFX_GS_INTRO_CHARIZARD_FIREBALL ; a7
-	const SFX_GS_INTRO_POKEMON_APPEARS    ; a8
+	const SFX_UNUSED_A7                   ; a7
+	const SFX_UNUSED_A8                   ; a8
 	const SFX_FLASH                       ; a9
 	const SFX_GAME_FREAK_LOGO_GS          ; aa
 	const SFX_NOT_VERY_EFFECTIVE          ; ab
@@ -192,13 +192,13 @@
 
 ; new to Crystal
 	const SFX_GLASS_TING                  ; bc
-	const SFX_GLASS_TING_2                ; bd
+	const SFX_UNUSED_BD                   ; bd
 	const SFX_INTRO_UNOWN_1               ; be
 	const SFX_INTRO_UNOWN_2               ; bf
 	const SFX_INTRO_UNOWN_3               ; c0
 	const SFX_DITTO_POP_UP                ; c1
 	const SFX_DITTO_TRANSFORM             ; c2
-	const SFX_INTRO_SUICUNE_1             ; c3
+	const SFX_UNUSED_C3                   ; c3
 	const SFX_INTRO_PICHU                 ; c4
 	const SFX_INTRO_SUICUNE_2             ; c5
 	const SFX_INTRO_SUICUNE_3             ; c6
@@ -208,7 +208,7 @@
 	const SFX_TINGLE                      ; ca
 	const SFX_INTRO_WHOOSH                ; cb
 	const SFX_TWO_PC_BEEPS                ; cc
-	const SFX_4_NOTE_DITTY                ; cd
+	const SFX_UNUSED_CD                   ; cd
 	const SFX_TWINKLE                     ; ce
 	const SFX_ABILITYSLIDEOUT             ; cf
 	const SFX_STAT_UP                     ; d0

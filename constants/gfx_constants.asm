@@ -117,14 +117,13 @@ PORTRAIT_MOUTH_FRAMES EQU 6 ; frames per mouth open/closed step
 	const PORTRAIT_SILVER      ; 1d
 	const PORTRAIT_SURGE       ; 1e
 	const PORTRAIT_WHITNEY     ; 1f
-	const PORTRAIT_WILL        ; 20
-	const PORTRAIT_CRYSTAL     ; 21
-	const PORTRAIT_WHITNEY_CRYING ; 22
-	const PORTRAIT_FALKNER     ; 23
-	const PORTRAIT_PROTON      ; 24
-	const PORTRAIT_PROTON_MAD  ; 25
-	const PORTRAIT_PETREL      ; 26
-	const PORTRAIT_MOM         ; 27
+	const PORTRAIT_CRYSTAL     ; 20
+	const PORTRAIT_WHITNEY_CRYING ; 21
+	const PORTRAIT_FALKNER     ; 22
+	const PORTRAIT_PROTON      ; 23
+	const PORTRAIT_PROTON_MAD  ; 24
+	const PORTRAIT_PETREL      ; 25
+	const PORTRAIT_MOM         ; 26
 NUM_TRAINER_PORTRAITS EQU const_value - 1
 
 ; PokeAnims indexes (see engine/gfx/pic_animation.asm)

@@ -15,7 +15,6 @@ BattleCommand_Selfdestruct:
 	inc a
 	ld [wSelfdestructGasTurn], a
 .gas_checked
-	farcall StubbedTrainerRankings_Selfdestruct
 	ld a, BATTLEANIM_PLAYER_DAMAGE
 	ld [wNumHits], a
 	ld c, 3

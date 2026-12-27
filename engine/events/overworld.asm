@@ -455,7 +455,6 @@ UsedSurfScript:
 	end
 
 .empty_fn
-	farcall StubbedTrainerRankings_Surf
 	ret
 
 UsedSurfText:
@@ -790,7 +789,6 @@ Script_UsedWaterfall:
 	ld a, [wPlayerStandingTile]
 	call CheckWaterfallTile
 	ret z
-	farcall StubbedTrainerRankings_Waterfall
 	ld a, $1
 	ld [wScriptVar], a
 	ret
@@ -1083,16 +1081,6 @@ StrengthFunction:
 	call CheckFieldHMAllowForMenu
 	jr c, .Failed
 	jr .UseStrength
-
-.Unreferenced_AlreadyUsing:
-	ld hl, .JumpText
-	call MenuTextboxBackup
-	ld a, $80
-	ret
-
-.JumpText:
-	text_far UnknownText_0x1c0751
-	text_end
 
 .Failed:
 	ld a, $80
