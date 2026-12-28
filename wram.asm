@@ -2214,6 +2214,7 @@ wVramState:: ; d0ed
 ; bit 2: suppress overworld weather particles
 ; bit 3: a conversation is up
 ; bit 4: the speech textbox is on screen
+; bit 5: fishing in clear water
 ; bit 6: something to do with text
 ; bit 7: on when surf initiates
 ; flickers when climbing waterfall
@@ -3738,6 +3739,15 @@ SECTION "Glassy Pond Camera", WRAMX, BANK[5]
 wGlassyPondCamera:: ds 2 ; x, y: wPlayerBGMapOffset + 16 * wX/YCoord while standing still
 wGlassyPondBaseX:: dw    ; OAM x of the map's left edge this frame
 wGlassyPondBaseY:: dw    ; OAM y of the map's top edge this frame
+wPondRippleStep:: db     ; 0 to POND_RIPPLE_STEPS - 1 (engine/tilesets/glassy_pond.asm)
+
+
+SECTION "Fishing Line State", WRAMX, BANK[5]
+; engine/overworld/fishing_line.asm
+wFishingLineState:: db ; FISHING_LINE_*
+wFishingLinePose::  db ; pose of the cast, up to NUM_FISHING_POSES - 1
+wFishingLineStart:: db ; hVBlankCounter when they were set
+wFishingLineView::  db ; FISHING_VIEW_*
 
 
 SECTION "Saved Map Song", WRAMX, BANK[5]

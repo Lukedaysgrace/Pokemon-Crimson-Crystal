@@ -30,6 +30,9 @@ DEF TEXTBOX_INNERY EQU TEXTBOX_Y + 2
 
 ; Weather particles at or below this OAM y would overlap the text box.
 DEF SPEECH_TEXTBOX_CLIP_Y EQU TEXTBOX_Y * TILE_WIDTH + 2 * TILE_WIDTH - (TILE_WIDTH - 1)
+; Particles at or past both of these would overlap the yes/no box.
+DEF YES_NO_BOX_CLIP_X EQU (SCREEN_WIDTH - 6) * TILE_WIDTH + TILE_WIDTH - (TILE_WIDTH - 1)
+DEF YES_NO_BOX_CLIP_Y EQU 7 * TILE_WIDTH + 2 * TILE_WIDTH - (TILE_WIDTH - 1)
 ; Top of the map name sign, and the OAM y where particles would overlap it.
 DEF MAP_NAME_SIGN_WINDOW_Y EQU SCREEN_HEIGHT_PX - 4 * TILE_WIDTH
 DEF MAP_NAME_SIGN_CLIP_Y EQU MAP_NAME_SIGN_WINDOW_Y + 2 * TILE_WIDTH - (TILE_WIDTH - 1)

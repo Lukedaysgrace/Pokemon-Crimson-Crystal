@@ -60,3 +60,10 @@ ObjectColorSets:
 	object_color PAL_OW_PURPLE, 30,27,08, 27,07,16, 00,00,00 ; PNK_YLW_APRICORN: pink uses color 2, yellow color 1
 	object_color PAL_OW_SILVER, 31,31,31, 13,13,13, 00,00,00 ; ASHES, as gray as in Gold and Silver
 	assert_table_length NUM_OBJCOLORS_IN_TABLE
+
+FishingLineColors:
+; OBJCOLOR_FISHING_LINE: line, rings and the bobber's white, its red, its outline
+	RGB 31,31,31, 31,31,31, 31,06,02, 00,00,00 ; morn
+	RGB 31,31,31, 31,31,31, 31,06,02, 00,00,00 ; day
+	RGB 31,31,31, 23,23,30, 24,04,07, 00,00,00 ; nite
+	RGB 31,31,31, 31,28,24, 29,06,02, 00,00,00 ; dusk

@@ -24,6 +24,10 @@ DEF VRAMSTATE_SPEECH_TEXTBOX_F EQU 3
 ; before the bit above.
 DEF VRAMSTATE_TEXTBOX_DRAWN_F EQU 4
 
+; The player is fishing in clear water (StartFishing to StopFishing), so weather
+; continues, and the fishing line is drawn.
+DEF VRAMSTATE_FISHING_F EQU 5
+
 ; Low six bits: area. High two bits: intensity if overcast.
 DEF WEATHER_AREA_MASK            EQU %00111111
 DEF WEATHER_INTENSITY_MASK       EQU %11000000

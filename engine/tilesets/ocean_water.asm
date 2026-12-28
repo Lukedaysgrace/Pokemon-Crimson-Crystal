@@ -288,6 +288,7 @@ ApplyOceanTileset::
 ; restart it.
 	xor a
 	ldh [hTileAnimFrame], a
+	farcall ApplyGlassyPondTileset
 	call IsOceanMap
 	ret nc
 	ld a, [wMapTileset]

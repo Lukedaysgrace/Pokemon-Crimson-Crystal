@@ -1663,6 +1663,7 @@ CastRodAgain:
 
 Script_NotEvenANibble:
 	scall Script_FishCastRod
+	callasm FishingTextOpens
 	checkflag ENGINE_FISHING_CONTEST
 	iftrue .stop_after_text
 	writetext KeepFishingText
@@ -1678,16 +1679,19 @@ Script_NotEvenANibble:
 
 Script_NotEvenANibble2:
 	scall Script_FishCastRod
+	callasm FishingTextOpens
 	writetext UnknownText_0xd0a9
 
 Script_NotEvenANibble_FallThrough:
-	loademote EMOTE_SHADOW
 	callasm PutTheRodAway
+	loademote EMOTE_SHADOW ; over the rod's tiles
 	closetext
+	callasm StopFishing
 	end
 
 Script_GotABite:
 	scall Script_FishCastRod
+	callasm FishingLineBite
 	callasm Fishing_CheckFacingUp
 	iffalse .NotFacingUp
 	applymovement PLAYER, .Movement_FacingUp
@@ -1699,9 +1703,11 @@ Script_GotABite:
 .FightTheHookedPokemon:
 	pause 40
 	applymovement PLAYER, .Movement_RestoreRod
+	callasm FishingTextOpens
 	writetext UnknownText_0xd0a4
 	callasm PutTheRodAway
 	closetext
+	callasm StopFishing
 	randomwildmon
 	startbattle
 	reloadmapafterbattle
@@ -1753,6 +1759,7 @@ Fishing_CheckFacingUp:
 	ret
 
 Script_FishCastRod:
+	callasm StartFishing
 	reloadmappart
 	loadmem hBGMapMode, $0
 	special UpdateTimePals
@@ -1760,7 +1767,12 @@ Script_FishCastRod:
 	callasm LoadFishingGFX
 	loademote EMOTE_SHOCK
 	applymovement PLAYER, MovementData_0xd093
+	callasm CastFishingLine
+	iftrue .line
 	pause 40
+	end
+.line
+	pause 32 ; the cast took some time already
 	end
 
 MovementData_0xd093:
@@ -1768,6 +1780,7 @@ MovementData_0xd093:
 	step_end
 
 PutTheRodAway:
+	farcall ReelInFishingLine
 	xor a
 	ldh [hBGMapMode], a
 	ld a, $1

@@ -1011,6 +1011,9 @@ INCLUDE "engine/events/wishing_star.asm"
 
 INCLUDE "data/pokemon/technical_tutor.asm"
 
+SECTION "Fishing Line", ROMX
+INCLUDE "engine/overworld/fishing_line.asm"
+
 SECTION "Map Object Palettes", ROMX
 INCLUDE "engine/overworld/object_palettes.asm"
 

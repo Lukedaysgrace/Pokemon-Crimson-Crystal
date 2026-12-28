@@ -472,7 +472,7 @@ LoadWeatherGraphics::
 
 .rain
 	ld de, RainWeatherGFX
-	ld c, 1 + (RainSplashGFXEnd - RainSplashGFX) / LEN_2BPP_TILE ; drop + splash frames
+	ld c, (RainRingGFXEnd - RainWeatherGFX) / LEN_2BPP_TILE ; drop, splash and ring frames
 	jr .load
 .snow
 	ld de, SnowWeatherGFX
@@ -514,6 +514,8 @@ AnimateWeatherOnIdle::
 	jr nz, .done
 	bit 0, a
 	jr z, .done
+	bit VRAMSTATE_FISHING_F, a
+	jr nz, .may_take_oam_lock
 	ld b, a
 	ldh a, [hCurWeather]
 	cp OW_WEATHER_RAIN
@@ -605,6 +607,11 @@ DoOverworldWeather::
 	ld a, [wMapTileset]
 	cp TILESET_SHUCKS
 	jp z, RenderShucksCushions
+	ld a, [wVramState]
+	bit VRAMSTATE_FISHING_F, a
+	jr z, .not_fishing
+	farcall RenderFishingLine
+.not_fishing
 	call PetalsDrawInFront
 	ret c
 _DoOverworldWeather:
@@ -615,6 +622,8 @@ _DoOverworldWeather:
 	; is fine, as they are clipped above it.
 	bit 6, a
 	jr z, .visible
+	bit VRAMSTATE_FISHING_F, a
+	jr nz, .visible ; AppendWeatherParticle leaves out its text and menu
 	bit VRAMSTATE_SPEECH_TEXTBOX_F, a
 	ret z
 	ld a, [wWindowStackSize]
@@ -708,7 +717,7 @@ _DoOverworldWeather:
 	cp OW_WEATHER_THUNDERSTORM
 	jr z, .thunderstorm
 	cp OW_WEATHER_SNOW
-	jr z, RenderSnow
+	jp z, RenderSnow
 	cp OW_WEATHER_SANDSTORM
 	jp z, RenderSandstorm
 	jp RenderCherryBlossoms
@@ -731,8 +740,21 @@ DEF RAIN_SPEED EQU 2
 ; Lengths of a splash frame and of the pause after it.
 DEF RAIN_SPLASH_FRAME_PHASES EQU 8
 DEF RAIN_GONE_PHASES EQU 8
+; On the clear water of a glassy pond, a drop makes a ring instead of both.
+DEF NUM_RAIN_SPLASH_FRAMES EQU 1
+DEF RAIN_SPLASH_PHASES EQU NUM_RAIN_SPLASH_FRAMES * RAIN_SPLASH_FRAME_PHASES
+DEF RAIN_RING_TILE EQU WEATHER_TILE + 1 + NUM_RAIN_SPLASH_FRAMES
 
 RenderRain:
+	farcall IsGlassyPondMap
+	sbc a
+	ldh [hFFBF], a ; nonzero on a glassy pond
+	jr z, .no_pond
+	ld a, [wPlayerStepFlags]
+	and a
+	call z, SetPondCamera
+	call SetPondBase
+.no_pond
 	ld hl, WeatherParticleSeeds
 	ld e, 20 ; rain has four extra drops
 .loop
@@ -767,20 +789,11 @@ RenderRain:
 	ld a, b
 	add d
 	and RAIN_SPLASH_CELL - 1
-	cp (RainSplashGFXEnd - RainSplashGFX) / LEN_2BPP_TILE * RAIN_SPLASH_FRAME_PHASES
-	jr c, .splash
-	cp (RainSplashGFXEnd - RainSplashGFX) / LEN_2BPP_TILE * RAIN_SPLASH_FRAME_PHASES + RAIN_GONE_PHASES
-	jr c, .next ; already splashed: the drop is spent until it re-seeds
-	jr .falling
+	cp RAIN_SPLASH_PHASES + RAIN_GONE_PHASES
+	jr nc, .falling
 
-.splash
 	; Keep the splash on the impact line while it animates.
 	ld d, a ; d = phase
-	srl a
-	srl a
-	srl a
-	add WEATHER_TILE + 1 ; splash tile for this frame
-	push af ; save splash tile
 	ld a, c
 	add d
 	ld c, a ; pinned OAM x = moving x + phase
@@ -788,8 +801,25 @@ RenderRain:
 	sub d
 	add 2 * TILE_WIDTH
 	ld b, a ; pinned OAM y = band's top line
+	ldh a, [hFFBF]
+	and a
+	jr z, .ground
+	call DoesDropHitWater
+	jr nc, .ground
+	ld a, RAIN_RING_TILE
+	jr .got_tile
+.ground
+	ld a, d
+	cp RAIN_SPLASH_PHASES
+	jr nc, .next ; already splashed: the drop is spent until it re-seeds
+	ld a, WEATHER_TILE + 1
+.got_tile
+	; tile for this frame
+	srl d
+	srl d
+	srl d
+	add d
 	ld d, VRAM_BANK_1 | PAL_OW_SILVER
-	pop af ; restore splash tile
 	call AppendWeatherParticle
 	ret c
 	jr .next
@@ -805,7 +835,121 @@ RenderRain:
 	ret c
 .next
 	dec e
-	jr nz, .loop
+	jp nz, .loop
+	ret
+
+DoesDropHitWater:
+; Carry if a ring at OAM y b, x c is all on water. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	inc b
+	inc b
+	inc c
+	call IsWaterAtPoint
+	pop bc
+	push bc
+	jr nc, .done
+	ld a, b
+	add TILE_WIDTH - 2
+	ld b, a
+	ld a, c
+	add TILE_WIDTH - 2
+	ld c, a
+	call IsWaterAtPoint
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+IsWaterOnScreen::
+; Carry if the map has water at OAM y b, x c, where a sprite's top left pixel
+; would be. Only while the player stands still.
+	push bc
+	call SetPondCamera
+	call SetPondBase
+	pop bc
+	; fallthrough
+
+IsWaterAtPoint:
+; The same, once SetPondBase has run this frame.
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wGlassyPondBaseX)
+	ldh [rSVBK], a
+	; de, bc = map pixel y, x, plus 64: the block buffer starts further out
+	ld hl, wGlassyPondBaseY
+	ld a, b
+	call .MapPixel
+	push de
+	ld hl, wGlassyPondBaseX
+	ld a, c
+	call .MapPixel
+	ld b, d
+	ld c, e
+	pop de
+	pop af
+	ldh [rSVBK], a
+
+	; which of the block's 16 tiles
+	ld a, e
+	and %11000
+	srl a
+	ld h, a
+	ld a, c
+	and %11000
+	rrca
+	rrca
+	rrca
+	add h
+	push af
+	; de, bc / 16 = its square on the map
+	ld a, e
+	and $f0
+	or d
+	swap a
+	ld e, a
+	ld a, c
+	and $f0
+	or b
+	swap a
+	ld d, a
+	call GetBlockLocation
+	ld l, [hl]
+	ld h, 0
+rept 4
+	add hl, hl
+endr
+	pop af
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [wTilesetAttributesAddress]
+	ld c, a
+	ld a, [wTilesetAttributesAddress + 1]
+	ld b, a
+	add hl, bc
+	ld a, [wTilesetAttributesBank]
+	call GetFarByte
+	and PALETTE_MASK
+	cp PAL_BG_WATER
+	jr z, .water
+	and a
+	ret
+.water
+	scf
+	ret
+
+.MapPixel:
+; de = a + 64 - [hl]
+	add 64
+	sub [hl]
+	ld e, a
+	inc hl
+	ld a, 0
+	sbc [hl]
+	ld d, a
 	ret
 
 RenderSnow:
@@ -1562,6 +1706,21 @@ AppendWeatherParticle:
 	jr nc, .clipped
 .not_behind_textbox
 
+; Same for "Keep fishing?"'s yes/no box.
+	ld a, [wVramState]
+	bit VRAMSTATE_FISHING_F, a
+	jr z, .no_yes_no_box
+	ld a, [wWindowStackSize]
+	and a
+	jr z, .no_yes_no_box
+	ld a, c
+	cp YES_NO_BOX_CLIP_X
+	jr c, .no_yes_no_box
+	ld a, b
+	cp YES_NO_BOX_CLIP_Y
+	jr nc, .clipped
+.no_yes_no_box
+
 ; Same for the map name sign.
 	ld a, [wLandmarkSignTimer]
 	and a
@@ -1966,15 +2125,21 @@ CherryBlossomPalsEnd:
 RainWeatherGFX:
 	INCBIN "gfx/overworld/rain.2bpp"
 ; Splash frames. Must follow RainWeatherGFX, as they are loaded together.
-; Widen the PNG to add a frame.
+; Widen the PNG to add a frame, and raise NUM_RAIN_SPLASH_FRAMES.
 RainSplashGFX:
 	INCBIN "gfx/overworld/rain_splash.2bpp"
 RainSplashGFXEnd:
+	assert RainSplashGFXEnd - RainSplashGFX == NUM_RAIN_SPLASH_FRAMES * LEN_2BPP_TILE, "rain_splash.png must be NUM_RAIN_SPLASH_FRAMES 8x8 tiles wide"
+; Rings on glassy ponds, loaded along with them.
+RainRingGFX:
+	INCBIN "gfx/overworld/rain_ripple.2bpp"
+RainRingGFXEnd:
+	assert RainRingGFXEnd - RainRingGFX == (RAIN_SPLASH_PHASES + RAIN_GONE_PHASES) / RAIN_SPLASH_FRAME_PHASES * LEN_2BPP_TILE, "rain_ripple.png must have a frame for each splash frame and the pause after them"
 	assert RainSplashGFX - RainWeatherGFX == LEN_2BPP_TILE, "rain.png must be a single 8x8 tile"
 ; Splash frames plus the gone window must leave falling time in each cell.
 	assert (RainSplashGFXEnd - RainSplashGFX) / LEN_2BPP_TILE * RAIN_SPLASH_FRAME_PHASES + RAIN_GONE_PHASES + 8 <= RAIN_SPLASH_CELL, "Too many rain_splash.png frames: drops need falling time inside each splash cell"
 ; They must fit between WEATHER_TILE and the emotes at $f8.
-	assert RainSplashGFXEnd - RainSplashGFX <= ($f8 - WEATHER_TILE - 1) * LEN_2BPP_TILE, "Rain splash frames overflow into the emote tiles at $f8"
+	assert RainRingGFXEnd - RainWeatherGFX <= ($f8 - WEATHER_TILE) * LEN_2BPP_TILE, "Rain splash frames overflow into the emote tiles at $f8"
 SnowWeatherGFX:
 	db $00, $00
 	db $00, $00
@@ -2225,6 +2390,7 @@ _CopyTilesetGFX::
 	call RefreshGoldenrodStreetlightTiles
 	; The tileset's own tiles were just loaded over the sea, so draw it again.
 	farcall LoadOceanTiles
+	farcall LoadGlassyPondTiles
 	xor a
 	ldh [hTileAnimFrame], a
 	ret

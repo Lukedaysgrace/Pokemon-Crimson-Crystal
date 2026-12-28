@@ -52,6 +52,7 @@ DEF NUM_SPRITEDATA_FIELDS EQU const_value
 DEF NUM_OBJCOLORS_IN_TABLE EQU const_value - OBJCOLOR_WIMPOD
 	const OBJCOLOR_WEATHER         ; 19: petals and pond clouds recolor it
 	const OBJCOLOR_FOLLOWER        ; 1a: the party follower's own colors
+	const OBJCOLOR_FISHING_LINE    ; 1b: line, bobber and rings (FishingLineColors)
 DEF NUM_OBJCOLORS EQU const_value
 DEF OBJCOLOR_MASK EQU %00011111 ; bits of OBJECT_PALETTE
 	assert NUM_OBJCOLORS <= OBJCOLOR_MASK

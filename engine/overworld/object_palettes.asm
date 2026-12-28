@@ -470,6 +470,14 @@ ListNeededObjectColors:
 	set PAL_OW_PINK, b
 	ld c, OBJCOLOR_WEATHER
 .not_pond
+	; the fishing line (RenderFishingLine)
+	ld a, [wVramState]
+	bit VRAMSTATE_FISHING_F, a
+	jr z, .not_fishing
+	set PAL_OW_ROCK, b
+	ld d, OBJCOLOR_FISHING_LINE
+	ret
+.not_fishing
 	; the cushions in front of people in Shucks (RenderShucksCushions)
 	ld a, [wMapGroup]
 	cp GROUP_SHUCKS
@@ -683,8 +691,12 @@ GetObjectColors:
 .special
 	cp OBJCOLOR_FOLLOWER
 	jr z, .follower
+	cp OBJCOLOR_FISHING_LINE
+	ld hl, FishingLineColors
+	jr z, .time_of_day
 	call .Entry
 	inc hl
+.time_of_day
 	ld a, b
 	add a
 	add a
@@ -754,6 +766,8 @@ GetBasicObjectColor:
 	ld a, c
 	cp OBJCOLOR_WIMPOD
 	ret c
+	cp OBJCOLOR_FISHING_LINE
+	jr z, .fishing_line
 	cp OBJCOLOR_WEATHER
 	jr z, .weather
 	jr nc, .follower
@@ -762,6 +776,9 @@ GetBasicObjectColor:
 	ret
 .weather
 	ld c, PAL_OW_PINK
+	ret
+.fishing_line
+	ld c, PAL_OW_RED
 	ret
 .follower
 	push bc

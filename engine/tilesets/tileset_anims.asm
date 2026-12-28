@@ -180,13 +180,13 @@ TilesetJohtoAnim:
 	; the open sea also uses this tile.
 	dw vTiles5 tile $58, AnimateSafariFountain
 	dw NULL,  WaitTileAnimation
-	dw NULL,  WaitTileAnimation
+	dw NULL,  GlassyPondWaterTrampoline ; rings in the rain
 	dw NULL,  AnimateFlowerTile
 	dw WhirlpoolFrames1, AnimateWhirlpoolTile
 	dw WhirlpoolFrames2, AnimateWhirlpoolTile
 	dw WhirlpoolFrames3, AnimateWhirlpoolTile
 	dw WhirlpoolFrames4, AnimateWhirlpoolTile
-	dw NULL,  WaitTileAnimation
+	dw NULL,  GlassyPondWaterTrampoline
 	dw NULL,  StandingTileFrame8
 	dw NULL,  DoneTileAnimation
 
