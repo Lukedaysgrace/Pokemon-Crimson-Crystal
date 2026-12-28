@@ -18,13 +18,13 @@
 	const SHUCKS_CAFE_SEAT_SAVER  ; weekdays only: her seat is the Friday crowd's
 
 ; ShucksFridayCast changes these objects for the Friday show.
-SHUCKS_STAGE_HOSTESS EQU SHUCKS_STAGE_DANCER   ; NAMI, then SCARLET, then ELEKTRA
-SHUCKS_BRAWLER       EQU SHUCKS_DANCING_PATRON
-SHUCKS_FRIDAY_ROCKER         EQU SHUCKS_SAILOR
-SHUCKS_FRIDAY_COOLTRAINER_F1 EQU SHUCKS_PATRON
-SHUCKS_FRIDAY_COOLTRAINER_F2 EQU SHUCKS_REGULAR
-SHUCKS_FRIDAY_COOLTRAINER_M  EQU SHUCKS_POOL_PLAYER
-SHUCKS_FRIDAY_COOLTRAINER_F3 EQU SHUCKS_GAMBLER
+DEF SHUCKS_STAGE_HOSTESS EQU SHUCKS_STAGE_DANCER   ; NAMI, then SCARLET, then ELEKTRA
+DEF SHUCKS_BRAWLER       EQU SHUCKS_DANCING_PATRON
+DEF SHUCKS_FRIDAY_ROCKER         EQU SHUCKS_SAILOR
+DEF SHUCKS_FRIDAY_COOLTRAINER_F1 EQU SHUCKS_PATRON
+DEF SHUCKS_FRIDAY_COOLTRAINER_F2 EQU SHUCKS_REGULAR
+DEF SHUCKS_FRIDAY_COOLTRAINER_M  EQU SHUCKS_POOL_PLAYER
+DEF SHUCKS_FRIDAY_COOLTRAINER_F3 EQU SHUCKS_GAMBLER
 
 ; ShucksGetShiftState results
 	const_def
@@ -32,15 +32,15 @@ SHUCKS_FRIDAY_COOLTRAINER_F3 EQU SHUCKS_GAMBLER
 	const SHUCKS_SHIFT_BRAWL_SEEN ; brawler gone, challenge open
 	const SHUCKS_SHIFT_WON        ; prize claimed this Friday
 
-SHUCKS_CURTAIN_OPEN_LEFT  EQU $2e
-SHUCKS_CURTAIN_OPEN_RIGHT EQU $2f
+DEF SHUCKS_CURTAIN_OPEN_LEFT  EQU $2e
+DEF SHUCKS_CURTAIN_OPEN_RIGHT EQU $2f
 
 Shucks_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene ; SCENE_SHUCKS_NOTHING
 	scene_script .DummyScene ; SCENE_SHUCKS_FRIDAY_BRAWL
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .FridayNight
 	callback MAPCALLBACK_TILES, .Curtains
 
@@ -653,7 +653,7 @@ ShucksStageHostessAsScarlet:
 	jr ShucksSetStageHostessColor
 
 ShucksStageHostessAsElektra:
-	ld a, PAL_NPC_ELEKTRA ; hostess_purple.png colours (LoadShucksObjectPalette)
+	ld a, PAL_NPC_ELEKTRA ; hostess_purple.png colours (OBJCOLOR_ELEKTRA)
 ShucksSetStageHostessColor:
 ; The same object plays all three hostesses. This color applies when it next
 ; appears.
@@ -1297,13 +1297,13 @@ ShucksCardPlayerBFridayText:
 
 Shucks_MapEvents:
 	db 0, 0 ; filler
-	db 2 ; warp events
+	def_warp_events
 	warp_event  8, 15, GOLDENROD_CITY, 16
 	warp_event  9, 15, GOLDENROD_CITY, 16
-	db 1 ; coord events
+	def_coord_events
 	coord_event 15,  5, SCENE_SHUCKS_FRIDAY_BRAWL, ShucksFridayBrawlScene
 
-	db 9 ; bg events
+	def_bg_events
 	bg_event 10,  0, BGEVENT_UP, ShucksMenuScript
 	bg_event  4,  8, BGEVENT_READ, ShucksPoolTableScript
 	bg_event  5, 10, BGEVENT_READ, ShucksPoolTableScript
@@ -1313,7 +1313,7 @@ Shucks_MapEvents:
 	bg_event  2,  3, BGEVENT_READ, ShucksBottleShelfScript
 	bg_event 11,  3, BGEVENT_READ, ShucksSpeakerScript
 	bg_event 19,  3, BGEVENT_READ, ShucksSpeakerScript
-	db 17 ; object events
+	def_object_events
 	object_event  4,  2, SPRITE_SILPH_WORKER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShucksBartenderScript, -1
 	object_event 16,  3, SPRITE_HOSTESS_DANCE, SPRITEMOVEDATA_ANIMATED_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ShucksScarletStageDancerScript, EVENT_SHUCKS_WAITRESSES_OFF
 	object_event 14,  3, SPRITE_HOSTESS_DANCE, SPRITEMOVEDATA_ANIMATED_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShucksStageDancerScript, -1

@@ -1,4 +1,5 @@
 Marts:
+	table_width 2
 ; entries correspond to MART_* constants
 	dw MartCherrygrove
 	dw MartCherrygroveDex
@@ -39,6 +40,7 @@ Marts:
 	dw MartExpanded1
 	dw MartExpanded3
 	dw MartShucks
+	assert_table_length NUM_MARTS
 .End
 
 MartCherrygrove:

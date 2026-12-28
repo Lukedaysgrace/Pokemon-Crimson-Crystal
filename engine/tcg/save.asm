@@ -7,11 +7,11 @@
 ; Version 1 had 256 cards, with one byte per card in a deck. ConvertCardSave
 ; upgrades it.
 
-CARD_SAVE_MAGIC   EQU $c4d5
-CARD_SAVE_VERSION EQU 2
-CARD_SAVE_DATA    EQU 5 ; bytes before the block itself
+DEF CARD_SAVE_MAGIC   EQU $c4d5
+DEF CARD_SAVE_VERSION EQU 2
+DEF CARD_SAVE_DATA    EQU 5 ; bytes before the block itself
 
-copy_card_block: MACRO
+MACRO copy_card_block
 ; Copy the card block from hl in SRAM bank \2 to de in bank \3, byte by byte.
 ; \1 (h or d) is the high byte of the pointer to sCardBlock, which ends at a
 ; page boundary.
@@ -172,11 +172,11 @@ CheckCardSaveSum:
 	ret
 
 ; where things were in the block of version 1
-OLD_CARD_BLOCK_SIZE EQU $400
-OLD_CARD_COLLECTION_SIZE EQU $100
-OLD_CARD_DECK_SIZE EQU 24 + TCG_DECK_SIZE ; name and cards
-OLD_CARD_REST_SIZE EQU TCG_sCrimsonProgress + $100 - TCG_sCurrentlySelectedDeck
-CARD_NOT_OWNED EQU $80 ; as in tcg/src/constants
+DEF OLD_CARD_BLOCK_SIZE EQU $400
+DEF OLD_CARD_COLLECTION_SIZE EQU $100
+DEF OLD_CARD_DECK_SIZE EQU 24 + TCG_DECK_SIZE ; name and cards
+DEF OLD_CARD_REST_SIZE EQU TCG_sCrimsonProgress + $100 - TCG_sCurrentlySelectedDeck
+DEF CARD_NOT_OWNED EQU $80 ; as in tcg/src/constants
 
 ConvertCardSave:
 ; hl = the block of version 1, in the bank of sCardSave. Fill sCardBlock from it.

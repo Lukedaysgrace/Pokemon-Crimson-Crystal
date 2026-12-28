@@ -1,6 +1,7 @@
 SECTION "Evolutions and Attacks 2", ROMX
 
 EvosAttacksPointers2::
+	table_width 2
 	dw ChikoritaEvosAttacks
 	dw BayleefEvosAttacks
 	dw MeganiumEvosAttacks
@@ -101,6 +102,7 @@ EvosAttacksPointers2::
 	dw LugiaEvosAttacks
 	dw HoOhEvosAttacks
 	dw CelebiEvosAttacks
+	assert_table_length CELEBI - MEW
 
 ; CHARMANDER_CLONE through VENUSAUR_CLONE are in EvosAttacksPointers2D.
 
@@ -2948,6 +2950,7 @@ GlimmoraEvosAttacks:
 
 ; This pointer block must stay in the same bank as the data it points to.
 EvosAttacksPointers2B::
+	table_width 2
 	dw LaironEvosAttacks
 	dw AggronEvosAttacks
 	dw KleavorEvosAttacks
@@ -2957,11 +2960,13 @@ EvosAttacksPointers2B::
 	dw ToxapexEvosAttacks
 	dw ZangooseEvosAttacks
 	dw SeviperEvosAttacks
+	assert_table_length SEVIPER - ARON
 
 SECTION "Evolutions and Attacks 2B", ROMX
 
 ; This pointer block must stay in the same bank as the clone data below.
 EvosAttacksPointers2D::
+	table_width 2
 	dw CharmanderCloneEvosAttacks
 	dw CharmeleonCloneEvosAttacks
 	dw CharizardCloneEvosAttacks
@@ -2971,12 +2976,14 @@ EvosAttacksPointers2D::
 	dw BulbasaurCloneEvosAttacks
 	dw IvysaurCloneEvosAttacks
 	dw VenusaurCloneEvosAttacks
+	assert_table_length VENUSAUR_CLONE - CELEBI
 
 INCLUDE "data/pokemon/evos_attacks_clones.asm"
 
 SECTION "Evolutions and Attacks 2C", ROMX
 
 EvosAttacksPointers2C::
+	table_width 2
 	dw ShuppetEvosAttacks
 	dw BanetteEvosAttacks
 	dw ArchenEvosAttacks
@@ -3024,6 +3031,7 @@ EvosAttacksPointers2C::
 	dw BeldumEvosAttacks
 	dw MetangEvosAttacks
 	dw MetagrossEvosAttacks
+	assert_table_length NUM_POKEMON - SEVIPER
 
 ; Spheal line restored from the pre-swap learnsets.
 SphealEvosAttacks:
@@ -4174,6 +4182,7 @@ SECTION "Evolutions and Attacks 2E", ROMX
 
 ; This pointer block must stay in the same bank as the data it points to.
 EvosAttacksPointers2E::
+	table_width 2
 	dw HonchkrowEvosAttacks
 	dw AmbipomEvosAttacks
 	dw AnnihilapeEvosAttacks
@@ -4363,6 +4372,7 @@ EvosAttacksPointers2E::
 	dw SteeneeEvosAttacks
 	dw TsareenaEvosAttacks
 	dw AronEvosAttacks
+	assert_table_length ARON - VENUSAUR_CLONE
 
 HonchkrowEvosAttacks:
 	db 0 ; no more evolutions

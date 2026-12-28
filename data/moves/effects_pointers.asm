@@ -1,4 +1,5 @@
 MoveEffectsPointers:
+	table_width 2
 ; entries correspond to EFFECT_* constants
 	dw NormalHit
 	dw DoSleep
@@ -238,3 +239,4 @@ MoveEffectsPointers:
 	dw ElectroBall
 	dw NormalHit ; EFFECT_KINESIS (defense choice: MoveHitsDefense)
 	dw JawLock ; EFFECT_JAW_LOCK
+	assert_table_length NUM_MOVE_EFFECTS

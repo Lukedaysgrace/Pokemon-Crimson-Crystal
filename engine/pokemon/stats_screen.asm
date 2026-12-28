@@ -1,32 +1,34 @@
 	const_def 1
 	const PINK_PAGE   ; 1: overview and experience
-	const BLUE_PAGE   ; 2: HP + stats + ability
+	const BLUE_PAGE   ; 2: HP + stats + ability (A: stat experience)
 	const GREEN_PAGE  ; 3: moves + held item
 	const ORANGE_PAGE ; 4: met info + friendship
-NUM_STAT_PAGES EQU const_value + -1
+DEF NUM_STAT_PAGES EQU const_value + -1
 
 ; Pages use 3 bits of wcf64.
-STAT_PAGE_MASK EQU %00000111
+DEF STAT_PAGE_MASK EQU %00000111
+; wcf64 flag: the blue page shows stat experience
+DEF STAT_PAGE_STAT_EXP_F EQU 3
 
 ; Summary screen layout:
 ; rows 0-6:  pokepic (cols 0-6) and header (cols 7-19): strip, nickname,
 ; species, headline, page selector
 ; rows 7-17: a framed box with the page's title and content
 ; BG tiles:
-SUMMARY_TILE_BOX_TL   EQU $36 ; box frame (side panel palette)
-SUMMARY_TILE_BOX_T    EQU $37
-SUMMARY_TILE_BOX_TR   EQU $38
-SUMMARY_TILE_BOX_L    EQU $39
-SUMMARY_TILE_BOX_R    EQU $3a
-SUMMARY_TILE_BOX_BL   EQU $3b
-SUMMARY_TILE_BOX_B    EQU $3c
-SUMMARY_TILE_BOX_BR   EQU $3d
-SUMMARY_TILE_TAB_L    EQU $42 ; title tab caps (strip palette)
-SUMMARY_TILE_TAB_R    EQU $43
-SUMMARY_TILE_STRIP_L  EQU $44 ; header strip rounded left end
-SUMMARY_TILE_BALL_BG  EQU $45 ; white disc behind the ball sprite
-SUMMARY_TILE_DOT      EQU $46 ; dotted leader for the stat list
-NUM_SUMMARY_TILES     EQU 5
+DEF SUMMARY_TILE_BOX_TL   EQU $36 ; box frame (side panel palette)
+DEF SUMMARY_TILE_BOX_T    EQU $37
+DEF SUMMARY_TILE_BOX_TR   EQU $38
+DEF SUMMARY_TILE_BOX_L    EQU $39
+DEF SUMMARY_TILE_BOX_R    EQU $3a
+DEF SUMMARY_TILE_BOX_BL   EQU $3b
+DEF SUMMARY_TILE_BOX_B    EQU $3c
+DEF SUMMARY_TILE_BOX_BR   EQU $3d
+DEF SUMMARY_TILE_TAB_L    EQU $42 ; title tab caps (strip palette)
+DEF SUMMARY_TILE_TAB_R    EQU $43
+DEF SUMMARY_TILE_STRIP_L  EQU $44 ; header strip rounded left end
+DEF SUMMARY_TILE_BALL_BG  EQU $45 ; white disc behind the ball sprite
+DEF SUMMARY_TILE_DOT      EQU $46 ; dotted leader for the stat list
+DEF NUM_SUMMARY_TILES     EQU 5
 
 ; OBJ tiles (vTiles0): $00 page square, $01 selected page square,
 ; $02 caught ball icon (OBJ palette 4), $03 move cursor,
@@ -342,6 +344,14 @@ StatsScreen_JoypadAction:
 	jp z, StatsScreen_MoveInfo ; A on the moves page
 	cp ORANGE_PAGE ; last page
 	jr z, .b_button
+	cp BLUE_PAGE
+	jr nz, .d_right
+	; A on the stats page shows the stat experience first
+	ld hl, wcf64
+	bit STAT_PAGE_STAT_EXP_F, [hl]
+	jr nz, .d_right
+	set STAT_PAGE_STAT_EXP_F, [hl]
+	jr .reload_page
 .d_right
 	inc c
 	ld a, ORANGE_PAGE ; last page
@@ -361,9 +371,10 @@ StatsScreen_JoypadAction:
 
 .set_page
 	ld a, [wcf64]
-	and $ff ^ STAT_PAGE_MASK
+	and $ff ^ (STAT_PAGE_MASK | 1 << STAT_PAGE_STAT_EXP_F)
 	or c
 	ld [wcf64], a
+.reload_page
 	ld h, 4
 	call StatsScreen_SetJumptableIndex
 	ret
@@ -405,9 +416,9 @@ StatsScreen_PlaceGenderChar:
 	farcall GetGender
 	pop hl
 	ret c
-	ld a, "♂"
+	ld a, '♂'
 	jr nz, .got_gender
-	ld a, "♀"
+	ld a, '♀'
 .got_gender
 	ld [hl], a
 	ret
@@ -551,9 +562,9 @@ StatsScreen_DrawFrames:
 	ld d, h
 	ld e, l
 	hlcoord 8, 0
-	ld a, "№"
+	ld a, '№'
 	ld [hli], a
-	ld a, "."
+	ld a, '.'
 	ld [hli], a
 	lb bc, PRINTNUM_LEADINGZEROS | 2, 3
 	call PrintNum
@@ -572,7 +583,7 @@ StatsScreen_DrawFrames:
 
 	; species
 	hlcoord 9, 2
-	ld a, "/"
+	ld a, '/'
 	ld [hli], a
 	ld a, [wBaseSpecies]
 	ld [wNamedObjectIndexBuffer], a
@@ -581,9 +592,9 @@ StatsScreen_DrawFrames:
 
 	; page switch arrows around the page squares
 	hlcoord 10, 6
-	ld [hl], "◀"
+	ld [hl], '◀'
 	hlcoord 19, 6
-	ld [hl], "▶"
+	ld [hl], '▶'
 
 	; fallthrough
 
@@ -1013,28 +1024,12 @@ OTString:
 ; ==============================
 
 StatsScreen_BluePage:
+	call .Header
+	ld a, [wcf64]
+	bit STAT_PAGE_STAT_EXP_F, a
+	jp nz, StatsScreen_StatExp
 	ld de, .TabString
 	call DrawSummaryTab
-
-	; --- header: status + the original HP bar ---
-	ld de, .StatusStr
-	call StatsScreen_PlaceHeaderLabel
-	; stored mons have no status (and read as 0 HP)
-	ld a, [wMonType]
-	cp BOXMON
-	jr z, .status_ok
-	hlcoord 15, 3
-	ld de, wTempMonStatus
-	predef PlaceStatusString
-	jr nz, .status_done
-.status_ok
-	ld de, .OKStr
-	hlcoord 15, 3
-	call PlaceString
-.status_done
-	hlcoord 8, 4
-	ld b, $0
-	predef DrawPlayerHP
 
 	; --- box: stats, with dotted leaders out to the values ---
 	ld de, .AttackStr
@@ -1094,12 +1089,12 @@ StatsScreen_BluePage:
 	ld a, [wTempMonPersonality]
 	and ABILITY_MASK
 	cp ABILITY_3
-	ld b, "3"
+	ld b, '3'
 	jr z, .got_slot
 	cp ABILITY_2
-	ld b, "2"
+	ld b, '2'
 	jr z, .got_slot
-	ld b, "1"
+	ld b, '1'
 .got_slot
 	ld a, b
 	hlcoord 18, 14
@@ -1111,21 +1106,31 @@ StatsScreen_BluePage:
 	farcall PrintAbilityDescriptionStats
 	ret
 
-.StatLabel:
-; Dots from hl to the value column, then the label (de) over them.
-	push hl
-	ld a, SUMMARY_TILE_DOT
-	ld b, 15
-.dots
-	ld [hli], a
-	dec b
-	jr nz, .dots
-	pop hl
+.Header:
+; status + the original HP bar
+	ld de, .StatusStr
+	call StatsScreen_PlaceHeaderLabel
+	; stored mons have no status (and read as 0 HP)
+	ld a, [wMonType]
+	cp BOXMON
+	jr z, .status_ok
+	hlcoord 15, 3
+	ld de, wTempMonStatus
+	predef PlaceStatusString
+	jr nz, .status_done
+.status_ok
+	ld de, .OKStr
+	hlcoord 15, 3
 	call PlaceString
-	ld h, b
-	ld l, c
-	ld [hl], " "
+.status_done
+	hlcoord 8, 4
+	ld b, $0
+	predef DrawPlayerHP
 	ret
+
+.StatLabel:
+	ld b, 15
+	jp StatsScreen_StatLabel
 
 .TabString:
 	db "STATS@"
@@ -1150,6 +1155,106 @@ StatsScreen_BluePage:
 
 .SpeedStr:
 	db "SPEED@"
+
+StatsScreen_StatLabel:
+; b dots from hl to the value column, then the label (de) over them.
+	push hl
+	ld a, SUMMARY_TILE_DOT
+.dots
+	ld [hli], a
+	dec b
+	jr nz, .dots
+	pop hl
+	call PlaceString
+	ld h, b
+	ld l, c
+	ld [hl], ' '
+	ret
+
+StatsScreen_StatExp:
+; The blue page's second view: each stat's experience (up to 65535), and the
+; points it adds to the stat at level 100.
+	ld de, .TabString
+	call DrawSummaryTab
+	hlcoord 1, 8
+	ld de, .Labels
+	ld bc, wTempMonStatExp
+.loop
+	push bc
+	push hl
+	ld b, 9
+	call StatsScreen_StatLabel ; returns de = the end of the label
+	inc de
+	pop hl
+	pop bc
+	push hl
+	push de
+
+	; stat experience
+	ld de, 9
+	add hl, de
+	push bc
+	ld d, b
+	ld e, c
+	lb bc, 2, 5
+	call PrintNum
+	pop bc
+
+	; points at level 100
+	inc hl
+	ld a, '+'
+	ld [hli], a
+	push hl
+	ld a, [bc]
+	ld d, a
+	inc bc
+	ld a, [bc]
+	ld e, a
+	inc bc
+	push bc
+	farcall GetSquareRoot ; b
+	srl b
+	srl b
+	ld hl, wBuffer1
+	ld [hl], b
+	ld d, h
+	ld e, l
+	pop bc
+	pop hl
+	push bc
+	lb bc, PRINTNUM_RIGHTALIGN | 1, 2
+	call PrintNum
+	pop bc
+
+	pop de
+	pop hl
+	push bc
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	pop bc
+	ld a, [de]
+	cp -1
+	jr nz, .loop
+
+	ld de, .Note
+	hlcoord 1, 14
+	jp PlaceString
+
+.TabString:
+	db "STAT EXP@"
+
+.Labels:
+; in stat experience order
+	db "HP@"
+	db "ATTACK@"
+	db "DEFENSE@"
+	db "SPEED@"
+	db "SPECIAL@"
+	db -1
+
+.Note:
+	db "Highest is 65535.<LF>"
+	db "+ is at level 100.@"
 
 ; ==============================
 ; Green page: moves + held item
@@ -1234,7 +1339,7 @@ StatsScreen_GreenPage:
 	ld de, wStringBuffer1 + 4
 	lb bc, 1, 2
 	call PrintNum
-	ld a, "/"
+	ld a, '/'
 	ld [hli], a
 	ld de, wTempPP
 	lb bc, 1, 2
@@ -1910,7 +2015,7 @@ StatsScreen_LoadTextboxSpaceGFX:
 	ldh [rVBK], a
 	ld de, TextboxSpaceGFX
 	lb bc, BANK(TextboxSpaceGFX), 1
-	ld hl, vTiles2 tile " "
+	ld hl, vTiles2 tile ' '
 	call Get2bpp
 	pop af
 	ldh [rVBK], a

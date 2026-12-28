@@ -4,6 +4,7 @@ INCLUDE "constants.asm"
 SECTION "Audio", ROMX
 
 INCLUDE "audio/engine.asm"
+INCLUDE "audio/resume_song.asm"
 INCLUDE "data/trainers/encounter_music.asm"
 INCLUDE "audio/music_pointers.asm"
 INCLUDE "audio/music/nothing.asm"
@@ -22,7 +23,6 @@ INCLUDE "audio/music/championbattle.asm"
 INCLUDE "audio/music/ssaqua.asm"
 INCLUDE "audio/music/titlescreen.asm"
 INCLUDE "audio/music/ruinsofalphinterior.asm"
-INCLUDE "audio/music/lookpokemaniac.asm"
 INCLUDE "audio/music/trainervictory.asm"
 
 
@@ -322,3 +322,6 @@ INCLUDE "audio/music/celadoncity.asm"
 
 SECTION "Night Music lavendertown", ROMX
 INCLUDE "audio/music/lavendertown.asm"
+
+SECTION "Extra Songs lookpokemaniac", ROMX ; doesn't fit beside the sound engine
+INCLUDE "audio/music/lookpokemaniac.asm"

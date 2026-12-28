@@ -1,7 +1,7 @@
 ; The first eight tiles in shucks.png double as the initial lighting state
 ; and the four brightness levels of each animation. The three rows pulse
 ; together from the center out, without changing the curtain palette.
-shucks_light: MACRO
+MACRO shucks_light
 	db LEAGUE_ANIM_TILE
 	dw vTiles2 tile \1
 	db 7, 4 ; eight steps, sixteen VBlanks per step

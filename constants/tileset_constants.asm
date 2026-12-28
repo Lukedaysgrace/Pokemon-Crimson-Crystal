@@ -75,14 +75,15 @@
 	const TILESET_TCG_POKEMON_DOME_ENTRANCE ; card clubs
 	const TILESET_TCG_POKEMON_DOME    ; card clubs
 	const TILESET_TCG_HALL_OF_HONOR   ; card clubs
-FIRST_THEMED_GYM_TILESET EQU TILESET_VIOLET_GYM
-LAST_THEMED_GYM_TILESET EQU TILESET_FUCHSIA_GYM
+DEF NUM_TILESETS EQU const_value - 1
+DEF FIRST_THEMED_GYM_TILESET EQU TILESET_VIOLET_GYM
+DEF LAST_THEMED_GYM_TILESET EQU TILESET_FUCHSIA_GYM
 INCLUDE "data/tilesets/themed_gym_blocks.inc" ; block ids for map scripts
 INCLUDE "data/tilesets/vermilion_gym_blocks.inc"
-NUM_LEAGUE_ROOM_TILESETS EQU TILESET_LANCES_ROOM - TILESET_KOGAS_ROOM + 1
+DEF NUM_LEAGUE_ROOM_TILESETS EQU TILESET_LANCES_ROOM - TILESET_KOGAS_ROOM + 1
 ; Tilesets from TILESET_KOGAS_ROOM up to here load a whole BG palette set
 ; from LeagueRoomPalettes (engine/tilesets/league_room_palettes.asm).
-NUM_LEAGUE_PALETTE_TILESETS EQU TILESET_CERULEAN_GYM - TILESET_KOGAS_ROOM + 1
+DEF NUM_LEAGUE_PALETTE_TILESETS EQU TILESET_CERULEAN_GYM - TILESET_KOGAS_ROOM + 1
 
 ; bg palette values (see gfx/tilesets/*_palette_map.asm)
 ; TilesetBGPalette indexes (see gfx/tilesets/bg_tiles.pal)
@@ -97,9 +98,9 @@ NUM_LEAGUE_PALETTE_TILESETS EQU TILESET_CERULEAN_GYM - TILESET_KOGAS_ROOM + 1
 	const PAL_BG_TEXT   ; 7
 
 ; Open-sea water (engine/tilesets/ocean_water.asm)
-OCEAN_ANIM_STEPS   EQU 8  ; steps in data/ocean/frames.2bpp (STEPS in tools/ocean_water/build.py):
+DEF OCEAN_ANIM_STEPS   EQU 8  ; steps in data/ocean/frames.2bpp (STEPS in tools/ocean_water/build.py):
                           ; 8 sea frames, 8 shoreline frames in step; also a multiple of 4 for whirlpools
-OCEAN_FRAME_TILES  EQU 9  ; tiles per step (FRAME_TILES in tools/ocean_water/build.py)
+DEF OCEAN_FRAME_TILES  EQU 9  ; tiles per step (FRAME_TILES in tools/ocean_water/build.py)
 ; parameters for OceanWaterAnimTrampoline (passed in e)
 	const_def
 	const OCEAN_ANIM_SEA  ; animate the open-sea tiles

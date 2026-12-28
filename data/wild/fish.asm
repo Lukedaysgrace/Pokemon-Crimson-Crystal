@@ -1,31 +1,31 @@
-TIME_GROUP EQU 0 ; use the nth TimeFishGroups entry
+DEF TIME_GROUP EQU 0 ; use the nth TimeFishGroups entry
 
-fishgroup: MACRO
+MACRO fishgroup
 ; chance, old rod, good rod, super rod
 	dbwww \1, \2, \3, \4
 ENDM
 
 FishGroups:
 ; entries correspond to FISHGROUP_* constants
-	fishgroup 50 percent + 1, .Shore_Old,            .Shore_Good,            .Shore_Super
-	fishgroup 50 percent + 1, .Ocean_Old,            .Ocean_Good,            .Ocean_Super
-	fishgroup 50 percent + 1, .Lake_Old,             .Lake_Good,             .Lake_Super
-	fishgroup 50 percent + 1, .Pond_Old,             .Pond_Good,             .Pond_Super
-	fishgroup 50 percent + 1, .Dratini_Old,          .Dratini_Good,          .Dratini_Super
-	fishgroup 50 percent + 1, .Qwilfish_Swarm_Old,   .Qwilfish_Swarm_Good,   .Qwilfish_Swarm_Super
-	fishgroup 50 percent + 1, .Remoraid_Swarm_Old,   .Remoraid_Swarm_Good,   .Remoraid_Swarm_Super
-	fishgroup 50 percent + 1, .Gyarados_Old,         .Gyarados_Good,         .Gyarados_Super
-	fishgroup 50 percent + 1, .Dratini_2_Old,        .Dratini_2_Good,        .Dratini_2_Super
-	fishgroup 50 percent + 1, .WhirlIslands_Old,     .WhirlIslands_Good,     .WhirlIslands_Super
-	fishgroup 50 percent + 1, .Qwilfish_Old,         .Qwilfish_Good,         .Qwilfish_Super
-	fishgroup 50 percent + 1, .Remoraid_Old,         .Remoraid_Good,         .Remoraid_Super
-	fishgroup 50 percent + 1, .Qwilfish_NoSwarm_Old, .Qwilfish_NoSwarm_Good, .Qwilfish_NoSwarm_Super
-	fishgroup 50 percent + 1, .Safari_Old,           .Safari_Good,           .Safari_Super
-	fishgroup 50 percent + 1, .Ocean_Kanto_Old,      .Ocean_Kanto_Good,      .Ocean_Kanto_Super
-	fishgroup 50 percent + 1, .Lake_Kanto_Old,       .Lake_Kanto_Good,       .Lake_Kanto_Super
-	fishgroup 50 percent + 1, .Pond_Kanto_Old,       .Pond_Kanto_Good,       .Pond_Kanto_Super
-	fishgroup 50 percent + 1, .SilverCave_Old,       .SilverCave_Good,       .SilverCave_Super
-	fishgroup 50 percent + 1, .Ice_Old,              .Ice_Good,              .Ice_Super
+	fishgroup 65 percent, .Shore_Old,            .Shore_Good,            .Shore_Super
+	fishgroup 75 percent, .Ocean_Old,            .Ocean_Good,            .Ocean_Super
+	fishgroup 70 percent, .Lake_Old,             .Lake_Good,             .Lake_Super
+	fishgroup 70 percent, .Pond_Old,             .Pond_Good,             .Pond_Super
+	fishgroup 65 percent, .Dratini_Old,          .Dratini_Good,          .Dratini_Super
+	fishgroup 65 percent, .Qwilfish_Swarm_Old,   .Qwilfish_Swarm_Good,   .Qwilfish_Swarm_Super
+	fishgroup 65 percent, .Remoraid_Swarm_Old,   .Remoraid_Swarm_Good,   .Remoraid_Swarm_Super
+	fishgroup 70 percent, .Gyarados_Old,         .Gyarados_Good,         .Gyarados_Super
+	fishgroup 65 percent, .Dratini_2_Old,        .Dratini_2_Good,        .Dratini_2_Super
+	fishgroup 75 percent, .WhirlIslands_Old,     .WhirlIslands_Good,     .WhirlIslands_Super
+	fishgroup 70 percent, .Qwilfish_Old,         .Qwilfish_Good,         .Qwilfish_Super
+	fishgroup 65 percent, .Remoraid_Old,         .Remoraid_Good,         .Remoraid_Super
+	fishgroup 70 percent, .Qwilfish_NoSwarm_Old, .Qwilfish_NoSwarm_Good, .Qwilfish_NoSwarm_Super
+	fishgroup 70 percent, .Safari_Old,           .Safari_Good,           .Safari_Super
+	fishgroup 75 percent, .Ocean_Kanto_Old,      .Ocean_Kanto_Good,      .Ocean_Kanto_Super
+	fishgroup 70 percent, .Lake_Kanto_Old,       .Lake_Kanto_Good,       .Lake_Kanto_Super
+	fishgroup 70 percent, .Pond_Kanto_Old,       .Pond_Kanto_Good,       .Pond_Kanto_Super
+	fishgroup 65 percent, .SilverCave_Old,       .SilverCave_Good,       .SilverCave_Super
+	fishgroup 65 percent, .Ice_Old,              .Ice_Good,              .Ice_Super
 
 .Shore_Old:
 	dbbw  70 percent + 1, 10, MAGIKARP

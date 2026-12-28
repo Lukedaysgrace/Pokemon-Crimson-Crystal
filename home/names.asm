@@ -85,7 +85,7 @@ GetNthString::
 .loop
 	push bc
 	ld b, a
-	ld c, "@"
+	ld c, '@'
 .readChar
 	ld a, [hli]
 	cp c
@@ -104,16 +104,16 @@ GetBasePokemonName::
 	ld hl, wStringBuffer1
 .loop
 	ld a, [hl]
-	cp "@"
+	cp '@'
 	jr z, .quit
-	cp "♂"
+	cp '♂'
 	jr z, .end
-	cp "♀"
+	cp '♀'
 	jr z, .end
 	inc hl
 	jr .loop
 .end
-	ld [hl], "@"
+	ld [hl], '@'
 .quit
 	pop hl
 	ret
@@ -145,7 +145,7 @@ GetPokemonName::
 	ld bc, MON_NAME_LENGTH - 1
 	call CopyBytes
 	ld hl, wStringBuffer1 + MON_NAME_LENGTH - 1
-	ld [hl], "@"
+	ld [hl], '@'
 	pop de
 
 	pop hl

@@ -14,9 +14,9 @@
 	const ROUTE34_POKE_BALL
 
 Route34_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .EggCheckCallback
 
 .EggCheckCallback:
@@ -770,23 +770,23 @@ DayCareSignText:
 Route34_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 13, 35, ROUTE_34_ILEX_FOREST_GATE, 1
 	warp_event 14, 35, ROUTE_34_ILEX_FOREST_GATE, 2
 	warp_event 11, 12, DAY_CARE, 1
 	warp_event 11, 13, DAY_CARE, 2
 	warp_event 13, 13, DAY_CARE, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 5 ; bg events
+	def_bg_events
 	bg_event 12,  4, BGEVENT_READ, Route34Sign
 	bg_event 13, 31, BGEVENT_READ, Route34TrainerTips
 	bg_event 10, 11, BGEVENT_READ, DayCareSign
 	bg_event  8, 30, BGEVENT_ITEM, Route34HiddenRareCandy
 	bg_event 17, 17, BGEVENT_ITEM, Route34HiddenSuperPotion
 
-	db 13 ; object events
+	def_object_events
 	object_event 13,  5, SPRITE_CAMPER_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerCamperTodd1, -1
 	object_event 15, 30, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterSamuel, -1
 	object_event 11, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterIan, -1

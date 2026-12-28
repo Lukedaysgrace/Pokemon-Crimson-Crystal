@@ -25,14 +25,14 @@ OceanWaterAnimTrampoline::
 
 SECTION "Ocean Water", ROMX
 
-ocean_map: MACRO
+MACRO ocean_map
 ; map constant, map name (its blocks come from data/ocean/<name>.ablk)
 	map_id \1
 	dba Ocean\2Blocks
 	dba \2_Blocks       ; the original blocks, to find connection strips
 	dw Ocean\2Fixes     ; where they differ (data/ocean/<name>.fix)
 ENDM
-OCEAN_MAP_ENTRY_LENGTH EQU 10
+DEF OCEAN_MAP_ENTRY_LENGTH EQU 10
 
 OceanMaps:
 	ocean_map PALLET_TOWN,     PalletTown
@@ -75,11 +75,11 @@ endr
 	ret
 
 ; Scratch for OceanMapBlocks (the math registers; nothing here multiplies).
-hOceanBank      EQUS "hProduct"
-hOceanRows      EQUS "hProduct + 1"
-hOceanCols      EQUS "hProduct + 2"
-hOceanSrcStride EQUS "hProduct + 3"
-hOceanDir       EQUS "hProduct + 4"
+DEF hOceanBank      EQUS "hProduct"
+DEF hOceanRows      EQUS "hProduct + 1"
+DEF hOceanCols      EQUS "hProduct + 2"
+DEF hOceanSrcStride EQUS "hProduct + 3"
+DEF hOceanDir       EQUS "hProduct + 4"
 
 OceanMapBlocks::
 ; Called once a map's blocks are loaded. Fixes two places the map loader
@@ -267,7 +267,7 @@ ApplyOceanBlocks::
 	ret
 
 ; tileset, ocean metatiles, collision, attributes, animation table
-ocean_tileset: MACRO
+MACRO ocean_tileset
 	db \1
 	dba \2Meta, \2Coll, \2Attr
 	dw \3

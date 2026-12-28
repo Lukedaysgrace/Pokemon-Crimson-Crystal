@@ -5,9 +5,9 @@
 	const FIGHTINGDOJO_MASARU
 
 FightingDojo_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 FightingDojoKiyoStopScript:
 	checkevent EVENT_BEAT_DOJO_KIYO
@@ -178,12 +178,12 @@ FightingDojoSign2Text:
 FightingDojo_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4, 11, SAFFRON_CITY, 1
 	warp_event  5, 11, SAFFRON_CITY, 1
 
 ; Catch each walkable route around KIYO's row, including the side aisles.
-	db 7 ; coord events
+	def_coord_events
 	coord_event  0,  3, -1, FightingDojoKiyoStopScript
 	coord_event  1,  3, -1, FightingDojoKiyoStopScript
 	coord_event  2,  3, -1, FightingDojoKiyoStopScript
@@ -192,11 +192,11 @@ FightingDojo_MapEvents:
 	coord_event  8,  3, -1, FightingDojoKiyoStopScript
 	coord_event  9,  3, -1, FightingDojoKiyoStopScript
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  4,  0, BGEVENT_READ, FightingDojoSign1
 	bg_event  5,  0, BGEVENT_READ, FightingDojoSign2
 
-	db 4 ; object events
+	def_object_events
 	object_event  4,  3, SPRITE_KARATE_KING, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FightingDojoKiyoScript, -1
 	object_event  3,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, FightingDojoFocusBand, EVENT_PICKED_UP_FOCUS_BAND
 	object_event  3,  7, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerDojoRiku, -1

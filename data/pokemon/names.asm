@@ -3,6 +3,7 @@
 	db "?????@@@@@"
 	db "?????@@@@@"
 PokemonNames::
+	table_width MON_NAME_LENGTH - 1
 	db "BULBASAUR@"
 	db "IVYSAUR@@@"
 	db "VENUSAUR@@"
@@ -508,3 +509,4 @@ PokemonNames::
 	db "BELDUM@@@@"
 	db "METANG@@@@"
 	db "METAGROSS@"
+	assert_table_length NUM_POKEMON

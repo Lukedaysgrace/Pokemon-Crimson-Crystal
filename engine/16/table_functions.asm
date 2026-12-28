@@ -80,7 +80,7 @@ MoveTableGarbageCollection:
 	___conversion_bitmap_initialize wMoveIndexTable, MOVE_TABLE, .set_bit
 	ld a, 1
 	ldh [rSVBK], a
-___move = 0
+DEF ___move = 0
 	rept NUM_MOVES
 		___conversion_bitmap_check_structs wPartyMon1Moves + ___move, PARTYMON_STRUCT_LENGTH, PARTY_LENGTH, .set_bit
 		___conversion_bitmap_check_structs wBreedMon1Moves + ___move, wBreedMon2 - wBreedMon1, 2, .set_bit
@@ -91,7 +91,7 @@ ___move = 0
 		___conversion_bitmap_check_values .set_bit, wBufferMonMoves + ___move, wTempMonMoves + ___move, wContestMonMoves + ___move, \
 		                                            wBattleMonMoves + ___move, wEnemyMonMoves + ___move, wWildMonMoves + ___move, \
 		                                            wPlayerUsedMoves + ___move, wOddEggMoves + ___move
-___move = ___move + 1
+DEF ___move = ___move + 1
 	endr
 	ld a, [wNamedObjectIndexBuffer] ;or any of its aliases...
 	call .set_bit
@@ -106,10 +106,10 @@ IF DEF(DEBUG_BATTLE)
 	ld a, [wDebugPartyBackedUp]
 	and a
 	jp z, .no_debug_backup
-___move = 0
+DEF ___move = 0
 	rept NUM_MOVES
 		___conversion_bitmap_check_structs wDebugPartyBackup + (wPartyMon1Moves - wPartyCount) + ___move, PARTYMON_STRUCT_LENGTH, PARTY_LENGTH, .set_bit
-___move = ___move + 1
+DEF ___move = ___move + 1
 	endr
 .no_debug_backup
 	ld a, 1

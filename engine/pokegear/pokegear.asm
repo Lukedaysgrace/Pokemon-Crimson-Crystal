@@ -4,7 +4,9 @@
 	const POKEGEARCARD_MAP   ; 1
 	const POKEGEARCARD_PHONE ; 2
 	const POKEGEARCARD_RADIO ; 3
-NUM_POKEGEAR_CARDS EQU const_value
+DEF NUM_POKEGEAR_CARDS EQU const_value
+
+DEF PHONE_CONTACTS_PER_PAGE EQU 4
 
 ; PokegearJumptable.Jumptable indexes
 	const_def
@@ -870,24 +872,14 @@ PokegearPhone_Joypad:
 	ret
 
 .a
-	ld hl, wPhoneList
-	ld a, [wPokegearPhoneScrollPosition]
-	ld e, a
-	ld d, 0
-	add hl, de
-	ld a, [wPokegearPhoneCursorPosition]
-	ld e, a
-	ld d, 0
-	add hl, de
-	ld a, [hl]
-	and a
+	call PokegearPhone_GetSelectedContact
 	ret z
 	ld [wPokegearPhoneSelectedPerson], a
 	hlcoord 1, 4
 	ld a, [wPokegearPhoneCursorPosition]
 	ld bc, 20 * 2
 	call AddNTimes
-	ld [hl], "▷"
+	ld [hl], '▷'
 	call PokegearPhoneContactSubmenu
 	jr c, .quit_submenu
 	ld hl, wJumptableIndex
@@ -991,16 +983,16 @@ PokegearPhone_GetDPad:
 .down
 	ld hl, wPokegearPhoneCursorPosition
 	ld a, [hl]
-	cp 3
+	cp PHONE_CONTACTS_PER_PAGE - 1
 	jr nc, .scroll_page_down
 	inc [hl]
 	jr .done_joypad_same_page
 
 .scroll_page_down
+	call PokegearPhone_GetMaxScroll
 	ld hl, wPokegearPhoneScrollPosition
-	ld a, [hl]
-	cp 6
-	ret nc
+	cp [hl]
+	ret z
 	inc [hl]
 	jr .done_joypad_update_page
 
@@ -1019,7 +1011,7 @@ PokegearPhone_GetDPad:
 	ret
 
 PokegearPhone_UpdateCursor:
-	ld a, " "
+	ld a, ' '
 	hlcoord 1, 4
 	ld [hl], a
 	hlcoord 1, 6
@@ -1032,13 +1024,13 @@ PokegearPhone_UpdateCursor:
 	ld a, [wPokegearPhoneCursorPosition]
 	ld bc, 2 * SCREEN_WIDTH
 	call AddNTimes
-	ld [hl], "▶"
+	ld [hl], '▶'
 	ret
 
 PokegearPhone_UpdateDisplayList:
 	hlcoord 1, 3
 	ld b, 9
-	ld a, " "
+	ld a, ' '
 .row
 	ld c, 18
 .col
@@ -1049,16 +1041,12 @@ PokegearPhone_UpdateDisplayList:
 	inc hl
 	dec b
 	jr nz, .row
-	ld a, [wPokegearPhoneScrollPosition]
-	ld e, a
-	ld d, $0
-	ld hl, wPhoneList
-	add hl, de
 	xor a
 	ld [wPokegearPhoneLoadNameBuffer], a
 .loop
-	ld a, [hli]
-	push hl
+	ld hl, wPokegearPhoneScrollPosition
+	add [hl]
+	call GetPhoneContact
 	push af
 	hlcoord 2, 4
 	ld a, [wPokegearPhoneLoadNameBuffer]
@@ -1069,51 +1057,61 @@ PokegearPhone_UpdateDisplayList:
 	pop af
 	ld b, a
 	call Function90380
-	pop hl
-	ld a, [wPokegearPhoneLoadNameBuffer]
-	inc a
-	ld [wPokegearPhoneLoadNameBuffer], a
-	cp 4
+	ld hl, wPokegearPhoneLoadNameBuffer
+	inc [hl]
+	ld a, [hl]
+	cp PHONE_CONTACTS_PER_PAGE
 	jr c, .loop
+
+	; arrows for more contacts above and below
+	ld a, [wPokegearPhoneScrollPosition]
+	and a
+	jr z, .no_more_above
+	hlcoord 18, 3
+	ld [hl], '▲'
+.no_more_above
+	call PokegearPhone_GetMaxScroll
+	ld hl, wPokegearPhoneScrollPosition
+	cp [hl]
+	jr z, .no_more_below
+	hlcoord 18, 11
+	ld [hl], '▼'
+.no_more_below
 	call PokegearPhone_UpdateCursor
 	ret
 
-PokegearPhone_DeletePhoneNumber:
-	ld hl, wPhoneList
-	ld a, [wPokegearPhoneScrollPosition]
-	ld e, a
-	ld d, 0
-	add hl, de
+PokegearPhone_GetSelectedContact:
+; Return the contact at the cursor in a, or 0 and z if there is none.
+	ld hl, wPokegearPhoneScrollPosition
 	ld a, [wPokegearPhoneCursorPosition]
-	ld e, a
-	ld d, 0
-	add hl, de
-	ld [hl], 0
-	ld hl, wPhoneList
-	ld c, CONTACT_LIST_SIZE
-.loop
-	ld a, [hli]
-	and a
-	jr nz, .skip
-	ld a, [hld]
-	ld [hli], a
-	ld [hl], 0
-.skip
-	dec c
-	jr nz, .loop
+	add [hl]
+	jp GetPhoneContact
+
+PokegearPhone_DeletePhoneNumber:
+	call PokegearPhone_GetSelectedContact
+	ret z
+	ld c, a
+	call DelCellNum
+	; Keep the page full if the list got shorter.
+	call PokegearPhone_GetMaxScroll
+	ld hl, wPokegearPhoneScrollPosition
+	cp [hl]
+	ret nc
+	ld [hl], a
+	ret
+
+PokegearPhone_GetMaxScroll:
+; Return the last scroll position in a.
+	call CountPhoneContacts
+	ld a, b
+	sub PHONE_CONTACTS_PER_PAGE
+	ret nc
+	xor a
 	ret
 
 PokegearPhoneContactSubmenu:
-	ld hl, wPhoneList
-	ld a, [wPokegearPhoneScrollPosition]
-	ld e, a
-	ld d, 0
-	add hl, de
-	ld a, [wPokegearPhoneCursorPosition]
-	ld e, a
-	ld d, 0
-	add hl, de
-	ld c, [hl]
+	call PokegearPhone_GetSelectedContact
+	ld c, a
 	call CheckCanDeletePhoneNumber
 	ld a, c
 	and a
@@ -1250,7 +1248,7 @@ PokegearPhoneContactSubmenu:
 	ld a, [de]
 	ld c, a
 	push hl
-	ld a, " "
+	ld a, ' '
 	ld de, SCREEN_WIDTH * 2
 .clear_column
 	ld [hl], a
@@ -1261,7 +1259,7 @@ PokegearPhoneContactSubmenu:
 	ld a, [wPokegearPhoneSubmenuCursor]
 	ld bc, SCREEN_WIDTH  * 2
 	call AddNTimes
-	ld [hl], "▶"
+	ld [hl], '▶'
 	pop de
 	ret
 
@@ -1985,13 +1983,13 @@ PlayRadio:
 	lb bc, 4, 18
 	call Textbox
 	hlcoord 1, 14
-	ld [hl], "“"
+	ld [hl], '“'
 	pop de
 	hlcoord 2, 14
 	call PlaceString
 	ld h, b
 	ld l, c
-	ld [hl], "”"
+	ld [hl], '”'
 	call WaitBGMap
 	ret
 
@@ -2159,7 +2157,7 @@ TownMapBubble:
 	ld [hli], a
 ; Top row
 	ld bc, 16
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 ; Top-right corner
 	ld a, $31
@@ -2168,7 +2166,7 @@ TownMapBubble:
 
 ; Middle row
 	ld bc, SCREEN_WIDTH - 2
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 
 ; Bottom-left corner
@@ -2177,7 +2175,7 @@ TownMapBubble:
 	ld [hli], a
 ; Bottom row
 	ld bc, 16
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 ; Bottom-right corner
 	ld a, $33
@@ -2529,7 +2527,7 @@ Pokedex_GetArea:
 .PlaceString_MonsNest:
 	hlcoord 0, 0
 	ld bc, SCREEN_WIDTH
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	hlcoord 0, 1
 	ld a, $06

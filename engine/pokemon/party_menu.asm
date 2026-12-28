@@ -53,7 +53,7 @@ WritePartyMenuTilemap:
 	ldh [hBGMapMode], a
 	hlcoord 0, 0
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	ld a, " "
+	ld a, ' '
 	call ByteFill ; blank the tilemap
 	call GetPartyMenuQualityIndexes
 .loop
@@ -106,7 +106,7 @@ PlacePartyNicknames:
 	ld hl, wPartyMonNicknames
 	ld a, b
 	call GetNick
-	ld a, "@"
+	ld a, '@'
 	ld [wStringBuffer1 + 10], a ; keep the name out of the HP column
 .got_name
 	pop hl
@@ -224,7 +224,7 @@ PlacePartyMenuHPDigits:
 	lb bc, 2, 3
 	call PrintNum
 	pop de
-	ld a, "/"
+	ld a, '/'
 	ld [hli], a
 	inc de
 	inc de
@@ -264,7 +264,7 @@ PlacePartyMonLevel:
 	ld a, [de]
 	cp 100 ; This is distinct from MAX_LEVEL.
 	jr nc, .ThreeDigits
-	ld a, "<LV>"
+	ld a, '<LV>'
 	ld [hli], a
 	lb bc, PRINTNUM_RIGHTALIGN | 1, 2
 	; jr .okay

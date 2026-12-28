@@ -1,10 +1,11 @@
-engine_flag: MACRO
+MACRO engine_flag
 ; location, bit
 ; (all locations are in WRAM bank 1)
 	dwb \1 + (\2 / 8), 1 << (\2 % 8)
 ENDM
 
 EngineFlags:
+	table_width 3
 ; entries correspond to ENGINE_* constants
 
 	; pokegear
@@ -207,3 +208,4 @@ EngineFlags:
 	engine_flag wGoldenrodTrashFlags, GOLDENROD_TRASH_CAUGHT_MUNCHLAX_F
 	engine_flag wGoldenrodTrashFlags, GOLDENROD_TRASH_NIGHT_OPEN_F
 	engine_flag wGoldenrodTrashFlags, GOLDENROD_TRASH_FOUGHT_MUNCHLAX_F
+	assert_table_length NUM_ENGINE_FLAGS

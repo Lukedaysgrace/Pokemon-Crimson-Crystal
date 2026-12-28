@@ -55,5 +55,5 @@
 	tilecoll WALL, WALL, FLOOR, WALL ; 36
 	tilecoll WALL, FLOOR, WALL, WALL ; 37
 	tilecoll FLOOR, COUNTER, COUNTER, COUNTER ; 38
-	tilecoll WALL, WALL, FLOOR, FLOOR ; 39 table with Up-Grade disc (Rocket Base B3F)
-	tilecoll WALL, WALL, FLOOR, FLOOR ; 3a table after the Up-Grade disc is taken
+	tilecoll WALL, WALL, FLOOR, FLOOR ; 39
+	tilecoll WALL, WALL, FLOOR, FLOOR ; 3a

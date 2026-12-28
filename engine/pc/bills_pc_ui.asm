@@ -28,36 +28,36 @@
 	const BOXMENU_GIVEITEM
 
 ; VRAM bank 1 object tiles (vTiles3)
-PCTILE_BLANK       EQU $00 ; 4 blank tiles
-PCTILE_CURSOR      EQU $04 ; 3 tiles
-PCTILE_HELD_MINI   EQU $08 ; 4 tiles (also the held item icon)
-PCTILE_HELD_MASK   EQU $0c ; 4 tiles
-PCTILE_QUICK_MINI  EQU $14 ; 4 tiles
-PCTILE_QUICK_MASK  EQU $18 ; 4 tiles
-PCTILE_ITEM_ICONS  EQU $1c ; NUM_HELD_ITEM_TYPES tiles
-PCTILE_HOVER_ITEM  EQU $20 ; 1 tile: the hovered mon's item
-PCTILE_OBJ_GFX     EQU $24 ; modes (11) + bags (16)
+DEF PCTILE_BLANK       EQU $00 ; 4 blank tiles
+DEF PCTILE_CURSOR      EQU $04 ; 3 tiles
+DEF PCTILE_HELD_MINI   EQU $08 ; 4 tiles (also the held item icon)
+DEF PCTILE_HELD_MASK   EQU $0c ; 4 tiles
+DEF PCTILE_QUICK_MINI  EQU $14 ; 4 tiles
+DEF PCTILE_QUICK_MASK  EQU $18 ; 4 tiles
+DEF PCTILE_ITEM_ICONS  EQU $1c ; NUM_HELD_ITEM_TYPES tiles
+DEF PCTILE_HOVER_ITEM  EQU $20 ; 1 tile: the hovered mon's item
+DEF PCTILE_OBJ_GFX     EQU $24 ; modes (11) + bags (16)
 ; VRAM bank 1 BG tiles (vTiles4 = $80.., vTiles5 = $00..)
-PCTILE_PARTY_MINIS EQU $80 ; 6 x 4 tiles
-PCTILE_BOX_MINIS   EQU $98 ; 20 x 4 tiles
+DEF PCTILE_PARTY_MINIS EQU $80 ; 6 x 4 tiles
+DEF PCTILE_BOX_MINIS   EQU $98 ; 20 x 4 tiles
 ; VRAM bank 0 BG tiles (vTiles2)
-PCTILE_FRONTPIC    EQU $00 ; 7 x 7 (alternates between bank 0 and 1)
-PCTILE_FRAME       EQU $31 ; 17 tiles: gfx/pc/pc.png
-PCTILE_SHINY       EQU $42 ; 1 tile: gfx/pc/shiny.png
-PCTILE_MALE        EQU $43 ; colored "♂" (built from the font)
-PCTILE_FEMALE      EQU $44 ; colored "♀"
-PCTILE_POKERUS     EQU $40 ; infected (in gfx/pc/pc.png)
-PCTILE_POKERUS_CURED EQU $41
+DEF PCTILE_FRONTPIC    EQU $00 ; 7 x 7 (alternates between bank 0 and 1)
+DEF PCTILE_FRAME       EQU $31 ; 17 tiles: gfx/pc/pc.png
+DEF PCTILE_SHINY       EQU $42 ; 1 tile: gfx/pc/shiny.png
+DEF PCTILE_MALE        EQU $43 ; colored "♂" (built from the font)
+DEF PCTILE_FEMALE      EQU $44 ; colored "♀"
+DEF PCTILE_POKERUS     EQU $40 ; infected (in gfx/pc/pc.png)
+DEF PCTILE_POKERUS_CURED EQU $41
 
 ; BG palettes
-PAL_PC_BG      EQU 0 ; background, female, male, text
-PAL_PC_FRAME   EQU 1 ; background, border, window, white
-PAL_PC_POKEPIC EQU 2 ; frontpic (colors 1-2), then party row icon 1 in HBlank
-PAL_PC_SYMBOLS EQU 3 ; shiny/pokerus symbols, then party row icon 2 in HBlank
-PAL_PC_BOXMON  EQU 4 ; box icon columns use 4-7
+DEF PAL_PC_BG      EQU 0 ; background, female, male, text
+DEF PAL_PC_FRAME   EQU 1 ; background, border, window, white
+DEF PAL_PC_POKEPIC EQU 2 ; frontpic (colors 1-2), then party row icon 1 in HBlank
+DEF PAL_PC_SYMBOLS EQU 3 ; shiny/pokerus symbols, then party row icon 2 in HBlank
+DEF PAL_PC_BOXMON  EQU 4 ; box icon columns use 4-7
 
-PC_LYC_FIRST_ROW EQU 71 ; scanline of the first icon row palette switch
-PC_ICON_ROW_HEIGHT EQU 16
+DEF PC_LYC_FIRST_ROW EQU 71 ; scanline of the first icon row palette switch
+DEF PC_ICON_ROW_HEIGHT EQU 16
 
 _BillsPC::
 	call .CheckCanUsePC
@@ -282,7 +282,7 @@ BillsPC_SafeGet2bpp:
 ; For small copies from ROM. Bulk copies use BillsPC_DMACopy.
 	jp Get2bpp
 
-PC_DMA_CHUNK EQU 49 ; tiles per VBlank general-purpose DMA (~400us; a frontpic)
+DEF PC_DMA_CHUNK EQU 49 ; tiles per VBlank general-purpose DMA (~400us; a frontpic)
 
 BillsPC_DMACopy:
 ; Copy c tiles from de (16-byte aligned) to VRAM hl in VBlank, PC_DMA_CHUNK
@@ -850,7 +850,7 @@ BillsPC_RefreshTheme:
 BillsPC_PrintBoxName:
 ; Writes the current box's name, centered, into the title row.
 	hlcoord 9, 5
-	ld a, " "
+	ld a, ' '
 	ld bc, 9
 	call ByteFill
 	ld a, [wCurBox]
@@ -862,7 +862,7 @@ BillsPC_PrintBoxName:
 .loop
 	ld a, [hli]
 	inc b
-	cp "@"
+	cp '@'
 	jr nz, .loop
 	srl b
 	ld a, 5
@@ -1308,7 +1308,7 @@ BillsPC_LoadGenderTiles:
 	ld a, BANK(wDecompressScratch)
 	ldh [rSVBK], a
 	ld de, wDecompressScratch
-	ld hl, Font + ("♂" - $80) * LEN_1BPP_TILE
+	ld hl, Font + ('♂' - $80) * LEN_1BPP_TILE
 	ld c, 8
 .male_loop
 	xor a
@@ -1321,7 +1321,7 @@ BillsPC_LoadGenderTiles:
 	inc de
 	dec c
 	jr nz, .male_loop
-	ld hl, Font + ("♀" - $80) * LEN_1BPP_TILE
+	ld hl, Font + ('♀' - $80) * LEN_1BPP_TILE
 	ld c, 8
 .female_loop
 	ld a, BANK(Font)
@@ -1561,7 +1561,7 @@ BillsPC_SetBoxArrows:
 	jr c, .box_cursors
 
 	; Clear box switch arrows
-	ld a, " "
+	ld a, ' '
 	hlcoord 8, 5
 	ld [hl], a
 	hlcoord 18, 5
@@ -1571,9 +1571,9 @@ BillsPC_SetBoxArrows:
 
 .box_cursors
 	hlcoord 8, 5
-	ld [hl], "◀"
+	ld [hl], '◀'
 	hlcoord 18, 5
-	ld [hl], "▶"
+	ld [hl], '▶'
 	ret
 
 _GetCursorMon:
@@ -1658,7 +1658,7 @@ _GetCursorMon:
 	ldh [rSVBK], a
 
 	; Item name of the hovered mon (unless the cursor is holding it)
-	ld a, "@"
+	ld a, '@'
 	ld [wStringBuffer2], a
 	call GetMonItemUnlessCursor
 	jr z, .got_item_name
@@ -1748,7 +1748,7 @@ _GetCursorMon:
 	ld a, [wTempMonSpecies]
 	ld [wNamedObjectIndexBuffer], a
 	hlcoord 8, 1
-	ld a, "/"
+	ld a, '/'
 	ld [hli], a
 	call GetPokemonName
 	ld de, wStringBuffer1
@@ -1851,7 +1851,7 @@ BillsPC_PlaceCursorItemName:
 ; Prints the name of the item the cursor is holding at (8, 2).
 	hlcoord 8, 2
 	ld bc, 12
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	ld a, [wBillsPC_CursorItem]
 	and a
@@ -3164,7 +3164,7 @@ BillsPC_BlankCursorItem:
 	ld [wVirtualOAMSprite31], a
 	hlcoord 8, 2
 	ld bc, 12
-	ld a, " "
+	ld a, ' '
 	jp ByteFill
 
 BillsPC_IsHoldingItem:
@@ -3651,7 +3651,7 @@ BillsPC_CanReleaseMon:
 	and a
 	jr z, .not_egg
 	ld a, [wTempMonNickname]
-	cp "B" ; "BAD EGG" rather than "EGG"
+	cp 'B' ; "BAD EGG" rather than "EGG"
 	ld a, RELEASE_EGG
 	ret nz
 
@@ -3845,7 +3845,7 @@ BillsPC_Rename:
 	ld hl, wStringBuffer2
 
 	; Abort on an empty name
-	ld a, "@"
+	ld a, '@'
 	cp [hl]
 	jr z, .abort
 	ld de, wStringBuffer1

@@ -2196,7 +2196,7 @@ BuildStatListString:
 	jr c, .copy_name
 .skip_name
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr nz, .skip_name
 	jr .next_stat
 
@@ -2205,7 +2205,7 @@ BuildStatListString:
 	ld c, 0
 .copy_char
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .copied
 	ld [de], a
 	inc de
@@ -2222,7 +2222,7 @@ BuildStatListString:
 	cp 1
 	jr z, .and_sep
 	; "NAME,"
-	ld a, ","
+	ld a, ','
 	ld [de], a
 	inc de
 	jr .newline
@@ -2233,7 +2233,7 @@ BuildStatListString:
 	call .Append
 	pop hl
 .newline
-	ld a, "<CONT>"
+	ld a, '<CONT>'
 	ld [de], a
 	inc de
 	jr .next_stat
@@ -2248,7 +2248,7 @@ BuildStatListString:
 	ld c, 0
 .verb_len
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .verb_measured
 	inc c
 	jr .verb_len
@@ -2259,25 +2259,25 @@ BuildStatListString:
 	add c
 	cp 18
 	jr c, .use_space
-	ld a, "<CONT>"
+	ld a, '<CONT>'
 	jr .put_sep
 .use_space
-	ld a, " "
+	ld a, ' '
 .put_sep
 	ld [de], a
 	inc de
 	call .Append
-	ld a, "<PROMPT>"
+	ld a, '<PROMPT>'
 	ld [de], a
 	inc de
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 	ret
 
 .Append
 ; copy "@"-terminated string from hl to de (terminator not copied)
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	ret z
 	ld [de], a
 	inc de

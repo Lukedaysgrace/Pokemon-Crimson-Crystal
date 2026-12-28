@@ -26,21 +26,21 @@ InitCrystalData:
 ; VRAM bank 1, so that all four fit.
 ; Each has its own palette. Unselected ones are blended with white.
 
-NUM_CHARSELECT_CHOICES     EQU 4
-CHARSELECT_PIC_WIDTH       EQU 5 ; tiles
-CHARSELECT_PIC_HEIGHT      EQU 7 ; tiles
-CHARSELECT_PIC_TILES       EQU CHARSELECT_PIC_WIDTH * CHARSELECT_PIC_HEIGHT
-CHARSELECT_PIC_LEFT_COLUMN EQU 7 ; tiles skipped: the pic's blank left column
-CHARSELECT_PIC_ROW         EQU 4
-CHARSELECT_ARROW_ROW       EQU CHARSELECT_PIC_ROW - 1
+DEF NUM_CHARSELECT_CHOICES     EQU 4
+DEF CHARSELECT_PIC_WIDTH       EQU 5 ; tiles
+DEF CHARSELECT_PIC_HEIGHT      EQU 7 ; tiles
+DEF CHARSELECT_PIC_TILES       EQU CHARSELECT_PIC_WIDTH * CHARSELECT_PIC_HEIGHT
+DEF CHARSELECT_PIC_LEFT_COLUMN EQU 7 ; tiles skipped: the pic's blank left column
+DEF CHARSELECT_PIC_ROW         EQU 4
+DEF CHARSELECT_ARROW_ROW       EQU CHARSELECT_PIC_ROW - 1
 
-CHARSELECT_TILE_0 EQU $01 ; tile $00 is used by other setup screens
-CHARSELECT_TILE_1 EQU CHARSELECT_TILE_0 + CHARSELECT_PIC_TILES
-CHARSELECT_TILE_2 EQU CHARSELECT_TILE_1 + CHARSELECT_PIC_TILES
-CHARSELECT_TILE_3 EQU $01 ; in VRAM bank 1
+DEF CHARSELECT_TILE_0 EQU $01 ; tile $00 is used by other setup screens
+DEF CHARSELECT_TILE_1 EQU CHARSELECT_TILE_0 + CHARSELECT_PIC_TILES
+DEF CHARSELECT_TILE_2 EQU CHARSELECT_TILE_1 + CHARSELECT_PIC_TILES
+DEF CHARSELECT_TILE_3 EQU $01 ; in VRAM bank 1
 
 ; Every palette has white as color 0, to match the background.
-CHARSELECT_BG_COLOR EQU palred 31 + palgreen 31 + palblue 31
+DEF CHARSELECT_BG_COLOR EQU palred 31 + palgreen 31 + palblue 31
 
 InitGender:
 ; keep the current choice across a "no" at the confirmation prompt
@@ -270,7 +270,7 @@ CharSelect_PlaceArrow:
 ; erase every cursor slot, then place one over the current choice
 	hlcoord 0, CHARSELECT_ARROW_ROW
 	ld bc, SCREEN_WIDTH
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 
 	ld a, [wPlayerGender]
@@ -298,7 +298,7 @@ CharSelect_PlaceArrow:
 	ld d, 0
 	hlcoord 0, CHARSELECT_ARROW_ROW
 	add hl, de
-	ld [hl], "▼"
+	ld [hl], '▼'
 	ret
 
 CharSelect_FillBackground:
@@ -306,7 +306,7 @@ CharSelect_FillBackground:
 ; plain white instead.
 	hlcoord 0, 0
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	ld a, " " ; the blank textbox tile: solid color 0, i.e. white
+	ld a, ' ' ; the blank textbox tile: solid color 0, i.e. white
 	jp ByteFill
 
 CharSelect_ClearAttrMap:

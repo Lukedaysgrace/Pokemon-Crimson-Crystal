@@ -71,7 +71,7 @@ def constant_list(relative_path, stop_symbol=None):
 	result = []
 	path = ROOT / relative_path
 	for line in source_lines(path):
-		if stop_symbol and re.match(rf"\s*{stop_symbol}\b", line):
+		if stop_symbol and re.match(rf"\s*(?:DEF\s+)?{stop_symbol}\b", line):
 			break
 		match = re.match(r"\s*const\s+(\w+)", without_comment(line))
 		if match:
@@ -82,7 +82,7 @@ def constant_list(relative_path, stop_symbol=None):
 def numeric_constant(relative_path, name):
 	path = ROOT / relative_path
 	for line in source_lines(path):
-		match = re.match(rf"\s*{name}\s+EQU\s+(\d+)", without_comment(line))
+		match = re.match(rf"\s*(?:DEF\s+)?{name}\s+EQU\s+(\d+)", without_comment(line))
 		if match:
 			return int(match.group(1))
 	raise ValueError(f"could not find {name} in {relative_path}")
@@ -106,7 +106,7 @@ def parse_trainer_constants():
 		if match and current_class:
 			trainer_ids[current_class].append(match.group(1))
 			continue
-		match = re.fullmatch(r"(\w+)\s+EQU\s+(\w+)", code)
+		match = re.fullmatch(r"(?:DEF\s+)?(\w+)\s+EQU\s+(\w+)", code)
 		if match and current_class:
 			raw_aliases.append((match.group(1), current_class, match.group(2), line_number))
 
@@ -447,7 +447,7 @@ def validate_parallel_tables(classes, items):
 	class_names = [
 		(line_number, match.group(1))
 		for line_number, line in enumerate(source_lines(path), 1)
-		if (match := re.match(r'\s*db\s+"([^"]*)"', line))
+		if (match := re.match(r'\s*(?:db|li)\s+"([^"]*)"', line))
 	]
 	if len(class_names) != len(actual):
 		fail(path, 0, f"found {len(class_names)} names for {len(actual)} classes")

@@ -3,9 +3,9 @@
 	const VIRIDIANFORESTSOUTHGATE_TWIN
 
 ViridianForestSouthGate_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 ViridianForestSouthGateLassScript:
 	jumptextfaceplayer ViridianForestSouthGateLassText
@@ -36,17 +36,17 @@ ViridianForestSouthGateTwinText:
 ViridianForestSouthGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  4,  0, VIRIDIAN_FOREST, 4
 	warp_event  5,  0, VIRIDIAN_FOREST, 5
 	warp_event  4,  7, ROUTE_2, 6
 	warp_event  5,  7, ROUTE_2, 6
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events
+	def_object_events
 	; Both walking lanes are floor, away from the counters and central doors.
 	object_event  7,  3, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ViridianForestSouthGateLassScript, -1
 	object_event  2,  4, SPRITE_TWIN, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianForestSouthGateTwinScript, -1

@@ -54,13 +54,6 @@ DEF FOLLOWER_REACT_FLOATED_ICE   EQU 9
 ; Statuses that keep it in its ball. Frostbite (FRZ) doesn't.
 DEF FOLLOWER_BLOCKING_STATUS EQU SLP
 
-; wFollowerColorSlot: low nibble = borrowed OBJ palette + 1 (0 = none), high
-; bits = slots this map can't lend
-DEF FOLLOWER_COLOR_SLOT_MASK EQU %1111
-DEF FOLLOWER_NO_TREE_F EQU 4 ; tall grass rustle, Cut leaves or a healing machine
-DEF FOLLOWER_NO_BLUE_F EQU 5 ; puddle splashes
-DEF FOLLOWER_NO_ROCK_F EQU 6 ; the Wishing Star event repaints it
-
 ; frames before an idle follower starts looking around
 DEF FOLLOWER_IDLE_FRAMES EQU $ff
 

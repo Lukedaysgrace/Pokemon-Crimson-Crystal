@@ -47,6 +47,7 @@ ReadMapSetupScript:
 	jr .loop
 
 MapSetupCommands:
+	table_width 3
 ; entries correspond to command indexes in constants/map_setup_constants.asm
 	dba EnableLCD ; 00
 	dba DisableLCD ; 01
@@ -102,6 +103,7 @@ MapSetupCommands:
 	dba FollowerMapSetupContinue ; 33
 	dba FollowerMapSetupReload ; 34
 	dba FollowerMapSetupKeepPalettes ; 35
+	assert_table_length NUM_MAPSETUP_COMMANDS
 
 DontScrollText:
 	xor a

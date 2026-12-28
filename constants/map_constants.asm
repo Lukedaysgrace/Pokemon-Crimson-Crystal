@@ -1,16 +1,20 @@
-newgroup: MACRO
-const_value = const_value + 1
+MACRO newgroup
+if const_value
+; the group that ends here
+DEF NUM_MAPS_IN_GROUP_{d:const_value} EQU __enum__ - 1
+endc
+DEF const_value = const_value + 1
 	enum_start 1
 ENDM
 
-map_const: MACRO
+MACRO map_const
 ;\1: map id
 ;\2: width: in blocks
 ;\3: height: in blocks
-GROUP_\1 EQU const_value
+DEF GROUP_\1 EQU const_value
 	enum MAP_\1
-\1_WIDTH EQU \2
-\1_HEIGHT EQU \3
+DEF \1_WIDTH EQU \2
+DEF \1_HEIGHT EQU \3
 ENDM
 
 ; map group ids
@@ -552,4 +556,7 @@ ENDM
 	map_const TCG_POKEMON_DOME,                         8,  8 ; 21
 	map_const TCG_HALL_OF_HONOR,                        6,  7 ; 22
 
-NUM_CARD_CLUB_MAPS EQU MAP_TCG_HALL_OF_HONOR
+DEF NUM_MAPS_IN_GROUP_{d:const_value} EQU __enum__ - 1
+DEF NUM_MAP_GROUPS EQU const_value
+
+DEF NUM_CARD_CLUB_MAPS EQU MAP_TCG_HALL_OF_HONOR

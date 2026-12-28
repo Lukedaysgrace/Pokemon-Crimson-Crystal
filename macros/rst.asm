@@ -1,20 +1,20 @@
-FarCall    EQU $08
-Bankswitch EQU $10
-JumpTable  EQU $28
+DEF FarCall    EQU $08
+DEF Bankswitch EQU $10
+DEF JumpTable  EQU $28
 
-farcall: MACRO ; bank, address
+MACRO farcall ; bank, address
 	ld a, BANK(\1)
 	ld hl, \1
 	rst FarCall
 ENDM
 
-callfar: MACRO ; address, bank
+MACRO callfar ; address, bank
 	ld hl, \1
 	ld a, BANK(\1)
 	rst FarCall
 ENDM
 
-homecall: MACRO
+MACRO homecall
 	ldh a, [hROMBank]
 	push af
 	ld a, BANK(\1)
@@ -24,7 +24,7 @@ homecall: MACRO
 	rst Bankswitch
 ENDM
 
-farcall_a: MACRO ; address
+MACRO farcall_a ; address
 ; farcall that passes a through to the callee (see FarCall_hl / hFarCallReturnA)
 	ldh [hFarCallReturnA], a
 	farcall \1

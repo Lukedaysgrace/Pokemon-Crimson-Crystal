@@ -1,97 +1,134 @@
 AddPhoneNumber::
-	call _CheckCellNum
-	jr c, .cant_add
-	call Phone_FindOpenSlot
-	jr nc, .cant_add
-	ld [hl], c
-	xor a
-	ret
-
-.cant_add
-	scf
-	ret
+; Add contact c. Return carry if it's already there. There is room for all.
+	call CheckCellNum
+	ret c
+	ld b, SET_FLAG
+	jr PhoneContactFlagAction
 
 DelCellNum::
-	call _CheckCellNum
-	jr nc, .not_in_list
-	xor a
-	ld [hl], a
-	ret
+; Delete contact c. Return carry if it isn't there.
+	call CheckCellNum
+	ccf
+	ret c
+	ld b, RESET_FLAG
+	; fallthrough
 
-.not_in_list
-	scf
+PhoneContactFlagAction:
+	push bc
+	ld hl, wPhoneList
+	ld e, c
+	ld d, 0
+	call FlagAction
+	pop bc
+	and a
 	ret
 
 CheckCellNum::
-	jp _CheckCellNum ; wtf
-
-_CheckCellNum:
+; Return carry if contact c's number is in the phone. Preserves bc and de.
+	call UpgradePhoneList
+	push bc
+	push de
 	ld hl, wPhoneList
-	ld b, CONTACT_LIST_SIZE
-.loop
+	ld e, c
+	ld d, 0
+	ld b, CHECK_FLAG
+	call FlagAction
+	pop de
+	pop bc
+	ret z
+	scf
+	ret
+
+UpgradePhoneList:
+; Convert the list of ten contacts of a new game or an older save to flags.
+; Preserves bc and de.
+	ld hl, wPhoneList + PHONE_LIST_FORMAT
+	ld a, [hl]
+	cp PHONE_LIST_FLAGS
+	ret z
+	push bc
+	push de
+	; copy the list to the stack, as the flags go in its place
+	ld hl, wPhoneList
+	ld c, OLD_CONTACT_LIST_SIZE / 2
+.push_loop
 	ld a, [hli]
-	cp c
-	jr z, .got_it
+	ld d, a
+	ld a, [hli]
+	ld e, a
+	push de
+	dec c
+	jr nz, .push_loop
+	ld hl, wPhoneList
+	ld bc, OLD_CONTACT_LIST_SIZE
+	xor a
+	call ByteFill
+	ld a, PHONE_LIST_FLAGS
+	ld [wPhoneList + PHONE_LIST_FORMAT], a
+	ld b, OLD_CONTACT_LIST_SIZE / 2
+.pop_loop
+	pop de
+	ld c, d
+	push de
+	call .add
+	pop de
+	ld c, e
+	call .add
 	dec b
-	jr nz, .loop
+	jr nz, .pop_loop
+	pop de
+	pop bc
+	ret
+
+.add
+	ld a, c
+	and a
+	ret z
+	cp NUM_PHONE_CONTACTS
+	ret nc
+	push bc
+	ld b, SET_FLAG
+	call PhoneContactFlagAction
+	pop bc
+	ret
+
+GetPhoneContact:
+; Return contact number a (from 0) of the phone's list in a, or 0 and z if
+; there are fewer. They are in PHONE_* order.
+	ld b, a
+	inc b
+	ld c, 1
+.loop
+	call CheckCellNum
+	jr nc, .next
+	dec b
+	jr z, .got_it
+.next
+	inc c
+	ld a, c
+	cp NUM_PHONE_CONTACTS
+	jr c, .loop
 	xor a
 	ret
 
 .got_it
-	dec hl
-	scf
-	ret
-
-Phone_FindOpenSlot:
-	call GetRemainingSpaceInPhoneList
-	ld b, a
-	ld hl, wPhoneList
-.loop
-	ld a, [hli]
+	ld a, c
 	and a
-	jr z, .FoundOpenSpace
-	dec b
-	jr nz, .loop
-	xor a
 	ret
 
-.FoundOpenSpace:
-	dec hl
-	scf
-	ret
-
-GetRemainingSpaceInPhoneList:
-	xor a
-	ld [wBuffer1], a
-	ld hl, PermanentNumbers
+CountPhoneContacts:
+; Return how many numbers are in the phone in b.
+	lb bc, 0, 1
 .loop
-	ld a, [hli]
-	cp -1
-	jr z, .done
-	cp c
-	jr z, .continue
-
-	push bc
-	push hl
-	ld c, a
-	call _CheckCellNum
-	jr c, .permanent
-	ld hl, wBuffer1
-	inc [hl]
-.permanent
-	pop hl
-	pop bc
-
-.continue
-	jr .loop
-
-.done
-	ld a, CONTACT_LIST_SIZE
-	ld hl, wBuffer1
-	sub [hl]
+	call CheckCellNum
+	jr nc, .next
+	inc b
+.next
+	inc c
+	ld a, c
+	cp NUM_PHONE_CONTACTS
+	jr c, .loop
 	ret
-
-INCLUDE "data/phone/permanent_numbers.asm"
 
 CheckPhoneCall::
 ; Check if the phone is ringing in the overworld.
@@ -113,7 +150,6 @@ CheckPhoneCall::
 	and a
 	jr nz, .no_call
 
-	call GetAvailableCallers
 	call ChooseRandomCaller
 	jr nc, .no_call
 
@@ -150,55 +186,58 @@ CheckPhoneContactTimeOfDay:
 	ret
 
 ChooseRandomCaller:
-; If no one is available to call, don't return anything.
-	ld a, [wNumAvailableCallers]
-	and a
-	jr z, .NothingToSample
-
-; Store the number of available callers in c.
-	ld c, a
-; Sample a random number between 0 and 31.
-	call Random
-	ldh a, [hRandomAdd]
-	swap a
-	and $1f
-; Compute that number modulo the number of available callers.
-	call SimpleDivide
-; Return the caller ID you just sampled.
-	ld c, a
-	ld b, 0
-	ld hl, wAvailableCallers
-	add hl, bc
-	ld a, [hl]
-	scf
-	ret
-
-.NothingToSample:
-	xor a
-	ret
-
-GetAvailableCallers:
+; Return a contact who can call now in a, and carry. No carry if nobody can.
 	farcall CheckTime
 	ld a, c
 	ld [wCheckedTime], a
-	ld hl, wNumAvailableCallers
-	ld bc, CONTACT_LIST_SIZE + 1
-	xor a
-	call ByteFill
-	ld de, wPhoneList
-	ld a, CONTACT_LIST_SIZE
-
-.loop
-	ld [wPhoneListIndex], a
-	ld a, [de]
+	ld b, -1 ; more than there are
+	call .FindCaller
+	ld a, c
 	and a
-	jr z, .not_good_for_call
+	ret z
+	call RandomRange
+	ld b, a
+	call .FindCaller
+	scf
+	ret
+
+.FindCaller:
+; Skip b callers and return the next one in a. If there aren't that many, c is
+; how many there are.
+	ld c, 0
+	ld e, 1
+.loop
+	push bc
+	push de
+	ld c, e
+	call .CanCall
+	pop de
+	pop bc
+	jr nc, .next
+	ld a, c
+	cp b
+	ld a, e
+	ret z
+	inc c
+.next
+	inc e
+	ld a, e
+	cp NUM_PHONE_CONTACTS
+	jr c, .loop
+	ret
+
+.CanCall:
+; Return carry if contact c is in the phone, calls at this time of day, and
+; isn't on this map.
+	call CheckCellNum
+	ret nc
+	ld a, c
 	ld hl, PhoneContacts + PHONE_CONTACT_SCRIPT2_TIME
 	ld bc, PHONE_CONTACT_SIZE
 	call AddNTimes
 	ld a, [wCheckedTime]
 	and [hl]
-	jr z, .not_good_for_call
+	ret z
 	ld bc, PHONE_CONTACT_MAP_GROUP - PHONE_CONTACT_SCRIPT2_TIME
 	add hl, bc
 	ld a, [wMapGroup]
@@ -207,22 +246,9 @@ GetAvailableCallers:
 	inc hl
 	ld a, [wMapNumber]
 	cp [hl]
-	jr z, .not_good_for_call
+	ret z
 .different_map
-	ld a, [wNumAvailableCallers]
-	ld c, a
-	ld b, $0
-	inc a
-	ld [wNumAvailableCallers], a
-	ld hl, wAvailableCallers
-	add hl, bc
-	ld a, [de]
-	ld [hl], a
-.not_good_for_call
-	inc de
-	ld a, [wPhoneListIndex]
-	dec a
-	jr nz, .loop
+	scf
 	ret
 
 CheckSpecialPhoneCall::
@@ -485,7 +511,7 @@ Phone_FirstOfTwoRings:
 Phone_CallerTextboxWithName2:
 	call Phone_CallerTextbox
 	hlcoord 1, 2
-	ld [hl], "☎"
+	ld [hl], '☎'
 	inc hl
 	inc hl
 	ld a, [wPhoneCaller]
@@ -564,7 +590,7 @@ Function90363:
 	push bc
 	call Phone_CallerTextbox
 	hlcoord 1, 1
-	ld [hl], "☎"
+	ld [hl], '☎'
 	inc hl
 	inc hl
 	ld d, h
@@ -620,7 +646,7 @@ GetCallerName:
 	push hl
 	push bc
 	call PlaceString
-	ld a, ":"
+	ld a, ':'
 	ld [bc], a
 	pop bc
 	pop hl

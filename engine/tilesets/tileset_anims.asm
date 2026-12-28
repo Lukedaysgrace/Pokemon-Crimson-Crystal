@@ -886,13 +886,21 @@ AnimateShucksNeonSign:
 	ldh a, [rOBP0]
 	cp %11100100
 	ret nz
+	ld a, [wShuckleSignPalette]
+	cp 8
+	ret nc ; not on screen
+	add a
+	add a
+	add a
+	add (1 << rOBPI_AUTO_INCREMENT) | (1 * PAL_COLOR_SIZE)
+	ld b, a
 	ld hl, ShucksNeonSignOff
 	ldh a, [hVBlankCounter]
 	add a ; on for the upper half of each 256-frame cycle
 	jr nc, .got_colours
 	ld hl, ShucksNeonSignOff + 3 * PAL_COLOR_SIZE ; on
 .got_colours
-	ld a, (1 << rOBPI_AUTO_INCREMENT) | (PAL_OW_ROCK palettes color 1)
+	ld a, b
 	ldh [rOBPI], a
 rept 3 * PAL_COLOR_SIZE
 	ld a, [hli]
@@ -1397,9 +1405,9 @@ endr
 	ret
 
 ; Animation frames per color step. Higher is slower.
-SILENT_CRYPT_PULSE_TICKS EQU 3
+DEF SILENT_CRYPT_PULSE_TICKS EQU 3
 
-SILENT_CRYPT_PULSE_PAL EQU PAL_BG_YELLOW
+DEF SILENT_CRYPT_PULSE_PAL EQU PAL_BG_YELLOW
 
 AnimateSilentCryptLights:
 ; Cycle the lamp palette's color 0 through its colors 0-1-2-1, only in Silent

@@ -6,16 +6,16 @@
 	const VERMILIONGYM_GYM_GUY
 	const VERMILIONGYM_ROCKER_RIFF
 
-VERMILION_GYM_DOORS_X EQU 4
-VERMILION_GYM_DOORS_Y EQU 4
-VERMILION_GYM_LOCKS_CLOSED EQU 0
-VERMILION_GYM_FIRST_LOCK_OPEN EQU 1
-VERMILION_GYM_LOCKS_OPEN EQU 2
+DEF VERMILION_GYM_DOORS_X EQU 4
+DEF VERMILION_GYM_DOORS_Y EQU 4
+DEF VERMILION_GYM_LOCKS_CLOSED EQU 0
+DEF VERMILION_GYM_FIRST_LOCK_OPEN EQU 1
+DEF VERMILION_GYM_LOCKS_OPEN EQU 2
 
 VermilionGym_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .ResetSwitches
 	callback MAPCALLBACK_TILES, .Doors
 
@@ -479,13 +479,13 @@ VermilionGymResetSwitchesText:
 VermilionGym_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4, 17, VERMILION_CITY, 7
 	warp_event  5, 17, VERMILION_CITY, 7
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 17 ; bg events
+	def_bg_events
 	bg_event  1,  7, BGEVENT_READ, VermilionGymTrashCan
 	bg_event  3,  7, BGEVENT_READ, VermilionGymTrashCan
 	bg_event  5,  7, BGEVENT_READ, VermilionGymTrashCan
@@ -504,7 +504,7 @@ VermilionGym_MapEvents:
 	bg_event  3, 15, BGEVENT_READ, VermilionGymStatue
 	bg_event  6, 15, BGEVENT_READ, VermilionGymStatue
 
-	db 6 ; object events
+	def_object_events
 	object_event  5,  2, SPRITE_SURGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, VermilionGymSurgeScript, -1
 	object_event  8,  8, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerEngineerGregory, -1
 	object_event  4,  7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 3, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerRockerVincent, -1

@@ -9,6 +9,7 @@ endif
 
 tools := \
 	lzcomp$(EXEEXT) \
+	png_colors$(EXEEXT) \
 	png_dimensions$(EXEEXT) \
 	scan_includes$(EXEEXT) \
 	palette$(EXEEXT) \

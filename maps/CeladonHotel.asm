@@ -5,9 +5,9 @@
 	const CELADONHOTEL_BELLHOP
 
 CeladonHotel_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CeladonHotelReceptionistScript:
 	jumptextfaceplayer CeladonHotelReceptionistText
@@ -93,15 +93,15 @@ CeladonHotelKitchenSignText:
 CeladonHotel_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  9,  9, CELADON_CITY, 12
 	warp_event 10,  9, CELADON_CITY, 13
 	warp_event 18,  0, CELADON_HOTEL_2F, 1
 	warp_event  4,  0, CELADON_HOTEL_KITCHEN, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 5 ; bg events
+	def_bg_events
 	; These hang behind the front desk, so they are read across the counter.
 	bg_event 10,  2, BGEVENT_READ, CeladonHotelSign
 	bg_event  8,  2, BGEVENT_READ, CeladonHotelPicture
@@ -109,7 +109,7 @@ CeladonHotel_MapEvents:
 	bg_event  2,  0, BGEVENT_READ, CeladonHotelShelf
 	bg_event  3,  0, BGEVENT_READ, CeladonHotelKitchenSign
 
-	db 4 ; object events
+	def_object_events
 	object_event  9,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotelReceptionistScript, -1
 	object_event  3,  7, SPRITE_BUENA, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonHotelBeautyScript, -1
 	object_event 15,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonHotelSuperNerdScript, -1

@@ -1,4 +1,5 @@
 TrainerClassDVs:
+	table_width 2
 ; entries correspond to trainer classes (see constants/trainer_constants.asm)
 	;  atk,def,spd,spc
 	dn 15, 15, 15, 15 ; FALKNER
@@ -114,3 +115,4 @@ TrainerClassDVs:
 	dn  9,  8,  8,  8 ; POKEFANS
 	dn  9,  8,  8,  8 ; SCHOOL_KIDS
 	dn  6, 10, 10,  8 ; PICNIC_PALS
+	assert_table_length NUM_TRAINER_CLASSES - 1

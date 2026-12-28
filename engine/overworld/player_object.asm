@@ -6,7 +6,7 @@ BlankScreen:
 	call ClearSprites
 	hlcoord 0, 0
 	ld bc, wTileMapEnd - wTileMap
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	hlcoord 0, 0, wAttrMap
 	ld bc, wAttrMapEnd - wAttrMap
@@ -207,6 +207,20 @@ CopyMapObjectToObjectStruct:
 	ld [wTempObjectCopyPalette], a
 
 .skip_color_override
+	; Some maps have special colors, but not for the follower.
+	ld a, [wTempObjectCopySprite]
+	cp SPRITE_FOLLOWER
+	jr z, .got_colors
+	push bc
+	push de
+	ld a, [wTempObjectCopyPalette]
+	ld c, a
+	farcall GetMapObjectColorSet
+	ld a, c
+	ld [wTempObjectCopyPalette], a
+	pop de
+	pop bc
+.got_colors
 	ld hl, MAPOBJECT_MOVEMENT
 	add hl, bc
 	ld a, [hl]

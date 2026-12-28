@@ -27,15 +27,15 @@
 	const SABRINA_READ_ATTACK  ; she has read the move the player committed to
 	const SABRINA_READ_IDLE    ; she has read that no hit comes this turn
 
-ELITE_MOVE_KO_FIRST_MASK EQU 1 << ELITE_MOVE_KO_F | 1 << ELITE_MOVE_FIRST_F | 1 << ELITE_MOVE_USABLE_F
-ELITE_MOVE_PRIO_HIT_MASK EQU 1 << ELITE_MOVE_PRIORITY_F | 1 << ELITE_MOVE_DAMAGING_F | 1 << ELITE_MOVE_USABLE_F
-ELITE_MOVE_LIVE_HIT_MASK EQU 1 << ELITE_MOVE_DAMAGING_F | 1 << ELITE_MOVE_USABLE_F
+DEF ELITE_MOVE_KO_FIRST_MASK EQU 1 << ELITE_MOVE_KO_F | 1 << ELITE_MOVE_FIRST_F | 1 << ELITE_MOVE_USABLE_F
+DEF ELITE_MOVE_PRIO_HIT_MASK EQU 1 << ELITE_MOVE_PRIORITY_F | 1 << ELITE_MOVE_DAMAGING_F | 1 << ELITE_MOVE_USABLE_F
+DEF ELITE_MOVE_LIVE_HIT_MASK EQU 1 << ELITE_MOVE_DAMAGING_F | 1 << ELITE_MOVE_USABLE_F
 
 ; Moves discouraged by another layer (+10) aren't encouraged again.
-ELITE_USABLE_SCORE EQU 30
+DEF ELITE_USABLE_SCORE EQU 30
 
 ; Neutral bench score (see AIEliteBenchScore).
-ELITE_BENCH_BASE EQU 64
+DEF ELITE_BENCH_BASE EQU 64
 
 	assert wAIEliteScratchEnd <= wBTTempOTSprite, "Elite AI scratch must stay clear of the Battle Tower sprite slot"
 
@@ -195,7 +195,7 @@ AIEliteScoreSetup:
 	ret
 
 ; Atk, Def, Spd, SAtk, SDef stages (accuracy/evasion don't count here)
-NUM_LEVEL_STATS_BOOSTED EQU 5
+DEF NUM_LEVEL_STATS_BOOSTED EQU 5
 
 AIEliteScoreIntoSubstitute:
 ; hl = score of slot b. Discourage weak hits if another move would break the

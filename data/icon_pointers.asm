@@ -1,4 +1,5 @@
 IconPointers:
+	table_width 3
 ; entries correspond to pokemon constants (species indexes)
 ; 3 bytes each: bank, address (see GetIconPointer)
 	dba BulbasaurIcon
@@ -506,3 +507,4 @@ IconPointers:
 	dba BeldumIcon
 	dba MetangIcon
 	dba MetagrossIcon
+	assert_table_length NUM_POKEMON

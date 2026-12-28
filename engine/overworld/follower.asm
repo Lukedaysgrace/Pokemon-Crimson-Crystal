@@ -188,7 +188,7 @@ FollowerWriteMapObject::
 	ld a, -1
 	ld [hli], a ; MAPOBJECT_HOUR
 	ld [hli], a ; MAPOBJECT_TIMEOFDAY
-	call FollowerGetMapObjectColor
+	ld a, OBJECTTYPE_SCRIPT ; with its default palette (FollowerGetOWPalette)
 	ld [hli], a ; MAPOBJECT_COLOR
 	xor a
 	ld [hli], a ; MAPOBJECT_RANGE
@@ -230,15 +230,6 @@ FollowerHasMapObject:
 FollowerMapSlotAvailable:
 	ld a, [wCurMapObjectEventCount]
 	cp FOLLOWER_MAPOBJ
-	ret
-
-FollowerGetMapObjectColor:
-	push hl
-	call FollowerGetOWPalette
-	add PAL_NPC_RED
-	swap a
-	or OBJECTTYPE_SCRIPT
-	pop hl
 	ret
 
 FollowerRemoveObject::
@@ -318,7 +309,7 @@ FollowerSpawn:
 	call FollowerTemplateSprite
 	ld [hl], a
 	ld hl, wMapObjects + FOLLOWER_MAPOBJ * OBJECT_LENGTH + MAPOBJECT_COLOR
-	call FollowerGetMapObjectColor
+	ld a, OBJECTTYPE_SCRIPT ; with its default palette (FollowerGetOWPalette)
 	ld [hl], a
 	ld a, FOLLOWER_MAPOBJ
 	ldh [hMapObjectIndexBuffer], a
@@ -711,7 +702,8 @@ FollowerCheckPartyChanged:
 	jp c, FollowerRemoveObject ; the mon now in the slot can't walk
 	call FollowerRefreshAttributes
 	call FollowerReloadGfx
-	jp FollowerCommitColors
+	farcall DropFollowerPalette
+	ret
 
 FollowerContestDropOff::
 ; The contests hide all party mons but the first. Another follower waits in
@@ -738,44 +730,6 @@ FollowerContestReturn::
 	ret nz
 	ld a, FOLLOWER_SUPPRESS_SCENE
 	ld [wFollowerSuppress], a
-	ret
-
-FollowerCommitColors:
-; Apply the colors and copy them to the palettes on screen.
-	call FollowerApplyColors
-	ld a, [wFollowerColorSlot]
-	and FOLLOWER_COLOR_SLOT_MASK
-	ret z
-	dec a
-	add a
-	add a
-	add a
-	add 1 * PAL_COLOR_SIZE
-	ld e, a
-	ld d, 0
-	ld hl, wOBPals1
-	add hl, de
-	push hl
-	ld hl, wOBPals2
-	add hl, de
-	ld d, h
-	ld e, l
-	pop hl
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wOBPals1)
-	ldh [rSVBK], a
-	ld c, 3 * PAL_COLOR_SIZE
-.copy
-	ld a, [hli]
-	ld [de], a
-	inc de
-	dec c
-	jr nz, .copy
-	pop af
-	ldh [rSVBK], a
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
 	ret
 
 FollowerPartyMonRemoved::
@@ -1418,7 +1372,7 @@ FollowerGetGfxPointer:
 	ret
 
 FollowerGetOWPalette::
-; a = PAL_OW_* for the follower's current appearance
+; a = the color set for the follower's current appearance
 	ld a, [wFollowerState]
 	and a
 	jr z, .ball
@@ -1426,23 +1380,29 @@ FollowerGetOWPalette::
 	jr nc, .ball
 	ld a, [wFollowerPartyIndex]
 	cp FOLLOWER_BALL_GFX
-	jr z, .ball
+	jr nz, .species
+.ball
+	ld a, PAL_OW_RED
+	ret
+.species
 	push bc
 	push de
-	; exact Crystal Clear colors, when this map lends the follower a slot
-	ld a, [wFollowerColorSlot]
-	and FOLLOWER_COLOR_SLOT_MASK
-	jr z, .closest
-	push af
+	; exact Crystal Clear colors, if it has any
 	call FollowerGetColorsPointer
-	pop bc
 	jr c, .closest
-	ld a, b
-	dec a
 	pop de
 	pop bc
+	ld a, OBJCOLOR_FOLLOWER
 	ret
 .closest
+	pop de
+	pop bc
+	; fallthrough
+
+FollowerGetClosestPalette::
+; a = the PAL_OW_* closest to the follower's colors
+	push bc
+	push de
 	call FollowerIsShiny
 	push af
 	call FollowerGetSpeciesIndex
@@ -1457,355 +1417,18 @@ FollowerGetOWPalette::
 	pop de
 	pop bc
 	ret
-.ball
-	ld a, PAL_OW_RED
-	ret
 
-; ---- Exact follower colors ----
-; The follower uses an OBJ palette that nothing else on the map needs, or the
-; closest PAL_OW_* if there is none.
-
-FollowerLoadMapRoofPaletteAndColors::
-; the last step of LoadMapPals, after all palette overrides
-	farcall LoadMapRoofPalette
-	call FollowerChooseColorSlot
-	call FollowerApplyColors
-	jp FollowerRefreshPalette
-
-FollowerScanMapColorFlags:
-; at map setup: note which spare OBJ slots this map can't lend the follower
-	xor a
-	ld [wFollowerColorSlot], a
-	ld a, [wMapTileset]
-	cp TILESET_POKECENTER ; healing machine
-	call z, .NoTree
-	cp TILESET_POKECOM_CENTER ; Goldenrod's Pokemon Center
-	call z, .NoTree
-	ld hl, FollowerNoTreeMaps
-	call .InMapList
-	call c, .NoTree
-	ld hl, FollowerNoRockMaps
-	call .InMapList
-	jr nc, .scan
-	ld hl, wFollowerColorSlot
-	set FOLLOWER_NO_ROCK_F, [hl]
-.scan
-; look for tall grass, Cut trees and puddles anywhere on the map
-	ld a, [wMapWidth]
-	add 6
-	ld e, a
-	ld d, 0
-	ld hl, wOverworldMapBlocks + 3
-	add hl, de
-	add hl, de
-	add hl, de
-	ld a, [wMapHeight]
-	and a
-	ret z
-	ld b, a
-.row
-	push hl
-	ld a, [wMapWidth]
-	ld c, a
-.block
-	push bc
-	push hl
-	ld l, [hl]
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	ld a, [wTilesetCollisionAddress]
-	ld c, a
-	ld a, [wTilesetCollisionAddress + 1]
-	ld b, a
-	add hl, bc
-	ld c, 4
-.collision
-	ld a, [wTilesetCollisionBank]
-	call GetFarByte
-	inc hl
-	cp COLL_PUDDLE
-	jr z, .puddle
-	cp COLL_TALL_GRASS
-	jr z, .tree
-	cp COLL_LONG_GRASS
-	jr z, .tree
-	cp COLL_TALL_GRASS_10
-	jr z, .tree
-	cp COLL_LONG_GRASS_1C
-	jr z, .tree
-	cp COLL_CUT_TREE
-	jr z, .tree
-	cp COLL_CUT_TREE_1A
-	jr nz, .next_collision
-.tree
-	call .NoTree
-	jr .next_collision
-.puddle
-	push hl
-	ld hl, wFollowerColorSlot
-	set FOLLOWER_NO_BLUE_F, [hl]
-	pop hl
-.next_collision
-	dec c
-	jr nz, .collision
-	pop hl
-	pop bc
-	inc hl
-	dec c
-	jr nz, .block
-	pop hl
-	add hl, de
-	dec b
-	jr nz, .row
-	ret
-
-.NoTree:
-	push hl
-	ld hl, wFollowerColorSlot
-	set FOLLOWER_NO_TREE_F, [hl]
-	pop hl
-	ret
-
-.InMapList:
-; carry if the current map is in the map_id list at hl (ends with -1)
-	ld a, [wMapGroup]
-	ld b, a
-	ld a, [wMapNumber]
-	ld c, a
-.list_loop
-	ld a, [hli]
-	cp -1
-	ret z
-	cp b
-	ld a, [hli]
-	jr nz, .list_loop
-	cp c
-	jr nz, .list_loop
-	scf
-	ret
-
-FollowerNoTreeMaps:
-; healing machines outside Pokemon Centers
-	map_id ELMS_LAB
-	map_id HALL_OF_FAME
-	db -1
-
-FollowerNoRockMaps:
-; the Wishing Star event repaints the rock slot
-	map_id ECRUTEAK_CITY
-	map_id MOUNT_MOON_SQUARE
-	db -1
-
-FollowerChooseColorSlot:
-; wFollowerColorSlot = an OBJ slot (+ 1) that nothing on this map uses, or 0
-	ld a, [wFollowerColorSlot]
-	ld e, a
-	and $ff ^ FOLLOWER_COLOR_SLOT_MASK
-	ld [wFollowerColorSlot], a
-	call FollowerMapSlotAvailable
-	ret nc
-	ld d, 1 << PAL_OW_SILVER ; shadows, emotes, boulder dust and weather
-	bit FOLLOWER_NO_TREE_F, e
-	jr z, .tree_ok
-	set PAL_OW_TREE, d
-.tree_ok
-	bit FOLLOWER_NO_BLUE_F, e
-	jr z, .blue_ok
-	set PAL_OW_BLUE, d
-.blue_ok
-	bit FOLLOWER_NO_ROCK_F, e
-	jr z, .rock_ok
-	set PAL_OW_ROCK, d
-.rock_ok
-	; weather also needs a palette: silver for snow and rain, brown for sand, pink
-	; for petals
-	ldh a, [hCurWeather]
-	cp OW_WEATHER_SANDSTORM
-	jr nz, .not_sand
-	set PAL_OW_BROWN, d
-.not_sand
-	cp OW_WEATHER_CHERRY_BLOSSOMS
-	jr nz, .weather_ok
-	set PAL_OW_PINK, d
-.weather_ok
-	; glassy ponds mirror the clouds in the pink one (RenderPondReflections)
-	farcall IsGlassyPondMap
-	jr nc, .pond_ok
-	set PAL_OW_PINK, d
-.pond_ok
-	; The Battle Tower loads opponents later, so keep the trainer palettes.
-	ld a, [wMapGroup]
-	cp GROUP_BATTLE_TOWER_BATTLE_ROOM
-	jr nz, .player_color
-	ld a, [wMapNumber]
-	cp MAP_BATTLE_TOWER_BATTLE_ROOM
-	jr nz, .player_color
-	ld a, d
-	or (1 << PAL_OW_BLUE) | (1 << PAL_OW_GREEN) | (1 << PAL_OW_BROWN) | (1 << PAL_OW_PURPLE)
-	ld d, a
-.player_color
-; Always keep the player's palette, as dismounting doesn't reload the map's.
-	ld a, [wPlayerGender]
-	bit PLAYERGENDER_FEMALE_F, a
-	ld a, SPRITE_GOLD
-	jr z, .player
-	ld a, SPRITE_LYRA
-.player
-	call GetSpritePalette
-	call .Mark
-; every object on this map (shown or not)
-	ld bc, wMapObjects + OBJECT_LENGTH
-	ld e, FOLLOWER_MAPOBJ - 1
-.object
-	ld hl, MAPOBJECT_SPRITE
-	add hl, bc
-	ld a, [hl]
-	and a
-	jr z, .next_object
-	ld hl, MAPOBJECT_COLOR
-	add hl, bc
-	ld a, [hl]
-	and $f0
-	jr z, .default_palette
-	swap a
-	jr .got_palette
-.default_palette
-	ld hl, MAPOBJECT_SPRITE
-	add hl, bc
-	ld a, [hl]
-	call GetSpritePalette
-.got_palette
-	call .Mark
-.next_object
-	ld hl, OBJECT_LENGTH
-	add hl, bc
-	ld b, h
-	ld c, l
-	dec e
-	jr nz, .object
-; slots this map repainted (Shucks, the Dance Theatre, dark trees and rocks, ...)
-	ld a, [wTimeOfDayPal]
-	maskbits NUM_DAYTIMES
-	ld hl, MapObjectPals
-	ld bc, 8 palettes
-	call AddNTimes
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wOBPals1)
-	ldh [rSVBK], a
-	ld c, 0
-.slot
-	push de
-	call .SlotRepainted
-	pop de
-	jr z, .next_slot
-	ld a, c
-	call .Bit
-	or d
-	ld d, a
-.next_slot
-	inc c
-	ld a, c
-	cp 8
-	jr c, .slot
-	pop af
-	ldh [rSVBK], a
-; pick the first free slot
-	ld hl, .Order
-.pick
-	ld a, [hli]
-	cp -1
-	ret z
-	ld e, a
-	call .Bit
-	and d
-	jr nz, .pick
-	ld a, e
-	inc a
-	ld hl, wFollowerColorSlot
-	or [hl]
-	ld [hl], a
-	ret
-
-.Order:
-	; The recall ball and Surfing Pikachu always need PAL_OW_RED.
-	db PAL_OW_BROWN, PAL_OW_GREEN, PAL_OW_PURPLE, PAL_OW_BLUE
-	db PAL_OW_TREE, PAL_OW_ROCK, -1
-
-.Mark:
-	and PALETTE_MASK
-	call .Bit
-	or d
-	ld d, a
-	ret
-
-.Bit:
-; a = 1 << a
-	push bc
-	ld b, a
-	inc b
-	ld a, 1
-.bit_loop
-	dec b
-	jr z, .bit_done
-	add a
-	jr .bit_loop
-.bit_done
-	pop bc
-	ret
-
-.SlotRepainted:
-; hl = MapObjectPals entry, c = slot of wOBPals1. nz if colors 1-3 differ.
-	push hl
-	ld a, c
-	add a
-	add a
-	add a
-	add 1 * PAL_COLOR_SIZE
-	ld e, a
-	ld d, 0
-	add hl, de
-	push hl
-	ld hl, wOBPals1
-	add hl, de
-	ld d, h
-	ld e, l
-	pop hl
-	ld b, 1 palettes - 1 * PAL_COLOR_SIZE
-.compare
-	ld a, BANK(MapObjectPals)
-	call GetFarByte
-	inc hl
-	push hl
-	ld h, a
-	ld a, [de]
-	inc de
-	cp h
-	pop hl
-	jr nz, .repainted
-	dec b
-	jr nz, .compare
-	pop hl
-	xor a
-	ret
-.repainted
-	pop hl
-	or 1
-	ret
-
-FollowerApplyColors::
-; load the follower's exact colors into its slot in wOBPals1
+FollowerGetColors::
+; bc, de = the follower's colors 1 and 2, or 0 if its species has none
+	ld bc, 0
+	ld de, 0
 	ld a, [wFollowerState]
 	and a
 	ret z
-	ld a, [wFollowerColorSlot]
-	and FOLLOWER_COLOR_SLOT_MASK
-	ret z
-	dec a
-	push af
 	call FollowerGetColorsPointer
-	jr c, .no_colors
+	ld bc, 0
+	ld de, 0
+	ret c
 	ld a, BANK(FollowerColors)
 	call GetFarByte
 	ld b, a
@@ -1821,39 +1444,6 @@ FollowerApplyColors::
 	ld a, BANK(FollowerColors)
 	call GetFarByte
 	ld e, a
-	pop af
-	push de
-	push bc
-	add a
-	add a
-	add a
-	add 1 * PAL_COLOR_SIZE
-	ld l, a
-	ld h, 0
-	ld bc, wOBPals1
-	add hl, bc
-	pop bc
-	pop de
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wOBPals1)
-	ldh [rSVBK], a
-	ld a, b
-	ld [hli], a
-	ld a, c
-	ld [hli], a
-	ld a, d
-	ld [hli], a
-	ld a, e
-	ld [hli], a
-	xor a ; color 3 is black
-	ld [hli], a
-	ld [hl], a
-	pop af
-	ldh [rSVBK], a
-	ret
-.no_colors
-	pop af
 	ret
 
 FollowerGetColorsPointer:
@@ -1941,11 +1531,8 @@ FollowerRefreshPalette:
 	ld hl, OBJECT_PALETTE
 	add hl, bc
 	ld a, [hl]
-	and $ff ^ PALETTE_MASK
+	and $ff ^ OBJCOLOR_MASK
 	or d
-	ld [hl], a
-	ld hl, wMapObjects + FOLLOWER_MAPOBJ * OBJECT_LENGTH + MAPOBJECT_COLOR
-	call FollowerGetMapObjectColor
 	ld [hl], a
 	ret
 
@@ -2949,7 +2536,6 @@ FollowerCheckForcedRide:
 
 FollowerMapSetupFinish::
 ; after objects are loaded (CC map setup commands $33/$31/$32/$34)
-	call FollowerScanMapColorFlags
 	call FollowerHasMapObject
 	ret nc
 	call FollowerSpawn
@@ -2968,7 +2554,6 @@ FollowerHideOnMapEntry:
 
 FollowerMapSetupContinue::
 ; CC map setup command $38
-	call FollowerScanMapColorFlags
 	call FollowerValidateSlot
 	call FollowerSnapshotParty
 	call FollowerIsOut
@@ -2997,14 +2582,7 @@ FollowerMapSetupReload::
 	jp FollowerRecheckAfterReload
 
 FollowerMapSetupKeepPalettes::
-; map setup command $35, for map connections.
-; The follower may get another palette slot, so update its OAM entries and the
-; palettes in the same VBlank.
-	ldh a, [hOAMUpdate]
-	push af
-	ld a, 1
-	ldh [hOAMUpdate], a
-	call FollowerRepaintKeptOAM
+; map setup command $35, for map connections
 	farcall _UpdateTimePals ; what map_keep_palettes does
 	; Connections between tilesets fade to white, so stay white here.
 	ld a, [wConnectionSourceTileset]
@@ -3012,8 +2590,6 @@ FollowerMapSetupKeepPalettes::
 	jr nz, .no_fade
 	farcall ConnectionWhitePals
 .no_fade
-	pop af
-	ldh [hOAMUpdate], a
 	; Do it now, before the overworld loop rebuilds OAM.
 	call DelayFrame
 	ld a, [wConnectionSourceTileset]
@@ -3027,53 +2603,6 @@ FollowerMapSetupKeepPalettes::
 	farcall ApplyWeatherTint
 	ld a, 1
 	ldh [hCGBPalUpdate], a
-	ret
-
-DEF FOLLOWER_OAM_TILES EQU 12 ; walking sprite tiles (GetFollowerSprite)
-
-FollowerRepaintKeptOAM:
-; give the follower's entries in wVirtualOAM its object struct's palette
-	call FollowerIsOut
-	ret nc
-	call FollowerGetObjectStruct
-	ret c
-	ld hl, OBJECT_PALETTE
-	add hl, bc
-	ld a, [hl]
-	and PALETTE_MASK
-	ld e, a ; new palette
-	ld hl, OBJECT_SPRITE_TILE
-	add hl, bc
-	ld a, [hl]
-	ld d, 0 ; tile bit 7 set: VRAM bank 0 (see InitSprites)
-	bit 7, a
-	jr nz, .got_bank
-	ld d, VRAM_BANK_1
-.got_bank
-	and $7f
-	ld b, a ; first tile
-	ld hl, wVirtualOAM + SPRITEOAMSTRUCT_TILE_ID
-	ld c, NUM_SPRITE_OAM_STRUCTS
-.loop
-	ld a, [hli] ; tile (step frames add $80, see Facings)
-	and $7f
-	sub b
-	cp FOLLOWER_OAM_TILES
-	jr nc, .next
-	ld a, [hl] ; attributes
-	and VRAM_BANK_1
-	cp d
-	jr nz, .next
-	ld a, [hl]
-	and $ff ^ PALETTE_MASK
-	or e
-	ld [hl], a
-.next
-	inc hl
-	inc hl
-	inc hl
-	dec c
-	jr nz, .loop
 	ret
 
 ; ------------------------------------------------------------------
@@ -3210,7 +2739,7 @@ FollowerBattlePicColumn:
 	ld a, d
 	cp $31
 	jr nc, .tile
-	ld a, " "
+	ld a, ' '
 .tile
 	ld [hl], a
 	ld bc, SCREEN_WIDTH
@@ -3231,7 +2760,7 @@ FollowerBattleClearColumn:
 	ld e, 6
 	inc hl
 .loop
-	ld [hl], " "
+	ld [hl], ' '
 	ld bc, SCREEN_WIDTH
 	add hl, bc
 	dec e
@@ -3274,7 +2803,7 @@ FollowerDrawPartyMarkers::
 .loop
 	ld a, [wFollowerPartyIndex]
 	cp b
-	ld a, " "
+	ld a, ' '
 	jr nz, .place
 	push hl
 	call FollowerIsInBall

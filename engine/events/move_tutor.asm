@@ -145,7 +145,7 @@ CopycatUsePlayerPalette:
 ; The Copycat (the object being talked to) takes the player's overworld
 ; palette while she is disguised as the player.
 	ld a, [wPlayerStruct + OBJECT_PALETTE]
-	and PALETTE_MASK
+	and OBJCOLOR_MASK
 	jr SetLastTalkedObjectPalette
 
 CopycatUseOwnPalette:
@@ -163,7 +163,7 @@ SetLastTalkedObjectPalette:
 	ld hl, OBJECT_PALETTE
 	add hl, bc
 	ld a, [hl]
-	and $ff ^ PALETTE_MASK
+	and $ff ^ OBJCOLOR_MASK
 	or d
 	ld [hl], a
 	ret

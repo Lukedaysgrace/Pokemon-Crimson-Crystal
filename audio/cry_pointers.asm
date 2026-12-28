@@ -1,4 +1,5 @@
 Cries:
+	table_width 3
 	dba Cry_Nidoran_M
 	dba Cry_Nidoran_F
 	dba Cry_Slowpoke
@@ -143,3 +144,4 @@ Cries:
 
 ; imported from CryEd
 	dba Cry_Amaura
+	assert_table_length NUM_CRIES

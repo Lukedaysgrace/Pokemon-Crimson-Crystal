@@ -1,4 +1,5 @@
 PokedexTypeSearchConversionTable:
+	table_width 1
 ; entries correspond with PokedexTypeSearchStrings (see data/types/search_strings.asm)
 	db NORMAL
 	db FIRE
@@ -18,3 +19,4 @@ PokedexTypeSearchConversionTable:
 	db DARK
 	db STEEL
 	db FAIRY
+	assert_table_length NUM_TYPES - 1

@@ -15,21 +15,21 @@ DB_RenderNarrowFar::
 .tile
 	push bc
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .space1
 	inc de
 	jr .got1
 .space1
-	ld a, " "
+	ld a, ' '
 .got1
 	ld b, a
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .space2
 	inc de
 	jr .got2
 .space2
-	ld a, " "
+	ld a, ' '
 .got2
 	ld c, a
 	; rows: (glyph b << 4) | glyph c

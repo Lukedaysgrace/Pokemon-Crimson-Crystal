@@ -23,7 +23,8 @@ tcg_banks.o
 
 ### Build tools
 
-# Optional: create local.mk with e.g. RGBDS := /opt/rgbds-0.5.2/bin/
+# rgbds/ has rgbds 1.0.5 for Linux and WSL, which is used by itself there. To use
+# another copy, put e.g. RGBDS := /opt/rgbds-1.0.5/ in local.mk.
 -include local.mk
 
 ifeq (,$(shell which sha1sum))
@@ -32,7 +33,14 @@ else
 SHA1 := sha1sum
 endif
 
+ifeq ($(shell uname -s)-$(shell uname -m),Linux-x86_64)
+# (an RGBDS left in the environment may still be the old 0.5.2)
+ifneq (,$(filter undefined environment,$(origin RGBDS)))
+RGBDS := rgbds/
+endif
+else
 RGBDS ?=
+endif
 RGBASM  ?= $(RGBDS)rgbasm
 RGBFIX  ?= $(RGBDS)rgbfix
 RGBGFX  ?= $(RGBDS)rgbgfx
@@ -42,6 +50,9 @@ ifeq ($(OS),Windows_NT)
 EXEEXT := .exe
 endif
 
+# Indexed PNGs keep their own color order (see tools/png_colors.c).
+png_colors = $$(tools/png_colors$(EXEEXT) $<)
+
 
 crystal_debug_obj := $(crystal_obj:%.o=%_debug.o)
 
@@ -49,13 +60,24 @@ crystal_debug_obj := $(crystal_obj:%.o=%_debug.o)
 ### Build targets
 
 .SUFFIXES:
-.PHONY: all clean tidy tools debug tcg tcg-standalone
+.PHONY: all clean tidy tools debug freespace text-model check-text tcg tcg-standalone
 .SECONDEXPANSION:
 .PRECIOUS:
 .SECONDARY:
 
 all: pokecrystal.gbc
 debug: pokecrystal_debug.gbc
+
+# How much room is left in each bank, as a list and a picture
+freespace: pokecrystal.gbc
+	@python3 tools/free_space.py --picture freespace.png pokecrystal.map
+
+# Compressed text (docs/text-compression.md): fit its model to the text there is
+# now, and read all of it back out of the ROM
+text-model:
+	python3 tools/text_compression.py --rgbasm $(RGBASM)
+check-text: pokecrystal.gbc
+	python3 tools/text_compression.py --rgbasm $(RGBASM) --check pokecrystal.gbc
 
 # Native boss interstitial assets are generated from authored pixel geometry.
 gfx/battle_vs/data.asm: tools/vs_intro/build.py gfx/font/font.png
@@ -81,7 +103,7 @@ tidy:
 tools:
 	$(MAKE) -C tools/
 
-# The card game, a separate program that needs rgbds 1.0.x (docs/tcg-port-progress.md).
+# The card game, a separate program (docs/tcg-port.md).
 # Its banks are committed in tcg/bin/, so this is only for after changing tcg/.
 tcg:
 	$(MAKE) -C tcg
@@ -92,16 +114,23 @@ tcg-standalone: tcg
 	python3 tools/tcg/standalone.py $(TCG_RGBDS) tcg_standalone.gbc
 
 
-$(crystal_obj): RGBASMFLAGS =
-$(crystal_debug_obj): RGBASMFLAGS = -DDEBUG_BATTLE=1
+$(crystal_obj): RGBASMFLAGS = -E
+$(crystal_debug_obj): RGBASMFLAGS = -E -DDEBUG_BATTLE=1
 
 # The dep rules have to be explicit or else missing files won't be reported.
 # As a side effect, they're evaluated immediately instead of when the rule is invoked.
 # It doesn't look like $(shell) can be deferred so there might not be a better way.
 define DEP
-$1: $2 $$(shell tools/scan_includes$(EXEEXT) $2)
+$1: $2 $$(wildcard $$(RGBASM)) $$(shell tools/scan_includes$(EXEEXT) $2)
 	$$(RGBASM) $$(RGBASMFLAGS) -o $$@ $$<
 endef
+
+# The sources need rgbds 1.0. An older one only gives hundreds of odd errors.
+ifeq (,$(filter clean tidy tools,$(MAKECMDGOALS)))
+ifeq (,$(findstring v1.,$(shell $(RGBASM) --version 2>/dev/null)))
+$(error Crimson Crystal needs rgbds 1.0.5, but "$(RGBASM)" is $(or $(shell $(RGBASM) --version 2>/dev/null),missing). See INSTALL.md)
+endif
+endif
 
 # Build tools when building the rom.
 # This has to happen before the rules are processed, since that's when scan_includes is run.
@@ -164,12 +193,12 @@ gfx/pokemon/%/frames.asm: gfx/pokemon/%/front.animated.tilemap gfx/pokemon/%/fro
 
 ### Misc file-specific graphics rules
 
-gfx/pokemon/%/back.2bpp: rgbgfx += -h
+gfx/pokemon/%/back.2bpp: rgbgfx += -Z
 
-gfx/trainers/%.2bpp: rgbgfx += -h
+gfx/trainers/%.2bpp: rgbgfx += -Z
 
-gfx/new_game/shrink1.2bpp: rgbgfx += -h
-gfx/new_game/shrink2.2bpp: rgbgfx += -h
+gfx/new_game/shrink1.2bpp: rgbgfx += -Z
+gfx/new_game/shrink2.2bpp: rgbgfx += -Z
 
 gfx/mail/dragonite.1bpp: tools/gfx += --remove-whitespace
 gfx/mail/large_note.1bpp: tools/gfx += --remove-whitespace
@@ -180,7 +209,7 @@ gfx/mail/litebluemail_border.1bpp: tools/gfx += --remove-whitespace
 gfx/pokedex/pokedex.2bpp: tools/gfx += --trim-whitespace
 gfx/pokedex/sgb.2bpp: tools/gfx += --trim-whitespace
 gfx/pokedex/slowpoke.2bpp: tools/gfx += --trim-whitespace
-gfx/pokedex/question_mark.2bpp: rgbgfx += -h
+gfx/pokedex/question_mark.2bpp: rgbgfx += -Z
 
 gfx/pokegear/pokegear.2bpp: rgbgfx += -x2
 gfx/pokegear/pokegear_sprites.2bpp: tools/gfx += --trim-whitespace
@@ -221,19 +250,19 @@ gfx/battle_anims/rocks.2bpp: tools/gfx += --remove-whitespace
 gfx/battle_anims/skyattack.2bpp: tools/gfx += --remove-whitespace
 gfx/battle_anims/status.2bpp: tools/gfx += --remove-whitespace
 
-gfx/player/gold.2bpp: rgbgfx += -h
-gfx/player/gold_back.2bpp: rgbgfx += -h
-gfx/player/mark.2bpp: rgbgfx += -h
-gfx/player/mark_back.2bpp: rgbgfx += -h
-gfx/player/lyra.2bpp: rgbgfx += -h
-gfx/player/lyra_back.2bpp: rgbgfx += -h
-gfx/player/mint.2bpp: rgbgfx += -h
-gfx/player/mintb.2bpp: rgbgfx += -h
+gfx/player/gold.2bpp: rgbgfx += -Z
+gfx/player/gold_back.2bpp: rgbgfx += -Z
+gfx/player/mark.2bpp: rgbgfx += -Z
+gfx/player/mark_back.2bpp: rgbgfx += -Z
+gfx/player/lyra.2bpp: rgbgfx += -Z
+gfx/player/lyra_back.2bpp: rgbgfx += -Z
+gfx/player/mint.2bpp: rgbgfx += -Z
+gfx/player/mintb.2bpp: rgbgfx += -Z
 
-gfx/trainer_card/gold_card.2bpp: rgbgfx += -h
-gfx/trainer_card/mark_card.2bpp: rgbgfx += -h
-gfx/trainer_card/lyra_card.2bpp: rgbgfx += -h
-gfx/trainer_card/mint_card.2bpp: rgbgfx += -h
+gfx/trainer_card/gold_card.2bpp: rgbgfx += -Z
+gfx/trainer_card/mark_card.2bpp: rgbgfx += -Z
+gfx/trainer_card/lyra_card.2bpp: rgbgfx += -Z
+gfx/trainer_card/mint_card.2bpp: rgbgfx += -Z
 gfx/trainer_card/leaders.2bpp: tools/gfx += --trim-whitespace
 gfx/trainer_card/kanto_leaders.2bpp: tools/gfx += --trim-whitespace
 
@@ -247,10 +276,10 @@ gfx/overworld/rain.png:
 # Rain drop and splash may be drawn in any shade; every non-transparent pixel
 # is normalized to color 2, the slot ApplyWeatherTint recolors to rain blue.
 gfx/overworld/rain.2bpp gfx/overworld/rain_splash.2bpp: %.2bpp: %.png
-	$(RGBGFX) $(rgbgfx) -o $@ $<
+	$(RGBGFX) $(png_colors) $(rgbgfx) -o $@ $<
 	python3 tools/rain_png.py --normalize $@
 
-gfx/battle/dude.2bpp: rgbgfx += -h
+gfx/battle/dude.2bpp: rgbgfx += -Z
 
 gfx/font/unused_bold_font.1bpp: tools/gfx += --trim-whitespace
 
@@ -259,7 +288,7 @@ gfx/sgb/sgb_border.2bpp: tools/gfx += --trim-whitespace
 gfx/mobile/electro_ball.2bpp: tools/gfx += --trim-whitespace
 gfx/mobile/pichu_animated.2bpp: tools/gfx += --trim-whitespace
 
-gfx/unknown/unknown_egg.2bpp: rgbgfx += -h
+gfx/unknown/unknown_egg.2bpp: rgbgfx += -Z
 
 
 gfx/pc/obj.2bpp: gfx/pc/modes.2bpp gfx/pc/bags.2bpp
@@ -287,12 +316,12 @@ gfx/tilesets/johto.2bpp: gfx/tilesets/johto.png tools/grayscale_sprite.py tools/
 
 # Riolu's source has walking poses up/left/down; Crystal loads down/up/left.
 gfx/sprites/riolu.2bpp: gfx/sprites/riolu.png tools/reorder_sprite_frames.py Makefile
-	$(RGBGFX) $(rgbgfx) -o $@ $<
+	$(RGBGFX) $(png_colors) $(rgbgfx) -o $@ $<
 	python3 tools/reorder_sprite_frames.py $@ 0 1 2 5 3 4
 
 # Duelist's sheet pairs standing/stepping poses for down, up, then left.
 gfx/sprites/duelistow.2bpp: gfx/sprites/duelistow.png tools/reorder_sprite_frames.py Makefile
-	$(RGBGFX) $(rgbgfx) -o $@ $<
+	$(RGBGFX) $(png_colors) $(rgbgfx) -o $@ $<
 	python3 tools/reorder_sprite_frames.py $@ 0 2 4 1 3 5
 
 # Wimpod's colored source uses gray as visible color 1, never transparency.
@@ -311,7 +340,7 @@ gfx/frames/%.1bpp: gfx/frames/%.png tools/tight_frames.py
 ### Catch-all graphics rules
 
 %.2bpp: %.png
-	$(RGBGFX) $(rgbgfx) -o $@ $<
+	$(RGBGFX) $(png_colors) $(rgbgfx) -o $@ $<
 	$(if $(tools/gfx),\
 		tools/gfx$(EXEEXT) $(tools/gfx) -o $@ $@)
 
@@ -321,7 +350,7 @@ gfx/frames/%.1bpp: gfx/frames/%.png tools/tight_frames.py
 		tools/gfx$(EXEEXT) $(tools/gfx) -d1 -o $@ $@)
 
 %.gbcpal: %.png
-	$(RGBGFX) -p $@ $<
+	$(RGBGFX) $(png_colors) -p $@ $<
 
 %.dimensions: %.png
 	tools/png_dimensions$(EXEEXT) $< $@

@@ -17,7 +17,7 @@ GetAbilityName::
 	ld c, a
 .next_name
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr nz, .next_name
 	dec c
 	jr nz, .next_name
@@ -27,7 +27,7 @@ GetAbilityName::
 	ld a, [hli]
 	ld [de], a
 	inc de
-	cp "@"
+	cp '@'
 	jr nz, .copy
 	pop af
 	ldh [rSVBK], a

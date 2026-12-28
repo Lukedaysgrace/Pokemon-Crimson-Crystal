@@ -1,9 +1,9 @@
 INCLUDE "engine/gfx/sgb_layouts.asm"
 
-SHINY_ATK_BIT EQU 5
-SHINY_DEF_VAL EQU 10
-SHINY_SPD_VAL EQU 10
-SHINY_SPC_VAL EQU 10
+DEF SHINY_ATK_BIT EQU 5
+DEF SHINY_DEF_VAL EQU 10
+DEF SHINY_SPD_VAL EQU 10
+DEF SHINY_SPC_VAL EQU 10
 
 CheckShininess:
 ; Check if a mon is shiny.
@@ -1287,26 +1287,9 @@ LoadMapPals:
 	ldh [rSVBK], a
 
 .got_pals
-	ld a, [wTimeOfDayPal]
-	maskbits NUM_DAYTIMES
-	ld bc, 8 palettes
-	ld hl, MapObjectPals
-	call AddNTimes
-	ld de, wOBPals1
-	ld bc, 8 palettes
-	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
-	farcall LoadSpecialNPCPalette ; Flash darkness
-	farcall LoadDanceTheatreObjectPalette
-	farcall LoadShucksObjectPalette
-	farcall LoadRoute4MewPalette
-	farcall LoadWimpodAndZangoosePalette
-	farcall LoadMountMortarDuraludonPalette
-	farcall LoadApricornTreeObjectPalette
-	farcall LoadBurnedTowerAshesPalette
+	farcall ReloadObjectPalettes
 	farcall LoadRoute42ApricornTreeBackgroundPalette
-
-	farcall FollowerLoadMapRoofPaletteAndColors ; also the follower's colors
+	farcall LoadMapRoofPalette
 	ret
 
 INCLUDE "data/maps/environment_colors.asm"

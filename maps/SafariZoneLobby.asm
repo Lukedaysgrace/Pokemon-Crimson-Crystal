@@ -1,4 +1,4 @@
-SAFARIZONELOBBY_FEE EQU 500
+DEF SAFARIZONELOBBY_FEE EQU 500
 
 	object_const_def ; object_event constants
 	const SAFARIZONELOBBY_OFFICER
@@ -11,10 +11,10 @@ SAFARIZONELOBBY_FEE EQU 500
 	const SAFARIZONELOBBY_BUG_CATCHER
 
 SafariZoneLobby_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene ; SCENE_DEFAULT
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .ResetFee
 
 .DummyScene:
@@ -339,13 +339,13 @@ SafariZoneLobbyBugCatcherText:
 SafariZoneLobby_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  9,  0, SAFARI_ZONE, 1
 	warp_event 10,  0, SAFARI_ZONE, 1
 	warp_event  9, 17, ROUTE_38, 3
 	warp_event 10, 17, ROUTE_38, 3
 
-	db 6 ; coord events
+	def_coord_events
 	coord_event  8,  3, -1, SafariZoneLobbyGateTrigger1
 	coord_event  9,  3, -1, SafariZoneLobbyGateTrigger1Approach
 	coord_event 10,  3, -1, SafariZoneLobbyGateTrigger2Approach
@@ -353,9 +353,9 @@ SafariZoneLobby_MapEvents:
 	coord_event  9,  1, -1, SafariZoneLobbyInnerGateTrigger
 	coord_event 10,  1, -1, SafariZoneLobbyInnerGateTrigger
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 8 ; object events
+	def_object_events
 	object_event  6,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SafariZoneLobbyOfficerScript, -1
 	object_event  6, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SafariZoneLobbyYoungsterScript, -1
 	object_event 15, 11, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SafariZoneLobbyLassScript, -1

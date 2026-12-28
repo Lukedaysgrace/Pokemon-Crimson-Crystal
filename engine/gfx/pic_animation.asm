@@ -21,11 +21,11 @@ Unused_AnimateMon_Slow_Normal:
 	call AnimateFrontpic
 	ret
 
-pokeanim: MACRO
+MACRO pokeanim
 rept _NARG
 ; Workaround for a bug where macro args can't come after the start of a symbol
 if !DEF(\1_POKEANIM)
-\1_POKEANIM EQUS "PokeAnim_\1_"
+DEF \1_POKEANIM EQUS "PokeAnim_\1_"
 endc
 	db (\1_POKEANIM - PokeAnim_SetupCommands) / 2
 	shift
@@ -108,7 +108,7 @@ SetUpPokeAnim:
 	ret
 
 PokeAnim_SetupCommands:
-setup_command: MACRO
+MACRO setup_command
 \1_: dw \1
 ENDM
 	setup_command PokeAnim_Finish
@@ -528,15 +528,15 @@ PokeAnim_CopyBitmaskToBuffer:
 
 .Sizes: db 4, 5, 7
 
-poke_anim_box: MACRO
-y = 7
+MACRO poke_anim_box
+DEF y = 7
 rept \1
-x = 7 + -\1
+DEF x = 7 + -\1
 rept \1
 	db x + y
-x = x + 1
+DEF x = x + 1
 endr
-y = y + 7
+DEF y = y + 7
 endr
 ENDM
 

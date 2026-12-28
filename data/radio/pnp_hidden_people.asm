@@ -1,5 +1,5 @@
 ; Keep custom story characters and rematches hidden at every milestone.
-PnPAlwaysHidden: MACRO
+MACRO PnPAlwaysHidden
 	db CRYSTAL
 	db CRYSTAL2
 	db CRYSTAL3

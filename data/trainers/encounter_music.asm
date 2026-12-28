@@ -1,6 +1,7 @@
 ; What music plays when a trainer notices you
 
 TrainerEncounterMusic::
+	table_width 1
 ; entries correspond to trainer classes (see constants/trainer_constants.asm)
 	db MUSIC_HIKER_ENCOUNTER       ; none
 	db MUSIC_YOUNGSTER_ENCOUNTER   ; falkner
@@ -116,3 +117,4 @@ TrainerEncounterMusic::
 	db MUSIC_HIKER_ENCOUNTER ; POKEFANS
 	db MUSIC_YOUNGSTER_ENCOUNTER ; SCHOOL_KIDS
 	db MUSIC_LASS_ENCOUNTER ; PICNIC_PALS
+	assert_table_length NUM_TRAINER_CLASSES

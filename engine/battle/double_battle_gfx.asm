@@ -10,35 +10,35 @@
 ; $a7/$a8 gender symbols, $a9 blank, $ab-$ce right player pic, $cf-$ff right
 ; enemy pic
 
-DB_TILE_RED_FILL    EQU $80
-DB_TILE_BLANK1      EQU $a9
+DEF DB_TILE_RED_FILL    EQU $80
+DEF DB_TILE_BLANK1      EQU $a9
 	assert DB_TILE_BLANK1 == DB_ANIM_BLANK_TILE, "PokeAnim_PlaceUnpaddedGraphic pads with DB_ANIM_BLANK_TILE"
-DB_TILE_TEXT_EL     EQU $89 ; 5 tiles
-DB_TILE_TEXT_ER     EQU $8e ; 5 tiles
-DB_TILE_TEXT_PL     EQU $93 ; 11 tiles (7 used)
-DB_TILE_TEXT_PR     EQU $9e ; 9 tiles (7 used)
-DB_TILE_MALE        EQU $a7 ; ♂ in colour 2: blue in the EXP palette
-DB_TILE_FEMALE      EQU $a8 ; red in the HP bar palette
-DB_TILE_PIC_PR      EQU $ab
-DB_TILE_PIC_ER      EQU $cf
+DEF DB_TILE_TEXT_EL     EQU $89 ; 5 tiles
+DEF DB_TILE_TEXT_ER     EQU $8e ; 5 tiles
+DEF DB_TILE_TEXT_PL     EQU $93 ; 11 tiles (7 used)
+DEF DB_TILE_TEXT_PR     EQU $9e ; 9 tiles (7 used)
+DEF DB_TILE_MALE        EQU $a7 ; ♂ in colour 2: blue in the EXP palette
+DEF DB_TILE_FEMALE      EQU $a8 ; red in the HP bar palette
+DEF DB_TILE_PIC_PR      EQU $ab
+DEF DB_TILE_PIC_ER      EQU $cf
 
-DB_PAL_HP_GREEN_RED EQU 2 ; white, red, green, black
-DB_PAL_HP_YELLOW    EQU 3
-DB_PAL_PIC_ER       EQU 5
-DB_PAL_PIC_PR       EQU 6
+DEF DB_PAL_HP_GREEN_RED EQU 2 ; white, red, green, black
+DEF DB_PAL_HP_YELLOW    EQU 3
+DEF DB_PAL_PIC_ER       EQU 5
+DEF DB_PAL_PIC_PR       EQU 6
 
 ; layout fields
-DBL_PICX   EQU 0
-DBL_PICY   EQU 1
-DBL_PICW   EQU 2
-DBL_PICH   EQU 3
-DBL_TILE   EQU 4
-DBL_ATTR   EQU 5
-DBL_HUDX   EQU 6
-DBL_HUDY   EQU 7
-DBL_TEXT   EQU 8
-DBL_HUDW   EQU 9
-DBL_SIZE   EQU 10
+DEF DBL_PICX   EQU 0
+DEF DBL_PICY   EQU 1
+DEF DBL_PICW   EQU 2
+DEF DBL_PICH   EQU 3
+DEF DBL_TILE   EQU 4
+DEF DBL_ATTR   EQU 5
+DEF DBL_HUDX   EQU 6
+DEF DBL_HUDY   EQU 7
+DEF DBL_TEXT   EQU 8
+DEF DBL_HUDW   EQU 9
+DEF DBL_SIZE   EQU 10
 
 DBLayout:
 	; pic x, y, w, h, first tile, attributes,                        HUD x, y, text tiles, HUD width
@@ -288,7 +288,7 @@ DB_InitRow12:
 	ldh [rSVBK], a
 	ld hl, wDBRow12Tiles
 	ld bc, SCREEN_WIDTH
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	ld hl, wDBRow12Attrs
 	ld bc, SCREEN_WIDTH
@@ -331,10 +331,10 @@ DB_TextboxFixup::
 	and a
 	ret nz ; over the party menu or bag, keep the singles shape
 	ld a, [wTileMap + 12 * SCREEN_WIDTH]
-	cp "┌"
+	cp '┌'
 	ret nz
 	ld a, [wTileMap + 13 * SCREEN_WIDTH]
-	cp "│"
+	cp '│'
 	ret nz
 	ldh a, [rSVBK]
 	push af
@@ -351,15 +351,15 @@ DB_TextboxFixup::
 	pop af
 	ldh [rSVBK], a
 	hlcoord 0, 13
-	ld a, "┌"
+	ld a, '┌'
 	ld [hli], a
-	ld a, "─"
+	ld a, '─'
 	ld c, SCREEN_WIDTH - 2
 .border
 	ld [hli], a
 	dec c
 	jr nz, .border
-	ld [hl], "┐"
+	ld [hl], '┐'
 	ret
 
 DB_MenuBoxFixup::
@@ -371,10 +371,10 @@ DB_MenuBoxFixup::
 	and a
 	ret nz
 	ld a, [wTileMap + 12 * SCREEN_WIDTH + 8]
-	cp "┌"
+	cp '┌'
 	ret nz
 	ld a, [wTileMap + 13 * SCREEN_WIDTH + 8]
-	cp "│"
+	cp '│'
 	ret nz
 	ldh a, [rSVBK]
 	push af
@@ -391,15 +391,15 @@ DB_MenuBoxFixup::
 	pop af
 	ldh [rSVBK], a
 	hlcoord 8, 13
-	ld a, "┌"
+	ld a, '┌'
 	ld [hli], a
-	ld a, "─"
+	ld a, '─'
 	ld c, SCREEN_WIDTH - 8 - 2
 .border
 	ld [hli], a
 	dec c
 	jr nz, .border
-	ld [hl], "┐"
+	ld [hl], '┐'
 	ret
 
 DB_LoadHUDTiles:
@@ -481,7 +481,7 @@ DB_GfxEndScreen::
 	call DB_WriteVar
 	hlcoord 0, 0
 	lb bc, SCREEN_WIDTH, 13
-	ld a, " "
+	ld a, ' '
 	call DB_FillRect
 	hlcoord 0, 0, wAttrMap
 	lb bc, SCREEN_WIDTH, 13
@@ -500,7 +500,7 @@ DB_GfxClearField:
 ; Rows 0-12: blank tiles and the text palette.
 	hlcoord 0, 0
 	lb bc, SCREEN_WIDTH, 13
-	ld a, " "
+	ld a, ' '
 	call DB_FillRect
 	hlcoord 0, 0, wAttrMap
 	lb bc, SCREEN_WIDTH, 13
@@ -548,7 +548,7 @@ DB_BuildAttrMapNoApply::
 	ld a, [hl]
 	cp DB_TILE_BLANK1
 	jr nz, .keep
-	ld [hl], " "
+	ld [hl], ' '
 .keep
 	inc hl
 	dec b
@@ -608,14 +608,14 @@ DB_MoveInfoBoxTighten::
 	call DB_FillRect
 	; row 12: blank under the pic's last row, then the move list's edge
 	hlcoord 0, 12
-	ld a, " "
+	ld a, ' '
 	ld [hli], a
 	ld [hli], a
 	ld [hli], a
 	ld [hli], a
-	ld a, "┌"
+	ld a, '┌'
 	ld [hli], a
-	ld a, "─"
+	ld a, '─'
 	ld c, 6
 .edge
 	ld [hli], a
@@ -810,9 +810,9 @@ DB_AnimObjBank:
 	set OAM_TILE_BANK, [hl]
 	ret
 
-DB_ANIM_FOE_X    EQU 104 ; OAM x of the singles foe pic's left edge
-DB_ANIM_PLAYER_X EQU 72  ; ... and of the singles player pic's right edge
-DB_ANIM_BLEND    EQU DB_ANIM_FOE_X - DB_ANIM_PLAYER_X ; 32
+DEF DB_ANIM_FOE_X    EQU 104 ; OAM x of the singles foe pic's left edge
+DEF DB_ANIM_PLAYER_X EQU 72  ; ... and of the singles player pic's right edge
+DEF DB_ANIM_BLEND    EQU DB_ANIM_FOE_X - DB_ANIM_PLAYER_X ; 32
 
 ; Pic centers in OAM coordinates (x + 8, y + 16):
 ; singles foe (132, 44), singles player (48, 88)
@@ -1080,7 +1080,7 @@ DB_ClearPicRows::
 	ld c, DBL_ATTR
 	call DB_Layout
 	bit OAM_TILE_BANK, a
-	ld a, " "
+	ld a, ' '
 	jr z, .got_blank
 	ld a, DB_TILE_BLANK1
 .got_blank
@@ -1334,7 +1334,7 @@ DB_ClearPic::
 	ld c, DBL_ATTR
 	call DB_Layout
 	bit OAM_TILE_BANK, a
-	ld a, " "
+	ld a, ' '
 	jr z, .got_blank
 	ld a, DB_TILE_BLANK1
 .got_blank
@@ -1511,7 +1511,7 @@ DB_GfxFaint::
 	ld c, DBL_ATTR
 	call DB_Layout
 	bit OAM_TILE_BANK, a
-	ld a, " "
+	ld a, ' '
 	jr z, .got_blank
 	ld a, DB_TILE_BLANK1
 .got_blank
@@ -1639,7 +1639,7 @@ DB_ClearHUD:
 	pop hl
 	push hl
 	push bc
-	ld a, " "
+	ld a, ' '
 	call DB_FillRect
 	pop bc
 	pop hl
@@ -1911,7 +1911,7 @@ DB_DrawHPNumbers:
 	pop hl
 	ld de, 3
 	add hl, de
-	ld [hl], "/"
+	ld [hl], '/'
 	inc hl
 	ld de, wDBMaxHPTmp
 	lb bc, 2, 3
@@ -2017,7 +2017,7 @@ DB_DrawHUDText:
 	ld de, wTempMonLevel
 	cp 100
 	jr nc, .level_100
-	ld [hl], "<LV>"
+	ld [hl], '<LV>'
 	inc hl
 	lb bc, PRINTNUM_RIGHTALIGN | 1, 2 ; (this flag left-aligns, like PrintLevel)
 	jp PrintNum
@@ -2044,7 +2044,7 @@ DB_DrawHUDText:
 ; hl = cell after the name (kept): blue ♂, red ♀, as the PC shows them
 	ld a, [wBaseGender]
 	cp GENDER_UNKNOWN
-	lb bc, " ", PAL_BATTLE_BG_TEXT
+	lb bc, ' ', PAL_BATTLE_BG_TEXT
 	jr z, .put_gender
 	ld a, [wDBGfxTmp + 3]
 	and MON_MALE_FLAG
@@ -2080,12 +2080,12 @@ DB_LoadGenderTiles:
 
 DB_BuildGenderTiles:
 ; the two tiles -> wDBTextBuf (rSVBK = BANK(wDBTextBuf))
-	ld hl, Font + ("♂" - $80) * LEN_1BPP_TILE
+	ld hl, Font + ('♂' - $80) * LEN_1BPP_TILE
 	ld de, wDBTextBuf + 4 tiles
 	ld bc, LEN_1BPP_TILE
 	ld a, BANK(Font)
 	call FarCopyBytes
-	ld hl, Font + ("♀" - $80) * LEN_1BPP_TILE
+	ld hl, Font + ('♀' - $80) * LEN_1BPP_TILE
 	ld de, wDBTextBuf + 4 tiles + LEN_1BPP_TILE
 	ld bc, LEN_1BPP_TILE
 	ld a, BANK(Font)
@@ -2231,7 +2231,7 @@ DB_WriteString:
 	ret
 
 DB_LevelOrStatusString:
-; wDBString = "<LV>NN" / "100" or the status abbreviation (4 glyphs).
+; wDBString = '<LV>NN' / '100' or the status abbreviation (4 glyphs).
 	ld a, [wDBGfxTmp]
 	push af
 	xor a
@@ -2263,16 +2263,16 @@ DB_LevelOrStatusString:
 	call DB_ReadBlockByte
 	cp 100
 	jr c, .two_digits
-	ld a, "1"
+	ld a, '1'
 	call DB_WriteString
-	ld a, "0"
+	ld a, '0'
 	call DB_WriteString
-	ld a, "0"
+	ld a, '0'
 	call DB_WriteString
 	jr .end
 .two_digits
 	push af
-	ld a, "<LV>"
+	ld a, '<LV>'
 	call DB_WriteString
 	pop af
 	call DB_WriteDecimal
@@ -2287,7 +2287,7 @@ DB_LevelOrStatusString:
 	ld a, [hl]
 	call DB_WriteString
 .end
-	ld a, "@"
+	ld a, '@'
 	call DB_WriteString
 	pop af
 	ld [wDBGfxTmp], a
@@ -2308,7 +2308,7 @@ DB_WriteDecimal:
 	jr nc, .hundreds
 	push af
 	ld a, c
-	add "0"
+	add '0'
 	call DB_WriteString
 	pop af
 	ld c, 0
@@ -2327,11 +2327,11 @@ DB_WriteDecimal:
 .tens_done
 	push af
 	ld a, c
-	add "0"
+	add '0'
 	call DB_WriteString
 	pop af
 .ones
-	add "0"
+	add '0'
 	jp DB_WriteString
 
 DB_RenderNarrow:
@@ -2669,13 +2669,13 @@ DB_ShowArrow:
 	add a
 	add 16 + 1
 	ld e, a
-	ld c, "▼"
+	ld c, '▼'
 	jr .place
 .below
 	; enemy pic: over its feet (row 6), pointing up; row 7 holds the
 	; player HUDs
 	ld e, 6 * 8 + 16 + 3
-	ld c, "▲"
+	ld c, '▲'
 .place
 	ld hl, wVirtualOAMSprite04 ; (the menu weather icon owns entries 0-3)
 	ld [hl], e ; y
@@ -2893,10 +2893,10 @@ PlaceEnemyClassAndName::
 	ld c, 0
 .loop
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .done
 	inc c
-	cp "#" ; prints "POKé", four tiles
+	cp '#' ; prints "POKé", four tiles
 	jr nz, .loop
 	inc c
 	inc c

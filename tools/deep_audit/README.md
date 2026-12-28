@@ -9,11 +9,11 @@ python3 tools/deep_audit/static_checks.py            # all checks
 python3 tools/deep_audit/static_checks.py --only callbacks text
 ```
 
-Needs `rgbasm` (it reads `RGBDS` from `local.mk`, then `.env.make`) and, for the cross-bank check, a built `pokecrystal.sym`.
+Needs `rgbasm` (the one in `rgbds/`, unless `local.mk` or `.env.make` names another) and, for the cross-bank check, a built `pokecrystal.sym`.
 
 | Check | What it catches |
 | --- | --- |
-| `map-events` | `db N ; warp events` etc. counts that don't match the macros below them; warps into a missing map or warp number; events outside the map; object script pointers that point at map data or movement data |
+| `map-events` | warps into a missing map or warp number; events outside the map; object script pointers that point at map data or movement data |
 | `callbacks` | a map callback that `scall`/`farscall`s a subroutine ending in `return`. Inside a callback, `return` stops the whole callback, so the caller's remaining lines never run and its script-stack frame leaks. Subroutines must end in `end`. |
 | `flags` | one trainer flag shared by different trainers (twins excepted), one hidden-item flag reused for different items, item balls hidden by temporary flags |
 | `blocks` | `.ablk` sizes that don't match the map, block IDs past the end of the tileset (including `changeblock`) |

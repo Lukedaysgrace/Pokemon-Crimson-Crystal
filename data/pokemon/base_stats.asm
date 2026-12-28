@@ -1,22 +1,22 @@
-abilities_for: MACRO
+MACRO abilities_for
 ; used in data/pokemon/base_stats/*.asm
 ; mon, ability1, ability2, ability3
 	db \2, \3, \4
 ENDM
 
-tmhm: MACRO
+MACRO tmhm
 ; used in data/pokemon/base_stats/*.asm
-_tms1 = 0 ; TM01-TM24 (24)
-_tms2 = 0 ; TM25-TM48 (24)
-_tms3 = 0 ; TM49-TM54 + HM01-HM07 + TM55 + MT01-MT03
+DEF _tms1 = 0 ; TM01-TM24 (24)
+DEF _tms2 = 0 ; TM25-TM48 (24)
+DEF _tms3 = 0 ; TM49-TM54 + HM01-HM07 + TM55 + MT01-MT03
 rept _NARG
 	if DEF(\1_TMNUM)
 	if \1_TMNUM < 24 + 1
-_tms1 = _tms1 | (1 << ((\1_TMNUM) - 1))
+DEF _tms1 = _tms1 | (1 << ((\1_TMNUM) - 1))
 	elif \1_TMNUM < 48 + 1
-_tms2 = _tms2 | (1 << ((\1_TMNUM) - 1 - 24))
+DEF _tms2 = _tms2 | (1 << ((\1_TMNUM) - 1 - 24))
 	else
-_tms3 = _tms3 | (1 << ((\1_TMNUM) - 1 - 48))
+DEF _tms3 = _tms3 | (1 << ((\1_TMNUM) - 1 - 48))
 	endc
 	else
 		fail "\1 is not a TM, HM, or move tutor move"
@@ -25,15 +25,15 @@ _tms3 = _tms3 | (1 << ((\1_TMNUM) - 1 - 48))
 endr
 rept 3 ; TM01-TM24 (24/24)
 	db _tms1 & $ff
-_tms1 = _tms1 >> 8
+DEF _tms1 = _tms1 >> 8
 endr
 rept 3 ; TM25-TM48 (24/24)
 	db _tms2 & $ff
-_tms2 = _tms2 >> 8
+DEF _tms2 = _tms2 >> 8
 endr
 rept (NUM_TM_HM_TUTOR + 7) / 8 - 6
 	db _tms3 & $ff
-_tms3 = _tms3 >> 8
+DEF _tms3 = _tms3 >> 8
 endr
 ENDM
 
@@ -49,6 +49,7 @@ BaseData::
 	indirect_table_end
 
 BaseData1:
+	table_width $21
 INCLUDE "data/pokemon/base_stats/bulbasaur.asm"
 INCLUDE "data/pokemon/base_stats/ivysaur.asm"
 INCLUDE "data/pokemon/base_stats/venusaur.asm"
@@ -200,10 +201,12 @@ INCLUDE "data/pokemon/base_stats/dragonair.asm"
 INCLUDE "data/pokemon/base_stats/dragonite.asm"
 INCLUDE "data/pokemon/base_stats/mewtwo.asm"
 INCLUDE "data/pokemon/base_stats/mew.asm"
+	assert_table_length MEW
 
 SECTION "Base Data 2", ROMX
 
 BaseData2:
+	table_width $21
 INCLUDE "data/pokemon/base_stats/chikorita.asm"
 INCLUDE "data/pokemon/base_stats/bayleef.asm"
 INCLUDE "data/pokemon/base_stats/meganium.asm"
@@ -558,3 +561,4 @@ INCLUDE "data/pokemon/base_stats/walrein.asm"
 INCLUDE "data/pokemon/base_stats/beldum.asm"
 INCLUDE "data/pokemon/base_stats/metang.asm"
 INCLUDE "data/pokemon/base_stats/metagross.asm"
+	assert_table_length NUM_POKEMON - MEW

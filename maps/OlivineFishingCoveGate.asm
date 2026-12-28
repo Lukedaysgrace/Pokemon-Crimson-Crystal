@@ -7,9 +7,9 @@
 	const OLIVINEFISHINGCOVEGATE_WILTON
 
 OlivineFishingCoveGate_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .CheckArrival
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .ResetScene
 	callback MAPCALLBACK_OBJECTS, .SetUpRoom
 .ResetScene:
@@ -312,17 +312,17 @@ OlivineFishingCoveGateThanksText:
 	done
 OlivineFishingCoveGate_MapEvents:
 	db 0, 0
-	db 4 ; warp events
+	def_warp_events
 	warp_event 3, 0, OLIVINE_FISHING_COVE, 1
 	warp_event 4, 0, OLIVINE_FISHING_COVE, 2
 	warp_event 3, 7, OLIVINE_CITY, 12
 	warp_event 4, 7, OLIVINE_CITY, 12
-	db 2 ; coord events
+	def_coord_events
 	coord_event 3, 1, SCENE_DEFAULT, OlivineFishingCoveGateFridayDoor
 	coord_event 4, 1, SCENE_DEFAULT, OlivineFishingCoveGateFridayDoor
-	db 1 ; bg events
+	def_bg_events
 	bg_event 5, 0, BGEVENT_READ, OlivineFishingCoveGateSign
-	db 6 ; object events
+	def_object_events
 	object_event 2, 1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveGateOfficerScript, -1
 ; The callback sets this shared temporary flag so object loading keeps them hidden.
 	object_event 2, 5, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineFishingCoveGateFisherScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2

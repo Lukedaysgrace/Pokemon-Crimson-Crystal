@@ -39,11 +39,11 @@ PokemonCenterPC:
 	dw PlaceNthMenuStrings
 	dw .JumpTable
 
-PCPC_PLAYERS_PC   EQU 0
-PCPC_BILLS_PC     EQU 1
-PCPC_OAKS_PC      EQU 2
-PCPC_HALL_OF_FAME EQU 3
-PCPC_TURN_OFF     EQU 4
+DEF PCPC_PLAYERS_PC   EQU 0
+DEF PCPC_BILLS_PC     EQU 1
+DEF PCPC_OAKS_PC      EQU 2
+DEF PCPC_HALL_OF_FAME EQU 3
+DEF PCPC_TURN_OFF     EQU 4
 
 .JumpTable:
 ; entries correspond to PCPC_* constants
@@ -246,13 +246,13 @@ PlayersPCMenuData:
 	dw PlaceNthMenuStrings
 	dw .PlayersPCMenuPointers
 
-PLAYERSPC_WITHDRAW_ITEM EQU 0
-PLAYERSPC_DEPOSIT_ITEM  EQU 1
-PLAYERSPC_TOSS_ITEM     EQU 2
-PLAYERSPC_MAIL_BOX      EQU 3
-PLAYERSPC_DECORATION    EQU 4
-PLAYERSPC_TURN_OFF      EQU 5
-PLAYERSPC_LOG_OFF       EQU 6
+DEF PLAYERSPC_WITHDRAW_ITEM EQU 0
+DEF PLAYERSPC_DEPOSIT_ITEM  EQU 1
+DEF PLAYERSPC_TOSS_ITEM     EQU 2
+DEF PLAYERSPC_MAIL_BOX      EQU 3
+DEF PLAYERSPC_DECORATION    EQU 4
+DEF PLAYERSPC_TURN_OFF      EQU 5
+DEF PLAYERSPC_LOG_OFF       EQU 6
 
 .PlayersPCMenuPointers:
 ; entries correspond to PLAYERSPC_* constants
@@ -674,7 +674,7 @@ ClearPCItemScreen::
 	call ClearSprites
 	hlcoord 0, 0
 	ld bc, SCREEN_HEIGHT * SCREEN_WIDTH
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	hlcoord 0, 0
 	lb bc, 10, 18

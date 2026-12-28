@@ -1,6 +1,6 @@
 NightMusicTable:
 ; day song, night song
-night_music: MACRO
+MACRO night_music
 	db \1, \2
 ENDM
 

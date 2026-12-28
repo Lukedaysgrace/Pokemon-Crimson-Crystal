@@ -7,6 +7,7 @@
 	const ROOF_GOLDENROD ; 4
 
 MapGroupRoofs:
+	table_width 1
 ; entries correspond to map groups
 ; values are indexes for Roofs (see below)
 	db -1             ;  0
@@ -37,6 +38,7 @@ MapGroupRoofs:
 	db -1             ; 25
 	db ROOF_NEW_BARK  ; 26 (Cherrygrove)
 	db -1             ; 27
+	assert_table_length NUM_MAP_GROUPS + 1
 
 Roofs:
 ; entries correspond to ROOF_* constants

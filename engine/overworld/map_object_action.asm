@@ -1,4 +1,5 @@
 ObjectActionPairPointers:
+	table_width 4
 ; entries correspond to OBJECT_ACTION_* constants
 	dw SetFacingStanding,              SetFacingStanding
 	dw SetFacingStandAction,           SetFacingCurrent
@@ -25,6 +26,7 @@ ObjectActionPairPointers:
 	dw SetFacingStandBGAligned,        SetFacingStandBGAligned
 	dw SetFacingPuddleSplash,          SetFacingStanding
 	dw SetFacingDanceInPlace,          SetFacingDanceInPlace
+	assert_table_length NUM_OBJECT_ACTIONS
 
 SetFacingStanding:
 	ld hl, OBJECT_FACING_STEP
@@ -48,7 +50,7 @@ SetFacingStandAction:
 	jr nz, SetFacingStepAction
 	jp SetFacingCurrent
 
-DANCE_POSE_DURATION EQU 16
+DEF DANCE_POSE_DURATION EQU 16
 
 SetFacingDanceInPlace:
 	ld hl, OBJECT_FLAGS1

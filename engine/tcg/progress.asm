@@ -303,8 +303,8 @@ AndScriptVar:
 	ret
 
 ; medals the player has when Ronald wants to duel
-RONALD_MEDALS_1 EQU 2
-RONALD_MEDALS_2 EQU 5
+DEF RONALD_MEDALS_1 EQU 2
+DEF RONALD_MEDALS_2 EQU 5
 
 PickClubVisitor::
 ; Who else is in a club's entrance? Returns [wScriptVar] = CLUB_VISITOR_*.
@@ -353,8 +353,8 @@ PickClubVisitor::
 
 ; The Challenge Cup
 
-FIRST_CLUB_MEMBER_DECK EQU TCG_MUSCLES_FOR_BRAINS_DECK
-NUM_CLUB_MEMBERS EQU TCG_IMAKUNI_DECK - FIRST_CLUB_MEMBER_DECK
+DEF FIRST_CLUB_MEMBER_DECK EQU TCG_MUSCLES_FOR_BRAINS_DECK
+DEF NUM_CLUB_MEMBERS EQU TCG_IMAKUNI_DECK - FIRST_CLUB_MEMBER_DECK
 
 CheckCardCup::
 ; wScriptVar = TRUE if the next Challenge Cup is open: the first few need

@@ -192,7 +192,7 @@ rept PLAYER_NAME_LENGTH + -2
 	ld a, [de]
 	cp [hl]
 	jr nz, .notfound
-	cp "@"
+	cp '@'
 	jr z, .found ; reached end of string
 	inc hl
 	inc de

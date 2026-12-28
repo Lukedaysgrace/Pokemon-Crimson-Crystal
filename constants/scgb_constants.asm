@@ -33,8 +33,8 @@
 	const SCGB_1E
 	const SCGB_TRAINER_CARD_KANTO
 
-SCGB_PARTY_MENU_HP_PALS  EQU -4
-SCGB_RAM EQU -1
+DEF SCGB_PARTY_MENU_HP_PALS  EQU -4
+DEF SCGB_RAM EQU -1
 
 ; PredefPals indexes (see gfx/sgb/predef.pal)
 ; GetPredefPal arguments (see engine/gfx/color.asm)
@@ -148,4 +148,4 @@ SCGB_RAM EQU -1
 	const SGB_MASK_EN
 	const SGB_OBJ_TRN
 
-PALPACKET_LENGTH EQU $10
+DEF PALPACKET_LENGTH EQU $10

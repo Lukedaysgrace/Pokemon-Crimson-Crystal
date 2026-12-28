@@ -2,10 +2,10 @@
 	const GRAVEKEEPERSHOUSE_ELDER
 
 GravekeepersHouse_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene ; SCENE_DEFAULT
 
-	db 0 ; callbacks
+	def_callbacks
 
 .DummyScene:
 	end
@@ -140,17 +140,17 @@ GravekeeperAfterText:
 GravekeepersHouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  2,  7, SILENT_CRYPT, 2
 	warp_event  3,  7, SILENT_CRYPT, 2
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  2,  6, SCENE_DEFAULT, GravekeepersHouseDoorScript
 	coord_event  3,  6, SCENE_DEFAULT, GravekeepersHouseDoorScript
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  1,  1, BGEVENT_READ, GravekeepersHouseBookshelf
 	bg_event  0,  1, BGEVENT_READ, GravekeepersHouseBookshelf
 
-	db 1 ; object events
+	def_object_events
 	object_event  2,  4, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GravekeeperScript, -1

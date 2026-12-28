@@ -49,6 +49,7 @@ SpritePortraits:
 	db -1
 
 TrainerPortraitPointers:
+	table_width 3
 ; indexed by PORTRAIT_* - 1
 	dba TrainerPortraitAgathaGFX
 	dba TrainerPortraitArcherGFX
@@ -88,6 +89,7 @@ TrainerPortraitPointers:
 	dba TrainerPortraitProtonMadGFX
 	dba TrainerPortraitPetrelGFX
 	dba TrainerPortraitMomGFX
+	assert_table_length NUM_TRAINER_PORTRAITS
 	assert (@ - TrainerPortraitPointers) / 3 == NUM_TRAINER_PORTRAITS
 
 TrainerPortrait_SetUpTextbox::
@@ -165,7 +167,7 @@ TrainerPortrait_Draw::
 	; Another portrait is up, so blank it while the new one loads.
 	push de
 	hlcoord PORTRAIT_X, PORTRAIT_Y
-	ld a, " "
+	ld a, ' '
 	ld d, 0
 	call TrainerPortrait_FillInterior
 	hlcoord PORTRAIT_X, PORTRAIT_Y, wAttrMap

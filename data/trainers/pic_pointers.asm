@@ -1,6 +1,7 @@
 ; Pics are defined in gfx/pics.asm
 
 TrainerPicPointers::
+	table_width 3
 ; entries correspond to trainer classes (see constants/trainer_constants.asm)
 	dba FalknerPic
 	dba WhitneyPic
@@ -115,3 +116,4 @@ TrainerPicPointers::
 	dba PokefansPic ; POKEFANS
 	dba SchoolKidsPic ; SCHOOL_KIDS
 	dba PicnicPalsPic ; PICNIC_PALS
+	assert_table_length NUM_TRAINER_CLASSES - 1

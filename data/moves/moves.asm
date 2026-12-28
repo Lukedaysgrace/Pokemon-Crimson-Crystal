@@ -1,6 +1,6 @@
 ; Characteristics of each move.
 
-move: MACRO
+MACRO move
 	; the animation byte will be filled when the move is loaded
 	db \1 ; effect
 	db \2 ; power
@@ -18,6 +18,7 @@ Moves::
 	indirect_table_end
 
 Moves1:
+	table_width MOVE_LENGTH - 1
 	move EFFECT_NORMAL_HIT, 40, NORMAL, CATEGORIZE_PHYSICAL, 100, 35, 0;POUND
 	move EFFECT_NORMAL_HIT, 50, FIGHTING, CATEGORIZE_PHYSICAL, 100, 25, 0;KARATE_CHOP
 	move EFFECT_MULTI_HIT, 15, NORMAL, CATEGORIZE_PHYSICAL, 85, 10, 0;DOUBLESLAP
@@ -471,3 +472,4 @@ Moves1:
 	move EFFECT_HYPER_BEAM, 150, ROCK, CATEGORIZE_PHYSICAL, 90, 5, 0;ROCK_WRECKER
 	move EFFECT_ALWAYS_HIT, 60, ELECTRIC, CATEGORIZE_SPECIAL, 100, 20, 0;SHOCK_WAVE
 	move EFFECT_JAW_LOCK, 80, DARK, CATEGORIZE_PHYSICAL, 100, 10, 0;JAW_LOCK
+	assert_table_length NUM_ATTACKS

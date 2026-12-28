@@ -2,9 +2,9 @@
 	const ROUTE7SAFFRONGATE_OFFICER
 
 Route7SaffronGate_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 Route7SaffronGuardScript:
 	faceplayer
@@ -14,21 +14,21 @@ Route7SaffronGuardScript:
 Route7SaffronGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  0,  4, ROUTE_7, 1
 	warp_event  0,  5, ROUTE_7, 2
 	warp_event  9,  4, SAFFRON_CITY, 10
 	warp_event  9,  5, SAFFRON_CITY, 11
 
-	db 3 ; coord events
+	def_coord_events
 ; Cover both the main corridor and the narrow path beside the guard.
 	coord_event 5, 2, -1, Route7SaffronGateDrinkCheck
 	coord_event 5, 4, -1, Route7SaffronGateDrinkCheck
 	coord_event 5, 5, -1, Route7SaffronGateDrinkCheck
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route7SaffronGuardScript, -1
 
 Route7SaffronGateDrinkCheck:

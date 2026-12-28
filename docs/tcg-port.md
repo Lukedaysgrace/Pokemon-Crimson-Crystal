@@ -107,7 +107,7 @@ Where a club's exit leads is one line in `constants/tcg_constants.asm`:
 
 `make` builds Crimson with the banks as they are. After changing anything in `tcg/`:
 
-    make tcg TCG_RGBDS=/path/to/rgbds-1.0.0/     # or put TCG_RGBDS in local.mk
+    make tcg
     make
 
 The linker drops whatever nothing reaches, and stops at a pointer that is used without

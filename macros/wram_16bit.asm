@@ -1,4 +1,4 @@
-___wram_conversion_table: MACRO
+MACRO ___wram_conversion_table
 	; in:
 	; 1: name of the table; will be prefixed to all definitions
 	; 2: table size, in entries
@@ -34,7 +34,7 @@ endc
 \1EntriesEnd::
 
 ; pad to a multiple of $100; ensure that the remaining values share the same high byte
-___total_bytes = 2 + (2 * (\2)) + (\3) + (\4) + (\5)
+DEF ___total_bytes = 2 + (2 * (\2)) + (\3) + (\4) + (\5)
 if LOW(___total_bytes)
 	ds $100 - LOW(___total_bytes)
 endc
@@ -53,7 +53,7 @@ endc
 
 ENDM
 
-wram_conversion_table: MACRO
+MACRO wram_conversion_table
 	; uses constants to invoke the macro above
 	; in: WRAM prefix, constant prefix
 if \2_MINIMUM_RESERVED_INDEX > $FF

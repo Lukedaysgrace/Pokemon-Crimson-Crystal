@@ -1,4 +1,5 @@
 UnownAnimationPointers:
+	table_width 3
 	dba UnownAAnimation
 	dba UnownBAnimation
 	dba UnownCAnimation
@@ -25,3 +26,4 @@ UnownAnimationPointers:
 	dba UnownXAnimation
 	dba UnownYAnimation
 	dba UnownZAnimation
+	assert_table_length NUM_UNOWN

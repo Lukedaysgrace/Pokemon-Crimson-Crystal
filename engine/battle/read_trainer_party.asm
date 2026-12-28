@@ -51,7 +51,7 @@ ReadTrainerParty:
 
 .skip_name
 	call GetNextTrainerDataByte
-	cp "@"
+	cp '@'
 	jr nz, .skip_name
 
 	call GetNextTrainerDataByte
@@ -108,7 +108,7 @@ SetTrainerBattleLevel:
 	call SelectLocalOpenProgressionParty
 .skip_name
 	call GetNextTrainerDataByte
-	cp "@"
+	cp '@'
 	jr nz, .skip_name
 
 	call GetNextTrainerDataByte ; trainer type

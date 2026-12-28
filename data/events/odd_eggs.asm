@@ -1,10 +1,10 @@
-prob: MACRO
-prob_total = prob_total + (\1)
+MACRO prob
+DEF prob_total = prob_total + (\1)
 	dw prob_total * $ffff / 100
 ENDM
 
 OddEggProbabilities:
-prob_total = 0
+DEF prob_total = 0
 ; Pichu
 	prob 8
 	prob 1

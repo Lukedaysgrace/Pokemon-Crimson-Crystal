@@ -1,4 +1,5 @@
 PokedexDataPointerTable:
+	table_width 3
 ; entries correspond to constants/pokemon_constants.asm
 	dba BulbasaurPokedexEntry
 	dba IvysaurPokedexEntry
@@ -505,3 +506,4 @@ PokedexDataPointerTable:
 	dba BeldumPokedexEntry
 	dba MetangPokedexEntry
 	dba MetagrossPokedexEntry
+	assert_table_length NUM_POKEMON

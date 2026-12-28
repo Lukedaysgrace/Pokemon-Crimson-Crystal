@@ -532,6 +532,7 @@ Function104da9:
 	xor a
 	ldh [rIF], a
 	halt
+	nop
 	ldh a, [c]
 	bit 1, a
 	jr z, Function104da9
@@ -544,6 +545,7 @@ Function104db7:
 	xor a
 	ldh [rIF], a
 	halt
+	nop
 	ldh a, [c]
 	bit 1, a
 	jr nz, Function104db7
@@ -559,6 +561,7 @@ Function104dc5:
 	xor a
 	ldh [rIF], a
 	halt
+	nop
 	jr .wait
 
 Function104dd1:
@@ -570,6 +573,7 @@ Function104dd1:
 	xor a
 	ldh [rIF], a
 	halt
+	nop
 	jr .wait
 
 Function104ddd:
@@ -738,6 +742,7 @@ Function104ed6:
 	xor a
 	ldh [rIF], a
 	halt
+	nop
 	ld a, $c1
 	ldh [rRP], a
 	ld d, $1
@@ -757,6 +762,7 @@ Function104ed6:
 	xor a
 	ldh [rIF], a
 	halt
+	nop
 .asm_104f25
 	ldh a, [hPrintNumBuffer + 3]
 	dec a
@@ -769,6 +775,7 @@ Function104ed6:
 	xor a
 	ldh [rIF], a
 	halt
+	nop
 	ld d, $5
 	call Function104dc5
 	ld d, $11

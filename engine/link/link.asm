@@ -637,10 +637,10 @@ FixDataForLinkTransfer:
 
 ; name, party count + species list + terminator, ID, party structs,
 ; OT names, nicknames
-LINK_GEN2_PARTY_DATA_LENGTH EQU 453
+DEF LINK_GEN2_PARTY_DATA_LENGTH EQU 453
 	assert LINK_GEN2_PARTY_DATA_LENGTH == NAME_LENGTH + 1 + PARTY_LENGTH + 1 + 2 + PARTY_LENGTH * (PARTYMON_STRUCT_LENGTH + NAME_LENGTH + MON_NAME_LENGTH), \
 		"LINK_GEN2_PARTY_DATA_LENGTH doesn't match the party data layout"
-LINK_GEN2_PATCH_PART2_END EQU 51
+DEF LINK_GEN2_PATCH_PART2_END EQU 51
 	assert LINK_GEN2_PATCH_PART2_END == 2 + PARTYMON_STRUCT_LENGTH * PARTY_LENGTH - $fc + 1, \
 		"LINK_GEN2_PATCH_PART2_END doesn't match the party struct size"
 
@@ -1620,7 +1620,7 @@ LinkTradeOTPartymonMenuLoop:
 	push bc
 	ld bc, NAME_LENGTH
 	add hl, bc
-	ld [hl], " "
+	ld [hl], ' '
 	pop bc
 	pop hl
 	ld a, [wPartyCount]
@@ -1681,7 +1681,7 @@ LinkTradePartymonMenuLoop:
 	push bc
 	ld bc, NAME_LENGTH
 	add hl, bc
-	ld [hl], " "
+	ld [hl], ' '
 	pop bc
 	pop hl
 	ld a, 1
@@ -1701,7 +1701,7 @@ LinkTradePartymonMenuLoop:
 	push bc
 	ld bc, NAME_LENGTH
 	add hl, bc
-	ld [hl], " "
+	ld [hl], ' '
 	pop bc
 	pop hl
 	jp Function28ade
@@ -1726,7 +1726,7 @@ Function28926:
 	farcall Link_WaitBGMap
 
 .joy_loop
-	ld a, " "
+	ld a, ' '
 	ldcoord_a 11, 16
 	ld a, A_BUTTON | B_BUTTON | D_RIGHT
 	ld [wMenuJoypadFilter], a
@@ -1758,7 +1758,7 @@ Function28926:
 	jp LinkTrade_PlayerPartyMenu
 
 .d_right
-	ld a, " "
+	ld a, ' '
 	ldcoord_a 1, 16
 	ld a, A_BUTTON | B_BUTTON | D_LEFT
 	ld [wMenuJoypadFilter], a
@@ -1795,11 +1795,11 @@ Function28926:
 	call Call_LoadTempTileMapToTileMap
 	hlcoord 6, 1
 	lb bc, 6, 1
-	ld a, " "
+	ld a, ' '
 	call LinkEngine_FillBox
 	hlcoord 17, 1
 	lb bc, 6, 1
-	ld a, " "
+	ld a, ' '
 	call LinkEngine_FillBox
 	jp LinkTrade_PlayerPartyMenu
 
@@ -1893,12 +1893,12 @@ Function28ac9:
 	push bc
 	ld bc, NAME_LENGTH
 	add hl, bc
-	ld [hl], " "
+	ld [hl], ' '
 	pop bc
 	pop hl
 Function28ade:
 .loop1
-	ld a, "▶"
+	ld a, '▶'
 	ldcoord_a 9, 17
 .loop2
 	call JoyTextDelay
@@ -1908,7 +1908,7 @@ Function28ade:
 	bit A_BUTTON_F, a
 	jr nz, .a_button
 	push af
-	ld a, " "
+	ld a, ' '
 	ldcoord_a 9, 17
 	pop af
 	bit D_UP_F, a
@@ -1923,7 +1923,7 @@ Function28ade:
 	jp LinkTrade_PlayerPartyMenu
 
 .a_button
-	ld a, "▷"
+	ld a, '▷'
 	ldcoord_a 9, 17
 	ld a, $f
 	ld [wPlayerLinkAction], a
@@ -1953,7 +1953,7 @@ Function28b68:
 	hlcoord 6, 9
 	ld bc, SCREEN_WIDTH
 	call AddNTimes
-	ld [hl], "▷"
+	ld [hl], '▷'
 	ret
 
 LinkEngine_FillBox:

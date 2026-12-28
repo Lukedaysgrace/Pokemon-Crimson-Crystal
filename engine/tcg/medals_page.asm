@@ -1,7 +1,7 @@
 ; The trainer card's page with the Club Masters' medals. Only shows those won.
 
-NUM_MEDAL_TILES EQU 4 * 4 ; each
-TCG_MEDALS_TITLE_TILE EQU $29 ; the badges' place
+DEF NUM_MEDAL_TILES EQU 4 * 4 ; each
+DEF TCG_MEDALS_TITLE_TILE EQU $29 ; the badges' place
 
 CheckCardMedalsPage::
 ; Return carry if there is such a page: from the first medal on, like the Kanto badges.
@@ -137,7 +137,7 @@ endr
 
 .Medals:
 ; in the order of the picture: who to beat, palette, place
-medal_place: MACRO
+MACRO medal_place
 	db TCG_\1_DECK, \2
 	dwcoord \3, \4
 ENDM

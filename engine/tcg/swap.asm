@@ -8,9 +8,9 @@
 ; Banks 3 and 6 hold nothing between scripts, except in the Battle Tower.
 ; See docs/tcg-port.md.
 
-TCG_STACK_TOP EQU $e000
+DEF TCG_STACK_TOP EQU $e000
 
-TCG_PARAMETERS_SIZE EQU TCG_wTCGParametersEnd - TCG_wTCGParameters
+DEF TCG_PARAMETERS_SIZE EQU TCG_wTCGParametersEnd - TCG_wTCGParameters
 
 RunTCG:
 ; c = TCG_MODE_*, b = opponent, de = up to TCG_MAX_REWARDS bytes ended with
@@ -278,7 +278,7 @@ BuildTCGParameters:
 .name_loop
 	ld a, [de]
 	inc de
-	cp "@"
+	cp '@'
 	jr z, .name_done
 	call .ToASCII
 	ld [hli], a
@@ -304,23 +304,23 @@ BuildTCGParameters:
 	ret
 
 .ToASCII:
-	cp "0"
+	cp '0'
 	jr nc, .digit
-	cp "A"
+	cp 'A'
 	jr c, .other
-	cp "Z" + 1
+	cp 'Z' + 1
 	jr c, .upper
-	cp "a"
+	cp 'a'
 	jr c, .other
-	cp "z" + 1
+	cp 'z' + 1
 	jr nc, .other
-	sub "a" - $61
+	sub 'a' - $61
 	ret
 .upper
-	sub "A" - $41
+	sub 'A' - $41
 	ret
 .digit ; these are the last characters
-	sub "0" - $30
+	sub '0' - $30
 	ret
 .other
 	push hl

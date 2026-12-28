@@ -161,7 +161,7 @@ export class Constants {
           define(`${m[1].toUpperCase()}_${m[2]}`, next++, line);
         }
         define(`${m[2]}_TMNUM`, enumeration++, line);
-      } else if ((m = s.match(/^(\w+)\s+(?:EQU|EQUS|=)\s+(.+)$/i))) {
+      } else if ((m = s.match(/^(?:DEF\s+)?(\w+)\s+(?:EQU|EQUS|=)\s+(.+)$/i))) {
         const e = m[2]
           .replace(/^"|"$/g, '')
           .replace(/\bconst_value\b/g, String(next))

@@ -1,7 +1,7 @@
-GROUP_N_A  EQU -1
-MAP_N_A    EQU -1
-GROUP_NONE EQU 0
-MAP_NONE   EQU 0
+DEF GROUP_N_A  EQU -1
+DEF MAP_N_A    EQU -1
+DEF GROUP_NONE EQU 0
+DEF MAP_NONE   EQU 0
 
 ; map struct members (see data/maps/maps.asm)
 	const_def
@@ -32,10 +32,10 @@ MAP_NONE   EQU 0
 	const PALETTE_NITE
 	const PALETTE_MORN
 	const PALETTE_DUSK
-NUM_MAP_PALETTES EQU const_value
+DEF NUM_MAP_PALETTES EQU const_value
 
-IN_DARKNESS_F EQU 3
-IN_DARKNESS EQU 1 << IN_DARKNESS_F ; masked with a PALETTE_* constant
+DEF IN_DARKNESS_F EQU 3
+DEF IN_DARKNESS EQU 1 << IN_DARKNESS_F ; masked with a PALETTE_* constant
 
 ; FishGroups indexes (see data/wild/fish.asm)
 	const_def
@@ -75,7 +75,7 @@ IN_DARKNESS EQU 1 << IN_DARKNESS_F ; masked with a PALETTE_* constant
 	shift_const NORTH
 
 ; SpawnPoints indexes (see data/maps/spawn_points.asm)
-const_value = -1
+DEF const_value = -1
 	const SPAWN_N_A
 	const SPAWN_HOME
 	const SPAWN_DEBUG
@@ -107,6 +107,6 @@ const_value = -1
 	const SPAWN_BLACKTHORN
 	const SPAWN_MT_SILVER
 	const SPAWN_FAST_SHIP
-NUM_SPAWNS EQU const_value
+DEF NUM_SPAWNS EQU const_value
 
-MAX_OUTDOOR_SPRITES EQU 23 ; see engine/overworld/overworld.asm
+DEF MAX_OUTDOOR_SPRITES EQU 23 ; see engine/overworld/overworld.asm

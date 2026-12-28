@@ -19,7 +19,7 @@ export function parsePictureTable(
   const result: (string | null)[] = [];
   for (let i = start + 1; i < lines.length; i++) {
     const line = lines[i].replace(/;.*/, '').trim();
-    if (!line) continue;
+    if (!line || /^(table_width|assert_table_length)\b/.test(line)) continue;
     if (/^\w+::?$/.test(line)) break;
     const pointer = line.match(/^dba\s+(\w+)$/);
     if (pointer) result.push(pointer[1]);

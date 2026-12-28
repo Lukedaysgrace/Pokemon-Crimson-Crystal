@@ -7,10 +7,10 @@
 	const CINNABARGYM_FIREBREATHER2
 
 CinnabarGym_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene
 
-	db 0 ; callbacks
+	def_callbacks
 
 .DummyScene:
 	end
@@ -296,16 +296,16 @@ FirebreatherBlazeAfterBattleText:
 CinnabarGym_MapEvents:
 	db 0, 0 ; filler
 
-	db 1 ; warp events
+	def_warp_events
 	warp_event 12, 23, CINNABAR_ISLAND, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
 ; Rings around a lava lake, with a trainer beside
 ; each. Blaine is in the middle.
-	db 6 ; object events
+	def_object_events
 	object_event 13, 11, SPRITE_BLAINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CinnabarGymBlaineScript, -1
 	object_event 11, 22, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarGymGuyScript, EVENT_CINNABAR_GYM_GYM_GUY
 	object_event 15,  1, SPRITE_BURGLAR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerBurglarMorton, -1

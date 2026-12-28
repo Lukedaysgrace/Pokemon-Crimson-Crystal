@@ -161,7 +161,7 @@ ParentalBondHitPending_Core::
 	call ReadParentalBondState
 	cp 1
 	jr nz, .no
-	farcall UserHasFainted
+	farcall UserCantHitAgain
 	jr z, .no
 	farcall OppHasFainted
 	jr z, .no
@@ -238,7 +238,7 @@ ParentalBondCommandGate_Core::
 	and a
 	jp z, .cancel
 .repeat
-	farcall UserHasFainted
+	farcall UserCantHitAgain
 	jp z, .cancel
 	farcall OppHasFainted
 	jp z, .cancel

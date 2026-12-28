@@ -55,12 +55,12 @@ MainMenu:
 	dw MainMenu_Options
 	dw MainMenu_MysteryGift
 
-CONTINUE       EQU 0
-NEW_GAME       EQU 1
-OPTION         EQU 2
-MYSTERY_GIFT   EQU 3
-MOBILE         EQU 4
-MOBILE_STUDIUM EQU 5
+DEF CONTINUE       EQU 0
+DEF NEW_GAME       EQU 1
+DEF OPTION         EQU 2
+DEF MYSTERY_GIFT   EQU 3
+DEF MOBILE         EQU 4
+DEF MOBILE_STUDIUM EQU 5
 
 MainMenuItems:
 
@@ -241,7 +241,7 @@ MainMenu_PrintCurrentTimeAndDay:
 	ldh a, [hHours]
 	ld c, a
 	farcall PrintHour
-	ld [hl], ":"
+	ld [hl], ':'
 	inc hl
 	ld de, hMinutes
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2

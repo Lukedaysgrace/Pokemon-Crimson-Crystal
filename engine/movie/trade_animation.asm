@@ -1,5 +1,5 @@
-TRADEANIM_RIGHT_ARROW EQU "▶" ; $ed
-TRADEANIM_LEFT_ARROW  EQU "▼" ; $ee
+DEF TRADEANIM_RIGHT_ARROW EQU '▶' ; $ed
+DEF TRADEANIM_LEFT_ARROW  EQU '▼' ; $ee
 
 ; TradeAnim_TubeAnimJumptable.Jumptable indexes
 	const_def
@@ -7,7 +7,7 @@ TRADEANIM_LEFT_ARROW  EQU "▼" ; $ee
 	const TRADEANIMSTATE_1 ; 1
 	const TRADEANIMSTATE_2 ; 2
 	const TRADEANIMSTATE_3 ; 3
-TRADEANIMJUMPTABLE_LENGTH EQU const_value
+DEF TRADEANIMJUMPTABLE_LENGTH EQU const_value
 
 TradeAnimation:
 	xor a
@@ -168,7 +168,7 @@ RunTradeAnimScript:
 .NotCGB:
 	hlbgcoord 0, 0
 	ld bc, sScratch - vBGMap0
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	ld hl, TradeGameBoyLZ
 	ld de, vTiles2 tile $31
@@ -472,7 +472,7 @@ TradeAnim_TubeToPlayer8:
 	callfar ClearSpriteAnims
 	hlbgcoord 0, 0
 	ld bc, sScratch - vBGMap0
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	xor a
 	ldh [hSCX], a
@@ -596,7 +596,7 @@ TradeAnim_PlaceTrademonStatsOnTubeAnim:
 	call ClearTileMap
 	hlcoord 0, 0
 	ld bc, SCREEN_WIDTH
-	ld a, "─"
+	ld a, '─'
 	call ByteFill
 	hlcoord 0, 1
 	ld de, wLinkPlayer1Name
@@ -605,7 +605,7 @@ TradeAnim_PlaceTrademonStatsOnTubeAnim:
 	ld de, 0
 .find_name_end_loop
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .done
 	dec de
 	jr .find_name_end_loop
@@ -971,7 +971,7 @@ TrademonStats_PrintSpeciesNumber:
 	hlcoord 10, 0
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
 	call PrintNum
-	ld [hl], " "
+	ld [hl], ' '
 	ret
 
 TrademonStats_PrintSpeciesName:
@@ -1220,7 +1220,7 @@ TradeAnim_TakeCareOfText:
 	call WaitTop
 	hlcoord 0, 10
 	ld bc, 8 * SCREEN_WIDTH
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	call WaitBGMap
 	ld hl, .Text_TakeGoodCareOfMon
@@ -1286,7 +1286,7 @@ TradeAnim_Wait80Frames:
 TradeAnim_BlankTileMap:
 	hlcoord 0, 0
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	ld a, " "
+	ld a, ' '
 	jp ByteFill
 
 TradeAnim_CopyBoxFromDEtoHL:

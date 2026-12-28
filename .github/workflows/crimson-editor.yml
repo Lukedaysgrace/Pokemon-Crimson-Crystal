@@ -39,7 +39,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: crimson-editor/.toolchain
-          key: rgbds-0.5.2-${{ runner.os }}-source-v1
+          key: rgbds-1.0.5-${{ runner.os }}-source-v1
       - run: bash crimson-editor/tools/build-crimson.sh
       - run: pnpm install --frozen-lockfile --store-dir .pnpm-store --node-linker=hoisted --config.enable-global-virtual-store=false
         working-directory: crimson-editor

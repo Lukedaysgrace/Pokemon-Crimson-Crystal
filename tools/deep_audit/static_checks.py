@@ -61,11 +61,9 @@ def load_maps():
                     if t.startswith('db 0, 0') and not filler:
                         filler = True
                         continue
-                    m2 = re.match(r'^db\s+(\S+)$', t)
-                    if not m2:
-                        break
                     key, mac = order[k]
-                    want = int(m2.group(1))
+                    if t != f'def_{mac}s':
+                        break
                     while j < len(L):
                         u = L[j].strip()
                         mm = re.match(r'^(\w+)\s+(.*)', u)
@@ -76,33 +74,8 @@ def load_maps():
                             j += 1
                         else:
                             break
-                    if len(ev[key]) != want:
-                        report('map-events', rel(f), f'{key}: declared {want}, found {len(ev[key])}')
                     k += 1
                 maps[m.group(1)] = ev
-            m = re.match(r'^(\w+)_MapScripts:', l)
-            if m:
-                j, k = idx + 1, 0
-                while j < len(L) and k < 2:
-                    t = L[j].strip()
-                    j += 1
-                    m2 = re.match(r'^db\s+(\S+)$', t)
-                    if not m2:
-                        continue
-                    mac = ('scene_script', 'callback')[k]
-                    n = 0
-                    while j < len(L):
-                        u = L[j].strip()
-                        if not u:
-                            j += 1
-                        elif u.split()[0] == mac:
-                            n += 1
-                            j += 1
-                        else:
-                            break
-                    if n != int(m2.group(1)):
-                        report('map-events', rel(f), f'{mac}s: declared {m2.group(1)}, found {n}')
-                    k += 1
     return attrs, maps
 
 
@@ -411,7 +384,7 @@ def check_crossbank():
         cur, macro = None, False
         for i, raw in enumerate(read(f)):
             l = raw.strip()
-            if re.match(r'^\w+:\s*MACRO', l):
+            if re.match(r'^(?:\w+:\s*MACRO|MACRO\b)', l):
                 macro = True
             if l.startswith('ENDM'):
                 macro = False

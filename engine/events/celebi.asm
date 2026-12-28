@@ -1,6 +1,8 @@
-SPECIALCELEBIEVENT_CELEBI EQU $84
+DEF SPECIALCELEBIEVENT_CELEBI EQU $84
 
 CelebiShrineEvent:
+	ld a, 1 << PAL_OW_GREEN
+	farcall_a HoldObjectPalettes
 	call DelayFrame
 	ld a, [wVramState]
 	push af
@@ -53,6 +55,7 @@ CelebiShrineEvent:
 	ret
 
 .RestorePlayerSprite_DespawnLeaves:
+	farcall ReleaseObjectPalettes
 	ld hl, wVirtualOAMSprite00TileID
 	xor a
 	ld c, 4
@@ -72,6 +75,8 @@ endr
 
 CelebiFlybyEvent:
 ; Celebi flies across the screen once, without a battle.
+	ld a, 1 << PAL_OW_GREEN
+	farcall_a HoldObjectPalettes
 	call DelayFrame
 	ld a, [wVramState]
 	push af

@@ -46,7 +46,7 @@ Facings:
 .End
 	dw 0
 
-NUM_FACINGS EQU (Facings.End - Facings) / 2
+DEF NUM_FACINGS EQU (Facings.End - Facings) / 2
 
 ; Each animation frame is 32x16, with tiles in source-sheet row order.
 FacingFishingBoat0:

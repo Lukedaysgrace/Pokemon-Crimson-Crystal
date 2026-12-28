@@ -37,7 +37,7 @@ def replacements(rgbgfx, pic, palette_file, colors):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--rgbgfx', default='rgbgfx', help='Path to RGBDS 0.5.2 rgbgfx')
+    parser.add_argument('--rgbgfx', default='rgbgfx', help='Path to RGBDS 1.0.5 rgbgfx')
     args = parser.parse_args()
     folders = {
         sprite_key(folder.name): folder

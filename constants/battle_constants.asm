@@ -1,40 +1,40 @@
 ; significant level values
-MAX_LEVEL EQU 100
-MIN_LEVEL EQU 2
-EGG_LEVEL EQU 5
+DEF MAX_LEVEL EQU 100
+DEF MIN_LEVEL EQU 2
+DEF EGG_LEVEL EQU 5
 
 ; maximum moves known per mon
-NUM_MOVES EQU 4
+DEF NUM_MOVES EQU 4
 
 ; significant stat values
-BASE_STAT_LEVEL EQU 7
-MAX_STAT_LEVEL EQU 13
+DEF BASE_STAT_LEVEL EQU 7
+DEF MAX_STAT_LEVEL EQU 13
 
 ; wPlayerItemStateFlags / wEnemyItemStateFlags: reset on each switch-in.
-ITEMSTATE_BERSERK_GENE_USED EQU 5
+DEF ITEMSTATE_BERSERK_GENE_USED EQU 5
 
 ; minimum damage before type effectiveness
-MIN_NEUTRAL_DAMAGE EQU 2
+DEF MIN_NEUTRAL_DAMAGE EQU 2
 
 ; turns that sleep lasts
-REST_SLEEP_TURNS EQU 2
-TREEMON_SLEEP_TURNS EQU 7
+DEF REST_SLEEP_TURNS EQU 2
+DEF TREEMON_SLEEP_TURNS EQU 7
 
 ; default move priority
-BASE_PRIORITY EQU 7 ; room for brackets -7 to +5
+DEF BASE_PRIORITY EQU 7 ; room for brackets -7 to +5
 
 ; wPlayerIsSwitching / wEnemyIsSwitching. Bit 0 means the outgoing
 ; battler is still on the field, so Pursuit can intercept it.
-SWITCH_MANUAL EQU 1
-SWITCH_ENTERED EQU 2
-SWITCH_PIVOT_PENDING EQU 3
+DEF SWITCH_MANUAL EQU 1
+DEF SWITCH_ENTERED EQU 2
+DEF SWITCH_PIVOT_PENDING EQU 3
 
 ; type effectiveness factors, scaled by 10
-SUPER_EFFECTIVE    EQU 20
-MORE_EFFECTIVE     EQU 15
-EFFECTIVE          EQU 10
-NOT_VERY_EFFECTIVE EQU 05
-NO_EFFECT          EQU 00
+DEF SUPER_EFFECTIVE    EQU 20
+DEF MORE_EFFECTIVE     EQU 15
+DEF EFFECTIVE          EQU 10
+DEF NOT_VERY_EFFECTIVE EQU 05
+DEF NO_EFFECT          EQU 00
 
 ; wPlayerStatLevels and wEnemyStatLevels indexes (see wram.asm)
 ; GetStatName arguments (see data/battle/stat_names.asm)
@@ -47,7 +47,7 @@ NO_EFFECT          EQU 00
 	const ACCURACY
 	const EVASION
 	const ABILITY ; used for BattleCommand_Curse
-NUM_LEVEL_STATS EQU const_value
+DEF NUM_LEVEL_STATS EQU const_value
 
 ; move struct members (see data/moves/moves.asm)
 	const_def
@@ -59,14 +59,14 @@ NUM_LEVEL_STATS EQU const_value
 	const MOVE_ACC      ; 5
 	const MOVE_PP       ; 6
 	const MOVE_CHANCE   ; 7
-MOVE_LENGTH EQU const_value
+DEF MOVE_LENGTH EQU const_value
 
 ; damage category per move (Gen IV+; name avoids clash with type PHYSICAL / SPECIAL threshold)
 	const_def
 	const CATEGORIZE_PHYSICAL
 	const CATEGORIZE_SPECIAL
 	const CATEGORIZE_STATUS
-NUM_CATEGORIES EQU const_value
+DEF NUM_CATEGORIES EQU const_value
 
 ; stat constants
 ; indexes for:
@@ -78,20 +78,20 @@ NUM_CATEGORIES EQU const_value
 	const STAT_DEF
 	const STAT_SPD
 	const STAT_SATK
-NUM_EXP_STATS EQU const_value + -1
+DEF NUM_EXP_STATS EQU const_value + -1
 	const STAT_SDEF
-NUM_STATS EQU const_value + -1
-NUM_BATTLE_STATS EQU NUM_STATS + -1 ; don't count HP
+DEF NUM_STATS EQU const_value + -1
+DEF NUM_BATTLE_STATS EQU NUM_STATS + -1 ; don't count HP
 
 ; stat formula constants
-STAT_MIN_NORMAL EQU 5
-STAT_MIN_HP EQU 10
+DEF STAT_MIN_NORMAL EQU 5
+DEF STAT_MIN_HP EQU 10
 
-MAX_STAT_VALUE EQU 999
+DEF MAX_STAT_VALUE EQU 999
 
 ; shiny dvs
-ATKDEFDV_SHINY EQU $EA
-SPDSPCDV_SHINY EQU $AA
+DEF ATKDEFDV_SHINY EQU $EA
+DEF SPDSPCDV_SHINY EQU $AA
 
 ; battle classes (wBattleMode values)
 	const_def 1
@@ -174,14 +174,14 @@ SPDSPCDV_SHINY EQU $AA
 	const ENEMY_ABILITY
 
 ; status condition bit flags
-SLP EQU %111 ; 0-7 turns
+DEF SLP EQU %111 ; 0-7 turns
 	const_def 3
 	const PSN
 	const BRN
 	const FRZ
 	const PAR
 
-ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP
+DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP
 
 ; wPlayerSubStatus1 or wEnemySubStatus1 bit flags
 	enum_start 7, -1
@@ -195,8 +195,8 @@ ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP
 	enum SUBSTATUS_NIGHTMARE
 
 ; wPlayerSubStatus2 or wEnemySubStatus2 bit flags
-SUBSTATUS_CURLED EQU 0
-SUBSTATUS_TORMENTED EQU 1 ; can't use the same move twice in a row
+DEF SUBSTATUS_CURLED EQU 0
+DEF SUBSTATUS_TORMENTED EQU 1 ; can't use the same move twice in a row
 ; (Taunt needs no bit: wPlayerTauntCount / wEnemyTauntCount nonzero = taunted)
 ; bits 2-7 are free
 
@@ -240,11 +240,11 @@ SUBSTATUS_TORMENTED EQU 1 ; can't use the same move twice in a row
 	enum SCREENS_SAFEGUARD
 	enum SCREENS_STICKY_WEB ; was SCREENS_UNUSED
 	enum SCREENS_SPIKES
-SCREENS_TOXIC_SPIKES_1 EQU 5
-SCREENS_TOXIC_SPIKES_2 EQU 6
-SCREENS_TOXIC_SPIKES_MASK EQU (1 << SCREENS_TOXIC_SPIKES_1) | (1 << SCREENS_TOXIC_SPIKES_2)
-SCREENS_STEALTH_ROCK EQU 7
-SCREENS_HAZARDS_MASK EQU (1 << SCREENS_SPIKES) | SCREENS_TOXIC_SPIKES_MASK | (1 << SCREENS_STEALTH_ROCK) | (1 << SCREENS_STICKY_WEB)
+DEF SCREENS_TOXIC_SPIKES_1 EQU 5
+DEF SCREENS_TOXIC_SPIKES_2 EQU 6
+DEF SCREENS_TOXIC_SPIKES_MASK EQU (1 << SCREENS_TOXIC_SPIKES_1) | (1 << SCREENS_TOXIC_SPIKES_2)
+DEF SCREENS_STEALTH_ROCK EQU 7
+DEF SCREENS_HAZARDS_MASK EQU (1 << SCREENS_SPIKES) | SCREENS_TOXIC_SPIKES_MASK | (1 << SCREENS_STEALTH_ROCK) | (1 << SCREENS_STICKY_WEB)
 ; Spikes layer counts (1-3) live in wPlayerSpikesLayers / wEnemySpikesLayers;
 ; SCREENS_SPIKES stays set as the "any spikes present" boolean.
 
@@ -260,9 +260,9 @@ SCREENS_HAZARDS_MASK EQU (1 << SCREENS_SPIKES) | SCREENS_TOXIC_SPIKES_MASK | (1 
 	const WEATHER_SANDSTORM_END
 
 ; The low bits are WEATHER_*. Cloud Nine only suppresses the effects.
-WEATHER_TYPE_MASK EQU %00000111
-WEATHER_SUPPRESSED_F EQU 7
-WEATHER_SUPPRESSED EQU 1 << WEATHER_SUPPRESSED_F
+DEF WEATHER_TYPE_MASK EQU %00000111
+DEF WEATHER_SUPPRESSED_F EQU 7
+DEF WEATHER_SUPPRESSED EQU 1 << WEATHER_SUPPRESSED_F
 
 ; wBattleAction
 	const_def
@@ -295,7 +295,7 @@ WEATHER_SUPPRESSED EQU 1 << WEATHER_SUPPRESSED_F
 	const LOSE
 	const DRAW
 
-BATTLERESULT_CAUGHT EQU 6 ; set by PokeBallEffect on any successful wild catch
-BATTLERESULT_CAUGHT_CELEBI EQU 6 ; legacy name for the same bit (GS Ball event)
-BATTLERESULT_BOX_FULL EQU 7
-BATTLERESULT_BITMASK EQU (1 << BATTLERESULT_CAUGHT_CELEBI) | (1 << BATTLERESULT_BOX_FULL)
+DEF BATTLERESULT_CAUGHT EQU 6 ; set by PokeBallEffect on any successful wild catch
+DEF BATTLERESULT_CAUGHT_CELEBI EQU 6 ; legacy name for the same bit (GS Ball event)
+DEF BATTLERESULT_BOX_FULL EQU 7
+DEF BATTLERESULT_BITMASK EQU (1 << BATTLERESULT_CAUGHT_CELEBI) | (1 << BATTLERESULT_BOX_FULL)

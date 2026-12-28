@@ -3,9 +3,9 @@
 	const ROUTE7_BATTLE_GIRL2
 
 Route7_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerBattleGirlMiho:
 	trainer BATTLE_GIRL, BATTLE_GIRL1, EVENT_BEAT_BATTLE_GIRL_MIHO, BattleGirlMihoSeenText, BattleGirlMihoBeatenText, 0, .Script
@@ -100,17 +100,17 @@ BattleGirlAyaAfterBattleText:
 Route7_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 15,  6, ROUTE_7_SAFFRON_GATE, 1
 	warp_event 15,  7, ROUTE_7_SAFFRON_GATE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  5, 11, BGEVENT_READ, Route7UndergroundPathSign
 	bg_event  6,  9, BGEVENT_READ, Route7LockedDoor
 
-	db 2 ; object events
+	def_object_events
 ; Coordinates below are estimates - nudge in a map editor if either lands on collision.
 	object_event 11,  6, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerBattleGirlMiho, -1
 	object_event  9,  0, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerBattleGirlAya, -1

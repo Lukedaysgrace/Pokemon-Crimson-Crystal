@@ -9,9 +9,9 @@
 	const TCGMASONLABORATORY_TECH4
 
 TcgMasonLaboratory_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TcgMasonScript:
 	faceplayer
@@ -751,15 +751,15 @@ TcgMasonLaboratoryPCText:
 TcgMasonLaboratory_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  7, 14, TCG_MASON_LABORATORY_TOWN, TCG_MASON_LABORATORY_DOOR
 	warp_event  8, 14, TCG_MASON_LABORATORY_TOWN, TCG_MASON_LABORATORY_DOOR
 	warp_event 13,  5, TCG_DECK_MACHINE_ROOM, 1
 	warp_event 13,  6, TCG_DECK_MACHINE_ROOM, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 9 ; bg events
+	def_bg_events
 	bg_event  1,  1, BGEVENT_READ, TcgMasonLaboratoryPC
 	bg_event  9,  1, BGEVENT_READ, TcgMasonLaboratoryBookshelf
 	bg_event 10,  1, BGEVENT_READ, TcgMasonLaboratoryBookshelf
@@ -770,7 +770,7 @@ TcgMasonLaboratory_MapEvents:
 	bg_event 12,  7, BGEVENT_READ, TcgMasonLaboratoryBookshelf
 	bg_event  2,  1, BGEVENT_READ, TcgMasonLaboratoryPC
 
-	db 6 ; object events
+	def_object_events
 	object_event  6,  3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, TcgMasonScript, -1
 	object_event  2,  7, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgSamScript, -1
 	object_event 10,  8, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgTech1Script, -1

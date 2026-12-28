@@ -5,9 +5,9 @@
 	const SEAFOAMISLANDS1F_BOULDER2
 
 SeafoamIslands1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_CMDQUEUE, .SetUpStoneTable
 
 .SetUpStoneTable:
@@ -64,7 +64,7 @@ SeafoamIslandsStuckBoulderText:
 SeafoamIslands1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 9 ; warp events
+	def_warp_events
 	warp_event  4, 17, ROUTE_20, 1
 	warp_event  5, 17, ROUTE_20, 1
 	warp_event 26, 17, ROUTE_20, 2
@@ -75,11 +75,11 @@ SeafoamIslands1F_MapEvents:
 	warp_event 17,  6, SEAFOAM_ISLANDS_B1F, 8 ; hole
 	warp_event 24,  6, SEAFOAM_ISLANDS_B1F, 9 ; hole
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 13, 13, BGEVENT_ITEM, SeafoamIslands1FHiddenEscapeRope
 
-	db 2 ; object events
+	def_object_events
 	object_event 18, 10, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SeafoamIslandsBoulder, EVENT_SEAFOAM_1F_BOULDER_1_FELL
 	object_event 26,  7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SeafoamIslandsBoulder, EVENT_SEAFOAM_1F_BOULDER_2_FELL

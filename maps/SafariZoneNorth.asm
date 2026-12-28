@@ -5,9 +5,9 @@
 	const SAFARIZONENORTH_TART_APPLE
 
 SafariZoneNorth_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .StartGame
 
 ; Does nothing if a game is already running, which it should be.
@@ -40,18 +40,18 @@ SafariZoneNorthHiddenMaxEther:
 SafariZoneNorth_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 26, 43, SAFARI_ZONE, 2
 	warp_event 27, 43, SAFARI_ZONE, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event 38, 36, BGEVENT_ITEM, SafariZoneNorthHiddenStarPiece
 	bg_event 50, 18, BGEVENT_ITEM, SafariZoneNorthHiddenRareCandy
 	bg_event  6, 30, BGEVENT_ITEM, SafariZoneNorthHiddenMaxEther
 
-	db 4 ; object events
+	def_object_events
 	object_event 48, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneNorthIceStone, EVENT_SAFARI_ZONE_NORTH_ICE_STONE
 	object_event  4, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneNorthHPUp, EVENT_SAFARI_ZONE_NORTH_HP_UP
 	object_event 22, 20, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneNorthRevive, EVENT_SAFARI_ZONE_NORTH_REVIVE

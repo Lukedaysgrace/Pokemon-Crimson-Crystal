@@ -1,6 +1,6 @@
-trainerclass: MACRO
+MACRO trainerclass
 	enum \1
-const_value = 1
+DEF const_value = 1
 ENDM
 
 ; trainer class ids
@@ -16,7 +16,7 @@ ENDM
 ; - BTTrainerClassGenders (see data/trainers/genders.asm)
 ; trainer constants are Trainers indexes, for the sub-tables of TrainerGroups (see data/trainers/parties.asm)
 	enum_start
-GOLD EQU __enum__
+DEF GOLD EQU __enum__
 	trainerclass TRAINER_NONE ; 0
 	const PHONECONTACT_MOM
 	const PHONECONTACT_BIKESHOP
@@ -26,7 +26,7 @@ GOLD EQU __enum__
 	const PHONECONTACT_OAK
 	const PHONECONTACT_CRYSTAL
 
-LYRA EQU __enum__
+DEF LYRA EQU __enum__
 	trainerclass FALKNER ; 1
 	const FALKNER1
 	const FALKNER2
@@ -654,9 +654,9 @@ LYRA EQU __enum__
 
 	trainerclass CRYSTAL2 ; 45
 ; CRYSTAL2 shares CrystalGroup, only the class differs.
-CRYSTAL2_4_CHIKORITA EQU CRYSTAL_4_CHIKORITA
-CRYSTAL2_4_CYNDAQUIL EQU CRYSTAL_4_CYNDAQUIL
-CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
+DEF CRYSTAL2_4_CHIKORITA EQU CRYSTAL_4_CHIKORITA
+DEF CRYSTAL2_4_CYNDAQUIL EQU CRYSTAL_4_CYNDAQUIL
+DEF CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
 ; CRYSTAL2's Route 25 battle is CRYSTAL3, at the end of this file.
 
 	trainerclass PROTON ; 46
@@ -732,16 +732,16 @@ CRYSTAL2_4_TOTODILE EQU CRYSTAL_4_TOTODILE
 	trainerclass CRYSTAL3
 ; Crystal's final battle, on Route 25. Shares CrystalGroup, but has its own
 ; stat exp (see stat_exp_matching.asm).
-CRYSTAL3_CHIKORITA EQU CRYSTAL_5_CHIKORITA
-CRYSTAL3_CYNDAQUIL EQU CRYSTAL_5_CYNDAQUIL
-CRYSTAL3_TOTODILE EQU CRYSTAL_5_TOTODILE
+DEF CRYSTAL3_CHIKORITA EQU CRYSTAL_5_CHIKORITA
+DEF CRYSTAL3_CYNDAQUIL EQU CRYSTAL_5_CYNDAQUIL
+DEF CRYSTAL3_TOTODILE EQU CRYSTAL_5_TOTODILE
 
 	trainerclass RIVAL3
 ; Silver's final battle, at the Indigo Plateau. Shares Rival2Group, but has
 ; its own stat exp.
-RIVAL3_CHIKORITA EQU RIVAL2_2_CHIKORITA
-RIVAL3_CYNDAQUIL EQU RIVAL2_2_CYNDAQUIL
-RIVAL3_TOTODILE EQU RIVAL2_2_TOTODILE
+DEF RIVAL3_CHIKORITA EQU RIVAL2_2_CHIKORITA
+DEF RIVAL3_CYNDAQUIL EQU RIVAL2_2_CYNDAQUIL
+DEF RIVAL3_TOTODILE EQU RIVAL2_2_TOTODILE
 
 ; --- Rematch classes ---
 ; They share the base class's party group and constants (FALKNER2, KOGA2,
@@ -830,7 +830,7 @@ RIVAL3_TOTODILE EQU RIVAL2_2_TOTODILE
 	const HOSTESS_ELEKTRA_5
 	const HOSTESS_ELEKTRA_6
 	const HOSTESS_ELEKTRA_7
-HOSTESS_TIERS EQU 7
+DEF HOSTESS_TIERS EQU 7
 
 	trainerclass DUELIST
 	const DUELIST_PAIGE
@@ -877,4 +877,4 @@ HOSTESS_TIERS EQU 7
 	const BRIDGETANDCARRIE
 	const DANIANDKAT
 
-NUM_TRAINER_CLASSES EQU __enum__
+DEF NUM_TRAINER_CLASSES EQU __enum__

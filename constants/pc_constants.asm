@@ -35,7 +35,7 @@
 	const THEME_DRAGON
 	const THEME_DARK
 	const THEME_FAIRY
-NUM_BILLS_PC_THEMES EQU const_value
+DEF NUM_BILLS_PC_THEMES EQU const_value
 
 ; BillsPC_CanReleaseMon results
 	const_def
@@ -71,7 +71,7 @@ NUM_BILLS_PC_THEMES EQU const_value
 	const PC_MENU_MODE ; 0, red
 	const PC_SWAP_MODE ; 1, blue
 	const PC_ITEM_MODE ; 2, green
-NUM_PC_MODES EQU const_value
+DEF NUM_PC_MODES EQU const_value
 
 ; Held item icon categories (gfx/pc/held_item_icons.png)
 	const_def
@@ -79,14 +79,14 @@ NUM_PC_MODES EQU const_value
 	const HELDTYPE_INERT_ITEM ; 1
 	const HELDTYPE_MAIL       ; 2
 	const HELDTYPE_BERRY      ; 3
-NUM_HELD_ITEM_TYPES EQU const_value
+DEF NUM_HELD_ITEM_TYPES EQU const_value
 
 ; Sprite animation parameters
-PCANIM_STATIC      EQU  0 ; holding something: no bop
-PCANIM_ANIMATE     EQU 90 ; baseline
-PCANIM_PICKUP      EQU 91 ; picking up / placing
-PCANIM_PICKUP_NEXT EQU 98 ; cursor at the bottom, ready for pickup
-PCANIM_QUICKFRAMES EQU  9
+DEF PCANIM_STATIC      EQU  0 ; holding something: no bop
+DEF PCANIM_ANIMATE     EQU 90 ; baseline
+DEF PCANIM_PICKUP      EQU 91 ; picking up / placing
+DEF PCANIM_PICKUP_NEXT EQU 98 ; cursor at the bottom, ready for pickup
+DEF PCANIM_QUICKFRAMES EQU  9
 
 ; Object palettes used by the PC
 	const_def 1
@@ -98,6 +98,6 @@ PCANIM_QUICKFRAMES EQU  9
 	const PAL_PC_SHADOW
 
 ; Save file format
-SAVE_FORMAT_BEFORE_TM55 EQU 8 ; Dex flag arrays grew to 64 bytes
-SAVE_FORMAT_VERSION EQU 9 ; TM55 uses a reserved byte. Version 8 still loads.
+DEF SAVE_FORMAT_BEFORE_TM55 EQU 8 ; Dex flag arrays grew to 64 bytes
+DEF SAVE_FORMAT_VERSION EQU 9 ; TM55 uses a reserved byte. Version 8 still loads.
 ; 7: species IDs after Aegislash shifted; older versions are rejected

@@ -1,4 +1,5 @@
 UnownAnimationIdlePointers:
+	table_width 3
 	dba UnownAAnimationIdle
 	dba UnownBAnimationIdle
 	dba UnownCAnimationIdle
@@ -25,3 +26,4 @@ UnownAnimationIdlePointers:
 	dba UnownXAnimationIdle
 	dba UnownYAnimationIdle
 	dba UnownZAnimationIdle
+	assert_table_length NUM_UNOWN

@@ -352,7 +352,7 @@ EnterMapMusic::
 TryRestartMapMusic::
 	ld a, [wDontPlayMapMusicOnReload]
 	and a
-	jr z, RestartMapMusic
+	jr z, ResumeMapMusic
 	xor a
 	ld [wMapMusic], a
 	ld de, MUSIC_NONE
@@ -362,11 +362,24 @@ TryRestartMapMusic::
 	ld [wDontPlayMapMusicOnReload], a
 	ret
 
+ResumeMapMusic::
+; Go on with the map's music from where it was stopped (audio/resume_song.asm).
+; If that isn't possible, start it from the beginning.
+	push hl
+	push de
+	push bc
+	push af
+	ld b, TRUE
+	jr StartMapMusic
+
 RestartMapMusic::
 	push hl
 	push de
 	push bc
 	push af
+	ld b, FALSE
+StartMapMusic:
+	push bc
 	ld de, MUSIC_NONE
 	call PlayMusic
 	call DelayFrame
@@ -377,7 +390,14 @@ RestartMapMusic::
 	ld [wMapMusic], a
 	ld e, a
 	ld d, 0
+	pop bc
+	dec b
+	jr nz, .play
+	farcall ResumeSong
+	jr c, .done
+.play
 	call PlayMusic
+.done
 	pop af
 	pop bc
 	pop de

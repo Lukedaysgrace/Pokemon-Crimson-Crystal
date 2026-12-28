@@ -1,4 +1,5 @@
 AnimationIdlePointers:
+	table_width 3
 	dba BulbasaurAnimationIdle
 	dba IvysaurAnimationIdle
 	dba VenusaurAnimationIdle
@@ -504,6 +505,7 @@ AnimationIdlePointers:
 	dba BeldumAnimationIdle
 	dba MetangAnimationIdle
 	dba MetagrossAnimationIdle
+	assert_table_length NUM_POKEMON
 ; Gender appearance forms (graphics-only rows past the last species)
 ButterfreeFemaleAnimationIdlePointer:
 	assert ButterfreeFemaleAnimationIdlePointer == AnimationIdlePointers + (BUTTERFREE_FEMALE_FORM - 1) * 3

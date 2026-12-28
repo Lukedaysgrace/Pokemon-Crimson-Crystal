@@ -1,4 +1,5 @@
 StdScripts::
+	table_width 3
 ; entries correspond to constants/std_constants.asm
 	dba PokecenterNurseScript
 	dba DifficultBookshelfScript
@@ -53,6 +54,7 @@ StdScripts::
 	dba GameCornerCoinVendorScript
 	dba HappinessCheckScript
 	dba PokecenterChanseyScript
+	assert_table_length NUM_STD_SCRIPTS
 
 PokecenterNurseScript:
 ; EVENT_WELCOMED_TO_POKECOM_CENTER is never set

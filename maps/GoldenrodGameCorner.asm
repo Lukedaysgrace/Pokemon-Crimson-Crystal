@@ -1,11 +1,11 @@
-GOLDENRODGAMECORNER_TM25_COINS EQU 5500
-GOLDENRODGAMECORNER_TM14_COINS EQU 5500
-GOLDENRODGAMECORNER_TM38_COINS EQU 5500
-GOLDENRODGAMECORNER_BAGON_COINS     EQU 3500
-GOLDENRODGAMECORNER_DEINO_COINS     EQU 4000
-GOLDENRODGAMECORNER_MIENFOO_COINS   EQU 1500
-GOLDENRODGAMECORNER_DRATINI_COINS   EQU 3000
-GOLDENRODGAMECORNER_PORYGON_COINS   EQU 7000
+DEF GOLDENRODGAMECORNER_TM25_COINS EQU 5500
+DEF GOLDENRODGAMECORNER_TM14_COINS EQU 5500
+DEF GOLDENRODGAMECORNER_TM38_COINS EQU 5500
+DEF GOLDENRODGAMECORNER_BAGON_COINS     EQU 3500
+DEF GOLDENRODGAMECORNER_DEINO_COINS     EQU 4000
+DEF GOLDENRODGAMECORNER_MIENFOO_COINS   EQU 1500
+DEF GOLDENRODGAMECORNER_DRATINI_COINS   EQU 3000
+DEF GOLDENRODGAMECORNER_PORYGON_COINS   EQU 7000
 
 	object_const_def ; object_event constants
 	const GOLDENRODGAMECORNER_CLERK
@@ -21,9 +21,9 @@ GOLDENRODGAMECORNER_PORYGON_COINS   EQU 7000
 	const GOLDENRODGAMECORNER_POKEFAN_M2
 
 GoldenrodGameCorner_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 GoldenrodGameCornerCoinVendorScript:
 	jumpstd gamecornercoinvendor
@@ -568,13 +568,13 @@ GoldenrodGameCornerLeftTheirDrinkText:
 GoldenrodGameCorner_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  2, 13, GOLDENROD_CITY, 10
 	warp_event  3, 13, GOLDENROD_CITY, 10
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 32 ; bg events
+	def_bg_events
 	bg_event  6,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
 	bg_event  6,  7, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
 	bg_event  6,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
@@ -608,7 +608,7 @@ GoldenrodGameCorner_MapEvents:
 	bg_event 12,  1, BGEVENT_LEFT, GoldenrodGameCornerLeftTheirDrinkScript
 	bg_event 10, 10, BGEVENT_ITEM, GoldenrodGameCornerHiddenLoadedDice
 
-	db 11 ; object events
+	def_object_events
 	object_event  3,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCoinVendorScript, -1
 	object_event 16,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerTMVendorScript, -1
 	object_event 18,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPrizeMonVendorScript, -1

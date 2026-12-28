@@ -275,29 +275,6 @@ ForestRivalrySeviperCounterLunge:
 .Offsets:
 	db -3, -6, -9, -12, -9, -6, -3, 0, $80
 
-LoadWimpodAndZangoosePalette::
-	ld a, [wMapGroup]
-	cp GROUP_VIRIDIAN_FOREST
-	jr nz, .Wimpod
-	ld a, [wMapNumber]
-	cp MAP_VIRIDIAN_FOREST
-	jr nz, .Wimpod
-	; The forest has no rock-paletted object besides Zangoose. Match
-	; Wimpod's opaque gray body, keeping Zangoose's red markings and black.
-	ld hl, .GrayRed
-	ld de, wOBPals1 palette PAL_OW_ROCK
-	ld bc, 1 palettes
-	ld a, BANK(wOBPals1)
-	jp FarCopyWRAM
-.Wimpod:
-	farcall LoadRoute31WimpodPalette
-	; Bank 2 (LoadMapPals) is full, so further map-specific object palettes
-	; chain from here.
-	farcall LoadGoldenrodShuckleSignPalette
-	ret
-.GrayRed:
-	RGB 31,31,31, 24,24,24, 31,07,01, 00,00,00
-
 GetCanonicalPokemonFlagIndex::
 	call GetPokemonIndexFromID
 	ld d, h

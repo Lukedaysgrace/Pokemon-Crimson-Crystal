@@ -1,6 +1,6 @@
 ; Upgrade v3/v4 saves in place, after checking their checksums and move table.
 
-upgrade_item_copy: MACRO
+MACRO upgrade_item_copy
 	ld a, BANK(\1SaveData)
 	call GetSRAMBank
 	ld a, [\1CheckValue1]

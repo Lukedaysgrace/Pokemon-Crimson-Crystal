@@ -12,9 +12,9 @@
 	const VIRIDIANFOREST_SEVIPER2
 
 ViridianForest_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 3 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .RivalryOutcome
 	callback MAPCALLBACK_TILES, .RivalryRemains
 	callback MAPCALLBACK_OBJECTS, .RivalryObjects
@@ -192,7 +192,7 @@ ViridianForestLeavingSignText:
 ViridianForest_MapEvents:
 	db 0, 0 ; filler
 
-	db 6 ; warp events
+	def_warp_events
 	warp_event  1,  0, VIRIDIAN_FOREST_NORTH_GATE, 3
 	warp_event  2,  0, VIRIDIAN_FOREST_NORTH_GATE, 4
 	warp_event 15, 47, VIRIDIAN_FOREST_SOUTH_GATE, 2
@@ -200,11 +200,11 @@ ViridianForest_MapEvents:
 	warp_event 17, 47, VIRIDIAN_FOREST_SOUTH_GATE, 2
 	warp_event 18, 47, VIRIDIAN_FOREST_SOUTH_GATE, 2
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event 6, 30, -1, ViridianForestRivalryTrigger
 	coord_event 6, 31, -1, ViridianForestRivalryTrigger
 
-	db 5 ; bg events
+	def_bg_events
 	bg_event  2,  1, BGEVENT_READ, ViridianForestLeavingSign
 	bg_event  1, 18, BGEVENT_ITEM, ViridianForestHiddenPPUp
 	bg_event 16, 42, BGEVENT_ITEM, ViridianForestHiddenRareCandy
@@ -212,7 +212,7 @@ ViridianForest_MapEvents:
 	bg_event  2, 30, BGEVENT_READ, ViridianForestZangooseRemains
 	bg_event  9,  6, BGEVENT_ITEM, ViridianForestHiddenBigRoot
 
-	db 11 ; object events
+	def_object_events
 	object_event 30, 33, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 5, TrainerBugCatcherRob, -1
 	object_event 30, 19, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerBugCatcherEd, -1
 	object_event  2, 18, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherDoug, -1
@@ -221,6 +221,6 @@ ViridianForest_MapEvents:
 	object_event  1, 42, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, ViridianForestPokeBall, EVENT_VIRIDIAN_FOREST_POKE_BALL
 	object_event 14, 43, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ViridianForestYoungster1Script, -1
 	object_event 29, 41, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ViridianForestYoungster2Script, -1
-	object_event  2, 30, SPRITE_ZANGOOSE, SPRITEMOVEDATA_POKEMON_DOWN, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, ViridianForestZangooseScript, EVENT_VIRIDIAN_FOREST_ZANGOOSE_GONE
+	object_event  2, 30, SPRITE_ZANGOOSE, SPRITEMOVEDATA_POKEMON_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianForestZangooseScript, EVENT_VIRIDIAN_FOREST_ZANGOOSE_GONE
 	object_event  2, 31, SPRITE_SEVIPER, SPRITEMOVEDATA_POKEMON_UP, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ViridianForestSeviper1Script, EVENT_VIRIDIAN_FOREST_SEVIPER1_GONE
 	object_event  3, 30, SPRITE_SEVIPER, SPRITEMOVEDATA_POKEMON_LEFT, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ViridianForestSeviper2Script, EVENT_VIRIDIAN_FOREST_SEVIPER2_GONE

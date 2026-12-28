@@ -5,10 +5,10 @@
 	const SILENTCRYPT_GRANNY
 
 SilentCrypt_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene ; SCENE_DEFAULT
 
-	db 0 ; callbacks
+	def_callbacks
 
 .DummyScene:
 	end
@@ -373,19 +373,19 @@ SilentCryptGrannyFinishedText:
 SilentCrypt_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 10, 15, ROUTE_37, 1
 	warp_event  9,  3, GRAVEKEEPERS_HOUSE, 1
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  8,  4, SCENE_DEFAULT, SilentCryptGrannyAdviceScript
 	coord_event 10,  4, SCENE_DEFAULT, SilentCryptGrannyAdviceScript
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  4, 13, BGEVENT_READ, SilentCryptGrave1
 	bg_event  4,  5, BGEVENT_READ, SilentCryptGrave3
 
-	db 4 ; object events
+	def_object_events
 	object_event  6,  6, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerHexManiacOdessa, -1
 	object_event 13,  6, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerHexManiacLilith, -1
 	object_event  7, 10, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerMediumBethany, -1

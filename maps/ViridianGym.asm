@@ -6,9 +6,9 @@
 	const VIRIDIANGYM_GYM_GUY
 
 ViridianGym_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Blue
 
 .Blue:
@@ -310,19 +310,19 @@ ViridianGymGuyWinText:
 ViridianGym_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4, 17, VIRIDIAN_CITY, 1
 	warp_event  5, 17, VIRIDIAN_CITY, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  3, 13, BGEVENT_READ, ViridianGymStatue
 	bg_event  6, 13, BGEVENT_READ, ViridianGymStatue
 
 ; The whole gym shares EVENT_VIRIDIAN_GYM_BLUE, so it stays empty until Blue
 ; is back.
-	db 5 ; object events
+	def_object_events
 	object_event  5,  3, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianGymBlueScript, EVENT_VIRIDIAN_GYM_BLUE
 	object_event  7,  9, SPRITE_COOLTRAINER_M_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 7, TrainerCooltrainermLarry, EVENT_VIRIDIAN_GYM_BLUE
 	object_event  2, 11, SPRITE_COOLTRAINER_M_NEW, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 7, TrainerCooltrainermSnow, EVENT_VIRIDIAN_GYM_BLUE

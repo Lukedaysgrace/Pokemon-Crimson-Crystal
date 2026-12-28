@@ -339,7 +339,7 @@ DB_BufferLoveSource::
 	ld hl, .Enemy
 .prefix
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .name
 	ld [de], a
 	inc de
@@ -353,13 +353,13 @@ DB_BufferLoveSource::
 	ld [de], a
 	inc de
 	inc c
-	cp "@"
+	cp '@'
 	ret z
 	ld a, c
 	cp DBB_NICK + MON_NAME_LENGTH
 	jr c, .char
 	dec de
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 	ret
 

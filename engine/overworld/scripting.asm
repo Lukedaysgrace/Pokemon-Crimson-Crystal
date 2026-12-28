@@ -62,6 +62,7 @@ RunScriptCommand:
 	ret
 
 ScriptCommandTable:
+	table_width 2
 ; entries correspond to macros/scripts/events.asm enumeration
 	dw Script_scall                      ; 00
 	dw Script_farscall                   ; 01
@@ -236,6 +237,7 @@ ScriptCommandTable:
 	dw Script_loadmonindex               ; aa
 	dw Script_checkmaplockedmons         ; ab
 	dw Script_setobjectpriority          ; ac
+	assert_table_length NUM_EVENT_COMMANDS
 
 StartScript:
 	ld hl, wScriptFlags
@@ -515,7 +517,7 @@ ret_96f76:
 
 GiveItemScript:
 	callasm ret_96f76
-	writetext ReceivedItemText
+	writetext ScriptReceivedItemText
 	iffalse .Full
 	waitsfx
 	specialsound
@@ -528,7 +530,7 @@ GiveItemScript:
 	pocketisfull
 	end
 
-ReceivedItemText:
+ScriptReceivedItemText:
 	text_far UnknownText_0x1c4719
 	text_end
 
@@ -1989,7 +1991,7 @@ Script_getnum:
 ResetStringBuffer1:
 	ld hl, wStringBuffer1
 	ld bc, NAME_LENGTH
-	ld a, "@"
+	ld a, '@'
 	call ByteFill
 	ret
 

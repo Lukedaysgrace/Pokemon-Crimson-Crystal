@@ -2622,7 +2622,7 @@ _SetPlayerPalette:
 	ld hl, OBJECT_PALETTE
 	add hl, bc
 	ld a, [hl]
-	and $ff ^ PALETTE_MASK
+	and $ff ^ OBJCOLOR_MASK
 	or d
 	ld [hl], a
 	ret
@@ -2827,9 +2827,19 @@ _UpdateSprites::
 	push af
 	ld a, 1
 	ldh [hOAMUpdate], a
+	farcall UpdateObjectPalettes
+	push af
 	call .draw
+	pop af ; carry = new palettes
+	sbc a
+	ld b, a
+	; Send them in the same VBlank as the OAM.
 	pop af
 	ldh [hOAMUpdate], a
+	ld a, b
+	and a
+	ret z
+	ldh [hCGBPalUpdate], a
 	ret
 
 .draw
@@ -2904,9 +2914,9 @@ ApplyBGMapAnchorToObjects:
 	pop hl
 	ret
 
-PRIORITY_LOW  EQU $10
-PRIORITY_NORM EQU $20
-PRIORITY_HIGH EQU $30
+DEF PRIORITY_LOW  EQU $10
+DEF PRIORITY_NORM EQU $20
+DEF PRIORITY_HIGH EQU $30
 
 InitSprites:
 	call .DeterminePriorities
@@ -3012,12 +3022,9 @@ InitSprites:
 	jr z, .skip3
 	or OBP_NUM
 .skip3
-	ld hl, OBJECT_PALETTE
+	ld hl, OBJECT_COLOR_SLOT
 	add hl, bc
-	ld d, a
-	ld a, [hl]
-	and PALETTE_MASK
-	or d
+	or [hl]
 	ld d, a
 	xor a
 	bit OVERHEAD_F, e

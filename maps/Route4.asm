@@ -8,9 +8,9 @@
 	const ROUTE4_MEW
 
 Route4_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .HideMew
 
 .HideMew:
@@ -267,19 +267,19 @@ MtMoonSquareSignText:
 Route4_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  2,  5, MOUNT_MOON, 2
 	; The exit's destination.
 	warp_event 34,  4, CERULEAN_CAVE_1F, 1
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event 34, 3, -1, Route4CeruleanCaveEntrance
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  3,  7, BGEVENT_READ, MtMoonSquareSign
 	bg_event 10,  3, BGEVENT_ITEM, Route4HiddenUltraBall
 
-	db 7 ; object events
+	def_object_events
 	object_event 17, 14, SPRITE_AROMA_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerAromaLadyLavender, -1
 	object_event  9,  8, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolGirlHope, -1
 	object_event  9,  7, SPRITE_SCHOOL_BOY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolboyShane, -1

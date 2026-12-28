@@ -1,14 +1,14 @@
 ; Syntactic sugar macros
 
-lb: MACRO ; r, hi, lo
+MACRO lb ; r, hi, lo
 	ld \1, ((\2) & $ff) << 8 | ((\3) & $ff)
 ENDM
 
-ln: MACRO ; r, hi, lo
+MACRO ln ; r, hi, lo
 	ld \1, ((\2) & $f) << 4 | ((\3) & $f)
 ENDM
 
-ldpixel: MACRO
+MACRO ldpixel
 if _NARG >= 5
 	lb \1, \2 * 8 + \4, \3 * 8 + \5
 else
@@ -16,12 +16,12 @@ else
 endc
 ENDM
 
-depixel EQUS "ldpixel de,"
-bcpixel EQUS "ldpixel bc,"
+DEF depixel EQUS "ldpixel de,"
+DEF bcpixel EQUS "ldpixel bc,"
 
 ; Design patterns
 
-jumptable: MACRO
+MACRO jumptable
 	ld a, [\2]
 	ld e, a
 	ld d, 0
@@ -34,7 +34,7 @@ jumptable: MACRO
 	jp hl
 ENDM
 
-maskbits: MACRO
+MACRO maskbits
 ; masks just enough bits to cover the first argument
 ; the second argument is an optional shift amount
 ; e.g. "maskbits 26" becomes "and %00011111" (since 26 - 1 = %00011001)
@@ -45,10 +45,10 @@ maskbits: MACRO
 ; 	maskbits 26
 ; 	cp 26
 ; 	jr nc, .loop
-x = 1
+DEF x = 1
 rept 8
 if x + 1 < (\1)
-x = x << 1 | 1
+DEF x = x << 1 | 1
 endc
 endr
 if _NARG == 2
@@ -58,7 +58,7 @@ else
 endc
 ENDM
 
-calc_sine_wave: MACRO
+MACRO calc_sine_wave
 ; input: a = a signed 6-bit value
 ; output: a = d * sin(a * pi/32)
 	and %111111
@@ -105,7 +105,7 @@ if _NARG == 0
 endc
 ENDM
 
-fold_pokerus_strain: MACRO
+MACRO fold_pokerus_strain
 ; a = PokerusStatus. Box structs use bits 6-7 for the shiny/gender flags, so
 ; turn strains above 3 into 1-3. Only uses a and f.
 	cp $40

@@ -1011,23 +1011,16 @@ INCLUDE "engine/events/wishing_star.asm"
 
 INCLUDE "data/pokemon/technical_tutor.asm"
 
-SECTION "Burned Tower Ashes Palette", ROMX
-INCLUDE "engine/gfx/burned_tower_palette.asm"
-
 SECTION "Map Object Palettes", ROMX
-INCLUDE "engine/gfx/map_object_palettes.asm"
+INCLUDE "engine/overworld/object_palettes.asm"
 
 SECTION "Forest Rivalry", ROMX
 INCLUDE "engine/events/forest_rivalry.asm"
-INCLUDE "engine/events/shucks_palette.asm"
 
 INCLUDE "engine/tilesets/league_room_palettes.asm"
 INCLUDE "engine/tilesets/league_room_anims.asm"
 INCLUDE "engine/tilesets/ocean_water.asm"
 INCLUDE "engine/tilesets/glassy_pond.asm"
-
-SECTION "Goldenrod Shuckle Sign Palette", ROMX
-INCLUDE "engine/events/goldenrod_shuckle_sign.asm"
 
 SECTION "Trainer Pic Animations", ROMX
 INCLUDE "engine/battle/trainer_pic_anim.asm"
@@ -1090,3 +1083,5 @@ INCLUDE "engine/tcg/duel_case.asm"
 SECTION "Card Game Medals Page", ROMX
 
 INCLUDE "engine/tcg/medals_page.asm"
+
+INCLUDE "engine/text/compressed_text.asm"

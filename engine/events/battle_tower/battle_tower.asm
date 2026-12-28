@@ -91,9 +91,9 @@ RunBattleTowerTrainer:
 	call CloseSRAM
 	ld hl, wStringBuffer3
 	ld a, [wNrOfBeatenBattleTowerTrainers]
-	add "1"
+	add '1'
 	ld [hli], a
-	ld a, "@"
+	ld a, '@'
 	ld [hl], a
 
 .lost
@@ -156,7 +156,7 @@ ReadBTTrainerParty:
 
 .skip_mon_3
 ; Add the terminator character to each of these names
-	ld a, "@"
+	ld a, '@'
 	ld [wBT_OTTempMon1NameEnd - 1], a
 	ld [wBT_OTTempMon2NameEnd - 1], a
 	ld [wBT_OTTempMon3NameEnd - 1], a
@@ -177,7 +177,7 @@ ReadBTTrainerParty:
 	ld de, wOTPlayerName
 	ld bc, NAME_LENGTH - 1
 	call CopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 
 	ld hl, wBT_OTTempTrainerClass

@@ -70,18 +70,20 @@ CeruleanCaveTilePermissions::
 	dw wTileRight
 
 CeruleanCaveMewPinkFlash::
-; Mew uses the rock OBJ palette, so save and restore it.
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wOBPals1)
-	ldh [rSVBK], a
-	ld hl, wOBPals1 palette PAL_OW_ROCK
-rept 8
-	ld a, [hli]
-	push af
-endr
-	ld a, 1
-	ldh [rSVBK], a
+; Flash the party Mew's OBJ palette, wherever it is.
+	ld c, OBJCOLOR_PARTY_MEW
+	farcall GetObjectPaletteOfColor
+	ret c
+	ld a, c
+	add a
+	add a
+	add a
+	ld c, a
+	ld b, 0
+	ld hl, wOBPals1
+	add hl, bc
+	ld d, h
+	ld e, l
 	ld b, 3
 .pulse
 	push bc
@@ -89,35 +91,27 @@ endr
 	call .ShowPalette
 	ld c, 8
 	call DelayFrames
-	ld hl, .SoftPink
+	ld hl, .SoftPink ; its usual colors
 	call .ShowPalette
 	ld c, 8
 	call DelayFrames
 	pop bc
 	dec b
 	jr nz, .pulse
-	ld a, BANK(wOBPals1)
-	ldh [rSVBK], a
-	ld hl, wOBPals1 palette PAL_OW_ROCK + 7
-rept 8
-	pop af
-	ld [hld], a
-endr
-	pop af
-	ldh [rSVBK], a
-	jp .UpdateObjects
+	ret
 
 .ShowPalette
-	ld de, wOBPals1 palette PAL_OW_ROCK
+	push de
 	ld bc, 1 palettes
 	ld a, BANK(wOBPals1)
 	call FarCopyWRAM
-.UpdateObjects
 	ldh a, [rOBP0]
 	ld e, a
 	ldh a, [rOBP1]
 	ld d, a
-	jp DmgToCgbObjPals
+	call DmgToCgbObjPals
+	pop de
+	ret
 
 .BrightPink
 	RGB 31, 31, 31, 31, 15, 27, 31, 5, 20, 22, 0, 13

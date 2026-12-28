@@ -1849,7 +1849,15 @@ wMinutesSince:: db
 wHoursSince:: db
 wDaysSince:: db
 
-	ds 7
+wFishingRodUsed:: db ; for casting it again
+wInstantTextTimer:: db ; frames left before instant text may be replaced
+
+; colors of map objects (engine/overworld/object_palettes.asm)
+wObjColorsChanged:: db ; nonzero: hand out the OBJ palettes again
+wObjColorsHeld:: db ; OBJ palettes that must keep their PAL_OW_* colors
+wObjColorsWeather:: db ; hCurWeather when they were last handed out
+wShuckleSignPalette:: db ; OBJ palette of Goldenrod's Shuckle sign, or -1
+	ds 1
 
 wTempLoopCounter:: db
 
@@ -2126,9 +2134,6 @@ wJumpStdScriptBuffer:: ds 3
 NEXTU ; d02c
 ; phone script data
 wCheckedTime:: db
-wPhoneListIndex:: db
-wNumAvailableCallers:: db
-wAvailableCallers:: ds CONTACT_LIST_SIZE
 
 NEXTU ; d02c
 ; phone caller contact
@@ -3126,7 +3131,9 @@ wSafariBallsRemaining:: db ; dc79
 wSafariStepsRemaining::
 wSafariTimeRemaining:: dw ; dc7a
 
-wPhoneList:: ds CONTACT_LIST_SIZE ; dc7c
+; the numbers in the Pokégear, one bit per PHONE_* contact, then
+; PHONE_LIST_FLAGS (see UpgradePhoneList)
+wPhoneList:: ds OLD_CONTACT_LIST_SIZE ; dc7c
 ; dc86
 ; party follower (engine/overworld/follower.asm); uses former padding so the
 ; rest of the save data keeps its addresses
@@ -3143,7 +3150,7 @@ wFollowerHappinessSteps:: db ; +1 happiness when it wraps (every 1024 steps)
 wFollowerMenuAllowed::    db
 wFollowerIdentity::       ds 5 ; species, fingerprint (3 bytes), party size (FollowerSnapshotParty)
 wFollowerIdentityScratch:: ds 2
-wFollowerColorSlot::       db ; borrowed OBJ slot + 1 (0 = none), plus FOLLOWER_NO_*_F
+wFollowerColorSlot::       db ; no longer used
 
 ; Bug Catching Contest scoring.
 wContestBallsThisMon:: db ; thrown at the current mon
@@ -3731,6 +3738,25 @@ SECTION "Glassy Pond Camera", WRAMX, BANK[5]
 wGlassyPondCamera:: ds 2 ; x, y: wPlayerBGMapOffset + 16 * wX/YCoord while standing still
 wGlassyPondBaseX:: dw    ; OAM x of the map's left edge this frame
 wGlassyPondBaseY:: dw    ; OAM y of the map's top edge this frame
+
+
+SECTION "Saved Map Song", WRAMX, BANK[5]
+; audio/resume_song.asm
+wSavedSong::               db ; the map song that was stopped last, or MUSIC_NONE
+wSavedSongNoiseSampleSet:: db
+wSavedSongJumpConditions:: ds NUM_MUSIC_CHANS
+wSavedSongChannels::       ds wSFXChannels - wChannels
+
+
+SECTION "Object Palettes", WRAMX, BANK[5]
+; engine/overworld/object_palettes.asm
+wObjPaletteColors:: ds 8 ; the color set in each OBJ palette
+wObjPaletteFixed::  ds 8 ; color sets that can't move, or OBJCOLOR_NONE
+wObjPaletteUse::    ds 8 ; OBJPAL_*
+wObjColorKeys::     ds NUM_OBJECT_STRUCTS ; the set each object asks for + 1, or 0 (last one first)
+wObjColorsNeeded::  ds NUM_OBJECT_STRUCTS + 1 ; ends with OBJCOLOR_NONE
+wObjColorBuffer::   ds 1 palettes
+wObjPalettesShown:: db ; nonzero: the palettes aren't faded out
 
 
 SECTION "Double Battle RAM", WRAMX, BANK[5]

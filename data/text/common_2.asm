@@ -454,6 +454,11 @@ UnknownText_0x1c0965::
 	text "Not even a nibble!"
 	prompt
 
+_KeepFishingText::
+	text "Not even a nibble!"
+	line "Keep fishing?"
+	done
+
 UnknownText_0x1c099a::
 	text "You can't get off"
 	line "here!"
@@ -526,6 +531,20 @@ UnknownText_0x1c0a77::
 UnknownText_0x1c0aa9::
 	text "Nope! ITEMFINDER"
 	line "isn't responding."
+	prompt
+
+_ItemfinderRightHereText::
+	text "ITEMFINDER is"
+	line "going wild!"
+
+	para "The item must be"
+	line "right here!"
+	prompt
+
+_ItemfinderNothingLeftText::
+	text "Nope! There's no"
+	line "hidden item left"
+	cont "around here."
 	prompt
 
 UnknownText_0x1c0acc::

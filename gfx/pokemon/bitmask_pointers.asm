@@ -1,4 +1,5 @@
 BitmasksPointers:
+	table_width 2
 	dw BulbasaurBitmasks
 	dw IvysaurBitmasks
 	dw VenusaurBitmasks
@@ -504,6 +505,7 @@ BitmasksPointers:
 	dw BeldumBitmasks
 	dw MetangBitmasks
 	dw MetagrossBitmasks
+	assert_table_length NUM_POKEMON
 BitmasksPointersEnd:
 ; Gender appearance forms (graphics-only rows past the last species)
 	assert BUTTERFREE_FEMALE_FORM == NUM_POKEMON + 1

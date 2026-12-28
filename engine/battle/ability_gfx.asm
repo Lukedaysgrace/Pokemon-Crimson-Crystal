@@ -131,7 +131,7 @@ AbilityBannerDraw:
 .len_loop
 	ld a, [de]
 	inc de
-	cp "@"
+	cp '@'
 	jr z, .got_len
 	inc c
 	ld a, c
@@ -165,7 +165,7 @@ AbilityBannerDraw:
 	ret z
 	ld a, [de]
 	inc de
-	cp "@"
+	cp '@'
 	ret z
 	push bc
 	push de
@@ -275,7 +275,7 @@ CalculateAbilityBannerWidth:
 	ld c, 0
 .length_loop
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .length_done
 	inc c
 	ld a, c
@@ -375,7 +375,7 @@ SlideInBanner:
 	jr c, .loop
 	ret
 
-DOUBLES_CAP_OAM EQUS "(wVirtualOAM + 36 * SPRITEOAMSTRUCT_LENGTH)" ; player 36-37, enemy 38-39
+DEF DOUBLES_CAP_OAM EQUS "(wVirtualOAM + 36 * SPRITEOAMSTRUCT_LENGTH)" ; player 36-37, enemy 38-39
 
 DoublesBannerCapSprites:
 ; Doubles: draw the banner's slanted end as two sprites, so the scene shows
@@ -613,13 +613,13 @@ CopyStringToAbilityBank:
 	pop af
 	ld [de], a
 	inc de
-	cp "@"
+	cp '@'
 	jr z, .done
 	dec c
 	jr nz, .loop
 	; unterminated: force-terminate
 	dec de
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 .done
 	ld a, 1
@@ -648,17 +648,17 @@ GetAbilityGFXPkmnName:
 	ld c, MON_NAME_LENGTH
 .copy_loop
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .append
 	ld [de], a
 	inc de
 	dec c
 	jr nz, .copy_loop
 .append
-	ld a, "'s"
+	ld a, '\'s'
 	ld [de], a
 	inc de
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 	ret
 

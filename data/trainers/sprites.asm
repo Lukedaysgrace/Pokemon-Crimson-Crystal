@@ -1,4 +1,5 @@
 BTTrainerClassSprites:
+	table_width 1
 ; entries correspond to trainer classes
 	db SPRITE_FALKNER
 	db SPRITE_WHITNEY
@@ -113,3 +114,4 @@ BTTrainerClassSprites:
 	db SPRITE_POKEFAN_M ; POKEFANS (with SPRITE_POKEFAN_F)
 	db SPRITE_SCHOOL_BOY ; SCHOOL_KIDS (with SPRITE_SCHOOL_GIRL)
 	db SPRITE_LASS ; PICNIC_PALS (with SPRITE_PICNICKER_NEW)
+	assert_table_length NUM_TRAINER_CLASSES - 1

@@ -7,9 +7,9 @@
 	const TCGDECKMACHINEROOM_TECH8
 
 TcgDeckMachineRoom_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TcgAaronScript:
 	faceplayer
@@ -333,13 +333,13 @@ TcgFireDeckMachineText:
 TcgDeckMachineRoom_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  0,  5, TCG_MASON_LABORATORY, 3
 	warp_event  0,  6, TCG_MASON_LABORATORY, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 20 ; bg events
+	def_bg_events
 	bg_event  1,  1, BGEVENT_READ, TcgAutoDeckMachine
 	bg_event  2,  1, BGEVENT_READ, TcgAutoDeckMachine
 	bg_event  3,  1, BGEVENT_READ, TcgFightingDeckMachine
@@ -361,7 +361,7 @@ TcgDeckMachineRoom_MapEvents:
 	bg_event  1,  9, BGEVENT_READ, TcgSpareMachine
 	bg_event  2,  9, BGEVENT_READ, TcgSpareMachine
 
-	db 4 ; object events
+	def_object_events
 	object_event  5,  7, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgAaronScript, -1
 	object_event  3,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgTech6Script, -1
 	object_event  9,  7, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgTech7Script, -1

@@ -52,7 +52,7 @@
 	const SILVER_CAVE       ; 2f
 	const SHIVER_ISLE       ; 30
 
-KANTO_LANDMARK EQU const_value
+DEF KANTO_LANDMARK EQU const_value
 	const PALLET_TOWN       ; 31
 	const ROUTE_1           ; 32
 	const VIRIDIAN_CITY     ; 33
@@ -107,13 +107,14 @@ KANTO_LANDMARK EQU const_value
 	const THUNDER_ISLAND    ; 64
 	const ICE_ISLAND        ; 65
 	const CERULEAN_CAVE     ; 66 (appended to preserve existing location IDs)
+DEF NUM_LANDMARKS EQU const_value
 
 ; used in CaughtData
-GIFT_LOCATION  EQU $7e
-EVENT_LOCATION EQU $7f
+DEF GIFT_LOCATION  EQU $7e
+DEF EVENT_LOCATION EQU $7f
 
 ; Regions
 	const_def
 	const JOHTO_REGION ; 0
 	const KANTO_REGION ; 1
-NUM_REGIONS EQU const_value
+DEF NUM_REGIONS EQU const_value

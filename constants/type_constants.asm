@@ -6,7 +6,7 @@
 ; - TypeBoostItems (see data/types/type_boost_items.asm)
 	const_def
 
-PHYSICAL EQU const_value
+DEF PHYSICAL EQU const_value
 	const NORMAL
 	const FIGHTING
 	const FLYING
@@ -18,7 +18,7 @@ PHYSICAL EQU const_value
 	const GHOST
 	const STEEL
 
-UNUSED_TYPES EQU const_value
+DEF UNUSED_TYPES EQU const_value
 	const TYPE_10
 	const TYPE_11
 	const TYPE_12
@@ -29,9 +29,9 @@ UNUSED_TYPES EQU const_value
 	const TYPE_17
 	const TYPE_18
 	const CURSE_T
-UNUSED_TYPES_END EQU const_value
+DEF UNUSED_TYPES_END EQU const_value
 
-SPECIAL EQU const_value
+DEF SPECIAL EQU const_value
 	const FIRE
 	const WATER
 	const GRASS
@@ -41,11 +41,11 @@ SPECIAL EQU const_value
 	const DRAGON
 	const DARK
 	const FAIRY
-TYPES_END EQU const_value
+DEF TYPES_END EQU const_value
 
-NUM_TYPES EQU TYPES_END + UNUSED_TYPES - UNUSED_TYPES_END
+DEF NUM_TYPES EQU TYPES_END + UNUSED_TYPES - UNUSED_TYPES_END
 
 ; Hidden Power (see engine/battle/hidden_power.asm). Used if a mon's
 ; HiddenPowerType is 0.
-HIDDEN_POWER_DEFAULT_TYPE EQU DARK
-HIDDEN_POWER_BASE_POWER   EQU 70
+DEF HIDDEN_POWER_DEFAULT_TYPE EQU DARK
+DEF HIDDEN_POWER_BASE_POWER   EQU 70

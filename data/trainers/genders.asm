@@ -1,6 +1,7 @@
 ; Used by BattleTowerText
 
 BTTrainerClassGenders:
+	table_width 1
 ; entries correspond to trainer classes
 	db MALE   ; FALKNER
 	db FEMALE ; WHITNEY
@@ -115,3 +116,4 @@ BTTrainerClassGenders:
 	db MALE ; POKEFANS (mixed)
 	db MALE ; SCHOOL_KIDS (mixed)
 	db FEMALE ; PICNIC_PALS
+	assert_table_length NUM_TRAINER_CLASSES - 1

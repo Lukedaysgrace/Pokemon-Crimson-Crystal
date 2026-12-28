@@ -99,7 +99,7 @@ Kurt_SelectApricorn:
 	pop hl
 	ld de, SCREEN_WIDTH + 3
 	add hl, de
-	ld [hl], "×"
+	ld [hl], '×'
 	inc hl
 	ld de, wStringBuffer2
 	lb bc, 2, 4

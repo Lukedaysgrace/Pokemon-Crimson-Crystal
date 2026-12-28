@@ -1,5 +1,5 @@
-NONTALKABLE EQUS "db"
-TALKABLE    EQUS "db TALK +"
+DEF NONTALKABLE EQUS "db"
+DEF TALKABLE    EQUS "db TALK +"
 
 TileCollisionTable::
 ; entries correspond to COLL_* constants

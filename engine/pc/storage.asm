@@ -820,7 +820,7 @@ OpenPokeDB::
 	ld bc, SAVEMON_STRUCT_LENGTH
 	jp AddNTimes
 
-pokedb_section: MACRO
+MACRO pokedb_section
 ; bank, base address such that base + entry * SAVEMON_STRUCT_LENGTH addresses the record
 	db BANK(\1)
 	dw (\1) - (\2) * SAVEMON_STRUCT_LENGTH
@@ -1222,7 +1222,7 @@ GetBoxName::
 ; Writes the name of box b (1-based) to wStringBuffer1 (terminated).
 	ld c, 0
 	call CopyBoxName
-	ld a, "@"
+	ld a, '@'
 	ld [wStringBuffer1 + BOX_NAME_LENGTH], a
 	ret
 
@@ -1303,7 +1303,7 @@ InitializeBoxes::
 .name_loop
 	push bc
 	push hl
-	ld a, "@"
+	ld a, '@'
 	ld bc, BOX_NAME_LENGTH
 	call ByteFill
 	pop hl
@@ -1320,7 +1320,7 @@ InitializeBoxes::
 	ld h, d
 	ld l, e
 	ld a, c
-	ld b, "0"
+	ld b, '0'
 .tens_loop
 	sub 10
 	jr c, .ones
@@ -1328,10 +1328,10 @@ InitializeBoxes::
 	jr .tens_loop
 .ones
 	add 10
-	add "0"
+	add '0'
 	ld c, a
 	ld a, b
-	cp "0"
+	cp '0'
 	jr z, .no_tens
 	ld [hli], a
 .no_tens

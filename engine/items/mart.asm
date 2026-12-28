@@ -148,7 +148,7 @@ GetMart:
 	const STANDARDMART_QUIT           ; 4
 	const STANDARDMART_ANYTHINGELSE   ; 5
 
-STANDARDMART_EXIT EQU -1
+DEF STANDARDMART_EXIT EQU -1
 
 StandardMart:
 .loop
@@ -303,12 +303,12 @@ GetMartPrice:
 .CharToNybble:
 	ld a, [de]
 	inc de
-	cp " "
+	cp ' '
 	jr nz, .not_space
-	ld a, "0"
+	ld a, '0'
 
 .not_space
-	sub "0"
+	sub '0'
 	ret
 
 ReadMart:

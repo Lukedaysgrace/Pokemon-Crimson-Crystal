@@ -200,13 +200,12 @@
 	const SAFARI_BALL  ; c0
 	const SAIL_FOSSIL      ; c1
 
-add_tm: MACRO
+MACRO add_tm
 if !DEF(TM01)
-TM01 EQU const_value
+DEF TM01 EQU const_value
 	enum_start 1
 endc
-	define _\@_1, "TM_\1"
-	const _\@_1
+	const TM_\1
 	enum \1_TMNUM
 ENDM
 
@@ -265,14 +264,13 @@ ENDM
 	add_tm ZEN_HEADBUTT
 	add_tm POWER_GEM
 	add_tm WEATHER_BALL
-NUM_TMS_BEFORE_HMS EQU const_value - TM01
+DEF NUM_TMS_BEFORE_HMS EQU const_value - TM01
 
-add_hm: MACRO
+MACRO add_hm
 if !DEF(HM01)
-HM01 EQU const_value
+DEF HM01 EQU const_value
 endc
-	define _\@_1, "HM_\1"
-	const _\@_1
+	const HM_\1
 	enum \1_TMNUM
 ENDM
 
@@ -283,27 +281,27 @@ ENDM
 	add_hm FLASH        ; fc
 	add_hm WHIRLPOOL    ; fd
 	add_hm WATERFALL    ; fe
-NUM_HMS EQU const_value - HM01
+DEF NUM_HMS EQU const_value - HM01
 
 ; Uses the old $ff placeholder, so TMs and HMs keep their indexes.
 	add_tm DREAM_EATER
-NUM_TMS EQU NUM_TMS_BEFORE_HMS + 1
+DEF NUM_TMS EQU NUM_TMS_BEFORE_HMS + 1
 
-add_mt: MACRO
+MACRO add_mt
 	enum \1_TMNUM
 ENDM
 
 	add_mt FLAMETHROWER
 	add_mt THUNDERBOLT
 	add_mt ICE_BEAM
-NUM_TM_HM_TUTOR EQU __enum__ + -1
+DEF NUM_TM_HM_TUTOR EQU __enum__ + -1
 
-USE_SCRIPT_VAR EQU $00
-ITEM_FROM_MEM  EQU $ffff
+DEF USE_SCRIPT_VAR EQU $00
+DEF ITEM_FROM_MEM  EQU $ffff
 
 ; leftovers from red
-MOON_STONE_RED EQU $0a ; BURN_HEAL
-FULL_HEAL_RED  EQU $34 ; X_SPEED
+DEF MOON_STONE_RED EQU $0a ; BURN_HEAL
+DEF FULL_HEAL_RED  EQU $34 ; X_SPEED
 
 ; Expanded catalogue. Existing item indices remain stable.
 	const_def $101
@@ -358,5 +356,5 @@ FULL_HEAL_RED  EQU $34 ; X_SPEED
 	const RETIRED_CARD_CASE
 	const MOOMOO_FUDGE
 	const DUEL_CASE ; the card game's
-NUM_ITEM_INDEXES EQU const_value - 1
+DEF NUM_ITEM_INDEXES EQU const_value - 1
 	assert NUM_ITEM_INDEXES < $ff00

@@ -1,27 +1,27 @@
 ; Scripts of the card clubs. See engine/tcg/specials.asm and
 ; engine/tcg/progress.asm.
 
-checkcardevent: MACRO
+MACRO checkcardevent
 	setval \1 ; CARD_EVENT_*
 	callasm CheckCardEvent
 ENDM
 
-setcardevent: MACRO
+MACRO setcardevent
 	setval \1
 	callasm SetCardEvent
 ENDM
 
-readcardcounter: MACRO
+MACRO readcardcounter
 	setval \1 ; CARD_COUNTER_*
 	callasm ReadCardCounter
 ENDM
 
-addcardcounter: MACRO
+MACRO addcardcounter
 	setval \1
 	callasm AddCardCounter
 ENDM
 
-card_trade: MACRO
+MACRO card_trade
 ; Trades one card for another, once.
 ; \1: name, for \1AskText (a question), \1NoText, \1NoneText (has none),
 ; \1InDeckText (only in a deck), \1YesText, \1TradedText and \1AfterText
@@ -72,7 +72,7 @@ card_trade: MACRO
 	end
 ENDM
 
-card_duelist: MACRO
+MACRO card_duelist
 ; \1: name, for \1AskText (a question), \1NoText, \1YesText, \1WonText,
 ; \1AfterText (after the packs), \1LostText and \1AgainText (Ask, once beaten)
 ; \2: TCG_*_DECK
@@ -120,7 +120,7 @@ card_duelist: MACRO
 	farsjump CardClubNoDeckScript
 ENDM
 
-card_club_master: MACRO
+MACRO card_club_master
 ; A Club Master: like above, but needs any two of the three members beaten first
 ; and gives a medal.
 ; \3, \4, \5: the members' decks
@@ -208,7 +208,7 @@ card_club_master: MACRO
 	farsjump CardClubNoDeckScript
 ENDM
 
-card_club_visitor: MACRO
+MACRO card_club_visitor
 ; the callback of an entrance: show Ronald, Imakuni? or neither of them. They are hidden
 ; by EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 and _2.
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
@@ -227,7 +227,7 @@ card_club_visitor: MACRO
 	return
 ENDM
 
-card_deck_machine: MACRO
+MACRO card_deck_machine
 ; An Auto Deck Machine that needs a medal.
 ; \1: name, for \1Text (a question) and \1OffText; \2: the Master's deck
 ; \3: TCG_*_MACHINE
@@ -251,7 +251,7 @@ card_deck_machine: MACRO
 	end
 ENDM
 
-card_duel_aaron: MACRO
+MACRO card_duel_aaron
 ; \1: TCG_*_DECK. For TcgAaronScript.
 	writetext TcgAaronYesText
 	waitbutton
@@ -261,7 +261,7 @@ card_duel_aaron: MACRO
 	sjump .Won
 ENDM
 
-card_cup_round: MACRO
+MACRO card_cup_round
 ; A round of the Challenge Cup. \1: round, from 0
 ; \2: opponent (wStringBuffer3); \3: the player won; \4: where to go if not
 	setval \1
@@ -287,7 +287,7 @@ card_cup_round: MACRO
 	disappear TCGCHALLENGEHALL_OPPONENT
 ENDM
 
-card_dome_enter: MACRO
+MACRO card_dome_enter
 ; A Grand Master comes to the table. Objects off screen can't walk, so start
 ; at the gate.
 	disappear \1

@@ -7,7 +7,7 @@ InitDisplayForHallOfFame:
 	call LoadFontsBattleExtra
 	hlbgcoord 0, 0
 	ld bc, vBGMap1 - vBGMap0
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	hlcoord 0, 0, wAttrMap
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
@@ -36,7 +36,7 @@ InitDisplayForRedCredits:
 	call LoadFontsBattleExtra
 	hlbgcoord 0, 0
 	ld bc, vBGMap1 - vBGMap0
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	hlcoord 0, 0, wAttrMap
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
@@ -65,7 +65,7 @@ ResetDisplayBetweenHallOfFameMons:
 	ldh [rSVBK], a
 	ld hl, wDecompressScratch
 	ld bc, wScratchAttrMap - wDecompressScratch
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	hlbgcoord 0, 0
 	ld de, wDecompressScratch

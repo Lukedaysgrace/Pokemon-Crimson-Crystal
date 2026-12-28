@@ -187,7 +187,7 @@ def build_frames():
 def collision_values():
     vals = {}
     for line in read('constants/collision_constants.asm').splitlines():
-        m = re.match(r'\s*(COLL_\w+)\s+EQU\s+\$([0-9a-fA-F]+)', line)
+        m = re.match(r'\s*(?:DEF\s+)?(COLL_\w+)\s+EQU\s+\$([0-9a-fA-F]+)', line)
         if m:
             vals[m.group(1)] = int(m.group(2), 16)
     return vals

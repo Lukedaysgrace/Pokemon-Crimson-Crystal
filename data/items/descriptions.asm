@@ -1,4 +1,5 @@
 ItemDescriptions:
+	table_width 2
 ; entries correspond to item ids
 	dw MasterBallDesc
 	dw UltraBallDesc
@@ -312,6 +313,7 @@ ItemDescriptions:
 	dw QuestionMarkDesc ; retired $0135
 	dw MoomooFudgeDesc
 	dw DuelCaseDesc
+	assert_table_length NUM_ITEM_INDEXES
 
 DuelCaseDesc:
 	db   "Holds your decks"

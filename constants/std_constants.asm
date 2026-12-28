@@ -54,3 +54,4 @@
 	enum gamecornercoinvendor
 	enum happinesschecknpc
 	enum pokecenterchansey
+DEF NUM_STD_SCRIPTS EQU __enum__

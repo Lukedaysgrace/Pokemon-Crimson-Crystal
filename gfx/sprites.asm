@@ -359,7 +359,7 @@ CeladonSuperNerdSpriteGFX::    INCBIN "gfx/sprites/celadon_super_nerd.2bpp"
 CeladonRocketSpriteGFX::       INCBIN "gfx/sprites/celadon_rocket.2bpp"
 
 SECTION "Celadon Hotel Kitchen Sprites", ROMX
-; Chef: from Rage Blue, recolored (see LoadHotelKitchenObjectPalette).
+; Chef: from Rage Blue, recolored (see OBJCOLOR_CHEF).
 ; Waitress: from Polished Crystal.
 HotelChefSpriteGFX::     INCBIN "gfx/sprites/hotel_chef.2bpp"
 HotelWaitressSpriteGFX:: INCBIN "gfx/sprites/hotel_waitress.2bpp"

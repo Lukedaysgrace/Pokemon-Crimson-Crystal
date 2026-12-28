@@ -13,46 +13,46 @@
 ; $05 DONE   battle over, party restored
 ; $FF ERROR  request rejected
 
-DEBUGSTATE_IDLE  EQU $00
-DEBUGSTATE_MENU  EQU $01
-DEBUGSTATE_INIT  EQU $02
-DEBUGSTATE_READY EQU $03
-DEBUGSTATE_WAIT  EQU $04
-DEBUGSTATE_DONE  EQU $05
-DEBUGSTATE_ERROR EQU $FF
+DEF DEBUGSTATE_IDLE  EQU $00
+DEF DEBUGSTATE_MENU  EQU $01
+DEF DEBUGSTATE_INIT  EQU $02
+DEF DEBUGSTATE_READY EQU $03
+DEF DEBUGSTATE_WAIT  EQU $04
+DEF DEBUGSTATE_DONE  EQU $05
+DEF DEBUGSTATE_ERROR EQU $FF
 
-DEBUGFLAG_AUTO EQU 0 ; bit of wDebugBattleFlags
-DEBUGFLAG_DOUBLE EQU 1 ; double battle (engine/battle/double_battle*.asm)
-DEBUGFLAG_SIX EQU 2 ; slots 5 and 6 reuse the blocks of 3 and 4
+DEF DEBUGFLAG_AUTO EQU 0 ; bit of wDebugBattleFlags
+DEF DEBUGFLAG_DOUBLE EQU 1 ; double battle (engine/battle/double_battle*.asm)
+DEF DEBUGFLAG_SIX EQU 2 ; slots 5 and 6 reuse the blocks of 3 and 4
 
 ; wDebugMoveScript: 1-4 use a move, $80-$83 switch to a party slot, $ff runs.
-DEBUGACTION_RUN EQU $ff
+DEF DEBUGACTION_RUN EQU $ff
 
 ; wDebugControl commands, written by the test tools
-DEBUGCTL_CONTINUE EQU 1 ; raised wDebugTurnTarget; run more turns
-DEBUGCTL_END      EQU 2 ; end the battle now
+DEF DEBUGCTL_CONTINUE EQU 1 ; raised wDebugTurnTarget; run more turns
+DEF DEBUGCTL_END      EQU 2 ; end the battle now
 
 ; Offsets into a per-side request block (wDebugPlayer1/2, wDebugEnemy)
-dbg_SPECIES      EQU  0 ; dw, 0 = unused (player 2 only)
-dbg_LEVEL        EQU  2
-dbg_ABILSLOT     EQU  3 ; 0-1, or 2 = hidden ability
-dbg_ABILOVERRIDE EQU  4 ; 0 = none, $ff = NO_ABILITY, else forced post-entry
-dbg_ITEM         EQU  5
-dbg_MOVES        EQU  6 ; 4 x dw, all 0 = keep learnset
-dbg_DVS          EQU 14 ; dw
-dbg_HPPCT        EQU 16 ; 1-100; 0 = 100
-dbg_STATUS       EQU 17 ; raw status byte
-dbg_STATLEVELS   EQU 18 ; ds 7; [0] = 0 -> keep
-dbg_SUBSTATUS    EQU 25 ; ds 5; ORed into w{Player,Enemy}SubStatus1-5
+DEF dbg_SPECIES      EQU  0 ; dw, 0 = unused (player 2 only)
+DEF dbg_LEVEL        EQU  2
+DEF dbg_ABILSLOT     EQU  3 ; 0-1, or 2 = hidden ability
+DEF dbg_ABILOVERRIDE EQU  4 ; 0 = none, $ff = NO_ABILITY, else forced post-entry
+DEF dbg_ITEM         EQU  5
+DEF dbg_MOVES        EQU  6 ; 4 x dw, all 0 = keep learnset
+DEF dbg_DVS          EQU 14 ; dw
+DEF dbg_HPPCT        EQU 16 ; 1-100; 0 = 100
+DEF dbg_STATUS       EQU 17 ; raw status byte
+DEF dbg_STATLEVELS   EQU 18 ; ds 7; [0] = 0 -> keep
+DEF dbg_SUBSTATUS    EQU 25 ; ds 5; ORed into w{Player,Enemy}SubStatus1-5
                         ; post-entry (player1/enemy only; player2's field
                         ; is ignored - substatus belongs to the active mon)
-dbg_ITEM_HIGH    EQU 30
-dbg_SIZE         EQU 31
+DEF dbg_ITEM_HIGH    EQU 30
+DEF dbg_SIZE         EQU 31
 
-DEBUG_WRAM_BANK EQU 2
-DEBUG_TEXT_RAM_LOG_ENTRIES EQU 16
-DEBUG_TEXT_RAM_ENTRY_SIZE EQU 20
-DEBUG_ABILITY_LOG_ENTRIES EQU 16
+DEF DEBUG_WRAM_BANK EQU 2
+DEF DEBUG_TEXT_RAM_LOG_ENTRIES EQU 16
+DEF DEBUG_TEXT_RAM_ENTRY_SIZE EQU 20
+DEF DEBUG_ABILITY_LOG_ENTRIES EQU 16
 
 SECTION "Debug Battle Tester", ROMX, BANK[$8F]
 
@@ -103,11 +103,11 @@ DebugLogTextRam::
 	ldh [rSVBK], a
 	pop af
 	ld [hli], a
-	cp "@"
+	cp '@'
 	jr z, .restore
 	dec c
 	jr nz, .copy
-	ld a, "@" ; malformed/long input: keep the trace itself bounded
+	ld a, '@' ; malformed/long input: keep the trace itself bounded
 	ld [hl], a
 
 .restore
@@ -1567,14 +1567,14 @@ DebugMenuRedrawSoft:
 	ld de, SCREEN_WIDTH
 	ld b, 12
 .clear_cursor_col
-	ld [hl], " "
+	ld [hl], ' '
 	add hl, de
 	dec b
 	jr nz, .clear_cursor_col
 	hlcoord 0, 14
 	ld bc, SCREEN_WIDTH * 2
 .clear_footer
-	ld a, " "
+	ld a, ' '
 	ld [hli], a
 	dec bc
 	ld a, b
@@ -1619,7 +1619,7 @@ DebugMenuRedrawSoft:
 	dec a
 	jr .mul
 .at_row
-	ld [hl], "▶"
+	ld [hl], '▶'
 	; footer: name of the selected value
 	call DebugDrawDetail
 	call WaitBGMap
@@ -1913,11 +1913,11 @@ DebugSpeciesNameByIndex:
 	ld de, wStringBuffer1
 	ld bc, 10
 	call FarCopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [wStringBuffer1 + 10], a
 	ret
 .bad
-	ld a, "@"
+	ld a, '@'
 	ld [wStringBuffer1], a
 	ret
 
@@ -1939,7 +1939,7 @@ DebugMoveNameByIndex:
 	ld a, BANK(MoveNames)
 	call GetFarByte
 	inc hl
-	cp "@"
+	cp '@'
 	jr nz, .next_char
 	dec bc
 	jr .skip_strings
@@ -1956,7 +1956,7 @@ DebugMoveNameByIndex:
 	jr nz, .copy_char
 	ret
 .bad
-	ld a, "@"
+	ld a, '@'
 	ld [wStringBuffer1], a
 	ret
 

@@ -150,3 +150,4 @@
 
 ; imported from CryEd
 	const CRY_AMAURA
+DEF NUM_CRIES EQU const_value

@@ -3,9 +3,9 @@
 	const VIRIDIANFORESTNORTHGATE_GRAMPS
 
 ViridianForestNorthGate_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 ViridianForestNorthGateSuperNerdScript:
 	jumptextfaceplayer ViridianForestNorthGateSuperNerdText
@@ -37,17 +37,17 @@ ViridianForestNorthGateGrampsText:
 ViridianForestNorthGate_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  4,  0, ROUTE_2, 2
 	warp_event  5,  0, ROUTE_2, 2
 	warp_event  4,  7, VIRIDIAN_FOREST, 1
 	warp_event  5,  7, VIRIDIAN_FOREST, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 2 ; object events
+	def_object_events
 	; Pace on the side aisles, keeping the center and both exits clear.
 	object_event  2,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianForestNorthGateSuperNerdScript, -1
 	object_event  7,  4, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ViridianForestNorthGateGrampsScript, -1

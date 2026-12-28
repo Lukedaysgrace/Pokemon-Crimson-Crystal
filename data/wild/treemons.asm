@@ -1,4 +1,5 @@
 TreeMons:
+	table_width 2
 ; entries correspond to TREEMON_SET_* constants
 	dw TreeMonSet_City
 	dw TreeMonSet_Canyon
@@ -16,6 +17,7 @@ TreeMons:
 	dw TreeMonSet_CanyonLate
 	dw TreeMonSet_KantoLate
 	dw TreeMonSet_RockWell
+	assert_table_length NUM_TREEMON_SETS
 
 ; Two tables each (common, rare).
 ; Structure:

@@ -9,9 +9,9 @@
 	const SEAFOAMISLANDSB3F_POKE_BALL2
 
 SeafoamIslandsB3F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 3 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .Currents
 	callback MAPCALLBACK_OBJECTS, .Dam
 	callback MAPCALLBACK_CMDQUEUE, .SetUpStoneTable
@@ -114,7 +114,7 @@ SeafoamIslandsB3FHiddenRareCandy:
 SeafoamIslandsB3F_MapEvents:
 	db 0, 0 ; filler
 
-	db 9 ; warp events
+	def_warp_events
 	warp_event  5, 12, SEAFOAM_ISLANDS_B2F, 2
 	warp_event  8,  6, SEAFOAM_ISLANDS_B4F, 1
 	warp_event 25,  4, SEAFOAM_ISLANDS_B4F, 2
@@ -125,15 +125,15 @@ SeafoamIslandsB3F_MapEvents:
 	warp_event  3, 16, SEAFOAM_ISLANDS_B4F, 3 ; hole
 	warp_event  6, 16, SEAFOAM_ISLANDS_B4F, 3 ; hole
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event 20, 17, -1, SeafoamIslandsB3FFallsLeftScript
 	coord_event 21, 17, -1, SeafoamIslandsB3FFallsRightScript
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event 26, 12, BGEVENT_ITEM, SeafoamIslandsB3FHiddenMaxRevive
 	bg_event  7,  6, BGEVENT_ITEM, SeafoamIslandsB3FHiddenRareCandy
 
-	db 8 ; object events
+	def_object_events
 	object_event  5, 14, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SeafoamIslandsBoulder, EVENT_SEAFOAM_B3F_BOULDER_1_FELL
 	object_event  3, 15, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SeafoamIslandsBoulder, EVENT_SEAFOAM_B3F_BOULDER_2_FELL
 	object_event  8, 14, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SeafoamIslandsBoulder, EVENT_SEAFOAM_B3F_BOULDER_3_FELL

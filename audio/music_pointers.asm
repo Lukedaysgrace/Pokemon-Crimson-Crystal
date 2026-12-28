@@ -1,6 +1,7 @@
 ; See song sections in audio.asm.
 
 Music:
+	table_width 3
 ; entries correspond to MUSIC_* constants
 	dba Music_Nothing
 	dba Music_TitleScreen
@@ -143,3 +144,4 @@ Music:
 	dba Music_VermilionCityNight      ; MUSIC_VERMILION_CITY_NIGHT
 	dba Music_CeladonCity_Night       ; MUSIC_CELADON_CITY_NIGHT
 	dba Music_LavenderTownNight       ; MUSIC_LAVENDER_TOWN_NIGHT
+	assert_table_length NUM_MUSIC_SONGS

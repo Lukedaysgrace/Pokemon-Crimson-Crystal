@@ -4,9 +4,9 @@
 	const SAFARIZONE_POKE_BALL3
 
 SafariZone_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .StartGame
 
 ; Does nothing if a game is already running.
@@ -38,19 +38,19 @@ SafariZoneHiddenPPUp:
 SafariZone_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 27, 47, SAFARI_ZONE_LOBBY, 1
 	warp_event 28,  0, SAFARI_ZONE_NORTH, 1
 	warp_event 29,  0, SAFARI_ZONE_NORTH, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  8, 12, BGEVENT_ITEM, SafariZoneHiddenRareCandy
 	bg_event 19, 25, BGEVENT_ITEM, SafariZoneHiddenNugget
 	bg_event 31, 18, BGEVENT_ITEM, SafariZoneHiddenPPUp
 
-	db 3 ; object events
+	def_object_events
 	object_event 38, 16, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneWaterStone, EVENT_SAFARI_ZONE_WATER_STONE
 	object_event 12, 26, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneMoonStone, EVENT_SAFARI_ZONE_MOON_STONE
 	object_event 44, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneLeafStone, EVENT_SAFARI_ZONE_LEAF_STONE

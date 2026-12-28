@@ -158,6 +158,13 @@ VBlank0::
 	ld [wTextDelayFrames], a
 .ok2
 
+	ld hl, wInstantTextTimer
+	ld a, [hl]
+	and a
+	jr z, .ok3
+	dec [hl]
+.ok3
+
 	call Joypad
 
 	ld a, BANK(_UpdateSound)

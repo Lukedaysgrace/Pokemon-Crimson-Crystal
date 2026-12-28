@@ -62,4 +62,4 @@
 	const PAL_ICON_PURPLE ; 7
 
 ; party menu caught ball icons (BG tiles in vTiles2; see PartyMenuBallGFX)
-PARTYMENU_BALL_TILE EQU $40
+DEF PARTYMENU_BALL_TILE EQU $40

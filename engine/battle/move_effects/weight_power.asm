@@ -134,7 +134,7 @@ GetSpeciesWeightHG:
 	ld a, b
 	call GetFarByte
 	inc hl
-	cp "@"
+	cp '@'
 	jr nz, .skip_category
 	inc hl ; skip height
 	inc hl

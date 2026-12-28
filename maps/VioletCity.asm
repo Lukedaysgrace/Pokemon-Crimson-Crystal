@@ -10,11 +10,11 @@
 	const VIOLETCITY_CRYSTAL
 
 VioletCity_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene0 ; SCENE_DEFAULT
 	scene_script .DummyScene1 ; SCENE_FINISHED
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 
 .DummyScene0:
@@ -436,7 +436,7 @@ VioletCityTownSignRockClub:
 VioletCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 10 ; warp events
+	def_warp_events
 	warp_event  9, 17, VIOLET_MART, 2
 	warp_event 18, 17, VIOLET_GYM, 1
 	warp_event 30, 17, EARLS_POKEMON_ACADEMY, 1
@@ -448,10 +448,10 @@ VioletCity_MapEvents:
 	warp_event 39, 25, ROUTE_31_VIOLET_GATE, 2
 	warp_event  5,  7, TCG_ROCK_CLUB_ENTRANCE, 1
 
-	db 1 ; coord events
+	def_coord_events
 	coord_event 27, 21, -1, VioletCityCrystalSceneLow
 
-	db 8 ; bg events
+	def_bg_events
 	bg_event 24, 20, BGEVENT_READ, VioletCitySign
 	bg_event 15, 17, BGEVENT_READ, VioletGymSign
 	bg_event 26, 15, BGEVENT_READ, SproutTowerSign
@@ -461,7 +461,7 @@ VioletCity_MapEvents:
 	bg_event 37, 14, BGEVENT_ITEM, VioletCityHiddenHyperPotion
 	bg_event  6,  7, BGEVENT_READ, VioletCityTownSignRockClub
 
-	db 9 ; object events
+	def_object_events
 	object_event 13, 16, SPRITE_FAT_GUY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityEarlScript, EVENT_VIOLET_CITY_EARL
 	object_event 28, 28, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityLassScript, -1
 	object_event 24, 14, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VioletCitySuperNerdScript, -1

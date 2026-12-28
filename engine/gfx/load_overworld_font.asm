@@ -5,7 +5,7 @@ LoadOverworldFont::
 	call .CopyTiles
 
 	ld de, OverworldFontSpaceGFX
-	ld hl, vTiles2 tile " "
+	ld hl, vTiles2 tile ' '
 	lb bc, BANK(OverworldFontSpaceGFX), 1
 .CopyTiles
 	ld a, [wSpriteFlags]

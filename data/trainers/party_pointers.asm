@@ -1,6 +1,7 @@
 ; Groups are defined in data/trainers/parties.asm.
 
 TrainerGroups:
+	table_width 3
 ; entries correspond to trainer classes (see constants/trainer_constants.asm)
 	dba FalknerGroup
 	dba WhitneyGroup
@@ -115,3 +116,4 @@ TrainerGroups:
 	dba PokefansGroup ; POKEFANS
 	dba SchoolKidsGroup ; SCHOOL_KIDS
 	dba PicnicPalsGroup ; PICNIC_PALS
+	assert_table_length NUM_TRAINER_CLASSES - 1

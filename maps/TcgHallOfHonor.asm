@@ -1,9 +1,9 @@
 ; The Hall of Honor: the four Legendary Cards.
 
 TcgHallOfHonor_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TcgLegendaryCards:
 	checkcardevent CARD_EVENT_LEGENDARY_CARDS
@@ -87,16 +87,16 @@ TcgLegendaryDeckMachineOffText:
 TcgHallOfHonor_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  5, 12, TCG_POKEMON_DOME, 3
 	warp_event  6, 12, TCG_POKEMON_DOME, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 4 ; bg events
+	def_bg_events
 	bg_event  5,  5, BGEVENT_READ, TcgLegendaryCards
 	bg_event  6,  5, BGEVENT_READ, TcgLegendaryCards
 	bg_event  5,  1, BGEVENT_READ, TcgLegendaryDeckMachine
 	bg_event  6,  1, BGEVENT_READ, TcgLegendaryDeckMachine
 
-	db 0 ; object events
+	def_object_events

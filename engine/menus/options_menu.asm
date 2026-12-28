@@ -100,9 +100,10 @@ GetOptionPointer:
 	dw Options_Cancel
 
 	const_def
-	const OPT_TEXT_SPEED_FAST ; 0
-	const OPT_TEXT_SPEED_MED  ; 1
-	const OPT_TEXT_SPEED_SLOW ; 2
+	const OPT_TEXT_SPEED_INST ; 0
+	const OPT_TEXT_SPEED_FAST ; 1
+	const OPT_TEXT_SPEED_MED  ; 2
+	const OPT_TEXT_SPEED_SLOW ; 3
 
 Options_TextSpeed:
 	call GetTextSpeed
@@ -114,7 +115,7 @@ Options_TextSpeed:
 	ld a, c ; right pressed
 	cp OPT_TEXT_SPEED_SLOW
 	jr c, .Increase
-	ld c, OPT_TEXT_SPEED_FAST + -1
+	ld c, OPT_TEXT_SPEED_INST + -1
 
 .Increase:
 	inc c
@@ -153,19 +154,23 @@ Options_TextSpeed:
 
 .Strings:
 ; entries correspond to OPT_TEXT_SPEED_* constants
+	dw .Instant
 	dw .Fast
 	dw .Mid
 	dw .Slow
 
-.Fast: db "FAST@"
-.Mid:  db "MID @"
-.Slow: db "SLOW@"
+.Instant: db "INSTANT@"
+.Fast:    db "FAST   @"
+.Mid:     db "MID    @"
+.Slow:    db "SLOW   @"
 
 GetTextSpeed:
 ; converts TEXT_DELAY_* value in a to OPT_TEXT_SPEED_* value in c,
 ; with previous/next TEXT_DELAY_* values in d/e
 	ld a, [wOptions]
 	and TEXT_DELAY_MASK
+	assert TEXT_DELAY_INST == 0
+	jr z, .instant
 	cp TEXT_DELAY_SLOW
 	jr z, .slow
 	cp TEXT_DELAY_FAST
@@ -177,12 +182,17 @@ GetTextSpeed:
 
 .slow
 	ld c, OPT_TEXT_SPEED_SLOW
-	lb de, TEXT_DELAY_MED, TEXT_DELAY_FAST
+	lb de, TEXT_DELAY_MED, TEXT_DELAY_INST
+	ret
+
+.instant
+	ld c, OPT_TEXT_SPEED_INST
+	lb de, TEXT_DELAY_SLOW, TEXT_DELAY_FAST
 	ret
 
 .fast
 	ld c, OPT_TEXT_SPEED_FAST
-	lb de, TEXT_DELAY_SLOW, TEXT_DELAY_MED
+	lb de, TEXT_DELAY_INST, TEXT_DELAY_MED
 	ret
 
 Options_BattleScene:
@@ -479,7 +489,7 @@ UpdateFrame:
 	inc a ; frames are numbered 1-20 on screen
 	ld [wStringBuffer2], a
 	hlcoord 16, 15 ; where on the screen the number is drawn
-	ld a, " "
+	ld a, ' '
 	ld [hli], a ; clear a stale leading digit (PrintNum skips lead positions)
 	ld [hld], a
 	ld de, wStringBuffer2
@@ -551,7 +561,7 @@ Options_UpdateCursorPosition:
 	ld de, SCREEN_WIDTH
 	ld c, $10
 .loop
-	ld [hl], " "
+	ld [hl], ' '
 	add hl, de
 	dec c
 	jr nz, .loop
@@ -559,5 +569,5 @@ Options_UpdateCursorPosition:
 	ld bc, 2 * SCREEN_WIDTH
 	ld a, [wJumptableIndex]
 	call AddNTimes
-	ld [hl], "▶"
+	ld [hl], '▶'
 	ret

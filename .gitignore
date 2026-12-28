@@ -25,6 +25,7 @@ Thumbs.db
 *.sym
 *.map
 *.sav
+/freespace.png
 
 # Temporary build tools
 .tmpbuild/

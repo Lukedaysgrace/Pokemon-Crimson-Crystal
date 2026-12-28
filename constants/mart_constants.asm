@@ -49,3 +49,4 @@
 	const MART_EXPANDED_1
 	const MART_EXPANDED_3
 	const MART_SHUCKS
+DEF NUM_MARTS EQU const_value

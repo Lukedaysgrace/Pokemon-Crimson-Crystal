@@ -7,6 +7,7 @@
 	dbw -1, -1 ; unused
 	dbw -1, -1 ; unused
 PokemonPicPointers::
+	table_width 6
 ; entries correspond to Pokémon species, two apiece (first index is 0)
 	dbw -1, -1 ; unused
 	dbw -1, -1 ; unused
@@ -1023,6 +1024,7 @@ PokemonPicPointers::
 	dba MetangBackpic
 	dba MetagrossFrontpic
 	dba MetagrossBackpic
+	assert_table_length NUM_POKEMON + 1 ; from 0
 ; Gender appearance forms (graphics-only rows past the last species)
 ButterfreeFemalePicPointers:
 	assert ButterfreeFemalePicPointers == PokemonPicPointers + BUTTERFREE_FEMALE_FORM * 6

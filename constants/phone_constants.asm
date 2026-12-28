@@ -40,6 +40,7 @@
 	const PHONE_BUENA
 	const PHONE_OAK_CALL
 	const PHONE_CRYSTAL
+DEF NUM_PHONE_CONTACTS EQU const_value
 
 ; SpecialPhoneCallList indexes (see data/phone/special_calls.asm)
 	const_def
@@ -72,7 +73,11 @@
 	const PHONE_CONTACT_SCRIPT2_BANK
 	const PHONE_CONTACT_SCRIPT2_ADDR_LO
 	const PHONE_CONTACT_SCRIPT2_ADDR_HI
-PHONE_CONTACT_SIZE EQU const_value
+DEF PHONE_CONTACT_SIZE EQU const_value
 
-; maximum number of pokegear contacts
-CONTACT_LIST_SIZE EQU 10
+; wPhoneList holds one bit per contact, then PHONE_LIST_FLAGS. Older saves have a
+; list of ten contacts here, and none of their IDs is this high.
+DEF OLD_CONTACT_LIST_SIZE EQU 10
+DEF PHONE_LIST_FORMAT EQU (NUM_PHONE_CONTACTS + 7) / 8 ; offset of PHONE_LIST_FLAGS
+	assert PHONE_LIST_FORMAT < OLD_CONTACT_LIST_SIZE
+DEF PHONE_LIST_FLAGS EQU $ff

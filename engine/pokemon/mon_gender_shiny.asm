@@ -233,7 +233,7 @@ IsClonePokemon:
 	and a
 	ret
 
-NUM_ELM_STARTERS EQU 6
+DEF NUM_ELM_STARTERS EQU 6
 
 GetStarterShininess::
 ; Carry and a = MON_SHINY_FLAG or 0 if wCurPartySpecies is one of Elm's

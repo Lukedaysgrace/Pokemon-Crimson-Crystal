@@ -3,6 +3,7 @@
 	dw 0 ; padding
 
 BattleCommandPointers:
+	table_width 2
 ; entries correspond to macros/scripts/battle_commands.asm
 	dw BattleCommand_CheckTurn
 	dw BattleCommand_CheckObedience
@@ -225,3 +226,4 @@ BattleCommandPointers:
 	dw BattleCommand_ResetFoeStats
 	dw BattleCommand_ElectroBallPower
 	dw BattleCommand_JawLock
+	assert_table_length NUM_EFFECT_COMMANDS

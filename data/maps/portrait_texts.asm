@@ -1510,13 +1510,13 @@ PortraitTexts:
 	db 0
 	dba NeighborText
 	db 0
+	dba PlayersHouse1FTVText
+	db 0
 	dba SinkText
 	db 0
 	dba SoWhatWasProfElmsErrandText
 	db PORTRAIT_MOM
 	dba StoveText
-	db 0
-	dba TVText
 	db 0
 ; RadioTower4F
 	dba Executivem2AfterBattleText

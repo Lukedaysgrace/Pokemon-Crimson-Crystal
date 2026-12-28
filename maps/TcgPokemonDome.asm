@@ -8,9 +8,9 @@
 	const TCGPOKEMONDOME_RONALD
 
 TcgPokemonDome_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .HideRonald
 
 .HideRonald:
@@ -692,21 +692,21 @@ TcgDomeHallDoorText:
 TcgPokemonDome_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  7, 15, TCG_POKEMON_DOME_ENTRANCE, 3
 	warp_event  8, 15, TCG_POKEMON_DOME_ENTRANCE, 4
 	warp_event  7,  1, TCG_HALL_OF_HONOR, 1
 	warp_event  8,  1, TCG_HALL_OF_HONOR, 2
 
-	db 2 ; coord events
+	def_coord_events
 	coord_event  7, 11, -1, TcgDomeStageLeft
 	coord_event  8, 11, -1, TcgDomeStageRight
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  7,  0, BGEVENT_READ, TcgDomeHallDoor
 	bg_event  8,  0, BGEVENT_READ, TcgDomeHallDoor
 
-	db 5 ; object events
+	def_object_events
 	object_event 11,  1, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, TcgCourtneyScript, -1
 	object_event  9,  1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgSteveScript, -1
 	object_event  4,  1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, TcgJackScript, -1

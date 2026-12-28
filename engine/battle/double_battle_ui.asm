@@ -847,7 +847,7 @@ DB_AIAdjustForDoubles::
 	ld [wCurEnemyMove], a
 	ret
 
-DB_AI_ALLY_TOLERANCE EQU 6
+DEF DB_AI_ALLY_TOLERANCE EQU 6
 
 DB_AIHitsAlly:
 ; a = move. Carry if it hits the user's partner and the partner isn't immune.

@@ -3,9 +3,9 @@
 	const CELADONHOTELPENTHOUSE_GENTLEMAN
 
 CeladonHotelPenthouse_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerGentlemanWinston:
 	trainer GENTLEMAN, GENTLEMAN_WINSTON, EVENT_BEAT_GENTLEMAN_WINSTON, GentlemanWinstonSeenText, GentlemanWinstonBeatenText, 0, .Script
@@ -52,13 +52,13 @@ GentlemanWinstonAfterBattleText:
 CeladonHotelPenthouse_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  7,  9, CELADON_HOTEL_4F, 3
 	warp_event  8,  9, CELADON_HOTEL_4F, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  7,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerGentlemanWinston, -1

@@ -1,6 +1,6 @@
-command: MACRO
+MACRO command
 	enum \1_command
-\1 EQUS "db \1_command"
+DEF \1 EQUS "db \1_command"
 ENDM
 
 ; BattleCommandPointers indexes (see data/battle/effect_command_pointers.asm)
@@ -227,6 +227,8 @@ ENDM
 	command resetfoestats            ; db
 	command electroballpower         ; dc
 	command jawlock                  ; dd
+
+DEF NUM_EFFECT_COMMANDS EQU __enum__ - 1
 
 	enum_start $fe
 	command endturn                 ; fe

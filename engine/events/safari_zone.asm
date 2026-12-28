@@ -1,8 +1,8 @@
 ; The Safari Zone game, as in Red/Blue: pay to get Safari Balls and a step
 ; limit.
 
-SAFARI_ZONE_BALL_COUNT EQU 30
-SAFARI_ZONE_STEP_COUNT EQU 500 ; Red/Blue's allowance
+DEF SAFARI_ZONE_BALL_COUNT EQU 30
+DEF SAFARI_ZONE_STEP_COUNT EQU 500 ; Red/Blue's allowance
 
 StartSafariGame::
 ; Called when entering the Safari Zone. Does nothing if a game is already

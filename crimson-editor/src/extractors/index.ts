@@ -70,7 +70,7 @@ const names = (file: string) =>
     ...(file === 'data/pokemon/names.asm'
       ? read(file).split('PokemonNames::')[1]
       : read(file)
-    ).matchAll(/^\s*db\s+"([^"]*)"/gm),
+    ).matchAll(/^\s*(?:db|li)\s+"([^"]*)"/gm),
   ].map((m) => m[1].replace(/@.*$/, '').replaceAll('#', 'POKé').replace(/[¯%]/g, ' '));
 const list = (file: string, max: number, strings: string[], min = 0): Entry[] =>
   c.groups[file]

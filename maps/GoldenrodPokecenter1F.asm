@@ -1,5 +1,5 @@
-GOLDENRODPOKECENTER1F_FEEBAS_PRICE EQU 2000
-GOLDENRODPOKECENTER1F_FEEBAS_LEVEL EQU 10
+DEF GOLDENRODPOKECENTER1F_FEEBAS_PRICE EQU 2000
+DEF GOLDENRODPOKECENTER1F_FEEBAS_LEVEL EQU 10
 
 	object_const_def ; object_event constants
 	const GOLDENRODPOKECENTER1F_NURSE
@@ -10,11 +10,11 @@ GOLDENRODPOKECENTER1F_FEEBAS_LEVEL EQU 10
 	const GOLDENRODPOKECENTER1F_FEEBAS_SALESMAN
 
 GoldenrodPokecenter1F_MapScripts:
-	db 2 ; scene scripts
+	def_scene_scripts
 	scene_script .MeetBill ; SCENE_DEFAULT
 	scene_script .DummyScene ; SCENE_FINISHED
 
-	db 0 ; callbacks
+	def_callbacks
 
 .MeetBill:
 	; Skip this if Bill was already met, or if Clair was beaten.
@@ -675,21 +675,21 @@ GoldenrodPokecenter1FFeebasSalesmanSuckerText:
 GoldenrodPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  6, 15, GOLDENROD_CITY, 15
 	warp_event  7, 15, GOLDENROD_CITY, 15
 	warp_event  0,  6, POKECOM_CENTER_ADMIN_OFFICE_MOBILE, 1
 	warp_event  0, 15, POKECENTER_2F, 1
 
-	db 2 ; coord events
+	def_coord_events
 	; Keep these inside the doorway so the exit warp cannot take priority.
 	coord_event  6, 14, SCENE_FINISHED, GoldenrodPokecenter1F_GSBallSceneLeft
 	coord_event  7, 14, SCENE_FINISHED, GoldenrodPokecenter1F_GSBallSceneRight
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 21,  3, BGEVENT_UP, GoldenrodPokecenter1FRelayTerminal
 
-	db 12 ; object events
+	def_object_events
 	object_event  7,  7, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FNurseScript, -1
 	; Bill waits off the bottom of the map until one of his scenes moves him in.
 	object_event  0, 24, SPRITE_BILL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1

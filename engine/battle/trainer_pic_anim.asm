@@ -3,8 +3,8 @@
 ; matching its static picture. Each step uploads one frame's 49 tiles in a
 ; single VBlank, leaving maps and palettes alone.
 
-CHAMPION_PIC_FRAMES EQU 6
-TRAINER_PIC_ANIM_ENTRY_LENGTH EQU 1 + 2 + 2 + 2
+DEF CHAMPION_PIC_FRAMES EQU 6
+DEF TRAINER_PIC_ANIM_ENTRY_LENGTH EQU 1 + 2 + 2 + 2
 
 AnimateTrainerFrontpic::
 ; Play [wTrainerClass]'s animation once, if it has one. Its static picture
@@ -119,7 +119,7 @@ TrainerPicAnim_ShowFrame:
 	ldh [rSVBK], a
 	ret
 
-trainer_pic_anim: MACRO
+MACRO trainer_pic_anim
 ; trainer class, frame count, frame strip, animation script
 	db \1
 	dw (\2) * 7 tiles

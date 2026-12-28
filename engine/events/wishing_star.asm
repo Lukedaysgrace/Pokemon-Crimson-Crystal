@@ -15,15 +15,8 @@ MtMoonOverworldWishingStar::
 	ld hl, vTiles0 tile $fa
 	lb bc, BANK(.TrailGFX), 6
 	call Request2bpp
-	ld a, BANK(wOBPals1)
-	ldh [rSVBK], a
-	ld hl, wOBPals1 palette PAL_OW_ROCK
-rept 8
-	ld a, [hli]
-	push af
-endr
-	ld a, 1
-	ldh [rSVBK], a
+	ld a, 1 << PAL_OW_ROCK
+	farcall_a HoldObjectPalettes
 	ld hl, .StarPalette
 	call .ShowPalette
 	ld de, SFX_GAME_FREAK_LOGO_GS
@@ -59,16 +52,7 @@ endr
 	jr nz, .CrossScreen
 	farcall _UpdateSprites
 	call DelayFrame
-	ld a, BANK(wOBPals1)
-	ldh [rSVBK], a
-	ld hl, wOBPals1 palette PAL_OW_ROCK + 7
-rept 8
-	pop af
-	ld [hld], a
-endr
-	ld a, 1
-	ldh [rSVBK], a
-	call .UpdatePalette
+	farcall ReleaseObjectPalettes
 	pop af
 	ldh [rVBK], a
 	pop af

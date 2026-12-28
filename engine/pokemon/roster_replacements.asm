@@ -263,7 +263,7 @@ NormalizeReplacementNickname::
 	inc de
 	cp b
 	jr nz, .done
-	cp "@"
+	cp '@'
 	jr nz, .compare
 	pop de
 	pop hl

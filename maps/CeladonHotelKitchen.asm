@@ -10,9 +10,9 @@
 	const CELADONHOTELKITCHEN_WAITRESS
 
 CeladonHotelKitchen_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CeladonHotelKitchenHeadChefScript:
 	jumptextfaceplayer CeladonHotelKitchenHeadChefText
@@ -106,18 +106,18 @@ CeladonHotelKitchenPictureText:
 CeladonHotelKitchen_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  7,  9, CELADON_HOTEL, 4
 	warp_event  8,  9, CELADON_HOTEL, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  5,  0, BGEVENT_READ, CeladonHotelKitchenMenu
 	bg_event 10,  1, BGEVENT_READ, CeladonHotelKitchenPicture
 	bg_event  7,  1, BGEVENT_ITEM, CeladonHotelKitchenHiddenFullRestore
 
-	db 6 ; object events
+	def_object_events
 	object_event  6,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, CeladonHotelKitchenHeadChefScript, -1
 	object_event  1,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, CeladonHotelKitchenChefStoveScript, -1
 	object_event 11,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, CeladonHotelKitchenChefSinkScript, -1

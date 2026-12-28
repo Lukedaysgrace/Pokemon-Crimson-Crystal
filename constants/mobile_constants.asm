@@ -16,6 +16,6 @@
 	const EZCHAT_FAREWELLS
 	const EZCHAT_THISANDTHAT
 
-NUM_KANA EQU 45 ; length of SortedPokemon table (see mobile/fixed_words.asm)
+DEF NUM_KANA EQU 45 ; length of SortedPokemon table (see mobile/fixed_words.asm)
 
-MOBILE_LOGIN_PASSWORD_LENGTH EQU 17
+DEF MOBILE_LOGIN_PASSWORD_LENGTH EQU 17

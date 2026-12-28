@@ -701,8 +701,8 @@ FlyWarpScript:
 	end
 
 .ReturnFromFly:
-	farcall RestoreFlyLeafSlot ; the leaves borrowed PAL_OW_TREE from the follower
 	farcall RestoreFirstOBJPalette ; undo the FlyMon palette on OBJ pal 0
+	farcall ReleaseObjectPalettes
 	farcall Function561d
 	call DelayFrame
 	call ReplacePlayerSprite
@@ -1541,7 +1541,7 @@ FishFunction:
 	push af
 	call FieldMoveJumptableReset
 	pop af
-	ld [wBuffer2], a
+	ld [wFishingRodUsed], a
 .loop
 	ld hl, .FishTable
 	call FieldMoveJumptable
@@ -1581,35 +1581,8 @@ FishFunction:
 	ret
 
 .goodtofish
-	ld d, a
-	ld a, [wBuffer2]
-	ld e, a
-	ld a, [wStatusFlags2]
-	bit STATUSFLAGS2_FISHING_CONTEST_F, a
-	jr z, .ordinary_fish
-	farcall FishingContestFish
-	jr .got_fish
-.ordinary_fish
-	farcall Fish
-.got_fish
-	ld a, d
-	and a
-	jr z, .nonibble
-	ld [wTempWildMonSpecies], a
-	ld a, e
-	ld [wCurPartyLevel], a
-	ld a, BATTLETYPE_FISH
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_SAFARI_GAME_F, [hl]
-	jr z, .not_safari
-	ld a, BATTLETYPE_SAFARI
-.not_safari
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_FISHING_CONTEST_F, [hl]
-	jr z, .battle_type
-	ld a, BATTLETYPE_CONTEST
-.battle_type
-	ld [wBattleType], a
+	call CastRod
+	jr nc, .nonibble
 	ld a, $2
 	ret
 
@@ -1645,8 +1618,61 @@ FishFunction:
 	ld a, $81
 	ret
 
+CastRod:
+; Cast wFishingRodUsed in the fishing group in a.
+; Return carry if something bites, and set up the battle.
+	ld d, a
+	ld a, [wFishingRodUsed]
+	ld e, a
+	ld a, [wStatusFlags2]
+	bit STATUSFLAGS2_FISHING_CONTEST_F, a
+	jr z, .ordinary_fish
+	farcall FishingContestFish
+	jr .got_fish
+.ordinary_fish
+	farcall Fish
+.got_fish
+	ld a, d
+	and a
+	ret z
+	ld [wTempWildMonSpecies], a
+	ld a, e
+	ld [wCurPartyLevel], a
+	ld a, BATTLETYPE_FISH
+	ld hl, wStatusFlags2
+	bit STATUSFLAGS2_SAFARI_GAME_F, [hl]
+	jr z, .not_safari
+	ld a, BATTLETYPE_SAFARI
+.not_safari
+	bit STATUSFLAGS2_FISHING_CONTEST_F, [hl]
+	jr z, .battle_type
+	ld a, BATTLETYPE_CONTEST
+.battle_type
+	ld [wBattleType], a
+	scf
+	ret
+
+CastRodAgain:
+; wScriptVar = TRUE if something bites this time
+	call GetFishingGroup
+	call CastRod
+	sbc a
+	and TRUE
+	ld [wScriptVar], a
+	ret
+
 Script_NotEvenANibble:
 	scall Script_FishCastRod
+	checkflag ENGINE_FISHING_CONTEST
+	iftrue .stop_after_text
+	writetext KeepFishingText
+	yesorno
+	iffalse Script_NotEvenANibble_FallThrough
+	callasm CastRodAgain
+	iftrue Script_GotABite
+	sjump Script_NotEvenANibble
+
+.stop_after_text
 	writetext UnknownText_0xd0a9
 	sjump Script_NotEvenANibble_FallThrough
 
@@ -1752,6 +1778,11 @@ PutTheRodAway:
 UnknownText_0xd0a4:
 	; Oh! A bite!
 	text_far UnknownText_0x1c0958
+	text_end
+
+KeepFishingText:
+	; Not even a nibble! Keep fishing?
+	text_far _KeepFishingText
 	text_end
 
 UnknownText_0xd0a9:

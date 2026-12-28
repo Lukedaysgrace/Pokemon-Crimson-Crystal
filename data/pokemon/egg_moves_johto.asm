@@ -1,6 +1,7 @@
 SECTION "Egg Moves 2", ROMX
 
 EggMovePointers2::
+	table_width 2
 	dw ChikoritaEggMoves ; CHIKORITA
 	dw NoEggMoves2 ; BAYLEEF
 	dw NoEggMoves2 ; MEGANIUM
@@ -355,6 +356,7 @@ EggMovePointers2::
 	dw NoEggMoves2 ; BELDUM
 	dw NoEggMoves2 ; METANG
 	dw NoEggMoves2 ; METAGROSS
+	assert_table_length NUM_POKEMON - MEW
 
 SphealEggMoves:
 	dw FISSURE

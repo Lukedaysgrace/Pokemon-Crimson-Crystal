@@ -1,4 +1,5 @@
 TMHMMoves:
+	table_width 2
 ; entries correspond to *_TMNUM enums (see constants/item_constants.asm)
 ; TMs
 	dw DRAIN_PUNCH
@@ -69,4 +70,5 @@ TMHMMoves:
 	dw FLAMETHROWER
 	dw THUNDERBOLT
 	dw ICE_BEAM
+	assert_table_length NUM_TM_HM_TUTOR
 	dw 0 ; end

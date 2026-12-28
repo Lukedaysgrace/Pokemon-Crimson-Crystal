@@ -1,4 +1,4 @@
-tileset: MACRO
+MACRO tileset
 	dba \1GFX, \1Meta, \1Coll, \1Attr
 	dw \1Anim
 	db 0 ; clears wConnectionSourceTileset
@@ -9,6 +9,7 @@ ENDM
 ; - The *Anim are defined in engine/tilesets/tileset_anims.asm
 
 Tilesets::
+	table_width 15
 ; entries correspond to TILESET_* constants
 	tileset Tileset0
 	tileset TilesetJohto
@@ -86,3 +87,4 @@ Tilesets::
 	tileset TilesetTcgPokemonDomeEntrance
 	tileset TilesetTcgPokemonDome
 	tileset TilesetTcgHallOfHonor
+	assert_table_length NUM_TILESETS + 1 ; from 0

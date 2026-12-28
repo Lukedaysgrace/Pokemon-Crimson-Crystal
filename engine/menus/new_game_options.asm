@@ -60,9 +60,9 @@ InitNewGameOptions:
 NewGameMode_Draw:
 ; Place the cursor and describe the highlighted mode.
 	hlcoord 3, 5
-	ld [hl], " "
+	ld [hl], ' '
 	hlcoord 3, 7
-	ld [hl], " "
+	ld [hl], ' '
 	ld a, [wJumptableIndex]
 	and a
 	hlcoord 3, 5
@@ -71,7 +71,7 @@ NewGameMode_Draw:
 	hlcoord 3, 7
 	ld de, .HardHelp
 .got_mode
-	ld [hl], "▶"
+	ld [hl], '▶'
 	; A taller box with a blank row between lines, for breathing room.
 	push de
 	hlcoord 0, 9

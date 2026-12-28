@@ -1,4 +1,5 @@
 SFX:
+	table_width 3
 ; entries correspond to SFX_* constants
 	dba Sfx_DexFanfare5079
 	dba Sfx_Item
@@ -221,3 +222,4 @@ SFX:
 	dba Sfx_CurtainOpen
 	dba Sfx_Puddle
 	dba Sfx_SpiteDistorted
+	assert_table_length NUM_SFX

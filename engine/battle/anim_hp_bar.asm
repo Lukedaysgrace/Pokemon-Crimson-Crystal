@@ -1,6 +1,6 @@
 ; The bar is animated as if it were twice as long, one step per frame. Any
 ; full bar drains in the same time (about 1.6 seconds), whatever its max HP.
-HP_BAR_ANIM_STEPS EQU HP_BAR_LENGTH_PX * 2
+DEF HP_BAR_ANIM_STEPS EQU HP_BAR_LENGTH_PX * 2
 
 _AnimateHPBar:
 	; double battles: compact per-position HUD bars
@@ -213,7 +213,7 @@ HPBarAnim_UpdateHPRemaining:
 .loaded_de
 	push hl
 	add hl, de
-	ld a, " "
+	ld a, ' '
 	ld [hli], a
 	ld [hli], a
 	ld [hld], a

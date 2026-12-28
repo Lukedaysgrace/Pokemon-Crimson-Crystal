@@ -23,6 +23,7 @@ HealMachineAnim:
 	call .DoJumptableFunctions
 	ld a, [wBuffer2]
 	call DmgToCgbObjPal1
+	farcall ReleaseObjectPalettes
 	ret
 
 .DoJumptableFunctions:
@@ -59,7 +60,7 @@ HealMachineAnim:
 	dw .ElmLab
 	dw .HallOfFame
 
-healmachineanimseq: MACRO
+MACRO healmachineanimseq
 rept _NARG
 	db HEALMACHINESTATE_\1
 	shift
@@ -83,6 +84,8 @@ ENDM
 	dw .dummy_5 ; never encountered
 
 .LoadGFX:
+	ld a, 1 << PAL_OW_TREE
+	farcall_a HoldObjectPalettes
 	call .LoadPalettes
 	ld de, .HealMachineGFX
 	ld hl, vTiles0 tile $7c

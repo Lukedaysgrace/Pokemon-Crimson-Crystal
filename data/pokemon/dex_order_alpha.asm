@@ -1,6 +1,7 @@
 ; Alphabetical, by PokemonNames.
 ; Battle-only Aegislash Blade shares its base form entry.
 AlphabeticalPokedexOrder:
+	table_width 2
 	dw ABOMASNOW
 	dw ABRA
 	dw AEGISLASH
@@ -504,3 +505,4 @@ AlphabeticalPokedexOrder:
 	dw ZORUA
 	dw ZUBAT
 	dw ZWEILOUS
+	assert_table_length NUM_POKEDEX_ENTRIES

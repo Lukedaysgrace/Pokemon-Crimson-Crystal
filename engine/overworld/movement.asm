@@ -1,4 +1,5 @@
 MovementPointers:
+	table_width 2
 ; entries correspond to macros/scripts/movement.asm enumeration
 	dw Movement_turn_head_down        ; 00
 	dw Movement_turn_head_up          ; 01
@@ -97,6 +98,7 @@ MovementPointers:
 	dw Movement_follower_hop          ; 5e
 	dw Movement_follower_look_around  ; 5f
 	dw Movement_follower_glance       ; 60
+	assert_table_length NUM_MOVEMENT_COMMANDS
 
 Movement_teleport_from:
 	ld hl, OBJECT_STEP_TYPE

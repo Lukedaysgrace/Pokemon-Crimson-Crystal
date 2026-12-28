@@ -99,7 +99,7 @@ _TitleScreen:
 	call Decompress
 
 ; Blank the "space" tile, as the title screen uses it for empty cells.
-	ld hl, vTiles2 tile " "
+	ld hl, vTiles2 tile ' '
 	ld bc, 1 tiles
 	xor a
 	call ByteFill
@@ -107,7 +107,7 @@ _TitleScreen:
 ; Clear screen tiles
 	hlbgcoord 0, 0
 	ld bc, 64 * BG_MAP_WIDTH
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 
 ; Draw Pokemon logo

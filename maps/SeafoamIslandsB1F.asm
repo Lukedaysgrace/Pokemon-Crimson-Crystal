@@ -5,9 +5,9 @@
 	const SEAFOAMISLANDSB1F_POKE_BALL2
 
 SeafoamIslandsB1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Boulders
 	callback MAPCALLBACK_CMDQUEUE, .SetUpStoneTable
 
@@ -68,7 +68,7 @@ SeafoamIslandsB1FHiddenIceHeal:
 SeafoamIslandsB1F_MapEvents:
 	db 0, 0 ; filler
 
-	db 11 ; warp events
+	def_warp_events
 	warp_event  4,  2, SEAFOAM_ISLANDS_B2F, 1
 	warp_event  7,  5, SEAFOAM_ISLANDS_1F, 5
 	warp_event 13,  7, SEAFOAM_ISLANDS_B2F, 3
@@ -81,12 +81,12 @@ SeafoamIslandsB1F_MapEvents:
 	warp_event 18,  6, SEAFOAM_ISLANDS_B2F, 8 ; hole
 	warp_event 23,  6, SEAFOAM_ISLANDS_B2F, 9 ; hole
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  6, 13, BGEVENT_ITEM, SeafoamIslandsB1FHiddenIceHeal
 
-	db 4 ; object events
+	def_object_events
 	object_event 17,  6, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SeafoamIslandsBoulder, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	object_event 22,  6, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SeafoamIslandsBoulder, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	object_event 12,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SeafoamIslandsB1FLightClay, EVENT_SEAFOAM_ISLANDS_B1F_LIGHT_CLAY

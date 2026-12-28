@@ -60,6 +60,7 @@ MagnetTrain:
 	pop af
 	ldh [hVBlank], a
 	call ClearBGPalettes
+	farcall ReleaseObjectPalettes
 	xor a
 	ldh [hLCDCPointer], a
 	ldh [hLYOverrideStart], a
@@ -431,6 +432,9 @@ MagnetTrain_Jumptable_FirstRunThrough:
 	ld [wTimeOfDayPal], a
 	ld a, TOWN
 	ld [wEnvironment], a
+	; the passengers' palettes
+	ld a, (1 << PAL_OW_RED) | (1 << PAL_OW_BLUE)
+	farcall_a HoldObjectPalettesNoRedraw
 	ld b, SCGB_MAPPALS
 	call GetSGBLayout
 	call UpdateTimePals

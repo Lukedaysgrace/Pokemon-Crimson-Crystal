@@ -7,9 +7,9 @@
 	const TCGSCIENCECLUB_RICK
 
 TcgScienceClub_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TcgJosephScript:
 	card_duelist TcgJoseph, TCG_FLYIN_POKEMON_DECK
@@ -205,15 +205,15 @@ TcgRickMedalText:
 TcgScienceClub_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  6, 15, TCG_SCIENCE_CLUB_ENTRANCE, 3
 	warp_event  7, 15, TCG_SCIENCE_CLUB_ENTRANCE, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 4 ; object events
+	def_object_events
 	object_event  5,  5, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgJosephScript, -1
 	object_event 10,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgDavidScript, -1
 	object_event  3,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgErikScript, -1

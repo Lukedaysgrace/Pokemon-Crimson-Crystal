@@ -2,11 +2,14 @@
 # main Makefile's ROM includes with INCBIN. See docs/tcg-port.md.
 #
 # The results are committed, so the main game builds without any of this. It is
-# only needed after changing something in tcg/ (or tools/tcg/), and needs rgbds
-# 1.0.x: a different version from the main game's, so say where it is with
-# TCG_RGBDS (normally in ../local.mk).
+# only needed after changing something in tcg/ (or tools/tcg/). It uses the same
+# rgbds as the main game. To use another copy, set TCG_RGBDS in ../local.mk.
 
 -include ../local.mk
+
+ifeq ($(shell uname -s)-$(shell uname -m),Linux-x86_64)
+TCG_RGBDS ?= $(abspath ../rgbds)/
+endif
 
 PYTHON ?= python3
 RGBASM  := $(TCG_RGBDS)rgbasm
@@ -29,7 +32,7 @@ check-rgbds:
 	@$(RGBASM) --version 2>/dev/null | grep -q ' v1\.0\.' || { \
 	  echo 'tcg/: rgbds 1.0.x is needed to rebuild the card game.'; \
 	  echo 'Get it from https://github.com/gbdev/rgbds/releases and put a line like'; \
-	  echo '  TCG_RGBDS := $$(HOME)/opt/rgbds-1.0.0/'; \
+	  echo '  TCG_RGBDS := $$(HOME)/opt/rgbds-1.0.5/'; \
 	  echo 'in local.mk. (Found: '"$$($(RGBASM) --version 2>&1 | head -1)"')'; \
 	  exit 1; }
 
@@ -51,7 +54,7 @@ $B/sections.stamp: sections.txt $(TOOLS)/sectionize.py $(sources)
 	@touch $@
 
 $B/%.o: src/%.asm $B/sections.stamp $(graphics:%=$B/src/%) | check-rgbds
-	$(RGBASM) -I $B/src/ -I src/ -o $@ $(firstword $(wildcard $B/src/$*.asm) src/$*.asm)
+	$(RGBASM) -E -I $B/src/ -I src/ -o $@ $(firstword $(wildcard $B/src/$*.asm) src/$*.asm)
 
 bin/banks.asm: $(objects) layout.txt $(TOOLS)/link.py $(TOOLS)/rgbobj.py
 	$(PYTHON) $(TOOLS)/link.py layout.txt bin $(objects)

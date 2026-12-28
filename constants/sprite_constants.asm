@@ -86,7 +86,7 @@
 	const SPRITE_POKE_BALL ; 54
 	const SPRITE_POKEDEX ; 55
 	const SPRITE_PAPER ; 56
-SPRITE_FOSSIL EQU SPRITE_PAPER ; reuse the otherwise-unused paper sprite slot
+DEF SPRITE_FOSSIL EQU SPRITE_PAPER ; reuse the otherwise-unused paper sprite slot
 	const SPRITE_VIRTUAL_BOY ; 57
 	const SPRITE_DURALUDON ; 58
 	const SPRITE_ROCK ; 59
@@ -169,7 +169,7 @@ SPRITE_FOSSIL EQU SPRITE_PAPER ; reuse the otherwise-unused paper sprite slot
 
 ; SpriteMons indexes (see data/sprites/sprite_mons.asm)
 ; (shifted up to make room for new NPC sprites; hex comments below are stale)
-SPRITE_POKEMON EQU const_value
+DEF SPRITE_POKEMON EQU const_value
 	const SPRITE_UNOWN ; 80
 	const SPRITE_GEODUDE ; 81
 ; replaces SPRITE_GROWLITHE, which was never placed
@@ -243,7 +243,7 @@ SPRITE_POKEMON EQU const_value
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)
 
-SPRITEFLAGS_FAST_TRANSFER_F EQU 4 ; scoped to closing a scripted speech textbox
+DEF SPRITEFLAGS_FAST_TRANSFER_F EQU 4 ; scoped to closing a scripted speech textbox
 	const_def $e7
 	const SPRITE_DAY_CARE_MON_1 ; e7
 	const SPRITE_DAY_CARE_MON_2 ; e8
@@ -254,12 +254,12 @@ SPRITEFLAGS_FAST_TRANSFER_F EQU 4 ; scoped to closing a scripted speech textbox
 	const SPRITE_SKIER_WALK
 	const SPRITE_SNOW_BURST
 	const SPRITE_NURSE_CHANSEY
-SPRITE_EXTENDED_NPC_END EQU const_value
+DEF SPRITE_EXTENDED_NPC_END EQU const_value
 	assert const_value <= $f0, "Overworld sprites overlap variable sprite IDs"
 
 ; wVariableSprites indexes (see wram.asm)
 	const_def $f0
-SPRITE_VARS EQU const_value
+DEF SPRITE_VARS EQU const_value
 	const SPRITE_CONSOLE ; f0
 	const SPRITE_DOLL_1 ; f1
 	const SPRITE_DOLL_2 ; f2

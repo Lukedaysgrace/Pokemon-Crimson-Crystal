@@ -7,36 +7,36 @@
 ; dbbit  NAME, label, player_mask, enemy_mask   ; one flag bit per side
 ; Each line also defines DBB_<NAME>, its offset in a block.
 
-DB_CUR_OFFSET = 0
+DEF DB_CUR_OFFSET = 0
 
-dbvar: MACRO
+MACRO dbvar
 	db BANK(\2)
 	dw \2
 	db BANK(\3)
 	dw \3
 	db \4
-DBB_\1 EQU DB_CUR_OFFSET
-DB_CUR_OFFSET = DB_CUR_OFFSET + (\4)
+DEF DBB_\1 EQU DB_CUR_OFFSET
+DEF DB_CUR_OFFSET = DB_CUR_OFFSET + (\4)
 ENDM
 
-dbvarp: MACRO
+MACRO dbvarp
 	db BANK(\2)
 	dw \2
 	db 0
 	dw 0
 	db \3
-DBB_\1 EQU DB_CUR_OFFSET
-DB_CUR_OFFSET = DB_CUR_OFFSET + (\3)
+DEF DBB_\1 EQU DB_CUR_OFFSET
+DEF DB_CUR_OFFSET = DB_CUR_OFFSET + (\3)
 ENDM
 
-dbvare: MACRO
+MACRO dbvare
 	db 0
 	dw 0
 	db BANK(\2)
 	dw \2
 	db \3
-DBB_\1 EQU DB_CUR_OFFSET
-DB_CUR_OFFSET = DB_CUR_OFFSET + (\3)
+DEF DBB_\1 EQU DB_CUR_OFFSET
+DEF DB_CUR_OFFSET = DB_CUR_OFFSET + (\3)
 ENDM
 
 DBBattlerVars:
@@ -100,15 +100,15 @@ DBBattlerVars:
 	dbvare BACKUP_DVS,      wEnemyBackupDVs,         2
 	db -1 ; end
 
-DB_VARS_SIZE EQU DB_CUR_OFFSET
+DEF DB_VARS_SIZE EQU DB_CUR_OFFSET
 
 ; bit-per-side flags, one byte each in the block after DB_VARS_SIZE
-dbbit: MACRO
+MACRO dbbit
 	db BANK(\2)
 	dw \2
 	db \3, \4
-DBB_\1 EQU DB_CUR_OFFSET
-DB_CUR_OFFSET = DB_CUR_OFFSET + (1)
+DEF DBB_\1 EQU DB_CUR_OFFSET
+DEF DB_CUR_OFFSET = DB_CUR_OFFSET + (1)
 ENDM
 
 DBBattlerBits:
@@ -137,19 +137,19 @@ assert wPlayerReflectCount - wPlayerSafeguardCount == 2, "screen counts moved"
 assert wEnemyReflectCount - wEnemySafeguardCount == 2, "screen counts moved"
 
 assert DB_CUR_OFFSET <= DB_BATTLER_BLOCK_SIZE, "a battler block outgrew DB_BATTLER_BLOCK_SIZE"
-DBB_SIZE_USED EQU DB_CUR_OFFSET
+DEF DBB_SIZE_USED EQU DB_CUR_OFFSET
 
 ; Side variables, swapped while an ally is targeted. Same format as dbvar.
 
-DB_SIDE_OFFSET = 0
+DEF DB_SIDE_OFFSET = 0
 
-dbside: MACRO
+MACRO dbside
 	db BANK(\1)
 	dw \1
 	db BANK(\2)
 	dw \2
 	db \3
-DB_SIDE_OFFSET = DB_SIDE_OFFSET + (\3)
+DEF DB_SIDE_OFFSET = DB_SIDE_OFFSET + (\3)
 ENDM
 
 DBSideVars:

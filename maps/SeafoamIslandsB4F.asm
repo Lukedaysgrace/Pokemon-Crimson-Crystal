@@ -6,9 +6,9 @@
 	const SEAFOAMISLANDSB4F_POKE_BALL2
 
 SeafoamIslandsB4F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .Currents
 	callback MAPCALLBACK_OBJECTS, .Dam
 
@@ -89,18 +89,18 @@ SeafoamIslandsB4FCurrentRockText:
 SeafoamIslandsB4F_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 11,  7, SEAFOAM_ISLANDS_B3F, 2
 	warp_event 25,  4, SEAFOAM_ISLANDS_B3F, 3
 	warp_event  3, 16, SEAFOAM_ISLANDS_B3F, 8 ; landing from the B3F holes
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  9, 15, BGEVENT_READ, SeafoamIslandsB4FBouldersRock
 	bg_event 23,  1, BGEVENT_READ, SeafoamIslandsB4FCurrentRock
 
-	db 5 ; object events
+	def_object_events
 	object_event  4, 15, SPRITE_BOULDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SeafoamIslandsStuckBoulder, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	object_event  5, 15, SPRITE_BOULDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SeafoamIslandsStuckBoulder, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	object_event  6,  1, SPRITE_ARTICUNO, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SeafoamIslandsArticuno, EVENT_FOUGHT_ARTICUNO

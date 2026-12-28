@@ -1,4 +1,5 @@
 AbilityFlags:
+	table_width 1
 ; generated from Polished Crystal data/abilities/flags.asm
 	db $07 ; NO_ABILITY (NO_COPY, NO_TRACE, NO_SWAP)
 	db $00 ; DRIZZLE
@@ -174,3 +175,4 @@ AbilityFlags:
 	db $00 ; SUPERSWEET_SYRUP
 	db $07 ; ILLUSION (NO_COPY, NO_TRACE, NO_SWAP; suppressible, not ignorable)
 	db $0f ; STANCE_CHANGE (NO_COPY, NO_TRACE, NO_SWAP, NO_SUPPRESS)
+	assert_table_length NUM_ABILITIES

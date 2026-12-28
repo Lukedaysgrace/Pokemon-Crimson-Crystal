@@ -288,8 +288,6 @@ def main():
         before = m.read_bytes('wUsedSprites', 8)
         check(before[2] == 0xfe and before[4] == m.read('wMap1ObjectSprite'),
               'Battle Tower has distinct follower and trainer sprites')
-        check((m.read('wFollowerColorSlot') & 0xf) in (0, 7, 8),
-              'Battle Tower reserves trainer palettes for upcoming opponents')
         m.write('wScriptVar', 2)  # BATTLETOWERBATTLEROOM_YOUNGSTER
         native_call(h, 'LoadOpponentTrainerAndPokemonWithOTSprite')
         after = m.read_bytes('wUsedSprites', 8)

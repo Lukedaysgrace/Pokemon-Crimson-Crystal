@@ -4,10 +4,10 @@
 	const MOUNTMOONSQUARE_ROCK
 
 MountMoonSquare_MapScripts:
-	db 1 ; scene scripts
+	def_scene_scripts
 	scene_script .DummyScene ; SCENE_DEFAULT
 
-	db 3 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .DisappearMoonStone
 	callback MAPCALLBACK_OBJECTS, .DisappearRock
 	callback MAPCALLBACK_TILES, .CraterTiles
@@ -228,12 +228,12 @@ DontLitterSignText:
 MountMoonSquare_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event 20,  5, MOUNT_MOON, 5
 	warp_event 22, 11, MOUNT_MOON, 6
 	warp_event 13,  7, MOUNT_MOON_GIFT_SHOP, 1
 
-	db 13 ; coord events
+	def_coord_events
 	coord_event  7, 11, SCENE_DEFAULT, ClefairyDance
 	; Surround the entire 2x2 crater at (20,14)-(21,15), including corners.
 	coord_event 19, 13, -1, MountMoonSquareCraterApproach
@@ -249,7 +249,7 @@ MountMoonSquare_MapEvents:
 	coord_event 21, 16, -1, MountMoonSquareCraterApproach
 	coord_event 22, 16, -1, MountMoonSquareCraterApproach
 
-	db 6 ; bg events
+	def_bg_events
 	bg_event  7,  7, BGEVENT_ITEM, MountMoonSquareHiddenMoonStone
 	bg_event 17,  7, BGEVENT_READ, DontLitterSign
 	bg_event 20, 14, BGEVENT_READ, MountMoonSquareMeteor
@@ -257,7 +257,7 @@ MountMoonSquare_MapEvents:
 	bg_event 20, 15, BGEVENT_READ, MountMoonSquareMeteor
 	bg_event 21, 15, BGEVENT_READ, MountMoonSquareMeteor
 
-	db 3 ; object events
+	def_object_events
 	object_event  6,  6, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MT_MOON_SQUARE_CLEFAIRY
 	object_event  7,  6, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MT_MOON_SQUARE_CLEFAIRY
 	object_event  7,  7, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MtMoonSquareRock, EVENT_MT_MOON_SQUARE_ROCK

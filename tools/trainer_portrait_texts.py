@@ -330,7 +330,7 @@ def load_variable_sprites():
 	path = os.path.join(ROOT, 'constants/sprite_constants.asm')
 	inside = False
 	for line in read_lines(path):
-		if line.startswith('SPRITE_VARS'):
+		if line.startswith('DEF SPRITE_VARS'):
 			inside = True
 			continue
 		if inside:
@@ -339,10 +339,10 @@ def load_variable_sprites():
 				VARIABLE_SPRITE_NAMES.add(m.group(1))
 	pokemon = False
 	for line in read_lines(path):
-		if line.startswith('SPRITE_POKEMON'):
+		if line.startswith('DEF SPRITE_POKEMON'):
 			pokemon = True
 			continue
-		if line.startswith('SPRITE_VARS'):
+		if line.startswith('DEF SPRITE_VARS'):
 			break
 		m = re.match(r'\s*const\s+(SPRITE_\w+)', line)
 		if pokemon and m:

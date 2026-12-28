@@ -49,7 +49,7 @@ def load_data():
     for mon, path in zip(species, includes):
         base_exp[mon] = int(re.search(r"db\s+(\d+)\s*; base exp", read(path))[1])
     matching = matching_policies()
-    default_percent = int(re.search(r"^TRAINER_STAT_EXP_DEFAULT_PERCENT EQU (\d+)", read("engine/battle/stat_exp.asm"), re.M)[1])
+    default_percent = int(re.search(r"^(?:DEF )?TRAINER_STAT_EXP_DEFAULT_PERCENT EQU (\d+)", read("engine/battle/stat_exp.asm"), re.M)[1])
     assert default_percent == 25
     stat_exp = {cls: matching.get(cls, default_percent) for cls in classes[1:]}
     caps = [int(n) for n in re.findall(r"^\s*db\s+(\d+)", read("engine/pokemon/experience.asm").split("HardModeLevelCaps:")[1].split("CalcExpAtLevel:")[0], re.M)]

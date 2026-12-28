@@ -100,7 +100,7 @@ def sprite_metadata():
 		if match:
 			current = int(match.group(1), 16) if match.group(1) else 0
 			continue
-		match = re.match(r"(SPRITE_\w+)\s+EQU\s+const_value", line)
+		match = re.match(r"(?:DEF\s+)?(SPRITE_\w+)\s+EQU\s+const_value", line)
 		if match:
 			ids[match.group(1)] = current
 			continue

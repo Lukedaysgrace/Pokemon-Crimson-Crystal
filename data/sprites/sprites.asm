@@ -1,4 +1,4 @@
-overworld_sprite: MACRO
+MACRO overworld_sprite
 ; pointer, length, type, palette
 	dw \1
 ; A zero size byte encodes 16 tiles (256 bytes).
@@ -104,7 +104,7 @@ OverworldSprites:
 	overworld_sprite SilverTrophySpriteGFX, 4, STILL_SPRITE, PAL_OW_SILVER
 	overworld_sprite LyraSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite LyraBikeSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
-	overworld_sprite WimpodSpriteGFX, 12, WALKING_SPRITE, PAL_OW_ROCK
+	overworld_sprite WimpodSpriteGFX, 12, WALKING_SPRITE, OBJCOLOR_WIMPOD
 	overworld_sprite LyraSurfSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite EnteiSpriteGFX, 4, STILL_SPRITE, PAL_OW_RED
 	overworld_sprite MoveTutorSpriteGFX, 12, STANDING_SPRITE, PAL_OW_RED
@@ -165,9 +165,9 @@ OverworldSprites:
 	overworld_sprite RioluSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite HostessSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite RocketAsleepSpriteGFX, 4, STILL_SPRITE, PAL_OW_BROWN
-	overworld_sprite ZangooseSpriteGFX, 12, WALKING_SPRITE, PAL_OW_ROCK
+	overworld_sprite ZangooseSpriteGFX, 12, WALKING_SPRITE, OBJCOLOR_ZANGOOSE
 	overworld_sprite SeviperSpriteGFX, 12, WALKING_SPRITE, PAL_OW_PURPLE
-	overworld_sprite ShuckleSignSpriteGFX, 4, STILL_SPRITE, PAL_OW_ROCK
+	overworld_sprite ShuckleSignSpriteGFX, 4, STILL_SPRITE, OBJCOLOR_SHUCKLE_SIGN
 	overworld_sprite DuelistSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite PsychicFSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED ; SPRITE_PSYCHIC_F (Saffron Gym uses PAL_NPC_PSYCHIC_F)
 	overworld_sprite SchoolBoySpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE ; SPRITE_SCHOOL_BOY
@@ -196,6 +196,6 @@ CeladonRocketSpriteData:
 	overworld_sprite CeladonRocketSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BROWN
 ; Celadon Hotel kitchen: SPRITE_CLERK is a chef, SPRITE_LASS a waitress.
 HotelChefSpriteData:
-	overworld_sprite HotelChefSpriteGFX, 12, WALKING_SPRITE, PAL_OW_ROCK
+	overworld_sprite HotelChefSpriteGFX, 12, WALKING_SPRITE, OBJCOLOR_CHEF
 HotelWaitressSpriteData:
 	overworld_sprite HotelWaitressSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED

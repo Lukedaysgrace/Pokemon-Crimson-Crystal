@@ -17,11 +17,11 @@ PrintAbilityDescriptionStats::
 	ld a, [hli]
 	cp TX_START
 	jr z, .char_loop
-	cp "<NEXT>"
+	cp '<NEXT>'
 	jr z, .line_break
-	cp "<DONE>"
+	cp '<DONE>'
 	ret z
-	cp "@"
+	cp '@'
 	ret z
 	ld [de], a
 	inc de

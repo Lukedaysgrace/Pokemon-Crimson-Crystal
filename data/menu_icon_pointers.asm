@@ -1,4 +1,5 @@
 MenuIconPointers:
+	table_width 3
 ; entries correspond to pokemon constants (species indexes)
 ; 3 bytes each: bank, address (see GetMenuIconPointer)
 ; Menu (party/PC/naming/trade/fly) icons; overworld uses IconPointers.
@@ -507,3 +508,4 @@ MenuIconPointers:
 	dba BeldumMenuIcon
 	dba MetangMenuIcon
 	dba MetagrossMenuIcon
+	assert_table_length NUM_POKEMON

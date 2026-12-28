@@ -1,6 +1,6 @@
-FIELDMOVE_GRASS EQU $80
-FIELDMOVE_TREE EQU $84
-FIELDMOVE_FLY EQU $84
+DEF FIELDMOVE_GRASS EQU $80
+DEF FIELDMOVE_TREE EQU $84
+DEF FIELDMOVE_FLY EQU $84
 
 PlayWhirlpoolSound:
 	call WaitSFX
@@ -21,6 +21,8 @@ BlindingFlash:
 	jp FadeInPalettes
 
 ShakeHeadbuttTree:
+	ld a, 1 << PAL_OW_TREE
+	farcall_a HoldObjectPalettes
 	call ClearSpriteAnims
 	ld de, CutGrassGFX
 	ld hl, vTiles0 tile FIELDMOVE_GRASS
@@ -71,6 +73,7 @@ ShakeHeadbuttTree:
 	ld hl, vTiles1
 	lb bc, BANK(Font), 12
 	call Get1bpp
+	farcall ReleaseObjectPalettes
 	jp ReplacePlayerSprite
 
 HeadbuttTreeGFX:
@@ -131,9 +134,12 @@ OWCutAnimation:
 	jr .loop
 
 .finish
+	farcall ReleaseObjectPalettes
 	ret
 
 .LoadCutGFX:
+	ld a, 1 << PAL_OW_TREE
+	farcall_a HoldObjectPalettes
 	call ClearSpriteAnims
 	ld de, CutGrassGFX
 	ld hl, vTiles0 tile FIELDMOVE_GRASS
@@ -406,7 +412,9 @@ FlyFunction_InitGFX:
 	add hl, de
 	ld a, [hl]
 	ld [wTempIconSpecies], a
-	farcall LoadFlyLeafPalette ; applied with the flying mon's colors below
+	; The leaves and the flying mon (in OBJ palette 0) are the only sprites.
+	ld a, (1 << PAL_OW_RED) | (1 << PAL_OW_TREE)
+	farcall_a HoldObjectPalettesNoRedraw
 	ld e, FIELDMOVE_FLY
 	call FlyFunction_GetMonIcon
 	xor a

@@ -150,6 +150,7 @@ MobileTextBorder::
 
 BattleTextbox::
 ; Restore the battle map and its palettes together before printing at hl.
+	call WaitForInstantText
 	push hl
 	xor a ; doubles: don't send the tiles without their attributes
 	ldh [hBGMapMode], a ; move its top edge and keep bank-1 cells' banks)

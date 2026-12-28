@@ -66,7 +66,7 @@ LoadFrame:
 	ld d, h
 	ld e, l
 	push de
-	ld hl, vTiles0 tile "┌" ; $ba
+	ld hl, vTiles0 tile '┌' ; $ba
 	lb bc, BANK(Frames), 6 ; "┌" to "┘"
 	call Get1bpp_2
 	pop de
@@ -74,10 +74,10 @@ LoadFrame:
 	add hl, de
 	ld d, h
 	ld e, l
-	ld hl, vTiles0 tile "┃" ; $c3
+	ld hl, vTiles0 tile '┃' ; $c3
 	lb bc, BANK(Frames), 2 ; "┃" and "━"
 	call Get1bpp_2
-	ld hl, vTiles2 tile " " ; $7f
+	ld hl, vTiles2 tile ' ' ; $7f
 	ld de, TextboxSpaceGFX
 	lb bc, BANK(TextboxSpaceGFX), 1
 	jp Get1bpp_2

@@ -1,9 +1,10 @@
-mon_cry: MACRO
+MACRO mon_cry
 ; index, pitch, length
 	dw \1, \2, \3
 ENDM
 
 PokemonCries::
+	table_width 6
 ; entries correspond to constants/pokemon_constants.asm
 	mon_cry CRY_BULBASAUR,   $080,  $081 ; BULBASAUR
 	mon_cry CRY_BULBASAUR,   $020,  $100 ; IVYSAUR
@@ -511,3 +512,4 @@ PokemonCries::
 	mon_cry CRY_METAPOD,     $0a0,  $0c0 ; BELDUM
 	mon_cry CRY_LAIRON,      $020,  $120 ; METANG
 	mon_cry CRY_AGGRON,     -$040,  $180 ; METAGROSS
+	assert_table_length NUM_POKEMON

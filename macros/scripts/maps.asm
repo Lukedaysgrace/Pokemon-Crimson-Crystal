@@ -1,32 +1,65 @@
-map_id: MACRO
+MACRO map_id
 ;\1: map id
 	db GROUP_\1, MAP_\1
 ENDM
 
-object_const_def EQUS "const_def 2"
+DEF object_const_def EQUS "const_def 2"
 
-scene_script: MACRO
+MACRO def_scene_scripts
+; Count the scene_script lines that follow.
+	REDEF _NUM_SCENE_SCRIPTS EQUS "_NUM_SCENE_SCRIPTS_\@"
+	db {_NUM_SCENE_SCRIPTS}
+	DEF {_NUM_SCENE_SCRIPTS} = 0
+; Every map starts here, so the last map's list of object_events is over.
+	DEF _IN_OBJECT_EVENTS = 0
+ENDM
+
+MACRO scene_script
 ;\1: script pointer
 	dw \1
 	dw 0 ; filler
+	DEF {_NUM_SCENE_SCRIPTS} += 1
 ENDM
 
-callback: MACRO
+MACRO def_callbacks
+; Count the callback lines that follow.
+	REDEF _NUM_CALLBACKS EQUS "_NUM_CALLBACKS_\@"
+	db {_NUM_CALLBACKS}
+	DEF {_NUM_CALLBACKS} = 0
+ENDM
+
+MACRO callback
 ;\1: type: a MAPCALLBACK_* constant
 ;\2: script pointer
 	dbw \1, \2
+	DEF {_NUM_CALLBACKS} += 1
 ENDM
 
-warp_event: MACRO
+MACRO def_warp_events
+; Count the warp_event lines that follow.
+	REDEF _NUM_WARP_EVENTS EQUS "_NUM_WARP_EVENTS_\@"
+	db {_NUM_WARP_EVENTS}
+	DEF {_NUM_WARP_EVENTS} = 0
+ENDM
+
+MACRO warp_event
 ;\1: x: left to right, starts at 0
 ;\2: y: top to bottom, starts at 0
 ;\3: map id: from constants/map_constants.asm
 ;\4: warp destination: starts at 1
 	db \2, \1, \4
 	map_id \3
+	DEF {_NUM_WARP_EVENTS} += 1
 ENDM
 
-coord_event: MACRO
+MACRO def_coord_events
+; Count the coord_event lines that follow.
+	REDEF _NUM_COORD_EVENTS EQUS "_NUM_COORD_EVENTS_\@"
+	db {_NUM_COORD_EVENTS}
+	DEF {_NUM_COORD_EVENTS} = 0
+ENDM
+
+MACRO coord_event
 ;\1: x: left to right, starts at 0
 ;\2: y: top to bottom, starts at 0
 ;\3: scene id: a SCENE_* constant; controlled by setscene/setmapscene
@@ -35,18 +68,35 @@ coord_event: MACRO
 	db 0 ; filler
 	dw \4
 	dw 0 ; filler
+	DEF {_NUM_COORD_EVENTS} += 1
 ENDM
 
-bg_event: MACRO
+MACRO def_bg_events
+; Count the bg_event lines that follow.
+	REDEF _NUM_BG_EVENTS EQUS "_NUM_BG_EVENTS_\@"
+	db {_NUM_BG_EVENTS}
+	DEF {_NUM_BG_EVENTS} = 0
+ENDM
+
+MACRO bg_event
 ;\1: x: left to right, starts at 0
 ;\2: y: top to bottom, starts at 0
 ;\3: function: a BGEVENT_* constant
 ;\4: script pointer
 	db \2, \1, \3
 	dw \4
+	DEF {_NUM_BG_EVENTS} += 1
 ENDM
 
-object_event: MACRO
+MACRO def_object_events
+; Count the object_event lines that follow.
+	REDEF _NUM_OBJECT_EVENTS EQUS "_NUM_OBJECT_EVENTS_\@"
+	db {_NUM_OBJECT_EVENTS}
+	DEF {_NUM_OBJECT_EVENTS} = 0
+	DEF _IN_OBJECT_EVENTS = 1
+ENDM
+
+MACRO object_event
 ;\1: x: left to right, starts at 0
 ;\2: y: top to bottom, starts at 0
 ;\3: sprite: a SPRITE_* constant
@@ -74,9 +124,16 @@ object_event: MACRO
 	dw \9
 	shift
 	dw \9
+; (Some code has object_event templates, which are not in a map's list.)
+if DEF(_IN_OBJECT_EVENTS)
+if _IN_OBJECT_EVENTS
+	DEF {_NUM_OBJECT_EVENTS} += 1
+	assert fail, {_NUM_OBJECT_EVENTS} < NUM_OBJECTS, "This map has too many object_events (only 17 fit, or 16 with room for the follower)"
+endc
+endc
 ENDM
 
-trainer: MACRO
+MACRO trainer
 ;\1: trainer group
 ;\2: trainer id
 ;\3: flag: an EVENT_BEAT_* constant
@@ -89,7 +146,7 @@ trainer: MACRO
 	dw \4, \5, \6, \7
 ENDM
 
-itemball: MACRO
+MACRO itemball
 ;\1: item: from constants/item_constants.asm
 ;\2: quantity: default 1
 if _NARG == 1
@@ -100,13 +157,13 @@ else
 endc
 ENDM
 
-hiddenitem: MACRO
+MACRO hiddenitem
 ;\1: item: from constants/item_constants.asm
 ;\2: flag: an EVENT_* constant
 	dw \2, \1
 ENDM
 
-elevfloor: MACRO
+MACRO elevfloor
 ;\1: floor: a FLOOR_* constant
 ;\2: warp destination: starts at 1
 ;\3: map id
@@ -114,20 +171,20 @@ elevfloor: MACRO
 	map_id \3
 ENDM
 
-conditional_event: MACRO
+MACRO conditional_event
 ;\1: flag: an EVENT_* constant
 ;\2: script pointer
 	dw \1, \2
 ENDM
 
-cmdqueue: MACRO
+MACRO cmdqueue
 ;\1: type: a CMDQUEUE_* constant
 ;\2: data pointer
 	dbw \1, \2
 	dw 0 ; filler
 ENDM
 
-stonetable: MACRO
+MACRO stonetable
 ;\1: warp id
 ;\2: object_event id
 ;\3: script pointer

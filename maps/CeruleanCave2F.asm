@@ -6,9 +6,9 @@
 	const CERULEANCAVE2F_POKE_BALL4
 
 CeruleanCave2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CeruleanCave2FFullRestore:
 	itemball FULL_RESTORE
@@ -35,7 +35,7 @@ CeruleanCave2F_MapEvents:
 	; filler
 	db 0, 0
 
-	db 6 ; warp events
+	def_warp_events
 	warp_event 29, 1, CERULEAN_CAVE_1F, 3
 	warp_event 22, 6, CERULEAN_CAVE_1F, 4
 	warp_event 19, 7, CERULEAN_CAVE_1F, 5
@@ -43,14 +43,14 @@ CeruleanCave2F_MapEvents:
 	warp_event 1, 3, CERULEAN_CAVE_1F, 7
 	warp_event 3, 11, CERULEAN_CAVE_1F, 8
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event 15, 17, BGEVENT_ITEM, CeruleanCave2FHiddenProtein
 	bg_event 14, 3, BGEVENT_ITEM, CeruleanCave2FHiddenNugget
 	bg_event 10, 15, BGEVENT_ITEM, CeruleanCave2FHiddenHyperPotion
 
-	db 4 ; object events
+	def_object_events
 	object_event 29, 9, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeruleanCave2FFullRestore, EVENT_CERULEAN_CAVE_2F_FULL_RESTORE
 	object_event 5, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeruleanCave2FPPUp, EVENT_CERULEAN_CAVE_2F_PP_UP
 	object_event 24, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeruleanCave2FUltraBall, EVENT_CERULEAN_CAVE_2F_ULTRA_BALL

@@ -1,4 +1,4 @@
-NUM_SQUARE_ROOTS EQU 255
+DEF NUM_SQUARE_ROOTS EQU 255
 
 GetSquareRoot:
 ; Return the square root of de in b.
@@ -25,8 +25,8 @@ GetSquareRoot:
 	ret
 
 .Squares:
-x = 1
+DEF x = 1
 rept NUM_SQUARE_ROOTS
 	dw x * x
-x = x + 1
+DEF x = x + 1
 endr

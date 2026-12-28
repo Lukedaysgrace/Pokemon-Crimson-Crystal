@@ -12,8 +12,8 @@
 	const OLIVINEFISHINGCOVE_VISITOR3
 
 OlivineFishingCove_MapScripts:
-	db 0 ; scene scripts
-	db 1 ; callbacks
+	def_scene_scripts
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .Visitors
 .Visitors:
 	checkflag ENGINE_FISHING_CONTEST
@@ -44,15 +44,15 @@ OlivineFishingCoveVisitorScript:
 OlivineFishingCove_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 19, 33, OLIVINE_FISHING_COVE_GATE, 1
 	warp_event 20, 33, OLIVINE_FISHING_COVE_GATE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 11 ; object events
+	def_object_events
 	object_event 12,  6, SPRITE_FISHING_BOAT, SPRITEMOVEDATA_FISHING_BOAT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
 	object_event 26, 27, SPRITE_FISHING_BOAT, SPRITEMOVEDATA_FISHING_BOAT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
 	object_event 12, 27, SPRITE_FISHING_BOAT, SPRITEMOVEDATA_FISHING_BOAT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1

@@ -909,18 +909,18 @@ Function11a9f0:
 
 
 Text_QuitReadingNews:
-	text "Quit reading NEWS?"
+	raw_text "Quit reading NEWS?"
 	done
 
 
 Text_PartyMonTopsThisLevel:
-	text "A party #MON"
+	raw_text "A party #MON"
 	line "tops this level."
 	done
 
 Text_UberRestriction:
 	text_ram wcd49
-	text " may go"
+	raw_text " may go"
 	line "only to BATTLE"
 
 	para "ROOMS that are"
@@ -928,23 +928,23 @@ Text_UberRestriction:
 	done
 
 Text_CancelBattleRoomChallenge:
-	text "Cancel your BATTLE"
+	raw_text "Cancel your BATTLE"
 	line "ROOM challenge?"
 	done
 
 Text_ExitGymLeaderHonorRoll:
-	text "Exit GYM LEADER"
+	raw_text "Exit GYM LEADER"
 	line "HONOR ROLL?"
 	done
 
 
 Text_WhatLevelDoYouWantToChallenge:
-	text "What level do you"
+	raw_text "What level do you"
 	line "want to challenge?"
 	done
 
 Text_CheckBattleRoomListByMaxLevel:
-	text "Check BATTLE ROOM"
+	raw_text "Check BATTLE ROOM"
 	line "list by max level?"
 	done
 
@@ -1008,7 +1008,7 @@ AddMobileMonToParty:
 	ld h, a
 	ld bc, MON_NAME_LENGTH - 1
 	call CopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 
 	ld hl, wPartyMonNicknames
@@ -1027,7 +1027,7 @@ AddMobileMonToParty:
 	ld h, a
 	ld bc, MON_NAME_LENGTH - 1
 	call CopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 
 	ld hl, sPartyMail

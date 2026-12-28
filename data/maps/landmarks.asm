@@ -1,10 +1,11 @@
-landmark: MACRO
+MACRO landmark
 ; x, y, name
 	db \1 + 8, \2 + 16
 	dw \3
 ENDM
 
 Landmarks:
+	table_width 4
 ; entries correspond to constants/landmark_constants.asm
 	dbbw       0,   0, SpecialMapName
 	landmark 140, 100, NewBarkTownName
@@ -109,6 +110,7 @@ Landmarks:
 	landmark  92, 128, ThunderIslandName
 	landmark  92, 128, IceIslandName
 	landmark  96,  52, CeruleanCaveName
+	assert_table_length NUM_LANDMARKS
 
 NewBarkTownName:     db "NEW BARK¯TOWN@"
 CherrygroveCityName: db "CHERRYGROVE¯CITY@"

@@ -1,4 +1,5 @@
 FirstEvoStages::
+	table_width 2
 	; lists the lowest stage for each Pokémon
 	dw BULBASAUR
 	dw BULBASAUR
@@ -505,3 +506,4 @@ FirstEvoStages::
 	dw BELDUM ; BELDUM
 	dw BELDUM ; METANG
 	dw BELDUM ; METAGROSS
+	assert_table_length NUM_POKEMON

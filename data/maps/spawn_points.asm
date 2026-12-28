@@ -1,10 +1,11 @@
-spawn: MACRO
+MACRO spawn
 ; map, x, y
 	map_id \1
 	db \2, \3
 ENDM
 
 SpawnPoints:
+	table_width 4
 ; entries correspond to SPAWN_* constants
 
 	spawn PLAYERS_HOUSE_2F,            3,  3
@@ -40,3 +41,4 @@ SpawnPoints:
 	spawn SILVER_CAVE_OUTSIDE,        23, 20
 	spawn FAST_SHIP_CABINS_SW_SSW_NW,  6,  2
 	spawn N_A,                        -1, -1
+	assert_table_length NUM_SPAWNS + 1 ; and the N_A at the end

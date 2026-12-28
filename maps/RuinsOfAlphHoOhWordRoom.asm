@@ -4,9 +4,9 @@
 	const RUINSOFALPHHOOHWORDROOM_JAW_FOSSIL
 
 RuinsOfAlphHoOhWordRoom_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .FossilWalls
 	callback MAPCALLBACK_OBJECTS, .FossilObjects
 
@@ -161,19 +161,19 @@ RuinsOfAlphHoOhWordRoomGotJawFossilText:
 RuinsOfAlphHoOhWordRoom_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  9,  9, RUINS_OF_ALPH_HO_OH_ITEM_ROOM, 3
 	warp_event 10,  9, RUINS_OF_ALPH_HO_OH_ITEM_ROOM, 4
 	warp_event 17, 21, RUINS_OF_ALPH_INNER_CHAMBER, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  2,  0, BGEVENT_UP, RuinsOfAlphHoOhWordRoomSkullWall
 	bg_event  8,  0, BGEVENT_UP, RuinsOfAlphHoOhWordRoomCoverWall
 	bg_event 16,  0, BGEVENT_UP, RuinsOfAlphHoOhWordRoomJawWall
 
-	db 3 ; object events
+	def_object_events
 	object_event  2,  0, SPRITE_FOSSIL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphHoOhWordRoomSkullFossil, EVENT_PICKED_UP_SKULL_FOSSIL_FROM_HO_OH_WORD_ROOM
 	object_event  8,  0, SPRITE_FOSSIL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphHoOhWordRoomCoverFossil, EVENT_PICKED_UP_COVER_FOSSIL_FROM_HO_OH_WORD_ROOM
 	object_event 16,  0, SPRITE_FOSSIL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphHoOhWordRoomJawFossil, EVENT_PICKED_UP_JAW_FOSSIL_FROM_HO_OH_WORD_ROOM

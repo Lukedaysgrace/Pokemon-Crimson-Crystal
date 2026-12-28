@@ -19,7 +19,7 @@ Party mail can be preserved or initialized as a blank message. Daycare editing
 uses initialized slots, including pending egg names; occupancy is managed in-game.
 Migration explicitly requires a valid target save and retains target world state.
 
-GitHub Actions builds RGBDS 0.5.2 from source and release/debug ROMs, verifies the
+GitHub Actions builds RGBDS 1.0.5 from source and release/debug ROMs, verifies the
 layout lock, runs unit/browser/emulator tests, and produces the static site as an
 artifact. The data updater makes a review PR in this same repository; no cross-repo
 dispatch secret is needed. Hosting activation is left to the repository owner;

@@ -9,9 +9,9 @@
 	assert TCGCHALLENGEHALL_OPPONENT == CUP_OPPONENT_OBJECT
 
 TcgChallengeHall_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .HideOpponent
 
 .HideOpponent:
@@ -250,7 +250,7 @@ TcgHallCup1Text:
 	cont "CUP!"
 
 	para "The prize is a"
-	line "<Lv>60 MEWTWO!"
+	line "Lv60 MEWTWO!"
 	done
 
 TcgHallCup2Text:
@@ -258,7 +258,7 @@ TcgHallCup2Text:
 	line "second CHALLENGE"
 	cont "CUP!"
 
-	para "The prize is a <Lv>8"
+	para "The prize is a Lv8"
 	line "MEW!"
 	done
 
@@ -377,15 +377,15 @@ TcgHallLostText:
 TcgChallengeHall_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  7, 15, TCG_CHALLENGE_HALL_TOWN, TCG_CHALLENGE_HALL_DOOR
 	warp_event  8, 15, TCG_CHALLENGE_HALL_TOWN, TCG_CHALLENGE_HALL_DOOR
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 5 ; object events
+	def_object_events
 	object_event  5,  9, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, TcgHallClerk1Script, -1
 	object_event 10,  9, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, TcgHallClerk2Script, -1
 	object_event 12, 11, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, TcgHallGuideScript, -1

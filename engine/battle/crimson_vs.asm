@@ -1,20 +1,20 @@
 ; VS screen for important trainers. Frame data is built in WRAM bank 6.
 
-CRIMSON_VS_TILES EQU 112
-CRIMSON_VS_MAP EQUS "wDecompressScratch + CRIMSON_VS_TILES * 16"
-CRIMSON_VS_ATTR EQUS "CRIMSON_VS_MAP + BG_MAP_WIDTH * SCREEN_HEIGHT"
-CRIMSON_VS_BYTES EQU CRIMSON_VS_TILES * 16 + 2 * BG_MAP_WIDTH * SCREEN_HEIGHT
-CRIMSON_VS_NAMES EQUS "wTileMap + 17 * SCREEN_WIDTH"
-CRIMSON_VS_BANK EQUS "wTileMap + 16 * SCREEN_WIDTH"
-CRIMSON_VS_SHOWN EQUS "wTileMap + 16 * SCREEN_WIDTH + 1"
-CRIMSON_VS_PAL EQUS "wTileMap + 16 * SCREEN_WIDTH + 2" ; raise palettes with the next map commit
-CRIMSON_VS_STAMP EQUS "wTileMap + 16 * SCREEN_WIDTH + 3" ; hVBlankCounter at the last commit
+DEF CRIMSON_VS_TILES EQU 112
+DEF CRIMSON_VS_MAP EQUS "wDecompressScratch + CRIMSON_VS_TILES * 16"
+DEF CRIMSON_VS_ATTR EQUS "CRIMSON_VS_MAP + BG_MAP_WIDTH * SCREEN_HEIGHT"
+DEF CRIMSON_VS_BYTES EQU CRIMSON_VS_TILES * 16 + 2 * BG_MAP_WIDTH * SCREEN_HEIGHT
+DEF CRIMSON_VS_NAMES EQUS "wTileMap + 17 * SCREEN_WIDTH"
+DEF CRIMSON_VS_BANK EQUS "wTileMap + 16 * SCREEN_WIDTH"
+DEF CRIMSON_VS_SHOWN EQUS "wTileMap + 16 * SCREEN_WIDTH + 1"
+DEF CRIMSON_VS_PAL EQUS "wTileMap + 16 * SCREEN_WIDTH + 2" ; raise palettes with the next map commit
+DEF CRIMSON_VS_STAMP EQUS "wTileMap + 16 * SCREEN_WIDTH + 3" ; hVBlankCounter at the last commit
 ; Bank-1 tiles 0-$76: player and opponent pictures, 20 name glyphs, a blank.
-CRIMSON_VS_PORTRAITS EQU 2 * 7 * 7 + 21
+DEF CRIMSON_VS_PORTRAITS EQU 2 * 7 * 7 + 21
 ; The loop frames repeat through the final hold and the white fade.
 ; A frame takes 4 VBlanks, with a fade step every 2.
-CRIMSON_VS_LOOP_HOLD EQU 7 ; loop frames shown before the fade starts
-CRIMSON_VS_FADE_STEPS EQU 12
+DEF CRIMSON_VS_LOOP_HOLD EQU 7 ; loop frames shown before the fade starts
+DEF CRIMSON_VS_FADE_STEPS EQU 12
 
 CrimsonVSWillPlay::
 ; Carry if this battle opens with the VS screen.
@@ -229,7 +229,7 @@ CrimsonVSIntro::
 	ldh [rVBK], a
 	ld hl, vBGMap0
 	ld bc, 2 * BG_MAP_WIDTH * BG_MAP_HEIGHT
-	ld a, " "
+	ld a, ' '
 	call ByteFill
 	pop af
 	res rLCDC_ENABLE, a
@@ -558,7 +558,7 @@ CrimsonVSPrepareNames:
 	ld c, 0
 .count
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr z, .counted
 	inc de
 	inc c
@@ -594,7 +594,7 @@ CrimsonVSPrepareNames:
 	ret z
 .letter
 	ld a, [de]
-	cp "@"
+	cp '@'
 	ret z
 	push bc
 	push de

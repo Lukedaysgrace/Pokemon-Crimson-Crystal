@@ -1,4 +1,4 @@
-banim: MACRO
+MACRO banim
 	dw \1
 	db BANK(\1)
 ENDM

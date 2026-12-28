@@ -1051,16 +1051,17 @@ def ui_session(h, rom, check, expected):
     expected[(1, 1)] = expected.pop((2, 5))
     check_model(rom, o, check, expected, party, 'UI box->box move', live_ui=True)
 
-    # 4. item mode: give a boxed mon's expanded item (box 2 slot 14 holds
-    #    COVERT_CLOAK) to party slot 2 (holds PEARL_STRING): the items swap
+    # 4. item mode: give a boxed mon's expanded item (index above $ff) to party
+    #    slot 2 (holds PEARL_STRING): the items swap
     ui.mode(PC_ITEM_MODE)
-    src = expected[(2, 14)]
+    where = min(w for w, mon in expected.items() if w[0] == 2 and mon.item > 0xff)
+    src = expected[where]
     dst = party[1]
-    ui.move((2, 14), (0, 2))
+    ui.move(where, (0, 2))
     ui.shot('item-swap')
-    expected[(2, 14)] = with_item(rom, o, src, dst.item)
+    expected[where] = with_item(rom, o, src, dst.item)
     party[1] = with_item(rom, o, dst, src.item)
-    check(src.item == rom.con.item_id('COVERT_CLOAK') and dst.item == rom.con.item_id('PEARL_STRING'),
+    check(src.item > 0xff and dst.item == rom.con.item_id('PEARL_STRING'),
           'item test uses two expanded (16-bit) items')
     check_model(rom, o, check, expected, party, 'UI expanded-item swap', live_ui=True)
 

@@ -95,15 +95,15 @@ RotateUnownFrontpic:
 	jr nz, .loop_count
 	ret
 
-gbprinterrect: MACRO
-y = 0
+MACRO gbprinterrect
+DEF y = 0
 rept \1
-x = \1 * (\2 + -1) + y
+DEF x = \1 * (\2 + -1) + y
 rept \2
 	dw wGameboyPrinterRAM tile x
-x = x + -\2
+DEF x = x + -\2
 endr
-y = y + 1
+DEF y = y + 1
 endr
 ENDM
 

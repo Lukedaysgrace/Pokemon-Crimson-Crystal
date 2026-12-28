@@ -77,6 +77,44 @@ UserHasFainted::
 	pop hl
 	ret
 
+UserCantHitAgain::
+; z if the user can't make the next hit of a multi-hit move: it fainted, or
+; fell asleep (Effect Spore) and no berry woke it at once. Moves used through
+; Sleep Talk go on. Preserves bc, de and hl.
+	call UserHasFainted
+	ret z
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	and SLP
+	jr z, .can_hit
+	push hl
+	push de
+	push bc
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wBattleMonMoves
+	ld a, [wCurMoveNum]
+	jr z, .got_move
+	ld hl, wEnemyMonMoves
+	ld a, [wCurEnemyMoveNum]
+.got_move
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld b, [hl]
+	callfar GetMoveEffect
+	ld a, b
+	cp EFFECT_SLEEP_TALK
+	pop bc
+	pop de
+	pop hl
+	jr z, .can_hit
+	xor a
+	ret
+.can_hit
+	or 1
+	ret
+
 OppHasFainted::
 	call StackCallOpponentTurn
 	jp UserHasFainted
@@ -236,7 +274,7 @@ AbilityCopyBufferedName:
 	ld a, [hli]
 	ld [de], a
 	inc de
-	cp "@"
+	cp '@'
 	jr nz, .loop
 	pop de
 	pop hl

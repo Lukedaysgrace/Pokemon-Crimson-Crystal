@@ -195,7 +195,7 @@ DEF PUDDLES_PATH  EQU 0
 DEF PUDDLES_GRASS EQU 1
 DEF PUDDLES_GRASS_YELLOW EQU 2
 
-puddle_map: MACRO
+MACRO puddle_map
 ; map, PUDDLES_* type
 	map_id \1
 	db \2
@@ -498,19 +498,6 @@ LoadDarknessPalette:
 DarknessPalette:
 INCLUDE "gfx/tilesets/darkness.pal"
 
-LoadSpecialNPCPalette:
-; Flash darkness: load the pitch-black NPC palettes (from LoadMapPals).
-	call GetMapTimeOfDay
-	bit IN_DARKNESS_F, a
-	ret z
-	ld a, [wStatusFlags]
-	bit STATUSFLAGS_FLASH_F, a
-	ret nz
-	ld a, BANK(wOBPals1)
-	ld de, wOBPals1
-	ld hl, NPCDarknessPalette
-	ld bc, 8 palettes
-	jp FarCopyWRAM
-
+; GetObjectColors uses these until Flash is used in a dark cave.
 NPCDarknessPalette:
 INCLUDE "gfx/overworld/npc_sprites_darkness.pal"

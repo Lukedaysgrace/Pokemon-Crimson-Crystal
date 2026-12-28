@@ -5,9 +5,9 @@
 	const CELADONHOTEL2F_BELLHOP
 
 CeladonHotel2F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CeladonHotel2FPlaque1:
 	jumptext CeladonHotel2FPlaque1Text
@@ -42,19 +42,19 @@ CeladonHotel2FBellhopText:
 CeladonHotel2F_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	def_warp_events
 	warp_event 18,  0, CELADON_HOTEL, 3
 	warp_event 16,  0, CELADON_HOTEL_3F, 1
 	warp_event  3,  0, CELADON_HOTEL_ROOM_201, 1
 	warp_event  7,  0, CELADON_HOTEL_ROOM_202, 1
 	warp_event 11,  0, CELADON_HOTEL_ROOM_203, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event  2,  0, BGEVENT_READ, CeladonHotel2FPlaque1
 	bg_event  6,  0, BGEVENT_READ, CeladonHotel2FPlaque2
 	bg_event 10,  0, BGEVENT_READ, CeladonHotel2FPlaque3
 
-	db 1 ; object events
+	def_object_events
 	object_event  8,  3, SPRITE_BELLHOP, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotel2FBellhopScript, -1

@@ -70,10 +70,10 @@ Pokepic_ClipOAM::
 ; Hide sprites that overlap an open Pokepic box, which is recognized by its
 ; tiles.
 	ld a, [wTileMap + POKEPIC_TOP * SCREEN_WIDTH + POKEPIC_LEFT]
-	cp "┌"
+	cp '┌'
 	ret nz
 	ld a, [wTileMap + POKEPIC_BOTTOM * SCREEN_WIDTH + POKEPIC_RIGHT]
-	cp "┘"
+	cp '┘'
 	ret nz
 	ld a, [wTileMap + (POKEPIC_TOP + 1) * SCREEN_WIDTH + POKEPIC_LEFT + 1]
 	cp $80 ; hGraphicStartTile of the picture

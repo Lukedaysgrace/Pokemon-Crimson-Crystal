@@ -8,20 +8,20 @@ IsMailEuropean:
 	ld hl, sPartyMon1MailAuthorNationality - sPartyMon1Mail
 	add hl, de
 	ld a, [hli]
-	cp "E"
+	cp 'E'
 	ret nz
 	ld a, [hli]
 	inc c
-	cp "F"
+	cp 'F'
 	ret z
 	inc c
-	cp "G"
+	cp 'G'
 	ret z
 	inc c
-	cp "I"
+	cp 'I'
 	ret z
 	inc c
-	cp "S"
+	cp 'S'
 	ret z
 	ld c, $0
 	ret
@@ -48,13 +48,13 @@ HandleFrenchGermanMail:
 	ld a, [hl]
 	cp $dc ; 's in french/german font
 	jr nz, .check_intermediate_chars
-	ld a, "'s"
+	ld a, '\'s'
 	jr .replace
 
 .check_intermediate_chars
-	sub "'s"
+	sub '\'s'
 	jr c, .dont_replace
-	cp "'v" - "'s" + 1
+	cp '\'v' - '\'s' + 1
 	jr nc, .dont_replace
 	add $cd
 
@@ -78,7 +78,7 @@ DeutenEnglischenPost:
 	ld l, e
 .loop
 	ld a, [hl]
-	cp "'s"
+	cp '\'s'
 	jr nz, .check_intermediate_chars
 	ld a, $dc
 	jr .replace
@@ -86,9 +86,9 @@ DeutenEnglischenPost:
 .check_intermediate_chars
 	sub $cd
 	jr c, .dont_replace
-	cp "'v" - "'s" + 1
+	cp '\'v' - '\'s' + 1
 	jr nc, .dont_replace
-	add "'s"
+	add '\'s'
 
 .replace
 	ld [hl], a

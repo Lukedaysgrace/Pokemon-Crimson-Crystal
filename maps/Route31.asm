@@ -9,9 +9,9 @@
 	const ROUTE31_WIMPOD
 
 Route31_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .CheckMomCall
 	callback MAPCALLBACK_OBJECTS, .Wimpod
 
@@ -397,22 +397,6 @@ Route31WimpodStartEnteringDen:
 	ld hl, Route31WimpodEnterDen
 	jp GetMovementData
 
-LoadRoute31WimpodPalette::
-; Reuse Route 31's unoccupied rock OBJ palette for opaque gray and purple.
-	ld a, [wMapGroup]
-	cp GROUP_ROUTE_31
-	ret nz
-	ld a, [wMapNumber]
-	cp MAP_ROUTE_31
-	ret nz
-	ld hl, .GrayPurple
-	ld de, wOBPals1 palette PAL_OW_ROCK
-	ld bc, 1 palettes
-	ld a, BANK(wOBPals1)
-	jp FarCopyWRAM
-.GrayPurple:
-	RGB 31,31,31, 24,24,24, 18,04,18, 00,00,00
-
 Route31WimpodFinishEnteringDen:
 	ld hl, wVramState
 	res 7, [hl]
@@ -616,12 +600,12 @@ DarkCaveSignText:
 Route31_MapEvents:
 	db 0, 0 ; filler
 
-	db 3 ; warp events
+	def_warp_events
 	warp_event  4,  6, ROUTE_31_VIOLET_GATE, 3
 	warp_event  4,  7, ROUTE_31_VIOLET_GATE, 4
 	warp_event 34,  5, DARK_CAVE_VIOLET_ENTRANCE, 1
 
-	db 9 ; coord events
+	def_coord_events
 	coord_event 20, 6, -1, Route31WimpodProximity
 	coord_event 20, 7, -1, Route31WimpodProximity
 	coord_event 20, 8, -1, Route31WimpodProximity
@@ -632,11 +616,11 @@ Route31_MapEvents:
 	coord_event 24, 7, -1, Route31WimpodProximity
 	coord_event 24, 6, -1, Route31WimpodProximity
 
-	db 2 ; bg events
+	def_bg_events
 	bg_event  7,  5, BGEVENT_READ, Route31Sign
 	bg_event 31,  5, BGEVENT_READ, DarkCaveSign
 
-	db 8 ; object events
+	def_object_events
 	object_event 15,  5, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31MailRecipientScript, -1
 	object_event  9,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31YoungsterScript, -1
 	object_event 21, 13, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 5, TrainerBugCatcherWade1, -1
@@ -644,4 +628,4 @@ Route31_MapEvents:
 	object_event 14,  5, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31FruitTree, -1
 	object_event 30,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route31Potion, EVENT_ROUTE_31_POTION
 	object_event 19, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route31PokeBall, EVENT_ROUTE_31_POKE_BALL
-	object_event 22,  6, SPRITE_WIMPOD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, Route31WimpodScript, EVENT_ROUTE_31_WIMPOD_HIDDEN
+	object_event 22,  6, SPRITE_WIMPOD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31WimpodScript, EVENT_ROUTE_31_WIMPOD_HIDDEN

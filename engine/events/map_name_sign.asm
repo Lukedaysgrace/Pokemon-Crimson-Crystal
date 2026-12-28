@@ -1,4 +1,4 @@
-MAP_NAME_SIGN_START EQU $c0
+DEF MAP_NAME_SIGN_START EQU $c0
 
 ReturnFromMapSetupScript::
 	xor a
@@ -192,25 +192,25 @@ LoadMapNameSignFontChunk:
 	ret z
 .read
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	ret z
-	cp "é"
+	cp 'é'
 	jr z, .e_acute
-	cp "A"
+	cp 'A'
 	jr c, .punctuation
-	cp "Z" + 1
+	cp 'Z' + 1
 	jr nc, .digits
-	sub "A"
+	sub 'A'
 	jr .load
 
 .punctuation
-	cp "'"
+	cp '\''
 	jr z, .shared_punctuation
-	cp "."
+	cp '.'
 	jr z, .shared_punctuation
-	cp "/"
+	cp '/'
 	jr z, .shared_punctuation
-	cp "#"
+	cp '#'
 	jr z, .pokemon
 	jr .loop
 
@@ -219,28 +219,28 @@ LoadMapNameSignFontChunk:
 	jr .load
 
 .e_acute
-	ld a, "E" - "A"
+	ld a, 'E' - 'A'
 	jr .load
 
 .pokemon
 	push hl
 	push de
-	ld a, "P" - "A"
+	ld a, 'P' - 'A'
 	call .LoadGlyph
-	ld a, "O" - "A"
+	ld a, 'O' - 'A'
 	call .LoadGlyph
-	ld a, "K" - "A"
+	ld a, 'K' - 'A'
 	call .LoadGlyph
-	ld a, "E" - "A"
+	ld a, 'E' - 'A'
 	call .LoadGlyph
 	pop de
 	pop hl
 	jr .loop
 
 .digits
-	cp "0"
+	cp '0'
 	jr c, .loop
-	sub "0"
+	sub '0'
 	add 26
 .load
 	push hl
@@ -357,31 +357,31 @@ RemapMapNameFont::
 	ld c, SCREEN_WIDTH * 4
 .loop
 	ld a, [hl]
-	cp "A"
+	cp 'A'
 	jr c, .punctuation
-	cp "Z" + 1
+	cp 'Z' + 1
 	jr nc, .punctuation
-	add MAP_NAME_FONT_TILE_START - "A"
+	add MAP_NAME_FONT_TILE_START - 'A'
 	jr .write
 .punctuation
 	; Tile $7f is the Safari Zone's fountain, so use the sign's own blank tile.
-	cp " "
+	cp ' '
 	ld a, MAP_NAME_SIGN_START + 13
 	jr z, .write
 	ld a, [hl]
-	cp "'"
+	cp '\''
 	ld a, MAP_NAME_FONT_TILE_START + 16
 	jr z, .write
 	ld a, [hl]
-	cp "."
+	cp '.'
 	jr z, .period
 	ld a, [hl]
-	cp "/"
+	cp '/'
 	ld a, MAP_NAME_FONT_TILE_START + 16
 	jr z, .write
 	ld a, [hl]
-	cp "é"
-	ld a, MAP_NAME_FONT_TILE_START + ("E" - "A")
+	cp 'é'
+	ld a, MAP_NAME_FONT_TILE_START + ('E' - 'A')
 	jr nz, .next
 .write
 	ld [hl], a
@@ -406,9 +406,9 @@ GetMapNameLength::
 	ld hl, wStringBuffer1
 .loop
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .stop
-	cp "%"
+	cp '%'
 	jr z, .loop
 	inc c
 	jr .loop

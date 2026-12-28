@@ -2,7 +2,7 @@
 
 ; Unused, as CheckPrimarySaveFile rejects old versions.
 
-upgrade_pokedex_copy: MACRO
+MACRO upgrade_pokedex_copy
 	ld a, BANK(\1CheckValue1)
 	call GetSRAMBank
 	ld a, [\1CheckValue1]

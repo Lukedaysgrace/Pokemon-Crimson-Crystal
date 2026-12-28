@@ -1,4 +1,5 @@
 HappinessChanges:
+	table_width 3
 ; entries correspond to HAPPINESS_* constants
 ; change if happiness < 100, change if happiness < 200, change otherwise
 	db  +5,  +3,  +2 ; Gained a level
@@ -21,3 +22,4 @@ HappinessChanges:
 	db  +3,  +3,  +1 ; Grooming
 	db +10,  +6,  +4 ; Gained a level in the place where it was caught
 	db  +5,  +5,  +5 ; Drank Shuck's Reserve
+	assert_table_length NUM_HAPPINESS_CHANGES

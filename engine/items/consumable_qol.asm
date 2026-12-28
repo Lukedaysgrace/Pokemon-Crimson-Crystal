@@ -122,9 +122,9 @@ PrintRepeatConsumableQuantity::
 	call PlaceString
 	ld h, b
 	ld l, c
-	ld a, " "
+	ld a, ' '
 	ld [hli], a
-	ld a, "×"
+	ld a, '×'
 	ld [hli], a
 	ld de, wStringBuffer3
 	lb bc, 2, 4

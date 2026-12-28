@@ -1654,26 +1654,26 @@ CrystalIntro_UnownFade:
 
 .BWFade:
 ; Fade between black and white.
-hue = 0
+DEF hue = 0
 rept 32
 	RGB hue, hue, hue
-hue = hue + 1
+DEF hue = hue + 1
 endr
 
 .BlackLBlueFade:
 ; Fade between black and light blue.
-hue = 0
+DEF hue = 0
 rept 32
 	RGB 0, hue / 2, hue
-hue = hue + 1
+DEF hue = hue + 1
 endr
 
 .BlackBlueFade:
 ; Fade between black and blue.
-hue = 0
+DEF hue = 0
 rept 32
 	RGB 0, 0, hue
-hue = hue + 1
+DEF hue = hue + 1
 endr
 
 Intro_Scene20_AppearUnown:
@@ -1794,19 +1794,19 @@ endr
 	ret
 
 .FastFadePalettes:
-hue = 31
+DEF hue = 31
 rept 8
 	RGB hue, hue, hue
-hue = hue + -1
+DEF hue = hue + -1
 	RGB hue, hue, hue
-hue = hue + -2
+DEF hue = hue + -2
 endr
 
 .SlowFadePalettes:
-hue = 31
+DEF hue = 31
 rept 16
 	RGB hue, hue, hue
-hue = hue + -1
+DEF hue = hue + -1
 endr
 
 Intro_LoadTilemap:

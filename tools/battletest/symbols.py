@@ -59,17 +59,17 @@ def _constant_number(token):
     return value << int(shift or 0)
 
 
-def _parse_constants(path, const_re=r"^\tconst (\w+)", const_value_equs=()):
+def _parse_constants(path, const_re=r"^\tconst (\w+)(?![\w\\])", const_value_equs=()):
     """Return {NAME: value} honouring const_def and selected EQU markers."""
     out = {}
     value = None
     pat_def = re.compile(r"^\tconst_def(?:\s+(.+))?$")
     pat_const = re.compile(const_re)
     pat_skip = re.compile(r"^\tconst_skip(?:\s+(.+))?$")
-    pat_reset = re.compile(r"^\s*const_value\s*=\s*(-?(?:\$[0-9a-fA-F]+|%[01]+|\d+))\s*$")
+    pat_reset = re.compile(r"^\s*(?:DEF\s+)?const_value\s*=\s*(-?(?:\$[0-9a-fA-F]+|%[01]+|\d+))\s*$")
     equ_names = "|".join(re.escape(name) for name in const_value_equs)
     pat_equ = re.compile(
-        rf"^({equ_names})\s+EQU\s+const_value(?:\s*\+\s*(-?\d+))?"
+        rf"^(?:DEF\s+)?({equ_names})\s+EQU\s+const_value(?:\s*\+\s*(-?\d+))?"
     ) if equ_names else None
     with open(path) as f:
         for line in f:
@@ -182,7 +182,7 @@ def parse_substatus_bits(root=None):
     hdr = re.compile(r"^; wPlayerSubStatus(\d)")
     start = re.compile(r"^\tenum_start\s+(-?\d+)(?:,\s*(-?\d+))?")
     entry = re.compile(r"^\tenum (SUBSTATUS_\w+)")
-    explicit = re.compile(r"^SUBSTATUS_(\w+)\s+EQU\s+(\d+)\b")
+    explicit = re.compile(r"^(?:DEF\s+)?SUBSTATUS_(\w+)\s+EQU\s+(\d+)\b")
     for line in (root / "constants" / "battle_constants.asm").open():
         m = hdr.match(line)
         if m:

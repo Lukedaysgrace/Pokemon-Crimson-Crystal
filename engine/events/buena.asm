@@ -43,10 +43,10 @@ BuenasPassword:
 
 .PasswordIndices:
 	db NUM_PASSWORDS_PER_CATEGORY
-x = 0
+DEF x = 0
 rept NUM_PASSWORDS_PER_CATEGORY
 	db x
-x = x + 1
+DEF x = x + 1
 endr
 	db -1
 
@@ -202,7 +202,7 @@ PrintBlueCardBalance:
 	ld h, b
 	ld l, c
 	inc hl
-	ld a, " "
+	ld a, ' '
 	ld [hli], a
 	ld [hld], a
 	pop de
@@ -268,14 +268,14 @@ Buena_PrizeMenu:
 	dba .prizeitem
 	dba .prizepoints
 
-NUM_BUENA_PRIZES EQU 9 ; ((BuenaPrizeItems.End - BuenaPrizeItems) / 2)
+DEF NUM_BUENA_PRIZES EQU 9 ; ((BuenaPrizeItems.End - BuenaPrizeItems) / 2)
 
 .indices
 	db NUM_BUENA_PRIZES
-x = 1
+DEF x = 1
 rept NUM_BUENA_PRIZES
 	db x
-x = x + 1
+DEF x = x + 1
 endr
 	db -1
 
@@ -295,7 +295,7 @@ endr
 	call Buena_getprize
 	inc hl
 	ld a, [hl]
-	ld c, "0"
+	ld c, '0'
 	add c
 	ld [de], a
 	ret

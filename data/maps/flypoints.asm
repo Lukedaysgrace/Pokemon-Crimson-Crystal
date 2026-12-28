@@ -1,4 +1,4 @@
-flypoint: MACRO
+MACRO flypoint
 	const FLY_\1
 	db \2, SPAWN_\1
 ENDM
@@ -21,7 +21,7 @@ Flypoints:
 	flypoint MT_SILVER,    SILVER_CAVE
 
 ; Kanto
-KANTO_FLYPOINT EQU const_value
+DEF KANTO_FLYPOINT EQU const_value
 	flypoint PALLET,       PALLET_TOWN
 	flypoint VIRIDIAN,     VIRIDIAN_CITY
 	flypoint PEWTER,       PEWTER_CITY

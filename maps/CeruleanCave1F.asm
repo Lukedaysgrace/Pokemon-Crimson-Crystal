@@ -5,9 +5,9 @@
 	const CERULEANCAVE1F_POKE_BALL3
 
 CeruleanCave1F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CeruleanCave1FNugget:
 	itemball NUGGET
@@ -31,7 +31,7 @@ CeruleanCave1F_MapEvents:
 	; filler
 	db 0, 0
 
-	db 9 ; warp events
+	def_warp_events
 	warp_event 24, 17, ROUTE_4, 2
 	warp_event 25, 17, ROUTE_4, 2
 	warp_event 27, 1, CERULEAN_CAVE_2F, 1
@@ -42,14 +42,14 @@ CeruleanCave1F_MapEvents:
 	warp_event 3, 11, CERULEAN_CAVE_2F, 6
 	warp_event 0, 6, CERULEAN_CAVE_B1F, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 3 ; bg events
+	def_bg_events
 	bg_event 21, 13, BGEVENT_ITEM, CeruleanCave1FHiddenUltraBall
 	bg_event 6, 16, BGEVENT_ITEM, CeruleanCave1FHiddenPPUp
 	bg_event 16, 9, BGEVENT_ITEM, CeruleanCave1FHiddenRareCandy
 
-	db 3 ; object events
+	def_object_events
 	object_event 5, 0, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeruleanCave1FNugget, EVENT_CERULEAN_CAVE_1F_NUGGET
 	object_event 7, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeruleanCave1FFullRestore, EVENT_CERULEAN_CAVE_1F_FULL_RESTORE
 	object_event 19, 3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeruleanCave1FMaxRevive, EVENT_CERULEAN_CAVE_1F_MAX_REVIVE

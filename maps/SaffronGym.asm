@@ -7,9 +7,9 @@
 	const SAFFRONGYM_GYM_GUY
 
 SaffronGym_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 SaffronGymSabrinaScript:
 	faceplayer
@@ -289,7 +289,7 @@ SaffronGymGuyWinText:
 SaffronGym_MapEvents:
 	db 0, 0 ; filler
 
-	db 32 ; warp events
+	def_warp_events
 	warp_event  8, 17, SAFFRON_CITY, 2
 	warp_event  9, 17, SAFFRON_CITY, 2
 	warp_event 11, 15, SAFFRON_GYM, 18
@@ -323,12 +323,12 @@ SaffronGym_MapEvents:
 	warp_event  1,  3, SAFFRON_GYM, 16
 	warp_event 11,  9, SAFFRON_GYM, 17
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  8, 15, BGEVENT_READ, SaffronGymStatue
 
-	db 6 ; object events
+	def_object_events
 	object_event  9,  8, SPRITE_SABRINA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronGymSabrinaScript, -1
 	object_event 17, 16, SPRITE_PSYCHIC_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_PSYCHIC_F, OBJECTTYPE_TRAINER, 3, TrainerPsychicRebecca, -1
 	object_event  3, 16, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicFranklin, -1

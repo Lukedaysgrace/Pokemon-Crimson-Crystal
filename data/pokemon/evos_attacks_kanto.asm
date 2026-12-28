@@ -1,6 +1,7 @@
 SECTION "Evolutions and Attacks 1", ROMX
 
 EvosAttacksPointers1::
+	table_width 2
 	dw BulbasaurEvosAttacks
 	dw IvysaurEvosAttacks
 	dw VenusaurEvosAttacks
@@ -118,6 +119,7 @@ EvosAttacksPointers1::
 	dw KangaskhanEvosAttacks
 	dw HorseaEvosAttacks
 	dw SeadraEvosAttacks
+	assert_table_length SEADRA
 
 BulbasaurEvosAttacks:
 	dbbw EVOLVE_LEVEL, 16, IVYSAUR
@@ -3100,10 +3102,12 @@ SeadraEvosAttacks:
 SECTION "Evolutions and Attacks 1C", ROMX
 
 EvosAttacksPointers1C::
+	table_width 2
 	dw GoldeenEvosAttacks
 	dw SeakingEvosAttacks
 	dw StaryuEvosAttacks
 	dw StarmieEvosAttacks
+	assert_table_length STARMIE - SEADRA
 
 GoldeenEvosAttacks:
 	dbbw EVOLVE_LEVEL, 33, SEAKING
@@ -3211,6 +3215,7 @@ StarmieEvosAttacks:
 SECTION "Evolutions and Attacks 1B", ROMX
 
 EvosAttacksPointers1B::
+	table_width 2
 	dw MrMimeEvosAttacks
 	dw ScytherEvosAttacks
 	dw JynxEvosAttacks
@@ -3241,6 +3246,7 @@ EvosAttacksPointers1B::
 	dw DragoniteEvosAttacks
 	dw MewtwoEvosAttacks
 	dw MewEvosAttacks
+	assert_table_length MEW - STARMIE
 
 MrMimeEvosAttacks:
 	dbbw EVOLVE_LEVEL, 42, MR__RIME

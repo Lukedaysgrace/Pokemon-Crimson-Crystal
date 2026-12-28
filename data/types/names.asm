@@ -1,4 +1,5 @@
 TypeNames:
+	table_width 2
 ; entries correspond to types (see constants/type_constants.asm)
 	dw Normal
 	dw Fighting
@@ -29,6 +30,7 @@ TypeNames:
 	dw Dragon
 	dw Dark
 	dw Fairy
+	assert_table_length TYPES_END
 
 Normal:    db "NORMAL@"
 Fighting:  db "FIGHTING@"

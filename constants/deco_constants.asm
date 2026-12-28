@@ -1,5 +1,5 @@
 ; decoration types
-const_value = 1
+DEF const_value = 1
 	const DECO_PLANT
 	const DECO_BED
 	const DECO_CARPET
@@ -8,7 +8,7 @@ const_value = 1
 	const DECO_BIGDOLL
 
 ; DecorationNames indexes (see data/decorations/names.asm)
-const_value = 1
+DEF const_value = 1
 	const PUT_IT_AWAY
 	const MAGNAPLANT
 	const TROPICPLANT
@@ -36,7 +36,7 @@ const_value = 1
 	const GREEN_CARPET
 
 ; DoDecorationAction2.DecoActions indexes (see engine/overworld/decorations.asm)
-const_value = 1
+DEF const_value = 1
 	const SET_UP_BED
 	const PUT_AWAY_BED
 	const SET_UP_CARPET
@@ -54,7 +54,7 @@ const_value = 1
 	const SET_UP_ORNAMENT
 	const PUT_AWAY_ORNAMENT
 
-deco: MACRO
+MACRO deco
 	const DECO_\1
 	enum DECOFLAG_\1
 ENDM
@@ -121,10 +121,11 @@ ENDM
 	deco  GEODUDE_DOLL
 	deco  MACHOP_DOLL
 	deco  TENTACOOL_DOLL
-NUM_NON_TROPHY_DECOS EQU __enum__
+DEF NUM_NON_TROPHY_DECOS EQU __enum__
 	deco  GOLD_TROPHY_DOLL
 	deco  SILVER_TROPHY_DOLL
-NUM_DECOS EQU __enum__
+DEF NUM_DECOS EQU __enum__
+DEF NUM_DECO_ATTRIBUTES EQU const_value
 
 ; Preserve the original decoration ID and save flag for the Staryu doll.
-DECO_STARYU_DOLL EQU DECO_STARMIE_DOLL
+DEF DECO_STARYU_DOLL EQU DECO_STARMIE_DOLL

@@ -1,6 +1,8 @@
 #!/bin/sh
+# Sort a symbol file by address, and leave out the constants that rgblink adds.
 TEMP_FILE=$(mktemp)
 sed \
+    -e "/^[0-9A-Fa-f]*:/!{/^;/!d;}" \
     -e "s/^..:[0-3]/0_ROM0@&/g" \
     -e "s/^..:[4-7]/1_ROMX@&/g" \
     -e "s/^..:[8-9]/2_VRAM@&/g" \

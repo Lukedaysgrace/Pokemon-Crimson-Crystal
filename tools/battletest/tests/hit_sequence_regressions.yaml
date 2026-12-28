@@ -73,3 +73,48 @@
   setup_wram: {wBattleMonHP: [0, 111], wBattleMonMaxHP: [1, 59], wBattleMonAttack: [0, 100], wEnemyMonDefense: [0, 100]}
   rng: forced_high
   assert: ["wram('wDamageCalcBasePower') == 80", "enemy.start_hp - enemy.hp == 37"]
+
+# Showdown (sim/battle-actions.ts): the user stops hitting once it is asleep,
+# unless the move was called by Sleep Talk.
+- name: Effect Spore sleep ends Triple Kick after the first kick
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TRIPLE_KICK]}
+  enemy: {species: SNORLAX, level: 100, ability: EFFECT_SPORE, moves: [SPLASH, HARDEN, DEFENSE_CURL, AMNESIA]}
+  rng: forced
+  rng_value: 49
+  assert: ["0 < player.status < 8", "wram('wEnemyRageFistHits') == 1"]
+
+- name: Effect Spore sleep ends the enemy's Double Kick
+  player: {species: SNORLAX, level: 100, ability: EFFECT_SPORE, moves: [SPLASH]}
+  enemy: {species: MEW, level: 50, ability: NO_ABILITY, moves: [DOUBLE_KICK, DOUBLE_KICK, DOUBLE_KICK, DOUBLE_KICK]}
+  rng: forced
+  rng_value: 49
+  assert: ["0 < enemy.status < 8", "wram('wPlayerRageFistHits') == 1"]
+
+- name: A Mint Berry wakes the attacker, so Triple Kick goes on
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TRIPLE_KICK], item: MINT_BERRY}
+  enemy: {species: SNORLAX, level: 100, ability: EFFECT_SPORE, moves: [SPLASH, HARDEN, DEFENSE_CURL, AMNESIA]}
+  rng: forced
+  rng_value: 49
+  assert: ["player.item == 'NO_ITEM'", "wram('wEnemyRageFistHits') == 2", "0 < player.status < 8"]
+
+- name: Effect Spore poison and paralysis don't stop a multi-hit move
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TRIPLE_KICK]}
+  enemy: {species: SNORLAX, level: 100, ability: EFFECT_SPORE, moves: [SPLASH, HARDEN, DEFENSE_CURL, AMNESIA]}
+  rng: forced
+  rng_value: 23
+  assert: ["player.status == 64", "wram('wEnemyRageFistHits') == 3"]
+
+- name: A multi-hit move called by Sleep Talk lands every hit
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SLEEP_TALK, TRIPLE_KICK]}
+  enemy: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH, HARDEN, DEFENSE_CURL, AMNESIA]}
+  setup_wram: {wBattleMonStatus: 5}
+  rng: forced
+  rng_value: 49
+  assert: ["0 < player.status < 8", "wram('wEnemyRageFistHits') == 3"]
+
+- name: Effect Spore sleep stops the second Parental Bond hit
+  player: {species: MEW, level: 50, ability: PARENTAL_BOND, moves: [TACKLE]}
+  enemy: {species: SNORLAX, level: 100, ability: EFFECT_SPORE, moves: [SPLASH, HARDEN, DEFENSE_CURL, AMNESIA]}
+  rng: forced
+  rng_value: 49
+  assert: ["0 < player.status < 8", "wram('wEnemyRageFistHits') == 1"]

@@ -516,6 +516,7 @@ FollowerSpritePointers:
 	assert @ - FollowerSpritePointers == NUM_POKEMON * 3, "FollowerSpritePointers size"
 
 FollowerUnownSpritePointers:
+	table_width 3
 ; one entry per Unown letter (A-Z)
 	dba UnownAFollowerGFX ; UNOWN_A
 	dba UnownBFollowerGFX ; UNOWN_B
@@ -543,6 +544,7 @@ FollowerUnownSpritePointers:
 	dba UnownXFollowerGFX ; UNOWN_X
 	dba UnownYFollowerGFX ; UNOWN_Y
 	dba UnownZFollowerGFX ; UNOWN_Z
+	assert_table_length NUM_UNOWN
 
 FollowerBallSpritePointer:
 ; shown while the follower is recalled (CC graphics entry $FC)

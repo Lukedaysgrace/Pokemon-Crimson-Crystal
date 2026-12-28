@@ -1,15 +1,15 @@
-CELADONDEPTSTORE6F_FRESH_WATER_PRICE EQU 2000
-CELADONDEPTSTORE6F_SODA_POP_PRICE    EQU 3000
-CELADONDEPTSTORE6F_LEMONADE_PRICE    EQU 4000
+DEF CELADONDEPTSTORE6F_FRESH_WATER_PRICE EQU 2000
+DEF CELADONDEPTSTORE6F_SODA_POP_PRICE    EQU 3000
+DEF CELADONDEPTSTORE6F_LEMONADE_PRICE    EQU 4000
 
 	object_const_def ; object_event constants
 	const CELADONDEPTSTORE6F_LITTLE_GIRL
 	const CELADONDEPTSTORE6F_DAD
 
 CeladonDeptStore6F_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_TILES, .HideRooftopStairs
 
 .HideRooftopStairs:
@@ -320,13 +320,13 @@ CeladonDeptStore6FDirectoryText:
 CeladonDeptStore6F_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event 15,  0, CELADON_DEPT_STORE_5F, 2
 	warp_event  2,  0, CELADON_DEPT_STORE_ELEVATOR, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 6 ; bg events
+	def_bg_events
 	bg_event 14,  0, BGEVENT_READ, CeladonDeptStore6FDirectory
 	bg_event  3,  0, BGEVENT_READ, CeladonDeptStore6FElevatorButton
 	bg_event  8,  1, BGEVENT_UP, CeladonDeptStore6FVendingMachine
@@ -334,6 +334,6 @@ CeladonDeptStore6F_MapEvents:
 	bg_event 10,  1, BGEVENT_UP, CeladonDeptStore6FVendingMachine
 	bg_event 11,  1, BGEVENT_UP, CeladonDeptStore6FVendingMachine
 
-	db 2 ; object events
+	def_object_events
 	object_event  9,  5, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore6FLittleGirlScript, -1
 	object_event 11,  5, SPRITE_SILPH_WORKER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore6FDadScript, -1

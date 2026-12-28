@@ -5,6 +5,7 @@ MoveDescriptions::
 	indirect_table_end
 
 MoveDescriptions1:
+	table_width 2
 	dw PoundDescription
 	dw KarateChopDescription
 	dw DoubleslapDescription
@@ -458,6 +459,7 @@ MoveDescriptions1:
 	dw RockWreckerDescription
 	dw ShockWaveDescription
 	dw JawLockDescription
+	assert_table_length NUM_ATTACKS
 
 InvalidMoveDescription:
 	db "?@"

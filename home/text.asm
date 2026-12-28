@@ -1,6 +1,6 @@
 ClearBox::
 ; Fill a c*b box at hl with blank tiles.
-	ld a, " "
+	ld a, ' '
 ; fallthrough
 
 FillBoxWithByte::
@@ -23,7 +23,7 @@ ClearTileMap::
 ; Fill wTileMap with blank tiles.
 
 	hlcoord 0, 0
-	ld a, " "
+	ld a, ' '
 	ld bc, wTileMapEnd - wTileMap
 	call ByteFill
 
@@ -54,7 +54,7 @@ Textbox::
 TextboxBorder::
 	; Top
 	push hl
-	ld a, "┌"
+	ld a, '┌'
 	ld [hli], a
 	inc a ; "─"
 	call .PlaceChars
@@ -67,11 +67,11 @@ TextboxBorder::
 	add hl, de
 .row
 	push hl
-	ld a, "│"
+	ld a, '│'
 	ld [hli], a
-	ld a, " "
+	ld a, ' '
 	call .PlaceChars
-	ld [hl], "┃" ; Polished-style frames: distinct right edge
+	ld [hl], '┃' ; Polished-style frames: distinct right edge
 	pop hl
 
 	ld de, SCREEN_WIDTH
@@ -80,11 +80,11 @@ TextboxBorder::
 	jr nz, .row
 
 	; Bottom
-	ld a, "└"
+	ld a, '└'
 	ld [hli], a
-	ld a, "━" ; Polished-style frames: distinct bottom edge
+	ld a, '━' ; Polished-style frames: distinct bottom edge
 	call .PlaceChars
-	ld [hl], "┘"
+	ld [hl], '┘'
 
 	ret
 
@@ -136,6 +136,7 @@ RadioTerminator::
 	text_end
 
 PrintText::
+	call WaitForInstantText
 	call SetUpTextbox
 BuenaPrintText::
 	push hl
@@ -177,7 +178,7 @@ PlaceString::
 
 PlaceNextChar::
 	ld a, [de]
-	cp "@"
+	cp '@'
 	jr nz, CheckDict
 	ld b, h
 	ld c, l
@@ -190,19 +191,19 @@ NextChar::
 	jp PlaceNextChar
 
 CheckDict::
-dict: MACRO
-if \1 == "<NULL>"
+MACRO dict
+if \1 == '<NULL>'
 	and a
 else
 	cp \1
 endc
 
-if STRSUB("\2", 1, 1) == "\""
+if !STRCMP(STRSLICE("\2", 0, 1), "'")
 ; Replace a character with another one
 	jr nz, ._\@
 	ld a, \2
 ._\@:
-elif STRSUB("\2", 1, 1) == "."
+elif !STRCMP(STRSLICE("\2", 0, 1), ".")
 ; Locals can use a short jump
 	jr z, \2
 else
@@ -210,41 +211,41 @@ else
 endc
 ENDM
 
-	dict "<LINE>",    LineChar
-	dict "<NEXT>",    NextLineChar
-	dict "<CR>",      CarriageReturnChar
-	dict "<NULL>",    NullChar
-	dict "<SCROLL>",  _ContTextNoPause
-	dict "<_CONT>",   _ContText
-	dict "<PARA>",    Paragraph
-	dict "<MOM>",     PrintMomsName
-	dict "<PLAYER>",  PrintPlayerName
-	dict "<RIVAL>",   PrintRivalName
-	dict "<ROUTE>",   PlaceJPRoute
-	dict "<WATASHI>", PlaceWatashi
-	dict "<KOKO_WA>", PlaceKokoWa
-	dict "<RED>",     PrintRedsName
-	dict "<GREEN>",   PrintGreensName
-	dict "#",         PlacePOKe
-	dict "<PC>",      PCChar
-	dict "<ROCKET>",  RocketChar
-	dict "<TM>",      TMChar
-	dict "<TRAINER>", TrainerChar
-	dict "<KOUGEKI>", PlaceKougeki
-	dict "<LF>",      LineFeedChar
-	dict "<CONT>",    ContText
-	dict "<……>",      SixDotsChar
-	dict "<DONE>",    DoneText
-	dict "<PROMPT>",  PromptText
-	dict "<PKMN>",    PlacePKMN
-	dict "<POKE>",    PlacePOKE
-	dict "%",         NextChar
-	dict "¯",         " "
-	dict "<DEXEND>",  PlaceDexEnd
-	dict "<TARGET>",  PlaceMoveTargetsName
-	dict "<USER>",    PlaceMoveUsersName
-	dict "<ENEMY>",   PlaceEnemysName
-	dict "<PLAY_G>",  PlaceGenderedPlayerName
+	dict '<LINE>',    LineChar
+	dict '<NEXT>',    NextLineChar
+	dict '<CR>',      CarriageReturnChar
+	dict '<NULL>',    NullChar
+	dict '<SCROLL>',  _ContTextNoPause
+	dict '<_CONT>',   _ContText
+	dict '<PARA>',    Paragraph
+	dict '<MOM>',     PrintMomsName
+	dict '<PLAYER>',  PrintPlayerName
+	dict '<RIVAL>',   PrintRivalName
+	dict '<ROUTE>',   PlaceJPRoute
+	dict '<WATASHI>', PlaceWatashi
+	dict '<KOKO_WA>', PlaceKokoWa
+	dict '<RED>',     PrintRedsName
+	dict '<GREEN>',   PrintGreensName
+	dict '#',         PlacePOKe
+	dict '<PC>',      PCChar
+	dict '<ROCKET>',  RocketChar
+	dict '<TM>',      TMChar
+	dict '<TRAINER>', TrainerChar
+	dict '<KOUGEKI>', PlaceKougeki
+	dict '<LF>',      LineFeedChar
+	dict '<CONT>',    ContText
+	dict '<……>',      SixDotsChar
+	dict '<DONE>',    DoneText
+	dict '<PROMPT>',  PromptText
+	dict '<PKMN>',    PlacePKMN
+	dict '<POKE>',    PlacePOKE
+	dict '%',         NextChar
+	dict '¯',         ' '
+	dict '<DEXEND>',  PlaceDexEnd
+	dict '<TARGET>',  PlaceMoveTargetsName
+	dict '<USER>',    PlaceMoveUsersName
+	dict '<ENEMY>',   PlaceEnemysName
+	dict '<PLAY_G>',  PlaceGenderedPlayerName
 
 ; No dakuten, as tiles $60-$7e are map graphics.
 .place
@@ -252,7 +253,7 @@ ENDM
 	call PrintLetterDelay
 	jp NextChar
 
-print_name: MACRO
+MACRO print_name
 	push de
 	ld de, \1
 	jp PlaceCommandCharacter
@@ -518,7 +519,7 @@ ContText::
 PlaceDexEnd::
 ; Ends a Pokédex entry in Gen 1.
 ; Dex entries are now regular strings.
-	ld [hl], "."
+	ld [hl], '.'
 	pop hl
 	ret
 
@@ -550,7 +551,7 @@ DoneText::
 	text_end
 
 NullChar::
-	ld a, "?"
+	ld a, '?'
 	ld [hli], a
 	call PrintLetterDelay
 	jp NextChar
@@ -592,7 +593,7 @@ TextScroll::
 	jr nz, .col
 
 	hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY + 2
-	ld a, " "
+	ld a, ' '
 	ld bc, TEXTBOX_INNERW
 	call ByteFill
 	ld c, 5
@@ -614,7 +615,7 @@ Text_WaitBGMap::
 	ret
 
 LoadBlinkingCursor::
-	ld a, "▼"
+	ld a, '▼'
 	ldcoord_a 18, 17
 	ret
 
@@ -634,6 +635,116 @@ FarString::
 
 	pop af
 	rst Bankswitch
+	ret
+
+PlaceCompressedString::
+; PlaceString, for text that starts with '<CTXT>' (docs/text-compression.md).
+; Reads one character at a time and places each as a string of its own, so that
+; the control characters work the same as in other text.
+; Returns z.
+	push hl ; where the line starts
+	push hl ; the cursor
+	inc de
+	push de ; the text
+	ld b, 1 ; no bits left
+	push bc
+	ldh a, [hROMBank]
+	ld b, a
+	ld c, 0 ; no second letter of a pair
+	push bc
+	lb bc, '@', ' '
+	push bc ; the last character, as a string
+; These are the CTEXT_* fields. PlaceNextChar returns the line and the cursor.
+.loop
+	ld a, BANK(ReadCompressedChar)
+	rst Bankswitch
+	ld hl, sp+0
+	call ReadCompressedChar ; far-ok
+	ld hl, sp+CTEXT_BANK
+	ld a, [hl]
+	rst Bankswitch
+
+	ld hl, sp+CTEXT_CURSOR
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	ld hl, sp+CTEXT_CHAR
+	call .Place
+
+	ld d, h
+	ld e, l
+	ld hl, sp+CTEXT_CURSOR
+	ld a, c
+	ld [hli], a
+	ld a, b
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld hl, sp+CTEXT_CHAR
+	ld a, [hl]
+	cp '@'
+	jr z, .end
+	cp '<DONE>'
+	jr z, .done
+	cp '<PROMPT>'
+	jr nz, .loop
+
+.done
+	add sp, CTEXT_LINE
+	ld de, DoneText.stop - 1
+	jr .return
+
+.end
+	ld hl, sp+CTEXT_SOURCE
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	dec de ; the last byte
+	add sp, CTEXT_LINE
+.return
+	pop hl
+	xor a
+	ret
+
+.Place:
+	push de
+	ld d, h
+	ld e, l
+	ld h, b
+	ld l, c
+	jp PlaceNextChar
+
+RefillTextBits::
+; For ReadCompressedChar: c = the next byte of the text, b = its number of bits.
+; de = CTEXT_* fields
+	push af
+	push hl
+	ld hl, CTEXT_SOURCE
+	add hl, de
+	ld c, [hl]
+	inc hl
+	ld b, [hl]
+	inc bc
+	ld a, b
+	ld [hld], a
+	ld [hl], c
+	dec bc
+	ld hl, CTEXT_BANK
+	add hl, de
+	ld a, [hl]
+	rst Bankswitch
+	ld a, [bc]
+	ld c, a
+	ld b, 8
+	ld a, BANK(ReadCompressedChar)
+	rst Bankswitch
+	pop hl
+	pop af
 	ret
 
 PlaceHLTextAtBC::
@@ -708,7 +819,10 @@ TextCommand_START::
 	ld e, l
 	ld h, b
 	ld l, c
-	call PlaceString
+	ld a, [de]
+	cp '<CTXT>'
+	call z, PlaceCompressedString
+	call nz, PlaceString
 	ld h, d
 	ld l, e
 	inc hl
@@ -977,7 +1091,7 @@ TextCommand_DOTS::
 
 .loop
 	push de
-	ld a, "…"
+	ld a, '…'
 	ld [hli], a
 	call GetJoypad
 	ldh a, [hJoyDown]

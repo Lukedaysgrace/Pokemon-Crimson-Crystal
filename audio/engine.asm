@@ -14,6 +14,7 @@ _MapSetup_Sound_Off::
 	push bc
 	push af
 	call MusicOff
+	call SaveMapSong
 	ld hl, rNR50 ; channel control registers
 	xor a
 	ld [hli], a ; rNR50 ; volume/vin
@@ -2317,6 +2318,7 @@ SetLRTracks:
 _PlayMusic::
 ; load music
 	call MusicOff
+	call SaveMapSong
 	ld hl, wMusicID
 	ld [hl], e ; song number
 	inc hl

@@ -1,4 +1,5 @@
 TrainerClassAttributes:
+	table_width NUM_TRAINER_ATTRIBUTES
 ; entries correspond to trainer classes (see constants/trainer_constants.asm)
 
 ; Falkner
@@ -678,3 +679,4 @@ TrainerClassAttributes:
 	db 6 ; base reward
 	dw AI_BASIC | AI_CAUTIOUS | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
+	assert_table_length NUM_TRAINER_CLASSES - 1

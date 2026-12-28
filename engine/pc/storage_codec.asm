@@ -1,7 +1,7 @@
 ; Converts between savemon_struct (SRAM, at hl) and wTempMon. See
 ; docs/pc_storage_design.md.
 
-encode_move: MACRO
+MACRO encode_move
 ; \1 = move number 0-3. hl = record base (preserved).
 	push hl
 	ld a, [wTempMonMoves + \1]
@@ -25,7 +25,7 @@ encode_move: MACRO
 	pop hl
 ENDM
 
-decode_move: MACRO
+MACRO decode_move
 ; \1 = move number 0-3. hl = record base (preserved).
 	push hl
 	ld bc, SAVEMON_MOVES + \1
@@ -157,7 +157,7 @@ endr
 	ld c, SAVEMON_NAME_LENGTH
 .copy_loop
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .pad
 	ld [de], a
 	inc de
@@ -165,7 +165,7 @@ endr
 	jr nz, .copy_loop
 	ret
 .pad
-	ld a, "@"
+	ld a, '@'
 .pad_loop
 	ld [de], a
 	inc de
@@ -326,12 +326,12 @@ endr
 	ld de, wTempMonNickname
 	ld bc, SAVEMON_NAME_LENGTH
 	call CopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 	ld de, wTempMonOT
 	ld bc, SAVEMON_NAME_LENGTH
 	call CopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 	pop hl
 	call CloseSRAM

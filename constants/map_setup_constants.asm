@@ -72,7 +72,8 @@
 	const map_follower_continue   ; 33
 	const map_follower_reload     ; 34
 	const map_follower_keep_palettes ; 35
-map_end EQU -1
+DEF NUM_MAPSETUP_COMMANDS EQU const_value
+DEF map_end EQU -1
 
 ; callback types
 	const_def 1

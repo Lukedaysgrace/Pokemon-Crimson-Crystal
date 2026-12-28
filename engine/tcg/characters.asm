@@ -1,6 +1,6 @@
 ; TCG's characters in the card clubs.
 
-card_character: MACRO
+MACRO card_character
 ; map, sprite ID there, whom it shows
 	db MAP_\1, \2, \3_CHARACTER
 ENDM

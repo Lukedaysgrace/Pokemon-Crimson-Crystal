@@ -4732,7 +4732,7 @@ BattleCommand_StatDownFailText:
 
 GetStatName:
 	ld hl, StatNames
-	ld c, "@"
+	ld c, '@'
 .CheckName:
 	dec b
 	jr z, .Copy
@@ -5341,8 +5341,8 @@ BattleCommand_EndLoop:
 	ld [de], a
 	inc a
 	ld [bc], a
-	; Contact damage may have knocked out the attacker.
-	farcall UserHasFainted
+	; Contact abilities may have knocked out the attacker or put it to sleep.
+	farcall UserCantHitAgain
 	jr nz, .loop_back_to_critical
 	ld a, 1
 	ld [bc], a
@@ -5357,8 +5357,8 @@ BattleCommand_EndLoop:
 	dec a
 	ld [de], a
 	jr z, .done_loop
-	; Contact damage may have knocked out the attacker.
-	farcall UserHasFainted
+	; Contact abilities may have knocked out the attacker or put it to sleep.
+	farcall UserCantHitAgain
 	jr nz, .loop_back_to_critical
 	; count the hits that actually landed
 	ld a, [de]

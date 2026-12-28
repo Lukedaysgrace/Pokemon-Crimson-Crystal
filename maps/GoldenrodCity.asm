@@ -24,9 +24,9 @@ DEF GOLDENROD_FUDGE_CAN_CLOSED_BLOCK EQU $ae
 DEF EVENT_GOLDENROD_MUNCHLAX_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 
 GoldenrodCity_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 3 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPointAndFloria
 	callback MAPCALLBACK_OBJECTS, .Objects
 	callback MAPCALLBACK_TILES, .TrashCans
@@ -797,7 +797,7 @@ GoldenrodCityTownSignLightningClub:
 GoldenrodCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 18 ; warp events
+	def_warp_events
 	warp_event 24,  7, GOLDENROD_GYM, 1
 	warp_event 29, 29, GOLDENROD_BIKE_SHOP, 1
 	warp_event 31, 21, GOLDENROD_HAPPINESS_RATER, 1
@@ -817,9 +817,9 @@ GoldenrodCity_MapEvents:
 	warp_event 25, 27, GOLDENROD_DEPT_STORE_1F, 2
 	warp_event 25, 15, TCG_LIGHTNING_CLUB_ENTRANCE, 1
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 20 ; bg events
+	def_bg_events
 	bg_event 10, 14, BGEVENT_READ, GoldenrodCityStationSign
 	bg_event  4, 17, BGEVENT_READ, GoldenrodCityRadioTowerSign
 	bg_event 26, 27, BGEVENT_READ, GoldenrodDeptStoreSign
@@ -841,9 +841,9 @@ GoldenrodCity_MapEvents:
 	bg_event 36, 26, BGEVENT_READ, GoldenrodCityFudgeTrashCan
 	bg_event 26, 15, BGEVENT_READ, GoldenrodCityTownSignLightningClub
 
-	db 16 ; object events
+	def_object_events
 	object_event  8, 17, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityPokefanMScript, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 10, 20, SPRITE_SHUCKLE_SIGN, SPRITEMOVEDATA_STILL_BG_ALIGNED, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, GoldenrodCityShucksSign, -1
+	object_event 10, 20, SPRITE_SHUCKLE_SIGN, SPRITEMOVEDATA_STILL_BG_ALIGNED, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityShucksSign, -1
 	object_event 14, 16, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodCityCooltrainerF1Script, EVENT_GOLDENROD_CITY_CIVILIANS
 	object_event 20, 26, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityCooltrainerF2Script, EVENT_GOLDENROD_CITY_CIVILIANS
 	object_event 19, 17, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodCityYoungster2Script, EVENT_GOLDENROD_CITY_CIVILIANS

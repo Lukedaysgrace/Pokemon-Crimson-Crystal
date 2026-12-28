@@ -8,13 +8,13 @@
 ; dw sequence (frame index for each step)
 ; LEAGUE_ANIM_PALETTE: db LEAGUE_ANIM_PALETTE, palette, LEAGUE_PAL_* mode
 
-LEAGUE_ANIM_TILE    EQU 0
-LEAGUE_ANIM_PALETTE EQU 1
+DEF LEAGUE_ANIM_TILE    EQU 0
+DEF LEAGUE_ANIM_PALETTE EQU 1
 
-LEAGUE_PAL_ROTATE  EQU 0 ; rotate colours 0-2
-LEAGUE_PAL_PULSE   EQU 1 ; colour 0 steps through colours 0,1,2,1 (glints)
-LEAGUE_PAL_FLICKER EQU 2 ; colours 0/1 swap on an irregular beat (flames)
-LEAGUE_PAL_FLICKER_SLOW EQU 3 ; the same flicker at half speed
+DEF LEAGUE_PAL_ROTATE  EQU 0 ; rotate colours 0-2
+DEF LEAGUE_PAL_PULSE   EQU 1 ; colour 0 steps through colours 0,1,2,1 (glints)
+DEF LEAGUE_PAL_FLICKER EQU 2 ; colours 0/1 swap on an irregular beat (flames)
+DEF LEAGUE_PAL_FLICKER_SLOW EQU 3 ; the same flicker at half speed
 
 
 SECTION "League Room Anim Trampoline", ROM0

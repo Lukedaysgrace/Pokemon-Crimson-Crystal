@@ -136,7 +136,7 @@ StreamMapQuarter:
 	inc hl
 	ret
 
-stream_map_quarters: MACRO
+MACRO stream_map_quarters
 .quarter
 	push de
 	call StreamMapQuarter

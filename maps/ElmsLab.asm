@@ -10,7 +10,7 @@
 	const ELMSLAB_POKE_BALL6
 
 ElmsLab_MapScripts:
-	db 6 ; scene scripts
+	def_scene_scripts
 	scene_script .MeetElm ; SCENE_DEFAULT
 	scene_script .DummyScene1 ; SCENE_ELMSLAB_CANT_LEAVE
 	scene_script .DummyScene2 ; SCENE_ELMSLAB_NOTHING
@@ -18,7 +18,7 @@ ElmsLab_MapScripts:
 	scene_script .DummyScene4 ; SCENE_ELMSLAB_UNUSED
 	scene_script .DummyScene5 ; SCENE_ELMSLAB_AIDE_GIVES_POTION
 
-	db 1 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_OBJECTS, .MoveElmCallback
 
 .MeetElm:
@@ -1691,11 +1691,11 @@ ElmsLabPCText:
 ElmsLab_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4, 15, NEW_BARK_TOWN, 1
 	warp_event  5, 15, NEW_BARK_TOWN, 1
 
-	db 8 ; coord events
+	def_coord_events
 	coord_event  4, 10, SCENE_ELMSLAB_CANT_LEAVE, LabTryToLeaveScript
 	coord_event  5, 10, SCENE_ELMSLAB_CANT_LEAVE, LabTryToLeaveScript
 	coord_event  4,  9, SCENE_ELMSLAB_MEET_OFFICER, MeetCopScript
@@ -1705,7 +1705,7 @@ ElmsLab_MapEvents:
 	coord_event  4, 12, SCENE_ELMSLAB_AIDE_GIVES_POKE_BALLS, AideScript_WalkBalls1
 	coord_event  5, 12, SCENE_ELMSLAB_AIDE_GIVES_POKE_BALLS, AideScript_WalkBalls2
 
-	db 12 ; bg events
+	def_bg_events
 	bg_event  8,  1, BGEVENT_READ, ElmsLabHealingMachine
 	bg_event  0, 11, BGEVENT_READ, ElmsLabTravelTip1
 	bg_event  1, 11, BGEVENT_READ, ElmsLabTravelTip2
@@ -1719,7 +1719,7 @@ ElmsLab_MapEvents:
 	bg_event  5,  0, BGEVENT_READ, ElmsLabWindow
 	bg_event  3,  9, BGEVENT_DOWN, ElmsLabPC
 
-	db 9 ; object events
+	def_object_events
 	object_event  5,  4, SPRITE_ELM, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ProfElmScript, -1
 	object_event  2, 13, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ElmsAideScript, EVENT_ELMS_AIDE_IN_LAB
 	object_event  6,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CyndaquilPokeBallScript, EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB

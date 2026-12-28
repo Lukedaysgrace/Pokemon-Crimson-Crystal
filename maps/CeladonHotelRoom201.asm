@@ -3,9 +3,9 @@
 	const CELADONHOTELROOM201_LASS
 
 CeladonHotelRoom201_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 CeladonHotelRoom201LassScript:
 	jumptextfaceplayer CeladonHotelRoom201LassText
@@ -19,13 +19,13 @@ CeladonHotelRoom201LassText:
 CeladonHotelRoom201_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  4,  7, CELADON_HOTEL_2F, 3
 	warp_event  5,  7, CELADON_HOTEL_2F, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 1 ; object events
+	def_object_events
 	object_event  6,  3, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonHotelRoom201LassScript, -1

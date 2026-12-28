@@ -13,7 +13,7 @@ HostessScarletPalette:
 
 HostessElektraPalette:
 ; Shucks' Elektra: the HOSTESS pic in the colours of hostess_purple.png.
-; Keep in sync with ShucksElektraPalette (engine/events/shucks_palette.asm).
+; Keep in sync with OBJCOLOR_ELEKTRA (data/sprites/object_colors.asm).
 	RGB 30, 21, 18 ; skin
 	RGB 20, 01, 19 ; purple
 

@@ -3,9 +3,9 @@
 	const CELADONHOTELROOM301_COOLTRAINER_F
 
 CeladonHotelRoom301_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TrainerCooltrainerfMargo:
 	trainer COOLTRAINERF, COOLTRAINERF_MARGO, EVENT_BEAT_COOLTRAINERF_MARGO, CooltrainerfMargoSeenText, CooltrainerfMargoBeatenText, 0, .Script
@@ -47,14 +47,14 @@ CooltrainerfMargoAfterBattleText:
 CeladonHotelRoom301_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  5,  7, CELADON_HOTEL_3F, 3
 	warp_event  6,  7, CELADON_HOTEL_3F, 3
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event  5,  1, BGEVENT_ITEM, CeladonHotelRoom301HiddenPPUp
 
-	db 1 ; object events
+	def_object_events
 	object_event  8,  2, SPRITE_COOLTRAINER_F_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfMargo, -1

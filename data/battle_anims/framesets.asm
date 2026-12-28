@@ -1,34 +1,34 @@
 ; Battle anim OAM framesets.
 ; 3-byte entries: OAM set (word), duration.
 
-oamframe: MACRO
+MACRO oamframe
 	dw \1
-x = \2
+DEF x = \2
 if _NARG > 2
 rept _NARG + -2
-x = x | (1 << (\3 + 1))
+DEF x = x | (1 << (\3 + 1))
 	shift
 endr
 endc
 	db x
 ENDM
 
-oamdelanim: MACRO
+MACRO oamdelanim
 ; Terminal: the engine deletes the object before reading a duration byte,
 ; so no third byte is emitted.
 	dw OAMDELANIM_COMMAND
 ENDM
 
-oamdowait: MACRO
+MACRO oamdowait
 	dw OAMDOWAIT_COMMAND
 	db \1 ; frames
 ENDM
 
-oamrestart: MACRO
+MACRO oamrestart
 	dw OAMRESTART_COMMAND
 ENDM
 
-oamendanim: MACRO
+MACRO oamendanim
 	dw OAMENDANIM_COMMAND
 ENDM
 

@@ -1495,8 +1495,7 @@ GetPondCloudPasses:
 	jr .loop
 
 ApplyPondCloudPalette:
-; Use the pink OBJ palette for the reflections. Nothing else on these maps
-; needs it.
+; Use the pink OBJ palette for the reflections (see OBJCOLOR_WEATHER).
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wTimeOfDayPal)
@@ -1535,7 +1534,7 @@ PondCloudPals:
 	RGB 15, 15, 25,  13, 13, 24,  11, 11, 22 ; nite
 	RGB 31, 26, 22,  27, 21, 26,  22, 17, 25 ; dusk
 
-pond_cloud: MACRO
+MACRO pond_cloud
 ; start tick, lane left edge x, cloud top y, lane width, speed (| POND_CLOUD_FLIP)
 	assert (\1) < POND_CLOUD_CYCLE
 	assert 12 <= (\4) && (\4) < 256
@@ -1679,7 +1678,7 @@ ApplyWeatherTint::
 	cp OW_WEATHER_OVERCAST
 	jp c, .done
 	cp OW_WEATHER_CHERRY_BLOSSOMS
-	jp z, .petal_pink
+	jp z, .done
 	cp OW_WEATHER_SNOW
 	jp nc, .done
 .tint_map
@@ -1832,46 +1831,10 @@ endr
 	; too far for jr
 	jp nz, .color_loop
 
-.after_colors
-	; Turn color 2 of the silver OBJ palette blue for rain. Emotes only use colors
-	; 1 and 3.
-	ldh a, [hCurWeather]
-	cp OW_WEATHER_RAIN
-	jr z, .rain_blue
-	cp OW_WEATHER_THUNDERSTORM
-	jr nz, .no_rain_blue
-.rain_blue
-	ld hl, wOBPals2 + PAL_OW_SILVER * PALETTE_SIZE + 2 * PAL_COLOR_SIZE
-	ld bc, palred 16 + palgreen 22 + palblue 31 ; Polished raindrop blue
-	ld a, c
-	ld [hli], a
-	ld [hl], b
-.no_rain_blue
-
-	pop af
-	ldh [rSVBK], a
-	jp .done
-
-.petal_pink
-; Petals use the pink OBJ palette, which nothing else on their only map
-; (Cherrygrove City) uses.
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wOBPals2)
-	ldh [rSVBK], a
-	ld hl, wOBPals2 + PAL_OW_PINK * PALETTE_SIZE + 1 * PAL_COLOR_SIZE
-	ld de, CherryBlossomPals
-	ld c, 3 * PAL_COLOR_SIZE
-.petal_color_loop
-	ld a, [de]
-	inc de
-	ld [hli], a
-	dec c
-	jr nz, .petal_color_loop
 	pop af
 	ldh [rSVBK], a
 .done
-	call ApplyPondCloudPalette
+	call ApplyWeatherObjectColors
 	farcall ApplyGoldenrodStreetlightHeadPalette
 	pop hl
 	pop de
@@ -1879,6 +1842,51 @@ endr
 	pop af
 	ret
 
+ApplyWeatherObjectColors::
+; Recolor the OBJ palettes that the weather and the glassy ponds' clouds use.
+; object_palettes.asm keeps the right color sets in them.
+	ldh a, [hCGB]
+	and a
+	ret z
+	ldh a, [hCurWeather]
+	cp OW_WEATHER_RAIN
+	jr z, .rain
+	cp OW_WEATHER_THUNDERSTORM
+	jr z, .rain
+	cp OW_WEATHER_CHERRY_BLOSSOMS
+	jr nz, .ponds
+	ld hl, wOBPals2 + PAL_OW_PINK * PALETTE_SIZE + 1 * PAL_COLOR_SIZE
+	ld de, CherryBlossomPals
+	ld c, 3 * PAL_COLOR_SIZE
+	call .copy
+	jr .ponds
+
+.rain
+	; Turn color 2 of the silver palette blue. Emotes only use colors 1 and 3.
+	ld hl, wOBPals2 + PAL_OW_SILVER * PALETTE_SIZE + 2 * PAL_COLOR_SIZE
+	ld de, .RainBlue
+	ld c, 1 * PAL_COLOR_SIZE
+	call .copy
+.ponds
+	jp ApplyPondCloudPalette
+
+.copy
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wOBPals2)
+	ldh [rSVBK], a
+.loop
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec c
+	jr nz, .loop
+	pop af
+	ldh [rSVBK], a
+	ret
+
+.RainBlue:
+	RGB 16, 22, 31 ; Polished raindrop blue
 
 ; .sun_color relies on this alignment.
 ASSERT wBGPals2 % PALETTE_SIZE == 0, \

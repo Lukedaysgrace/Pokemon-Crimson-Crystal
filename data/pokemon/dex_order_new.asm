@@ -2,6 +2,7 @@
 ; Only affects the regional numbers, not the species constants.
 
 NewPokedexOrder:
+	table_width 2
 	dw CHIKORITA
 	dw BAYLEEF
 	dw MEGANIUM
@@ -505,3 +506,4 @@ NewPokedexOrder:
 	dw METANG
 	dw METAGROSS
 	dw JIRACHI
+	assert_table_length NUM_POKEDEX_ENTRIES

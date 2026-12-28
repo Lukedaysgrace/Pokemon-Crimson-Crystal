@@ -41,7 +41,7 @@ jobs:
         with:
           {
             path: crimson-editor/.toolchain,
-            key: "rgbds-0.5.2-${{ runner.os }}-source-v1",
+            key: "rgbds-1.0.5-${{ runner.os }}-source-v1",
           }
       - run: bash crimson-editor/tools/build-crimson.sh
       - name: Regenerate, validate, test and build

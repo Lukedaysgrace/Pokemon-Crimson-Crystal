@@ -1587,11 +1587,11 @@ DB_DoMove:
 	ld a, [wDBMoveBlocked]
 	and a
 	jr nz, .post
-	; The user may faint from Destiny Bond before the second dart.
+	; The user may faint from Destiny Bond, or fall asleep, before the second dart.
 	ld a, [wDBSpread]
 	cp DB_SPREAD_DARTS
 	jr nz, .check_charge
-	farcall UserHasFainted
+	farcall UserCantHitAgain
 	jr z, .post
 .check_charge
 	ld a, BATTLE_VARS_SUBSTATUS3

@@ -23,7 +23,7 @@ ReadAndPrintLinkBattleRecord::
 	ld de, wd002
 	ld bc, 10
 	call CopyBytes
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 	inc de
 	ld bc, 6

@@ -1,6 +1,7 @@
 SECTION "Egg Moves 1", ROMX
 
 EggMovePointers1:
+	table_width 2
 	dw BulbasaurEggMoves ; BULBASAUR
 	dw NoEggMoves1 ; IVYSAUR
 	dw NoEggMoves1 ; VENUSAUR
@@ -152,6 +153,7 @@ EggMovePointers1:
 	dw NoEggMoves1 ; DRAGONITE
 	dw NoEggMoves1 ; MEWTWO
 	dw NoEggMoves1 ; MEW
+	assert_table_length MEW
 
 MagnemiteEggMoves:
 	dw EXPLOSION

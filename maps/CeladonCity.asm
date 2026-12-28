@@ -13,9 +13,9 @@
 	const CELADONCITY_OFFICER
 
 CeladonCity_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 	callback MAPCALLBACK_OBJECTS, .GlassesObjects
 
@@ -497,7 +497,7 @@ CeladonCityTrainerTipsText:
 CeladonCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 14 ; warp events
+	def_warp_events
 	warp_event  4,  9, CELADON_DEPT_STORE_1F, 1
 	warp_event 18,  9, CELADON_MANSION_1F, 1
 	warp_event 18,  3, CELADON_MANSION_1F, 3
@@ -513,13 +513,13 @@ CeladonCity_MapEvents:
 	warp_event 31, 29, CELADON_HOTEL, 2
 	warp_event 11,  9, TCG_POKEMON_DOME_ENTRANCE, 1
 
-	db 4 ; coord events
+	def_coord_events
 	coord_event 10, 29, -1, CeladonCityCrystalCapeCallScript
 	coord_event 10, 30, -1, CeladonCityCrystalCapeCallScript
 	coord_event 34, 10, -1, CeladonCityBurglarScene
 	coord_event 34, 11, -1, CeladonCityBurglarScene
 
-	db 9 ; bg events
+	def_bg_events
 	bg_event 23, 21, BGEVENT_READ, CeladonCitySign
 	bg_event 11, 31, BGEVENT_READ, CeladonGymSign
 	bg_event  6,  9, BGEVENT_READ, CeladonCityDeptStoreSign
@@ -530,7 +530,7 @@ CeladonCity_MapEvents:
 	bg_event 12,  9, BGEVENT_READ, CeladonCityDomeSign
 	bg_event 37, 21, BGEVENT_ITEM, CeladonCityHiddenPpUp
 
-	db 12 ; object events
+	def_object_events
 	object_event 26, 11, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityFisherScript, -1
 	object_event 27, 11, SPRITE_POLIWRATH_NPC, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityPoliwrath, -1
 	object_event 20, 24, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher1Script, -1

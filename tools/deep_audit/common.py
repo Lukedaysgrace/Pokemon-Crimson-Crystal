@@ -42,14 +42,13 @@ def rgbasm_path():
     exe = os.environ.get('RGBASM')
     if exe:
         return exe
-    rgbds = os.environ.get('RGBDS')
-    if rgbds is None:
-        rgbds = ''
-        for mk in (ROOT / '.env.make', ROOT / 'local.mk'):  # local.mk wins, as in the Makefile
-            if mk.exists():
-                m = re.search(r'RGBDS\s*:?=\s*(\S+)', mk.read_text())
-                if m:
-                    rgbds = os.path.expandvars(m.group(1).replace('$(HOME)', os.path.expanduser('~')))
+    rgbds = 'rgbds/'
+    for mk in (ROOT / '.env.make', ROOT / 'local.mk'):  # local.mk wins, as in the Makefile
+        if mk.exists():
+            m = re.search(r'^RGBDS\s*:?=\s*(\S+)', mk.read_text(), re.M)
+            if m:
+                rgbds = os.path.expandvars(m.group(1).replace('$(HOME)', os.path.expanduser('~')))
+    rgbds = os.path.join(ROOT, rgbds, '')
     exe = rgbds + 'rgbasm'
     if rgbds and not Path(exe).exists() and not Path(exe + '.exe').exists():
         exe = 'rgbasm'  # fall back to PATH

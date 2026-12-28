@@ -1,4 +1,4 @@
-decoration: MACRO
+MACRO decoration
 	; type, name, command, event flag, tile/sprite
 	db \1, \2, \3
 	dw \4
@@ -6,6 +6,7 @@ decoration: MACRO
 ENDM
 
 DecorationAttributes:
+	table_width 6
 ; entries correspond to deco constants
 	decoration DECO_PLANT,   $00,            $0,                EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1,       $00
 	decoration DECO_PLANT,   PUT_IT_AWAY,    PUT_AWAY_BED,      EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1,       $00
@@ -60,6 +61,7 @@ DecorationAttributes:
 	decoration DECO_DOLL,    11,             SET_UP_DOLL,       EVENT_DECO_TENTACOOL_DOLL,       SPRITE_TENTACOOL
 	decoration DECO_PLANT,   GOLD_TROPHY,    SET_UP_DOLL,       EVENT_DECO_GOLD_TROPHY,          SPRITE_GOLD_TROPHY
 	decoration DECO_PLANT,   SILVER_TROPHY,  SET_UP_DOLL,       EVENT_DECO_SILVER_TROPHY,        SPRITE_SILVER_TROPHY
+	assert_table_length NUM_DECO_ATTRIBUTES
 
 DecorationAttributePokemonNames:
 	dw BULBASAUR  ;  0

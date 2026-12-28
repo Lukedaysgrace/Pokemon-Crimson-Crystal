@@ -2,9 +2,9 @@
 	const ROUTE23_GRAMPS
 
 Route23_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 2 ; callbacks
+	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
 	callback MAPCALLBACK_OBJECTS, .GrampsBlock
 
@@ -138,19 +138,19 @@ IndigoPlateauSignText:
 Route23_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  9,  5, INDIGO_PLATEAU_POKECENTER_1F, 1
 	warp_event 10,  5, INDIGO_PLATEAU_POKECENTER_1F, 2
 	warp_event  9, 13, VICTORY_ROAD, 10
 	warp_event 10, 13, VICTORY_ROAD, 10
 
-	db 3 ; coord events
+	def_coord_events
 	coord_event  9,  7, -1, Route23GrampsLeftDoorTrigger
 	coord_event 10,  7, -1, Route23GrampsRightDoorTrigger
 	coord_event 10,  6, -1, Route23GrampsSideTrigger
 
-	db 1 ; bg events
+	def_bg_events
 	bg_event 11,  7, BGEVENT_READ, IndigoPlateauSign
 
-	db 1 ; object events
+	def_object_events
 	object_event  9,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route23GrampsScript, EVENT_ROUTE_23_POKECENTER_GRAMPS

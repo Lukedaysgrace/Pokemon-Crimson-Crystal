@@ -1,8 +1,6 @@
-unownword: MACRO
-x = 1
-rept STRLEN(\1)
-	db STRSUB(\1, x, 1) - $40
-x = x + 1
+MACRO unownword
+for x, CHARLEN(\1)
+	db CHARVAL(STRCHAR(\1, x)) - $40
 endr
 	db -1
 ENDM

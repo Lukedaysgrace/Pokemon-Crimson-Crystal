@@ -7,9 +7,9 @@
 	const TCGGRASSCLUB_NIKKI
 
 TcgGrassClub_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TcgBrittanyScript:
 	card_duelist TcgBrittany, TCG_ETCETERA_DECK
@@ -211,15 +211,15 @@ TcgNikkiMedalText:
 TcgGrassClub_MapEvents:
 	db 0, 0 ; filler
 
-	db 2 ; warp events
+	def_warp_events
 	warp_event  6, 15, TCG_GRASS_CLUB_ENTRANCE, 3
 	warp_event  7, 15, TCG_GRASS_CLUB_ENTRANCE, 4
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 0 ; bg events
+	def_bg_events
 
-	db 4 ; object events
+	def_object_events
 	object_event  8, 11, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgBrittanyScript, -1
 	object_event  2,  5, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, TcgKristinScript, -1
 	object_event  7,  8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, TcgHeatherScript, -1

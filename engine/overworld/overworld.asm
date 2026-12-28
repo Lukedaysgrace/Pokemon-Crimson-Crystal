@@ -41,7 +41,7 @@ SetPlayerSpritePalette:
 	ld [hl], a
 	ld hl, wPlayerStruct + OBJECT_PALETTE
 	ld a, [hl]
-	and $ff ^ PALETTE_MASK
+	and $ff ^ OBJCOLOR_MASK
 	or c
 	ld [hl], a
 	ret
@@ -525,6 +525,8 @@ GetOverworldSpriteType::
 
 _GetSpritePalette::
 	ld a, c
+	cp SPRITE_FOLLOWER
+	jr z, .follower
 	call GetMonSprite
 	jr c, .is_pokemon
 	; a = resolved sprite ID. Keep it in b, as the checks below clobber a.
@@ -574,6 +576,11 @@ _GetSpritePalette::
 
 .is_pokemon
 	xor a
+	ld c, a
+	ret
+
+.follower
+	farcall FollowerGetOWPalette
 	ld c, a
 	ret
 

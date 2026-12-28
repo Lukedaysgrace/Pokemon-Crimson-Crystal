@@ -65,13 +65,13 @@ def parse_const_value(path: Path, name: str) -> int:
                 return const_value
             const_value += 1
             continue
-        if line.startswith(f"{name} EQU const_value"):
+        if line.removeprefix("DEF ").startswith(f"{name} EQU const_value"):
             return const_value
     raise ValueError(f"constant not found: {name}")
 
 
 def parse_equ_value(path: Path, name: str) -> int:
-    pattern = re.compile(rf"^{re.escape(name)}\s+EQU\s+(\$[0-9a-fA-F]+|\d+)\b")
+    pattern = re.compile(rf"^(?:DEF\s+)?{re.escape(name)}\s+EQU\s+(\$[0-9a-fA-F]+|\d+)\b")
     for raw_line in path.read_text(encoding="utf-8").splitlines():
         line = raw_line.split(";", 1)[0].strip()
         match = pattern.match(line)

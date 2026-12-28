@@ -169,7 +169,7 @@
 	const DRAGONITE  ; 95
 	const MEWTWO     ; 96
 	const MEW        ; 97
-JOHTO_POKEMON EQU const_value
+DEF JOHTO_POKEMON EQU const_value
 	const CHIKORITA  ; 98
 	const BAYLEEF    ; 99
 	const MEGANIUM   ; 9a
@@ -524,14 +524,14 @@ JOHTO_POKEMON EQU const_value
 	const BELDUM            ;
 	const METANG            ;
 	const METAGROSS         ;
-NUM_POKEMON EQU const_value + -1
-NUM_POKEDEX_ENTRIES EQU NUM_POKEMON - 2 ; Excludes the two internal forms
+DEF NUM_POKEMON EQU const_value + -1
+DEF NUM_POKEDEX_ENTRIES EQU NUM_POKEMON - 2 ; Excludes the two internal forms
 
 ; Gender forms aren't species. Only pics, animations and palettes use this
 ; extra slot, after the last species.
-BUTTERFREE_FEMALE_FORM EQU NUM_POKEMON + 1
+DEF BUTTERFREE_FEMALE_FORM EQU NUM_POKEMON + 1
 
-EGG EQU -3
+DEF EGG EQU -3
 
 ; limits:
 ; 999: everything that prints dex counts
@@ -576,4 +576,4 @@ endc
 	const UNOWN_X ; 24
 	const UNOWN_Y ; 25
 	const UNOWN_Z ; 26
-NUM_UNOWN EQU const_value + -1 ; 26
+DEF NUM_UNOWN EQU const_value + -1 ; 26

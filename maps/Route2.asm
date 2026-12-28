@@ -7,9 +7,9 @@
 	const ROUTE2_DIGLETTS_CAVE_BLOCKER
 
 Route2_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 Route2Sign:
 	jumptext Route2SignText
@@ -79,7 +79,7 @@ Route2DiglettsCaveBlockerText:
 Route2_MapEvents:
 	db 0, 0 ; filler
 
-	db 7 ; warp events
+	def_warp_events
 	warp_event 12,  9, DIGLETTS_CAVE, 3
 	warp_event  3, 11, VIRIDIAN_FOREST_NORTH_GATE, 2
 	warp_event 15, 19, ROUTE_2_NUGGET_HOUSE, 1
@@ -88,9 +88,9 @@ Route2_MapEvents:
 	warp_event  3, 43, VIRIDIAN_FOREST_SOUTH_GATE, 3
 	warp_event 17, 35, ROUTE_2_GATE, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 6 ; bg events
+	def_bg_events
 	bg_event  5, 65, BGEVENT_READ, Route2Sign
 	bg_event 11, 11, BGEVENT_READ, Route2DiglettsCaveSign
 	bg_event  6, 12, BGEVENT_ITEM, Route2HiddenMaxEther
@@ -98,7 +98,7 @@ Route2_MapEvents:
 	bg_event 16, 50, BGEVENT_ITEM, Route2HiddenFullRestore
 	bg_event  4, 66, BGEVENT_ITEM, Route2HiddenRevive
 
-	db 6 ; object events
+	def_object_events
 	object_event 13, 54, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2DireHit, EVENT_ROUTE_2_DIRE_HIT
 	object_event  6,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2MaxPotion, EVENT_ROUTE_2_MAX_POTION
 	object_event 13, 45, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2Carbos, EVENT_ROUTE_2_CARBOS

@@ -1,9 +1,9 @@
 ; The way into the Pokemon Dome.
 
 TcgPokemonDomeEntrance_MapScripts:
-	db 0 ; scene scripts
+	def_scene_scripts
 
-	db 0 ; callbacks
+	def_callbacks
 
 TcgPlateOfLegends:
 	jumptext TcgPlateOfLegendsText
@@ -76,7 +76,7 @@ TcgDomeBookVol1:
 TcgDomeBookVol1Text:
 	text "“The first"
 	line "Legendary Card is"
-	cont "<Lv>37 MOLTRES."
+	cont "Lv37 MOLTRES."
 
 	para "Firegiver puts"
 	line "Fire Energy in"
@@ -92,7 +92,7 @@ TcgDomeBookVol2:
 
 TcgDomeBookVol2Text:
 	text "“The second is"
-	line "<Lv>68 ZAPDOS."
+	line "Lv68 ZAPDOS."
 
 	para "Peal of Thunder"
 	line "strikes as soon as"
@@ -107,7 +107,7 @@ TcgDomeBookVol3:
 	jumptext TcgDomeBookVol3Text
 
 TcgDomeBookVol3Text:
-	text "“The third is <Lv>37"
+	text "“The third is Lv37"
 	line "ARTICUNO."
 
 	para "Quickfreeze can"
@@ -124,7 +124,7 @@ TcgDomeBookVol4:
 
 TcgDomeBookVol4Text:
 	text "“The fourth is"
-	line "<Lv>41 DRAGONITE."
+	line "Lv41 DRAGONITE."
 
 	para "Healing Wind heals"
 	line "your #MON as"
@@ -166,15 +166,15 @@ TcgDomeBookMedalsText:
 TcgPokemonDomeEntrance_MapEvents:
 	db 0, 0 ; filler
 
-	db 4 ; warp events
+	def_warp_events
 	warp_event  7,  8, TCG_POKEMON_DOME_TOWN, TCG_POKEMON_DOME_DOOR
 	warp_event  8,  8, TCG_POKEMON_DOME_TOWN, TCG_POKEMON_DOME_DOOR
 	warp_event 11,  1, TCG_POKEMON_DOME, 1
 	warp_event 12,  1, TCG_POKEMON_DOME, 2
 
-	db 0 ; coord events
+	def_coord_events
 
-	db 10 ; bg events
+	def_bg_events
 	bg_event  1,  1, BGEVENT_READ, TcgDomeBookVol1
 	bg_event  2,  1, BGEVENT_READ, TcgDomeBookVol2
 	bg_event  3,  1, BGEVENT_READ, TcgDomeBookVol3
@@ -186,4 +186,4 @@ TcgPokemonDomeEntrance_MapEvents:
 	bg_event 11,  0, BGEVENT_READ, TcgDomeDoor
 	bg_event 12,  0, BGEVENT_READ, TcgDomeDoor
 
-	db 0 ; object events
+	def_object_events

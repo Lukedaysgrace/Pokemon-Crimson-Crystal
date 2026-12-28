@@ -28,8 +28,8 @@ WeatherAreaPointersJohtoEnd:
 	dw WeatherArea_Indigo
 WeatherAreaPointersEnd:
 
-NUM_JOHTO_WEATHER_AREAS EQU (WeatherAreaPointersJohtoEnd - WeatherAreaPointers) / 2
-NUM_KANTO_WEATHER_AREAS EQU (WeatherAreaPointersEnd - WeatherAreaPointersJohtoEnd) / 2
+DEF NUM_JOHTO_WEATHER_AREAS EQU (WeatherAreaPointersJohtoEnd - WeatherAreaPointers) / 2
+DEF NUM_KANTO_WEATHER_AREAS EQU (WeatherAreaPointersEnd - WeatherAreaPointersJohtoEnd) / 2
 
 WeatherArea_NewBark:
 	map_id NEW_BARK_TOWN
