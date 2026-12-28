@@ -141,14 +141,14 @@ INCBIN "gfx/trainers/doubles/schoolboygirl.gbcpal", middle_colors ; SCHOOL_KIDS
 INCBIN "gfx/trainers/doubles/lasspicnick.gbcpal", middle_colors ; PICNIC_PALS
 
 KimonoGirlPalettes:
-; Dance Theatre Kimono Girls, by trainer ID.
+; Dance Theatre Kimono Girls, by trainer ID: skin, kimono.
 ; Must directly follow TrainerPalettes (see GetTrainerPalettePointer).
 ; Keep in sync with the object_event palettes in maps/DanceTheatre.asm.
-	RGB 29, 19, 15, 31, 07, 01 ; NAOKO2: red    (PAL_NPC_RED)
-	RGB 29, 19, 15, 17, 08, 28 ; SAYO:   purple (PAL_NPC_PURPLE)
-	RGB 29, 19, 15, 11, 11, 14 ; ZUKI:   black  (DanceTheatreCharcoalPalette)
-	RGB 29, 19, 15, 10, 09, 31 ; KUNI:   blue   (PAL_NPC_BLUE)
-	RGB 29, 19, 15, 25, 15, 00 ; MIKI:   amber  (battle only: PAL_NPC_GREEN on the map)
-	RGB 29, 19, 15, 08, 20, 28 ; FUYU:   ice    (battle only: PAL_NPC_BLUE on the map)
-	RGB 29, 19, 15, 07, 23, 03 ; HANA:   green  (PAL_NPC_GREEN)
-	RGB 29, 19, 15, 24, 04, 15 ; YUMI:   pink   (DanceTheatrePinkPalette)
+	RGB 30, 20, 12, 31, 07, 01 ; NAOKO2: red    (PAL_NPC_RED)
+	RGB 29, 20, 19, 17, 08, 28 ; SAYO:   purple (PAL_NPC_PURPLE)
+	RGB 30, 23, 18, 11, 11, 14 ; ZUKI:   black  (DanceTheatreCharcoalPalette)
+	RGB 26, 17, 11, 10, 09, 31 ; KUNI:   blue   (PAL_NPC_BLUE)
+	RGB 31, 23, 13, 25, 15, 00 ; MIKI:   amber  (battle only: PAL_NPC_GREEN on the map)
+	RGB 31, 25, 23, 08, 20, 28 ; FUYU:   ice    (battle only: PAL_NPC_BLUE on the map)
+	RGB 26, 18, 10, 07, 23, 03 ; HANA:   green  (PAL_NPC_GREEN)
+	RGB 31, 21, 19, 24, 04, 15 ; YUMI:   pink   (DanceTheatrePinkPalette)
