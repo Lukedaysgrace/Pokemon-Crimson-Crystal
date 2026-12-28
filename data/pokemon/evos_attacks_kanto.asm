@@ -181,10 +181,10 @@ VenusaurEvosAttacks:
 	dbw 24, VENOSHOCK
 	dbw 24, SEED_BOMB
 	dbw 26, SWEET_SCENT
-	dbw 28, GIGA_DRAIN
-	dbw 30, SWORDS_DANCE
+	dbw 33, GIGA_DRAIN
 	dbw 34, SLUDGE_BOMB
 	dbw 35, GROWTH
+	dbw 38, SWORDS_DANCE
 	dbw 40, PETAL_DANCE
 	dbw 42, POISON_JAB
 	dbw 44, PETAL_BLIZZARD
@@ -340,13 +340,13 @@ BlastoiseEvosAttacks:
 	dbw 14, BITE
 	dbw 18, RAPID_SPIN
 	dbw 20, BULLDOZE
-	dbw 24, DRAGON_TAIL
 	dbw 26, PROTECT
 	dbw 26, WATER_PULSE
 	dbw 28, IRON_DEFENSE
-	dbw 32, BODY_PRESS
 	dbw 36, AURA_SPHERE
+	dbw 38, BODY_PRESS
 	dbw 39, SKULL_BASH
+	dbw 41, DRAGON_TAIL
 	dbw 42, SCALD
 	dbw 42, SHELL_SMASH
 	dbw 44, AQUA_TAIL
@@ -379,9 +379,9 @@ ButterfreeEvosAttacks:
 	dbw 1, STRING_SHOT
 	dbw 1, TACKLE
 	dbw 10, GUST
-	dbw 11, CONFUSION
 	dbw 13, POISONPOWDER
 	dbw 13, STUN_SPORE
+	dbw 16, CONFUSION
 	dbw 18, STRUGGLE_BUG
 	dbw 19, PSYBEAM
 	dbw 21, SUPERSONIC
@@ -424,8 +424,8 @@ BeedrillEvosAttacks:
 	dbw 10, FURY_ATTACK
 	dbw 11, FURY_CUTTER
 	dbw 14, RAGE
-	dbw 15, TOXIC_SPIKES
 	dbw 17, PURSUIT
+	dbw 18, TOXIC_SPIKES
 	dbw 20, PIN_MISSILE
 	dbw 21, FOCUS_ENERGY
 	dbw 27, POISON_JAB
@@ -490,11 +490,11 @@ PidgeotEvosAttacks:
 	dbw 12, SWIFT
 	dbw 22, TWISTER
 	dbw 27, RAZOR_WIND
-	dbw 30, U_TURN
 	dbw 31, AGILITY
 	dbw 31, AIR_SLASH
 	dbw 35, ROOST
 	dbw 36, HEAT_WAVE
+	dbw 37, U_TURN
 	dbw 40, WHIRLWIND
 	dbw 44, HYPER_VOICE
 	dbw 50, HURRICANE
@@ -920,8 +920,8 @@ ClefairyEvosAttacks:
 	dbw 21, MINIMIZE
 	dbw 23, METRONOME
 	dbw 25, COSMIC_POWER
-	dbw 29, MOONBLAST
 	dbw 31, MOONLIGHT
+	dbw 34, MOONBLAST
 	dbw 35, METEOR_MASH
 	dbw 36, CALM_MIND
 	dbw 42, PLAY_ROUGH
@@ -948,8 +948,8 @@ ClefableEvosAttacks:
 	dbw 21, MINIMIZE
 	dbw 23, METRONOME
 	dbw 24, STEALTH_ROCK
-	dbw 29, MOONBLAST
 	dbw 31, MOONLIGHT
+	dbw 34, MOONBLAST
 	dbw 36, CALM_MIND
 	dbw 42, PLAY_ROUGH
 	dbw 44, DAZZLING_GLEAM
@@ -1028,10 +1028,10 @@ JigglypuffEvosAttacks:
 	dbw 25, HYPER_VOICE
 	dbw 26, BOUNCE
 	dbw 27, REST
-	dbw 29, MOONBLAST
 	dbw 30, CALM_MIND
 	dbw 31, GYRO_BALL
 	dbw 33, MIMIC
+	dbw 34, MOONBLAST
 	dbw 35, DOUBLE_EDGE
 	dbw 40, PLAY_ROUGH
 	dbw 42, TAKE_DOWN
@@ -1060,9 +1060,9 @@ WigglytuffEvosAttacks:
 	dbw 20, LIGHT_SCREEN
 	dbw 25, HYPER_VOICE
 	dbw 27, REST
-	dbw 29, MOONBLAST
 	dbw 30, CALM_MIND
 	dbw 33, MIMIC
+	dbw 34, MOONBLAST
 	dbw 44, DAZZLING_GLEAM
 	dbw 46, TRI_ATTACK
 	dbw 58, SELFDESTRUCT
@@ -1260,12 +1260,12 @@ VenonatEvosAttacks:
 	dbw 21, POISON_FANG
 	dbw 21, SLEEP_POWDER
 	dbw 24, LEECH_LIFE
-	dbw 25, BUG_BUZZ
 	dbw 25, MEGA_DRAIN
 	dbw 25, SIGNAL_BEAM
 	dbw 27, ZEN_HEADBUTT
 	dbw 30, SKILL_SWAP
 	dbw 33, BATON_PASS
+	dbw 34, BUG_BUZZ
 	dbw 39, MORNING_SUN
 	dbw 47, PSYCHIC_M
 	db 0 ; no more level-up moves
@@ -1286,14 +1286,14 @@ VenomothEvosAttacks:
 	dbw 17, PSYBEAM
 	dbw 21, SLEEP_POWDER
 	dbw 25, MEGA_DRAIN
-	dbw 30, U_TURN
 	dbw 31, GUST
+	dbw 32, U_TURN
 	dbw 34, BATON_PASS
+	dbw 36, BUG_BUZZ
 	dbw 38, SIGNAL_BEAM
 	dbw 38, PSYCHIC_M
 	dbw 42, MORNING_SUN
 	dbw 42, QUIVER_DANCE
-	dbw 46, BUG_BUZZ
 	db 0 ; no more level-up moves
 
 DiglettEvosAttacks:
@@ -1332,7 +1332,7 @@ DugtrioEvosAttacks:
 	dbw 19, DIG
 	dbw 21, FURY_SWIPES
 	dbw 22, SUCKER_PUNCH
-	dbw 24, STEALTH_ROCK
+	dbw 27, STEALTH_ROCK
 	dbw 29, ROCK_SLIDE
 	dbw 30, SANDSTORM
 	dbw 32, SWORDS_DANCE
@@ -1375,11 +1375,11 @@ PersianEvosAttacks:
 	dbw 12, FURY_SWIPES
 	dbw 12, PAY_DAY
 	dbw 15, SCREECH
-	dbw 18, SWIFT
 	dbw 20, SLASH
 	dbw 21, FEINT_ATTACK
 	dbw 24, TAUNT
 	dbw 28, POWER_GEM
+	dbw 29, SWIFT
 	dbw 30, U_TURN
 	dbw 34, HYPNOSIS
 	dbw 36, HYPER_VOICE
@@ -1432,13 +1432,13 @@ GolduckEvosAttacks:
 	dbw 18, DISABLE
 	dbw 21, ZEN_HEADBUTT
 	dbw 24, SCREECH
-	dbw 26, SIGNAL_BEAM
 	dbw 27, HYPNOSIS
 	dbw 30, AQUA_TAIL
 	dbw 30, FLIP_TURN
-	dbw 32, SCALD
 	dbw 34, PSYCHIC_M
+	dbw 35, SIGNAL_BEAM
 	dbw 36, CALM_MIND
+	dbw 37, SCALD
 	dbw 38, PSYCH_UP
 	dbw 40, SKILL_SWAP
 	dbw 42, FUTURE_SIGHT
@@ -1488,14 +1488,14 @@ PrimeapeEvosAttacks:
 	dbw 15, SEISMIC_TOSS
 	dbw 17, SWAGGER
 	dbw 20, LOW_SWEEP
-	dbw 23, FIRE_PUNCH
-	dbw 23, ICE_PUNCH
-	dbw 23, THUNDERPUNCH
-	dbw 26, WORK_UP
+	dbw 29, WORK_UP
 	dbw 30, BRICK_BREAK
 	dbw 30, SKULL_BASH
+	dbw 31, FIRE_PUNCH
 	dbw 32, CROSS_CHOP
+	dbw 33, ICE_PUNCH
 	dbw 35, RAGE_FIST
+	dbw 36, THUNDERPUNCH
 	dbw 38, CLOSE_COMBAT
 	dbw 42, THRASH
 	dbw 44, SUBMISSION
@@ -1675,15 +1675,15 @@ AlakazamEvosAttacks:
 	dbw 16, PSYBEAM
 	dbw 19, DISABLE
 	dbw 22, NIGHT_SHADE
-	dbw 24, TAUNT
 	dbw 26, SIGNAL_BEAM
 	dbw 28, REFLECT
 	dbw 30, PSYSHOCK
 	dbw 34, RECOVER
-	dbw 34, DAZZLING_GLEAM
 	dbw 36, TRICK_ROOM
 	dbw 37, PSYCHIC_M
+	dbw 38, TAUNT
 	dbw 40, CALM_MIND
+	dbw 41, DAZZLING_GLEAM
 	dbw 43, FUTURE_SIGHT
 	dbw 46, SUBSTITUTE
 	dbw 49, TRICK
@@ -1732,8 +1732,8 @@ MachokeEvosAttacks:
 	dbw 23, VITAL_THROW
 	dbw 24, FORCE_PALM
 	dbw 26, STRENGTH
-	dbw 26, WORK_UP
 	dbw 29, BRICK_BREAK
+	dbw 30, WORK_UP
 	dbw 34, COUNTER
 	dbw 36, CIRCLE_THROW
 	dbw 37, SUBMISSION
@@ -2034,11 +2034,11 @@ RapidashEvosAttacks:
 	dbw 24, INCINERATE
 	dbw 25, AGILITY
 	dbw 28, HYPNOSIS
-	dbw 30, SWORDS_DANCE
 	dbw 31, LOW_KICK
 	dbw 35, FURY_ATTACK
-	dbw 36, WILD_CHARGE
 	dbw 38, DOUBLE_EDGE
+	dbw 43, WILD_CHARGE
+	dbw 44, SWORDS_DANCE
 	dbw 45, BOUNCE
 	dbw 46, RAGING_FURY
 	dbw 46, FLARE_BLITZ
@@ -2093,17 +2093,17 @@ SlowbroEvosAttacks:
 	dbw 25, AQUA_TAIL
 	dbw 26, SIGNAL_BEAM
 	dbw 30, SURF
-	dbw 30, CALM_MIND
 	dbw 31, AMNESIA
-	dbw 32, SCALD
-	dbw 32, BODY_PRESS
 	dbw 33, WITHDRAW
 	dbw 34, SKILL_SWAP
 	dbw 35, PSYCHIC_M
-	dbw 36, TRICK
+	dbw 38, SCALD
 	dbw 39, RAIN_DANCE
+	dbw 40, TRICK
+	dbw 41, CALM_MIND
 	dbw 42, LIQUIDATION
 	dbw 43, PSYCH_UP
+	dbw 44, BODY_PRESS
 	dbw 47, FUTURE_SIGHT
 	dbw 50, DREAM_EATER
 	dbw 51, TRICK_ROOM
@@ -2223,10 +2223,10 @@ DodrioEvosAttacks:
 	dbw 15, WING_ATTACK
 	dbw 15, PURSUIT
 	dbw 21, AGILITY
-	dbw 24, TAUNT
 	dbw 26, TAKE_DOWN
 	dbw 30, DRILL_PECK
 	dbw 31, BULLDOZE
+	dbw 32, TAUNT
 	dbw 34, JUMP_KICK
 	dbw 36, ROOST
 	dbw 36, DRILL_RUN
@@ -2257,8 +2257,8 @@ SeelEvosAttacks:
 	dbw 20, FLIP_TURN
 	dbw 21, REST
 	dbw 25, AQUA_TAIL
-	dbw 28, ICE_BEAM
 	dbw 31, TAKE_DOWN
+	dbw 34, ICE_BEAM
 	dbw 35, SAFEGUARD
 	dbw 41, HAIL
 	dbw 43, MEGAHORN
@@ -2280,13 +2280,13 @@ DewgongEvosAttacks:
 	dbw 18, AURORA_BEAM
 	dbw 20, HAZE
 	dbw 21, REST
-	dbw 22, AVALANCHE
 	dbw 25, AQUA_TAIL
 	dbw 28, ICE_BEAM
 	dbw 30, FLIP_TURN
 	dbw 31, TAKE_DOWN
 	dbw 35, SAFEGUARD
 	dbw 36, SLACK_OFF
+	dbw 37, AVALANCHE
 	dbw 38, FREEZE_DRY
 	dbw 42, LIQUIDATION
 	dbw 45, HAIL
@@ -2330,11 +2330,11 @@ MukEvosAttacks:
 	dbw 18, MUD_SHOT
 	dbw 19, MINIMIZE
 	dbw 22, SHADOW_SNEAK
-	dbw 24, TOXIC_SPIKES
-	dbw 24, TAUNT
 	dbw 26, TOXIC
 	dbw 28, POISON_JAB
 	dbw 34, SCREECH
+	dbw 39, TOXIC_SPIKES
+	dbw 41, TAUNT
 	dbw 42, ACID_ARMOR
 	dbw 42, CROSS_POISON
 	dbw 46, GUNK_SHOT
@@ -2360,7 +2360,7 @@ ShellderEvosAttacks:
 	dbw 36, IRON_DEFENSE
 	dbw 37, HYDRO_PUMP
 	dbw 42, LIQUIDATION
-	dbw 44, SHELL_SMASH
+	dbw 48, SHELL_SMASH
 	db 0 ; no more level-up moves
 
 CloysterEvosAttacks:
@@ -2459,12 +2459,12 @@ GengarEvosAttacks:
 	dbw 19, CURSE
 	dbw 22, SUCKER_PUNCH
 	dbw 22, VENOSHOCK
-	dbw 24, TAUNT
-	dbw 24, ENCORE
 	dbw 29, SHADOW_BALL
 	dbw 34, SLUDGE_BOMB
 	dbw 36, TOXIC_SPIKES
+	dbw 37, TAUNT
 	dbw 38, DREAM_EATER
+	dbw 39, ENCORE
 	dbw 40, FOCUS_BLAST
 	dbw 42, DARK_PULSE
 	dbw 44, TRICK
@@ -2544,16 +2544,16 @@ HypnoEvosAttacks:
 	dbw 12, HEADBUTT
 	dbw 15, POISON_GAS
 	dbw 18, PSYBEAM
-	dbw 20, THUNDER_WAVE
-	dbw 20, REFLECT
 	dbw 21, MEDITATE
-	dbw 24, ENCORE
 	dbw 26, SIGNAL_BEAM
+	dbw 27, THUNDER_WAVE
 	dbw 29, MIND_READER
 	dbw 30, PSYCH_UP
+	dbw 31, REFLECT
 	dbw 32, CALM_MIND
 	dbw 33, ZEN_HEADBUTT
 	dbw 34, TRICK
+	dbw 35, ENCORE
 	dbw 36, PSYCHIC_M
 	dbw 38, TRICK_ROOM
 	dbw 39, DYNAMICPUNCH
@@ -2648,12 +2648,12 @@ ElectrodeEvosAttacks:
 	dbw 15, SPARK
 	dbw 21, SWIFT
 	dbw 22, ELECTRO_BALL
-	dbw 24, TAUNT
 	dbw 27, VOLT_SWITCH
 	dbw 27, DISCHARGE
 	dbw 28, FOUL_PLAY
 	dbw 28, SELFDESTRUCT
 	dbw 31, LIGHT_SCREEN
+	dbw 32, TAUNT
 	dbw 36, SIGNAL_BEAM
 	dbw 39, THUNDERBOLT
 	dbw 42, ENERGY_BALL
@@ -2769,9 +2769,9 @@ MarowakEvosAttacks:
 	dbw 20, BULLDOZE
 	dbw 22, FALSE_SWIPE
 	dbw 23, RAGE
-	dbw 24, STEALTH_ROCK
 	dbw 25, KNOCK_OFF
 	dbw 29, BONE_RUSH
+	dbw 30, STEALTH_ROCK
 	dbw 33, THRASH
 	dbw 40, STONE_EDGE
 	dbw 45, IRON_HEAD
@@ -2789,13 +2789,12 @@ HitmonleeEvosAttacks:
 	dbw 1, MACH_PUNCH
 	dbw 1, FAKE_OUT
 	dbw 5, MEDITATE
-	dbw 16, SUCKER_PUNCH
 	dbw 20, DOUBLE_KICK
 	dbw 20, LOW_SWEEP
 	dbw 29, JUMP_KICK
 	dbw 30, BRICK_BREAK
 	dbw 33, ENDURE
-	dbw 35, CLOSE_COMBAT
+	dbw 34, SUCKER_PUNCH
 	dbw 37, FORESIGHT
 	dbw 39, MEGA_KICK
 	dbw 40, STONE_EDGE
@@ -2803,6 +2802,7 @@ HitmonleeEvosAttacks:
 	dbw 41, MIND_READER
 	dbw 42, SUBMISSION
 	dbw 43, BLAZE_KICK
+	dbw 44, CLOSE_COMBAT
 	dbw 45, REVERSAL
 	dbw 46, SUPERPOWER
 	dbw 47, DOUBLE_EDGE
@@ -2828,7 +2828,6 @@ HitmonchanEvosAttacks:
 	dbw 29, THUNDERPUNCH
 	dbw 30, BRICK_BREAK
 	dbw 33, DETECT
-	dbw 35, CLOSE_COMBAT
 	dbw 37, COUNTER
 	dbw 39, MEGA_PUNCH
 	dbw 40, HAMMER_ARM
@@ -2836,6 +2835,7 @@ HitmonchanEvosAttacks:
 	dbw 41, VACUUM_WAVE
 	dbw 41, SKY_UPPERCUT
 	dbw 42, SUBMISSION
+	dbw 45, CLOSE_COMBAT
 	dbw 47, REVERSAL
 	db 0 ; no more level-up moves
 
@@ -2899,12 +2899,12 @@ WeezingEvosAttacks:
 	dbw 15, CLEAR_SMOG
 	dbw 18, VENOSHOCK
 	dbw 22, HAZE
-	dbw 24, TAUNT
 	dbw 25, GYRO_BALL
 	dbw 27, SELFDESTRUCT
 	dbw 28, SLUDGE_BOMB
 	dbw 31, LAVA_PLUME
 	dbw 34, DESTINY_BOND
+	dbw 36, TAUNT
 	dbw 38, DARK_PULSE
 	dbw 38, TOXIC
 	dbw 42, GUNK_SHOT
@@ -2956,16 +2956,16 @@ RhydonEvosAttacks:
 	dbw 20, MUD_SHOT
 	dbw 22, ROCK_TOMB
 	dbw 22, TAKE_DOWN
-	dbw 26, BRICK_BREAK
 	dbw 28, CRUNCH
-	dbw 30, SWORDS_DANCE
 	dbw 31, ROCK_SLIDE
-	dbw 32, BODY_PRESS
 	dbw 34, DOUBLE_EDGE
 	dbw 34, ROCK_POLISH
 	dbw 36, STEALTH_ROCK
+	dbw 37, BRICK_BREAK
 	dbw 38, MEGAHORN
+	dbw 39, SWORDS_DANCE
 	dbw 40, IRON_DEFENSE
+	dbw 41, BODY_PRESS
 	dbw 42, EARTHQUAKE
 	dbw 44, DRILL_RUN
 	dbw 46, AQUA_TAIL
@@ -3011,7 +3011,10 @@ TangelaEvosAttacks:
 	dbw 16, MEGA_DRAIN
 	dbw 20, GIGA_DRAIN
 	dbw 22, KNOCK_OFF
+	dbw 28, SEED_BOMB
+	dbw 31, SYNTHESIS
 	dbw 34, ANCIENTPOWER
+	dbw 37, SLAM
 	db 0 ; no more level-up moves
 
 KangaskhanEvosAttacks:
@@ -3029,6 +3032,7 @@ KangaskhanEvosAttacks:
 	dbw 22, MEGA_PUNCH
 	dbw 22, RAGE
 	dbw 24, HEADBUTT
+	dbw 26, ENDURE
 	dbw 28, CRUNCH
 	dbw 28, WORK_UP
 	dbw 30, CIRCLE_THROW
@@ -3036,8 +3040,7 @@ KangaskhanEvosAttacks:
 	dbw 32, CRUSH_CLAW
 	dbw 34, BRICK_BREAK
 	dbw 34, DIZZY_PUNCH
-	dbw 34, ENDURE
-	dbw 34, ROCK_SLIDE
+	dbw 35, ROCK_SLIDE
 	dbw 37, OUTRAGE
 	dbw 42, TAKE_DOWN
 	dbw 43, SUCKER_PUNCH
@@ -3059,8 +3062,8 @@ HorseaEvosAttacks:
 	dbw 13, DRAGONBREATH
 	dbw 16, AURORA_BEAM
 	dbw 19, BUBBLEBEAM
-	dbw 25, OCTAZOOKA
 	dbw 28, AGILITY
+	dbw 30, OCTAZOOKA
 	dbw 34, DRAGON_PULSE
 	dbw 34, SCALE_SHOT
 	dbw 35, WATER_PULSE
@@ -3143,8 +3146,8 @@ SeakingEvosAttacks:
 	dbw 28, BODY_SLAM
 	dbw 30, FLIP_TURN
 	dbw 31, AQUA_TAIL
-	dbw 32, SCALD
 	dbw 35, KNOCK_OFF
+	dbw 36, SCALD
 	dbw 43, HYDRO_PUMP
 	dbw 47, MEGAHORN
 	dbw 58, HORN_DRILL
@@ -3257,10 +3260,10 @@ MrMimeEvosAttacks:
 	dbw 24, REFLECT
 	dbw 24, RECYCLE
 	dbw 26, SIGNAL_BEAM
-	dbw 27, DAZZLING_GLEAM
 	dbw 30, SUBSTITUTE
 	dbw 33, PSYCHIC_M
 	dbw 34, TRICK_ROOM
+	dbw 35, DAZZLING_GLEAM
 	dbw 36, TRICK
 	dbw 39, CALM_MIND
 	dbw 40, SUCKER_PUNCH
@@ -3309,9 +3312,9 @@ JynxEvosAttacks:
 	dbw 18, MEAN_LOOK
 	dbw 20, SING
 	dbw 21, EXTRASENSORY
-	dbw 24, ENCORE
 	dbw 26, SIGNAL_BEAM
 	dbw 31, ICE_BEAM
+	dbw 32, ENCORE
 	dbw 34, PSYCHIC_M
 	dbw 36, SKILL_SWAP
 	dbw 38, FREEZE_DRY
@@ -3546,7 +3549,7 @@ VaporeonEvosAttacks:
 	dbw 10, QUICK_ATTACK
 	dbw 13, HAZE
 	dbw 16, WATER_PULSE
-	dbw 19, AURORA_BEAM
+	dbw 22, AURORA_BEAM
 	dbw 25, SCALD
 	dbw 28, EXTRASENSORY
 	dbw 30, FLIP_TURN
@@ -3622,8 +3625,8 @@ PorygonEvosAttacks:
 	dbw 15, THUNDERSHOCK
 	dbw 19, BARRIER
 	dbw 22, RECYCLE
-	dbw 24, TRI_ATTACK
 	dbw 28, DISCHARGE
+	dbw 30, TRI_ATTACK
 	dbw 31, LOCK_ON
 	dbw 36, SIGNAL_BEAM
 	dbw 37, THUNDERBOLT
@@ -3680,10 +3683,10 @@ OmastarEvosAttacks:
 	dbw 25, MUD_SHOT
 	dbw 28, PROTECT
 	dbw 30, ROCK_POLISH
-	dbw 32, SCALD
 	dbw 34, IRON_DEFENSE
 	dbw 36, EARTH_POWER
 	dbw 36, STEALTH_ROCK
+	dbw 41, SCALD
 	dbw 44, POWER_GEM
 	dbw 52, HYDRO_PUMP
 	dbw 56, SURF
@@ -3729,18 +3732,18 @@ KabutopsEvosAttacks:
 	dbw 22, SAND_ATTACK
 	dbw 25, MUD_SHOT
 	dbw 28, ENDURE
-	dbw 30, NIGHT_SLASH
 	dbw 30, SLASH
-	dbw 30, SWORDS_DANCE
-	dbw 30, FLIP_TURN
 	dbw 32, WATERFALL
 	dbw 34, IRON_DEFENSE
 	dbw 36, KNOCK_OFF
 	dbw 36, STEALTH_ROCK
 	dbw 38, ROCK_BLAST
+	dbw 41, NIGHT_SLASH
 	dbw 42, ROCK_POLISH
+	dbw 42, FLIP_TURN
 	dbw 43, PROTECT
 	dbw 44, AQUA_TAIL
+	dbw 46, SWORDS_DANCE
 	dbw 52, LEECH_LIFE
 	dbw 56, LIQUIDATION
 	dbw 60, STONE_EDGE
@@ -3954,19 +3957,19 @@ DragoniteEvosAttacks:
 	dbw 19, SLAM
 	dbw 22, AGILITY
 	dbw 23, DRAGON_RAGE
-	dbw 24, ENCORE
 	dbw 25, DRAGON_PULSE
-	dbw 26, AIR_SLASH
 	dbw 28, AQUA_TAIL
 	dbw 28, DRAGON_TAIL
 	dbw 32, SAFEGUARD
-	dbw 34, DEFOG
-	dbw 38, BODY_PRESS
 	dbw 40, DRAGON_DANCE
 	dbw 40, DUALWINGBEAT
 	dbw 42, OUTRAGE
 	dbw 42, SCALE_SHOT
 	dbw 44, EXTREMESPEED
+	dbw 46, AIR_SLASH
+	dbw 48, DEFOG
+	dbw 49, ENCORE
+	dbw 51, BODY_PRESS
 	dbw 52, HYPER_BEAM
 	dbw 53, RAIN_DANCE
 	dbw 55, HEAT_WAVE

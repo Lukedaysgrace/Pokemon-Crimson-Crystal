@@ -59,7 +59,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 | [TM49 — Fury Cutter](#tm_fury_cutter) | Gift / reward |
 | [TM50 — Hone Claws](#tm_hone_claws) | Gift / reward |
 | [TM51 — Night Slash](#tm_night_slash) | Ground pickup |
-| [TM52 — Zen Headbutt](#tm_zen_headbutt) | No known source |
+| [TM52 — Zen Headbutt](#tm_zen_headbutt) | Shop |
 | [TM53 — Power Gem](#tm_power_gem) | Coin prize |
 | [TM54 — Weather Ball](#tm_weather_ball) | Gift / reward |
 | [TM55 — Dream Eater](#tm_dream_eater) | Gift / reward |
@@ -258,6 +258,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 | Location | How to obtain |
 | --- | --- |
 | Celadon Dept Store 3F | **Shop** — Repeatable purchase. Cost: ₽3,000. |
+| Goldenrod Dept Store 5F | **Shop** — Repeatable purchase. Cost: ₽3,000. |
 
 <a id="tm_rain_dance"></a>
 ## TM18 — Rain Dance
@@ -371,7 +372,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 
 | Location | How to obtain |
 | --- | --- |
-| Goldenrod Dept Store 5F | **Shop** — Repeatable purchase. Cost: ₽3,000. |
+| Goldenrod Dept Store 5F | **Shop** — Repeatable purchase. Cost: ₽6,000. |
 
 <a id="tm_flash_cannon"></a>
 ## TM34 — Flash Cannon
@@ -428,7 +429,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 
 | Location | How to obtain |
 | --- | --- |
-| Goldenrod Dept Store 5F | **Shop** — Repeatable purchase. Cost: ₽3,000. |
+| Goldenrod Dept Store 5F | **Shop** — Repeatable purchase. Cost: ₽6,000. |
 
 <a id="tm_nasty_plot"></a>
 ## TM42 — Nasty Plot
@@ -477,7 +478,7 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 
 | Location | How to obtain |
 | --- | --- |
-| Goldenrod Dept Store 5F | **Shop** — Repeatable purchase. Cost: ₽3,000. |
+| Goldenrod Dept Store 5F | **Shop** — Repeatable purchase. Cost: ₽6,000. |
 
 <a id="tm_fury_cutter"></a>
 ## TM49 — Fury Cutter
@@ -503,7 +504,9 @@ Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their hel
 <a id="tm_zen_headbutt"></a>
 ## TM52 — Zen Headbutt
 
-No current acquisition source. Existing copies still work.
+| Location | How to obtain |
+| --- | --- |
+| Celadon Dept Store 3F | **Shop** — Repeatable purchase. Cost: ₽3,000. |
 
 <a id="tm_power_gem"></a>
 ## TM53 — Power Gem

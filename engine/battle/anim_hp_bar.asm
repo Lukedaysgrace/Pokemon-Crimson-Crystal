@@ -1,3 +1,7 @@
+; The bar is animated as if it were twice as long, one step per frame. Any
+; full bar drains in the same time (about 1.6 seconds), whatever its max HP.
+HP_BAR_ANIM_STEPS EQU HP_BAR_LENGTH_PX * 2
+
 _AnimateHPBar:
 	; double battles: compact per-position HUD bars
 	ld a, [wWhichHPBar]
@@ -11,228 +15,189 @@ _AnimateHPBar:
 	jr z, .singles
 	farcall DB_AnimateHPBar
 	ret
+
 .singles
-	call .IsMaximumMoreThan48Pixels
-	jr c, .MoreThan48Pixels
-	call .ComputePixels
-.ShortAnimLoop:
-	push bc
 	push hl
-	call ShortAnim_UpdateVariables
+	call HPBarAnim_ComputeDeltaHP
+	ld hl, wCurHPAnimOldHP
+	call HPBarAnim_ComputeSteps
+	ld [wCurHPBarPixels], a
+	ld hl, wCurHPAnimNewHP
+	call HPBarAnim_ComputeSteps
+	ld [wNewHPBarPixels], a
+	; not a real palette, so the first step always sets one
+	ld a, -1
+	ld [wCurHPAnimPal], a
 	pop hl
-	pop bc
-	push af
-	push bc
+
+.loop
 	push hl
-	call ShortHPBarAnim_UpdateTiles
+	call HPBarAnim_UpdateVariables
+	pop hl
+	push af
+	push hl
+	push de
+	call HPBarAnim_UpdateHPRemaining
+	pop de
+	push de
+	call HPBarAnim_RedrawHPBar
+	pop de
+	call HPBarAnim_PaletteUpdate
 	call HPBarAnim_BGMapUpdate
 	pop hl
-	pop bc
 	pop af
-	jr nc, .ShortAnimLoop
+	jr nc, .loop
 	ret
 
-.MoreThan48Pixels:
-	call .ComputePixels
-.LongAnimLoop:
-	push bc
-	push hl
-	call LongAnim_UpdateVariables
-	pop hl
-	pop bc
-	ret c
+HPBarAnim_ComputeDeltaHP:
+; wCurHPAnimDeltaHP (big endian) = the HP gained or lost, for the text of
+; healing items.
+	ld hl, wCurHPAnimOldHP
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	ld a, [hli] ; wCurHPAnimNewHP
+	ld h, [hl]
+	ld l, a
+	sub c
+	ld e, a
+	ld a, h
+	sbc b
+	ld d, a
+	jr nc, .got_delta
+	ld a, c
+	sub l
+	ld e, a
+	ld a, b
+	sbc h
+	ld d, a
+.got_delta
+	ld hl, wCurHPAnimDeltaHP
+	ld a, d
+	ld [hli], a
+	ld [hl], e
+	ret
+
+HPBarAnim_ComputeSteps:
+; a = [hl] * HP_BAR_ANIM_STEPS / [wCurHPAnimMaxHP]. Both are little endian.
+; Done by repeated addition, as the product can need more than 16 bits.
+	ld a, [hli]
+	ld c, a
+	ld b, [hl]
+	ld hl, wCurHPAnimMaxHP
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	ld hl, 0
+	xor a
+	ldh [hMathBuffer], a
+	ld a, HP_BAR_ANIM_STEPS
+	ldh [hMathBuffer + 1], a
+.loop
+	add hl, bc
+	ld a, l
+	sub e
+	ld l, a
+	ld a, h
+	sbc d
+	ld h, a
+	jr c, .too_small
+	ldh a, [hMathBuffer]
+	inc a
+	ldh [hMathBuffer], a
+	jr .next
+.too_small
+	add hl, de
+.next
+	ldh a, [hMathBuffer + 1]
+	dec a
+	ldh [hMathBuffer + 1], a
+	jr nz, .loop
+	ldh a, [hMathBuffer]
+	ret
+
+HPBarAnim_UpdateVariables:
+; Move one step towards the new HP.
+; Return the bar's length in e, and carry on the last step.
+	ld hl, wCurHPBarPixels
+	ld a, [hli]
+	ld b, a
+	ld a, [hl] ; wNewHPBarPixels
+	cp b
+	jr z, .done
+	jr c, .shrink
+	inc b
+	jr .moved
+.shrink
+	dec b
+.moved
+	cp b
+	jr z, .done
+	ld a, b
+	ld [wCurHPBarPixels], a
+
+; wCurHPAnimOldHP = a * wCurHPAnimMaxHP / HP_BAR_ANIM_STEPS
 	push af
-	push bc
-	push hl
-	call LongHPBarAnim_UpdateTiles
-	call HPBarAnim_BGMapUpdate
-	pop hl
-	pop bc
-	pop af
-	jr nc, .LongAnimLoop
-	ret
-
-.IsMaximumMoreThan48Pixels:
+	ldh [hMultiplier], a
+	xor a
+	ldh [hMultiplicand + 0], a
 	ld a, [wCurHPAnimMaxHP + 1]
-	and a
-	jr nz, .player
+	ldh [hMultiplicand + 1], a
 	ld a, [wCurHPAnimMaxHP]
-	cp HP_BAR_LENGTH_PX
-	jr nc, .player
+	ldh [hMultiplicand + 2], a
+	call Multiply
+	ld a, HP_BAR_ANIM_STEPS
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+	ldh a, [hQuotient + 3]
+	ld [wCurHPAnimOldHP], a
+	ldh a, [hQuotient + 2]
+	ld [wCurHPAnimOldHP + 1], a
+	pop af
+
+	srl a
+	ld e, a
+	jr nz, .not_empty
+	inc e ; the bar only empties at 0 HP
+.not_empty
 	and a
 	ret
 
-.player
-	scf
-	ret
-
-.ComputePixels:
-	push hl
+.done
+; Show the exact HP, and the same length that the HUD will draw.
+	ld a, [hl]
+	ld [wCurHPBarPixels], a
 	ld hl, wCurHPAnimMaxHP
 	ld a, [hli]
 	ld e, a
 	ld a, [hli]
 	ld d, a
-	ld a, [hli]
-	ld c, a
-	ld a, [hli]
-	ld b, a
-	pop hl
-	call ComputeHPBarPixels
-	ld a, e
-	ld [wCurHPBarPixels], a
-
-	ld a, [wCurHPAnimNewHP]
-	ld c, a
-	ld a, [wCurHPAnimNewHP + 1]
-	ld b, a
-	ld a, [wCurHPAnimMaxHP]
-	ld e, a
-	ld a, [wCurHPAnimMaxHP + 1]
-	ld d, a
-	call ComputeHPBarPixels
-	ld a, e
-	ld [wNewHPBarPixels], a
-
-	push hl
-	ld hl, wCurHPAnimOldHP
-	ld a, [hli]
-	ld c, a
-	ld a, [hli]
-	ld b, a
-	ld a, [hli]
-	ld e, a
-	ld a, [hli]
-	ld d, a
-	pop hl
-	ld a, e
-	sub c
-	ld e, a
-	ld a, d
-	sbc b
-	ld d, a
-	jr c, .negative
-	ld a, [wCurHPAnimOldHP]
-	ld [wCurHPAnimLowHP], a
-	ld a, [wCurHPAnimNewHP]
-	ld [wCurHPAnimHighHP], a
-	ld bc, 1
-	jr .got_direction
-
-.negative
-	ld a, [wCurHPAnimOldHP]
-	ld [wCurHPAnimHighHP], a
-	ld a, [wCurHPAnimNewHP]
-	ld [wCurHPAnimLowHP], a
-	ld a, e
-	xor $ff
-	inc a
-	ld e, a
-	ld a, d
-	xor $ff
-	ld d, a
-	ld bc, -1
-.got_direction
-	ld a, d
-	ld [wCurHPAnimDeltaHP], a
-	ld a, e
-	ld [wCurHPAnimDeltaHP + 1], a
-	ret
-
-ShortAnim_UpdateVariables:
-	ld hl, wCurHPBarPixels
-	ld a, [wNewHPBarPixels]
-	cp [hl]
-	jr nz, .not_finished
-	scf
-	ret
-
-.not_finished
-	ld a, c
-	add [hl]
-	ld [hl], a
-	call ShortHPBar_CalcPixelFrame
-	and a
-	ret
-
-LongAnim_UpdateVariables:
-	ld hl, wCurHPAnimOldHP
-	ld a, [hli]
-	ld e, a
-	ld a, [hli]
-	ld d, a
-	ld a, e
-	cp [hl]
-	jr nz, .next
 	inc hl
-	ld a, d
-	cp [hl]
-	jr nz, .next
-	scf
-	ret
-
-.next
-	ld l, e
-	ld h, d
-	add hl, bc
-	ld a, l
+	inc hl
+	ld a, [hli] ; wCurHPAnimNewHP
+	ld c, a
 	ld [wCurHPAnimOldHP], a
-	ld a, h
+	ld a, [hl]
+	ld b, a
 	ld [wCurHPAnimOldHP + 1], a
-	; Show every HP value, even if the bar's pixels don't change.
-	and a
-	ret
-
-ShortHPBarAnim_UpdateTiles:
-	call HPBarAnim_UpdateHPRemaining
-	ld d, HP_BAR_LENGTH
-	ld a, [wWhichHPBar]
-	and $1
-	ld b, a
-	ld a, [wCurHPBarPixels]
-	ld e, a
-	ld c, a
-	push de
-	call HPBarAnim_RedrawHPBar
-	pop de
-	call HPBarAnim_PaletteUpdate
-	ret
-
-LongHPBarAnim_UpdateTiles:
-	call HPBarAnim_UpdateHPRemaining
-	ld a, [wCurHPAnimOldHP]
-	ld c, a
-	ld a, [wCurHPAnimOldHP + 1]
-	ld b, a
-	ld a, [wCurHPAnimMaxHP]
-	ld e, a
-	ld a, [wCurHPAnimMaxHP + 1]
-	ld d, a
 	call ComputeHPBarPixels
-	ld c, e
-	ld d, HP_BAR_LENGTH
-	ld a, [wWhichHPBar]
-	and $1
-	ld b, a
-	push de
-	call HPBarAnim_RedrawHPBar
-	pop de
-	call HPBarAnim_PaletteUpdate
+	scf
 	ret
 
 HPBarAnim_RedrawHPBar:
 	ld a, [wWhichHPBar]
 	cp $2
 	jr nz, .skip
-	ld a, 2 * SCREEN_WIDTH
-	add l
-	ld l, a
-	ld a, 0
-	adc h
-	ld h, a
+	ld bc, 2 * SCREEN_WIDTH
+	add hl, bc
 .skip
-	call DrawBattleHPBar
-	ret
+	and $1
+	ld b, a
+	ld c, e
+	ld d, HP_BAR_LENGTH
+	jp DrawBattleHPBar
 
 HPBarAnim_UpdateHPRemaining:
 	ld a, [wWhichHPBar]
@@ -264,145 +229,66 @@ HPBarAnim_UpdateHPRemaining:
 	ret
 
 HPBarAnim_PaletteUpdate:
+; e = length of the bar
 	ldh a, [hCGB]
 	and a
 	ret z
+	call GetHPPal
 	ld hl, wCurHPAnimPal
-	call SetHPPal
-	ld a, [wCurHPAnimPal]
-	ld c, a
+	ld a, [hl]
+	cp d
+	ret z
+	ld [hl], d
+	ld c, d
 	farcall ApplyHPBarPals
+	ld a, [wWhichHPBar]
+	cp $2
+	ret nz
+	; the party menu colors its bars by attributes
+	ld a, 2
+	ldh [hBGMapMode], a
+	call HPBarAnim_PartyMonThirds
+	push de
+	ld a, d
+	call .UpdateThird
+	pop de
+	ld a, d
+	cp e
+	ret z
+	ld a, e
+.UpdateThird:
+	ldh [hBGMapThird], a
+	jp DelayFrame
+
+HPBarAnim_PartyMonThirds:
+; d = the third of the screen with the mon's HP, e = the third with its bar.
+	ld a, [wCurPartyMon]
+	ld de, 0
+	cp 2
+	ret c
+	ld e, 1
+	ret z
+	ld d, 1
+	cp 5
+	ret c
+	inc e
 	ret
 
 HPBarAnim_BGMapUpdate:
-	ldh a, [hCGB]
-	and a
-	jr nz, .cgb
-	call DelayFrame
-	call DelayFrame
-	ret
-
-.cgb
-	ld a, [wWhichHPBar]
-	and a
-	jr z, .load_0
-	cp $1
-	jr z, .load_1
-	ld a, [wCurPartyMon]
-	cp $3
-	jr nc, .bottom_half_of_screen
-	ld c, $0
-	jr .got_third
-
-.bottom_half_of_screen
-	ld c, $1
-.got_third
-	push af
+; One frame per step, updating only the third of the screen with the bar.
+	ld a, [wWhichHPBar] ; 0: enemy, top third. 1: player, middle third
 	cp $2
-	jr z, .skip_delay
-	cp $5
-	jr z, .skip_delay
-	ld a, $2
-	ldh [hBGMapMode], a
-	ld a, c
-	ldh [hBGMapThird], a
-	call DelayFrame
-.skip_delay
-	ld a, $1
-	ldh [hBGMapMode], a
-	ld a, c
-	ldh [hBGMapThird], a
-	call DelayFrame
-	pop af
-	cp $2
-	jr z, .two_frames
-	cp $5
-	jr z, .two_frames
-	ret
-
-.two_frames
-	inc c
-	ld a, $2
-	ldh [hBGMapMode], a
-	ld a, c
-	ldh [hBGMapThird], a
-	call DelayFrame
-	ld a, $1
-	ldh [hBGMapMode], a
-	ld a, c
-	ldh [hBGMapThird], a
-	call DelayFrame
-	ret
-
-.load_0
-	ld c, $0
-	jr .finish
-
-.load_1
-	ld c, $1
-.finish
-	call DelayFrame
-	ld a, c
-	ldh [hBGMapThird], a
-	call DelayFrame
-	ret
-
-ShortHPBar_CalcPixelFrame:
-	ld a, [wCurHPAnimMaxHP]
-	ld c, a
-	ld b, 0
-	ld hl, 0
+	jr c, .got_third
+	call HPBarAnim_PartyMonThirds
+	; If the HP and the bar are in different thirds, take turns. The bar only
+	; changes every other step, and AnimateHPBar finishes with WaitBGMap.
 	ld a, [wCurHPBarPixels]
-	cp HP_BAR_LENGTH_PX
-	jr nc, .return_max
-	and a
-	jr z, .return_zero
-	call AddNTimes
-
-	ld b, 0
-.loop
-	ld a, l
-	sub HP_BAR_LENGTH_PX
-	ld l, a
-	ld a, h
-	sbc $0
-	ld h, a
-	jr z, .done
-	jr c, .done
-	inc b
-	jr .loop
-
-.done
-	push bc
-	ld bc, $80
-	add hl, bc
-	pop bc
-	ld a, l
-	sub HP_BAR_LENGTH_PX
-	ld l, a
-	ld a, h
-	sbc $0
-	ld h, a
-	jr c, .no_carry
-	inc b
-.no_carry
-	ld a, [wCurHPAnimLowHP]
-	cp b
-	jr nc, .finish
-	ld a, [wCurHPAnimHighHP]
-	cp b
-	jr c, .finish
-	ld a, b
-.finish
-	ld [wCurHPAnimOldHP], a
-	ret
-
-.return_zero
-	xor a
-	ld [wCurHPAnimOldHP], a
-	ret
-
-.return_max
-	ld a, [wCurHPAnimMaxHP]
-	ld [wCurHPAnimOldHP], a
-	ret
+	rra
+	ld a, d
+	jr c, .got_third
+	ld a, e
+.got_third
+	ldh [hBGMapThird], a
+	ld a, 1
+	ldh [hBGMapMode], a
+	jp DelayFrame

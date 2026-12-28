@@ -1,5 +1,6 @@
 	object_const_def ; object_event constants
 	const CIANWOODPHOTOSTUDIO_FISHING_GURU
+	const CIANWOODPHOTOSTUDIO_MOVE_REMINDER
 
 CianwoodPhotoStudio_MapScripts:
 	db 0 ; scene scripts
@@ -24,6 +25,43 @@ CianwoodPhotoStudioFishingGuruScript:
 	waitbutton
 	closetext
 	end
+
+CianwoodMoveReminderScript:
+; Same service and fee as the one in Blackthorn City.
+	faceplayer
+	opentext
+	checkmoney YOUR_MONEY, 1000
+	ifequal HAVE_LESS, .NotEnoughMoney
+	special MoveReminder
+	ifequal FALSE, .TeachMove
+	waitbutton
+	closetext
+	end
+
+.TeachMove:
+	takemoney YOUR_MONEY, 1000
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext CianwoodMoveReminderDoneText
+	waitbutton
+	closetext
+	end
+
+.NotEnoughMoney:
+	writetext CianwoodMoveReminderNotEnoughMoneyText
+	waitbutton
+	closetext
+	end
+
+CianwoodMoveReminderDoneText:
+	text "There we go!"
+	line "That's ¥1000."
+	done
+
+CianwoodMoveReminderNotEnoughMoneyText:
+	text "Sorry, you don't"
+	line "have enough money."
+	done
 
 CianwoodPhotoStudioFishingGuruText_Question:
 	text "You have magnifi-"
@@ -57,5 +95,6 @@ CianwoodPhotoStudio_MapEvents:
 
 	db 0 ; bg events
 
-	db 1 ; object events
+	db 2 ; object events
 	object_event  2,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CianwoodPhotoStudioFishingGuruScript, -1
+	object_event  5,  4, SPRITE_UNUSED_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CianwoodMoveReminderScript, -1

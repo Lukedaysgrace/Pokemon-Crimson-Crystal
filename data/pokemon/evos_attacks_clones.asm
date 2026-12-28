@@ -60,10 +60,10 @@ VenusaurCloneEvosAttacks:
 	dbw 24, VENOSHOCK
 	dbw 24, SEED_BOMB
 	dbw 26, SWEET_SCENT
-	dbw 28, GIGA_DRAIN
-	dbw 30, SWORDS_DANCE
+	dbw 33, GIGA_DRAIN
 	dbw 34, SLUDGE_BOMB
 	dbw 35, GROWTH
+	dbw 38, SWORDS_DANCE
 	dbw 40, PETAL_DANCE
 	dbw 42, POISON_JAB
 	dbw 44, PETAL_BLIZZARD
@@ -219,13 +219,13 @@ BlastoiseCloneEvosAttacks:
 	dbw 14, BITE
 	dbw 18, RAPID_SPIN
 	dbw 20, BULLDOZE
-	dbw 24, DRAGON_TAIL
 	dbw 26, PROTECT
 	dbw 26, WATER_PULSE
 	dbw 28, IRON_DEFENSE
-	dbw 32, BODY_PRESS
 	dbw 36, AURA_SPHERE
+	dbw 38, BODY_PRESS
 	dbw 39, SKULL_BASH
+	dbw 41, DRAGON_TAIL
 	dbw 42, SCALD
 	dbw 42, SHELL_SMASH
 	dbw 44, AQUA_TAIL

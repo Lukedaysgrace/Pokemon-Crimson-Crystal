@@ -706,30 +706,19 @@ Text_WhatEvolving:
 	text_end
 
 LearnEvolutionMove:
-; Offer each family's evolution move at any evolution level. The level-1
-; entries also remain available from the move reminder.
-	ld a, [wEvolutionOldSpecies]
-	call GetPokemonIndexFromID
-	ld b, h
-	ld c, l
-	ld hl, .Moves
-	ld de, 6
-	call IsInHalfwordArray
-	ret nc
-	inc hl
-	inc hl
-	push hl
+; Offer the evolved species' own evolution move at any evolution level. Rows
+; are keyed by the new species, so every branch of a family can have one. Keep
+; each move in that species' level-up list so the move reminder offers it too.
 	ld a, [wTempSpecies]
 	call GetPokemonIndexFromID
 	ld b, h
 	ld c, l
-	pop hl
-	ld a, [hli]
-	cp c
-	ret nz
-	ld a, [hli]
-	cp b
-	ret nz
+	ld hl, .Moves
+	ld de, 4
+	call IsInHalfwordArray
+	ret nc
+	inc hl
+	inc hl
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -755,14 +744,47 @@ LearnEvolutionMove:
 	call GetMoveName
 	call CopyName1
 	predef LearnMove
+; LearnMove reuses wTempSpecies; LearnLevelMoves still needs the evolved mon.
+	ld a, [wCurPartySpecies]
+	ld [wTempSpecies], a
 	ret
 
 .Moves:
-	; old species, new species, move
-	dw DOUBLADE, AEGISLASH, KINGS_SHIELD
-	dw ZORUA, ZOROARK, SHADOW_CLAW ; Hisuian Zoroark's evolution move
-	dw WOLFAN, WARWOLF, BRICK_BREAK
-	dw PHANTUMP, TREVENANT, SHADOW_CLAW
+	; new species, move
+	dw AEGISLASH, KINGS_SHIELD
+	dw ZOROARK, SHADOW_CLAW ; Hisuian Zoroark's evolution move
+	dw WARWOLF, BRICK_BREAK
+	dw TREVENANT, SHADOW_CLAW
+	dw VAPOREON, WATER_PULSE
+	dw JOLTEON, THUNDERSHOCK
+	dw FLAREON, FIRE_FANG
+	dw LEAFEON, RAZOR_LEAF
+	dw GLACEON, ICY_WIND
+	dw SYLVEON, DRAINING_KISS
+	dw BUTTERFREE, GUST
+	dw BEEDRILL, TWINEEDLE
+	dw BLASTOISE, FLASH_CANNON
+	dw BLASTOISE_CLONE, FLASH_CANNON
+	dw NIDOQUEEN, BULLDOZE
+	dw NIDOKING, BULLDOZE
+	dw SCIZOR, METAL_CLAW
+	dw DRAGONITE, DUALWINGBEAT
+	dw SALAMENCE, DUALWINGBEAT
+	dw CORVIKNIGHT, STEEL_WING
+	dw FROSLASS, HEX
+	dw CURSOLA, HEX
+	dw PALAFIN, JET_PUNCH
+	dw PERRSERKER, IRON_HEAD
+	dw MAROWAK_ALOLAN, FLAME_WHEEL
+	dw MR__RIME, FREEZE_DRY
+	dw URSALUNABM, EARTH_POWER
+	dw DIPPLIN, DRAGONBREATH
+	dw MILOTIC, DRAINING_KISS
+	dw TSAREENA, TROP_KICK
+	dw VIKAVOLT, DISCHARGE
+	dw GALVANTULA, STICKY_WEB
+	dw DUSCLOPS, SHADOW_PUNCH
+	dw GALLADE, FORCE_PALM
 	dw -1
 
 LearnLevelMoves:

@@ -139,14 +139,16 @@ MartGoldenrod4F:
 	dw -1 ; end
 
 MartGoldenrod5F1:
-	db 3 ; # items
+	db 4 ; # items
+	dw TM_PROTECT
 	dw TM_THUNDERPUNCH
 	dw TM_FIRE_PUNCH
 	dw TM_ICE_PUNCH
 	dw -1 ; end
 
 MartGoldenrod5F2:
-	db 4 ; # items
+	db 5 ; # items
+	dw TM_PROTECT
 	dw TM_THUNDERPUNCH
 	dw TM_FIRE_PUNCH
 	dw TM_ICE_PUNCH
@@ -154,7 +156,8 @@ MartGoldenrod5F2:
 	dw -1 ; end
 
 MartGoldenrod5F3:
-	db 4 ; # items
+	db 5 ; # items
+	dw TM_PROTECT
 	dw TM_THUNDERPUNCH
 	dw TM_FIRE_PUNCH
 	dw TM_ICE_PUNCH
@@ -162,7 +165,8 @@ MartGoldenrod5F3:
 	dw -1 ; end
 
 MartGoldenrod5F4:
-	db 5 ; # items
+	db 6 ; # items
+	dw TM_PROTECT
 	dw TM_THUNDERPUNCH
 	dw TM_FIRE_PUNCH
 	dw TM_ICE_PUNCH
@@ -317,7 +321,8 @@ MartCeladon2F2:
 	dw -1 ; end
 
 MartCeladon3F:
-	db 5 ; # items
+	db 6 ; # items
+	dw TM_ZEN_HEADBUTT
 	dw TM_HIDDEN_POWER
 	dw TM_SUNNY_DAY
 	dw TM_PROTECT
