@@ -168,7 +168,7 @@ TcgPokemonDomeEntrance_MapEvents:
 
 	db 4 ; warp events
 	warp_event  7,  8, TCG_POKEMON_DOME_TOWN, TCG_POKEMON_DOME_DOOR
-	warp_event  8,  8, TCG_POKEMON_DOME_TOWN, TCG_POKEMON_DOME_DOOR + 1
+	warp_event  8,  8, TCG_POKEMON_DOME_TOWN, TCG_POKEMON_DOME_DOOR
 	warp_event 11,  1, TCG_POKEMON_DOME, 1
 	warp_event 12,  1, TCG_POKEMON_DOME, 2
 

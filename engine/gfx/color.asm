@@ -745,7 +745,7 @@ GetTrainerPalettePointer:
 	and a
 	jr nz, .kimono_girl_default
 	ld a, [wOtherTrainerID]
-	dec a ; NAOKO1 = 1
+	dec a ; NAOKO2 = 1
 	cp YUMI
 	jr nc, .kimono_girl_default
 	add (KimonoGirlPalettes - TrainerPalettes) / 4

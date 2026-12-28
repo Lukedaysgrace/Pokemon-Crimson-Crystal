@@ -2,6 +2,7 @@
 
 LoadDanceTheatreObjectPalette:
 ; The Dance Theatre has no rocks, so Yumi's pink kimono uses their palette.
+; Zuki's charcoal kimono replaces brown, which nobody else there uses.
 	call LoadHotelKitchenObjectPalette
 	ld a, [wMapGroup]
 	cp GROUP_DANCE_THEATRE
@@ -13,10 +14,18 @@ LoadDanceTheatreObjectPalette:
 	ld de, wOBPals1 palette PAL_OW_ROCK
 	ld bc, 1 palettes
 	ld a, BANK(wOBPals1)
+	call FarCopyWRAM
+	ld hl, DanceTheatreCharcoalPalette
+	ld de, wOBPals1 palette PAL_OW_BROWN
+	ld bc, 1 palettes
+	ld a, BANK(wOBPals1)
 	jp FarCopyWRAM
 
 DanceTheatrePinkPalette:
-	RGB 31,31,31, 31,19,10, 31,15,26, 00,00,00
+	RGB 31,31,31, 31,19,10, 24,04,15, 00,00,00
+
+DanceTheatreCharcoalPalette:
+	RGB 31,31,31, 31,19,10, 11,11,14, 00,00,00
 
 LoadHotelKitchenObjectPalette:
 ; So do the Celadon Hotel's chefs.
