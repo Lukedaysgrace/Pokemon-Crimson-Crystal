@@ -365,7 +365,7 @@ endr
 
 ShucksEscortToExitMovement:
 	step DOWN
-rept 7
+rept 6
 	step RIGHT
 endr
 rept 4
@@ -695,15 +695,15 @@ ShucksFridayCast:
 	db SHUCKS_BRAWLER
 	object_event 15,  3, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksBrawlerScript, EVENT_SHUCKS_BRAWLER_GONE
 	db SHUCKS_FRIDAY_ROCKER
-	object_event 10, 10, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksFridayRockerScript, -1
+	object_event 12, 10, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksFridayRockerScript, -1
 	db SHUCKS_FRIDAY_COOLTRAINER_F1
-	object_event 13, 10, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksFridayCooltrainerF1Script, -1
+	object_event 15, 10, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksFridayCooltrainerF1Script, -1
 	db SHUCKS_FRIDAY_COOLTRAINER_F2
-	object_event 19, 10, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ShucksFridayCooltrainerF2Script, -1
+	object_event 19, 12, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ShucksFridayCooltrainerF2Script, -1
 	db SHUCKS_FRIDAY_COOLTRAINER_M
-	object_event 16, 13, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksFridayCooltrainerMScript, -1
+	object_event 12, 14, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksFridayCooltrainerMScript, -1
 	db SHUCKS_FRIDAY_COOLTRAINER_F3
-	object_event 19, 13, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, ShucksFridayCooltrainerF3Script, -1
+	object_event 15, 14, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, ShucksFridayCooltrainerF3Script, -1
 	db -1
 
 ShucksBrawlerKnockedBackMovement:
@@ -724,8 +724,13 @@ ShucksBrawlerStumbleMovement:
 	step_end
 
 ShucksBrawlerLeaveMovement:
-; He storms off, then vanishes.
-rept 6
+; Cross the dance floor, then head down the aisle west of the tables.
+	step DOWN
+	step DOWN
+rept 5
+	step LEFT
+endr
+rept 4
 	step DOWN
 endr
 	step_end
@@ -1293,8 +1298,8 @@ ShucksCardPlayerBFridayText:
 Shucks_MapEvents:
 	db 0, 0 ; filler
 	db 2 ; warp events
+	warp_event  8, 15, GOLDENROD_CITY, 16
 	warp_event  9, 15, GOLDENROD_CITY, 16
-	warp_event 10, 15, GOLDENROD_CITY, 16
 	db 1 ; coord events
 	coord_event 15,  5, SCENE_SHUCKS_FRIDAY_BRAWL, ShucksFridayBrawlScene
 
@@ -1314,8 +1319,8 @@ Shucks_MapEvents:
 	object_event 14,  3, SPRITE_HOSTESS_DANCE, SPRITEMOVEDATA_ANIMATED_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShucksStageDancerScript, -1
 	object_event  7,  9, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShucksPoolPlayerScript, -1
 	object_event  1,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShucksSailorScript, -1
-	object_event 10, 10, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ShucksPatronScript, -1
-	object_event 19, 13, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ShucksRegularScript, -1
+	object_event 12, 10, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ShucksPatronScript, -1
+	object_event 15, 14, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ShucksRegularScript, -1
 	object_event 13,  5, SPRITE_FAT_GUY, SPRITEMOVEDATA_DANCE_IN_PLACE, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksDancingPatronScript, -1
 	object_event  5,  4, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksGameboyKidScript, -1
 	object_event  3,  2, SPRITE_SHUCKLE, SPRITEMOVEDATA_ANIMATED_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ShucksShuckleScript, -1
@@ -1324,5 +1329,5 @@ Shucks_MapEvents:
 	object_event 14, 12, SPRITE_HOSTESS, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_ELEKTRA, OBJECTTYPE_SCRIPT, 0, ShucksWaitressElektraScript, EVENT_SHUCKS_WAITRESSES_OFF
 	object_event  1, 13, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksCardPlayerAScript, -1
 	object_event  4, 13, SPRITE_COOLTRAINER_F_NEW, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksCardPlayerBScript, -1
-	object_event 16, 10, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksCafePatronBScript, -1
-	object_event 19, 10, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksCafePatronCScript, EVENT_SHUCKS_WAITRESSES_OFF
+	object_event 16, 12, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksCafePatronBScript, -1
+	object_event 19, 12, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShucksCafePatronCScript, EVENT_SHUCKS_WAITRESSES_OFF
