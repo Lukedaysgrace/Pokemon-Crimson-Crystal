@@ -20,7 +20,7 @@ Additional manual checks when releasing:
    remain distinct. Edit level, DVs, Stat Exp, ability, Hidden Power and shiny flag.
 3. Edit names, theme and slots in boxes 1 and 25. Remove a Bad Egg; export should
    become available only after all errors are resolved.
-4. Add/remove bag stacks, reusable TMs, key items and PC items. Check limits and
+4. Add/remove bag stacks, TMs, key items and PC items. Check limits and
    duplicate/wrong-pocket diagnostics.
 5. Edit player money/coins, dex, flags and an occupied daycare slot. Export and
    reload. Confirm unknown flags and unused bytes are preserved in byte diffs.

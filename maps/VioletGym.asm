@@ -183,11 +183,10 @@ FalknerTMMudSlapText:
 	cont "instantly learn a"
 	cont "new move."
 
-	para "A TM never runs"
-	line "out, so you can"
-	cont "teach it to as"
-	cont "many #MON as"
-	cont "you like."
+	para "But each TM works"
+	line "only once, so pick"
+	cont "your #MON with"
+	cont "care."
 
 	para "TM31 contains"
 	line "MUD-SLAP."

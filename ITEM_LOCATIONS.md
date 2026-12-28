@@ -1,6 +1,6 @@
 # Crimson Crystal — TM and held-item locations
 
-Locations for all 55 TMs and 71 held items. Most ground items and gifts are one-time rewards.
+Locations for all 55 TMs and 71 held items. Most ground items and gifts are one-time rewards. Teaching a move uses up the TM; HMs can be used any number of times.
 
 Catch wild Pokémon or use Thief with an empty-handed Pokémon to take their held items. Trick swaps items; use it to take Air Balloon before a damaging hit pops it.
 

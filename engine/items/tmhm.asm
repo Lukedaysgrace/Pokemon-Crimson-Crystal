@@ -149,8 +149,7 @@ TeachTMHM:
 
 	ld c, HAPPINESS_LEARNMOVE
 	callfar ChangeHappiness
-	; TMs are reusable: ConsumeTM intentionally not called (HMs were
-	; already exempt above via IsHM).
+	call ConsumeTM
 	jr .learned_move
 
 .nope
@@ -502,6 +501,24 @@ TMHM_PlaySFX_ReadText2:
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
 	pop de
+	ret
+
+ConsumeTM:
+; Use up one of the TM in wCurItem.
+	call ConvertCurItemIntoCurTMHM
+	call GetTMHMQuantityAddress
+	ld a, [hl]
+	and a
+	ret z
+	dec a
+	ld [hl], a
+	ret nz
+; That was the last one, so the pocket is one line shorter.
+	ld hl, wTMHMPocketScrollPosition
+	ld a, [hl]
+	and a
+	ret z
+	dec [hl]
 	ret
 
 CountTMsHMs:
