@@ -713,18 +713,17 @@ TcgTech4Text:
 	cont "Psychic's in"
 	cont "ECRUTEAK."
 
-	para "Water's in OLIVINE,"
-	line "and Fighting's in"
-	cont "CIANWOOD."
+	para "Water's in OLIVINE."
+
+	para "The rest are in"
+	line "KANTO. Fire's in"
+	cont "VERMILION, and"
+	cont "Fighting's in"
+	cont "CERULEAN."
 
 	para "Science is in"
-	line "MAHOGANY, and"
-	cont "Fire's in"
-	cont "BLACKTHORN."
-
-	para "GOLDENROD has the"
-	line "CHALLENGE HALL,"
-	cont "too."
+	line "PEWTER, with the"
+	cont "CHALLENGE HALL."
 	done
 
 TcgTech4ChampionText:

@@ -196,3 +196,8 @@
 	tilecoll WALL, WALL, WALL, DOOR ; c3
 	tilecoll WALL, WALL, DOOR, WALL ; c4
 	tilecoll WALL, WALL, WALL, WALL ; c5
+	tilecoll WALL, WALL, WALL, WALL ; c6
+	tilecoll WALL, WALL, WALL, DOOR ; c7
+	tilecoll WALL, WALL, WALL, WALL ; c8
+	tilecoll WALL, WALL, WALL, WALL ; c9
+	tilecoll WALL, WALL, DOOR, WALL ; ca

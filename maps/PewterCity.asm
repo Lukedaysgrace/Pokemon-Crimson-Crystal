@@ -69,6 +69,12 @@ PewterCityPokecenterSign:
 PewterCityMartSign:
 	jumpstd martsign
 
+PewterCityChallengeHallSign:
+	farsjump TcgTownSignChallengeHall
+
+PewterCityScienceClubSign:
+	farsjump TcgTownSignScienceClub
+
 PewterCityFruitTree1:
 	fruittree FRUITTREE_PEWTER_CITY_1
 
@@ -142,8 +148,9 @@ PewterMuseumSignText:
 	line "here…"
 
 	para "PEWTER MUSEUM OF"
-	line "SCIENCE is closed"
-	cont "for renovations…"
+	line "SCIENCE is now"
+	cont "home to a CARD"
+	cont "CLUB!"
 	done
 
 PewterCityMtMoonGiftShopSignText:
@@ -162,16 +169,18 @@ PewterCityWelcomeSignText:
 PewterCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 5 ; warp events
+	db 7 ; warp events
 	warp_event 29, 13, PEWTER_NIDORAN_SPEECH_HOUSE, 1
 	warp_event 16, 17, PEWTER_GYM, 1
 	warp_event 23, 17, PEWTER_MART, 2
 	warp_event 13, 25, PEWTER_POKECENTER_1F, 1
 	warp_event  7, 29, PEWTER_SNOOZE_SPEECH_HOUSE, 1
+	warp_event 13,  7, TCG_SCIENCE_CLUB_ENTRANCE, 1
+	warp_event 21,  5, TCG_CHALLENGE_HALL, 1
 
 	db 0 ; coord events
 
-	db 7 ; bg events
+	db 9 ; bg events
 	bg_event 25, 23, BGEVENT_READ, PewterCitySign
 	bg_event 11, 17, BGEVENT_READ, PewterGymSign
 	bg_event 15,  9, BGEVENT_READ, PewterMuseumSign
@@ -179,6 +188,8 @@ PewterCity_MapEvents:
 	bg_event 19, 29, BGEVENT_READ, PewterCityWelcomeSign
 	bg_event 14, 25, BGEVENT_READ, PewterCityPokecenterSign
 	bg_event 24, 17, BGEVENT_READ, PewterCityMartSign
+	bg_event 14,  7, BGEVENT_READ, PewterCityScienceClubSign
+	bg_event 22,  5, BGEVENT_READ, PewterCityChallengeHallSign
 
 	db 5 ; object events
 	object_event 19, 11, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PewterCityCooltrainerFScript, -1

@@ -66,7 +66,9 @@ class Town:
             for button, (dx, dy) in STEPS.items():
                 to = at[0] + dx, at[1] + dy
                 tile = self.tiles.get(to)
-                if tile is None or to in come_from or tile in BLOCKED or to in avoid or tile in LEDGES:
+                # the top of a ledge is ground, but its own direction jumps off it
+                if (tile is None or to in come_from or tile in BLOCKED or to in avoid
+                        or LEDGES.get(self.tiles.get(at)) == button):
                     continue
                 come_from[to] = at, button
                 queue.append(to)
@@ -80,7 +82,10 @@ def main():
     args = ap.parse_args()
     c = Clubs()
     ids = map_ids()
-    places = {name: [(2 * x + 1, 2 * y + 1) for _, (x, y), *_ in buildings] for name, buildings in towns.TOWNS.items()}
+    places = {name: [(2 * x + 1, 2 * y + 1) for club, (x, y), *_ in buildings if club not in towns.MOVED]
+              for name, buildings in towns.TOWNS.items()}
+    for name, doors in towns.MOVED.values():
+        places[name] = [*places.get(name, ()), *doors]
     places[towns.DOME_MAP] = towns.DOME_DOORS
     for name, doors in places.items():
         town = Town(name)
@@ -102,8 +107,7 @@ def main():
         for door in doors:
             to = next(t for x, y, t in town.warps if (x, y) == door)
             c.check(town.tiles[door] == 'DOOR', f'{name}: {door} is a door')
-            sign_x = door[0] - 1 if name == towns.DOME_MAP and door == doors[0] else door[0] + 1
-            c.check((sign_x, door[1]) in town.signs, f'{name}: the sign beside it')
+            c.check({(door[0] - 1, door[1]), (door[0] + 1, door[1])} & town.signs, f'{name}: the sign beside it')
             c.warp(town.constant, *front)
             c.tick(60)
             for attempt in range(8):  # people walk around

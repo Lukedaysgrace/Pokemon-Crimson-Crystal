@@ -260,13 +260,13 @@ ENDM
 	card_club_town MASON_LABORATORY, CHERRYGROVE_CITY, 6
 	card_club_town ROCK_CLUB, VIOLET_CITY, 10
 	card_club_town GRASS_CLUB, AZALEA_TOWN, 9
-	card_club_town LIGHTNING_CLUB, GOLDENROD_CITY, 19
+	card_club_town LIGHTNING_CLUB, GOLDENROD_CITY, 18
 	card_club_town PSYCHIC_CLUB, ECRUTEAK_CITY, 16
 	card_club_town WATER_CLUB, OLIVINE_CITY, 13
-	card_club_town FIGHTING_CLUB, CIANWOOD_CITY, 8
-	card_club_town SCIENCE_CLUB, MAHOGANY_TOWN, 6
-	card_club_town FIRE_CLUB, BLACKTHORN_CITY, 9
-	card_club_town CHALLENGE_HALL, GOLDENROD_CITY, 18
+	card_club_town FIGHTING_CLUB, CERULEAN_CITY, 7
+	card_club_town SCIENCE_CLUB, PEWTER_CITY, 6
+	card_club_town FIRE_CLUB, VERMILION_CITY, 11
+	card_club_town CHALLENGE_HALL, PEWTER_CITY, 7
 	card_club_town POKEMON_DOME, CELADON_CITY, 14
 
 ; the object in TCG_CHALLENGE_HALL that can look like any club member

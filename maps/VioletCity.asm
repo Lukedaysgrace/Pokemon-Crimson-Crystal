@@ -446,7 +446,7 @@ VioletCity_MapEvents:
 	warp_event 23,  5, SPROUT_TOWER_1F, 1
 	warp_event 39, 24, ROUTE_31_VIOLET_GATE, 1
 	warp_event 39, 25, ROUTE_31_VIOLET_GATE, 2
-	warp_event 23, 25, TCG_ROCK_CLUB_ENTRANCE, 1
+	warp_event  5,  7, TCG_ROCK_CLUB_ENTRANCE, 1
 
 	db 1 ; coord events
 	coord_event 27, 21, -1, VioletCityCrystalSceneLow
@@ -459,7 +459,7 @@ VioletCity_MapEvents:
 	bg_event 32, 25, BGEVENT_READ, VioletCityPokecenterSign
 	bg_event 10, 17, BGEVENT_READ, VioletCityMartSign
 	bg_event 37, 14, BGEVENT_ITEM, VioletCityHiddenHyperPotion
-	bg_event 24, 25, BGEVENT_READ, VioletCityTownSignRockClub
+	bg_event  6,  7, BGEVENT_READ, VioletCityTownSignRockClub
 
 	db 9 ; object events
 	object_event 13, 16, SPRITE_FAT_GUY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityEarlScript, EVENT_VIOLET_CITY_EARL

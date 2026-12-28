@@ -478,7 +478,7 @@ AzaleaTown_MapEvents:
 	warp_event 31,  7, SLOWPOKE_WELL_B1F, 1
 	warp_event  2, 10, ILEX_FOREST_AZALEA_GATE, 3
 	warp_event  2, 11, ILEX_FOREST_AZALEA_GATE, 4
-	warp_event 25,  7, TCG_GRASS_CLUB_ENTRANCE, 1
+	warp_event 25,  5, TCG_GRASS_CLUB_ENTRANCE, 1
 
 	db 3 ; coord events
 	coord_event  5, 10, SCENE_AZALEATOWN_RIVAL_BATTLE, AzaleaTownRivalBattleScene1
@@ -495,7 +495,7 @@ AzaleaTown_MapEvents:
 	bg_event 22,  5, BGEVENT_READ, AzaleaTownMartSign
 	bg_event  3,  9, BGEVENT_READ, AzaleaTownIlextForestSign
 	bg_event 31,  6, BGEVENT_ITEM, AzaleaTownHiddenFullHeal
-	bg_event 26,  7, BGEVENT_READ, AzaleaTownTownSignGrassClub
+	bg_event 26,  5, BGEVENT_READ, AzaleaTownTownSignGrassClub
 
 	db 13 ; object events
 	object_event 31,  9, SPRITE_AZALEA_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AzaleaTownRocket1Script, EVENT_AZALEA_TOWN_SLOWPOKETAIL_ROCKET

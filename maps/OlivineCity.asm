@@ -311,7 +311,7 @@ OlivineCity_MapEvents:
 	warp_event 19, 27, OLIVINE_PORT_PASSAGE, 1
 	warp_event 20, 27, OLIVINE_PORT_PASSAGE, 2
 	warp_event 35, 15, OLIVINE_FISHING_COVE_GATE, 3
-	warp_event  1, 19, TCG_WATER_CLUB_ENTRANCE, 1
+	warp_event  1, 21, TCG_WATER_CLUB_ENTRANCE, 1
 
 	db 2 ; coord events
 	coord_event 13, 12, SCENE_DEFAULT, OlivineCityRivalSceneTop
@@ -326,7 +326,7 @@ OlivineCity_MapEvents:
 	bg_event 14, 21, BGEVENT_READ, OlivineCityPokecenterSign
 	bg_event 20, 17, BGEVENT_READ, OlivineCityMartSign
 	bg_event 36, 16, BGEVENT_READ, OlivineCityFishingCoveSign
-	bg_event  2, 19, BGEVENT_READ, OlivineCityTownSignWaterClub
+	bg_event  2, 21, BGEVENT_READ, OlivineCityTownSignWaterClub
 
 	db 4 ; object events
 	object_event 26, 27, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor1Script, -1

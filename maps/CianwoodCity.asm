@@ -568,13 +568,10 @@ CianwoodPokeSeerSignText:
 	line "AHEAD"
 	done
 
-CianwoodCityTownSignFightingClub:
-	farsjump TcgTownSignFightingClub
-
 CianwoodCity_MapEvents:
 	db 0, 0 ; filler
 
-	db 8 ; warp events
+	db 7 ; warp events
 	warp_event 17, 41, MANIAS_HOUSE, 1
 	warp_event  8, 43, CIANWOOD_GYM, 1
 	warp_event 23, 43, CIANWOOD_POKECENTER_1F, 1
@@ -582,14 +579,13 @@ CianwoodCity_MapEvents:
 	warp_event  9, 31, CIANWOOD_PHOTO_STUDIO, 1
 	warp_event 15, 37, CIANWOOD_LUGIA_SPEECH_HOUSE, 1
 	warp_event  5, 17, POKE_SEERS_HOUSE, 1
-	warp_event 23, 37, TCG_FIGHTING_CLUB_ENTRANCE, 1
 
 	db 3 ; coord events
 	coord_event 11, 16, SCENE_CIANWOODCITY_SUICUNE_AND_EUSINE, CianwoodCitySuicuneAndEusine
 	coord_event 26, 16, -1, CianwoodCityCrystalLeftTrigger
 	coord_event 27, 16, -1, CianwoodCityCrystalRightTrigger
 
-	db 9 ; bg events
+	db 8 ; bg events
 	bg_event 20, 34, BGEVENT_READ, CianwoodCitySign
 	bg_event  7, 45, BGEVENT_READ, CianwoodGymSign
 	bg_event 24, 43, BGEVENT_READ, CianwoodPokecenterSign
@@ -598,7 +594,6 @@ CianwoodCity_MapEvents:
 	bg_event  8, 24, BGEVENT_READ, CianwoodPokeSeerSign
 	bg_event  4, 19, BGEVENT_ITEM, CianwoodCityHiddenRevive
 	bg_event  5, 29, BGEVENT_ITEM, CianwoodCityHiddenMaxEther
-	bg_event 24, 37, BGEVENT_READ, CianwoodCityTownSignFightingClub
 
 	db 13 ; object events
 	object_event 21, 37, SPRITE_STANDING_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CianwoodCityYoungster, -1

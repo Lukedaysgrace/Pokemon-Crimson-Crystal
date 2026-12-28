@@ -499,9 +499,9 @@ CeladonCity_MapEvents:
 
 	db 15 ; warp events
 	warp_event  4,  9, CELADON_DEPT_STORE_1F, 1
-	warp_event 16,  9, CELADON_MANSION_1F, 1
-	warp_event 16,  3, CELADON_MANSION_1F, 3
-	warp_event 17,  3, CELADON_MANSION_1F, 3
+	warp_event 18,  9, CELADON_MANSION_1F, 1
+	warp_event 18,  3, CELADON_MANSION_1F, 3
+	warp_event 19,  3, CELADON_MANSION_1F, 3
 	warp_event 29,  9, CELADON_POKECENTER_1F, 1
 	warp_event 18, 19, CELADON_GAME_CORNER, 1
 	warp_event 23, 19, CELADON_GAME_CORNER_PRIZE_ROOM, 1
@@ -511,8 +511,8 @@ CeladonCity_MapEvents:
 	warp_event 25, 29, CELADON_CHIEF_HOUSE, 1
 	warp_event 30, 29, CELADON_HOTEL, 1
 	warp_event 31, 29, CELADON_HOTEL, 2
-	warp_event 23,  9, TCG_POKEMON_DOME_ENTRANCE, 1
-	warp_event 24,  9, TCG_POKEMON_DOME_ENTRANCE, 2
+	warp_event 11,  9, TCG_POKEMON_DOME_ENTRANCE, 1
+	warp_event 12,  9, TCG_POKEMON_DOME_ENTRANCE, 2
 
 	db 4 ; coord events
 	coord_event 10, 29, -1, CeladonCityCrystalCapeCallScript
@@ -524,12 +524,12 @@ CeladonCity_MapEvents:
 	bg_event 23, 21, BGEVENT_READ, CeladonCitySign
 	bg_event 11, 31, BGEVENT_READ, CeladonGymSign
 	bg_event  6,  9, BGEVENT_READ, CeladonCityDeptStoreSign
-	bg_event 13,  9, BGEVENT_READ, CeladonCityMansionSign
+	bg_event 23,  9, BGEVENT_READ, CeladonCityMansionSign
 	bg_event 19, 21, BGEVENT_READ, CeladonCityGameCornerSign
 	bg_event 29, 21, BGEVENT_READ, CeladonCityTrainerTips
 	bg_event 30,  9, BGEVENT_READ, CeladonCityPokecenterSign
-	bg_event 22,  9, BGEVENT_READ, CeladonCityDomeSign
-	bg_event 25,  9, BGEVENT_READ, CeladonCityDomeSign
+	bg_event 10,  9, BGEVENT_READ, CeladonCityDomeSign
+	bg_event 13,  9, BGEVENT_READ, CeladonCityDomeSign
 	bg_event 37, 21, BGEVENT_ITEM, CeladonCityHiddenPpUp
 
 	db 12 ; object events

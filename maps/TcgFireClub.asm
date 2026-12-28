@@ -143,10 +143,9 @@ TcgJonathanAgainText:
 	done
 
 TcgKenAskText:
-	text "I'm Ken. BLACKTHORN"
-	line "gets cold, so I"
-	cont "keep this club"
-	cont "burning."
+	text "I'm Ken. The sea"
+	line "breeze here can't"
+	cont "put out this club."
 
 	para "Are you a spark,"
 	line "or just smoke?"
