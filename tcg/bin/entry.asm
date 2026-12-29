@@ -1,9 +1,9 @@
 ; Made by tools/tcg/link.py. What the main game needs to know about tcg/.
 
 DEF TCG_FIRST_BANK EQU $c0
-DEF TCG_NUM_BANKS EQU 62
-DEF TCG_EnterTCG EQU $74fc
-DEF TCG_KernelImage EQU $7597
+DEF TCG_NUM_BANKS EQU 63
+DEF TCG_EnterTCG EQU $756c
+DEF TCG_KernelImage EQU $7607
 DEF TCG_KernelStart EQU $d700
 DEF TCG_KernelEnd EQU $d911
 DEF TCG_KernelVBlank EQU $d700
@@ -31,5 +31,5 @@ DEF TCG_sReceivedLegendaryCards EQU $bb74
 DEF TCG_sCurrentlySelectedDeck EQU $bb70
 DEF TCG_sDeck1Cards EQU $ba18
 DEF TCG_sDeck2Cards EQU $ba74
-DEF TCG_KernelImage_Bank EQU $cf
-DEF TCG_EnterTCG_Bank EQU $cf
+DEF TCG_KernelImage_Bank EQU $d0
+DEF TCG_EnterTCG_Bank EQU $d0

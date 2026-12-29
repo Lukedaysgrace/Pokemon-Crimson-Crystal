@@ -45,3 +45,10 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, COMPUTER_SEARCH,        AIDecide_ComputerSearch,                 AIPlay_ComputerSearch
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, POKEMON_TRADER,         AIDecide_PokemonTrader,                  AIPlay_PokemonTrader
 	db $ff
+
+; the same for the Trainers of the second game that the AI can play
+AINewTrainerCardLogic:
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, LOW(THE_BOSSS_WAY),     AIDecide_TheBosssWay,                    AIPlay_TheBosssWay
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_04, LOW(BILLS_TELEPORTER),  AIDecide_BillsTeleporter,                AIPlay_BillsTeleporter
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_08, LOW(THE_ROCKETS_TRAP),  AIDecide_TheRocketsTrap,                 AIPlay_TheRocketsTrap
+	db $ff

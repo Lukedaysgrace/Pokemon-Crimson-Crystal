@@ -48,4 +48,6 @@ PortraitGfxData:
 	portrait StephaniePortrait   ; STEPHANIE_PIC
 	portrait AaronPortrait       ; AARON_PIC
 	portrait LinkOpponentPortrait ; LINK_OPP_PIC
+	portrait RocketMPortrait     ; ROCKET_M_PIC
+	portrait RocketFPortrait     ; ROCKET_F_PIC
 	assert_table_length NUM_PICS

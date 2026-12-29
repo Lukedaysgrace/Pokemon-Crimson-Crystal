@@ -93,7 +93,7 @@ def main():
     c.load_state(base)
     numbers = constants()
     rewards = re.findall(r'^\tdb (.*?) ; (\w+_DECK)$', (ROOT / 'data/tcg/rewards.asm').read_text(), re.M)
-    check(len(rewards) == numbers['TCG_IMAKUNI_DECK'] + 1, 'every opponent has a line in rewards.asm')
+    check(len(rewards) == max(n for name, n in numbers.items() if re.fullmatch(r'TCG_(?!NEW).*_DECK', name)) + 1, 'every opponent has a line in rewards.asm')
 
     def gain(before, after):
         return Counter({n: (after[n] & 0x7F) - (before[n] & 0x7F) for n in IDS if after[n] & 0x7F != before[n] & 0x7F})

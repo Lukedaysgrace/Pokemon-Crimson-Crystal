@@ -77,6 +77,8 @@ DEF NPC_DATA_LENGTH EQU const_value
 	const STEPHANIE_PIC ; $28
 	const AARON_PIC     ; $29
 	const LINK_OPP_PIC  ; $2a
+	const ROCKET_M_PIC  ; $2b
+	const ROCKET_F_PIC  ; $2c
 DEF NUM_PICS EQU const_value
 
 	const_def 1

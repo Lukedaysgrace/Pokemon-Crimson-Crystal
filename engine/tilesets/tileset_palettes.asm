@@ -36,6 +36,10 @@ LoadSpecialMapPalette:
 	jp z, .volcano_gym
 	cp TILESET_HOTEL
 	jp z, .hotel
+	cp TILESET_ROCKET_HIDEOUT
+	jp z, .rocket_hideout
+	cp TILESET_ROCKET_CLUB
+	jp z, .rocket_club
 	cp TILESET_TCG_MASON_LABORATORY
 	jp nc, .card_club
 	cp FIRST_THEMED_GYM_TILESET
@@ -165,6 +169,16 @@ LoadSpecialMapPalette:
 
 .hotel
 	farcall LoadHotelPalette
+	scf
+	ret
+
+.rocket_hideout
+	farcall LoadRocketHideoutPalette
+	scf
+	ret
+
+.rocket_club
+	farcall LoadRocketClubPalette
 	scf
 	ret
 

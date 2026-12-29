@@ -73,6 +73,8 @@ Tilesets::
 	tileset TilesetCeladonGym
 	tileset TilesetFuchsiaGym
 	tileset TilesetHotel
+	tileset TilesetRocketHideout
+	tileset TilesetRocketClub
 	tileset TilesetTcgMasonLaboratory
 	tileset TilesetTcgEntrance
 	tileset TilesetTcgRockClub

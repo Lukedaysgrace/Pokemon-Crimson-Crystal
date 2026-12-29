@@ -2645,3 +2645,20 @@ TextOffsets::
 	textpointer ClearProfitName
 	textpointer ClearProfitDescription
 	textpointer MeowthGB2Lv14Description
+	textpointer TeamRocketText
+	textpointer PoisonFangDeckName
+	textpointer BackdraftDeckName
+	textpointer UndertowDeckName
+	textpointer BlackoutDeckName
+	textpointer AlleyBrawlDeckName
+	textpointer MindGamesDeckName
+	textpointer PettyTheftDeckName
+	textpointer GreatRocketDeckName
+	textpointer VinceNPCName
+	textpointer RoxyNPCName
+	textpointer MiloNPCName
+	textpointer TessNPCName
+	textpointer RicoNPCName
+	textpointer JadeNPCName
+	textpointer DexNPCName
+	textpointer NoraNPCName

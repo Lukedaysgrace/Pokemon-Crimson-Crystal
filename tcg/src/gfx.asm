@@ -1173,3 +1173,17 @@ LinkOpponentPortrait::
 	INCBIN "gfx/duelists/link_opponent.tilemap"
 	INCBIN "gfx/duelists/link_opponent.attrmap"
 	INCBIN "gfx/duelists/link_opponent.2bpp"
+
+RocketMPortrait::
+	db 3
+	INCBIN "gfx/duelists/rocket_m.gbcpal"
+	INCBIN "gfx/duelists/rocket_m.tilemap"
+	INCBIN "gfx/duelists/rocket_m.attrmap"
+	INCBIN "gfx/duelists/rocket_m.2bpp"
+
+RocketFPortrait::
+	db 3
+	INCBIN "gfx/duelists/rocket_f.gbcpal"
+	INCBIN "gfx/duelists/rocket_f.tilemap"
+	INCBIN "gfx/duelists/rocket_f.attrmap"
+	INCBIN "gfx/duelists/rocket_f.2bpp"

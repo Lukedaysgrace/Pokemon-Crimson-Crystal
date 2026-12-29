@@ -368,5 +368,69 @@ DeckIDDuelConfigurations:
 	tx StrangeLifeformText ; rank
 	dw NULL ; element
 
+	db POISON_FANG_DECK_ID ; deck ID
+	db ROCKET_M_PIC ; NPC portrait
+	tx VinceNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_2 ; theme
+	tx TeamRocketText ; rank
+	dw NULL ; element
+
+	db BACKDRAFT_DECK_ID ; deck ID
+	db ROCKET_F_PIC ; NPC portrait
+	tx RoxyNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_2 ; theme
+	tx TeamRocketText ; rank
+	dw NULL ; element
+
+	db UNDERTOW_DECK_ID ; deck ID
+	db ROCKET_M_PIC ; NPC portrait
+	tx MiloNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_2 ; theme
+	tx TeamRocketText ; rank
+	dw NULL ; element
+
+	db BLACKOUT_DECK_ID ; deck ID
+	db ROCKET_F_PIC ; NPC portrait
+	tx TessNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_2 ; theme
+	tx TeamRocketText ; rank
+	dw NULL ; element
+
+	db ALLEY_BRAWL_DECK_ID ; deck ID
+	db ROCKET_M_PIC ; NPC portrait
+	tx RicoNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_2 ; theme
+	tx TeamRocketText ; rank
+	dw NULL ; element
+
+	db MIND_GAMES_DECK_ID ; deck ID
+	db ROCKET_F_PIC ; NPC portrait
+	tx JadeNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_2 ; theme
+	tx TeamRocketText ; rank
+	dw NULL ; element
+
+	db PETTY_THEFT_DECK_ID ; deck ID
+	db ROCKET_M_PIC ; NPC portrait
+	tx DexNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_2 ; theme
+	tx TeamRocketText ; rank
+	dw NULL ; element
+
+	db GREAT_ROCKET_DECK_ID ; deck ID
+	db ROCKET_F_PIC ; NPC portrait
+	tx NoraNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_2 ; theme
+	tx TeamRocketText ; rank
+	dw NULL ; element
+
 	assert_table_length NUM_AI_DECK_IDS
 	db -1 ; end

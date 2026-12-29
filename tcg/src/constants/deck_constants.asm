@@ -65,6 +65,15 @@ ENDM
 	deck_const FLAMETHROWER_DECK           ; $34
 	deck_const RESHUFFLE_DECK              ; $35
 	deck_const IMAKUNI_DECK                ; $36
+	; Team Rocket, in the basement of the Celadon Game Corner
+	deck_const POISON_FANG_DECK            ; $37
+	deck_const BACKDRAFT_DECK              ; $38
+	deck_const UNDERTOW_DECK               ; $39
+	deck_const BLACKOUT_DECK               ; $3A
+	deck_const ALLEY_BRAWL_DECK            ; $3B
+	deck_const MIND_GAMES_DECK             ; $3C
+	deck_const PETTY_THEFT_DECK            ; $3D
+	deck_const GREAT_ROCKET_DECK           ; $3E
 DEF NUM_VALID_DECKS EQU const_value
 DEF NUM_DECK_IDS EQU const_value - 2
 

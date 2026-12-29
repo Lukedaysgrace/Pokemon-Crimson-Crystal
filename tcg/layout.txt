@@ -70,7 +70,10 @@ code Duel 2
 	home/
 
 code Duel 3
-	home/substatus@, data/decks@
+	home/substatus@
+
+code Decks
+	data/decks@
 
 code Duel 4
 	gr_helpers@, ai/damage_calculation@, AIDecide_ProfessorOak

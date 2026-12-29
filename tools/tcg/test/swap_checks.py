@@ -4,7 +4,7 @@
     swap_checks.py junk   [ROUNDS]   the swap alone: fill all the memory the card game
                                      may touch with random bytes and return at once
     swap_checks.py duels  [ROUNDS]   real duels, played to the end by the game's own AI
-    swap_checks.py opponents         Sam's normal duel and each opponent deck from 9 to 52
+    swap_checks.py opponents         Sam's normal duel and each opponent deck from 9 to 60
     swap_checks.py hour              one duel, with an hour of nothing in the middle
     swap_checks.py save              save after both, turn the game off, and Continue
 
@@ -24,7 +24,7 @@ from crimson import Crimson, map_ids
 MAPS = [('OLIVINE_CITY', 14, 22), ('CHERRYGROVE_CITY', 25, 10), ('MAHOGANY_TOWN', 11, 8),
         ('AZALEA_TOWN', 15, 10), ('UNION_CAVE_1F', 10, 20)]
 OPPONENTS = [0x0E + n for n in range(30)]
-ALL_OPPONENTS = [2, *range(9, 53)]  # practice has its own driver, 3-8 are starter decks
+ALL_OPPONENTS = [2, *range(9, 61)]  # practice has its own driver, 3-8 are starter decks
 
 # Lent to the card game: C000-CFFF is kept here meanwhile, this is its other half, and
 # this SRAM bank holds its cards.

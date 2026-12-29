@@ -102,6 +102,9 @@ Where a club's exit leads is one line in `constants/tcg_constants.asm`:
   and makes the map's fifth object look like them. Prizes: `GetCupPrize`. The first four are
   fixed, then come the promotional cards that the player has never had, and then any of them.
 - `TcgPokemonDome`: four Grand Masters and Ronald. Losing means starting over.
+- `RocketHideoutB4F`: what is left of Team Rocket plays cards under the Celadon Game Corner.
+  Eight ordinary `card_duelist`s with the Dark Pokémon and Great Rocket's cards, 6 Prizes and
+  Rocket and Ambition packs. No medal, and they are in no Cup.
 
 ## Building
 
@@ -127,6 +130,7 @@ In `tools/tcg/test/`, with PyBoy. Those marked * compare with the original ROM a
 | `reward_checks.py` | what every opponent, pack and Challenge Cup gives |
 | `new_cards.py` | the second game's cards one by one, against their texts (`new_cards.txt`) |
 | `club_checks.py` | every door, person, trade, the Cup and the Dome |
+| `rocket_checks.py` | the same for Team Rocket's room, the Rocket Hideout's B4F |
 | `town_checks.py` | on foot to every club's door and back out |
 | `playthrough.py` | from the starter deck to the Hall of Honor, really dueling |
 | `card_logic.py` *, `ai_logic.py` | single routines: effects found, damage, the AI's decisions |

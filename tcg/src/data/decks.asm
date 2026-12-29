@@ -55,6 +55,14 @@ DeckPointers::
 	dw FlamethrowerDeck
 	dw ReshuffleDeck
 	dw ImakuniDeck
+	dw PoisonFangDeck
+	dw BackdraftDeck
+	dw UndertowDeck
+	dw BlackoutDeck
+	dw AlleyBrawlDeck
+	dw MindGamesDeck
+	dw PettyTheftDeck
+	dw GreatRocketDeck
 	dw NULL
 	assert_table_length NUM_VALID_DECKS + 1
 
@@ -1916,3 +1924,160 @@ ImakuniDeck:
 	card_item GAMBLER,         1
 	deck_list_end
 	tx ImakuniDeckName
+
+PoisonFangDeck:
+	deck_list_start
+	card_item GRASS_ENERGY,   22
+	card_item EKANS_LV15,      4
+	card_item DARK_ARBOK,      3
+	card_item GRIMER_LV10,     4
+	card_item DARK_MUK,        3
+	card_item ZUBAT_LV9,       4
+	card_item DARK_GOLBAT,     3
+	card_item SCYTHER,         2
+	card_item PROFESSOR_OAK,   2
+	card_item BILL,            4
+	card_item SWITCH,          1
+	card_item PLUSPOWER,       1
+	card_item ENERGY_REMOVAL,  2
+	card_item GUST_OF_WIND,    2
+	card_item THE_BOSSS_WAY,   3
+	deck_list_end
+	tx PoisonFangDeckName
+
+BackdraftDeck:
+	deck_list_start
+	card_item FIRE_ENERGY,     22
+	card_item CHARMANDER_LV9,   4
+	card_item DARK_CHARMELEON,  3
+	card_item DARK_CHARIZARD,   2
+	card_item VULPIX_LV13,      3
+	card_item DARK_NINETALES,   3
+	card_item MAGMAR_LV31,      4
+	card_item PROFESSOR_OAK,    2
+	card_item BILL,             4
+	card_item SWITCH,           2
+	card_item PLUSPOWER,        3
+	card_item ENERGY_REMOVAL,   3
+	card_item GUST_OF_WIND,     2
+	card_item THE_BOSSS_WAY,    3
+	deck_list_end
+	tx BackdraftDeckName
+
+UndertowDeck:
+	deck_list_start
+	card_item WATER_ENERGY,     24
+	card_item SQUIRTLE_LV16,     4
+	card_item DARK_WARTORTLE,    3
+	card_item DARK_BLASTOISE,    2
+	card_item MAGIKARP_LV6,      3
+	card_item DARK_GYARADOS,     2
+	card_item LAPRAS,            3
+	card_item PROFESSOR_OAK,     2
+	card_item BILL,              3
+	card_item BILLS_TELEPORTER,  2
+	card_item ENERGY_RETRIEVAL,  2
+	card_item SWITCH,            2
+	card_item DEFENDER,          2
+	card_item ENERGY_REMOVAL,    1
+	card_item GUST_OF_WIND,      2
+	card_item THE_BOSSS_WAY,     3
+	deck_list_end
+	tx UndertowDeckName
+
+BlackoutDeck:
+	deck_list_start
+	card_item LIGHTNING_ENERGY, 23
+	card_item PIKACHU_LV14,      4
+	card_item DARK_RAICHU,       3
+	card_item MAGNEMITE_LV13,    4
+	card_item DARK_MAGNETON,     4
+	card_item ELECTABUZZ_LV35,   4
+	card_item PROFESSOR_OAK,     2
+	card_item BILL,              4
+	card_item SWITCH,            2
+	card_item PLUSPOWER,         3
+	card_item ENERGY_REMOVAL,    2
+	card_item GUST_OF_WIND,      2
+	card_item THE_BOSSS_WAY,     3
+	deck_list_end
+	tx BlackoutDeckName
+
+AlleyBrawlDeck:
+	deck_list_start
+	card_item FIGHTING_ENERGY,  22
+	card_item MACHOP,            4
+	card_item DARK_MACHOKE,      3
+	card_item DARK_MACHAMP,      2
+	card_item MANKEY_LV14,       3
+	card_item DARK_PRIMEAPE,     3
+	card_item HITMONLEE_LV23,    2
+	card_item HITMONCHAN,        3
+	card_item PROFESSOR_OAK,     2
+	card_item BILL,              4
+	card_item SWITCH,            2
+	card_item PLUSPOWER,         3
+	card_item GUST_OF_WIND,      2
+	card_item THE_BOSSS_WAY,     3
+	card_item THE_ROCKETS_TRAP,  2
+	deck_list_end
+	tx AlleyBrawlDeckName
+
+MindGamesDeck:
+	deck_list_start
+	card_item PSYCHIC_ENERGY,   24
+	card_item ABRA,              4
+	card_item DARK_KADABRA,      3
+	card_item DARK_ALAKAZAM,     2
+	card_item DROWZEE,           3
+	card_item DARK_HYPNO,        3
+	card_item MEWTWO_LV54,       2
+	card_item PROFESSOR_OAK,     2
+	card_item BILL,              4
+	card_item SWITCH,            2
+	card_item PLUSPOWER,         1
+	card_item ENERGY_REMOVAL,    3
+	card_item GUST_OF_WIND,      2
+	card_item THE_BOSSS_WAY,     3
+	card_item THE_ROCKETS_TRAP,  2
+	deck_list_end
+	tx MindGamesDeckName
+
+PettyTheftDeck:
+	deck_list_start
+	card_item GRASS_ENERGY,            18
+	card_item DOUBLE_COLORLESS_ENERGY,  4
+	card_item ZUBAT_LV9,                4
+	card_item DARK_GOLBAT,              4
+	card_item RATTATA,                  4
+	card_item DARK_RATICATE,            3
+	card_item MEOWTH_LV13,              4
+	card_item DARK_PERSIAN_LV28,        3
+	card_item PROFESSOR_OAK,            2
+	card_item BILL,                     4
+	card_item PLUSPOWER,                3
+	card_item GUST_OF_WIND,             2
+	card_item THE_BOSSS_WAY,            3
+	card_item THE_ROCKETS_TRAP,         2
+	deck_list_end
+	tx PettyTheftDeckName
+
+GreatRocketDeck:
+	deck_list_start
+	card_item PSYCHIC_ENERGY,          18
+	card_item DOUBLE_COLORLESS_ENERGY,  4
+	card_item GASTLY_LV17,              4
+	card_item DARK_HAUNTER,             4
+	card_item DARK_GENGAR,              1
+	card_item GRS_MEWTWO,               4
+	card_item RATTATA,                  4
+	card_item DARK_RATICATE,            4
+	card_item PROFESSOR_OAK,            2
+	card_item BILL,                     4
+	card_item SWITCH,                   1
+	card_item PLUSPOWER,                2
+	card_item ENERGY_REMOVAL,           3
+	card_item GUST_OF_WIND,             2
+	card_item THE_BOSSS_WAY,            3
+	deck_list_end
+	tx GreatRocketDeckName

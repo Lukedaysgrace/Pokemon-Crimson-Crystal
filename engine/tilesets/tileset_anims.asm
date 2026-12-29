@@ -362,6 +362,7 @@ TilesetVermilionGymAnim:
 TilesetSaffronGymAnim:
 TilesetFuchsiaGymAnim:
 TilesetHotelAnim:
+TilesetRocketClubAnim:
 TilesetTcgMasonLaboratoryAnim:
 TilesetTcgEntranceAnim:
 TilesetTcgRockClubAnim:
@@ -380,6 +381,14 @@ TilesetTcgHallOfHonorAnim:
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
+	dw NULL,  DoneTileAnimation
+
+; Rocket Hideout: the arrow tiles flash while the player spins on them.
+TilesetRocketHideoutAnim:
+	dw RocketHideoutArrow0, AnimateRocketHideoutArrow
+	dw RocketHideoutArrow1, AnimateRocketHideoutArrow
+	dw RocketHideoutArrow2, AnimateRocketHideoutArrow
+	dw RocketHideoutArrow3, AnimateRocketHideoutArrow
 	dw NULL,  DoneTileAnimation
 
 ; One tile per VBlank. Each mirrored panel uses a single animated quadrant.
@@ -936,6 +945,38 @@ endr
 
 ShucksNeonSignOff:
 INCLUDE "gfx/overworld/shuckle_sign_blink.pal"
+
+AnimateRocketHideoutArrow:
+; de = descriptor: VRAM address, still tile, flashing tile
+	ld h, d
+	ld l, e
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	inc hl
+	ld a, [wPlayerStruct + OBJECT_ACTION]
+	cp OBJECT_ACTION_SPIN
+	jr nz, .got_tile
+	ldh a, [hVBlankCounter]
+	and %1000
+	jr z, .got_tile
+	ld bc, LEN_2BPP_TILE
+	add hl, bc
+.got_tile
+	ld bc, LEN_2BPP_TILE
+	jp CopyBytes
+
+MACRO rocket_hideout_arrow
+; tile, frame in rocket_hideout_spinners
+	dw vTiles2 tile \1
+	INCBIN "gfx/tilesets/rocket_hideout.2bpp", \1 * LEN_2BPP_TILE, LEN_2BPP_TILE
+	INCBIN "gfx/tilesets/rocket_hideout_spinners.2bpp", \2 * LEN_2BPP_TILE, LEN_2BPP_TILE
+ENDM
+
+RocketHideoutArrow0: rocket_hideout_arrow $20, 0
+RocketHideoutArrow1: rocket_hideout_arrow $21, 1
+RocketHideoutArrow2: rocket_hideout_arrow $30, 2
+RocketHideoutArrow3: rocket_hideout_arrow $31, 3
 
 AnimateGameCornerMarquee:
 ; Chase lights on the Game Corner signs, in tile $6e.

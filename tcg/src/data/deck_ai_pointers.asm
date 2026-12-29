@@ -53,4 +53,12 @@ DeckAIPointerTable::
 	dw AIActionTable_GeneralDecks        ; FLAMETHROWER_DECK
 	dw AIActionTable_GeneralDecks        ; RESHUFFLE_DECK
 	dw AIActionTable_GeneralNoRetreat    ; IMAKUNI_DECK
+	dw AIActionTable_GeneralDecks        ; POISON_FANG_DECK
+	dw AIActionTable_GeneralDecks        ; BACKDRAFT_DECK
+	dw AIActionTable_GeneralDecks        ; UNDERTOW_DECK
+	dw AIActionTable_GeneralDecks        ; BLACKOUT_DECK
+	dw AIActionTable_GeneralDecks        ; ALLEY_BRAWL_DECK
+	dw AIActionTable_GeneralDecks        ; MIND_GAMES_DECK
+	dw AIActionTable_GeneralDecks        ; PETTY_THEFT_DECK
+	dw AIActionTable_GeneralDecks        ; GREAT_ROCKET_DECK
 	assert_table_length NUM_DECK_IDS

@@ -1398,3 +1398,71 @@ MeowthGB2Lv14Description:
 	line "night after night to pick up coins"
 	line "people have dropped."
 	done
+
+TeamRocketText:
+	text "Team Rocket"
+	done
+
+PoisonFangDeckName:
+	text "Poison Fang"
+	done
+
+BackdraftDeckName:
+	text "Backdraft"
+	done
+
+UndertowDeckName:
+	text "Undertow"
+	done
+
+BlackoutDeckName:
+	text "Blackout"
+	done
+
+AlleyBrawlDeckName:
+	text "Alley Brawl"
+	done
+
+MindGamesDeckName:
+	text "Mind Games"
+	done
+
+PettyTheftDeckName:
+	text "Petty Theft"
+	done
+
+GreatRocketDeckName:
+	text "Great Rocket"
+	done
+
+VinceNPCName:
+	text "Vince"
+	done
+
+RoxyNPCName:
+	text "Roxy"
+	done
+
+MiloNPCName:
+	text "Milo"
+	done
+
+TessNPCName:
+	text "Tess"
+	done
+
+RicoNPCName:
+	text "Rico"
+	done
+
+JadeNPCName:
+	text "Jade"
+	done
+
+DexNPCName:
+	text "Dex"
+	done
+
+NoraNPCName:
+	text "Nora"
+	done

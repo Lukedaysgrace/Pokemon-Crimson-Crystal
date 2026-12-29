@@ -228,4 +228,28 @@ OpponentTitlesAndDeckNames:
 	tx StrangeLifeformText
 	tx ImakuniDeckName
 
+	tx TeamRocketText
+	tx PoisonFangDeckName
+
+	tx TeamRocketText
+	tx BackdraftDeckName
+
+	tx TeamRocketText
+	tx UndertowDeckName
+
+	tx TeamRocketText
+	tx BlackoutDeckName
+
+	tx TeamRocketText
+	tx AlleyBrawlDeckName
+
+	tx TeamRocketText
+	tx MindGamesDeckName
+
+	tx TeamRocketText
+	tx PettyTheftDeckName
+
+	tx TeamRocketText
+	tx GreatRocketDeckName
+
 	assert_table_length NUM_DECK_IDS

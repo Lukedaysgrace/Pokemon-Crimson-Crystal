@@ -13,6 +13,14 @@ CeladonGameCorner_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .RocketHideoutStairs
+
+.RocketHideoutStairs:
+	checkevent EVENT_FOUND_ROCKET_HIDEOUT
+	iffalse .StairsHidden
+	changeblock 16, 0, $44 ; stairs down
+.StairsHidden:
+	return
 
 CeladonGameCornerClerkScript:
 	jumpstd gamecornercoinvendor
@@ -106,7 +114,18 @@ CeladonGameCornerPoster1Script:
 	jumptext CeladonGameCornerPoster1Text
 
 CeladonGameCornerPoster2Script:
-	jumptext CeladonGameCornerPoster2Text
+	opentext
+	writetext CeladonGameCornerPoster2Text
+	waitbutton
+	playsound SFX_PUSH_BUTTON
+	waitsfx
+	playsound SFX_ENTER_DOOR
+	changeblock 16, 0, $44 ; stairs down
+	reloadmappart
+	closetext
+	setevent EVENT_FOUND_ROCKET_HIDEOUT
+	waitsfx
+	end
 
 CeladonGameCornerLuckySlotMachineScript:
 	random 6
@@ -262,10 +281,9 @@ CeladonGameCornerPoster1Text:
 CeladonGameCornerPoster2Text:
 	text "Hey!"
 
-	para "Underneath this"
-	line "poster…"
-
-	para "There's nothing!"
+	para "A switch behind"
+	line "the poster!?"
+	cont "Let's push it!"
 	done
 
 CeladonGameCornerLighterText:
@@ -288,6 +306,7 @@ CeladonGameCorner_MapEvents:
 	def_warp_events
 	warp_event 14, 13, CELADON_CITY, 6
 	warp_event 15, 13, CELADON_CITY, 6
+	warp_event 17,  0, ROCKET_HIDEOUT_B1F, 2
 
 	def_coord_events
 

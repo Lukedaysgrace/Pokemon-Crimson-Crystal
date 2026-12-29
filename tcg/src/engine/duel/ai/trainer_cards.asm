@@ -16,9 +16,15 @@ _AIProcessHandTrainerCards:
 	ret z
 
 	push hl
+	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, [wAITrainerCardPhase]
 	ld d, a
 	ld hl, AITrainerCardLogic
+; the second game's Trainers have a table of their own, by the low byte of their ID
+	ld a, [wLoadedCard1ID + 1]
+	or a
+	jr z, .loop_data
+	ld hl, AINewTrainerCardLogic
 .loop_data
 	xor a
 	ld [wCurrentAIFlags], a
@@ -41,11 +47,15 @@ _AIProcessHandTrainerCards:
 	ld b, a
 	ld a, [wPreviousAIFlags]
 	and AI_FLAG_USED_SWITCH
-	jr nz, .inc_hl_by_4
+	jp nz, .inc_hl_by_4
 	ld a, b
 
 .skip_switch_check
 ; compare hand card to second byte in data and continue if equal.
+	cp CARD_ID_OTHER
+	jr nz, .got_card_id
+	ld a, [wLoadedCard1ID]
+.got_card_id
 	ld b, a
 	ld a, [wAITrainerLogicCard]
 	cp b
@@ -1445,6 +1455,89 @@ AIDecide_Bill:
 	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
 	call GetTurnDuelistVariable
 	cp DECK_SIZE - 9
+	ret
+
+; The Rocket's Trap and Bill's Teleporter. The effects toss their coins themselves.
+AIPlay_TheRocketsTrap:
+AIPlay_BillsTeleporter:
+	jp AIPlay_Bill
+
+; return carry if the player has 5 or more cards in the hand
+AIDecide_TheRocketsTrap:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetNonTurnDuelistVariable
+	cp 5
+	ccf
+	ret
+
+; return carry if cards in deck > 13
+AIDecide_BillsTeleporter:
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE - 13
+	ret
+
+AIPlay_TheBosssWay:
+	ld a, [wCurrentAIFlags]
+	or AI_FLAG_MODIFIED_HAND
+	ld [wCurrentAIFlags], a
+	ld a, [wAITrainerCardToPlay]
+	ldh [hTempCardIndex_ff9f], a
+	ld a, [wAITrainerCardParameter]
+	ldh [hTemp_ffa0], a
+	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
+	bank1call AIMakeDecision
+	ret
+
+; look in the deck for a Dark Pokemon that a Pokemon in the Play Area can evolve into,
+; if there is none in the hand already.
+; return carry and its deck index in a
+AIDecide_TheBosssWay:
+	call CreateHandCardList
+	jr c, .check_deck ; can't be, this card is in it
+	call .FindEvolution
+	ccf
+	ret nc ; there is one in the hand
+.check_deck
+	call CreateDeckCardList
+	ccf
+	ret nc ; no cards
+;	fallthrough
+
+.FindEvolution:
+	ld hl, wDuelTempList
+.loop_cards
+	ld a, [hli]
+	cp $ff
+	ret z ; no carry
+	push hl
+	ld d, a
+	push de
+	call GetCardIDFromDeckIndex
+	call CheckIfCardIDIsDarkPokemon
+	pop de
+	or a
+	jr z, .next_card
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld e, PLAY_AREA_ARENA
+.loop_play_area
+	push bc
+	call CheckIfCanEvolveInto
+	pop bc
+	jr nc, .found
+	jr nz, .found ; played this turn, so it can evolve in the next
+	inc e
+	dec c
+	jr nz, .loop_play_area
+.next_card
+	pop hl
+	jr .loop_cards
+.found
+	pop hl
+	ld a, d
+	scf
 	ret
 
 AIPlay_EnergyRemoval:

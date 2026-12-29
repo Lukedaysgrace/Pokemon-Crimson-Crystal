@@ -53,6 +53,13 @@ MACRO turn_in
 	db movement_turn_in | \1
 ENDM
 
+MACRO spin_steps
+; direction, number of steps
+rept \2
+	turn_in \1
+endr
+ENDM
+
 	enum movement_turn_waterfall ; $28
 MACRO turn_waterfall
 	db movement_turn_waterfall | \1

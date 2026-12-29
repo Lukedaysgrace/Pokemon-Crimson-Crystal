@@ -1002,6 +1002,24 @@ CeladonHotelKitchen_Blocks:
 	INCBIN "maps/CeladonHotelKitchen.ablk"
 
 
+SECTION "Rocket Hideout Map Blocks", ROMX
+
+RocketHideoutB1F_Blocks:
+	INCBIN "maps/RocketHideoutB1F.ablk"
+
+RocketHideoutB2F_Blocks:
+	INCBIN "maps/RocketHideoutB2F.ablk"
+
+RocketHideoutB3F_Blocks:
+	INCBIN "maps/RocketHideoutB3F.ablk"
+
+RocketHideoutB4F_Blocks:
+	INCBIN "maps/RocketHideoutB4F.ablk"
+
+RocketHideoutElevator_Blocks:
+	INCBIN "maps/RocketHideoutElevator.ablk"
+
+
 SECTION "Card Club Blocks", ROMX
 
 TcgMasonLaboratory_Blocks:

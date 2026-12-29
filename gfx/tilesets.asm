@@ -633,6 +633,8 @@ INCLUDE "data/tilesets/seafoam.asm"
 INCLUDE "data/tilesets/volcano_gym.asm"
 INCLUDE "data/tilesets/themed_gyms.asm"
 INCLUDE "data/tilesets/hotel.asm"
+INCLUDE "data/tilesets/rocket_hideout.asm"
+INCLUDE "data/tilesets/rocket_club.asm"
 INCLUDE "data/tilesets/tcg_clubs.asm"
 
 ; A copy of johto_modern's old graphics, which now has the Magnet Train

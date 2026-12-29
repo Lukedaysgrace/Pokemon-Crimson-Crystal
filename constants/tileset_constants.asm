@@ -61,6 +61,8 @@
 	const TILESET_CELADON_GYM
 	const TILESET_FUCHSIA_GYM
 	const TILESET_HOTEL               ; Celadon Hotel
+	const TILESET_ROCKET_HIDEOUT      ; Rocket Hideout
+	const TILESET_ROCKET_CLUB         ; its B4F
 	const TILESET_TCG_MASON_LABORATORY ; card clubs
 	const TILESET_TCG_ENTRANCE        ; card clubs
 	const TILESET_TCG_ROCK_CLUB       ; card clubs

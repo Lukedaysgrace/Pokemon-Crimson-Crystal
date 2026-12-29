@@ -672,6 +672,11 @@ ENDM
 	map_attributes CeladonHotelRoom401, CELADON_HOTEL_ROOM_401, $00, 0
 	map_attributes CeladonHotelPenthouse, CELADON_HOTEL_PENTHOUSE, $00, 0
 	map_attributes CeladonHotelKitchen, CELADON_HOTEL_KITCHEN, $00, 0
+	map_attributes RocketHideoutB1F, ROCKET_HIDEOUT_B1F, $2e, 0
+	map_attributes RocketHideoutB2F, ROCKET_HIDEOUT_B2F, $2e, 0
+	map_attributes RocketHideoutB3F, ROCKET_HIDEOUT_B3F, $2e, 0
+	map_attributes RocketHideoutB4F, ROCKET_HIDEOUT_B4F, $00, 0
+	map_attributes RocketHideoutElevator, ROCKET_HIDEOUT_ELEVATOR, $2e, 0
 	map_attributes ManiasHouse, MANIAS_HOUSE, $00, 0
 	map_attributes CianwoodGym, CIANWOOD_GYM, $00, 0
 	map_attributes CianwoodPokecenter1F, CIANWOOD_POKECENTER_1F, $00, 0
