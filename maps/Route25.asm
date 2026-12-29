@@ -224,10 +224,27 @@ Route25CrystalScript:
 	sjump Route25CrystalBattle
 
 .GoCatchIt:
+	checkevent EVENT_ROUTE_25_MEW_ESCAPED
+	iftrue .MewEscaped
 	opentext
 	farwritetext Route25CrystalGoCatchItText
 	waitbutton
 	closetext
+	end
+
+.MewEscaped:
+; Only after losing to Mew: the whiteout cuts Route25MewScript short, before she
+; leaves. She may be boxed in by the player, so she's gone after a fade.
+	opentext
+	farwritetext Route25CrystalMewEscapedText
+	waitbutton
+	closetext
+	special FadeBlackQuickly
+	special ReloadSpritesNoPalettes
+	setevent EVENT_ROUTE_25_CRYSTAL_LEFT
+	disappear ROUTE25_CRYSTAL
+	pause 15
+	special FadeInQuickly
 	end
 
 Route25CrystalBattle:

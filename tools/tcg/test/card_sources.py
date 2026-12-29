@@ -120,7 +120,9 @@ def main():
 
     assert len(everything) == 228 + 220 and set(given) <= set(all_packs)
     # the names that scripts use have the right numbers
-    wrong = [name for new, name, number in re.findall(r'^TCG_(NEW_)?CARD_(\w+)\s+EQU (\d+)', read('constants/tcg_constants.asm'), re.M)
+    named = re.findall(r'^(?:DEF )?TCG_(NEW_)?CARD_(\w+)\s+EQU (\d+)', read('constants/tcg_constants.asm'), re.M)
+    assert named
+    wrong = [name for new, name, number in named
              if everything[{'IMAKUNI': 'IMAKUNI_CARD'}.get(name, name)][0] != int(number) + (0x100 if new else 0)]
     held = {pack: in_pack(everything, all_packs[pack]) for pack in given}
     missing = []

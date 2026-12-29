@@ -482,6 +482,7 @@ def validate_parallel_tables(classes, items):
 		"BRUNO_REMATCH": "BRUNO",
 		"KAREN_REMATCH": "KAREN",
 		"CHAMPION_REMATCH": "CHAMPION",
+		"UNUSED_CLASS_0B": "CAL",  # only fills the slot
 	}
 	for trainer_class, (pic, line_number) in zip(actual, pics):
 		expected = pic_aliases.get(trainer_class, trainer_class)
@@ -532,7 +533,7 @@ def validate_stat_exp_matching_policy(classes):
 		     "JASMINE_REMATCH PRYCE_REMATCH CLAIR_REMATCH LORELEI_REMATCH KOGA_REMATCH BRUNO_REMATCH "
 		     "KAREN_REMATCH CHAMPION_REMATCH"),
 		(100, "GREEN RED RED2 BLUE_CLOAK"),
-		(2, "CAL EXECUTIVEM EXECUTIVEF UNUSED_CLASS_0B AGATHA"),
+		(2, "CAL EXECUTIVEM EXECUTIVEF AGATHA"),
 	)
 	expected = {trainer_class: policy for policy, names in groups for trainer_class in names.split()}
 	seen = set()

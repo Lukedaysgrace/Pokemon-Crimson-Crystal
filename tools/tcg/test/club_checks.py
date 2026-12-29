@@ -39,7 +39,7 @@ def constants():
         match = re.match(r'\tconst (\w+)', line)
         if match:
             table[match[1]], value = value, value + 1
-        match = re.match(r'(\w+)\s+EQU (\$?)(\w+)\s*(;.*)?$', line)
+        match = re.match(r'(?:DEF )?(\w+)\s+EQU (\$?)(\w+)\s*(;.*)?$', line)
         if match and re.fullmatch(r'[0-9a-f]+', match[3]):
             table[match[1]] = int(match[3], 16 if match[2] else 10)
     return table
@@ -107,7 +107,7 @@ class Clubs(Player):
         self.modes = {v: k[9:] for k, v in self.numbers.items() if k.startswith('TCG_MODE_')}
         text = (ROOT / 'constants/tcg_constants.asm').read_text()
         self.cards_by_number = {int(number) + (0x100 if new else 0): name for new, name, number
-                                in re.findall(r'^TCG_(NEW_)?CARD_(\w+)\s+EQU (\d+)', text, re.M)}
+                                in re.findall(r'^(?:DEF )?TCG_(NEW_)?CARD_(\w+)\s+EQU (\d+)', text, re.M)}
         # the card that a deck gives, once
         text = (ROOT / 'data/tcg/rewards.asm').read_text()
         self.promos = {deck: '+' + card for card, deck in re.findall(r'TCG_NEW_CARD_(\w+) ; (\w+)_DECK', text)}

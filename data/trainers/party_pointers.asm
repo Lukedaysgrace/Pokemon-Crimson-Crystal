@@ -13,7 +13,7 @@ TrainerGroups:
 	dba ClairGroup
 	dba Rival1Group
 	dba PokemonProfGroup
-	dba UnusedGroup0B
+	dba UnusedClass0BGroup
 	dba PKMNTrainerGroup
 	dba BrunoGroup
 	dba KarenGroup

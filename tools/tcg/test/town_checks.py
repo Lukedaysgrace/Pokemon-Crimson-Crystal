@@ -18,9 +18,6 @@ from pathlib import Path
 from club_checks import STEPS, Clubs, map_ids
 from crimson import ROOT
 
-sys.path.insert(0, str(ROOT / 'tools/tcg'))
-import towns  # noqa: E402
-
 BLOCKED = {'WALL', 'COUNTER', 'WATER', 'BUOY', 'HEADBUTT_TREE', 'CUT_TREE', 'WHIRLPOOL', 'WATERFALL', 'PC',
            'BOOKSHELF', 'WINDOW', 'TV', 'TOWN_MAP', 'MART_SHELF', 'RADIO', 'INCENSE_BURNER', '07'}
 LEDGES = {'HOP_DOWN': 'down', 'HOP_LEFT': 'left', 'HOP_RIGHT': 'right', 'HOP_DOWN_LEFT': 'down', 'HOP_DOWN_RIGHT': 'down'}
@@ -82,11 +79,12 @@ def main():
     args = ap.parse_args()
     c = Clubs()
     ids = map_ids()
-    places = {name: [(2 * x + 1, 2 * y + 1) for club, (x, y), *_ in buildings if club not in towns.MOVED]
-              for name, buildings in towns.TOWNS.items()}
-    for name, doors in towns.MOVED.values():
-        places[name] = [*places.get(name, ()), *doors]
-    places[towns.DOME_MAP] = towns.DOME_DOORS
+    places = {}
+    for path in sorted((ROOT / 'maps').glob('*.asm')):
+        if not path.stem.startswith('Tcg'):
+            doors = re.findall(r'warp_event\s+(\d+),\s+(\d+), TCG_', path.read_text())
+            if doors:
+                places[path.stem] = [(int(x), int(y)) for x, y in doors]
     for name, doors in places.items():
         town = Town(name)
         center = next(((x, y) for x, y, to in town.warps if 'POKECENTER_1F' in to), None)

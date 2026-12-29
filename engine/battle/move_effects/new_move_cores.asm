@@ -533,7 +533,12 @@ RecordKnockedOffItem:
 	push af
 	ld a, BANK(wPlayerKnockedOffItems)
 	ldh [rSVBK], a
+	; Keep the first one: a second item was taken from the foe (Trick, Thief).
+	ld a, [hl]
+	and a
+	jr nz, .recorded
 	ld [hl], b
+.recorded
 	pop af
 	ldh [rSVBK], a
 	ret

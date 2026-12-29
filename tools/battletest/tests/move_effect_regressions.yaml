@@ -168,3 +168,12 @@
   turns: 3
   move_script: [1, 1, 1]
   assert: ["enemy.hp < enemy.start_hp", "player.pp[0] == player.start_pp[0] - 1"]
+
+# The second item was the foe's own, so it's Leftovers that come back afterwards.
+- name: Knocking off an item taken with Trick keeps the memory of the Pokemon's own item
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH, TRICK], item: LEFTOVERS}
+  enemy: {species: SNORLAX, level: 20, ability: NO_ABILITY, moves: [KNOCK_OFF], item: LIFE_ORB}
+  turns: 2
+  move_script: [1, 2]
+  rng: forced_low
+  assert: ["player.item == 'NO_ITEM' and enemy.item == 'NO_ITEM'", "wram('wPlayerKnockedOffItems') == item_id('LEFTOVERS')"]

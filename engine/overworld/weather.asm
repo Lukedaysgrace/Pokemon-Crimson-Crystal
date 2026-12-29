@@ -1,7 +1,7 @@
 ; Daily overworld weather.
-; Each day picks four Johto and four Kanto areas: 25% overcast, 40% rain, 12%
-; thunderstorm, 23% harsh sunlight. All others are sunny. Nearby maps share an
-; area.
+; Each day picks four Johto and four Kanto areas: 25% overcast, 31% rain,
+; 12.5% thunderstorm, 31% harsh sunlight. All others are sunny. Nearby maps
+; share an area.
 
 _SetCurrentWeather::
 	; Keep the particles moving across map connections.

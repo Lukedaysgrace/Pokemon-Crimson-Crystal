@@ -111,7 +111,7 @@ tcg:
 
 # The card game alone, with a small test menu: for comparing it with the original
 tcg-standalone: tcg
-	python3 tools/tcg/standalone.py $(TCG_RGBDS) tcg_standalone.gbc
+	python3 tools/tcg/standalone.py "$(or $(TCG_RGBDS),$(RGBDS))" tcg_standalone.gbc
 
 
 $(crystal_obj): RGBASMFLAGS = -E

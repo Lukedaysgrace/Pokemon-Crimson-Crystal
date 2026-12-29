@@ -526,7 +526,7 @@ ClairGroup:
 
 PokemonProfGroup:
 
-UnusedGroup0B:
+UnusedClass0BGroup:
 
 PKMNTrainerGroup:
 	next_list_item ; CAL (1) CAL2 - Trainer House B1F
