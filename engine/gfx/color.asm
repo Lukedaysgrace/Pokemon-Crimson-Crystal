@@ -1290,6 +1290,7 @@ LoadMapPals:
 	farcall ReloadObjectPalettes
 	farcall LoadRoute42ApricornTreeBackgroundPalette
 	farcall LoadMapRoofPalette
+	farcall ApplyGlassyPondPalette ; still water in color 0
 	ret
 
 INCLUDE "data/maps/environment_colors.asm"

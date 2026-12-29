@@ -3740,6 +3740,11 @@ wGlassyPondCamera:: ds 2 ; x, y: wPlayerBGMapOffset + 16 * wX/YCoord while stand
 wGlassyPondBaseX:: dw    ; OAM x of the map's left edge this frame
 wGlassyPondBaseY:: dw    ; OAM y of the map's top edge this frame
 wPondRippleStep:: db     ; 0 to POND_RIPPLE_STEPS - 1 (engine/tilesets/glassy_pond.asm)
+wPondSky:: db            ; POND_SKY_*
+wShootingStarState:: db  ; SHOOTING_STAR_*
+wShootingStarStart:: db  ; hVBlankCounter when it started to move
+wShootingStarClock:: db  ; bit 7: the VBlank counter's top bit, to notice when it wraps
+                        ; bits 0-6: wraps until there can be another one
 
 
 SECTION "Fishing Line State", WRAMX, BANK[5]

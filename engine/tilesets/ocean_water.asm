@@ -86,6 +86,7 @@ OceanMapBlocks::
 ; misses:
 ; - Strips of neighbors with the same tileset should use their ocean blocks.
 ; - SaveScreen restores the original blocks after a map connection.
+	farcall ApplyPondBlocks
 	call IsOceanMap
 	ret nc
 	push hl

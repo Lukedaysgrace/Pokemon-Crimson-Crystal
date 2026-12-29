@@ -87,3 +87,16 @@ DEF SUN_SHADOW_GREEN_SHIFT  EQU 4 ; and 1/16 green
 
 ; VRAM bank 1 tiles for weather particles. $f8-$ff are for emotes.
 DEF WEATHER_TILE EQU $f4
+
+; What glassy ponds reflect under a clear sky (wPondSky: whose tiles are loaded)
+	const_def
+	const POND_SKY_CLOUDS
+	const POND_SKY_STARS
+	const POND_SKY_SHOOTING_STAR ; stars that don't sparkle, to make room for it
+DEF NUM_POND_SKY_TILES EQU 4
+
+; wShootingStarState
+	const_def
+	const SHOOTING_STAR_NONE
+	const SHOOTING_STAR_WAITING ; for its tiles
+	const SHOOTING_STAR_FLYING

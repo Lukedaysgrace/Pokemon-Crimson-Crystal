@@ -10,6 +10,8 @@ FishingLinePoses:
 	dw .Right0, .Right1, .Right2, .Right3
 	dw .DownMirrored0, .DownMirrored1, .DownMirrored2, .DownMirrored3
 	dw .UpMirrored0, .UpMirrored1, .UpMirrored2, .UpMirrored3
+	dw .DownShort0, .DownShort1, .DownShort2, .DownShort3
+	dw .DownShortMirrored0, .DownShortMirrored1, .DownShortMirrored2, .DownShortMirrored3
 
 ; bobber y, x
 ; number of line sprites, then y, x, tile for each
@@ -127,6 +129,42 @@ FishingLinePoses:
 	db 2
 	db -16,   6, FISHING_TILE_LANDED + 0
 	db -24,   3, FISHING_TILE_LANDED + 1
+.DownShort0:
+	db  27,   6 ; bobber
+	db 1
+	db  20,   2, FISHING_TILE_FLYING + 0
+.DownShort1:
+	db  29,   8 ; bobber
+	db 1
+	db  22,   4, FISHING_TILE_FLYING + 1
+.DownShort2:
+	db  32,  10 ; bobber
+	db 2
+	db  24,   6, FISHING_TILE_FLYING + 2
+	db  25,   6, FISHING_TILE_FLYING + 3
+.DownShort3:
+	db  34,   9 ; bobber
+	db 2
+	db  24,   2, FISHING_TILE_LANDED + 0
+	db  27,   5, FISHING_TILE_LANDED + 1
+.DownShortMirrored0:
+	db  27,   1 ; bobber
+	db 1
+	db  20,   5, FISHING_TILE_FLYING + 0
+.DownShortMirrored1:
+	db  29,  -1 ; bobber
+	db 1
+	db  22,   3, FISHING_TILE_FLYING + 1
+.DownShortMirrored2:
+	db  32,  -3 ; bobber
+	db 2
+	db  24,   1, FISHING_TILE_FLYING + 2
+	db  25,   1, FISHING_TILE_FLYING + 3
+.DownShortMirrored3:
+	db  34,  -2 ; bobber
+	db 2
+	db  24,   5, FISHING_TILE_LANDED + 0
+	db  27,   2, FISHING_TILE_LANDED + 1
 
 FishingRingCenters:
 ; y, x
@@ -136,3 +174,5 @@ FishingRingCenters:
 	db  15,  37 ; right
 	db  44,   3 ; downmirrored
 	db -19,   4 ; upmirrored
+	db  38,  12 ; downshort
+	db  38,   3 ; downshortmirrored

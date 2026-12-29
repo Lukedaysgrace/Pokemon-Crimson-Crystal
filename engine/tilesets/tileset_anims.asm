@@ -59,18 +59,18 @@ TilesetJohtoModernAnim:
 	dw NULL,  DoneTileAnimation
 
 TilesetKantoAnim:
-	dw vTiles2 tile $14, AnimateWaterTile
+	dw vTiles2 tile $14, AnimatePondOrWaterTile
 	dw ViridianForestTreeLeft, AnimateViridianForestTree
 	dw ViridianForestTreeRight, AnimateViridianForestTree
 	; Ocean rows still on screen after walking from Route 19 into Fuchsia
 	; turn calm too (engine/tilesets/ocean_water.asm).
-	dw OCEAN_ANIM_CALM, OceanWaterAnimTrampoline
+	dw OCEAN_ANIM_CALM, AnimatePondRipplesOrCalmSea
 	dw NULL,  AnimateGameCornerMarquee
 	dw ViridianForestTreeLeft2, AnimateViridianForestTree
 	dw NULL,  AnimateFlowerTile
 	dw ViridianForestTreeRight2, AnimateViridianForestTree
 	; Celadon City fountain spray (bank-0 tile $5f, as in TILESET_PARK)
-	dw vTiles2 tile $5f, AnimateFountain
+	dw vTiles2 tile $5f, AnimatePondRipplesOrFountain
 	dw NULL,  StandingTileFrame8
 	dw NULL,  DoneTileAnimation
 
@@ -161,19 +161,19 @@ TilesetParkAnim:
 TilesetForestAnim:
 	dw NULL,  ForestTreeLeftAnimation
 	dw NULL,  ForestTreeRightAnimation
-	dw NULL,  WaitTileAnimation
+	dw NULL,  GlassyPondWaterTrampoline ; the sky in the water
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  ForestTreeLeftAnimation2
 	dw NULL,  ForestTreeRightAnimation2
 	dw NULL,  AnimateFlowerTile
-	dw vTiles2 tile $14, AnimateWaterTile
-	dw NULL,  WaitTileAnimation
+	dw vTiles2 tile $14, AnimatePondOrWaterTile
+	dw NULL,  GlassyPondWaterTrampoline
 	dw NULL,  StandingTileFrame8
 	dw NULL,  DoneTileAnimation
 
 TilesetJohtoAnim:
-	dw vTiles2 tile $14, AnimateJohtoWaterTile
+	dw vTiles2 tile $14, AnimatePondOrWaterTile
 	dw NULL,  AnimateSilentCryptLights
 	; waits, to keep the cycle at 13 frames
 	; Safari Zone fountain: bank 1 tile $58. Only for the two Safari Zone maps, as
@@ -629,12 +629,32 @@ AnimateWaterTile:
 WaterTileFrames:
 	INCBIN "gfx/tilesets/water/water.2bpp"
 
-AnimateJohtoWaterTile:
+AnimatePondOrWaterTile:
 ; Glassy ponds (engine/tilesets/glassy_pond.asm) keep their water still and
 ; draw the shadows of their banks instead.
 	call GlassyPondWaterTrampoline
 	ret c
 	jr AnimateWaterTile
+
+; TILESET_KANTO's table has no frames to spare, so its pond draws the rain's rings
+; instead of what other maps need.
+AnimatePondRipplesOrCalmSea:
+	call AnimatePondRipplesIfPond
+	ret c
+	jp OceanWaterAnimTrampoline
+
+AnimatePondRipplesOrFountain:
+	call AnimatePondRipplesIfPond
+	ret c
+	jp AnimateFountain
+
+AnimatePondRipplesIfPond:
+; Return carry on a map with a glassy pond. Preserves de.
+	push de
+	ld de, NULL
+	call GlassyPondWaterTrampoline
+	pop de
+	ret
 
 ; These corners use the same tiles as Ilex Forest's trees, but in bank 1 at
 ; $0a/$0d.

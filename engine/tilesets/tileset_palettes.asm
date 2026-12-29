@@ -72,9 +72,9 @@ LoadSpecialMapPalette:
 	ld a, [wMapNumber]
 	cp MAP_VIRIDIAN_FOREST
 	jr nz, .ordinary_kanto
-	; Keep the map editor's custom forest colors at every time of day.
+	; The forest has colors of its own.
 	ld hl, ViridianForestPalette
-	jr .copy_outdoor_palette
+	jr .load_outdoor_timeofday
 .ordinary_kanto
 	ld a, [wMapGroup]
 	cp GROUP_CINNABAR_ISLAND
@@ -113,7 +113,6 @@ LoadSpecialMapPalette:
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
 	farcall ApplyOceanPalette ; open-sea maps: sand-coloured foam on the normal water palette
-	farcall ApplyGlassyPondPalette ; still water in color 0
 	call ApplyPuddlePalettes
 	call ApplySafariNorthPlantPalette
 	farcall LoadGoldenrodStreetlightPalette

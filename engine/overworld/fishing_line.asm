@@ -22,6 +22,8 @@
 	const FISHING_VIEW_RIGHT
 	const FISHING_VIEW_DOWN_MIRRORED
 	const FISHING_VIEW_UP_MIRRORED
+	const FISHING_VIEW_DOWN_SHORT ; not as far out
+	const FISHING_VIEW_DOWN_SHORT_MIRRORED
 
 DEF FISHING_POSE_FRAMES   EQU 5  ; for each pose of the cast
 DEF FISHING_RIPPLE_PERIOD EQU 128 ; a floating bobber makes a ring this often
@@ -82,20 +84,29 @@ CastFishingLine::
 	add FISHING_VIEW_DOWN_MIRRORED
 	call SetFishingView
 	call DoesBobberLandInWater
+	jr c, .water
+	; there may be a bank right behind it: try closer to the player
+	call GetFishingView
+	cp FISHING_VIEW_DOWN_MIRRORED
+	ret nz
+	ld a, FISHING_VIEW_DOWN_SHORT
+	call SetFishingView
+	call DoesBobberLandInWater
+	jr c, .water
+	ld a, FISHING_VIEW_DOWN_SHORT_MIRRORED
+	call SetFishingView
+	call DoesBobberLandInWater
 	ret nc
 
 .water
 	call GetFishingView
+	ld e, a
+	ld d, 0
+	ld hl, .Rows
+	add hl, de
+	ld a, [hl]
 	ld hl, FishingLineGFX
 	ld bc, (FISHING_LANDED_TILES + FISHING_FLYING_TILES) tiles
-	cp FISHING_VIEW_DOWN_MIRRORED
-	jr c, .not_mirrored
-	sub FISHING_VIEW_DOWN_MIRRORED
-.not_mirrored
-	cp FISHING_VIEW_LEFT
-	jr c, .got_row
-	ld a, 2 ; left is right, mirrored
-.got_row
 	call AddNTimes
 	ld d, h
 	ld e, l
@@ -144,6 +155,10 @@ CastFishingLine::
 	ld a, TRUE
 	ld [wScriptVar], a
 	ret
+
+.Rows:
+; of FishingLineGFX, for each FISHING_VIEW_*
+	db 0, 1, 2, 2, 0, 1, 3, 3
 
 FishingLineBite::
 	ld a, FISHING_LINE_BITE
@@ -490,6 +505,8 @@ RenderFishingLine::
 	ret c
 	cp FISHING_VIEW_RIGHT
 	ret z
+	cp FISHING_VIEW_DOWN_SHORT
+	ret z
 	ld e, VRAM_BANK_1 | PAL_OW_ROCK | X_FLIP
 	ret
 
@@ -527,9 +544,9 @@ RenderFishingLine::
 INCLUDE "data/sprites/fishing_line.asm"
 
 FishingLineGFX:
-; for each direction (down, up, right), the line in the water, then the cast
+; for each direction (down, up, right, not far down), the line in the water, then the cast
 	INCBIN "gfx/overworld/fishing_line.2bpp"
-	assert @ - FishingLineGFX == 3 * (FISHING_LANDED_TILES + FISHING_FLYING_TILES) tiles
+	assert @ - FishingLineGFX == 4 * (FISHING_LANDED_TILES + FISHING_FLYING_TILES) tiles
 
 FishingBobberGFX:
 ; floating, sunk, flying, rings, splashes

@@ -466,9 +466,8 @@ LoadWeatherGraphics::
 	jr z, .blossoms
 	call PondReflectionsShowing
 	ret nc
-	ld de, PondCloudGFX
-	ld c, (PondCloudGFXEnd - PondCloudGFX) / LEN_2BPP_TILE
-	jr .load
+	farcall LoadPondSkyTiles
+	ret
 
 .rain
 	ld de, RainWeatherGFX
@@ -932,8 +931,8 @@ endr
 	add hl, bc
 	ld a, [wTilesetAttributesBank]
 	call GetFarByte
-	and PALETTE_MASK
-	cp PAL_BG_WATER
+	and VRAM_BANK_1 | PALETTE_MASK
+	cp VRAM_BANK_1 | PAL_BG_WATER ; as in all of GlassyPondMeta's water
 	jr z, .water
 	and a
 	ret
@@ -1135,13 +1134,35 @@ PondReflectionsShowing:
 RenderPondReflections:
 	call PondReflectionsShowing
 	ret nc
-	call GetPondCloudPasses
-	ret nc
-	push hl
 	ld a, [wPlayerStepFlags]
 	and a
 	call z, SetPondCamera
 	call SetPondBase
+	; Draw what has its tiles in VRAM (see AnimatePondSky), if it's the right one.
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wPondSky)
+	ldh [rSVBK], a
+	ld a, [wPondSky]
+	ld b, a
+	pop af
+	ldh [rSVBK], a
+	ld a, [wTimeOfDayPal]
+	maskbits NUM_DAYTIMES
+	cp NITE_F
+	jr nz, .day
+	ld a, b
+	cp POND_SKY_CLOUDS
+	ret z
+	jp RenderPondStars
+.day
+	ld a, b
+	cp POND_SKY_CLOUDS
+	ret nz
+	ld hl, PondCloudLanes
+	call GetPondTable
+	ret nc
+	push hl
 	call GetPondCloudTicks
 	pop hl
 .pass
@@ -1462,6 +1483,410 @@ RenderShucksCushions:
 	cp FIRST_REGULAR_TEXT_CHAR
 	ret
 
+; The stars that glassy ponds reflect at night
+; (data/maps/glassy_pond_stars.asm). They are behind the background too.
+DEF POND_STAR_FLARES EQU 1 << 7 ; sparkles now and then
+DEF POND_STAR_FADES  EQU 1 << 6 ; is faint at times
+DEF POND_STAR_PHASE_MASK EQU %111111
+DEF POND_STAR_DOT_TILE     EQU WEATHER_TILE
+DEF POND_STAR_FAINT_TILE   EQU WEATHER_TILE + 1
+DEF POND_STAR_SPARKLE_TILE EQU WEATHER_TILE + 2 ; small, large
+
+RenderPondStars:
+; b = wPondSky. SetPondBase has run.
+	push bc
+	call GetPondCloudTicks
+	ld a, e
+	pop bc
+	push af
+	push bc
+	; hFFBF-hFFC2 = wGlassyPondBaseX, wGlassyPondBaseY
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wGlassyPondBaseX)
+	ldh [rSVBK], a
+	ld hl, wGlassyPondBaseX
+	ld a, [hli]
+	ldh [hFFBF], a
+	ld a, [hli]
+	ldh [hFFC0], a
+	ld a, [hli]
+	ldh [hFFC1], a
+	ld a, [hl]
+	ldh [hFFC2], a
+	pop af
+	ldh [rSVBK], a
+	pop bc
+	push bc
+	ld a, b
+	cp POND_SKY_SHOOTING_STAR
+	call z, RenderShootingStar
+	call TryShootingStar
+	ld hl, PondStars
+	call GetPondTable
+	pop bc
+	pop de ; d = ticks
+	ret nc
+	ld e, b ; wPondSky
+.star
+; pond_star: dw x, dw y, db kind | phase
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	and c
+	inc a
+	ret z ; dw -1: end
+	ldh a, [hFFBF]
+	add c
+	ld c, a
+	ldh a, [hFFC0]
+	adc b
+	ld b, a ; bc = OAM x
+	ldh a, [hFFC1]
+	add [hl]
+	inc hl
+	push af
+	ldh a, [hFFC2]
+	jr nc, .no_carry
+	inc a
+.no_carry
+	add [hl]
+	inc hl
+	jr nz, .off_screen
+	; b = the high byte of the OAM x
+	ld a, b
+	and a
+	jr nz, .off_screen
+	ld a, c
+	cp SCREEN_WIDTH_PX + TILE_WIDTH
+	jr nc, .off_screen
+	pop af
+	cp SCREEN_HEIGHT_PX + 2 * TILE_WIDTH
+	jr nc, .next
+	cp TILE_WIDTH + 1
+	jr c, .next
+	ld b, a ; OAM y
+	call .GetTile
+	jr c, .next
+	push de
+	ld d, VRAM_BANK_1 | PAL_OW_PINK | PRIORITY
+	call AppendWeatherParticle
+	pop de
+	ret c
+.next
+	inc hl
+	jr .star
+.off_screen
+	pop af
+	jr .next
+
+.GetTile:
+; a = the tile for the star at hl, or carry to leave it out this frame
+	bit 7, [hl]
+	jr nz, .flares
+	bit 6, [hl]
+	ld a, POND_STAR_DOT_TILE
+	ret z
+	; Faint for a third of the time.
+	call .GetTime
+	add a ; 64 ticks
+	cp 88
+	ld a, POND_STAR_DOT_TILE
+	ret nc
+	ld a, e
+	cp POND_SKY_SHOOTING_STAR
+	jr z, .flicker
+	and a
+	ld a, POND_STAR_FAINT_TILE
+	ret
+.flicker
+	; Its tile isn't loaded, but half the frames look faint too.
+	ldh a, [hVBlankCounter]
+	rrca
+	ld a, POND_STAR_DOT_TILE
+	ret
+.flares
+	ld a, e
+	cp POND_SKY_SHOOTING_STAR
+	ld a, POND_STAR_DOT_TILE
+	jr z, .no_carry_return
+	call .GetTime
+	cp .FlareTilesEnd - .FlareTiles
+	ld a, POND_STAR_DOT_TILE
+	ret nc
+	call .GetTime
+	push hl
+	add LOW(.FlareTiles)
+	ld l, a
+	adc HIGH(.FlareTiles)
+	sub l
+	ld h, a
+	ld a, [hl]
+	pop hl
+.no_carry_return
+	and a
+	ret
+
+.GetTime:
+; a = ticks into the star's cycle of 128
+	ld a, [hl]
+	and POND_STAR_PHASE_MASK
+	add a
+	add d
+	and %1111111
+	ret
+
+.FlareTiles:
+; for each tick (4 frames)
+	db POND_STAR_SPARKLE_TILE
+	db POND_STAR_SPARKLE_TILE + 1
+	db POND_STAR_SPARKLE_TILE + 1
+	db POND_STAR_SPARKLE_TILE + 1
+	db POND_STAR_SPARKLE_TILE
+.FlareTilesEnd:
+
+; Very rarely, a shooting star crosses Gramps' lake on Route 45: down and to the
+; left, two pixels a frame, from one bank to the other. The shadows of the banks
+; hide where it comes from and goes.
+; Once in 5 minutes or so, and never within 2 minutes of the last one.
+DEF SHOOTING_STAR_REST EQU 28 ; times 256 frames, at most SHOOTING_STAR_REST_MASK
+DEF SHOOTING_STAR_REST_MASK EQU (1 << 7) - 1
+DEF SHOOTING_STAR_CHANCE EQU 6 ; out of 256, every 256 frames after that
+DEF SHOOTING_STAR_LEFT   EQU 21 * TILE_WIDTH ; the shadows at either end (map x)
+DEF SHOOTING_STAR_RIGHT  EQU 30 * TILE_WIDTH
+DEF SHOOTING_STAR_TOP    EQU 157 * TILE_WIDTH ; the one at the top (map y)
+DEF SHOOTING_STAR_START_X EQU SHOOTING_STAR_RIGHT + TILE_WIDTH
+DEF SHOOTING_STAR_START_Y EQU SHOOTING_STAR_TOP + 1
+DEF SHOOTING_STAR_TILE EQU WEATHER_TILE + 1 ; head, two pieces of the tail
+DEF SHOOTING_STAR_FRAMES EQU (SHOOTING_STAR_START_X + 3 * TILE_WIDTH - SHOOTING_STAR_LEFT) / 2 + 24 ; with the dust
+
+TryShootingStar:
+; Roll for a shooting star each time hVBlankCounter wraps.
+	ld a, [wMapGroup]
+	cp GROUP_ROUTE_45
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_ROUTE_45
+	ret nz
+	ldh a, [hVBlankCounter]
+	and 1 << 7
+	ld b, a
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wShootingStarClock)
+	ldh [rSVBK], a
+	ld hl, wShootingStarClock
+	ld c, [hl]
+	ld a, c
+	and SHOOTING_STAR_REST_MASK
+	or b
+	ld [hl], a
+	ld a, c
+	cp 1 << 7
+	jr c, .no_roll ; it didn't wrap
+	bit 7, b
+	jr nz, .no_roll ; it didn't wrap
+	; There's always a while between two of them.
+	and SHOOTING_STAR_REST_MASK
+	jr z, .rested
+	dec [hl]
+.no_roll
+	pop af
+	ldh [rSVBK], a
+	ret
+
+.rested
+	ld a, [wShootingStarState]
+	ld l, a
+	pop af
+	ldh [rSVBK], a
+	ld a, l
+	and a
+	ret nz ; there is one already
+	; Only if there's someone to see it: the middle of the lake must be on screen.
+	ldh a, [hFFC1]
+	add LOW(SHOOTING_STAR_TOP + 24)
+	ld l, a
+	ldh a, [hFFC2]
+	adc HIGH(SHOOTING_STAR_TOP + 24)
+	ret nz
+	ld a, l
+	cp SCREEN_HEIGHT_PX
+	ret nc
+	ldh a, [hFFBF]
+	add LOW((SHOOTING_STAR_LEFT + SHOOTING_STAR_RIGHT) / 2)
+	ld l, a
+	ldh a, [hFFC0]
+	adc HIGH((SHOOTING_STAR_LEFT + SHOOTING_STAR_RIGHT) / 2)
+	ret nz
+	ld a, l
+	cp SCREEN_WIDTH_PX
+	ret nc
+	call Random
+	cp SHOOTING_STAR_CHANCE
+	ret nc
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wShootingStarClock)
+	ldh [rSVBK], a
+	ld a, SHOOTING_STAR_REST ; hVBlankCounter just wrapped, so bit 7 is clear
+	ld [wShootingStarClock], a
+	pop af
+	ldh [rSVBK], a
+	; fallthrough
+
+StartShootingStar::
+; It starts once AnimatePondSky has loaded its tiles.
+	ld b, SHOOTING_STAR_WAITING
+SetShootingStarState:
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wShootingStarState)
+	ldh [rSVBK], a
+	ld a, b
+	ld [wShootingStarState], a
+	pop af
+	ldh [rSVBK], a
+	ret
+
+RenderShootingStar:
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wShootingStarState)
+	ldh [rSVBK], a
+	ld a, [wShootingStarState]
+	ld b, a
+	ld a, [wShootingStarStart]
+	ld c, a
+	pop af
+	ldh [rSVBK], a
+	ld a, b
+	cp SHOOTING_STAR_FLYING
+	ret nz
+	ldh a, [hVBlankCounter]
+	sub c
+	ld e, a ; frames
+	cp SHOOTING_STAR_FRAMES
+	jr c, .fly
+	ld b, SHOOTING_STAR_NONE
+	jr SetShootingStarState
+
+.fly
+	; its head, then the tail behind it
+	ld d, SHOOTING_STAR_TILE
+	xor a
+.part
+	push af
+	; frames ago that the head was here
+	add a
+	add a
+	ld b, a
+	ld a, e
+	sub b
+	jr c, .not_yet
+	call .Draw
+.not_yet
+	pop af
+	inc d
+	inc a
+	cp 3
+	jr c, .part
+
+	; specks of dust stay behind for a moment
+	ld hl, .Dust
+	ld d, POND_STAR_DOT_TILE
+.dust
+	ld a, [hli]
+	cp -1
+	ret z
+	ld b, a ; when the head was here
+	ld c, [hl] ; how far up or down it is
+	inc hl
+	ld a, e
+	sub b
+	sub 6
+	jr c, .dust
+	cp 26
+	jr nc, .dust
+	; it flickers: a faint dot
+	add b
+	rrca
+	jr c, .dust
+	ld a, b
+	push hl
+	ld h, c
+	call .DrawAt
+	pop hl
+	jr .dust
+
+.Dust:
+; frame, offset
+	db 11, -3
+	db 18,  2
+	db 25, -3
+	db 32,  2
+	db -1
+
+.Draw:
+; Tile d where the head was after a frames
+	ld h, 0
+.DrawAt:
+; h = offset down
+	push de
+	push hl
+	ld e, a
+	; map x = start - 2 * a. It must be on the water or its shadows.
+	ld a, SHOOTING_STAR_START_X
+	assert SHOOTING_STAR_START_X < $100
+	sub e
+	sub e
+	cp SHOOTING_STAR_LEFT
+	jr c, .hidden
+	cp SHOOTING_STAR_RIGHT - TILE_WIDTH + 1
+	jr nc, .hidden
+	ld c, a
+	ldh a, [hFFBF]
+	add c
+	ld c, a
+	ldh a, [hFFC0]
+	adc 0
+	jr nz, .hidden
+	ld a, c
+	cp SCREEN_WIDTH_PX + TILE_WIDTH
+	jr nc, .hidden
+	; map y = start + a + offset
+	pop hl
+	push hl
+	ld a, h
+	add e
+	assert SHOOTING_STAR_START_Y - 3 >= 0
+	ld l, a
+	ld h, 0
+	push bc
+	ld bc, SHOOTING_STAR_START_Y
+	add hl, bc
+	ldh a, [hFFC1]
+	ld c, a
+	ldh a, [hFFC2]
+	ld b, a
+	add hl, bc
+	pop bc
+	ld a, h
+	and a
+	jr nz, .hidden
+	ld a, l
+	cp SCREEN_HEIGHT_PX + 2 * TILE_WIDTH
+	jr nc, .hidden
+	ld b, a
+	ld a, d
+	ld d, VRAM_BANK_1 | PAL_OW_PINK | PRIORITY
+	call AppendWeatherParticle
+.hidden
+	pop hl
+	pop de
+	ret
+
 SetPondCamera:
 ; wGlassyPondCamera = wPlayerBGMapOffset + 16 * wX/YCoord. Call only while
 ; the player stands still (see above).
@@ -1612,13 +2037,12 @@ GetPondCloudTicks:
 	ret
 	assert POND_CLOUD_TICK_FRAMES == 4 && 60 / POND_CLOUD_TICK_FRAMES == 15
 
-GetPondCloudPasses:
-; hl = this map's cloud passes, with carry, if it has any
+GetPondTable:
+; hl = this map's entry in table hl, with carry, if it has one
 	ld a, [wMapGroup]
 	ld b, a
 	ld a, [wMapNumber]
 	ld c, a
-	ld hl, PondCloudLanes
 .loop
 	ld a, [hli]
 	cp -1
@@ -1654,7 +2078,7 @@ ApplyPondCloudPalette:
 	add a ; 3 colours a time of day
 	ld e, a
 	ld d, 0
-	ld hl, PondCloudPals
+	ld hl, PondSkyPals
 	add hl, de
 	ld a, BANK(wOBPals2)
 	ldh [rSVBK], a
@@ -1671,11 +2095,12 @@ ApplyPondCloudPalette:
 	ldh [rSVBK], a
 	ret
 
-PondCloudPals:
-; lit rim, body, shaded underside (it shows on top: it is a reflection)
+PondSkyPals:
+; clouds: lit rim, body, shaded underside (it shows on top: it is a reflection)
+; stars: bright, soft, faint
 	RGB 28, 31, 27,  26, 26, 31,  22, 22, 31 ; morn
 	RGB 27, 31, 27,  26, 26, 31,  22, 22, 31 ; day
-	RGB 15, 15, 25,  13, 13, 24,  11, 11, 22 ; nite
+	RGB 30, 30, 31,  21, 21, 30,  15, 15, 26 ; nite
 	RGB 31, 26, 22,  27, 21, 26,  22, 17, 25 ; dusk
 
 MACRO pond_cloud
@@ -1689,6 +2114,14 @@ MACRO pond_cloud
 ENDM
 
 INCLUDE "data/maps/glassy_pond_clouds.asm"
+
+MACRO pond_star
+; x, y of its center on the map, POND_STAR_* | phase (0-63)
+	dw (\1) - 3, (\2) - 3
+	db \3
+ENDM
+
+INCLUDE "data/maps/glassy_pond_stars.asm"
 
 AppendWeatherParticle:
 ; a = tile, b = OAM y, c = OAM x, d = attributes
@@ -2165,12 +2598,6 @@ CherryBlossomWeatherGFX:
 CherryBlossomWeatherGFXEnd:
 	assert CherryBlossomWeatherGFXEnd - CherryBlossomWeatherGFX == NUM_PETAL_FRAMES * LEN_2BPP_TILE, "cherry_blossom.png must be NUM_PETAL_FRAMES 8x8 tiles wide"
 	assert NUM_PETAL_FRAMES <= $f8 - WEATHER_TILE, "Cherry blossom frames overflow into the emote tiles at $f8"
-; The cloud reflected in glassy ponds: 16x16, colored by PondCloudPals.
-PondCloudGFX:
-	INCBIN "gfx/tilesets/pond/cloud.2bpp"
-PondCloudGFXEnd:
-	assert PondCloudGFXEnd - PondCloudGFX == 4 * LEN_2BPP_TILE, "cloud.png must be 16x16"
-	assert 4 <= $f8 - WEATHER_TILE, "The pond cloud overflows into the emote tiles at $f8"
 
 
 ; Keeps the music playing while graphics load with the LCD off.
