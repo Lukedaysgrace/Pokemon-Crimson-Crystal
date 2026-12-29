@@ -21,6 +21,21 @@ SelectCurrentWeather:
 	ld a, OW_WEATHER_SNOW
 	ret
 .not_indoor_snow
+	; Ilex Forest is a cave too, but it can rain there.
+	ld a, [wMapGroup]
+	cp GROUP_ILEX_FOREST
+	jr nz, .not_ilex_forest
+	ld a, [wMapNumber]
+	cp MAP_ILEX_FOREST
+	jr nz, .not_ilex_forest
+	call EnsureDailyWeather
+	ld a, [wWeatherDailyExtra]
+	bit WEATHER_DAILY_ILEX_RAIN_F, a
+	ld a, OW_WEATHER_RAIN
+	ret nz
+	xor a ; OW_WEATHER_NONE
+	ret
+.not_ilex_forest
 
 	; Weather is an outdoor effect only.
 	ld a, [wEnvironment]
@@ -40,13 +55,14 @@ SelectCurrentWeather:
 	jr c, .gate
 	call CheckLakeOfRageWeather
 	jr c, .gate
+	; Before Olivine's, which Routes 38 and 39 share on days without sand.
+	call CheckSandstormWeather
+	jr c, .gate
 	call CheckOlivineWeather
 	jr c, .gate
 	call CheckAzaleaWeather
 	jr c, .gate
 	call CheckSnowWeather
-	jr c, .gate
-	call CheckSandstormWeather
 	jr c, .gate
 	call CheckGenericDailyWeather
 	jr c, .gate
@@ -160,6 +176,52 @@ GenerateDailyWeather:
 .no_blossoms
 	ld a, b
 	ld [wWeatherDailyFlags], a
+
+	; The Olivine coast is stormier than the daily areas.
+	call Random
+	ld b, OW_WEATHER_THUNDERSTORM
+	cp 64 ; 25%
+	jr c, .got_olivine
+	ld b, OW_WEATHER_OVERCAST
+	cp 90 ; next 10%
+	jr c, .got_olivine
+	ld b, OW_WEATHER_RAIN
+	cp 122 ; next 12.5%
+	jr c, .got_olivine
+	ld b, OW_WEATHER_HARSH_SUN
+	cp 154 ; next 12.5%, the same as rain
+	jr c, .got_olivine
+	ld b, OW_WEATHER_NONE ; remaining 40%
+.got_olivine
+
+	; Azalea has the same chances as a daily area, without taking up one of
+	; the four places.
+	call Random
+	ld c, OW_WEATHER_OVERCAST << WEATHER_DAILY_AZALEA_SHIFT
+	cp 26 ; 10%
+	jr c, .got_azalea
+	ld c, OW_WEATHER_RAIN << WEATHER_DAILY_AZALEA_SHIFT
+	cp 58 ; next 12.5%
+	jr c, .got_azalea
+	ld c, OW_WEATHER_HARSH_SUN << WEATHER_DAILY_AZALEA_SHIFT
+	cp 90 ; next 12.5%, the same as rain
+	jr c, .got_azalea
+	ld c, OW_WEATHER_THUNDERSTORM << WEATHER_DAILY_AZALEA_SHIFT
+	cp 103 ; next 5%
+	jr c, .got_azalea
+	ld c, OW_WEATHER_NONE << WEATHER_DAILY_AZALEA_SHIFT ; remaining 60%
+.got_azalea
+	ld a, b
+	or c
+	ld b, a
+
+	call Random
+	cp 16 ; 6% rain in Ilex Forest
+	jr nc, .dry_ilex_forest
+	set WEATHER_DAILY_ILEX_RAIN_F, b
+.dry_ilex_forest
+	ld a, b
+	ld [wWeatherDailyExtra], a
 	ret
 
 .RollFourAreas:
@@ -212,12 +274,12 @@ GenerateDailyWeather:
 	cp 64 ; 25%
 	jr c, .got_intensity
 	ld d, WEATHER_INTENSITY_RAIN
-	cp 166 ; next 40%
+	cp 144 ; next 31%
 	jr c, .got_intensity
 	ld d, WEATHER_INTENSITY_THUNDER
-	cp 197 ; next 12%
+	cp 176 ; next 12.5%
 	jr c, .got_intensity
-	ld d, WEATHER_INTENSITY_HARSH_SUN ; remaining 23%
+	ld d, WEATHER_INTENSITY_HARSH_SUN ; remaining 31%, the same as rain
 .got_intensity
 	ld a, e
 	or d
@@ -231,16 +293,20 @@ CheckViridianForestWeather:
 	ld a, [wMapNumber]
 	cp MAP_VIRIDIAN_FOREST
 	jr nz, .not_forest
-	; Use one bit of the daily Kanto roll for an even 50% chance.
-	assert NUM_KANTO_WEATHER_AREAS % 2 == 0
-	ld a, [wWeatherDailyKanto1]
-	and 1
-	jr z, .clear
-	ld a, OW_WEATHER_RAIN
+	; It rains on the same days as in Viridian City, and is clear on the others.
+	ld hl, wWeatherDailyKanto1
+	ld b, NUM_DAILY_WEATHER_AREAS_PER_REGION
+.loop
+	ld a, [hli]
+	cp WEATHER_INTENSITY_RAIN | WEATHER_AREA_VIRIDIAN
+	jr z, .rain
+	dec b
+	jr nz, .loop
+	xor a ; OW_WEATHER_NONE
 	scf
 	ret
-.clear
-	xor a ; OW_WEATHER_NONE
+.rain
+	ld a, OW_WEATHER_RAIN
 	scf
 	ret
 .not_forest
@@ -288,8 +354,9 @@ CheckOlivineWeather:
 	ld hl, OlivineWeatherMaps
 	call IsCurrentMapInWeatherArea
 	jr nz, .no
-	; The Olivine coast is always stormy, so it isn't in the daily pool.
-	ld a, OW_WEATHER_THUNDERSTORM
+	; Rolled on its own, so it isn't in the daily pool.
+	ld a, [wWeatherDailyExtra]
+	and WEATHER_DAILY_OLIVINE_MASK
 	scf
 	ret
 .no
@@ -300,11 +367,12 @@ CheckAzaleaWeather:
 	ld hl, AzaleaWeatherMaps
 	call IsCurrentMapInWeatherArea
 	jr nz, .no
-	; Sunday, Tuesday, Thursday, and Saturday are rainy.
-	call GetWeekday ; wCurDay accumulates past the first week
-	and 1
-	jr nz, .no
-	ld a, OW_WEATHER_RAIN
+	ld a, [wWeatherDailyExtra]
+	rept WEATHER_DAILY_AZALEA_SHIFT
+	rrca
+	endr
+	and NUM_OW_WEATHERS - 1
+	assert NUM_OW_WEATHERS == 8
 	scf
 	ret
 .no
@@ -739,21 +807,16 @@ DEF RAIN_SPEED EQU 2
 ; Lengths of a splash frame and of the pause after it.
 DEF RAIN_SPLASH_FRAME_PHASES EQU 8
 DEF RAIN_GONE_PHASES EQU 8
-; On the clear water of a glassy pond, a drop makes a ring instead of both.
+; On water, a drop makes a ring instead of both.
 DEF NUM_RAIN_SPLASH_FRAMES EQU 1
 DEF RAIN_SPLASH_PHASES EQU NUM_RAIN_SPLASH_FRAMES * RAIN_SPLASH_FRAME_PHASES
 DEF RAIN_RING_TILE EQU WEATHER_TILE + 1 + NUM_RAIN_SPLASH_FRAMES
 
 RenderRain:
-	farcall IsGlassyPondMap
-	sbc a
-	ldh [hFFBF], a ; nonzero on a glassy pond
-	jr z, .no_pond
 	ld a, [wPlayerStepFlags]
 	and a
 	call z, SetPondCamera
 	call SetPondBase
-.no_pond
 	ld hl, WeatherParticleSeeds
 	ld e, 20 ; rain has four extra drops
 .loop
@@ -800,9 +863,6 @@ RenderRain:
 	sub d
 	add 2 * TILE_WIDTH
 	ld b, a ; pinned OAM y = band's top line
-	ldh a, [hFFBF]
-	and a
-	jr z, .ground
 	call DoesDropHitWater
 	jr nc, .ground
 	ld a, RAIN_RING_TILE
@@ -872,7 +932,7 @@ IsWaterOnScreen::
 	; fallthrough
 
 IsWaterAtPoint:
-; The same, once SetPondBase has run this frame.
+; The same, once SetPondBase has run this frame. On any map, not just at ponds.
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wGlassyPondBaseX)
@@ -924,6 +984,8 @@ endr
 	ld c, a
 	ld b, 0
 	add hl, bc
+	ld d, h
+	ld e, l ; de = the tile's place in the blocks
 	ld a, [wTilesetAttributesAddress]
 	ld c, a
 	ld a, [wTilesetAttributesAddress + 1]
@@ -932,8 +994,56 @@ endr
 	ld a, [wTilesetAttributesBank]
 	call GetFarByte
 	and VRAM_BANK_1 | PALETTE_MASK
-	cp VRAM_BANK_1 | PAL_BG_WATER ; as in all of GlassyPondMeta's water
+	ld b, a
+	and PALETTE_MASK
+	cp PAL_BG_WATER
+	jr nz, .not_water
+	; Waterfalls, buoys, the foam on a beach and snowy trees use that palette
+	; too, but nothing that can be surfed on except water.
+	push bc
+	; the collisions are for each 2x2 tiles: block * 4 + row / 2 * 2 + column / 2
+	ld h, d
+	ld l, e
+	srl h
+	rr l
+	srl h
+	rr l
+	ld a, l
+	and %11111100
+	ld l, a
+	bit 3, e
+	jr z, .upper
+	set 1, l
+.upper
+	bit 1, e
+	jr z, .left
+	inc l
+.left
+	ld a, [wTilesetCollisionAddress]
+	ld c, a
+	ld a, [wTilesetCollisionAddress + 1]
+	ld b, a
+	add hl, bc
+	ld a, [wTilesetCollisionBank]
+	call GetFarByte
+	pop bc
+	cp COLL_WATER
 	jr z, .water
+	; Fountains and the National Park's ponds can't be surfed on.
+	bit OAM_TILE_BANK, b
+	jr nz, .not_water
+	ld h, d
+	ld l, e
+	ld a, [wTilesetBlocksAddress]
+	ld c, a
+	ld a, [wTilesetBlocksAddress + 1]
+	ld b, a
+	add hl, bc
+	ld a, [wTilesetBlocksBank]
+	call GetFarByte
+	cp $14 ; the water tile of every tileset
+	jr z, .water
+.not_water
 	and a
 	ret
 .water

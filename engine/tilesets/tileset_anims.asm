@@ -728,14 +728,26 @@ AnimateViridianForestTree:
 	ld l, e
 	jp WriteTile
 
+DoForestTreesSway:
+; nz during the Celebi event, or when it rains in Ilex Forest. Preserves bc.
+	ld a, [wCelebiEvent]
+	bit CELEBIEVENT_FOREST_IS_RESTLESS_F, a
+	ret nz
+	ldh a, [hCurWeather]
+	cp OW_WEATHER_RAIN
+	jr z, .rain
+	xor a
+	ret
+.rain
+	and a ; nz
+	ret
+
 ForestTreeLeftAnimation:
 	ld hl, sp+0
 	ld b, h
 	ld c, l
 
-; Only during the Celebi event.
-	ld a, [wCelebiEvent]
-	bit CELEBIEVENT_FOREST_IS_RESTLESS_F, a
+	call DoForestTreesSway
 	jr nz, .asm_fc46c
 	ld hl, ForestTreeLeftFrames
 	jr .asm_fc47d
@@ -770,9 +782,7 @@ ForestTreeRightAnimation:
 	ld b, h
 	ld c, l
 
-; Only during the Celebi event.
-	ld a, [wCelebiEvent]
-	bit CELEBIEVENT_FOREST_IS_RESTLESS_F, a
+	call DoForestTreesSway
 	jr nz, .asm_fc4d4
 	ld hl, ForestTreeRightFrames
 	jr .asm_fc4eb
@@ -803,9 +813,7 @@ ForestTreeLeftAnimation2:
 	ld b, h
 	ld c, l
 
-; Only during the Celebi event.
-	ld a, [wCelebiEvent]
-	bit CELEBIEVENT_FOREST_IS_RESTLESS_F, a
+	call DoForestTreesSway
 	jr nz, .asm_fc502
 	ld hl, ForestTreeLeftFrames
 	jr .asm_fc515
@@ -833,9 +841,7 @@ ForestTreeRightAnimation2:
 	ld b, h
 	ld c, l
 
-; Only during the Celebi event.
-	ld a, [wCelebiEvent]
-	bit CELEBIEVENT_FOREST_IS_RESTLESS_F, a
+	call DoForestTreesSway
 	jr nz, .asm_fc52c
 	ld hl, ForestTreeRightFrames
 	jr .asm_fc545

@@ -3089,7 +3089,9 @@ wYanmaMapGroup:: db ; dc5a
 wYanmaMapNumber:: db
 wPlayerMonSelection:: ds 3
 wdc5f:: db
-wdc60:: db
+; More daily weather. Bits 0-2: OW_WEATHER_* around Olivine; bits 3-5: around
+; Azalea; bit 7: rain in Ilex Forest. (Here because this byte was unused, and nothing in saves may move.)
+wWeatherDailyExtra:: db
 
 ; Daily weather. The high nibble is a version marker, so old saves reroll.
 wWeatherRandomDay:: db

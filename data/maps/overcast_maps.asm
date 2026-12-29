@@ -15,6 +15,7 @@ WeatherAreaPointers:
 WeatherAreaPointersJohtoEnd:
 	; Kanto
 	dw WeatherArea_Pallet
+.Viridian:
 	dw WeatherArea_Viridian
 	dw WeatherArea_Pewter
 	dw WeatherArea_Cerulean
@@ -30,6 +31,7 @@ WeatherAreaPointersEnd:
 
 DEF NUM_JOHTO_WEATHER_AREAS EQU (WeatherAreaPointersJohtoEnd - WeatherAreaPointers) / 2
 DEF NUM_KANTO_WEATHER_AREAS EQU (WeatherAreaPointersEnd - WeatherAreaPointersJohtoEnd) / 2
+DEF WEATHER_AREA_VIRIDIAN   EQU (WeatherAreaPointersJohtoEnd.Viridian - WeatherAreaPointers) / 2
 
 WeatherArea_NewBark:
 	map_id NEW_BARK_TOWN
@@ -59,8 +61,8 @@ WeatherArea_EcruteakEast:
 	map_id ECRUTEAK_CITY
 	db -1
 WeatherArea_EcruteakWest:
-	map_id ROUTE_38
-	map_id ROUTE_39
+; Routes 38 and 39 share Olivine's weather now. This stays, empty, so that the
+; other areas keep their chance of being picked.
 	db -1
 WeatherArea_Cianwood:
 	map_id ROUTE_41
@@ -152,6 +154,9 @@ LakeOfRageWeatherMaps:
 OlivineWeatherMaps:
 	map_id OLIVINE_CITY
 	map_id OLIVINE_PORT
+	map_id OLIVINE_FISHING_COVE
+	map_id ROUTE_38
+	map_id ROUTE_39
 	map_id ROUTE_40
 	map_id BATTLE_TOWER_OUTSIDE
 	db -1
@@ -173,12 +178,12 @@ Route45SandMaps:
 	map_id ROUTE_45
 	map_id ROUTE_46
 	db -1
+RuinsSandMaps:
+	map_id RUINS_OF_ALPH_OUTSIDE
+	db -1
 Route38SandMaps:
 	map_id ROUTE_38
 	map_id ROUTE_39
-	db -1
-RuinsSandMaps:
-	map_id RUINS_OF_ALPH_OUTSIDE
 	db -1
 Route3SandMaps:
 	map_id ROUTE_3
