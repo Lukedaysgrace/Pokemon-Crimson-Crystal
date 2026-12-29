@@ -114,10 +114,12 @@ unchanged.
 | `data/battle/double_battler_vars.asm` | the per-battler variable table and the side-state table |
 | `data/moves/double_targets.asm` | target category of every move |
 | `data/trainers/double_battles.asm` | trainers that always fight doubles |
+| `data/trainers/tag_battle_pairs.asm` | trainers on the map who fight together as a tag battle |
 | `engine/battle/double_battle.asm` | battle-start flags, script hooks, tag-team loading, block load/store, `DB_LoadPair` |
 | `engine/battle/double_battle_turn.asm` | `DoDoubleBattle`: setup, action selection, ordering, execution, spread moves, faints, end of turn, replacements, experience |
 | `engine/battle/double_battle_ui.asm` | target choice, doubles AI (targets, friendly fire, switching, items, replacements) |
 | `engine/battle/double_battle_gfx.asm` | screen layout, pics, send-out ball throws, HUDs, HP bars, arrows/prompts, animation coordinate mapping |
+| `engine/battle/double_battle_trainers.asm` | tag battles: both trainers' pics and names, and pairing trainers on the map |
 | `engine/battle/double_battle_links.asm` | who caused an attraction, a Lock-On or a Mean Look (section 6); bench checks; moves learned by the battler outside the pair |
 | `engine/battle/double_battle_boxes.asm` | boxes opened over the field: level-up stats, YES/NO, the list of moves to forget |
 | `data/battle/narrow_font.asm` | 3x6 font used for HUD names |
@@ -453,8 +455,6 @@ trainers with their full bench scoring, others with the type-matchup tiers
 
 * Effects that move whole screen lines (bounces, shakes, waves) move both
   battlers on that side (section 5).
-* Tag battles: the first trainer's pic slides in at the end; the partner's
-  defeat line is the optional `tagwintext`.
 * Moves with no doubles meaning yet: Crimson has no Helping Hand, Follow Me,
   Wide Guard and similar, so the categories for them are unused. Eject
   Button and Red Card are retired items and keep their singles behaviour.
@@ -531,10 +531,53 @@ Tag battle (two trainers, one team each):
 In a tag battle the first trainer sends to the left and uses its first three
 Pokémon at most; the partner sends to the right with the rest of the six
 slots. Each trainer only replaces and switches within its own side. The
-partner's class and name appear in "... joins the battle!", its send-out and
-withdraw texts, and "... was defeated!" at the end, followed by its
-`tagwintext` line (text in the same bank as the script). The prize money is
-both trainers' prizes added together.
+partner's class and name appear in its send-out and withdraw texts, and its
+`tagwintext` line (text in the same bank as the script) follows the first
+trainer's at the end. The prize money is both trainers' prizes added together.
+
+Both trainers' pics are on screen, side by side in the two foes' Pokémon slots:
+they slide in, leave together before the Pokémon come out and come back
+together at the end (`engine/battle/double_battle_trainers.asm`). The player's
+backpic stands two tiles further left and the foes' ball row takes the top left
+corner. The texts name the pair (`PairNames`):
+
+| Trainers | Text |
+| --- | --- |
+| Same class | BIKERS DWAYNE / and HARRIS / want to battle! |
+| Two classes | EXECUTIVE PROTON / and ROCKET GRUNT / want to battle! |
+| Same class and name | ROCKET GRUNTS / want to battle! |
+
+A class is left out where it would make its line longer than 18 tiles. Twins and
+the duo classes are one trainer with one shared pic, so they keep the usual
+screen.
+
+### Trainers on the map who fight as a pair
+
+Add both trainers to `data/trainers/tag_battle_pairs.asm`:
+
+```
+TagBattlePairs:
+	tag_pair FISHER, JUSTIN, FISHER, HENRY
+	db -1 ; end
+```
+
+Nothing changes in the map script: each trainer keeps its own `trainer` line,
+event flag, texts and party. When one of them spots the player (or is talked
+to), the other joins in if either
+
+* they stand right next to each other. The one who spotted the player walks up;
+  the partner speaks from where it stands, so give such pairs a short sight
+  range (1 or 2); or
+* the partner has the player in its own line of sight and range too, from
+  another side. Then it walks up as well, like Gen 3: first trainer "!", walk,
+  text, then second trainer "!", walk, text. The second trainer's encounter
+  theme starts from the beginning, even if both have the same one. For two trainers facing each other
+  across a path, give both enough range to reach the tiles between them.
+
+Otherwise the trainer battles alone, and so does its partner later. That also
+happens if the partner is hidden by its event flag or was already beaten.
+In the battle both say their beaten lines, and winning marks both as beaten.
+Phone rematches are separate scripts and stay singles.
 
 The macros are in `macros/scripts/events.asm` (`doublebattle`, `tagbattle`,
 `tagwintext`); they set one-shot values in WRAMX bank 5 and save nothing.

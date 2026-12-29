@@ -247,6 +247,16 @@ LoadDefaultBattlePalette::
 	jr .copy
 
 .Ability:
+	ld a, [wDBTrainerPair]
+	and a
+	jr z, .banner
+	; the second trainer of a pair stands here until the battle starts
+	ld hl, wDBTagTrainerClass
+	ld a, BANK(wDBTagTrainerClass)
+	call GetFarWRAMByte
+	call GetTrainerPalettePointer
+	jp LoadPalette_White_Col1_Col2_Black
+.banner
 	ld hl, AbilityBannerPalette
 	jr .copy
 

@@ -165,15 +165,11 @@ DB_GfxInitScreen::
 	ld a, [wBattleMode]
 	dec a
 	jr z, .wild
-	; tag battle: the partner speaks up too
+	; tag battle: both trainers are on screen and leave together
 	call DB_IsTag
 	jr z, .no_partner
-	ld a, 1
-	call DB_TagUseNames
-	ld hl, DBText_TagWantsToBattle
-	call BattleTextbox
-	xor a
-	call DB_TagUseNames
+	farcall DB_PairSlideOut
+	jr .player
 .no_partner
 	; the enemy trainer slides out
 	hlcoord 18, 0
@@ -230,11 +226,6 @@ DB_GfxInitScreen::
 .anim
 	ld a, [wDBGfxPos]
 	jp DB_GfxSendOut
-
-DBText_TagWantsToBattle:
-	text "<ENEMY>"
-	line "joins the battle!"
-	prompt
 
 DB_SlideBattlePicOut:
 ; SlideBattlePicOut (Battle Core) in this bank: hl and a are its arguments,

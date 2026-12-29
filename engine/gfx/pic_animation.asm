@@ -886,7 +886,21 @@ PokeAnim_SetVBank1:
 	xor a
 	ldh [hBGMapMode], a
 	call .SetFlag
+	ld a, [wDBScreenActive]
+	bit DB_SCREEN_UNPADDED_ANIM_F, a
+	jr nz, .unpadded
 	farcall HDMATransferAttrMapToWRAMBank3
+	pop af
+	ldh [rSVBK], a
+	ret
+
+.unpadded
+; Doubles: bank 1 has the pic in another layout, so its tiles have to change in
+; the same frame as the bank.
+	call PokeAnim_PlaceGraphic
+	ld a, 1
+	ldh [rSVBK], a
+	farcall CommitTilemapAndAttrmap
 	pop af
 	ldh [rSVBK], a
 	ret

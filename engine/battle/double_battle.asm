@@ -423,7 +423,7 @@ DB_TagReward:
 	ret
 
 DB_TagWinTexts::
-; The tag partner's defeat text, if the script gave one (tagwintext).
+; The tag partner's defeat text, if it has one (tagwintext, or its `trainer` line).
 	ld a, [wDoubleBattle]
 	and a
 	ret z
@@ -431,8 +431,6 @@ DB_TagWinTexts::
 	ret z
 	ld a, 1
 	call DB_TagUseNames
-	ld hl, DBText_EnemyWasDefeated
-	call BattleTextbox
 IF DEF(DEBUG_BATTLE)
 	ldh a, [hDebugActive]
 	and a
@@ -460,11 +458,6 @@ ENDC
 .done
 	xor a
 	jp DB_TagUseNames
-
-DBText_EnemyWasDefeated:
-	text "<ENEMY>"
-	line "was defeated!"
-	prompt
 
 DB_IsTag::
 ; nz if this is a tag battle (two trainers)

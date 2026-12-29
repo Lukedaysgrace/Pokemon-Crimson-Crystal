@@ -796,6 +796,7 @@ DB_FinishBattle:
 	xor a
 	ld [wDBSpread], a
 	ld [wDBSpreadHit], a
+	ld [wDBTrainerPair], a
 	jp DB_ClearPendingExtras ; one-shot staging is spent
 
 DB_StartOfTurn:

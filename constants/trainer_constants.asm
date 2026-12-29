@@ -181,7 +181,6 @@ DEF LYRA EQU __enum__
 	trainerclass LASS ; 19
 	const KRISE
 	const CONNIE1
-	const MICHELLE
 	const DANA1
 	const DANA2
 	const DANA3
@@ -410,6 +409,7 @@ DEF LYRA EQU __enum__
 	const ROCKER_AXEL
 	const ROCKER_JETT
 	const ROCKER_BRODY
+	const ROCKER_WYATT
 
 	trainerclass HIKER ; 2c
 	const ANTHONY1
@@ -791,11 +791,12 @@ DEF RIVAL3_TOTODILE EQU RIVAL2_2_TOTODILE
 	const LI
 
 	trainerclass AROMA_LADY
-; Herbalists at the Olivine Lighthouse and on Route 38.
+; Herbalists at the Olivine Lighthouse, on Routes 38 and 4, and in Celadon Gym.
 	const ROSIE
 	const DAHLIA
 	const JUNIPER
 	const LAVENDER
+	const FAE
 
 	trainerclass CUEBALL
 	const CHOPPER

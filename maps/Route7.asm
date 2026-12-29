@@ -112,5 +112,5 @@ Route7_MapEvents:
 
 	def_object_events
 ; Coordinates below are estimates - nudge in a map editor if either lands on collision.
-	object_event 11,  6, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerBattleGirlMiho, -1
-	object_event  9,  0, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerBattleGirlAya, -1
+	object_event  4,  3, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerBattleGirlMiho, -1
+	object_event  4,  0, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerBattleGirlAya, -1

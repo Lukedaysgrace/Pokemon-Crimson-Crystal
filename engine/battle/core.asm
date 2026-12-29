@@ -2552,9 +2552,12 @@ WinTrainerBattle:
 	and a
 	ld a, b
 	call z, PlayVictoryMusic
+	farcall DB_PairDefeatedText
+	jr nz, .said_defeated
 	callfar Battle_GetTrainerName
 	ld hl, BattleText_EnemyWasDefeated
 	call StdBattleTextbox
+.said_defeated
 
 	ld a, [wLinkMode]
 	and a
@@ -6958,6 +6961,8 @@ BattleWinSlideInEnemyTrainerFrontpic:
 	call FinishBattleAnim
 	ld a, [wOtherTrainerClass]
 	ld [wTrainerClass], a
+	farcall DB_PairSlideIn
+	ret nz
 	ld de, vTiles2
 	callfar GetTrainerPic
 	hlcoord 19, 0
@@ -8411,6 +8416,12 @@ BattleIntro:
 	call ClearBox
 	hlcoord 1, 0
 	lb bc, 4, 10
+	ld a, [wDBTrainerPair]
+	and a
+	jr z, .got_hud_box
+	hlcoord 0, 0
+	lb bc, 4, 6
+.got_hud_box
 	call ClearBox
 	call ClearSprites
 	ld a, [wBattleMode]
@@ -8484,15 +8495,18 @@ ENDC
 	ld [wOTPartyMon1Item], a
 .ok
 
+	farcall DB_PairSetup
+	jr nz, .pics_done
 	ld de, vTiles2
 	callfar GetTrainerPic
 	xor a
 	ldh [hGraphicStartTile], a
-	dec a
-	ld [wEnemyItemState], a
 	hlcoord 12, 0
 	lb bc, 7, 7
 	predef PlaceGraphic
+.pics_done
+	ld a, -1
+	ld [wEnemyItemState], a
 	ld a, -1
 	ld [wCurOTMon], a
 	ld a, TRAINER_BATTLE
@@ -8860,6 +8874,7 @@ InitBattleDisplay:
 	hlcoord 1, 5
 	lb bc, 3, 7
 	call ClearBox
+	farcall DB_PairBeforeSlide
 	call LoadStandardFont
 	call _LoadBattleFontsHPBar
 	call .BlankBGMap
@@ -8878,6 +8893,11 @@ InitBattleDisplay:
 	ld a, $31
 	ldh [hGraphicStartTile], a
 	hlcoord 2, 6
+	ld a, [wDBTrainerPair]
+	and a
+	jr z, .got_backpic_coord
+	hlcoord 0, 6
+.got_backpic_coord
 	lb bc, 6, 6
 	predef PlaceGraphic
 	xor a
@@ -9036,6 +9056,13 @@ BattleStartMessage:
 
 	farcall AnimateTrainerFrontpic
 
+	ld a, [wDBTrainerPair]
+	and a
+	jr z, .one_trainer
+	farcall BattleStart_TrainerHuds
+	farcall DB_PairWantsText
+	ret
+.one_trainer
 	farcall Battle_GetTrainerName
 
 	ld hl, WantsToBattleText

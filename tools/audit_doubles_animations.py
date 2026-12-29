@@ -8,7 +8,8 @@ in engine/gfx/load_pics.asm). A Pokemon that needs more than DB_ANIM_TILE_LIMIT
 tiles is sent out with only its cry, so no doubles opponent may use one.
 
 Checked: every party of a class in DoubleBattleClasses, every trainer in
-DoubleBattleTrainers, and their open-progression parties. Run by the ROM build;
+DoubleBattleTrainers, both trainers of every TagBattlePairs entry and script
+tagbattle, and their open-progression parties. Run by the ROM build;
 exits 1 and lists the offenders if any are found.
 """
 
@@ -86,7 +87,29 @@ def double_battle_config():
 			classes.add(values[0])
 		else:
 			trainers.add((values[0], values[1]))
+	trainers |= tag_battle_trainers()
 	return classes, trainers
+
+
+def tag_battle_trainers():
+	trainers = set()
+	for line in read("data/trainers/tag_battle_pairs.asm").splitlines():
+		args = code(line)
+		if args.startswith("tag_pair "):
+			a, b, c, d = [value.strip() for value in args[9:].split(",")]
+			trainers |= {(a, b), (c, d)}
+	for path in sorted((ROOT / "maps").glob("*.asm")):
+		partner = None
+		for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+			match = re.fullmatch(r"(tagbattle|loadtrainer) (\w+), (\w+)", code(line))
+			if not match:
+				continue
+			if match.group(1) == "tagbattle":
+				partner = match.groups()[1:]
+			elif partner:
+				trainers |= {partner, match.groups()[1:]}
+				partner = None
+	return trainers
 
 
 def party_species(lines, start, species):

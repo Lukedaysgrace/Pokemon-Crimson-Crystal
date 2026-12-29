@@ -15,7 +15,7 @@ BattleIntroSlidingPics:
 
 .subfunction1
 	call .subfunction4
-	ld a, $90
+	ld a, d ; $90, or $a0 for a trainer pair
 	ldh [hSCX], a
 	ld a, %11100100
 	call DmgToCgbBGPals
@@ -24,12 +24,13 @@ BattleIntroSlidingPics:
 	ret
 
 .subfunction2
-	ld d, $90
-	ld e, $72
-	ld a, $48
+	call .GetStart
+	ld a, d
+	srl a
 	inc a
 .loop1
 	push af
+	call .PairColumns
 .loop2
 	ldh a, [rLY]
 	cp $60
@@ -71,8 +72,7 @@ BattleIntroSlidingPics:
 .subfunction4
 	; Prepare the split before the first visible frame, keeping the text box
 	; still.
-	ld d, $90
-	ld e, $72
+	call .GetStart
 
 .subfunction5
 	ld hl, wLYOverrides
@@ -95,4 +95,37 @@ BattleIntroSlidingPics:
 	ld [hli], a
 	dec c
 	jr nz, .loop6
+	ret
+
+.GetStart
+; d, e = where the upper (foe) and lower (player) halves start. Two trainer
+; pics need 16 more pixels to come in, and so does the player at column 0.
+	lb de, $90, $72
+	ld a, [wDBTrainerPair]
+	and a
+	ret z
+	lb de, $a0, $62
+	ret
+
+.PairColumns
+; a = steps left. The first pic's first two columns are blank until they are
+; past the right edge; then send the finished map again.
+	ld b, a
+	ld a, [wDBTrainerPair]
+	and a
+	ret z
+	ld a, b
+	cp $48
+	jr z, .place
+	cp $48 - 12
+	ret nz
+	xor a
+	ldh [hBGMapMode], a
+	ret
+.place
+	push de
+	farcall DB_PairColumnsBack
+	pop de
+	ld a, 1
+	ldh [hBGMapMode], a
 	ret

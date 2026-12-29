@@ -397,7 +397,7 @@
 	const EVENT_CELADON_HOTEL_ROOM_301_HIDDEN_PP_UP ; reused unused EVENT_178; preserve save layout
 	const EVENT_CELADON_HOTEL_ROOM_401_HIDDEN_MAX_REVIVE ; reused unused EVENT_179; preserve save layout
 	const EVENT_BEAT_ROCKER_JETT ; Celadon Hotel 302 tag battle (with Brody)
-	const EVENT_17B
+	const EVENT_BEAT_ROCKER_WYATT ; reused unused EVENT_17B; preserve save layout
 	const EVENT_BEAT_GENTLEMAN_WINSTON ; reused unused EVENT_17C; preserve save layout
 	const EVENT_BEAT_COOLTRAINERF_MARGO ; reused unused EVENT_17D; preserve save layout
 	const EVENT_BEAT_SCIENTIST_HOLLIS ; reused unused EVENT_17E; preserve save layout
@@ -1371,7 +1371,7 @@
 	const EVENT_BEAT_LASS_LINDA
 	const EVENT_BEAT_LASS_LAURA
 	const EVENT_BEAT_LASS_SHANNON
-	const EVENT_BEAT_LASS_MICHELLE
+	const EVENT_BEAT_AROMA_LADY_FAE ; preserve the former Lass Michelle's defeat flag
 	const EVENT_BEAT_LASS_DANA
 	const EVENT_BEAT_LASS_ELLEN
 	const EVENT_BEAT_LASS_CONNIE2

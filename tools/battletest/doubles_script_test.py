@@ -85,7 +85,7 @@ def main():
     r = run("DebugTagScript", args.shots)
     joined = " | ".join(r["texts"])
     good = (r["double"] and r["tag"] and r["ended"] and r["map"] == (24, 7)
-            and r["split_after"] == 0 and "joins the battle" in joined
+            and r["split_after"] == 0 and "want to battle" in joined
             and "lost together" in joined)
     print(("ok  " if good else "FAIL"), "tagbattle + tagwintext from a map script:",
           {k: r[k] for k in ("double", "tag", "ended", "map", "split_after")})

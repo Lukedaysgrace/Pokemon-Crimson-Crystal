@@ -1780,20 +1780,7 @@ LassGroup:
 	dw OCTILLERY
 	db -1 ; end
 
-	next_list_item ; LASS (3) MICHELLE - Celadon Gym
-	db "MICHELLE@", TRAINERTYPE_MOVES
-	db 61
-	dw VILEPLUME
-	dw LEAF_STORM, SLUDGE_BOMB, EARTH_POWER, GROWTH
-	db 61
-	dw LEAFEON
-	dw LEAF_BLADE, KNOCK_OFF, QUICK_ATTACK, SWORDS_DANCE
-	db 61
-	dw JUMPLUFF
-	dw LEAF_STORM, AIR_SLASH, SYNTHESIS, U_TURN
-	db -1 ; end
-
-	next_list_item ; LASS (4) DANA1 - Route 38
+	next_list_item ; LASS (3) DANA1 - Route 38
 	db "DANA@", TRAINERTYPE_MOVES
 	db 26
 	dw SWABLU
@@ -1803,7 +1790,7 @@ LassGroup:
 	dw DRAINING_KISS, EXTRASENSORY, ANCIENTPOWER, ENCORE
 	db -1 ; end
 
-	next_list_item ; LASS (5) DANA2 - Route 38
+	next_list_item ; LASS (4) DANA2 - Route 38
 	db "DANA@", TRAINERTYPE_MOVES
 	db 33
 	dw SWABLU
@@ -1816,7 +1803,7 @@ LassGroup:
 	dw BUBBLEBEAM, PLAY_ROUGH, DEFENSE_CURL, ROLLOUT
 	db -1 ; end
 
-	next_list_item ; LASS (6) DANA3 - Route 38
+	next_list_item ; LASS (5) DANA3 - Route 38
 	db "DANA@", TRAINERTYPE_MOVES
 	db 43
 	dw ALTARIA
@@ -1832,7 +1819,7 @@ LassGroup:
 	dw PLAY_ROUGH, CLOSE_COMBAT, OUTRAGE, WORK_UP
 	db -1 ; end
 
-	next_list_item ; LASS (7) DANA4 - Route 38
+	next_list_item ; LASS (6) DANA4 - Route 38
 	db "DANA@", TRAINERTYPE_MOVES
 	db 74
 	dw ALTARIA
@@ -1848,7 +1835,7 @@ LassGroup:
 	dw PLAY_ROUGH, CLOSE_COMBAT, OUTRAGE, WORK_UP
 	db -1 ; end
 
-	next_list_item ; LASS (8) DANA5 - Route 38
+	next_list_item ; LASS (7) DANA5 - Route 38
 	db "DANA@", TRAINERTYPE_MOVES
 	db 76
 	dw GRANBULL
@@ -1864,7 +1851,7 @@ LassGroup:
 	dw AIR_SLASH, MOONBLAST, AURA_SPHERE, NASTY_PLOT
 	db -1 ; end
 
-	next_list_item ; LASS (9) ELISE - Olivine Gym (after Jasmine returns)
+	next_list_item ; LASS (8) ELISE - Olivine Gym (after Jasmine returns)
 	db "ELISE@", TRAINERTYPE_MOVES_ABILITY
 	db 31
 	dw PERRSERKER
@@ -1884,7 +1871,7 @@ LassGroup:
 	dw BULLDOZE, METAL_CLAW, ROCK_TOMB, SUCKER_PUNCH
 	db -1 ; end
 
-	next_list_item ; LASS (10) KIM - Route 35
+	next_list_item ; LASS (9) KIM - Route 35
 	db "KIM@", TRAINERTYPE_MOVES
 	db 23
 	dw KIRLIA
@@ -2622,8 +2609,8 @@ PokemaniacGroup:
 	next_list_item ; POKEMANIAC (11) ISSAC - Goldenrod Underground
 	db "ISSAC@", TRAINERTYPE_MOVES
 	db 19
-	dw FURRET
-	dw SLAM, QUICK_ATTACK, SCRATCH, FURY_SWIPES
+	dw STANTLER
+	dw STOMP, TACKLE, CONFUSE_RAY, LEER
 	db -1 ; end
 
 	next_list_item ; POKEMANIAC (12) DONALD - Goldenrod Underground
@@ -2745,8 +2732,8 @@ GruntMGroup:
 	dw HOUNDOOM
 	dw SUCKER_PUNCH, TORMENT, JAW_LOCK, DARK_PULSE
 	db 40
-	dw MUK
-	dw TAUNT, TOXIC, POISON_JAB, SCREECH
+	dw MUK_ALOLAN
+	dw TAUNT, TOXIC, CRUNCH, SCREECH
 	db -1 ; end
 
 	next_list_item ; GRUNTM (8) GRUNTM_15 - Goldenrod Underground Warehouse
@@ -4164,6 +4151,26 @@ RockerGroup:
 	dw MAGNEZONE
 	db ABILITY_3 ; Levitate
 	dw THUNDERBOLT, FLASH_CANNON, TRI_ATTACK, VOLT_SWITCH
+	db -1 ; end
+
+	next_list_item ; ROCKER (7) ROCKER_WYATT - Route 12
+	db "WYATT@", TRAINERTYPE_MOVES_ABILITY
+	db 59
+	dw PERRSERKER
+	db ABILITY_2 ; Tough Claws
+	dw IRON_HEAD, PLAY_ROUGH, CLOSE_COMBAT, KNOCK_OFF
+	db 59
+	dw ELECTIVIRE
+	db ABILITY_2 ; Sheer Force
+	dw WILD_CHARGE, ICE_PUNCH, FIRE_PUNCH, CLOSE_COMBAT
+	db 60
+	dw KAMITORA
+	db ABILITY_2 ; Intimidate
+	dw EXTREMESPEED, THUNDERBOLT, EARTHQUAKE, PLAY_ROUGH
+	db 61
+	dw STEELIX
+	db ABILITY_2 ; Sturdy
+	dw EARTHQUAKE, IRON_HEAD, STONE_EDGE, CRUNCH
 	db -1 ; end
 
 	end_list_items
@@ -7953,6 +7960,26 @@ AromaLadyGroup:
 	dw MEGANIUM
 	db ABILITY_3 ; Triage
 	dw GIGA_DRAIN, MOONBLAST, LEECH_SEED, SYNTHESIS
+	db -1 ; end
+
+	next_list_item ; AROMA_LADY (5) FAE - Celadon Gym
+	db "FAE@", TRAINERTYPE_MOVES_ABILITY
+	db 60
+	dw JUMPLUFF
+	db ABILITY_1 ; Prankster
+	dw SLEEP_POWDER, LEECH_SEED, STUN_SPORE, GIGA_DRAIN
+	db 60
+	dw LEAFEON
+	db ABILITY_2 ; Sharpness
+	dw LEAF_BLADE, X_SCISSOR, KNOCK_OFF, SWORDS_DANCE
+	db 61
+	dw CRADILY
+	db ABILITY_1 ; Storm Drain
+	dw GIGA_DRAIN, POWER_GEM, EARTH_POWER, RECOVER
+	db 61
+	dw MEGANIUM
+	db ABILITY_2 ; Mega Sol
+	dw SOLARBEAM, WEATHER_BALL, MOONBLAST, SYNTHESIS
 	db -1 ; end
 
 	end_list_items

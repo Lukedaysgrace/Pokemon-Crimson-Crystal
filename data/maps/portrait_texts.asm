@@ -181,6 +181,10 @@ PortraitTexts:
 	dba BurnedTowerB1FEusineText
 	db PORTRAIT_EUSINE
 ; CeladonGym
+	dba AromaLadyFaeAfterBattleText
+	db 0
+	dba AromaLadyFaeSeenText
+	db 0
 	dba BeautyJuliaAfterBattleText
 	db 0
 	dba BeautyJuliaSeenText
@@ -191,10 +195,6 @@ PortraitTexts:
 	db PORTRAIT_ERIKA
 	dba ErikaExplainTMText
 	db PORTRAIT_ERIKA
-	dba LassMichelleAfterBattleText
-	db 0
-	dba LassMichelleSeenText
-	db 0
 	dba PlayerReceivedRainbowBadgeText
 	db 0
 	dba SchoolGirlTanyaAfterBattleText

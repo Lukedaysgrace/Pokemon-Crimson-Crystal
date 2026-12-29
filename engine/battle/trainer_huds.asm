@@ -30,6 +30,9 @@ ShowPlayerMonsRemaining:
 	jp LoadTrainerHudOAM
 
 ShowOTTrainerMonsRemaining:
+	ld a, [wDBTrainerPair]
+	and a
+	jr nz, .pair
 	call DrawEnemyHUDBorder
 	ld hl, wOTPartyMon1HP
 	ld de, wOTPartyCount
@@ -37,6 +40,28 @@ ShowOTTrainerMonsRemaining:
 	; ldpixel wPlaceBallsX, 9, 4
 	ld hl, wPlaceBallsX
 	ld a, 9 * 8
+	ld [hli], a
+	ld [hl], 4 * 8
+	ld a, -8
+	ld [wPlaceBallsDirection], a
+	ld hl, wVirtualOAMSprite00 + PARTY_LENGTH * SPRITEOAMSTRUCT_LENGTH
+	jp LoadTrainerHudOAM
+
+.pair
+; Two pics leave six columns: just the balls, over a short line.
+	hlcoord 0, 3
+	ld a, $76
+	ld c, 5
+.line
+	ld [hli], a
+	dec c
+	jr nz, .line
+	ld [hl], $78
+	ld hl, wOTPartyMon1HP
+	ld de, wOTPartyCount
+	call StageBallTilesData
+	ld hl, wPlaceBallsX
+	ld a, 6 * 8
 	ld [hli], a
 	ld [hl], 4 * 8
 	ld a, -8

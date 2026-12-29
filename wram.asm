@@ -881,6 +881,7 @@ wDBPursuitPos::  db ; DB_PursuitIntercept: the position switching out
 wDBScanBest::    db ; Forewarn / Anticipation: result so far over both foes
 wDBScanMove::    db
 wDBScanTies::    db
+wDBTrainerPair:: db ; two trainer pics: bit 0 their palettes, bit 1 attributes too
 wDBAppearanceDVs::   dw ; DB_GetAppearance: a party struct's DVs and its
 wDBAppearanceFlags:: db ; shiny/gender flags (GetShinyGenderFlags knows them)
 wBattleEnd::
@@ -3788,6 +3789,14 @@ wDBTagTrainerClass:: db
 wDBTagWinText:: dw ; the partner's defeat line (script text), 0 = none
 wDBTagWinTextBank:: db
 wDBTagTrainerID:: db
+; Trainers on the map who fight as a pair (StageMapTagPartner): the partner of
+; the trainer about to battle.
+wDBMapPairMode:: db ; DBMAPPAIR_*, 0 = no partner
+wDBMapPairObject:: db ; its map object
+wDBMapPairDistance:: db ; its steps from the player
+wDBMapPairLead:: db ; the first trainer's map object
+wDBMapPairFlag:: dw ; its event flag
+wDBMapPairSeenText:: dw
 ; Items and AI flags of whichever trainer isn't deciding (see DB_TagAIOwner).
 wDBTagAIState:: ds 4
 ; Wild double battles: the second wild Pokemon (species 0 = none).

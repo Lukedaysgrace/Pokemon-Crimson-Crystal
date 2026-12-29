@@ -1,6 +1,6 @@
 	object_const_def ; object_event constants
 	const CELADONGYM_ERIKA
-	const CELADONGYM_LASS1
+	const CELADONGYM_AROMA_LADY
 	const CELADONGYM_LASS2
 	const CELADONGYM_BUENA
 	const CELADONGYM_TWIN1
@@ -24,7 +24,7 @@ CeladonGymErikaScript:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_ERIKA
-	setevent EVENT_BEAT_LASS_MICHELLE
+	setevent EVENT_BEAT_AROMA_LADY_FAE
 	setevent EVENT_BEAT_SCHOOL_GIRL_TANYA
 	setevent EVENT_BEAT_BEAUTY_JULIA
 	setevent EVENT_BEAT_TWINS_JO_AND_ZOE
@@ -49,13 +49,13 @@ CeladonGymErikaScript:
 	closetext
 	end
 
-TrainerLassMichelle:
-	trainer LASS, MICHELLE, EVENT_BEAT_LASS_MICHELLE, LassMichelleSeenText, LassMichelleBeatenText, 0, .Script
+TrainerAromaLadyFae:
+	trainer AROMA_LADY, FAE, EVENT_BEAT_AROMA_LADY_FAE, AromaLadyFaeSeenText, AromaLadyFaeBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext LassMichelleAfterBattleText
+	writetext AromaLadyFaeAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -181,19 +181,24 @@ ErikaAfterBattleText:
 	line "to do better…"
 	done
 
-LassMichelleSeenText:
-	text "Do you think a"
-	line "girls-only GYM"
-	cont "is rare?"
+AromaLadyFaeSeenText:
+	text "I love this gym,"
+	line "it feels so"
+	cont "whimsical and"
+	cont "cozy."
 	done
 
-LassMichelleBeatenText:
-	text "Oh, bleah!"
+AromaLadyFaeBeatenText:
+	text "Oh! My petals"
+	line "have wilted!"
 	done
 
-LassMichelleAfterBattleText:
-	text "I just got care-"
-	line "less, that's all!"
+AromaLadyFaeAfterBattleText:
+	text "Even losing is"
+	line "cozy in here!"
+
+	para "It must be all the"
+	line "flowers."
 	done
 
 SchoolGirlTanyaSeenText:
@@ -278,7 +283,7 @@ CeladonGym_MapEvents:
 
 	def_object_events
 	object_event  5,  3, SPRITE_ERIKA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGymErikaScript, -1
-	object_event  7,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerLassMichelle, -1
+	object_event  7,  8, SPRITE_AROMA_LADY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerAromaLadyFae, -1
 	object_event  2,  8, SPRITE_SCHOOL_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSchoolGirlTanya, -1
 	object_event  3,  5, SPRITE_BUENA, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBeautyJulia, -1
 	object_event  4, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsJoAndZoe1, -1

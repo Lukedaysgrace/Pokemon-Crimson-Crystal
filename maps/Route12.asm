@@ -6,6 +6,7 @@
 	const ROUTE12_POKE_BALL1
 	const ROUTE12_POKE_BALL2
 	const ROUTE12_SLEEPING_SNORLAX
+	const ROUTE12_ROCKER
 
 Route12_MapScripts:
 	def_scene_scripts
@@ -74,6 +75,17 @@ TrainerFisherBarney:
 	endifjustbattled
 	opentext
 	writetext FisherBarneyAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerRockerWyatt:
+	trainer ROCKER, ROCKER_WYATT, EVENT_BEAT_ROCKER_WYATT, RockerWyattSeenText, RockerWyattBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext RockerWyattAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -191,6 +203,27 @@ FisherKyleAfterBattleText:
 	cont "an angler like me."
 	done
 
+RockerWyattSeenText:
+	text "My doctor says I"
+	line "have tinnitus."
+
+	para "That's a pretty"
+	line "metal name."
+	done
+
+RockerWyattBeatenText:
+	text "brutal."
+	done
+
+RockerWyattAfterBattleText:
+	text "My doctor says I"
+	line "need more iron,"
+
+	para "but I already"
+	line "listen to plenty"
+	cont "of metal."
+	done
+
 Route12SignText:
 	text "ROUTE 12"
 
@@ -223,3 +256,4 @@ Route12_MapEvents:
 	object_event  5, 43, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route12Calcium, EVENT_ROUTE_12_CALCIUM
 	object_event  5, 51, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route12Nugget, EVENT_ROUTE_12_NUGGET
 	object_event 10, 25, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_SNORLAX_SLEEP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route12Snorlax, EVENT_ROUTE_12_SNORLAX
+	object_event  9, 33, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerRockerWyatt, -1
