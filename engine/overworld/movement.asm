@@ -495,19 +495,19 @@ Movement_big_step_right:
 	jp NormalStep
 
 Movement_turn_away_down:
-	ld a, STEP_SLOW << 2 | DOWN
+	ld a, STEP_SPIN << 2 | DOWN
 	jp TurningStep
 
 Movement_turn_away_up:
-	ld a, STEP_SLOW << 2 | UP
+	ld a, STEP_SPIN << 2 | UP
 	jp TurningStep
 
 Movement_turn_away_left:
-	ld a, STEP_SLOW << 2 | LEFT
+	ld a, STEP_SPIN << 2 | LEFT
 	jp TurningStep
 
 Movement_turn_away_right:
-	ld a, STEP_SLOW << 2 | RIGHT
+	ld a, STEP_SPIN << 2 | RIGHT
 	jp TurningStep
 
 Movement_turn_in_down:

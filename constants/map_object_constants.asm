@@ -332,6 +332,10 @@ DEF NUM_OBJECT_ACTIONS EQU const_value
 	const FACING_SPLASH_1        ; 29
 	const FACING_SPLASH_2        ; 2a
 
+; The fifth tier of StepVectors, after STEP_SLOW to STEP_LEDGE: the arrow tiles'
+; spin, between a walk and the Bicycle.
+DEF STEP_SPIN EQU 4
+
 ; DoPlayerMovement.DoStep arguments (see engine/overworld/player_movement.asm)
 	const_def
 	const STEP_SLOW          ; 0

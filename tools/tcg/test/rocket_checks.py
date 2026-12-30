@@ -3,8 +3,8 @@
 
     rocket_checks.py [--pictures DIR]
 
-Walks up to everybody and everything, through the stairs and the lift, which lead to
-two halves that don't meet. The card game itself is skipped, as in club_checks.py.
+Walks up to everybody and everything, and out through the lift. The card game
+itself is skipped, as in club_checks.py.
 """
 
 import argparse
@@ -17,38 +17,6 @@ from crimson import ROOT, map_ids
 
 MAP = 'ROCKET_HIDEOUT_B4F'
 TURNED = {'LEFT': 8, 'RIGHT': 12}
-LIFT, STAIRS = (24, 14), (19, 11)
-GRUNTS = ['EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_' + floor for floor in ('B1F', 'B2F', 'B3F')]
-
-
-def event_numbers():
-    table, number = {}, 0
-    for line in (ROOT / 'constants/event_flags.asm').read_text().splitlines():
-        skip = re.match(r'\s*const_skip\b\s*(\d*)', line)
-        jump = re.match(r'\s*const_next\s+(\$?)(\w+)', line)
-        name = re.match(r'\s*const (EVENT_\w+)', line)
-        if skip:
-            number += int(skip[1] or 1)
-        elif jump:
-            number = int(jump[2], 16 if jump[1] else 10)
-        elif name:
-            table[name[1]], number = number, number + 1
-    return table
-
-
-class Halves(Clubs):
-    """Comes in by the stairs or the lift, whichever leads there."""
-    def use(self, room, x, y, people=None, *args, **kwargs):
-        shown = set(self.shown(room))
-        beside = {(x + dx, y + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))}
-        if self.at not in beside and room.path(self.at, beside, shown) is None:
-            for door in (LIFT, STAIRS):
-                if room.path(door, beside, shown) is not None:
-                    self.warp(MAP, *door)
-                    self.tick(60)
-                    people = None
-                    break
-        return super().use(room, x, y, people, *args, **kwargs)
 
 
 class Hideout(Room):
@@ -77,7 +45,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--pictures')
     args = ap.parse_args()
-    c, room, towns = Halves(), Hideout(), map_ids()
+    c, room, towns = Clubs(), Hideout(), map_ids()
 
     def picture(name):
         if args.pictures:
@@ -91,16 +59,7 @@ def main():
         return c.read('wObject1Direction', (c.read(f'wMap{n}ObjectStructID') - 1) * size) & 12
 
     c.check(room.kinds == {'SCRIPT'} and len(room.duelists) == 8, 'eight duelists, and nobody who battles')
-    c.check(room.path(LIFT, {STAIRS}) is None, 'only the lift goes to its side')
-    flags = event_numbers()
-    c.warp(MAP, 24, 12)
-    c.tick(60)
-    c.press('up', 6, 40)
-    c.check(c.at == (24, 12), 'the back room is locked')
-    picture('locked')
-    for flag in GRUNTS:
-        c.script('setevent', (flags[flag],))
-    c.warp(MAP, *LIFT)
+    c.warp(MAP, 24, 14)
     c.tick(60)
     picture('lift')
 
@@ -126,14 +85,12 @@ def main():
         if script not in dict(room.duelists):
             c.check(c.talk(room, script) == [], f'{script} talks')
     for x, y, script in room.signs:
-        if script == 'RocketClubBackRoomDoor':
-            continue  # open by now: nothing to read
         c.check(c.use(room, x, y) == [], f'{script} at {(x, y)}')
     picture('signs')
 
-    for goal, last, to in (((19, 11), 'up', 'ROCKET_HIDEOUT_B3F'), ((24, 14), 'down', 'ROCKET_HIDEOUT_ELEVATOR'),
+    for goal, last, to in (((24, 14), 'down', 'ROCKET_HIDEOUT_ELEVATOR'),
                            ((25, 14), 'down', 'ROCKET_HIDEOUT_ELEVATOR')):
-        c.warp(MAP, *((18, 8) if last == 'up' else (22, 13)))
+        c.warp(MAP, 18, 8)
         c.tick(40)
         c.walk(room.path(c.at, {goal}, set(c.shown(room))))
         for _ in range(3):

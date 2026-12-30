@@ -44,6 +44,7 @@ MACRO fast_slide_step
 ENDM
 
 	enum movement_turn_away ; $20
+; Spins at STEP_SPIN speed.
 MACRO turn_away
 	db movement_turn_away | \1
 ENDM
@@ -56,7 +57,7 @@ ENDM
 MACRO spin_steps
 ; direction, number of steps
 rept \2
-	turn_in \1
+	turn_away \1
 endr
 ENDM
 

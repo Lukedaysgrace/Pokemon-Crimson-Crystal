@@ -74,7 +74,7 @@ RocketHideoutB1F_MapEvents:
 	warp_event 23,  2, ROCKET_HIDEOUT_B2F, 1
 	warp_event 21,  2, CELADON_GAME_CORNER, 3
 	warp_event 24, 19, ROCKET_HIDEOUT_ELEVATOR, 1
-	warp_event 21, 24, ROCKET_HIDEOUT_B2F, 4
+	warp_event 21, 24, ROCKET_HIDEOUT_B2F, 3
 	warp_event 25, 19, ROCKET_HIDEOUT_ELEVATOR, 2
 
 	def_coord_events

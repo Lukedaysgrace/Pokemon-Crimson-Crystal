@@ -1,45 +1,185 @@
 	object_const_def
 	const ROCKETHIDEOUTB2F_ROCKET
 	const ROCKETHIDEOUTB2F_LIFT_KEY
+	const ROCKETHIDEOUTB2F_KEY_GRUNT
 
 RocketHideoutB2F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
-	callback MAPCALLBACK_OBJECTS, .LiftKey
+	callback MAPCALLBACK_OBJECTS, .KeyGrunt
 
-.LiftKey:
+.KeyGrunt:
 	checkevent EVENT_GOT_LIFT_KEY
-	iftrue .Hide
-	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B2F
-	iftrue .Done
-.Hide:
+	iftrue .HideBoth
+	checkevent EVENT_BEAT_ROCKET_HIDEOUT_KEY_GRUNT
+	iftrue .HideGrunt
 	setevent EVENT_ROCKET_HIDEOUT_B2F_LIFT_KEY_HIDDEN
-.Done:
+	return
+
+.HideBoth:
+	setevent EVENT_ROCKET_HIDEOUT_B2F_LIFT_KEY_HIDDEN
+.HideGrunt:
+	setevent EVENT_ROCKET_HIDEOUT_B2F_KEY_GRUNT_HIDDEN
 	return
 
 TrainerRocketHideoutGruntB2F:
 	trainer GRUNTM, GRUNTM_CELADON_HIDEOUT_B2F, EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B2F, RocketHideoutGruntB2FSeenText, RocketHideoutGruntB2FBeatenText, 0, .Script
 
 .Script:
-	checkjustbattled
-	iftrue .DropsKey
-	checkevent EVENT_GOT_LIFT_KEY
-	iftrue .KeyGone
-	jumptextfaceplayer RocketHideoutGruntB2FDroppedKeyText
-
-.KeyGone:
 	jumptextfaceplayer RocketHideoutGruntB2FAfterText
 
-.DropsKey:
-	playsound SFX_TACKLE
-	appear ROCKETHIDEOUTB2F_LIFT_KEY
-	waitsfx
+; The grunt with the LIFT KEY runs from the player along the arrows. Each time she
+; stops where the arrow she took puts down whoever follows her, until she runs into
+; the dead end at (1, 11). None of her stops are on an arrow's route.
+
+; From the first room to (3, 11), by the arrow at (17, 11).
+RocketHideoutB2FKeyGruntSpots1:
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_KEY_GRUNT_HIDDEN
+	iftrue RocketHideoutB2FNoKeyGrunt
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_1
+	iftrue RocketHideoutB2FNoKeyGrunt
+RocketHideoutB2FKeyGruntFlees1:
+	faceobject ROCKETHIDEOUTB2F_KEY_GRUNT, PLAYER
+	showemote EMOTE_SHOCK, ROCKETHIDEOUTB2F_KEY_GRUNT, 15
 	opentext
-	writetext RocketHideoutGruntB2FDroppedKeyText
+	writetext RocketHideoutKeyGruntText1
 	waitbutton
 	closetext
+	applymovement ROCKETHIDEOUTB2F_KEY_GRUNT, RocketHideoutKeyGruntRuns1
+	playsound SFX_SQUEAK
+	applymovement ROCKETHIDEOUTB2F_KEY_GRUNT, RocketHideoutKeyGruntSpins1
+	disappear ROCKETHIDEOUTB2F_KEY_GRUNT
+	moveobject ROCKETHIDEOUTB2F_KEY_GRUNT, 3, 11
+	appear ROCKETHIDEOUTB2F_KEY_GRUNT
+	setevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_1
+RocketHideoutB2FNoKeyGrunt:
 	end
+
+; On to (9, 11), by the arrow at (4, 11).
+RocketHideoutB2FKeyGruntSpots2:
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_KEY_GRUNT_HIDDEN
+	iftrue RocketHideoutB2FNoKeyGrunt
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_1
+	iffalse RocketHideoutB2FNoKeyGrunt
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_2
+	iftrue RocketHideoutB2FNoKeyGrunt
+	turnobject PLAYER, DOWN
+RocketHideoutB2FKeyGruntFlees2:
+	faceobject ROCKETHIDEOUTB2F_KEY_GRUNT, PLAYER
+	showemote EMOTE_SHOCK, ROCKETHIDEOUTB2F_KEY_GRUNT, 15
+	opentext
+	writetext RocketHideoutKeyGruntText2
+	waitbutton
+	closetext
+	applymovement ROCKETHIDEOUTB2F_KEY_GRUNT, RocketHideoutKeyGruntRuns2
+	playsound SFX_SQUEAK
+	applymovement ROCKETHIDEOUTB2F_KEY_GRUNT, RocketHideoutKeyGruntSpins2
+	disappear ROCKETHIDEOUTB2F_KEY_GRUNT
+	moveobject ROCKETHIDEOUTB2F_KEY_GRUNT, 9, 11
+	appear ROCKETHIDEOUTB2F_KEY_GRUNT
+	setevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_2
+	end
+
+; The arrows that lead to (8, 11), right next to her.
+RocketHideoutB2FArrow2ToKeyGruntScript:
+	scall RocketHideoutB2FArrow2Script
+	sjump RocketHideoutB2FKeyGruntSpots3
+
+RocketHideoutB2FArrow3ToKeyGruntScript:
+	scall RocketHideoutB2FArrow3Script
+	sjump RocketHideoutB2FKeyGruntSpots3
+
+RocketHideoutB2FArrow4ToKeyGruntScript:
+	scall RocketHideoutB2FArrow4Script
+	sjump RocketHideoutB2FKeyGruntSpots3
+
+RocketHideoutB2FArrow8ToKeyGruntScript:
+	scall RocketHideoutB2FArrow8Script
+	sjump RocketHideoutB2FKeyGruntSpots3
+
+RocketHideoutB2FArrow10ToKeyGruntScript:
+	scall RocketHideoutB2FArrow10Script
+	sjump RocketHideoutB2FKeyGruntSpots3
+
+; By the arrow at (10, 10) back to where she was before, and into the dead end.
+RocketHideoutB2FKeyGruntSpots3:
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_KEY_GRUNT_HIDDEN
+	iftrue RocketHideoutB2FNoKeyGrunt
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_2
+	iffalse RocketHideoutB2FNoKeyGrunt
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_3
+	iftrue RocketHideoutB2FNoKeyGrunt
+	turnobject PLAYER, RIGHT
+RocketHideoutB2FKeyGruntFlees3:
+	faceobject ROCKETHIDEOUTB2F_KEY_GRUNT, PLAYER
+	showemote EMOTE_SHOCK, ROCKETHIDEOUTB2F_KEY_GRUNT, 15
+	opentext
+	writetext RocketHideoutKeyGruntText3
+	waitbutton
+	closetext
+	applymovement ROCKETHIDEOUTB2F_KEY_GRUNT, RocketHideoutKeyGruntRuns3
+	playsound SFX_SQUEAK
+	applymovement ROCKETHIDEOUTB2F_KEY_GRUNT, RocketHideoutKeyGruntSpins3
+	disappear ROCKETHIDEOUTB2F_KEY_GRUNT
+	moveobject ROCKETHIDEOUTB2F_KEY_GRUNT, 1, 11
+	appear ROCKETHIDEOUTB2F_KEY_GRUNT
+	setevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_3
+	end
+
+; The player at (2, 13) closes the only way out.
+RocketHideoutB2FKeyGruntTrapped:
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_KEY_GRUNT_HIDDEN
+	iftrue RocketHideoutB2FNoKeyGrunt
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_3
+	iffalse RocketHideoutB2FNoKeyGrunt
+	turnobject ROCKETHIDEOUTB2F_KEY_GRUNT, UP
+	pause 15
+	turnobject ROCKETHIDEOUTB2F_KEY_GRUNT, DOWN
+	showemote EMOTE_SHOCK, ROCKETHIDEOUTB2F_KEY_GRUNT, 15
+	playmusic MUSIC_ROCKET_ENCOUNTER
+	opentext
+	writetext RocketHideoutKeyGruntDeadEndText
+	waitbutton
+	closetext
+	applymovement ROCKETHIDEOUTB2F_KEY_GRUNT, RocketHideoutKeyGruntConfronts
+	writeobjectxy ROCKETHIDEOUTB2F_KEY_GRUNT ; so that she is still there after the battle
+	turnobject PLAYER, LEFT
+	opentext
+	writetext RocketHideoutKeyGruntTrappedText
+	waitbutton
+	closetext
+	winlosstext RocketHideoutKeyGruntBeatenText, 0
+	loadtrainer GRUNTF, GRUNTF_CELADON_HIDEOUT_KEY
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_ROCKET_HIDEOUT_KEY_GRUNT
+	turnobject ROCKETHIDEOUTB2F_KEY_GRUNT, RIGHT
+	showemote EMOTE_SHOCK, ROCKETHIDEOUTB2F_KEY_GRUNT, 15
+	opentext
+	writetext RocketHideoutKeyGruntPanicText
+	waitbutton
+	closetext
+	playsound SFX_TACKLE
+	applymovement PLAYER, RocketHideoutPlayerShovedAside
+	applymovement ROCKETHIDEOUTB2F_KEY_GRUNT, RocketHideoutKeyGruntStepsOff
+	playsound SFX_BALL_BOUNCE
+	appear ROCKETHIDEOUTB2F_LIFT_KEY
+	applymovement ROCKETHIDEOUTB2F_KEY_GRUNT, RocketHideoutKeyGruntRunsOff
+	playsound SFX_SQUEAK
+	applymovement ROCKETHIDEOUTB2F_KEY_GRUNT, RocketHideoutKeyGruntSpinsOff
+	disappear ROCKETHIDEOUTB2F_KEY_GRUNT
+	end
+
+; Talking to her does the same as coming near.
+RocketHideoutB2FKeyGruntScript:
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_3
+	iftrue RocketHideoutB2FKeyGruntTrapped
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_2
+	iftrue RocketHideoutB2FKeyGruntFlees3
+	checkevent EVENT_ROCKET_HIDEOUT_B2F_CHASE_1
+	iftrue RocketHideoutB2FKeyGruntFlees2
+	sjump RocketHideoutB2FKeyGruntFlees1
 
 RocketHideoutB2FLiftKey:
 	opentext
@@ -411,29 +551,123 @@ RocketHideoutB2FArrow36Movement:
 	spin_steps LEFT, 10
 	step_end
 
-RocketHideoutGruntB2FSeenText:
-	text "I've got the LIFT"
-	line "KEY, so I'm never"
-	cont "late for cards."
+RocketHideoutKeyGruntRuns1:
+	big_step LEFT
+	big_step LEFT
+	big_step LEFT
+	step_end
 
-	para "Until you showed"
-	line "up, that is!"
+RocketHideoutKeyGruntSpins1:
+	spin_steps LEFT, 5
+	spin_steps UP, 2
+	step_end
+
+RocketHideoutKeyGruntRuns2:
+	big_step RIGHT
+	step_end
+
+RocketHideoutKeyGruntSpins2:
+	spin_steps RIGHT, 4
+	big_step RIGHT
+	step_end
+
+RocketHideoutKeyGruntRuns3:
+	big_step RIGHT
+	big_step UP
+	step_end
+
+RocketHideoutKeyGruntSpins3:
+	spin_steps UP, 1
+	spin_steps LEFT, 8
+	step_end
+
+RocketHideoutKeyGruntConfronts:
+	step DOWN
+	step DOWN
+	turn_head RIGHT
+	step_end
+
+RocketHideoutKeyGruntStepsOff:
+	big_step RIGHT
+	step_end
+
+RocketHideoutPlayerShovedAside:
+	fix_facing
+	fast_slide_step RIGHT
+	fast_slide_step RIGHT
+	remove_fixed_facing
+	step_end
+
+RocketHideoutKeyGruntRunsOff:
+	big_step RIGHT
+	big_step UP
+	big_step UP
+	big_step RIGHT
+	step_end
+
+RocketHideoutKeyGruntSpinsOff:
+	spin_steps RIGHT, 4
+	big_step RIGHT
+	big_step RIGHT
+	step_end
+
+RocketHideoutGruntB2FSeenText:
+	text "Want the LIFT KEY?"
+	line "My partner has it!"
+
+	para "You'll never catch"
+	line "her in that maze!"
 	done
 
 RocketHideoutGruntB2FBeatenText:
-	text "I should've taken"
-	line "the lift!"
-	done
-
-RocketHideoutGruntB2FDroppedKeyText:
-	text "Oh no! I dropped"
-	line "the LIFT KEY!"
+	text "I should've run"
+	line "too!"
 	done
 
 RocketHideoutGruntB2FAfterText:
-	text "Now I have to walk"
-	line "down like everyone"
-	cont "else…"
+	text "She gets away on"
+	line "the spin tiles."
+
+	para "Just don't tell"
+	line "her I told you."
+	done
+
+RocketHideoutKeyGruntText1:
+	text "Eek! Who let you"
+	line "down here?!"
+
+	para "You're not getting"
+	line "my LIFT KEY!"
+	done
+
+RocketHideoutKeyGruntText2:
+	text "You're still after"
+	line "me?! Go away!"
+	done
+
+RocketHideoutKeyGruntText3:
+	text "Quit it! All this"
+	line "spinning is making"
+	cont "me sick!"
+	done
+
+RocketHideoutKeyGruntDeadEndText:
+	text "Huh? A dead end?!"
+	done
+
+RocketHideoutKeyGruntTrappedText:
+	text "Ugh! Fine! If I"
+	line "can't lose you,"
+	cont "I'll beat you!"
+	done
+
+RocketHideoutKeyGruntBeatenText:
+	text "No, no, no!"
+	done
+
+RocketHideoutKeyGruntPanicText:
+	text "Aaah! Stay away"
+	line "from me!"
 	done
 
 RocketHideoutB2F_MapEvents:
@@ -441,24 +675,23 @@ RocketHideoutB2F_MapEvents:
 
 	def_warp_events
 	warp_event 27,  8, ROCKET_HIDEOUT_B1F, 1
-	warp_event 21,  8, ROCKET_HIDEOUT_B3F, 1
 	warp_event 24, 19, ROCKET_HIDEOUT_ELEVATOR, 1
 	warp_event 21, 22, ROCKET_HIDEOUT_B1F, 4
 	warp_event 25, 19, ROCKET_HIDEOUT_ELEVATOR, 2
 
 	def_coord_events
 	coord_event  4,  9, -1, RocketHideoutB2FArrow1Script
-	coord_event  4, 11, -1, RocketHideoutB2FArrow2Script
-	coord_event  4, 15, -1, RocketHideoutB2FArrow3Script
-	coord_event  4, 16, -1, RocketHideoutB2FArrow4Script
+	coord_event  4, 11, -1, RocketHideoutB2FArrow2ToKeyGruntScript
+	coord_event  4, 15, -1, RocketHideoutB2FArrow3ToKeyGruntScript
+	coord_event  4, 16, -1, RocketHideoutB2FArrow4ToKeyGruntScript
 	coord_event  4, 19, -1, RocketHideoutB2FArrow1Script
 	coord_event  4, 22, -1, RocketHideoutB2FArrow5Script
 	coord_event  5, 14, -1, RocketHideoutB2FArrow6Script
 	coord_event  6, 22, -1, RocketHideoutB2FArrow7Script
 	coord_event  6, 24, -1, RocketHideoutB2FArrow8Script
 	coord_event  8,  9, -1, RocketHideoutB2FArrow9Script
-	coord_event  8, 12, -1, RocketHideoutB2FArrow10Script
-	coord_event  8, 15, -1, RocketHideoutB2FArrow8Script
+	coord_event  8, 12, -1, RocketHideoutB2FArrow10ToKeyGruntScript
+	coord_event  8, 15, -1, RocketHideoutB2FArrow8ToKeyGruntScript
 	coord_event  8, 19, -1, RocketHideoutB2FArrow9Script
 	coord_event  8, 23, -1, RocketHideoutB2FArrow11Script
 	coord_event  9, 14, -1, RocketHideoutB2FArrow12Script
@@ -490,9 +723,18 @@ RocketHideoutB2F_MapEvents:
 	coord_event 16, 18, -1, RocketHideoutB2FArrow34Script
 	coord_event 17, 10, -1, RocketHideoutB2FArrow35Script
 	coord_event 17, 11, -1, RocketHideoutB2FArrow36Script
+	coord_event 17, 13, -1, RocketHideoutB2FKeyGruntSpots1
+	coord_event 18, 13, -1, RocketHideoutB2FKeyGruntSpots1
+	coord_event 19, 13, -1, RocketHideoutB2FKeyGruntSpots1
+	coord_event 20, 13, -1, RocketHideoutB2FKeyGruntSpots1
+	coord_event 21, 13, -1, RocketHideoutB2FKeyGruntSpots1
+	coord_event 22, 13, -1, RocketHideoutB2FKeyGruntSpots1
+	coord_event  3,  9, -1, RocketHideoutB2FKeyGruntSpots2
+	coord_event  2, 13, -1, RocketHideoutB2FKeyGruntTrapped
 
 	def_bg_events
 
 	def_object_events
 	object_event 24, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerRocketHideoutGruntB2F, -1
-	object_event 23, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketHideoutB2FLiftKey, EVENT_ROCKET_HIDEOUT_B2F_LIFT_KEY_HIDDEN
+	object_event  1, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketHideoutB2FLiftKey, EVENT_ROCKET_HIDEOUT_B2F_LIFT_KEY_HIDDEN
+	object_event 20, 11, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_00, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketHideoutB2FKeyGruntScript, EVENT_ROCKET_HIDEOUT_B2F_KEY_GRUNT_HIDDEN

@@ -2871,7 +2871,7 @@ GruntMGroup:
 	dw EARTHQUAKE, DRILL_RUN, POISON_JAB, SWORDS_DANCE
 	db -1 ; end
 
-	next_list_item ; GRUNTM (20) GRUNTM_CELADON_HIDEOUT_B2F - Celadon's Rocket Hideout B2F (Lift Key)
+	next_list_item ; GRUNTM (20) GRUNTM_CELADON_HIDEOUT_B2F - Celadon's Rocket Hideout B2F
 	db "GRUNT@", TRAINERTYPE_MOVES
 	db 58
 	dw GOLBAT
@@ -6955,7 +6955,7 @@ GruntFGroup:
 	dw GRIMER
 	db -1 ; end
 
-	next_list_item ; GRUNTF (17) GRUNTF_CELADON_HIDEOUT_B3F - Celadon's Rocket Hideout B3F
+	next_list_item ; GRUNTF (17) GRUNTF_CELADON_HIDEOUT_KEY - Celadon's Rocket Hideout B2F (Lift Key)
 	db "GRUNT@", TRAINERTYPE_MOVES
 	db 58
 	dw MUK

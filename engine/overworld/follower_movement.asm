@@ -147,7 +147,7 @@ PartyFollowerMovement::
 	ld a, [wPlayerStruct + OBJECT_DIRECTION_WALKING]
 	cp STANDING
 	ret z
-	and %00001100 ; leader's walking speed
+	and %00011100 ; leader's walking speed
 	or d
 	farcall_a NormalStep
 	ret

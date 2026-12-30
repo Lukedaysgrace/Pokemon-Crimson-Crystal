@@ -1010,9 +1010,6 @@ RocketHideoutB1F_Blocks:
 RocketHideoutB2F_Blocks:
 	INCBIN "maps/RocketHideoutB2F.ablk"
 
-RocketHideoutB3F_Blocks:
-	INCBIN "maps/RocketHideoutB3F.ablk"
-
 RocketHideoutB4F_Blocks:
 	INCBIN "maps/RocketHideoutB4F.ablk"
 

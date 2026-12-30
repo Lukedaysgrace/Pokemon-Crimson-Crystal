@@ -333,8 +333,19 @@ AddStepVector:
 	ld hl, OBJECT_DIRECTION_WALKING
 	add hl, bc
 	ld a, [hl]
-	and %00001100 ; step speed bits; STEP_SLOW == 0
+	and %00011100 ; step speed bits; STEP_SLOW == 0
+	jr z, .slow
+	cp STEP_SPIN << 2
 	jr nz, .apply
+	; 16 pixels in 11 frames: two of them on every even one
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	bit 0, [hl]
+	jr nz, .apply
+	sla d
+	sla e
+	jr .apply
+.slow
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld a, [hl]
@@ -360,7 +371,11 @@ GetStepVector:
 	ld hl, OBJECT_DIRECTION_WALKING
 	add hl, bc
 	ld a, [hl]
+	and %00011111
+	cp (STEP_SPIN + 1) << 2
+	jr c, .got_tier
 	and %00001111
+.got_tier
 	add a
 	add a
 	ld l, a
@@ -399,6 +414,11 @@ StepVectors:
 	db  0, -4,  4, 4
 	db -4,  0,  4, 4
 	db  4,  0,  4, 4
+	; STEP_SPIN: see AddStepVector
+	db  0,  1, 11, 1
+	db  0, -1, 11, 1
+	db -1,  0, 11, 1
+	db  1,  0, 11, 1
 
 GetStepVectorSign:
 	add a

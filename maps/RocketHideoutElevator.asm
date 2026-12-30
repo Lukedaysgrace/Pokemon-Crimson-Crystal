@@ -3,7 +3,7 @@ RocketHideoutElevator_MapScripts:
 
 	def_callbacks
 
-; It needs the LIFT KEY, which a grunt on B2F drops. It never stops at B3F.
+; It needs the LIFT KEY, which a grunt on B2F drops.
 RocketHideoutElevatorScript:
 	opentext
 	checkitem LIFT_KEY
@@ -32,8 +32,8 @@ RocketHideoutElevatorNeedsKeyText:
 RocketHideoutElevatorData:
 	db 3 ; floors
 	elevfloor FLOOR_B1F, 3, ROCKET_HIDEOUT_B1F
-	elevfloor FLOOR_B2F, 3, ROCKET_HIDEOUT_B2F
-	elevfloor FLOOR_B4F, 2, ROCKET_HIDEOUT_B4F
+	elevfloor FLOOR_B2F, 2, ROCKET_HIDEOUT_B2F
+	elevfloor FLOOR_B4F, 1, ROCKET_HIDEOUT_B4F
 	db -1 ; end
 
 RocketHideoutElevator_MapEvents:

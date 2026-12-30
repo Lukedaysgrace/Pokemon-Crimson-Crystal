@@ -21,33 +21,6 @@ RocketHideoutB4F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
-	callback MAPCALLBACK_TILES, .BackRoomDoor
-
-; The door Rage Blue puts here opens once the three grunts upstairs are beaten.
-.BackRoomDoor:
-	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B1F
-	iffalse .Locked
-	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B2F
-	iffalse .Locked
-	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B3F
-	iffalse .Locked
-	return
-
-.Locked:
-	changeblock 24, 10, $01 ; locked door
-	return
-
-RocketClubBackRoomDoor:
-	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B1F
-	iffalse .Locked
-	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B2F
-	iffalse .Locked
-	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B3F
-	iffalse .Locked
-	end
-
-.Locked:
-	jumptext RocketClubBackRoomDoorText
 
 ; They turn back to the table afterwards.
 RocketClubVinceScript:
@@ -557,13 +530,6 @@ RocketClubLookoutText:
 	cont "there's a chair."
 	done
 
-RocketClubBackRoomDoorText:
-	text "It's locked tight."
-
-	para "“Beat all 3 GRUNTS"
-	line "upstairs first.”"
-	done
-
 RocketClubPosterText:
 	text "It's the old TEAM"
 	line "ROCKET poster."
@@ -607,7 +573,6 @@ RocketHideoutB4F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 19, 10, ROCKET_HIDEOUT_B3F, 2
 	warp_event 24, 15, ROCKET_HIDEOUT_ELEVATOR, 1
 	warp_event 25, 15, ROCKET_HIDEOUT_ELEVATOR, 2
 
@@ -622,8 +587,6 @@ RocketHideoutB4F_MapEvents:
 	bg_event 11, 21, BGEVENT_READ, RocketClubPoolTable
 	bg_event 12, 21, BGEVENT_READ, RocketClubPoolTable
 	bg_event 13, 21, BGEVENT_READ, RocketClubPoolTable
-	bg_event 24, 11, BGEVENT_READ, RocketClubBackRoomDoor
-	bg_event 25, 11, BGEVENT_READ, RocketClubBackRoomDoor
 	bg_event 14,  0, BGEVENT_READ, RocketClubPoster
 	bg_event 25,  0, BGEVENT_READ, RocketClubPoster
 	bg_event 12,  7, BGEVENT_READ, RocketClubPoster

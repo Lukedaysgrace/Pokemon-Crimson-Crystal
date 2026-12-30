@@ -445,7 +445,7 @@ ENDM
 	map_const CELADON_HOTEL_PENTHOUSE,                        8,  5 ; 40
 	map_const ROCKET_HIDEOUT_B1F,                            15, 14 ; 41
 	map_const ROCKET_HIDEOUT_B2F,                            15, 14 ; 42
-	map_const ROCKET_HIDEOUT_B3F,                            15, 14 ; 43
+	map_const ROCKET_HIDEOUT_B3F,                             8,  4 ; 43 (removed; keeps B4F's and the lift's saved map numbers)
 	map_const ROCKET_HIDEOUT_B4F,                            15, 12 ; 44
 	map_const ROCKET_HIDEOUT_ELEVATOR,                        3,  4 ; 45
 
