@@ -8,6 +8,7 @@ DEF CELADONGAMECORNERPRIZEROOM_METANG_COINS   EQU 8888
 	object_const_def ; object_event constants
 	const CELADONGAMECORNERPRIZEROOM_GENTLEMAN
 	const CELADONGAMECORNERPRIZEROOM_PHARMACIST
+	const CELADONGAMECORNERPRIZEROOM_ROCKET
 
 CeladonGameCornerPrizeRoom_MapScripts:
 	def_scene_scripts
@@ -268,6 +269,52 @@ CeladonPrizeRoom_NoCoinCaseText:
 	line "a COIN CASE."
 	done
 
+CeladonGameCornerPrizeRoomRocketScript:
+	card_counter CeladonCardCounter, CARD_COUNTER_CELADON
+
+CeladonCardCounterNoCardsText:
+	text "Booster packs? You"
+	line "don't even have a"
+	cont "deck, kid."
+
+	para "See DR. MASON in"
+	line "CHERRYGROVE first."
+	done
+
+CeladonCardCounterWelcomeText:
+	text "Psst. Booster"
+	line "packs. All paid"
+	cont "for, I swear."
+
+	para "TEAM ROCKET? That"
+	line "was ages ago. I'm"
+	cont "in retail now."
+	done
+
+CeladonCardCounterNoCaseText:
+	text "No COIN CASE? I"
+	line "only take coins."
+
+	para "Coins don't talk."
+	done
+
+CeladonCardCounterBoughtText:
+	text "Pleasure."
+
+	para "After the dark"
+	line "stuff? It's not"
+	cont "for sale up here."
+
+	para "Win it off my old"
+	line "pals, under the"
+	cont "GAME CORNER."
+	done
+
+CeladonCardCounterNothingText:
+	text "Suit yourself. You"
+	line "never saw me."
+	done
+
 CeladonGameCornerPrizeRoom_MapEvents:
 	db 0, 0 ; filler
 
@@ -284,3 +331,4 @@ CeladonGameCornerPrizeRoom_MapEvents:
 	def_object_events
 	object_event  0,  2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerPrizeRoomGentlemanScript, -1
 	object_event  4,  4, SPRITE_PHARMACIST, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerPrizeRoomPharmacistScript, -1
+	object_event  7,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerPrizeRoomRocketScript, -1

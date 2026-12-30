@@ -106,6 +106,17 @@ Where a club's exit leads is one line in `constants/tcg_constants.asm`:
   Eight ordinary `card_duelist`s with the Dark Pokémon and Great Rocket's cards, 6 Prizes and
   Rocket and Ambition packs. No medal, and they are in no Cup.
 
+### The card counters
+
+In the prize corners of Goldenrod's and Celadon's Game Corners, booster packs are sold for
+`BOOSTER_PACK_COINS` (`constants/tcg_constants.asm`) each. `data/tcg/card_counters.asm` says which
+ones are where: Lost Isle, Flight and Premier in Goldenrod, Legends and Assault in Celadon. Rocket
+and Ambition have to be won, and aren't in `BoosterPackData` of `engine/tcg/card_counter.asm`, the
+screen to choose one. A counter has up to three packs, as their pictures are all in VRAM. In a map:
+`card_counter MyName, CARD_COUNTER_*` as the whole script, with the texts the macro lists.
+
+The pictures in `gfx/tcg/packs/` are copies of `tcg/src/gfx/booster_packs/gr/`.
+
 ## Building
 
 `make` builds Crimson with the banks as they are. After changing anything in `tcg/`:
@@ -131,6 +142,7 @@ In `tools/tcg/test/`, with PyBoy. Those marked * compare with the original ROM a
 | `new_cards.py` | the second game's cards one by one, against their texts (`new_cards.txt`) |
 | `club_checks.py` | every door, person, trade, the Cup and the Dome |
 | `rocket_checks.py` | the same for Team Rocket's room, the Rocket Hideout's B4F |
+| `counter_checks.py` | the card counters: looking through the packs, and buying each one |
 | `town_checks.py` | on foot to every club's door and back out |
 | `playthrough.py` | from the starter deck to the Hall of Honor, really dueling |
 | `card_logic.py` *, `ai_logic.py` | single routines: effects found, damage, the AI's decisions |

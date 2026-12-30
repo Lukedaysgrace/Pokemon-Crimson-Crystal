@@ -81,6 +81,12 @@ CardBooster::
 	ld c, TCG_MODE_BOOSTERS
 	jr RunTCGWithReward
 
+OpenBoughtBooster::
+; The same for the card counters, which have faded out already and come back by
+; themselves.
+	ld c, TCG_MODE_BOOSTERS
+	jr RunTCGWithReward
+
 ReceiveCard::
 ; Receive one card. [wScriptVar] = its ID.
 	call StartCardGame

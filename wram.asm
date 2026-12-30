@@ -1062,6 +1062,13 @@ wMemoryGameTries:: db
 wMemoryGamePairs:: db
 
 NEXTU ; c6d0
+; card counter
+wCardCounter:: dw ; its packs, in data/tcg/card_counters.asm
+wCardCounterPack:: db ; the one in sight, from 0
+wCardCounterBought:: db
+wCardCounterTimer:: db ; for the arrows
+
+NEXTU ; c6d0
 ; mobile data
 wc6d0:: ds 56
 wc708:: db

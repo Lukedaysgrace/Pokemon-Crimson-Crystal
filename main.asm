@@ -1089,3 +1089,7 @@ SECTION "Card Game Medals Page", ROMX
 INCLUDE "engine/tcg/medals_page.asm"
 
 INCLUDE "engine/text/compressed_text.asm"
+
+SECTION "Card Counters", ROMX
+
+INCLUDE "engine/tcg/card_counter.asm"

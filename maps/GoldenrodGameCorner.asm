@@ -19,6 +19,7 @@ DEF GOLDENRODGAMECORNER_PORYGON_COINS   EQU 7000
 	const GOLDENRODGAMECORNER_COOLTRAINER_F
 	const GOLDENRODGAMECORNER_GENTLEMAN
 	const GOLDENRODGAMECORNER_POKEFAN_M2
+	const GOLDENRODGAMECORNER_CARD_CLERK
 
 GoldenrodGameCorner_MapScripts:
 	def_scene_scripts
@@ -397,6 +398,57 @@ GoldenrodGameCornerMemoryGameScript:
 	closetext
 	end
 
+GoldenrodGameCornerCardClerkScript:
+	card_counter GoldenrodCardCounter, CARD_COUNTER_GOLDENROD
+
+GoldenrodGameCornerCardDisplayScript:
+	jumptext GoldenrodCardCounterDisplayText
+
+GoldenrodCardCounterNoCardsText:
+	text "This counter is"
+	line "for card players."
+
+	para "DR. MASON gives"
+	line "out decks at his"
+	cont "lab in CHERRYGROVE"
+
+	para "CITY. Come back"
+	line "once you have one!"
+	done
+
+GoldenrodCardCounterWelcomeText:
+	text "Welcome to the"
+	line "card counter!"
+
+	para "Trade your coins"
+	line "for booster packs!"
+	done
+
+GoldenrodCardCounterNoCaseText:
+	text "Oh? You don't have"
+	line "a COIN CASE."
+	done
+
+GoldenrodCardCounterBoughtText:
+	text "Enjoy your cards!"
+
+	para "CELADON's counter"
+	line "has other packs."
+	done
+
+GoldenrodCardCounterNothingText:
+	text "No packs today?"
+	line "Come again!"
+	done
+
+GoldenrodCardCounterDisplayText:
+	text "Booster packs are"
+	line "on display."
+
+	para "LOST ISLE, FLIGHT"
+	line "and PREMIER."
+	done
+
 GoldenrodGameCornerPrizeVendorIntroText:
 	text "Welcome!"
 
@@ -607,6 +659,7 @@ GoldenrodGameCorner_MapEvents:
 	bg_event 18, 11, BGEVENT_RIGHT, GoldenrodGameCornerCardFlipMachineScript
 	bg_event 12,  1, BGEVENT_LEFT, GoldenrodGameCornerLeftTheirDrinkScript
 	bg_event 10, 10, BGEVENT_ITEM, GoldenrodGameCornerHiddenLoadedDice
+	bg_event 14,  2, BGEVENT_READ, GoldenrodGameCornerCardDisplayScript
 
 	def_object_events
 	object_event  3,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCoinVendorScript, -1
@@ -620,3 +673,4 @@ GoldenrodGameCorner_MapEvents:
 	object_event 10,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCooltrainerFScript, -1
 	object_event  5, 10, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerGentlemanScript, -1
 	object_event  2,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPokefanM2Script, -1
+	object_event 15,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCardClerkScript, -1

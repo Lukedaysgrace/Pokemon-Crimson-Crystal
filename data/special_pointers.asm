@@ -176,3 +176,4 @@ SpecialsPointers::
 	add_special CheckCardDeck
 	add_special CheckCardWin
 	add_special CountCardMedals
+	add_special CardCounter

@@ -26,7 +26,7 @@
 	tilepal 1, BROWN, BROWN, RED, RED, GREEN, ROOF, RED, RED
 	tilepal 1, RED, RED, YELLOW, YELLOW, ROOF, ROOF, RED, RED
 	tilepal 1, GRAY, GRAY, GRAY, GRAY, GRAY, ROOF, RED, RED
-	tilepal 1, RED, GRAY, GRAY, GRAY, GRAY, GRAY, RED, RED
+	tilepal 1, RED, WATER, RED, WATER, GRAY, GRAY, RED, RED
 	tilepal 1, GRAY, GRAY, GRAY, WATER, ROOF, ROOF, WATER, WATER
 
 ; Tiles $e0-$ff use the second VRAM bank. Set their colors here as needed.

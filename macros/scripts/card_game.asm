@@ -295,3 +295,38 @@ MACRO card_dome_enter
 	appear \1
 	applymovement \1, .Enter
 ENDM
+
+MACRO card_counter
+; Someone who sells booster packs for coins.
+; \1: name, for \1NoCardsText (the player has no cards yet), \1WelcomeText,
+; \1NoCaseText (no COIN CASE), \1BoughtText and \1NothingText
+; \2: CARD_COUNTER_*
+	faceplayer
+	opentext
+	special CheckCardCollection
+	iffalse .no_cards\@
+	writetext \1WelcomeText
+	waitbutton
+	checkitem COIN_CASE
+	iffalse .no_case\@
+	setval \2
+	special CardCounter
+	iffalse .nothing\@
+	writetext \1BoughtText
+	sjump .done\@
+
+.nothing\@
+	writetext \1NothingText
+	sjump .done\@
+
+.no_case\@
+	writetext \1NoCaseText
+	sjump .done\@
+
+.no_cards\@
+	writetext \1NoCardsText
+.done\@
+	waitbutton
+	closetext
+	end
+ENDM

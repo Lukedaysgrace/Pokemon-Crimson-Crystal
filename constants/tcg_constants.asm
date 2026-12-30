@@ -68,6 +68,14 @@ DEF TCG_NUM_DECKS EQU 4
 	const TCG_BOOSTER_ROCKET_PACK
 	const TCG_BOOSTER_AMBITION_PACK
 
+; for the CardCounter special: data/tcg/card_counters.asm
+	const_def
+	const CARD_COUNTER_GOLDENROD
+	const CARD_COUNTER_CELADON
+DEF NUM_CARD_COUNTERS EQU const_value
+
+DEF BOOSTER_PACK_COINS EQU 1500 ; at the card counters
+
 ; The opponents: what to put in wScriptVar for the CardDuel special.
 ; The same numbers as *_DECK_ID in tcg/src/constants/deck_constants.asm.
 	const_def

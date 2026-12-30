@@ -68,3 +68,4 @@
 	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, FLOOR ; 42
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 43 Celadon Hotel bench with seated child
 	tilecoll WALL, STAIRCASE, FLOOR, FLOOR ; 44 stairs to the Rocket Hideout
+	tilecoll COUNTER, FLOOR, COUNTER, COUNTER ; 45 the corner of 14, with booster packs on it
