@@ -149,7 +149,15 @@ PartyFollowerMovement::
 	ret z
 	and %00011100 ; leader's walking speed
 	or d
+	ld d, a
+	ld a, [wPlayerStruct + OBJECT_ACTION]
+	cp OBJECT_ACTION_SPIN ; on the arrow tiles, spin along
+	ld a, d
+	jr z, .spin
 	farcall_a NormalStep
+	ret
+.spin
+	farcall_a TurningStep
 	ret
 
 .LeaderJumps:
