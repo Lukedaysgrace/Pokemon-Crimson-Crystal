@@ -44,11 +44,16 @@ on. `CARD_PROGRESS_*` in `constants/tcg_constants.asm` is their layout, and
 | `engine/tcg/visitors.asm` | Ronald and Imakuni? in the entrances |
 | `data/tcg/rewards.asm` | booster packs and promotional card for each opponent |
 | `data/tcg/characters.asm` | who looks like whom |
-| `gfx/tcg/characters/`, `gfx/tilesets/tcg/`, `data/tilesets/tcg/` | the art |
+| `gfx/tcg/characters/`, `gfx/tilesets/tcg_*`, `data/tilesets/tcg_*` | the art |
+| `maps/Tcg*.ablk`, `maps/Tcg*.pal` | blocks and colours of each room |
 
 All sprite IDs are taken, so in the clubs' map group some IDs show other people:
 `GetCardClubSprite` (`engine/tcg/characters.asm`) looks up map and sprite ID in
 `data/tcg/characters.asm`. Palette slot "rock" is skin and white there.
+
+To edit a room in Polished Map++, open its `maps/Tcg*.ablk`. It finds the tileset by the name of
+its constant (`TILESET_TCG_ROCK_CLUB` is `tcg_rock_club`), so keep the files' names, and the room's
+colours in the `.pal` beside the `.ablk`. Tiles $60-$7f belong to the text box: leave them empty.
 
 ### Add a duelist
 

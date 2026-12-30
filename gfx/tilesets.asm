@@ -70,7 +70,6 @@ TilesetMansionColl:
 INCLUDE "data/tilesets/mansion_collision.asm"
 
 TilesetCaveGFX:
-TilesetSeafoamGFX: ; Seafoam Islands share the cave graphics
 INCBIN "gfx/tilesets/cave.2bpp.lz"
 
 TilesetCaveMeta:
@@ -528,7 +527,7 @@ TilesetCeruleanCaveGFX:
 TilesetCeruleanCaveMeta:
 	INCBIN "data/tilesets/cerulean_cave_metatiles.bin"
 TilesetCeruleanCaveColl:
-	INCBIN "data/tilesets/cerulean_cave_collision.bin"
+	INCLUDE "data/tilesets/cerulean_cave_collision.asm"
 TilesetCeruleanCaveAttr:
 	INCBIN "data/tilesets/cerulean_cave_attributes.bin"
 

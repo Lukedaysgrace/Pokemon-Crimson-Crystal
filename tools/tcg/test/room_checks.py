@@ -12,13 +12,13 @@ def check_room(c, constant, maps):
     name = Room.names[constant]
     room = enter(c, constant)
     tileset = re.search(rf'map {name}, TILESET_TCG_(\w+)', maps)[1].lower()
-    gfx = ROOT / 'gfx/tilesets/tcg'
-    data = ROOT / 'data/tilesets/tcg'
-    tiles = (gfx / f'{tileset}.2bpp').read_bytes()
+    gfx = ROOT / 'gfx/tilesets'
+    data = ROOT / 'data/tilesets'
+    tiles = (gfx / f'tcg_{tileset}.2bpp').read_bytes()
     blocks = (ROOT / f'maps/{name}.ablk').read_bytes()
-    attrs = (data / f'{tileset}_attributes.bin').read_bytes()
-    meta = (data / f'{tileset}_metatiles.bin').read_bytes()
-    collision = (data / f'{tileset}_collision.asm').read_text().count('tilecoll ')
+    attrs = (data / f'tcg_{tileset}_attributes.bin').read_bytes()
+    meta = (data / f'tcg_{tileset}_metatiles.bin').read_bytes()
+    collision = (data / f'tcg_{tileset}_collision.asm').read_text().count('tilecoll ')
     assert len(blocks) == room.size[0] * room.size[1] // 4
     assert len(attrs) == len(meta) == collision * 16 and max(blocks) < collision
     used = set()
@@ -32,7 +32,7 @@ def check_room(c, constant, maps):
         actual = c.block(bank, 0x9000 + tile * 16, 0x900f + tile * 16)
         assert actual == tiles[start:start + 16], ('VRAM', bank, tile)
 
-    rgb = re.findall(r'(\d+),(\d+),(\d+)', (gfx / f'{name}.pal').read_text())
+    rgb = re.findall(r'(\d+),(\d+),(\d+)', (ROOT / f'maps/{name}.pal').read_text())
     expected = b''.join((int(r) | int(g) << 5 | int(b) << 10).to_bytes(2, 'little')
                         for r, g, b in rgb[:28])
     # The final palette belongs to the text box.

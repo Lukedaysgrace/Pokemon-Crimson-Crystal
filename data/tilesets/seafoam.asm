@@ -1,7 +1,9 @@
-; Seafoam Islands 1F-B4F: the cave graphics (TilesetSeafoamGFX sits on
-; TilesetCaveGFX) with their own blocks, built by tools/seafoam/build.py.
+; Seafoam Islands 1F-B4F: a copy of the cave graphics, with their own blocks.
+; Polished Map++ needs the copy, gfx/tilesets/seafoam.png.
 
 SECTION "Seafoam Tileset", ROMX
+TilesetSeafoamGFX:
+	INCBIN "gfx/tilesets/seafoam.2bpp.lz"
 TilesetSeafoamMeta:
 	INCBIN "data/tilesets/seafoam_metatiles.bin"
 TilesetSeafoamColl:

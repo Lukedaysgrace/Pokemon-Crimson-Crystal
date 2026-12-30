@@ -59,7 +59,7 @@ class Room:
         tileset = re.search(rf'map {name}, TILESET_TCG_(\w+)', (ROOT / 'data/maps/maps.asm').read_text())[1]
         blocks = (ROOT / f'maps/{name}.ablk').read_bytes()
         collision = re.findall(r'tilecoll (\w+), (\w+), (\w+), (\w+)',
-                               (ROOT / f'data/tilesets/tcg/{tileset.lower()}_collision.asm').read_text())
+                               (ROOT / f'data/tilesets/tcg_{tileset.lower()}_collision.asm').read_text())
         self.walls = {(x, y) for y in range(down * 2) for x in range(across * 2)
                       if collision[blocks[y // 2 * across + x // 2]][y % 2 * 2 + x % 2] in ('WALL', 'COUNTER')}
         self.size = across * 2, down * 2
