@@ -753,3 +753,83 @@ HippopotasFollowerGFX::
 	INCBIN "gfx/followers/501_hippopotas.2bpp"
 HippowdonFollowerGFX::
 	INCBIN "gfx/followers/502_hippowdon.2bpp"
+
+; Follower sprites from Pokemon Ambrosia (PokeWilds artwork by SheerSt and
+; contributors), with the frames put in the order above.
+
+SECTION "Follower Sprites 11", ROMX
+
+SylveonFollowerGFX::
+	INCBIN "gfx/followers/276_sylveon.2bpp"
+VenipedeFollowerGFX::
+	INCBIN "gfx/followers/286_venipede.2bpp"
+WhirlipedeFollowerGFX::
+	INCBIN "gfx/followers/287_whirlipede.2bpp"
+ScolipedeFollowerGFX::
+	INCBIN "gfx/followers/288_scolipede.2bpp"
+UrsalunaFollowerGFX::
+	INCBIN "gfx/followers/291_ursaluna.2bpp"
+TimburrFollowerGFX::
+	INCBIN "gfx/followers/304_timburr.2bpp"
+GurdurrFollowerGFX::
+	INCBIN "gfx/followers/305_gurdurr.2bpp"
+ConkeldurrFollowerGFX::
+	INCBIN "gfx/followers/306_conkeldurr.2bpp"
+LarvestaFollowerGFX::
+	INCBIN "gfx/followers/307_larvesta.2bpp"
+VolcaronaFollowerGFX::
+	INCBIN "gfx/followers/308_volcarona.2bpp"
+DeinoFollowerGFX::
+	INCBIN "gfx/followers/309_deino.2bpp"
+ZweilousFollowerGFX::
+	INCBIN "gfx/followers/310_zweilous.2bpp"
+HydreigonFollowerGFX::
+	INCBIN "gfx/followers/311_hydreigon.2bpp"
+FrigibaxFollowerGFX::
+	INCBIN "gfx/followers/321_frigibax.2bpp"
+ArctibaxFollowerGFX::
+	INCBIN "gfx/followers/322_arctibax.2bpp"
+BaxcaliburFollowerGFX::
+	INCBIN "gfx/followers/323_baxcalibur.2bpp"
+DrilburFollowerGFX::
+	INCBIN "gfx/followers/356_drilbur.2bpp"
+ExcadrillFollowerGFX::
+	INCBIN "gfx/followers/357_excadrill.2bpp"
+PawniardFollowerGFX::
+	INCBIN "gfx/followers/373_pawniard.2bpp"
+BisharpFollowerGFX::
+	INCBIN "gfx/followers/374_bisharp.2bpp"
+KingambitFollowerGFX::
+	INCBIN "gfx/followers/375_kingambit.2bpp"
+HonedgeFollowerGFX::
+	INCBIN "gfx/followers/381_honedge.2bpp"
+DoubladeFollowerGFX::
+	INCBIN "gfx/followers/382_doublade.2bpp"
+AegislashFollowerGFX::
+	INCBIN "gfx/followers/383_aegislash.2bpp"
+UrsalunaBMFollowerGFX::
+	INCBIN "gfx/followers/384_ursalunabm.2bpp"
+MimikyuFollowerGFX::
+	INCBIN "gfx/followers/399_mimikyu.2bpp"
+NinetalesAlolanFollowerGFX::
+	INCBIN "gfx/followers/418_ninetales_alolan.2bpp"
+SneaslerFollowerGFX::
+	INCBIN "gfx/followers/444_sneasler.2bpp"
+KleavorFollowerGFX::
+	INCBIN "gfx/followers/456_kleavor.2bpp"
+LitwickFollowerGFX::
+	INCBIN "gfx/followers/469_litwick.2bpp"
+LampentFollowerGFX::
+	INCBIN "gfx/followers/470_lampent.2bpp"
+ChandelureFollowerGFX::
+	INCBIN "gfx/followers/471_chandelure.2bpp"
+JoltikFollowerGFX::
+	INCBIN "gfx/followers/472_joltik.2bpp"
+GalvantulaFollowerGFX::
+	INCBIN "gfx/followers/473_galvantula.2bpp"
+BeldumFollowerGFX::
+	INCBIN "gfx/followers/507_beldum.2bpp"
+MetangFollowerGFX::
+	INCBIN "gfx/followers/508_metang.2bpp"
+MetagrossFollowerGFX::
+	INCBIN "gfx/followers/509_metagross.2bpp"
