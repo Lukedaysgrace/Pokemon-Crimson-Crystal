@@ -3,10 +3,11 @@ RocketHideoutElevator_MapScripts:
 
 	def_callbacks
 
-; Rage Blue's lift needs the LIFT KEY; there is nobody here to drop it yet, so
-; for now it runs without one. It never stops at B3F.
+; It needs the LIFT KEY, which a grunt on B2F drops. It never stops at B3F.
 RocketHideoutElevatorScript:
 	opentext
+	checkitem LIFT_KEY
+	iffalse .NoKey
 	elevator RocketHideoutElevatorData
 	closetext
 	iffalse .Done
@@ -16,6 +17,17 @@ RocketHideoutElevatorScript:
 	waitsfx
 .Done:
 	end
+
+.NoKey:
+	writetext RocketHideoutElevatorNeedsKeyText
+	waitbutton
+	closetext
+	end
+
+RocketHideoutElevatorNeedsKeyText:
+	text "It appears to need"
+	line "a key."
+	done
 
 RocketHideoutElevatorData:
 	db 3 ; floors

@@ -3,6 +3,12 @@ RocketHideoutB3F_MapScripts:
 
 	def_callbacks
 
+TrainerRocketHideoutGruntB3F:
+	trainer GRUNTF, GRUNTF_CELADON_HIDEOUT_B3F, EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B3F, RocketHideoutGruntB3FSeenText, RocketHideoutGruntB3FBeatenText, 0, .Script
+
+.Script:
+	jumptextfaceplayer RocketHideoutGruntB3FAfterText
+
 ; Stepping on an arrow spins the player along Rage Blue's fixed route from that
 ; tile (RocketHideout3ArrowTilePlayerMovement).
 
@@ -124,6 +130,27 @@ RocketHideoutB3FArrow12Movement:
 	spin_steps UP, 1
 	step_end
 
+RocketHideoutGruntB3FSeenText:
+	text "One more floor and"
+	line "I'm at the tables!"
+
+	para "You're not getting"
+	line "my seat, kid!"
+	done
+
+RocketHideoutGruntB3FBeatenText:
+	text "I fold!"
+	done
+
+RocketHideoutGruntB3FAfterText:
+	text "There's a room on"
+	line "B4F with a gate."
+
+	para "It only opens for"
+	line "someone who beats"
+	cont "all 3 of us."
+	done
+
 RocketHideoutB3F_MapEvents:
 	db 0, 0 ; filler
 
@@ -152,3 +179,4 @@ RocketHideoutB3F_MapEvents:
 	def_bg_events
 
 	def_object_events
+	object_event 20, 10, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerRocketHideoutGruntB3F, -1

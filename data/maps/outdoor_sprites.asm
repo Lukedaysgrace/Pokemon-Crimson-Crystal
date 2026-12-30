@@ -193,7 +193,7 @@ CeladonGroupSprites:
 	db SPRITE_BATTLE_GIRL ; Route 7
 	db SPRITE_CUEBALL ; Route 16 gang; replaces unused outdoor filler
 	db SPRITE_OFFICER ; Celadon glasses confrontation; replaces unused outdoor filler
-	db SPRITE_UNUSED_11
+	db SPRITE_ROCKET ; Celadon City, outside the Game Corner; replaces unused outdoor filler
 	db SPRITE_KAREN
 	db SPRITE_NURSE
 	db SPRITE_NONE ; free slot
@@ -204,8 +204,8 @@ CeladonGroupSprites:
 	db SPRITE_FAT_GUY ; Celadon City non-trainer NPC
 	db SPRITE_POLIWRATH_NPC
 	db SPRITE_TEACHER
+	db SPRITE_YOUNGSTER ; walks, so keep it ahead of Gramps to stay in bank 1
 	db SPRITE_GRAMPS
-	db SPRITE_YOUNGSTER
 	db SPRITE_LASS
 	db SPRITE_BIKER
 	db SPRITE_SILVER

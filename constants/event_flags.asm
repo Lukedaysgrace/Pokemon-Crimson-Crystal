@@ -401,11 +401,11 @@
 	const EVENT_BEAT_GENTLEMAN_WINSTON ; reused unused EVENT_17C; preserve save layout
 	const EVENT_BEAT_COOLTRAINERF_MARGO ; reused unused EVENT_17D; preserve save layout
 	const EVENT_BEAT_SCIENTIST_HOLLIS ; reused unused EVENT_17E; preserve save layout
-	const EVENT_17F
-	const EVENT_180
-	const EVENT_181
-	const EVENT_182
-	const EVENT_183
+	const EVENT_CELADON_GAME_CORNER_GRUNT_LEFT ; reused unused EVENT_17F; preserve save layout
+	const EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B1F ; reused unused EVENT_180; preserve save layout
+	const EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B2F ; reused unused EVENT_181; preserve save layout
+	const EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B3F ; reused unused EVENT_182; preserve save layout
+	const EVENT_GOT_LIFT_KEY ; reused unused EVENT_183; preserve save layout
 	const EVENT_184
 	const EVENT_185
 	const EVENT_186
@@ -2292,6 +2292,14 @@ DEF EVENT_BRUNOS_ROOM_BOULDER_1_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 DEF EVENT_BRUNOS_ROOM_BOULDER_2_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 DEF EVENT_BRUNOS_ROOM_BOULDER_3_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
 DEF EVENT_BRUNOS_ROOM_BOULDER_4_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_4
+
+; Rocket outside Celadon's Game Corner: recomputed on every entry from
+; EVENT_CELADON_GAME_CORNER_GRUNT_LEFT.
+DEF EVENT_CELADON_CITY_GRUNT_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+
+; The Lift Key lies on Rocket Hideout B2F from beating the grunt who has it until
+; it is picked up; recomputed on every entry.
+DEF EVENT_ROCKET_HIDEOUT_B2F_LIFT_KEY_HIDDEN EQU EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 
 ; One-time encounter in Kiyo's old training area.
 	const EVENT_MOUNT_MORTAR_DURALUDON

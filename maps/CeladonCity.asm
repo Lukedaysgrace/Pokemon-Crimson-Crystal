@@ -11,18 +11,31 @@
 	const CELADONCITY_BURGLAR
 	const CELADONCITY_CHOICE_SPECS
 	const CELADONCITY_OFFICER
+	const CELADONCITY_ROCKET
 
 CeladonCity_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, .FlyPoint
-	callback MAPCALLBACK_OBJECTS, .GlassesObjects
+	callback MAPCALLBACK_OBJECTS, .Objects
 
 .FlyPoint:
 	setflag ENGINE_FLYPOINT_CELADON
 	return
 
+.Objects:
+	checkevent EVENT_CELADON_GAME_CORNER_GRUNT_LEFT
+	iftrue .HideGrunt
+; He would block the only way out for a player who is already past him.
+	readvar VAR_YCOORD
+	ifless 19, .GlassesObjects
+	ifgreater 20, .GlassesObjects
+	readvar VAR_XCOORD
+	ifless 17, .GlassesObjects
+	ifgreater 21, .GlassesObjects
+.HideGrunt:
+	setevent EVENT_CELADON_CITY_GRUNT_HIDDEN
 .GlassesObjects:
 	disappear CELADONCITY_BURGLAR
 	disappear CELADONCITY_OFFICER
@@ -47,6 +60,27 @@ CeladonCity_MapScripts:
 .HideGlasses:
 	disappear CELADONCITY_CHOICE_SPECS
 	return
+
+CeladonCityGruntScene:
+	checkevent EVENT_CELADON_CITY_GRUNT_HIDDEN
+	iftrue .Done
+	opentext
+	writetext CeladonGruntRightPlaceText
+	waitbutton
+	closetext
+	turnobject CELADONCITY_ROCKET, RIGHT
+	showemote EMOTE_SHOCK, CELADONCITY_ROCKET, 15
+	opentext
+	writetext CeladonGruntNotYouText
+	waitbutton
+	closetext
+	applymovement CELADONCITY_ROCKET, CeladonGruntRunsInsideMovement
+	playsound SFX_ENTER_DOOR
+	disappear CELADONCITY_ROCKET
+	setevent EVENT_CELADON_GAME_CORNER_GRUNT_LEFT
+	waitsfx
+.Done:
+	end
 
 CeladonCityBurglarScene:
 	checkevent EVENT_CELADON_SPECS_BURGLAR_FLED
@@ -227,6 +261,21 @@ CeladonOfficerStepUpMovement:
 CeladonOfficerStepDownMovement:
 	big_step DOWN
 	step_end
+
+CeladonGruntRunsInsideMovement:
+	big_step LEFT
+	big_step LEFT
+	big_step UP
+	step_end
+
+CeladonGruntRightPlaceText:
+	text "I'm sure this is"
+	line "the right place…"
+	done
+
+CeladonGruntNotYouText:
+	text "Oh, not you!"
+	done
 
 CeladonBurglarShoveText:
 	text "Outta my way, kid!"
@@ -518,6 +567,7 @@ CeladonCity_MapEvents:
 	coord_event 10, 30, -1, CeladonCityCrystalCapeCallScript
 	coord_event 34, 10, -1, CeladonCityBurglarScene
 	coord_event 34, 11, -1, CeladonCityBurglarScene
+	coord_event 22, 20, -1, CeladonCityGruntScene
 
 	def_bg_events
 	bg_event 23, 21, BGEVENT_READ, CeladonCitySign
@@ -543,3 +593,4 @@ CeladonCity_MapEvents:
 	object_event 39, 10, SPRITE_BURGLAR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeladonCityBurglarScene, EVENT_CELADON_SPECS_BURGLAR_HIDDEN
 	object_event 34, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityChoiceSpecs, EVENT_CELADON_SPECS_BALL_HIDDEN
 	object_event 33, 10, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityOfficerScript, EVENT_CELADON_SPECS_OFFICER_HIDDEN
+	object_event 20, 20, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityGruntScene, EVENT_CELADON_CITY_GRUNT_HIDDEN

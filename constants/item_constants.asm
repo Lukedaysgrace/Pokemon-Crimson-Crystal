@@ -356,5 +356,6 @@ DEF FULL_HEAL_RED  EQU $34 ; X_SPEED
 	const RETIRED_CARD_CASE
 	const MOOMOO_FUDGE
 	const DUEL_CASE ; the card game's
+	const LIFT_KEY ; Celadon's Rocket Hideout
 DEF NUM_ITEM_INDEXES EQU const_value - 1
 	assert NUM_ITEM_INDEXES < $ff00

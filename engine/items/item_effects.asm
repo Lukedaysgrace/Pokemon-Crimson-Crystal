@@ -274,6 +274,7 @@ ItemEffects:
 	dw NoEffect ; retired $0135
 	dw RestoreHPEffect ; MOOMOO_FUDGE
 	dw DuelCaseEffect ; DUEL_CASE
+	dw NoEffect ; LIFT_KEY
 
 PokeBallEffect:
 	ld a, [wBattleMode]

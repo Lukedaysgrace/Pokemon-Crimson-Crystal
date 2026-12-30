@@ -1,7 +1,58 @@
+	object_const_def
+	const ROCKETHIDEOUTB2F_ROCKET
+	const ROCKETHIDEOUTB2F_LIFT_KEY
+
 RocketHideoutB2F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, .LiftKey
+
+.LiftKey:
+	checkevent EVENT_GOT_LIFT_KEY
+	iftrue .Hide
+	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B2F
+	iftrue .Done
+.Hide:
+	setevent EVENT_ROCKET_HIDEOUT_B2F_LIFT_KEY_HIDDEN
+.Done:
+	return
+
+TrainerRocketHideoutGruntB2F:
+	trainer GRUNTM, GRUNTM_CELADON_HIDEOUT_B2F, EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B2F, RocketHideoutGruntB2FSeenText, RocketHideoutGruntB2FBeatenText, 0, .Script
+
+.Script:
+	checkjustbattled
+	iftrue .DropsKey
+	checkevent EVENT_GOT_LIFT_KEY
+	iftrue .KeyGone
+	jumptextfaceplayer RocketHideoutGruntB2FDroppedKeyText
+
+.KeyGone:
+	jumptextfaceplayer RocketHideoutGruntB2FAfterText
+
+.DropsKey:
+	playsound SFX_TACKLE
+	appear ROCKETHIDEOUTB2F_LIFT_KEY
+	waitsfx
+	opentext
+	writetext RocketHideoutGruntB2FDroppedKeyText
+	waitbutton
+	closetext
+	end
+
+RocketHideoutB2FLiftKey:
+	opentext
+	verbosegiveitem LIFT_KEY
+	iffalse .NoRoom
+	setevent EVENT_GOT_LIFT_KEY
+	closetext
+	disappear ROCKETHIDEOUTB2F_LIFT_KEY
+	end
+
+.NoRoom:
+	closetext
+	end
 
 ; Stepping on an arrow spins the player along Rage Blue's fixed route from that
 ; tile (RocketHideout2ArrowTilePlayerMovement).
@@ -360,6 +411,31 @@ RocketHideoutB2FArrow36Movement:
 	spin_steps LEFT, 10
 	step_end
 
+RocketHideoutGruntB2FSeenText:
+	text "I've got the LIFT"
+	line "KEY, so I'm never"
+	cont "late for cards."
+
+	para "Until you showed"
+	line "up, that is!"
+	done
+
+RocketHideoutGruntB2FBeatenText:
+	text "I should've taken"
+	line "the lift!"
+	done
+
+RocketHideoutGruntB2FDroppedKeyText:
+	text "Oh no! I dropped"
+	line "the LIFT KEY!"
+	done
+
+RocketHideoutGruntB2FAfterText:
+	text "Now I have to walk"
+	line "down like everyone"
+	cont "else…"
+	done
+
 RocketHideoutB2F_MapEvents:
 	db 0, 0 ; filler
 
@@ -418,3 +494,5 @@ RocketHideoutB2F_MapEvents:
 	def_bg_events
 
 	def_object_events
+	object_event 24, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerRocketHideoutGruntB2F, -1
+	object_event 23, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketHideoutB2FLiftKey, EVENT_ROCKET_HIDEOUT_B2F_LIFT_KEY_HIDDEN

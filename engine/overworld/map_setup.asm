@@ -137,6 +137,8 @@ UpdateSavedMapObjects:
 	jr z, .Reload
 	ld a, [wMapGroup]
 .CheckOtherMaps:
+	cp GROUP_CELADON_CITY
+	jr z, .CheckCeladon
 	cp GROUP_VERMILION_GYM
 	jr z, .CheckVermilionGym
 	cp GROUP_MAHOGANY_TOWN
@@ -173,6 +175,14 @@ UpdateSavedMapObjects:
 	ret nz
 	ld a, [wMap15ObjectSprite]
 	and a
+	ret z
+	jr .Reload
+.CheckCeladon:
+	ld a, [wMapNumber]
+	cp MAP_CELADON_CITY
+	ret nz
+	ld a, [wMap13ObjectSprite]
+	cp SPRITE_ROCKET
 	ret z
 	jr .Reload
 .CheckVermilionGym:

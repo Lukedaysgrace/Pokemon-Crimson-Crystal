@@ -313,7 +313,12 @@ ItemDescriptions:
 	dw QuestionMarkDesc ; retired $0135
 	dw MoomooFudgeDesc
 	dw DuelCaseDesc
+	dw LiftKeyDesc
 	assert_table_length NUM_ITEM_INDEXES
+
+LiftKeyDesc:
+	db   "Runs the lift in"
+	next "ROCKET's hideout.@"
 
 DuelCaseDesc:
 	db   "Holds your decks"

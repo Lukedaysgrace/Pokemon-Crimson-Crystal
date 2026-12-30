@@ -267,26 +267,30 @@ TrainerGruntM1WhenTalkText:
 	done
 
 GruntM2SeenText:
-	text "Quit taking SLOW-"
-	line "POKETAILS?"
+	text "Hyuck-hyuck-hyuck!"
+	line "A kid? Down here?"
 
-	para "If we obeyed you,"
-	line "TEAM ROCKET's rep"
-	cont "would be ruined!"
+	para "It's dark in this"
+	line "WELL, isn't it?"
+
+	para "Ever get the feel-"
+	line "ing you're being"
+	cont "watched?"
 	done
 
 GruntM2BeatenText:
-	text "Just…"
-	line "Too strong…"
+	text "Hyuck-hyuck-hyuck!"
+	line "Not even spooked!"
 	done
 
 GruntM2AfterBattleText:
-	text "We need the money,"
-	line "but selling SLOW-"
-	cont "POKETAILS?"
+	text "Hyuck-hyuck-hyuck!"
 
-	para "It's tough being a"
-	line "ROCKET GRUNT!"
+	para "My ghosts are just"
+	line "little tykes now."
+
+	para "Wait until they"
+	line "grow up!"
 	done
 
 GruntF1SeenText:

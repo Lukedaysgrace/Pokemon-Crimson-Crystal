@@ -311,4 +311,5 @@ ItemNames::
 	li "?@" ; retired $0135
 	li "MOOMOO FUDGE@"
 	li "DUEL CASE@"
+	li "LIFT KEY@"
 	assert_list_length NUM_ITEM_INDEXES

@@ -21,6 +21,33 @@ RocketHideoutB4F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, .BackRoomDoor
+
+; The door Rage Blue puts here opens once the three grunts upstairs are beaten.
+.BackRoomDoor:
+	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B1F
+	iffalse .Locked
+	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B2F
+	iffalse .Locked
+	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B3F
+	iffalse .Locked
+	return
+
+.Locked:
+	changeblock 24, 10, $01 ; locked door
+	return
+
+RocketClubBackRoomDoor:
+	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B1F
+	iffalse .Locked
+	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B2F
+	iffalse .Locked
+	checkevent EVENT_BEAT_ROCKET_HIDEOUT_GRUNT_B3F
+	iffalse .Locked
+	end
+
+.Locked:
+	jumptext RocketClubBackRoomDoorText
 
 ; They turn back to the table afterwards.
 RocketClubVinceScript:
@@ -530,6 +557,13 @@ RocketClubLookoutText:
 	cont "there's a chair."
 	done
 
+RocketClubBackRoomDoorText:
+	text "It's locked tight."
+
+	para "“Beat all 3 GRUNTS"
+	line "upstairs first.”"
+	done
+
 RocketClubPosterText:
 	text "It's the old TEAM"
 	line "ROCKET poster."
@@ -588,6 +622,8 @@ RocketHideoutB4F_MapEvents:
 	bg_event 11, 21, BGEVENT_READ, RocketClubPoolTable
 	bg_event 12, 21, BGEVENT_READ, RocketClubPoolTable
 	bg_event 13, 21, BGEVENT_READ, RocketClubPoolTable
+	bg_event 24, 11, BGEVENT_READ, RocketClubBackRoomDoor
+	bg_event 25, 11, BGEVENT_READ, RocketClubBackRoomDoor
 	bg_event 14,  0, BGEVENT_READ, RocketClubPoster
 	bg_event 25,  0, BGEVENT_READ, RocketClubPoster
 	bg_event 12,  7, BGEVENT_READ, RocketClubPoster
@@ -615,15 +651,15 @@ RocketHideoutB4F_MapEvents:
 
 	def_object_events
 	object_event 10,  5, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubVinceScript, -1
-	object_event 13,  5, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubRoxyScript, -1
+	object_event 13,  5, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubRoxyScript, -1
 	object_event  9, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubMiloScript, -1
-	object_event  9, 14, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubTessScript, -1
+	object_event  9, 14, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubTessScript, -1
 	object_event 12, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubRicoScript, -1
-	object_event 12, 14, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubJadeScript, -1
+	object_event 12, 14, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubJadeScript, -1
 	object_event 24,  5, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubDexScript, -1
-	object_event 27,  5, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubNoraScript, -1
+	object_event 27,  5, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubNoraScript, -1
 	object_event  9, 20, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubPoolPlayerScript, -1
 	object_event 14, 20, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubPoolPlayer2Script, -1
-	object_event 17, 21, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubStallerScript, -1
-	object_event 20, 21, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubSnacksScript, -1
+	object_event 17, 21, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubStallerScript, -1
+	object_event 20, 21, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubSnacksScript, -1
 	object_event 20, 12, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubLookoutScript, -1

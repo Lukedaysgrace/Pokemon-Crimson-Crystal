@@ -673,8 +673,11 @@ GruntF5AfterBattleText:
 GruntM28SeenText:
 	text "Hyuck-hyuck-hyuck!"
 
-	para "You're challenging"
-	line "me to a battle?"
+	para "You're that kid"
+	line "from the WELL!"
+
+	para "Back for another"
+	line "scare, are you?"
 
 	para "Hah! You're nuts,"
 	line "but you have guts!"
