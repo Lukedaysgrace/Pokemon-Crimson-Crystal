@@ -22,11 +22,11 @@ TURNED = {'LEFT': 8, 'RIGHT': 12}
 class Hideout(Room):
     def __init__(self):
         text = (ROOT / 'maps/RocketHideoutB4F.asm').read_text()
-        self.constant, self.size, across = MAP, (30, 24), 15
+        self.constant, self.size, across = MAP, (30, 26), 15
         blocks = (ROOT / 'maps/RocketHideoutB4F.ablk').read_bytes()
         collision = re.findall(r'tilecoll (\w+), (\w+), (\w+), (\w+)',
                                (ROOT / 'data/tilesets/rocket_club_collision.asm').read_text())
-        self.walls = {(x, y) for y in range(24) for x in range(30)
+        self.walls = {(x, y) for y in range(26) for x in range(30)
                       if collision[blocks[y // 2 * across + x // 2]][y % 2 * 2 + x % 2] in ('WALL', 'COUNTER')}
         self.warps = [(int(x), int(y), to) for x, y, to in
                       re.findall(r'warp_event\s+(\d+),\s+(\d+), (\w+)', text)]
@@ -59,13 +59,13 @@ def main():
         return c.read('wObject1Direction', (c.read(f'wMap{n}ObjectStructID') - 1) * size) & 12
 
     c.check(room.kinds == {'SCRIPT'} and len(room.duelists) == 8, 'eight duelists, and nobody who battles')
-    c.warp(MAP, 24, 14)
+    c.warp(MAP, 24, 16)
     c.tick(60)
     picture('lift')
 
     c.check([c.talk(room, s) for s, _ in room.duelists] == [[]] * 8, 'nobody duels without a deck')
     c.special('CardStarterDeck', 0)
-    c.warp(MAP, 24, 14)
+    c.warp(MAP, 24, 16)
     c.tick(60)
 
     c.win = False
@@ -88,9 +88,9 @@ def main():
         c.check(c.use(room, x, y) == [], f'{script} at {(x, y)}')
     picture('signs')
 
-    for goal, last, to in (((24, 14), 'down', 'ROCKET_HIDEOUT_ELEVATOR'),
-                           ((25, 14), 'down', 'ROCKET_HIDEOUT_ELEVATOR')):
-        c.warp(MAP, 18, 8)
+    for goal, last, to in (((24, 16), 'down', 'ROCKET_HIDEOUT_ELEVATOR'),
+                           ((25, 16), 'down', 'ROCKET_HIDEOUT_ELEVATOR')):
+        c.warp(MAP, 18, 10)
         c.tick(40)
         c.walk(room.path(c.at, {goal}, set(c.shown(room))))
         for _ in range(3):

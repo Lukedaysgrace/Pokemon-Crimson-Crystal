@@ -171,6 +171,9 @@ RocketClubVinceWonText:
 RocketClubVinceAfterText:
 	text "Good game. Beats"
 	line "lifting wallets."
+
+	para "Nora's is the deck"
+	line "to beat, though."
 	done
 
 RocketClubVinceLostText:
@@ -425,6 +428,10 @@ RocketClubDexWonText:
 RocketClubDexAfterText:
 	text "Now I know how it"
 	line "feels. Rude!"
+
+	para "Nora's worse. Her"
+	line "MEWTWO robs me"
+	cont "blind every night."
 	done
 
 RocketClubDexLostText:
@@ -502,6 +509,10 @@ RocketClubPoolPlayer2Text:
 
 	para "I've bought dinner"
 	line "all week."
+
+	para "Still cheaper than"
+	line "betting against"
+	cont "Nora."
 	done
 
 RocketClubStallerText:
@@ -509,6 +520,9 @@ RocketClubStallerText:
 
 	para "It's been my turn"
 	line "for ten minutes."
+
+	para "What would Nora"
+	line "do? Win, I guess."
 	done
 
 RocketClubSnacksText:
@@ -573,56 +587,56 @@ RocketHideoutB4F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 24, 15, ROCKET_HIDEOUT_ELEVATOR, 1
-	warp_event 25, 15, ROCKET_HIDEOUT_ELEVATOR, 2
+	warp_event 24, 17, ROCKET_HIDEOUT_ELEVATOR, 1
+	warp_event 25, 17, ROCKET_HIDEOUT_ELEVATOR, 2
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 10, 19, BGEVENT_READ, RocketClubPoolTable
-	bg_event 11, 19, BGEVENT_READ, RocketClubPoolTable
-	bg_event 12, 19, BGEVENT_READ, RocketClubPoolTable
-	bg_event 13, 19, BGEVENT_READ, RocketClubPoolTable
 	bg_event 10, 21, BGEVENT_READ, RocketClubPoolTable
 	bg_event 11, 21, BGEVENT_READ, RocketClubPoolTable
 	bg_event 12, 21, BGEVENT_READ, RocketClubPoolTable
 	bg_event 13, 21, BGEVENT_READ, RocketClubPoolTable
-	bg_event 14,  0, BGEVENT_READ, RocketClubPoster
-	bg_event 25,  0, BGEVENT_READ, RocketClubPoster
-	bg_event 12,  7, BGEVENT_READ, RocketClubPoster
-	bg_event 14, 16, BGEVENT_READ, RocketClubPoster
-	bg_event 17,  1, BGEVENT_READ, RocketClubStatue
-	bg_event 20,  1, BGEVENT_READ, RocketClubStatue
-	bg_event 24,  1, BGEVENT_READ, RocketClubStatue
-	bg_event 26,  1, BGEVENT_READ, RocketClubStatue
-	bg_event 12,  1, BGEVENT_READ, RocketClubShelf
-	bg_event 13,  1, BGEVENT_READ, RocketClubShelf
-	bg_event 22,  1, BGEVENT_READ, RocketClubShelf
-	bg_event 23,  1, BGEVENT_READ, RocketClubShelf
-	bg_event 27,  1, BGEVENT_READ, RocketClubShelf
-	bg_event 28,  1, BGEVENT_READ, RocketClubShelf
-	bg_event 12, 17, BGEVENT_READ, RocketClubShelf
-	bg_event 13, 17, BGEVENT_READ, RocketClubShelf
-	bg_event 16, 17, BGEVENT_READ, RocketClubShelf
-	bg_event 17, 17, BGEVENT_READ, RocketClubShelf
-	bg_event 10,  1, BGEVENT_READ, RocketClubCrates
-	bg_event  9,  2, BGEVENT_READ, RocketClubCrates
-	bg_event  9, 17, BGEVENT_READ, RocketClubCrates
-	bg_event 10, 17, BGEVENT_READ, RocketClubCrates
-	bg_event 28,  9, BGEVENT_READ, RocketClubCrates
-	bg_event 28, 10, BGEVENT_READ, RocketClubCrates
+	bg_event 10, 23, BGEVENT_READ, RocketClubPoolTable
+	bg_event 11, 23, BGEVENT_READ, RocketClubPoolTable
+	bg_event 12, 23, BGEVENT_READ, RocketClubPoolTable
+	bg_event 13, 23, BGEVENT_READ, RocketClubPoolTable
+	bg_event 14,  2, BGEVENT_READ, RocketClubPoster
+	bg_event 25,  2, BGEVENT_READ, RocketClubPoster
+	bg_event 12,  9, BGEVENT_READ, RocketClubPoster
+	bg_event 14, 18, BGEVENT_READ, RocketClubPoster
+	bg_event 17,  3, BGEVENT_READ, RocketClubStatue
+	bg_event 20,  3, BGEVENT_READ, RocketClubStatue
+	bg_event 24,  3, BGEVENT_READ, RocketClubStatue
+	bg_event 26,  3, BGEVENT_READ, RocketClubStatue
+	bg_event 12,  3, BGEVENT_READ, RocketClubShelf
+	bg_event 13,  3, BGEVENT_READ, RocketClubShelf
+	bg_event 22,  3, BGEVENT_READ, RocketClubShelf
+	bg_event 23,  3, BGEVENT_READ, RocketClubShelf
+	bg_event 27,  3, BGEVENT_READ, RocketClubShelf
+	bg_event 28,  3, BGEVENT_READ, RocketClubShelf
+	bg_event 12, 19, BGEVENT_READ, RocketClubShelf
+	bg_event 13, 19, BGEVENT_READ, RocketClubShelf
+	bg_event 16, 19, BGEVENT_READ, RocketClubShelf
+	bg_event 17, 19, BGEVENT_READ, RocketClubShelf
+	bg_event 10,  3, BGEVENT_READ, RocketClubCrates
+	bg_event  9,  4, BGEVENT_READ, RocketClubCrates
+	bg_event  9, 19, BGEVENT_READ, RocketClubCrates
+	bg_event 10, 19, BGEVENT_READ, RocketClubCrates
+	bg_event 28, 11, BGEVENT_READ, RocketClubCrates
+	bg_event 28, 12, BGEVENT_READ, RocketClubCrates
 
 	def_object_events
-	object_event 10,  5, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubVinceScript, -1
-	object_event 13,  5, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubRoxyScript, -1
-	object_event  9, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubMiloScript, -1
-	object_event  9, 14, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubTessScript, -1
-	object_event 12, 11, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubRicoScript, -1
-	object_event 12, 14, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubJadeScript, -1
-	object_event 24,  5, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubDexScript, -1
-	object_event 27,  5, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubNoraScript, -1
-	object_event  9, 20, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubPoolPlayerScript, -1
-	object_event 14, 20, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubPoolPlayer2Script, -1
-	object_event 17, 21, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubStallerScript, -1
-	object_event 20, 21, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubSnacksScript, -1
-	object_event 20, 12, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubLookoutScript, -1
+	object_event 10,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubVinceScript, -1
+	object_event 13,  7, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubRoxyScript, -1
+	object_event  9, 13, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubMiloScript, -1
+	object_event  9, 16, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubTessScript, -1
+	object_event 12, 13, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubRicoScript, -1
+	object_event 12, 16, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubJadeScript, -1
+	object_event 24,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubDexScript, -1
+	object_event 27,  7, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubNoraScript, -1
+	object_event  9, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubPoolPlayerScript, -1
+	object_event 14, 22, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubPoolPlayer2Script, -1
+	object_event 17, 23, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubStallerScript, -1
+	object_event 20, 23, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RocketClubSnacksScript, -1
+	object_event 20, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketClubLookoutScript, -1
