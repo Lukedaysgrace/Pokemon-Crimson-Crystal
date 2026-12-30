@@ -8,6 +8,20 @@ from club_checks import Room, enter
 from crimson import Crimson, ROOT
 
 
+def entrance_frames(c, constant):
+    # These bank-zero tiles are replaced during VBlank. No other club uses them.
+    frames = {}
+    for label, count, owner, slots in (
+        ('WaterTileFrames', 4, 'TCG_WATER_CLUB_ENTRANCE', [0x5f]),
+        ('LavaBubbleFrames', 5, 'TCG_FIRE_CLUB_ENTRANCE', [0x48, 0x49, 0x4c, 0x4d, 0x5b, 0x5c, 0x5d, 0x5e]),
+    ):
+        bank, start = c.sym[label]
+        valid = {c.block(bank, addr, addr + 15) for addr in range(start, start + count * 16, 16)}
+        for slot in slots:
+            frames[0, slot] = valid if owner == constant else set()
+    return frames
+
+
 def check_room(c, constant, maps):
     name = Room.names[constant]
     room = enter(c, constant)
@@ -27,10 +41,13 @@ def check_room(c, constant, maps):
             bank, tile = (attrs[i] >> 3) & 1, meta[i]
             assert tile < (128 if bank else 96) and attrs[i] & 7 != 7, (block, i)
             used.add((bank, tile))
+    animated = entrance_frames(c, constant) if tileset == 'entrance' else {}
+    assert used.intersection(animated) == {key for key, frames in animated.items() if frames}
     for bank, tile in sorted(used):
         start = 16 * (bank * 128 + tile)
         actual = c.block(bank, 0x9000 + tile * 16, 0x900f + tile * 16)
-        assert actual == tiles[start:start + 16], ('VRAM', bank, tile)
+        expected = animated.get((bank, tile), {tiles[start:start + 16]})
+        assert actual in expected, ('VRAM', bank, tile)
 
     rgb = re.findall(r'(\d+),(\d+),(\d+)', (ROOT / f'maps/{name}.pal').read_text())
     expected = b''.join((int(r) | int(g) << 5 | int(b) << 10).to_bytes(2, 'little')

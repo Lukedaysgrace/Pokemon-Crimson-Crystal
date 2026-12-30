@@ -1,4 +1,4 @@
-; The card clubs, from the original game. Made by tools/tcg/clubs.py.
+; Imported with tools/tcg/clubs.py. The eight clubs and entrances have custom art.
 
 
 SECTION "Card Club Tilesets 1", ROMX
@@ -12,6 +12,7 @@ INCLUDE "data/tilesets/tcg_mason_laboratory_collision.asm"
 TilesetTcgMasonLaboratoryAttr:
 	INCBIN "data/tilesets/tcg_mason_laboratory_attributes.bin"
 
+; The entrances share graphics but each has its own set of themed blocks.
 TilesetTcgEntranceGFX:
 	INCBIN "gfx/tilesets/tcg_entrance.2bpp.lz"
 TilesetTcgEntranceMeta:
@@ -20,6 +21,8 @@ TilesetTcgEntranceColl:
 INCLUDE "data/tilesets/tcg_entrance_collision.asm"
 TilesetTcgEntranceAttr:
 	INCBIN "data/tilesets/tcg_entrance_attributes.bin"
+
+SECTION "Card Club Main Rooms", ROMX
 
 TilesetTcgRockClubGFX:
 	INCBIN "gfx/tilesets/tcg_rock_club.2bpp.lz"

@@ -364,7 +364,6 @@ TilesetFuchsiaGymAnim:
 TilesetHotelAnim:
 TilesetRocketClubAnim:
 TilesetTcgMasonLaboratoryAnim:
-TilesetTcgEntranceAnim:
 TilesetTcgRockClubAnim:
 TilesetTcgGrassClubAnim:
 TilesetTcgLightningClubAnim:
@@ -382,6 +381,20 @@ TilesetTcgHallOfHonorAnim:
 	dw NULL,  WaitTileAnimation
 	dw NULL,  WaitTileAnimation
 	dw NULL,  DoneTileAnimation
+
+TilesetTcgEntranceAnim:
+; Only the Fire and Water entrances use these slots in the shared tileset.
+	dw vTiles2 tile $5f, AnimateWaterTile
+	dw vTiles2 tile $48, AnimateDragonLava0
+	dw vTiles2 tile $49, AnimateDragonLava1
+	dw vTiles2 tile $4c, AnimateDragonLava2
+	dw vTiles2 tile $4d, AnimateDragonLava3
+	dw vTiles2 tile $5b, AnimateDragonLava4
+	dw vTiles2 tile $5c, AnimateDragonLava5
+	dw vTiles2 tile $5d, AnimateDragonLava6
+	dw vTiles2 tile $5e, AnimateDragonLava7
+	dw NULL, StandingTileFrame8
+	dw NULL, DoneTileAnimation
 
 ; Rocket Hideout: the arrow tiles flash while the player spins on them.
 TilesetRocketHideoutAnim:
