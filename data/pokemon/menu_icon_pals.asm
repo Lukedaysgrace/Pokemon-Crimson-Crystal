@@ -513,3 +513,4 @@ MonMenuIconPals:
 	icon_pals BLUE  , GRAY   ; BELDUM
 	icon_pals BLUE  , GRAY   ; METANG
 	icon_pals BLUE  , GRAY   ; METAGROSS
+	icon_pals RED,    BROWN  ; SLITHER_WING

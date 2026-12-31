@@ -508,4 +508,5 @@ FollowerColors::
 	RGB 12,16,26,  0, 8,21, 22,22,24, 11,11,14 ; BELDUM
 	RGB 12,16,26,  0, 8,21, 22,22,24, 11,11,14 ; METANG
 	RGB 12,16,26,  0, 8,21, 22,22,24, 11,11,14 ; METAGROSS
+	RGB 11,23,31, 31,14, 4, 23,13,31, 25,18, 1 ; SLITHER_WING
 	assert @ - FollowerColors == NUM_POKEMON * 4 * 2, "FollowerColors size"

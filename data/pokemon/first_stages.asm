@@ -506,4 +506,5 @@ FirstEvoStages::
 	dw BELDUM ; BELDUM
 	dw BELDUM ; METANG
 	dw BELDUM ; METAGROSS
+	dw LARVESTA ; SLITHER_WING
 	assert_table_length NUM_POKEMON

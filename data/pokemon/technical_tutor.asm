@@ -505,6 +505,7 @@ TechnicalTutorPointers::
 	dba TechnicalTutor_None ; BELDUM
 	dba TechnicalTutor_METANG ; METANG
 	dba TechnicalTutor_METANG ; METAGROSS
+	dba TechnicalTutor_SLITHER_WING ; SLITHER_WING
 assert (@ - TechnicalTutorPointers) == NUM_POKEMON * 3
 
 SECTION "Blackthorn Tutor Moves 1", ROMX
@@ -12331,4 +12332,24 @@ TechnicalTutor_METANG:
 	dw PSYCH_UP
 	dw ROCK_SLIDE
 	dw SNORE
+	dw 0
+
+TechnicalTutor_SLITHER_WING:
+	dw ACROBATICS
+	dw AERIAL_ACE
+	dw BODY_PRESS
+	dw BODY_SLAM
+	dw BRICK_BREAK
+	dw BUG_BUZZ
+	dw CLOSE_COMBAT
+	dw ENDURE
+	dw GIGA_DRAIN
+	dw HEAT_CRASH
+	dw HEAT_WAVE
+	dw HEAVY_SLAM
+	dw HURRICANE
+	dw LOW_KICK
+	dw REVERSAL
+	dw U_TURN
+	dw WILD_CHARGE
 	dw 0

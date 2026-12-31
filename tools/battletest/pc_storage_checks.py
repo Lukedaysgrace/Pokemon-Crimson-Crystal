@@ -871,6 +871,12 @@ def browse_all_boxes(ui, rom, check, expected):
                 species = mon.species
                 if species == con.species_index('BUTTERFREE') and not mon.raw[ui.o['unused']] & 0x40:
                     species = female_butterfree
+                elif species == con.species_index('UNOWN'):
+                    # letter forms (UNOWN_ICON_FORMS + 1-26), from the DVs
+                    atkdef, spdspc = mon.raw[ui.o['dvs']:ui.o['dvs'] + 2]
+                    middle = ((atkdef >> 5 & 3) << 6 | (atkdef >> 1 & 3) << 4
+                              | (spdspc >> 5 & 3) << 2 | (spdspc >> 1 & 3))
+                    species = female_butterfree + middle // 10 + 1
                 want = species | (0x8000 if mon.egg else 0) | (0x4000 if mon.raw[ui.o['unused']] & 0x80 else 0)
             if entry != want:
                 bad.append((box, slot, hex(entry), hex(want)))

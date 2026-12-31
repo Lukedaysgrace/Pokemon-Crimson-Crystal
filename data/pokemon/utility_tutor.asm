@@ -506,5 +506,6 @@ UtilityTutorCompatibility:
 	db %00000000 ; BELDUM
 	db %00001111 ; METANG
 	db %00001111 ; METAGROSS
+	db %00000011 ; SLITHER_WING
 UtilityTutorCompatibilityEnd:
 	assert UtilityTutorCompatibilityEnd - UtilityTutorCompatibility == NUM_POKEMON

@@ -513,6 +513,7 @@ FollowerSpritePointers:
 	dba BeldumFollowerGFX ; BELDUM
 	dba MetangFollowerGFX ; METANG
 	dba MetagrossFollowerGFX ; METAGROSS
+	dba SlitherWingFollowerGFX ; SLITHER_WING
 	assert @ - FollowerSpritePointers == NUM_POKEMON * 3, "FollowerSpritePointers size"
 
 FollowerUnownSpritePointers:
@@ -1057,6 +1058,7 @@ FollowerPalettes:
 	db PAL_OW_BLUE ; BELDUM
 	db PAL_OW_BLUE ; METANG
 	db PAL_OW_BLUE ; METAGROSS
+	db PAL_OW_RED ; SLITHER_WING
 	assert @ - FollowerPalettes == NUM_POKEMON, "FollowerPalettes size"
 
 FollowerShinyPalettes:
@@ -1566,6 +1568,7 @@ FollowerShinyPalettes:
 	db PAL_OW_BROWN ; BELDUM
 	db PAL_OW_BROWN ; METANG
 	db PAL_OW_BROWN ; METAGROSS
+	db PAL_OW_ROCK ; SLITHER_WING
 	assert @ - FollowerShinyPalettes == NUM_POKEMON, "FollowerShinyPalettes size"
 
 FollowerBallGFX:

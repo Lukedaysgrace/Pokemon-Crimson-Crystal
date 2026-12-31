@@ -1515,6 +1515,11 @@ SECTION "Metagross Pics", ROMX
 MetagrossFrontpic: INCBIN "gfx/pokemon/metagross/front.animated.2bpp.lz"
 MetagrossBackpic: INCBIN "gfx/pokemon/metagross/back.2bpp.lz"
 
+SECTION "Slither Wing Pics", ROMX
+
+SlitherWingFrontpic: INCBIN "gfx/pokemon/slither_wing/front.animated.2bpp.lz"
+SlitherWingBackpic: INCBIN "gfx/pokemon/slither_wing/back.2bpp.lz"
+
 ; Female Butterfree is a gender appearance form of BUTTERFREE, not a species.
 SECTION "Butterfree Female Pics", ROMX
 

@@ -524,12 +524,16 @@ DEF JOHTO_POKEMON EQU const_value
 	const BELDUM            ;
 	const METANG            ;
 	const METAGROSS         ;
+	const SLITHER_WING      ; Larvesta's Sun Stone evolution
 DEF NUM_POKEMON EQU const_value + -1
 DEF NUM_POKEDEX_ENTRIES EQU NUM_POKEMON - 2 ; Excludes the two internal forms
 
 ; Gender forms aren't species. Only pics, animations and palettes use this
 ; extra slot, after the last species.
 DEF BUTTERFREE_FEMALE_FORM EQU NUM_POKEMON + 1
+
+; Bill's PC gives Unown's letters (1-26) icon numbers after that.
+DEF UNOWN_ICON_FORMS EQU BUTTERFREE_FEMALE_FORM
 
 DEF EGG EQU -3
 

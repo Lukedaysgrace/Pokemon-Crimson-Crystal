@@ -833,3 +833,6 @@ MetangFollowerGFX::
 	INCBIN "gfx/followers/508_metang.2bpp"
 MetagrossFollowerGFX::
 	INCBIN "gfx/followers/509_metagross.2bpp"
+; Stand-in: a copy of Volcarona's sheet until there is a Slither Wing one.
+SlitherWingFollowerGFX::
+	INCBIN "gfx/followers/510_slither_wing.2bpp"

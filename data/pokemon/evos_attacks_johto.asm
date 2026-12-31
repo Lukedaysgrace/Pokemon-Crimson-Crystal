@@ -3031,6 +3031,7 @@ EvosAttacksPointers2C::
 	dw BeldumEvosAttacks
 	dw MetangEvosAttacks
 	dw MetagrossEvosAttacks
+	dw SlitherWingEvosAttacks
 	assert_table_length NUM_POKEMON - SEVIPER
 
 ; Spheal line restored from the pre-swap learnsets.
@@ -5547,6 +5548,7 @@ ConkeldurrEvosAttacks:
 
 LarvestaEvosAttacks:
 	dbbw EVOLVE_LEVEL, 35, VOLCARONA
+	dbbw EVOLVE_ITEM, SUN_STONE, SLITHER_WING
 	db 0 ; no more evolutions
 	dbw 1, EMBER
 	dbw 1, STRING_SHOT
@@ -9194,4 +9196,25 @@ AronEvosAttacks:
 	dbw 34, IRON_TAIL
 	dbw 40, DOUBLE_EDGE
 	dbw 52, HEAVY_SLAM
+	db 0 ; no more level-up moves
+
+SlitherWingEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, BUG_BITE
+	dbw 1, EMBER
+	dbw 1, GUST
+	dbw 7, POISONPOWDER
+	dbw 7, STUN_SPORE
+	dbw 14, FLAME_CHARGE
+	dbw 21, STOMP
+	dbw 28, LOW_SWEEP
+	dbw 35, MORNING_SUN
+	dbw 42, LUNGE
+	dbw 49, SUPERPOWER
+	dbw 56, BULK_UP
+	dbw 63, DUALWINGBEAT
+	dbw 70, FIRST_IMPRESSION
+	dbw 77, WHIRLWIND
+	dbw 84, LEECH_LIFE
+	dbw 91, THRASH
 	db 0 ; no more level-up moves

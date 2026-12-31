@@ -505,6 +505,7 @@ AnimationIdlePointers:
 	dba BeldumAnimationIdle
 	dba MetangAnimationIdle
 	dba MetagrossAnimationIdle
+	dba SlitherWingAnimationIdle
 	assert_table_length NUM_POKEMON
 ; Gender appearance forms (graphics-only rows past the last species)
 ButterfreeFemaleAnimationIdlePointer:

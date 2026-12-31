@@ -506,4 +506,5 @@ PokedexDataPointerTable:
 	dba BeldumPokedexEntry
 	dba MetangPokedexEntry
 	dba MetagrossPokedexEntry
+	dba SlitherWingPokedexEntry
 	assert_table_length NUM_POKEMON

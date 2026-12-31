@@ -561,4 +561,5 @@ INCLUDE "data/pokemon/base_stats/walrein.asm"
 INCLUDE "data/pokemon/base_stats/beldum.asm"
 INCLUDE "data/pokemon/base_stats/metang.asm"
 INCLUDE "data/pokemon/base_stats/metagross.asm"
+INCLUDE "data/pokemon/base_stats/slither_wing.asm"
 	assert_table_length NUM_POKEMON - MEW

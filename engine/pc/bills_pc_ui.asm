@@ -986,6 +986,7 @@ PCIconLoop:
 	farcall GetStorageBoxSpecies ; hl = index, a = flags, z = empty
 	jr z, .blank
 	call BillsPC_GetFormPaletteIndex
+	call .GetUnownForm
 	ld d, h
 	ld e, l
 	bit SAVEMON_IS_EGG_F, a
@@ -1031,6 +1032,20 @@ PCIconLoop:
 	inc a
 	cp c
 	jr nz, .loop
+	ret
+
+.GetUnownForm:
+; Give an Unown (hl = index) in slot c of box b the icon number of its letter.
+	push af
+	ld a, l
+	cp LOW(UNOWN)
+	jr nz, .not_unown
+	ld a, h
+	cp HIGH(UNOWN)
+	jr nz, .not_unown
+	farcall GetStorageBoxUnownForm
+.not_unown
+	pop af
 	ret
 
 .GetStagingAddr:
@@ -1220,11 +1235,16 @@ BillsPC_GetMenuIconPointer:
 	and $03
 	ld h, a
 	ld l, e ; hl = index
-	cp HIGH(BUTTERFREE_FEMALE_FORM)
-	jr nz, .got_index
+	; a = number of the form: 0 = female Butterfree, then Unown's letters
 	ld a, l
-	cp LOW(BUTTERFREE_FEMALE_FORM)
-	jr nz, .got_index
+	sub LOW(BUTTERFREE_FEMALE_FORM)
+	ld c, a
+	ld a, h
+	sbc HIGH(BUTTERFREE_FEMALE_FORM)
+	jr c, .got_index
+	ld a, c
+	and a
+	jr nz, .unown
 	ld hl, BUTTERFREE ; both forms share menu icon tiles
 .got_index
 	dec hl
@@ -1240,6 +1260,12 @@ BillsPC_GetMenuIconPointer:
 	inc hl
 	ld a, BANK(MenuIconPointers)
 	jp GetFarHalfword
+
+.unown
+	assert UNOWN_ICON_FORMS == BUTTERFREE_FEMALE_FORM
+	assert UNOWN_ICON_FORMS + NUM_UNOWN < $400
+	farcall_a GetUnownMenuIconPointer
+	ret
 
 BillsPC_GetFormPaletteIndex:
 ; hl = species index, a = shiny/gender flags. Preserve the flags in a.
@@ -1277,6 +1303,13 @@ BillsPC_WritePalette:
 	and $03
 	ld h, a
 	ld l, e
+	; every letter of Unown has the same colors
+	ld a, l
+	sub LOW(UNOWN_ICON_FORMS + 1)
+	ld a, h
+	sbc HIGH(UNOWN_ICON_FORMS + 1)
+	jr c, .got_index
+	ld hl, UNOWN
 .got_index
 	add hl, hl
 	add hl, hl

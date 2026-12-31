@@ -512,4 +512,5 @@ PokemonCries::
 	mon_cry CRY_METAPOD,     $0a0,  $0c0 ; BELDUM
 	mon_cry CRY_LAIRON,      $020,  $120 ; METANG
 	mon_cry CRY_AGGRON,     -$040,  $180 ; METAGROSS
+	mon_cry CRY_VOLCARONA,  -$040,  $140 ; SLITHER_WING
 	assert_table_length NUM_POKEMON

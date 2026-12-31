@@ -504,6 +504,7 @@ FramesPointers:
 	dba BeldumFrames
 	dba MetangFrames
 	dba MetagrossFrames
+	dba SlitherWingFrames
 ; Gender appearance forms (graphics-only rows past the last species)
 ButterfreeFemaleFramesPointer:
 	assert ButterfreeFemaleFramesPointer == FramesPointers + (BUTTERFREE_FEMALE_FORM - 1) * 3

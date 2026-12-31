@@ -1024,6 +1024,8 @@ PokemonPicPointers::
 	dba MetangBackpic
 	dba MetagrossFrontpic
 	dba MetagrossBackpic
+	dba SlitherWingFrontpic
+	dba SlitherWingBackpic
 	assert_table_length NUM_POKEMON + 1 ; from 0
 ; Gender appearance forms (graphics-only rows past the last species)
 ButterfreeFemalePicPointers:

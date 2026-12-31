@@ -509,4 +509,5 @@ PokemonNames::
 	db "BELDUM@@@@"
 	db "METANG@@@@"
 	db "METAGROSS@"
+	db "VOLCARONA@" ; SLITHER_WING
 	assert_table_length NUM_POKEMON

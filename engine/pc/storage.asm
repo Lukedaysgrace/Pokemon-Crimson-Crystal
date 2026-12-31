@@ -473,6 +473,37 @@ GetStorageMon::
 	pop hl
 	ret
 
+GetStorageBoxUnownForm::
+; For icons. in: b = box, c = slot of an Unown.
+; out: hl = UNOWN_ICON_FORMS + its letter. Preserves bc, de.
+	push de
+	push bc
+	ld a, b
+	and a
+	jr z, .party
+	call GetStorageBoxPointer
+	call OpenPokeDB
+	ld bc, SAVEMON_DVS
+	add hl, bc
+	predef GetUnownLetter
+	call CloseSRAM
+	jr .got_letter
+.party
+	ld a, c
+	dec a
+	ld hl, wPartyMon1DVs
+	call GetPartyLocation
+	predef GetUnownLetter
+.got_letter
+	ld a, [wUnownLetter]
+	ld c, a
+	ld b, 0
+	ld hl, UNOWN_ICON_FORMS
+	add hl, bc
+	pop bc
+	pop de
+	ret
+
 GetStorageBoxSpecies::
 ; For icons. in: b = box, c = slot.
 ; out: hl = species index (0 and z if empty), a = SAVEMON flags with bit 7 =

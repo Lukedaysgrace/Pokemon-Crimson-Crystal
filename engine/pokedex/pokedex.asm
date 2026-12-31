@@ -2035,6 +2035,15 @@ GetRegionalDexNumber_DE::
 	ld hl, 0
 	ret
 .found
+	; Slither Wing is a form of Volcarona with the same number, so it and every
+	; later entry are one number lower than their position.
+	ld a, l
+	sub LOW(SlitherWingDexOrder)
+	ld a, h
+	sbc HIGH(SlitherWingDexOrder)
+	jr c, .got_number
+	dec bc
+.got_number
 	ld h, b
 	ld l, c
 	ret

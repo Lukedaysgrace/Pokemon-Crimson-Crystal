@@ -16,6 +16,9 @@ SetMenuMonIconColor:
 	push bc
 	push af
 
+	push hl
+	predef GetUnownLetter ; for GetMenuIconPointer
+	pop hl
 	ld a, [wTempIconSpecies]
 	ld [wCurPartySpecies], a
 	ld d, a
@@ -225,6 +228,10 @@ PartyMenu_InitAnimatedMonIcon:
 
 InitPartyMenuIcon:
 	call LoadPartyMenuMonIconColors
+	ldh a, [hObjectStructIndexBuffer]
+	ld hl, wPartyMon1DVs
+	call GetPartyLocation
+	predef GetUnownLetter ; for GetMenuIconPointer
 	ld a, [wCurIconTile]
 	push af
 	ldh a, [hObjectStructIndexBuffer]
@@ -572,11 +579,21 @@ GetIconPointer:
 	ret
 
 GetMenuIconPointer::
-; a = species (or EGG)
+; a = species (or EGG), wUnownLetter = the letter if it is an Unown
 ; Returns b:hl = menu icon graphics
 	cp EGG
 	jr z, .egg
 	call GetPokemonIndexFromID
+	ld a, l
+	cp LOW(UNOWN)
+	jr nz, .not_unown
+	ld a, h
+	cp HIGH(UNOWN)
+	jr nz, .not_unown
+	ld a, [wUnownLetter]
+	farcall_a GetUnownMenuIconPointer
+	ret
+.not_unown
 	dec hl
 	ld b, h
 	ld c, l

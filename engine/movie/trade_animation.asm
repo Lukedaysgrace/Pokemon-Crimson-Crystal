@@ -774,6 +774,8 @@ TradeAnim_ShowGivemonData:
 	ld a, %11100100 ; 3,2,1,0
 	call DmgToCgbBGPals
 	call TradeAnim_ShowGivemonFrontpic
+	ld hl, wPlayerTrademonDVs
+	predef GetUnownLetter ; for the icon in LoadTradeBubbleGFX
 
 	ld a, [wPlayerTrademonSpecies]
 	call GetCryIndex
@@ -1371,6 +1373,9 @@ LoadTradeBubbleGFX:
 	call DelayFrame
 	ld e, MONICON_TRADE
 	callfar LoadMenuMonIcon
+	; Next is the OT's mon, unless TradeAnim_ShowGivemonData comes first.
+	ld hl, wOTTrademonDVs
+	predef GetUnownLetter
 	ld de, TradeBubbleGFX
 	ld hl, vTiles0 tile $72
 	lb bc, BANK(TradeBubbleGFX), 4

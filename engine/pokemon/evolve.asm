@@ -785,6 +785,7 @@ LearnEvolutionMove:
 	dw GALVANTULA, STICKY_WEB
 	dw DUSCLOPS, SHADOW_PUNCH
 	dw GALLADE, FORCE_PALM
+	dw SLITHER_WING, LOW_SWEEP
 	dw -1
 
 LearnLevelMoves:

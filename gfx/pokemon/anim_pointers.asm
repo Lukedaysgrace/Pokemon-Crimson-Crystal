@@ -505,6 +505,7 @@ AnimationPointers:
 	dba BeldumAnimation
 	dba MetangAnimation
 	dba MetagrossAnimation
+	dba SlitherWingAnimation
 	assert_table_length NUM_POKEMON
 ; Gender appearance forms (graphics-only rows past the last species)
 ButterfreeFemaleAnimationPointer:

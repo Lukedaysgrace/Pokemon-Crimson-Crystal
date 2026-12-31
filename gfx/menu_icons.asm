@@ -459,7 +459,7 @@ ClodsireMenuIcon: INCBIN "gfx/menu_icons/clodsire.2bpp"
 ElectrikeMenuIcon: INCBIN "gfx/menu_icons/electrike.2bpp"
 ManectricMenuIcon: INCBIN "gfx/menu_icons/manectric.2bpp"
 SneaslerMenuIcon: INCBIN "gfx/menu_icons/sneasler.2bpp"
-WatuMenuIcon: INCBIN "gfx/menu_icons/bird.2bpp" ; TODO: gfx/menu_icons/watu.png
+WatuMenuIcon: INCBIN "gfx/menu_icons/watu.2bpp"
 BounsweetMenuIcon: INCBIN "gfx/menu_icons/bounsweet.2bpp"
 SteeneeMenuIcon: INCBIN "gfx/menu_icons/steenee.2bpp"
 TsareenaMenuIcon: INCBIN "gfx/menu_icons/tsareena.2bpp"
@@ -532,3 +532,53 @@ WalreinMenuIcon: INCBIN "gfx/menu_icons/walrein.2bpp"
 BeldumMenuIcon: INCBIN "gfx/menu_icons/beldum.2bpp"
 MetangMenuIcon: INCBIN "gfx/menu_icons/metang.2bpp"
 MetagrossMenuIcon: INCBIN "gfx/menu_icons/metagross.2bpp"
+SlitherWingMenuIcon: INCBIN "gfx/menu_icons/slither_wing.2bpp"
+
+; Unown's icons by letter, in order. See GetUnownMenuIconPointer.
+SECTION "Unown Menu Icons", ROMX
+
+GetUnownMenuIconPointer::
+; a = letter (1-26) -> b:hl = menu icon graphics
+	dec a
+	cp NUM_UNOWN
+	jr c, .got_letter
+	xor a
+.got_letter
+	; hl = a * 8 tiles
+	ld h, a
+	ld l, 0
+	srl h
+	rr l
+	ld bc, UnownMenuIcons
+	add hl, bc
+	ld b, BANK(UnownMenuIcons)
+	ret
+
+UnownMenuIcons:
+	INCBIN "gfx/menu_icons/unown_a.2bpp"
+	INCBIN "gfx/menu_icons/unown_b.2bpp"
+	INCBIN "gfx/menu_icons/unown_c.2bpp"
+	INCBIN "gfx/menu_icons/unown_d.2bpp"
+	INCBIN "gfx/menu_icons/unown_e.2bpp"
+	INCBIN "gfx/menu_icons/unown_f.2bpp"
+	INCBIN "gfx/menu_icons/unown_g.2bpp"
+	INCBIN "gfx/menu_icons/unown_h.2bpp"
+	INCBIN "gfx/menu_icons/unown_i.2bpp"
+	INCBIN "gfx/menu_icons/unown_j.2bpp"
+	INCBIN "gfx/menu_icons/unown_k.2bpp"
+	INCBIN "gfx/menu_icons/unown_l.2bpp"
+	INCBIN "gfx/menu_icons/unown_m.2bpp"
+	INCBIN "gfx/menu_icons/unown_n.2bpp"
+	INCBIN "gfx/menu_icons/unown_o.2bpp"
+	INCBIN "gfx/menu_icons/unown_p.2bpp"
+	INCBIN "gfx/menu_icons/unown_q.2bpp"
+	INCBIN "gfx/menu_icons/unown_r.2bpp"
+	INCBIN "gfx/menu_icons/unown_s.2bpp"
+	INCBIN "gfx/menu_icons/unown_t.2bpp"
+	INCBIN "gfx/menu_icons/unown_u.2bpp"
+	INCBIN "gfx/menu_icons/unown_v.2bpp"
+	INCBIN "gfx/menu_icons/unown_w.2bpp"
+	INCBIN "gfx/menu_icons/unown_x.2bpp"
+	INCBIN "gfx/menu_icons/unown_y.2bpp"
+	INCBIN "gfx/menu_icons/unown_z.2bpp"
+	assert @ - UnownMenuIcons == NUM_UNOWN * 8 tiles

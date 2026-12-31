@@ -307,6 +307,8 @@ NewPokedexOrder:
 	dw CONKELDURR
 	dw LARVESTA
 	dw VOLCARONA
+SlitherWingDexOrder: ; shares the number of the entry before it
+	dw SLITHER_WING
 	dw DEINO
 	dw ZWEILOUS
 	dw HYDREIGON

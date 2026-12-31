@@ -508,4 +508,5 @@ MenuIconPointers:
 	dba BeldumMenuIcon
 	dba MetangMenuIcon
 	dba MetagrossMenuIcon
+	dba SlitherWingMenuIcon
 	assert_table_length NUM_POKEMON

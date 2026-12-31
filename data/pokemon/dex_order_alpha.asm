@@ -473,6 +473,7 @@ AlphabeticalPokedexOrder:
 	dw VIKAVOLT
 	dw VILEPLUME
 	dw VOLCARONA
+	dw SLITHER_WING
 	dw VOLTORB
 	dw VOLTORB_HISUIAN
 	dw VULPIX

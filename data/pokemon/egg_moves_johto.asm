@@ -356,6 +356,7 @@ EggMovePointers2::
 	dw NoEggMoves2 ; BELDUM
 	dw NoEggMoves2 ; METANG
 	dw NoEggMoves2 ; METAGROSS
+	dw NoEggMoves2 ; SLITHER_WING
 	assert_table_length NUM_POKEMON - MEW
 
 SphealEggMoves:

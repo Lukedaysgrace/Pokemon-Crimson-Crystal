@@ -127,8 +127,9 @@ ExpRelayAnimation::
 	push af
 	ld hl, wPartyMon1DVs
 	call GetPartyLocation
-	ld b, h
-	ld c, l
+	push hl
+	predef GetUnownLetter ; for GetMenuIconPointer
+	pop bc
 	pop af
 	ld hl, wPartySpecies
 	add l

@@ -505,6 +505,7 @@ BitmasksPointers:
 	dw BeldumBitmasks
 	dw MetangBitmasks
 	dw MetagrossBitmasks
+	dw SlitherWingBitmasks
 	assert_table_length NUM_POKEMON
 BitmasksPointersEnd:
 ; Gender appearance forms (graphics-only rows past the last species)

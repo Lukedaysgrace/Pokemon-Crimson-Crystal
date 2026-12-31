@@ -507,4 +507,5 @@ IconPointers:
 	dba BeldumIcon
 	dba MetangIcon
 	dba MetagrossIcon
+	dba SlitherWingIcon
 	assert_table_length NUM_POKEMON

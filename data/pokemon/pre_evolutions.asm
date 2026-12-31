@@ -506,4 +506,5 @@ PreEvolutionSpecies::
 	dw 0 ; BELDUM
 	dw BELDUM ; METANG
 	dw METANG ; METAGROSS
+	dw LARVESTA ; SLITHER_WING
 assert (@ - PreEvolutionSpecies) == NUM_POKEMON * 2
