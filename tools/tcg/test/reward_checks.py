@@ -56,7 +56,7 @@ def make_packs(player, each):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--packs', type=int, default=130)
+    ap.add_argument('--packs', type=int, default=300)
     args = ap.parse_args()
     failures = 0
 

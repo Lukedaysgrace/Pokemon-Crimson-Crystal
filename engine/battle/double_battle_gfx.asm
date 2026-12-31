@@ -501,7 +501,16 @@ DB_GfxClearField:
 DB_BuildAttrMap::
 ; Replaces FinishBattleScreenLayout in doubles: text palette everywhere,
 ; then each battler's pic and HUD colours.
+	xor a
+	ld [wDBBlanksMoved], a
 	call DB_BuildAttrMapNoApply
+	; ApplyAttrMap doesn't send the tiles, so a bank 1 blank would be a "j"
+	; until they follow.
+	ldh a, [rLCDC]
+	and 1 << rLCDC_ENABLE
+	ld hl, wDBBlanksMoved
+	and [hl]
+	jp nz, DB_CommitScreen
 	farcall ApplyAttrMap
 	ret
 
@@ -540,6 +549,8 @@ DB_BuildAttrMapNoApply::
 	cp DB_TILE_BLANK1
 	jr nz, .keep
 	ld [hl], ' '
+	ld a, $ff
+	ld [wDBBlanksMoved], a
 .keep
 	inc hl
 	dec b
@@ -657,6 +668,13 @@ DB_GfxRedrawField::
 	call DB_GfxLoadPicSafe
 	ld a, [wDBGfxPos]
 	call DB_PlacePic
+	; a battler in the middle of Fly or Dig stays out of sight
+	ld a, [wDBGfxPos]
+	ld c, DBB_SUBSTATUS + 2 ; SubStatus3
+	call DB_ReadBlockByte
+	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	ld a, [wDBGfxPos]
+	call nz, DB_ClearPic
 .next
 	ld a, [wDBGfxPos]
 	inc a
@@ -1931,6 +1949,12 @@ DB_DrawHUDText:
 	ld [wCurSpecies], a
 	ld a, [wDBAppearanceFlags]
 	ld [wDBGfxTmp + 3], a
+	; ...but a transformed mon keeps its own gender (none for Ditto)
+	ld a, [wDBGfxPos]
+	ld c, DBB_SUBSTATUS + 4
+	call DB_ReadBlockByte
+	bit SUBSTATUS_TRANSFORMED, a
+	call nz, .own_species
 	call GetBaseData
 	ld a, [wDBGfxPos]
 	and 1
@@ -2036,6 +2060,22 @@ DB_DrawHUDText:
 	jr nz, .tiles
 	ret
 
+.own_species
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wPartyMon1)
+	ldh [rSVBK], a
+	ld a, [wDBGfxPos]
+	ld b, a
+	ld c, DBB_PARTY_INDEX
+	call DB_ReadBlockByte
+	call DB_GetAppearance.party
+	ld a, [hl]
+	ld [wCurSpecies], a
+	pop af
+	ldh [rSVBK], a
+	ret
+
 .gender
 ; hl = cell after the name (kept): blue ♂, red ♀, as the PC shows them
 	ld a, [wBaseGender]
@@ -2053,25 +2093,6 @@ DB_DrawHUDText:
 	call DB_AttrOf
 	ld [hl], c
 	pop hl
-	ret
-
-DB_LoadGenderTiles:
-; Load ♂ and ♀ in the colors their palettes need.
-	ldh a, [rSVBK]
-	push af
-	ld a, BANK(wDBTextBuf)
-	ldh [rSVBK], a
-	call DB_BuildGenderTiles
-	ld a, 1
-	ldh [rVBK], a
-	ld de, wDBTextBuf
-	ld hl, vTiles4 tile (DB_TILE_MALE - $80)
-	lb bc, BANK(@), 2
-	call Get2bpp
-	xor a
-	ldh [rVBK], a
-	pop af
-	ldh [rSVBK], a
 	ret
 
 DB_BuildGenderTiles:
@@ -2290,7 +2311,7 @@ DB_LevelOrStatusString:
 	ret
 
 .status_names
-	db "SLP", "PSN", "BRN", "FRZ", "PAR"
+	db "SLP", "PSN", "BRN", "FSB", "PAR"
 
 DB_WriteDecimal:
 ; a = 0-255: its digits (no leading zeros) via DB_WriteString
@@ -2596,19 +2617,15 @@ DB_RearmPrompt::
 	jp DB_ShowArrow
 
 DB_PromptRefresh::
-; Leaving the party menu or bag: the singles code reloaded the two loaded
-; mons, so reload the rest.
-	ld a, [wDBScreenActive]
-	and a
-	ret z
-	call DB_LoadGenderTiles
-	; fallthrough
-
 DB_ReloadOtherPics::
-; Reload the pics of the battlers that aren't in a working area.
+; Leaving the party menu or bag: the singles code reloaded the two loaded
+; mons, so reload the pics of the battlers that aren't in a working area.
 	ld a, [wDBScreenActive]
 	and a
 	ret z
+	; A long front pic animation in the summary (Furret, Milotic...) also runs
+	; over the red HP bar fills and the gender symbols.
+	call DB_LoadHUDTiles
 	xor a
 .pics
 	ld [wDBGfxPos], a

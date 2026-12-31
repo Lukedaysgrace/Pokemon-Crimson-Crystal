@@ -155,6 +155,7 @@ In `tools/tcg/test/`, with PyBoy. Those marked * compare with the original ROM a
 | `trainer_checks.py`, `power_checks.py` | every Trainer and Power on random tables, against its text, and backing out |
 | `defence_checks.py`, `turn_checks.py`, `odd_cases.py` | attacks against protections, what happens between turns, special cases |
 | `monkey.py` | whole duels with random buttons |
+| `screen_checks.py` | the same, with the duel's table compared each time with what drawing it anew makes of it |
 | `ai_duels.py` | the AI against itself with every deck, with each action checked against the rules |
 | `room_checks.py` | are the clubs' tiles and colours in video memory the ones in the files |
 | `card_sources.py` | can every card be had (`--list` says where) |

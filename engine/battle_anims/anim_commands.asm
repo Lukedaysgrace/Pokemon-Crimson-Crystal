@@ -450,10 +450,18 @@ BattleAnimCmd_ClearOpponentHUD:
 	ld a, [wDoubleBattle]
 	and a
 	jr z, .singles
+	; HUD cells mix VRAM banks: send tiles and attributes together, and nothing
+	; in between
+	ldh a, [hBGMapMode]
+	push af
+	xor a
+	ldh [hBGMapMode], a
 	ldh a, [hBattleTurn]
 	xor 1
 	farcall_a DB_ClearAreaHUD
-	farcall DB_CommitScreen ; (HUD cells mix VRAM banks: tiles and attributes together)
+	farcall DB_CommitScreen
+	pop af
+	ldh [hBGMapMode], a
 	ret
 .singles
 	ldh a, [hBattleTurn]
@@ -1983,7 +1991,18 @@ BattleAnim_SetOBPals:
 	ret
 
 BattleAnim_UpdateOAM_All:
-	ld a, 0
+; A busy frame can run past VBlank: don't send a half-written list.
+	ldh a, [hOAMUpdate]
+	push af
+	ld a, 1
+	ldh [hOAMUpdate], a
+	call .update
+	pop af
+	ldh [hOAMUpdate], a
+	ret
+
+.update
+	xor a
 	ld [wBattleAnimOAMPointerLo], a
 	ld hl, wActiveAnimObjects
 	ld e, NUM_ANIM_OBJECTS

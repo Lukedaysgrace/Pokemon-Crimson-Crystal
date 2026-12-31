@@ -421,8 +421,8 @@ ChooseAFossilFromDeckText:
 	done
 
 ChooseAFossilText:
-	text "Please choose a"
-	line "Mysterious Fossil card."
+	text "Choose a Mysterious"
+	line "Fossil card."
 	done
 
 ChooseAGyaradosText:

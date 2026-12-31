@@ -3825,13 +3825,13 @@ Function_SetEnemyMonAndSendOutAnimation:
 
 ResetSharedSwitchState:
 ; hl = the remaining battler's SubStatus5. Switching ends trapping and aim.
-	xor a
-	ld [wLastPlayerCounterMove], a
-	ld [wLastEnemyCounterMove], a
-	; Doubles check each bind's real source instead.
+	; Doubles check each bind's real source instead, and the foe that happens to
+	; be loaded still has a last move for Disable, Spite and Mirror Move.
 	ld a, [wDoubleBattle]
 	and a
 	jr nz, .doubles
+	ld [wLastPlayerCounterMove], a
+	ld [wLastEnemyCounterMove], a
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a
 	res SUBSTATUS_CANT_RUN, [hl]
@@ -3843,6 +3843,7 @@ ResetSharedSwitchState:
 NewEnemyMonStatus:
 	ld hl, wPlayerSubStatus5
 	call ResetSharedSwitchState
+	ld [wLastEnemyCounterMove], a
 	ld [wLastEnemyMove], a
 	ld [wEnemyGigaHammerLock], a
 	ld [wEnemyChoiceLockedMove], a
@@ -4332,6 +4333,7 @@ LoadBattleMonCaughtBall:
 NewBattleMonStatus:
 	ld hl, wEnemySubStatus5
 	call ResetSharedSwitchState
+	ld [wLastPlayerCounterMove], a
 	ld [wLastPlayerMove], a
 	ld [wPlayerGigaHammerLock], a
 	ld [wPlayerChoiceLockedMove], a
@@ -5483,10 +5485,7 @@ BattleMenuPKMN_Loop:
 	call ClearPalettes
 	call DelayFrame
 	call _LoadHPBar
-	; The party and summary screens overwrite the battle pics.
-	call GetBattleMonBackpic
-	call GetEnemyMonFrontpic
-	farcall DB_PromptRefresh
+	call ReloadBattlePics
 	call CloseWindow
 	call LoadTileMapToTempTileMap
 	call GetMemSGBLayout
@@ -5495,6 +5494,13 @@ BattleMenuPKMN_Loop:
 
 .GetMenu:
 	farcall BattleMonMenu
+	ret
+
+ReloadBattlePics:
+; The party and summary screens overwrite the battle pics.
+	call GetBattleMonBackpic
+	call GetEnemyMonFrontpic
+	farcall DB_PromptRefresh
 	ret
 
 Battle_StatsScreen:
@@ -5576,6 +5582,11 @@ TryPlayerSwitch:
 	call DelayFrame
 	call ClearSprites
 	call _LoadHPBar
+	; Doubles: the switch waits for its turn, and the partner stays on the field.
+	; The party menu's tiles are still where their pics belong.
+	ld a, [wDoubleBattle]
+	and a
+	call nz, ReloadBattlePics
 	call CloseWindow
 	call GetMemSGBLayout
 	call SetPalettes

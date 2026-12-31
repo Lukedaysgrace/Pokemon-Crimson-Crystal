@@ -207,6 +207,9 @@ different position while the first is pending. The strike can hit a replacement
 even if the caster has left the battle. Only the caster can receive a Moxie
 boost or take Life Orb recoil for that hit. Bide remembers the last direct
 attacker across both storage turns, including a partner that hit the user.
+Counter and Mirror Coat each remember their own last hit from a foe
+(`wDBFoeHitSrc`), so the other foe's or the partner's hit in between doesn't
+make them fail.
 
 ## 4. Move targeting
 
@@ -601,6 +604,13 @@ The macros are in `macros/scripts/events.asm` (`doublebattle`, `tagbattle`,
   field, palettes, maps and tile data after closing the party, summary
   and bag screens from either position. It also checks both move lists,
   the backpic, move icons and weather indicator for single-frame glitches.
+* `python3 tools/battletest/doubles_redraw.py [--random N]` compares the field
+  before every turn with what a full redraw makes of it, in the doubles tests
+  or in random battles.
+* `python3 tools/battletest/doubles_monkey.py [--grow] [--tag]` presses random
+  buttons through the real menus (moves, targets, switches, summaries, the
+  bag) and makes the same comparison, and checks the battlers against the
+  parties.
 * `python3 tools/battletest/doubles_frames.py` replays the doubles tests at
   normal text speed and checks every frame of the screen: a cell showing a
   tile from the wrong VRAM bank (tile and attribute out of step), or a font

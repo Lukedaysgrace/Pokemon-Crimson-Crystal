@@ -179,7 +179,7 @@ def switch_to(c):
             c.ask('AIActionTable_%s.store_list_pointers' % table)
         c.ask('AIDecideBenchPokemonToSwitchTo')
         scores.append(c.get('wPlayAreaAIScore', 1))
-    expect('Legendary Dragonite would rather not switch to Magikarp', scores[1] - scores[0], 5)
+    expect('Legendary Dragonite has nothing against switching to Magikarp', scores[1] - scores[0], 0)
     for f in ('IMRonald', 'FlowerPower', 'ZappingSelfdestruct', 'InvincibleRonald', 'LegendaryDragonite', 'WondersOfScience',
               'FireCharge', 'GoGoRainDance', 'LegendaryArticuno', 'StrangePsyshock', 'RockCrusher', 'FirstStrike',
               'LegendaryRonald', 'PowerfulRonald', 'LegendaryZapdos', 'LegendaryMoltres'):

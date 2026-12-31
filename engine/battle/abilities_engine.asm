@@ -1471,6 +1471,9 @@ HealStatusAbility:
 	ld a, b
 	and SLP
 	call nz, .clear_nightmare
+	push bc
+	call UpdateBattleHuds ; the status goes from the HUD now, not next turn
+	pop bc
 	ld hl, BecameHealthyText
 	; StdBattleTextbox runs the text engine, which clobbers bc; preserve the
 	; cured-status mask in b for the stat-recalc checks below.
@@ -2758,6 +2761,36 @@ PlayerMustStruggleExtra_Core:
 	ret
 .choice_blocked
 	scf
+	ret
+
+LockChoiceMove_Core:
+; Using a move locks the holder of a Choice item into it, even if the item
+; only arrived this turn (Trick).
+	callfar GetUserItem
+	ld a, b
+	sub HELD_CHOICE_BAND
+	cp HELD_CHOICE_SCARF - HELD_CHOICE_BAND + 1
+	ret nc
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wCurMoveNum]
+	ld hl, wBattleMonMoves
+	ld de, wPlayerChoiceLockedMove
+	jr z, .got_user
+	ld a, [wCurEnemyMoveNum]
+	ld hl, wEnemyMonMoves
+	ld de, wEnemyChoiceLockedMove
+.got_user
+	cp NUM_MOVES
+	ret nc
+	ld c, a
+	ld a, [de]
+	and a
+	ret nz ; locked already
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	ld [de], a
 	ret
 
 CheckPlayerChoiceLock_Core:
@@ -4980,11 +5013,11 @@ CheckAirBalloonImmunity:
 	ret
 
 RunPostDamageDefenderHeldItems:
-	; A Substitute takes the hit, so no item reactions. Infiltrator hits the
-	; holder.
+	; A Substitute takes the hit, so only an Air Balloon reacts. Infiltrator
+	; hits the holder.
 	ld a, [wHitSubstitute]
 	and a
-	ret nz
+	jr nz, AirBalloonPop
 	call UserMoveBypassesSubstitute_Core
 	jr c, .hit_holder
 	ld a, BATTLE_VARS_SUBSTATUS4_OPP

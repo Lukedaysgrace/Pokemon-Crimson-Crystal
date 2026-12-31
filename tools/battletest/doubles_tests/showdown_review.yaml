@@ -1,0 +1,134 @@
+# Bugs found by comparing random double battles with Pokemon Showdown's
+# results, and the screen with a full redraw (doubles_redraw.py).
+
+- name: Mirror Coat still returns a special hit after the other foe's physical one
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [MIRROR_COAT]}
+  player2: {species: MEW, level: 90, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: ZAPDOS, level: 60, ability: NO_ABILITY, moves: [SWIFT]}
+  enemy2:  {species: MEW, level: 45, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  rng: forced_high
+  assert: ["pl.hp < pl.maxhp", "el.hp < el.maxhp", "er.hp == er.maxhp"]
+
+- name: Counter still works after a hit from the user's own partner
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [COUNTER]}
+  player2: {species: MEW, level: 45, ability: NO_ABILITY, moves: [SURF]}
+  enemy:   {species: JOLTEON, level: 60, ability: NO_ABILITY, moves: [EARTHQUAKE]}
+  enemy2:  {species: LAPRAS, level: 60, ability: WATER_ABSORB, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["pl.last_move == 'COUNTER'", "textbox_seen('BattleText_EnemyMonFainted') or el.hp < el.maxhp // 3"]
+
+- name: Volt Tackle doesn't paralyze a foe it knocks out, so Synchronize stays quiet
+  player:  {species: MEW, level: 90, ability: NO_ABILITY, moves: [VOLT_TACKLE]}
+  player2: {species: MEW, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: KIRLIA, level: 20, ability: SYNCHRONIZE, moves: [SPLASH]}
+  enemy2:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [el]
+  rng: forced_low
+  assert: ["not el.active", "pl.status == 0", "not textbox_seen('ParalyzedText')"]
+
+- name: Volt Tackle still paralyzes a foe that survives
+  player:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [VOLT_TACKLE]}
+  player2: {species: MEW, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 90, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [el]
+  rng: forced_low
+  assert: ["el.status == 64"]
+
+- name: A Choice Scarf from Trick locks the foe into the move it uses that turn
+  player:  {species: MEW, level: 90, ability: NO_ABILITY, item: CHOICE_SCARF, moves: [TRICK, SPLASH]}
+  player2: {species: MEW, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [MEDITATE, TACKLE]}
+  enemy2:  {species: SNORLAX, level: 51, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [el]
+  move_script: [1, 2, 2, 2]
+  turns: 4
+  rng: forced_high
+  assert: ["el.stat_levels[0] == 4", "pl.hp == pl.maxhp and pr.hp == pr.maxhp"]
+
+- name: Intimidate reaches a foe in the air
+  player:  {species: MEW, level: 90, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: MEW, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: GYARADOS, level: 60, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy:   {species: PIDGEOT, level: 95, ability: NO_ABILITY, moves: [FLY]}
+  enemy2:  {species: SNORLAX, level: 51, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: [1]
+  move_script2: ['switch:3']
+  rng: forced_high
+  assert: ["er.stat_levels[0] == -1", "pr.party_index == 2"]
+
+- name: Intimidate reaches a foe that is already in the air
+  player:  {species: MEW, level: 90, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: MEW, level: 60, ability: NO_ABILITY, moves: [U_TURN]}
+  player3: {species: GYARADOS, level: 60, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy:   {species: PIDGEOT, level: 95, ability: NO_ABILITY, moves: [FLY]}
+  enemy2:  {species: SNORLAX, level: 90, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script2: [er]
+  rng: forced_high
+  assert: ["el.stat_levels[0] == -1", "er.stat_levels[0] == -1", "el.substatus[2] & 64"]
+
+- name: Rain Dance fails while it rains
+  player:  {species: MEW, level: 90, ability: NO_ABILITY, moves: [RAIN_DANCE]}
+  player2: {species: MEW, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 90, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 90, ability: NO_ABILITY, moves: [SPLASH]}
+  turns: 2
+  rng: forced_high
+  assert: ["textbox_seen('ButItFailedText')", "wram('wWeatherCount') == 3"]
+
+- name: Sunny Day fails in the sun
+  player:  {species: MEW, level: 90, ability: NO_ABILITY, moves: [SUNNY_DAY]}
+  player2: {species: MEW, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 90, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 90, ability: NO_ABILITY, moves: [SPLASH]}
+  turns: 2
+  rng: forced_high
+  assert: ["textbox_seen('ButItFailedText')", "wram('wWeatherCount') == 3"]
+
+- name: An Air Balloon pops when a Substitute takes the hit
+  player:  {species: SNORLAX, level: 90, ability: NO_ABILITY, item: AIR_BALLOON, moves: [SUBSTITUTE, SPLASH]}
+  player2: {species: MEW, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: MEW, level: 20, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy2:  {species: SNORLAX, level: 20, ability: NO_ABILITY, moves: [SPLASH]}
+  move_script: [1, 2, 2, 2]
+  turns: 4
+  rng: seeded
+  rng_value: 7
+  assert: ["pl.item == 0", "textbox_seen('AirBalloonPoppedText')"]
+
+- name: The partner switching out doesn't hide a foe's last move from Disable
+  player:  {species: MEW, level: 90, ability: NO_ABILITY, moves: [SPLASH, DISABLE]}
+  player2: {species: MEW, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: MEW, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  player4: {species: MEW, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [LEER]}
+  enemy2:  {species: SNORLAX, level: 51, ability: NO_ABILITY, moves: [LEER]}
+  move_script: [1, 2]
+  move_script2: [1, 'switch:3']
+  target_script: [el, er]
+  turns: 2
+  rng: forced_high
+  assert: ["textbox_seen('WasDisabledText')"]
+
+- name: Intimidate works when Flip Turn has just knocked out the foe opposite
+  player:  {species: CHARMELEON, level: 20, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: CRADILY, level: 65, ability: NO_ABILITY, moves: [SPLASH]}
+  player3: {species: MEW, level: 65, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: DRATINI, level: 60, ability: NO_ABILITY, moves: [FLIP_TURN]}
+  enemy2:  {species: RATICATE, level: 60, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy3:  {species: GYARADOS, level: 60, ability: INTIMIDATE, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["el.party_index == 2", "pr.stat_levels[0] == -1", "pl.party_index == 2 and pl.stat_levels[0] == 0"]
+
+- name: U-turn on the last foe ends the battle without a switch
+  player:  {species: MEW, level: 90, ability: NO_ABILITY, moves: [U_TURN]}
+  player2: {species: MEW, level: 95, ability: NO_ABILITY, moves: [TACKLE]}
+  player3: {species: MEW, level: 65, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: DRATINI, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: DRATINI, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script: [el]
+  target_script2: [er]
+  turns: 2
+  expect_end: true
+  rng: forced_high
+  assert: ["wram('wBattleResult') & 15 == 0", "not textbox_seen('WithdrawMonText.WithdrawMonText')"]

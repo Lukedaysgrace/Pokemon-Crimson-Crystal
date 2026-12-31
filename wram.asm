@@ -856,6 +856,7 @@ wIntimidateBannerShown:: db ; only show the banner once per activation
 wDBMoveInfoPal:: db ; move icon attributes (palette and VRAM bank)
 wDBGfxPos::     db ; screen layer scratch
 wDBGfxTmp::     ds 4
+wDBBlanksMoved:: db ; nonzero: DB_BuildAttrMap changed tiles as well
 ; In WRAM0, as these are used with any WRAM bank selected.
 wDBSelecting::   db ; position whose action is being chosen (cursor arrow)
 wDBCursorPos::   db ; target-select cursor position
@@ -3827,8 +3828,13 @@ wDBQuickRoll::   ds 4 ; went first with Quick Claw etc. this turn
 wDBOrder::       ds 4 ; positions in action order, $ff = no action
 wDBFaintedThisTurn:: ds 4 ; nonzero: fainted this turn, awaiting replacement
 wDBActed::       ds 4 ; nonzero: has acted this turn
-wDBCounterSrc::  ds 4 ; last direct attacker ($ff = nobody)
+wDBCounterSrc::  ds 4 ; last direct attacker, even an ally ($ff = nobody), for Bide
 wDBHitters::     ds 4 ; bit n: position n has hit this battler this turn
+; The last physical hit by a foe this turn (Counter), then the last special one
+; (Mirror Coat): who ($ff = nobody) and the damage.
+wDBFoeHitSrc::   ds 4 * 2
+wDBFoeHitHi::    ds 4 * 2
+wDBFoeHitLo::    ds 4 * 2
 wDBSeedSrc::     ds 4 ; position that Leech Seeded this battler ($ff = none)
 wDBWrapSrc::     ds 4 ; position whose binding move holds this battler
 wDBWrapSrcIdx::  ds 4 ; and its party index

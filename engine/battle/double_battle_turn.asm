@@ -627,6 +627,8 @@ DB_DebugAnimSweep:
 	call DB_PeekBank5
 	and a
 	ret z
+	dec a
+	jp nz, DB_DebugRedrawCheck
 	call DB_StoreLoaded
 	ld a, $ff
 	call DB_DebugSweepCheck ; the baseline
@@ -748,6 +750,21 @@ DebugTagScript::
 	line "lost together!"
 	prompt
 
+DB_DebugRedrawCheck:
+; Debug ROM, wDBSweepActive = 2: stop before and after a full redraw of the
+; field. tools/battletest/doubles_redraw.py compares the two pictures.
+	ld c, 10
+	call DelayFrames
+.before
+	ld a, DB_PLAYER_LEFT
+	call DB_LoadNaturalPair
+	call DB_StoreLoaded
+	call DB_GfxRedrawField
+	ld c, 10
+	call DelayFrames
+.after
+	ret
+
 DB_DebugSweepCheck:
 ; a = combo index ($ff baseline, $fe done)
 	ld b, a
@@ -837,6 +854,11 @@ DB_StartOfTurn:
 	ld a, [wDBTmpIndex]
 	ld b, 0
 	ld hl, wDBHitters
+	call DB_WriteVar
+	ld b, DB_NO_POSITION
+	ld hl, wDBFoeHitSrc
+	call DB_WriteVar
+	ld hl, wDBFoeHitSrc + NUM_DB_POSITIONS
 	call DB_WriteVar
 	ld b, DBACTION_NONE
 	call DB_SetAction
@@ -1711,13 +1733,63 @@ DB_UserActsLast::
 	ret
 
 DB_NoteCounterHit::
-; Remember who hit this battler, for Counter and Mirror Coat. Preserves all
-; registers.
+; Remember who hit this battler, for Counter, Mirror Coat and Bide. Preserves
+; all registers.
+	call DB_NoteFoeHit
 	push af
 	push bc
 	push hl
 	ld hl, wDBCounterSrc
-	jr DB_NoteSource
+	jp DB_NoteSource
+
+DB_NoteFoeHit:
+; The turn holder's hit on its target, if they are foes. A physical and a
+; special hit are kept apart, so one foe's hit doesn't hide the other's.
+	push af
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .done
+	ld a, [wDBMirror]
+	and a
+	jr nz, .done ; an ally
+	push bc
+	push hl
+	call DB_TargetPosition
+	cp DB_NO_POSITION
+	jr z, .no_target
+	ld c, a
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wPlayerMoveStructCategory]
+	jr z, .got_category
+	ld a, [wEnemyMoveStructCategory]
+.got_category
+	assert CATEGORIZE_PHYSICAL == 0 && CATEGORIZE_SPECIAL == 1
+	add a
+	add a
+	add c
+	ld c, a ; index
+	call DB_UserPosition
+	ld b, a
+	ld a, c
+	ld hl, wDBFoeHitSrc
+	call DB_WriteVar
+	ld a, [wCurDamage]
+	ld b, a
+	ld a, c
+	ld hl, wDBFoeHitHi
+	call DB_WriteVar
+	ld a, [wCurDamage + 1]
+	ld b, a
+	ld a, c
+	ld hl, wDBFoeHitLo
+	call DB_WriteVar
+.no_target
+	pop hl
+	pop bc
+.done
+	pop af
+	ret
 
 DB_NoteSeedSrc::
 ; Leech Seed hit: the seeded battler remembers the seeder's position.
@@ -1794,7 +1866,8 @@ DB_NoteSource:
 	ret
 
 DB_CounterSource:
-; Carry and a = the foe that last hit the user, for Counter and Mirror Coat.
+; Carry and a = the foe whose last physical (Counter) or special (Mirror Coat)
+; hit the user returns.
 	ldh a, [hBattleTurn]
 	and a
 	ld a, [wCurPlayerMove]
@@ -1804,22 +1877,18 @@ DB_CounterSource:
 	ld l, a
 	ld a, MOVE_EFFECT
 	call GetMoveAttribute
+	ld hl, wDBFoeHitSrc
 	cp EFFECT_COUNTER
 	jr z, .counter
 	cp EFFECT_MIRROR_COAT
 	jr nz, .no
+	ld hl, wDBFoeHitSrc + NUM_DB_POSITIONS
 .counter
 	ld a, [wDBTmpUser]
-	ld hl, wDBCounterSrc
 	call DB_ReadVar
 	cp DB_NO_POSITION
 	jr z, .no
 	ld b, a
-	ld a, [wDBTmpUser]
-	xor b
-	and 1
-	jr z, .no ; an ally (only foes are countered)
-	ld a, b
 	call DB_IsActive
 	jr z, .no
 	ld a, b
@@ -1884,20 +1953,44 @@ DB_TargetHitUser::
 	pop bc
 	ret
 
-DB_CounterMatchesTarget::
-; With no valid source, target normally and fail. Never an ally.
-	ld a, [wDoubleBattle]
-	and a
-	ret z
+DB_LoadCounterHit::
+; Counter, Mirror Coat: b = the category of the hit to return plus 1, with its
+; damage in wCurDamage. b = 0 unless the target is the foe that dealt it.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_COUNTER
+	ld c, 0
+	jr z, .got_category
+	ld c, NUM_DB_POSITIONS
+.got_category
+	ld b, 0
 	ld a, [wDBMirror]
 	and a
-	ret nz
+	ret nz ; never an ally
 	call DB_UserPosition
-	ld hl, wDBCounterSrc
+	add c
+	ld c, a ; index
+	ld hl, wDBFoeHitSrc
 	call DB_ReadVar
-	ld b, a
+	ld d, a
 	call DB_TargetPosition
-	cp b
+	cp d
+	ret nz
+	cp DB_NO_POSITION
+	ret z
+	ld a, c
+	ld hl, wDBFoeHitHi
+	call DB_ReadVar
+	ld [wCurDamage], a
+	ld a, c
+	ld hl, wDBFoeHitLo
+	call DB_ReadVar
+	ld [wCurDamage + 1], a
+	inc b
+	ld a, c
+	cp NUM_DB_POSITIONS
+	ret c
+	inc b
 	ret
 
 DB_NoTarget:
@@ -2528,6 +2621,17 @@ DB_RunPendingSwitch:
 	ld a, [wDBPendKind]
 	and a
 	ret z
+	; Whoever the move knocked out faints first: then the battle may be over, and
+	; the newcomer's entry ability needs a foe that is still standing.
+	call DB_CheckAllFaints
+	ld a, [wBattleEnded]
+	and a
+	jr z, .go_on
+	xor a
+	ld [wDBPendKind], a
+	ret
+.go_on
+	ld a, [wDBPendKind]
 	ld b, a
 	xor a
 	ld [wDBPendKind], a

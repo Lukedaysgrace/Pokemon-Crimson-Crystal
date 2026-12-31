@@ -2553,9 +2553,9 @@ VoltTackle:
 	criticaltext
 	supereffectivetext
 	recoil
-	paralyzetarget
 	checkfaint
 	buildopponentrage
+	paralyzetarget
 	kingsrock
 	endmove
 
@@ -2577,9 +2577,9 @@ FlareBlitz:
 	supereffectivetext
 	defrost
 	recoil
-	burntarget
 	checkfaint
 	buildopponentrage
+	burntarget
 	kingsrock
 	endmove
 

@@ -1128,6 +1128,12 @@ BattleCommand_DoTurn:
 	and 1 << SUBSTATUS_IN_LOOP | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_BIDE
 	jp nz, .stance_only
 
+	push hl
+	push de
+	farcall LockChoiceMove_Core
+	pop de
+	pop hl
+
 	call .consume_pp
 	ld a, b
 	and a
@@ -4514,15 +4520,8 @@ StatDownSkipProtect::
 	and a
 	jr nz, .Failed
 
-	; A move already passed checkhit, which spent any Lock-On. Only
-	; ability-driven drops need their own reachability check here.
-	ld a, [wAbilityStatDropFlag]
-	and a
-	jr z, .reachable
-	call CheckHiddenOpponent
-	jr nz, .Failed
-
-.reachable
+	; No check for Fly or Dig: a move already passed checkhit, and Intimidate
+	; and other ability drops reach a hidden foe.
 ; Accuracy/Evasion reduction don't involve stats.
 	ld [hl], b
 	ld a, c

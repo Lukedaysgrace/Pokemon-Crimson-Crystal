@@ -66,10 +66,35 @@ def check_menu_returns(h):
             press("a")  # Air Cutter has no target prompt
 
 
+def check_long_pics(h):
+    """A long front pic animation in the summary reaches the tiles of the red
+    HP bar and the gender symbols, which have to be back afterwards."""
+    def mon(species, **more):
+        return dict(species=species, level=60, moves=["SPLASH"], **more)
+
+    m = h.battle.mem
+    for species in ("FURRET", "DUSKNOIR", "MILOTIC"):
+        h.load_fixture()
+        h.write_request(dict(player=mon(species), player2=mon("MEW"), player3=mon("SNORLAX"),
+                             enemy=mon("PIKACHU", hp=5), enemy2=mon("EEVEE"), rng="seeded", rng_value=5))
+        m.write("wDebugBattleFlags", DEBUG_FLAG_DOUBLE)
+        wait(h, lambda: m.read("wDBSelecting") == 0 and "FIGHT" in tile_text(h), advance=True)
+        h.pb.tick(1, True)
+        before = h.pb.screen.ndarray[:104, :, :3].tobytes()
+        for button, frames in (("right", 20), ("a", 140), ("a", 80), ("down", 20), ("a", 300), ("b", 135), ("b", 155)):
+            h.press(button, hold=5, wait=frames)
+        wait(h, lambda: "FIGHT" in tile_text(h))
+        h.pb.tick(1, True)
+        if h.pb.screen.ndarray[:104, :, :3].tobytes() != before:
+            raise AssertionError(f"the field changed after {species}'s summary")
+        print(f"ok   field restored after {species}'s summary")
+
+
 def main():
     h = DoublesHarness()
     h.ensure_fixture()
     check_menu_returns(h)
+    check_long_pics(h)
     h.load_fixture()
     h.write_request(dict(player=PLAYER[0], player2=PLAYER[1],
                          enemy=ENEMY[0], enemy2=ENEMY[1],

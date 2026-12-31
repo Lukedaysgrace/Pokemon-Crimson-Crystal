@@ -94,6 +94,10 @@ class Checks:
             allowed.add((bank, address))
         bank, first = c.sym['wTCGSwapSP']
         allowed.update((bank, a) for a in range(first, c.sym['wTCGSwapHRAM'][1] + 0x7F))
+        # stopping the map's song notes where it was (audio/resume_song.asm)
+        bank, first = c.sym['wSavedSong']
+        allowed.update((bank, a) for a in range(first, c.sym['wSavedSongChannels'][1]
+                       + c.sym['wSFXChannels'][1] - c.sym['wChannels'][1]))
         for (bank, start), old in self.before.items():
             new = after[bank, start]
             for offset, value in enumerate(old):

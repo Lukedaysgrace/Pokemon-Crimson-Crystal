@@ -4,7 +4,7 @@ BattleCommand_StartSandstorm:
 	ld a, [wBattleWeather]
 	and WEATHER_TYPE_MASK
 	cp WEATHER_SANDSTORM
-	jr z, .failed
+	jr z, WeatherMoveFailed
 
 	ld b, WEATHER_SANDSTORM
 	farcall SetBattleWeatherFromB
@@ -14,6 +14,7 @@ BattleCommand_StartSandstorm:
 	ld hl, SandstormBrewedText
 	jp StdBattleTextbox
 
-.failed
+WeatherMoveFailed:
+; It's already like that outside.
 	call AnimateFailedMove
 	jp PrintButItFailed

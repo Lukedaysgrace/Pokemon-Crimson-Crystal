@@ -217,7 +217,9 @@ VBlank1::
 	call UpdateBGMap
 	call Serve2bppRequest_VBlank
 
-	call hTransferVirtualOAM
+	ldh a, [hOAMUpdate]
+	and a
+	call z, hTransferVirtualOAM
 .done
 
 	xor a

@@ -465,7 +465,7 @@ BasicPokemonWasPlacedOnEachBenchText:
 
 WasUnsuccessfulText:
 	text "<RAMTEXT>'s"
-	line "<RAMTEXT> was unsuccessful."
+	line "<RAMTEXT> didn't succeed."
 	done
 
 ThereWasNoEffectFromTxRam2Text:

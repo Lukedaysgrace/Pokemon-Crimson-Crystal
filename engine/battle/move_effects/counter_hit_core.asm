@@ -76,9 +76,12 @@ LoadCounterHit_Core::
 ; Return the recorded category in b (0 = no hit) and damage in wCurDamage.
 	push hl
 	push de
-	farcall DB_CounterMatchesTarget
-	ld b, 0
-	jr nz, .done
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles
+	farcall DB_LoadCounterHit
+	jr .done
+.singles
 	ld hl, wPlayerCounterHit
 	ldh a, [hBattleTurn]
 	and a

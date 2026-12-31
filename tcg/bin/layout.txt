@@ -18,7 +18,7 @@ common block: 7458 bytes (130 of stubs), in each of 17 code banks
  $cf 16384     0  code: Graphics (0 stubs), AnimData97, RobertPortrait, SaraPortrait
  $d0 16384     0  code: Tables (15 stubs), DuelSleepGfx, AmyPortrait
  $d1 16382     2  AnimFrameTable39, Text 1
- $d2 16382     2  AnimFrameTable34, GenePortrait, Text 2
+ $d2 16380     4  AnimFrameTable34, GenePortrait, Text 2
  $d3 16376     8  DuelTailSlapGfx, JonathanPortrait, Text 3
  $d4 16384     0  Text 4
  $d5 16384     0  Text 5
@@ -26,7 +26,7 @@ common block: 7458 bytes (130 of stubs), in each of 17 code banks
  $d7 16382     2  AnimFrameTable66, Text 7
  $d8 16375     9  AnimFrameTable41, Text 8
  $d9 16379     5  AnimFrameTable70, Text 9
- $da 16377     7  Duel114Pal, Text 10
+ $da 16382     2  AnimData77, Text 10
  $db 16384     0  Gfx 1
  $dc 16382     2  Evolution1Gfx, Mystery1Gfx, Laboratory1Gfx and 6 more
  $dd 16384     0  AnimFrameTable49, Card Gfx 1
@@ -62,5 +62,5 @@ common block: 7458 bytes (130 of stubs), in each of 17 code banks
  $fb 16384     0  DuelBigLightningGfx, DuelSkullGfx, DuelResultGfx and 20 more
  $fc 16383     1  DuelWaterGunGfx, DuelLeerGfx, DuelRockThrowGfx and 33 more
  $fd 16383     1  ColosseumTilemap, ColosseumCGBTilemap, EvolutionCGBTilemap and 92 more
- $fe  9246  7138  EvolutionTilemap, MysteryTilemap, LaboratoryTilemap and 216 more
-63 banks, 7276 bytes free in them
+ $fe  9234  7150  EvolutionTilemap, MysteryTilemap, LaboratoryTilemap and 216 more
+63 banks, 7285 bytes free in them
