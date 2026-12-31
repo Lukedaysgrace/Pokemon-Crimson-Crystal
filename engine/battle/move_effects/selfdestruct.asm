@@ -42,7 +42,12 @@ BattleCommand_Selfdestruct:
 	ret nz
 	call _CheckBattleScene
 	ret nc
+	; Doubles HUDs use both VRAM banks; RefreshBattleHuds sends the attributes too.
+	ld a, [wDoubleBattle]
+	and a
+	jr nz, .refresh
 	farcall DrawPlayerHUD
 	farcall DrawEnemyHUD
 	call WaitBGMap
+.refresh
 	jp RefreshBattleHuds

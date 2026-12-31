@@ -5390,20 +5390,27 @@ RunContactAbilitiesHookBody:
 	and a ; CATEGORIZE_PHYSICAL
 	jp nz, .contact
 	call .toxic_debris_screens
-	bit SCREENS_TOXIC_SPIKES_2, [hl]
+	bit SCREENS_TOXIC_SPIKES_2, b
 	jp nz, .contact ; already two layers down
 	call ShowEnemyAbilityBannerBrief
 	; The animation plays from the holder's side, so the spikes land on the
 	; attacker's.
 	ld de, TOXIC_SPIKES
 	call AbilityStatusAnim
-	call .toxic_debris_screens ; the banner + anim clobbered hl
-	bit SCREENS_TOXIC_SPIKES_1, [hl]
-	jr z, .toxic_debris_first
-	set SCREENS_TOXIC_SPIKES_2, [hl]
+	call .toxic_debris_screens ; the banner + anim clobbered bc
+	bit SCREENS_TOXIC_SPIKES_1, b
+	set SCREENS_TOXIC_SPIKES_1, b
+	jr z, .toxic_debris_store
+	set SCREENS_TOXIC_SPIKES_2, b
+.toxic_debris_store
+	ld a, [wDBMirror]
+	and a
+	jr nz, .toxic_debris_foes
+	call .toxic_debris_side
+	ld [hl], b
 	jr .toxic_debris_text
-.toxic_debris_first
-	set SCREENS_TOXIC_SPIKES_1, [hl]
+.toxic_debris_foes
+	farcall DB_WriteFoeScreens
 .toxic_debris_text
 	ld hl, ToxicDebrisText
 	call StdBattleTextbox
@@ -5412,6 +5419,18 @@ RunContactAbilitiesHookBody:
 	ld [wEffectFailed], a
 	jp .contact
 .toxic_debris_screens
+; b = the screens byte the spikes go to: the attacker's side, or the foes' if
+; the holder's own partner hit it.
+	ld a, [wDBMirror]
+	and a
+	jr z, .toxic_debris_attacker
+	farcall DB_ReadFoeScreens
+	ret
+.toxic_debris_attacker
+	call .toxic_debris_side
+	ld b, [hl]
+	ret
+.toxic_debris_side
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wPlayerScreens
@@ -6135,6 +6154,11 @@ IronBarbsAbility:
 	jp SwitchTurn
 
 TanglingHairAbility:
+	; an attacker behind its own Substitute keeps its Speed: no empty banner
+	ld a, BATTLE_VARS_SUBSTATUS4_OPP
+	call GetBattleVar
+	bit SUBSTATUS_SUBSTITUTE, a
+	ret nz
 	call ShowAbilityBannerBrief
 	xor a
 	ld [wAttackMissed], a
@@ -6822,7 +6846,15 @@ DisguisePresentation:
 	call ShowAbilityBannerBrief
 	ld hl, DisguiseDecoyText
 	call StdBattleTextbox
-	call LoadBrokenDisguisePic
+	; a minimized Mimikyu stays tiny
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wPlayerMinimized]
+	jr z, .got_minimized
+	ld a, [wEnemyMinimized]
+.got_minimized
+	and a
+	call z, LoadBrokenDisguisePic
 	ld a, 1
 	ldh [hBGMapMode], a
 	ld hl, DisguiseBustedText

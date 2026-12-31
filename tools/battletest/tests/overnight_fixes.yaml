@@ -1,0 +1,83 @@
+# Bugs found by comparing random battles with Pokemon Showdown.
+
+# A trainer that switched by choice skipped hazards and entry abilities.
+- name: A trainer's voluntary switch-in takes Stealth Rock
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: VAPOREON, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2: {species: ARTICUNO, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_screens: 128
+  setup_wram: {wPlayerPerishCount: 0, wEnemyPerishCount: 1, wEnemySubStatus1: 16}
+  rng: forced_low
+  assert: ["enemy.species == 'ARTICUNO'", "enemy.maxhp - enemy.hp == enemy.maxhp // 2"]
+
+- name: A trainer's voluntary switch-in uses its entry ability
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: VAPOREON, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2: {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  setup_wram: {wPlayerPerishCount: 0, wEnemyPerishCount: 1, wEnemySubStatus1: 16}
+  rng: forced_low
+  assert: ["enemy.species == 'GYARADOS'", "player.stat_levels[0] == 6"]
+
+- name: Solar Beam is halved in a sandstorm
+  id: sand_solar_beam
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: POWER_HERB, moves: [SOLARBEAM]}
+  enemy: {species: STEELIX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced_high
+  assert: ["enemy.start_hp - enemy.hp == 20"] # 40 in clear skies
+
+- name: Phantom Force does not shelter its user from a sandstorm
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [PHANTOMFORCE]}
+  enemy: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced_high
+  assert: ["player.start_hp - player.hp == player.maxhp // 16"]
+
+- name: Dig still shelters its user from a sandstorm
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [DIG]}
+  enemy: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  weather: sandstorm
+  rng: forced_high
+  assert: ["player.hp == player.start_hp"]
+
+- name: Avalanche is not doubled against a replacement that has not attacked
+  player: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [AVALANCHE]}
+  enemy: {species: JOLTEON, level: 50, ability: NO_ABILITY, moves: [FLIP_TURN]}
+  enemy2: {species: SNORLAX, level: 100, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["enemy.species == 'SNORLAX'", "50 < enemy.maxhp - enemy.hp < 100"]
+
+- name: Tangling Hair stays quiet against an attacker behind a Substitute
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [TACKLE], substatus: [SUBSTITUTE]}
+  enemy: {species: MEW, level: 50, ability: TANGLING_HAIR, moves: [SPLASH]}
+  setup_wram: {wPlayerSubstituteHP: 40}
+  rng: forced_low
+  assert: ["enemy.hp < enemy.start_hp", "player.stat_levels[2] == 7", "not ability_seen('TANGLING_HAIR')"]
+
+- name: A voluntary switch-in that faints to hazards is replaced
+  player: {species: JOLTEON, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy: {species: VAPOREON, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2: {species: ARTICUNO, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy_screens: 128
+  setup_wram: {wPlayerPerishCount: 0, wEnemyPerishCount: 1, wEnemySubStatus1: 16, wOTPartyMon2HP: [0, 5]}
+  rng: seeded
+  rng_value: 3
+  assert: ["enemy.species == 'VAPOREON'", "wram('wOTPartyMon2HP', 1) == 0", "player.pp[0] == player.start_pp[0]"]
+
+- name: Safeguard protects a switch-in from Toxic Spikes
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player_screens: 36
+  setup_wram: {wPlayerSafeguardCount: 4}
+  move_script: ['switch:2']
+  rng: forced_high
+  assert: ["wram('wCurBattleMon') == 1", "player.status == 0", "player.screens & 32"]
+
+- name: Speed Boost waits a turn when its holder is dragged in before acting
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [WHIRLWIND]}
+  enemy: {species: HERACROSS, level: 50, ability: NO_ABILITY, moves: [TRICK_ROOM]}
+  enemy2: {species: STEELIX, level: 50, ability: SPEED_BOOST, moves: [SPLASH]}
+  rng: seeded
+  rng_value: 3
+  assert: ["enemy.species == 'STEELIX'", "enemy.stat_levels[2] == 7"]

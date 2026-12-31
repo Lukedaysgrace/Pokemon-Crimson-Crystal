@@ -381,6 +381,9 @@ BattleBGEffect_HideMon:
 	inc a
 .hide_area
 	farcall_a DB_HideAreaPic
+	; the player pics reach row 12, so all three thirds must be sent
+	xor a
+	ldh [hBGMapThird], a
 	ld a, $1
 	ldh [hBGMapMode], a
 	pop bc
@@ -405,7 +408,11 @@ BattleBGEffect_HideMon:
 	ret
 
 .four
-	xor a
+	; A busy VBlank can skip a third. Wait for the last one to be sent, or the
+	; bottom row of a doubles pic stays on screen.
+	ldh a, [hBGMapThird]
+	and a
+	ret nz
 	ldh [hBGMapMode], a
 	call EndBattleBGEffect
 	ret

@@ -1615,6 +1615,11 @@ DB_GfxDrawAreaHUD:
 	call DB_StoreLoaded
 	pop af
 	call DB_DrawHUDInternal
+	; A HUD cell can change VRAM banks, so with map updates on, send the tiles
+	; and attributes together. The tiles alone would show letters in the bar.
+	ldh a, [hBGMapMode]
+	and a
+	jp nz, DB_CommitScreen
 	jp DB_SaveRow12
 
 DB_ClearHUD:

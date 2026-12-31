@@ -302,6 +302,23 @@ BattleConditionalBoost_Core:
 
 AvalancheShouldDouble_Core::
 ; Damage and Technician need the same test. Return nz for boosted power.
+	; The target itself must have hit the user. After a pivot move, its
+	; replacement hasn't moved yet.
+	ld hl, wEnemyTurnsTaken
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_turns
+	ld hl, wPlayerTurnsTaken
+.got_turns
+	ld a, [hl]
+	and a
+	ret z
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .singles
+	farcall DB_TargetHitUser
+	ret
+.singles
 	; Opponent must have gone first this turn...
 	callfar CheckOpponentWentFirst
 	ret z
@@ -1055,8 +1072,11 @@ ToxicSpikesPoison:
 	cp WEATHER_SUN
 	ret z
 
-	; Can't poison a mon that already has a status
 .status_check
+	; Safeguard blocks the poison but leaves the spikes
+	bit SCREENS_SAFEGUARD, [hl]
+	ret nz
+	; Can't poison a mon that already has a status
 	push hl
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVarAddr

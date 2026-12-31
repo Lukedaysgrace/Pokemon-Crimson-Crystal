@@ -64,6 +64,7 @@ RecordCounterHit_Core::
 	pop af
 	ldh [rSVBK], a
 	farcall DB_NoteCounterHit ; doubles: who hit whom
+	farcall DB_NoteHitter
 .done
 	pop de
 	pop hl

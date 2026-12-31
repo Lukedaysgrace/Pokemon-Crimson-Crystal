@@ -1261,6 +1261,32 @@ DB_SideCopy:
 	pop de
 	ret
 
+DB_ReadFoeScreens::
+; An ally is the target: both areas hold the user's side, and the foes' side
+; state waits in wDBSideStash. b = the foes' screens byte (the first side
+; variable). Preserves c.
+	ld hl, wDBSideStash
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wDBSideStash)
+	ldh [rSVBK], a
+	ld b, [hl]
+	pop af
+	ldh [rSVBK], a
+	ret
+
+DB_WriteFoeScreens::
+; b = the foes' new screens byte while an ally is the target.
+	ld hl, wDBSideStash
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wDBSideStash)
+	ldh [rSVBK], a
+	ld [hl], b
+	pop af
+	ldh [rSVBK], a
+	ret
+
 ; ---------------------------------------------------------------------------
 ; The working pair
 

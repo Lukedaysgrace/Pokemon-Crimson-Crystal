@@ -1,0 +1,28 @@
+# Bugs found by comparing random double battles with Pokemon Showdown.
+- name: Toxic Debris set off by its own partner lays spikes on the foes' side
+  player:  {species: MACHAMP, level: 50, ability: TOXIC_DEBRIS, moves: [SPLASH]}
+  player2: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script2: [pl]
+  rng: forced_high
+  assert: ["pl.hp < pl.maxhp", "wram('wEnemyScreens') == 32", "wram('wPlayerScreens') == 0"]
+
+- name: Stone Axe aimed at a partner surrounds the foes with Stealth Rock
+  player:  {species: MACHAMP, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [STONE_AXE]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  target_script2: [pl]
+  rng: forced_low
+  assert: ["pl.hp < pl.maxhp", "wram('wEnemyScreens') == 128", "wram('wPlayerScreens') == 0"]
+
+- name: Avalanche is not doubled by a hit from the other foe
+  player:  {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [AVALANCHE]}
+  player2: {species: CLEFABLE, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  enemy2:  {species: JOLTEON, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  target_script: [el]
+  target_script2: [el]
+  rng: forced_high
+  assert: ["el.hp < el.maxhp", "el.maxhp - el.hp < 45"]

@@ -47,6 +47,12 @@ IllusionPlayerPalette::
 	ld b, a
 	and a
 	ret z ; trainer/player backpic before a Pokemon enters
+	; a transformed mon takes the copied species' colors with its pic
+	ld a, [wPlayerSubStatus5]
+	bit SUBSTATUS_TRANSFORMED, a
+	jp z, OverridePlayerIllusionAppearance
+	ld a, [wBattleMonSpecies]
+	ld b, a
 	jp OverridePlayerIllusionAppearance
 IllusionEnemyPalette::
 	farcall GetEnemyMonDVs
@@ -54,6 +60,11 @@ IllusionEnemyPalette::
 	ld b, a
 	and a
 	ret z
+	ld a, [wEnemySubStatus5]
+	bit SUBSTATUS_TRANSFORMED, a
+	jp z, OverrideEnemyIllusionAppearance
+	ld a, [wEnemyMonSpecies]
+	ld b, a
 	jp OverrideEnemyIllusionAppearance
 
 ResetIllusionState::

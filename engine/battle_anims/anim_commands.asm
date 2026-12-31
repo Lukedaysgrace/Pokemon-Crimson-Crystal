@@ -462,13 +462,38 @@ BattleAnimCmd_ClearOpponentHUD:
 ; clear player hud
 	hlcoord 9, 7
 	lb bc, 5, 11
+	ld a, 1 ; the third of the screen that holds it
 	jr .clear
 
 .clear_enemy_hud
 	hlcoord 1, 0
 	lb bc, 4, 11
+	xor a
 .clear
-	jp ClearBox
+	push af
+	call ClearBox
+	pop af
+	; Send that third now. The animation's next graphics load turns BG map
+	; updates off, which could leave the HUD on screen.
+	ld b, a
+	ldh a, [hBGMapMode]
+	push af
+	ld a, b
+	ldh [hBGMapThird], a
+	ld a, $1
+	ldh [hBGMapMode], a
+	ld c, 8 ; a busy VBlank can skip the update
+.wait
+	call BattleAnimDelayFrame
+	ldh a, [hBGMapThird]
+	cp b
+	jr nz, .sent
+	dec c
+	jr nz, .wait
+.sent
+	pop af
+	ldh [hBGMapMode], a
+	ret
 
 BattleAnimCmd_SetBgPal:
 ; anim_setbgpal slot, custom_id
@@ -1230,10 +1255,7 @@ BattleAnimCmd_Transform:
 	ret
 
 BattleAnimCmd_UpdateActorPic:
-	; Doubles: change the palette along with the picture.
-	ld a, [wDBScreenActive]
-	and a
-	jr z, .check_illusion
+	; Change the palette along with the picture.
 	ld a, [wFXAnimID + 1]
 	cp HIGH(TRANSFORM)
 	jr nz, .check_illusion

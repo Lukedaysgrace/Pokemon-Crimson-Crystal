@@ -706,7 +706,10 @@ AI_Switch:
 	ld [wBattleHasJustStarted], a
 	ld a, [wLinkMode]
 	and a
-	ret nz
+	ret nz ; link battles run the entry effects from DetermineMoveOrder
+	inc a
+	ldh [hBattleTurn], a
+	farcall SpikesDamageAndEntryAbilities
 	scf
 	ret
 

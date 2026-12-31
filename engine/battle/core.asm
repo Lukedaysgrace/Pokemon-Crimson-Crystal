@@ -903,6 +903,9 @@ Battle_EnemyFirst:
 	jp z, HandleEnemyMonFaint
 
 .switch_item
+	; the switched-in mon may have fainted to entry hazards
+	call HasEnemyFainted
+	jp z, HandleEnemyMonFaint
 	call ExpireEnemyFirstImpressionAfterItem
 	call RefreshBattleHuds
 	call PlayerTurn_EndOpponentProtectEndureDestinyBond
@@ -926,6 +929,8 @@ Battle_PlayerFirst:
 	call SetEnemyTurn
 	callfar AI_SwitchOrTryItemBeforePlayer
 	push af
+	call HasEnemyFainted ; by entry hazards, after a switch
+	jr z, .enemy_fainted_entering
 	call PlayerTurn_EndOpponentProtectEndureDestinyBond
 	pop bc
 	ld a, [wForcedSwitch]
@@ -954,13 +959,20 @@ Battle_PlayerFirst:
 	jp z, HandlePlayerMonFaint
 	call HasEnemyFainted
 	jp z, HandleEnemyMonFaint
+	; A mon dragged in before this point keeps its first-turn window.
+	jr .turns_done
 
 .switched_or_used_item
 	call ExpireEnemyFirstImpressionAfterItem
+.turns_done
 	call RefreshBattleHuds
 	xor a ; BATTLEPLAYERACTION_USEMOVE
 	ld [wBattlePlayerAction], a
 	ret
+
+.enemy_fainted_entering
+	pop af
+	jp HandleEnemyMonFaint
 
 ExpireEnemyFirstImpressionAfterItem:
 ; AI_SwitchOrTryItem returns carry for switches too, which don't use up the
@@ -1875,10 +1887,12 @@ HandleWeather:
 	ret z
 	farcall AbilityImmuneToSandstorm
 	ret c
+	; Only Dig shelters from the weather. Phantom Force sets the flying bit too.
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
-	bit SUBSTATUS_UNDERGROUND, a
-	ret nz
+	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	cp 1 << SUBSTATUS_UNDERGROUND
+	ret z
 
 	ld hl, wBattleMonType1
 	ldh a, [hBattleTurn]
@@ -1923,10 +1937,12 @@ HandleWeather:
 	ret z
 	farcall AbilityImmuneToHail
 	ret c
+	; Only Dig shelters from the weather. Phantom Force sets the flying bit too.
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
-	bit SUBSTATUS_UNDERGROUND, a
-	ret nz
+	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	cp 1 << SUBSTATUS_UNDERGROUND
+	ret z
 
 	ld hl, wBattleMonType1
 	ldh a, [hBattleTurn]

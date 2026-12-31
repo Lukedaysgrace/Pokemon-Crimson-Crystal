@@ -1,4 +1,13 @@
 _DisappearUser:
+	; doubles: the user's own pic spot, not the singles one
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .singles
+	ldh a, [hBattleTurn] ; 0 = player area, 1 = enemy area
+	farcall_a DB_HideAreaPic
+	farcall DB_CommitScreen
+	jr FinishAppearDisappearUser
+.singles
 	xor a
 	ldh [hBGMapMode], a
 	ldh a, [hBattleTurn]
@@ -20,6 +29,14 @@ _AppearUserLowerSub:
 	farcall BattleCommand_LowerSubNoAnim
 
 AppearUser:
+	ld a, [wDBScreenActive]
+	and a
+	jr z, .singles
+	ldh a, [hBattleTurn]
+	farcall_a DB_ShowAreaPic
+	farcall DB_CommitScreen
+	jr FinishAppearDisappearUser
+.singles
 	xor a
 	ldh [hBGMapMode], a
 	ldh a, [hBattleTurn]

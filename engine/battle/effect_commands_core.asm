@@ -453,10 +453,22 @@ BattleStealthRockHit_Core:
 	ld a, [wAttackMissed]
 	and a
 	ret nz
+	ld a, [wDBMirror]
+	and a
+	jr nz, .hit_partner
 	call SetStealthRockSide
 	bit SCREENS_STEALTH_ROCK, [hl]
 	ret nz
 	set SCREENS_STEALTH_ROCK, [hl]
+	jr .text
+.hit_partner
+	; doubles: the stones surround the foes, whoever was hit
+	farcall DB_ReadFoeScreens
+	bit SCREENS_STEALTH_ROCK, b
+	ret nz
+	set SCREENS_STEALTH_ROCK, b
+	farcall DB_WriteFoeScreens
+.text
 	ld hl, StealthRockText
 	jp StdBattleTextbox
 

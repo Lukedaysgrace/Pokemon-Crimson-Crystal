@@ -3828,6 +3828,7 @@ wDBOrder::       ds 4 ; positions in action order, $ff = no action
 wDBFaintedThisTurn:: ds 4 ; nonzero: fainted this turn, awaiting replacement
 wDBActed::       ds 4 ; nonzero: has acted this turn
 wDBCounterSrc::  ds 4 ; last direct attacker ($ff = nobody)
+wDBHitters::     ds 4 ; bit n: position n has hit this battler this turn
 wDBSeedSrc::     ds 4 ; position that Leech Seeded this battler ($ff = none)
 wDBWrapSrc::     ds 4 ; position whose binding move holds this battler
 wDBWrapSrcIdx::  ds 4 ; and its party index

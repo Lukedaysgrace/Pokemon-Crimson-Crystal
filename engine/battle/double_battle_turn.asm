@@ -834,6 +834,10 @@ DB_StartOfTurn:
 	ld hl, wDBCounterSrc
 	call DB_WriteVar
 .keep_source
+	ld a, [wDBTmpIndex]
+	ld b, 0
+	ld hl, wDBHitters
+	call DB_WriteVar
 	ld b, DBACTION_NONE
 	call DB_SetAction
 	ld a, [wDBTmpIndex]
@@ -1823,6 +1827,61 @@ DB_CounterSource:
 	ret
 .no
 	and a
+	ret
+
+DB_NoteHitter::
+; Remember that the turn holder hit its target this turn, for Avalanche.
+; Preserves all registers.
+	push af
+	ld a, [wDoubleBattle]
+	and a
+	jr z, .done
+	push bc
+	push hl
+	call DB_UserPosition
+	call .bit
+	call DB_TargetPosition
+	cp DB_NO_POSITION
+	jr z, .no_target
+	ld c, a
+	ld hl, wDBHitters
+	call DB_ReadVar
+	or b
+	ld b, a
+	ld a, c
+	call DB_WriteVar
+.no_target
+	pop hl
+	pop bc
+.done
+	pop af
+	ret
+
+.bit
+; b = the bit for position a
+	inc a
+	ld b, a
+	xor a
+	scf
+.shift
+	rla
+	dec b
+	jr nz, .shift
+	ld b, a
+	ret
+
+DB_TargetHitUser::
+; Doubles: nz if the target has hit the user this turn. Preserves bc, de, hl.
+	push bc
+	push hl
+	call DB_TargetPosition
+	call DB_NoteHitter.bit
+	call DB_UserPosition
+	ld hl, wDBHitters
+	call DB_ReadVar
+	and b
+	pop hl
+	pop bc
 	ret
 
 DB_CounterMatchesTarget::
