@@ -175,3 +175,45 @@ header nav a:hover,header nav a:focus-visible{color:var(--red2)}
   .sprite-pair .big{width:150px;height:150px}
   .sprite-pair .back-sprite{width:calc(var(--w) * .5556px);height:calc(var(--w) * .5556px)}
 }
+
+/* Cards page */
+.tcg-count{color:var(--muted);margin:0 0 18px}
+.toolbar:has(#cardSearch){flex-wrap:wrap}.toolbar #cardSearch{flex:1 1 320px;width:auto}.toolbar:has(#cardSearch) select{flex:0 1 170px;width:auto}
+.tcg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px}
+.tcg{--type:#6f6874;--type2:#8d8693;display:flex;flex-direction:column;gap:13px;min-width:0;padding:16px;scroll-margin-top:90px;background:linear-gradient(170deg,color-mix(in srgb,var(--type) 34%,var(--s)),var(--s) 46%);border:1px solid color-mix(in srgb,var(--type) 55%,var(--line));border-radius:16px;overflow-wrap:break-word}
+.tcg:target{outline:2px solid var(--red2);outline-offset:3px}
+.tcg p{margin:0}
+.tcg-grass{--type:#3f8a48;--type2:#4f9f57}.tcg-fire{--type:#b5402f;--type2:#cc5038}.tcg-water{--type:#326cb5;--type2:#3f7dca}.tcg-lightning{--type:#a3861c;--type2:#b8962a}.tcg-fighting{--type:#96562f;--type2:#ab663b}.tcg-psychic{--type:#8a429b;--type2:#9d53ae}.tcg-trainer{--type:#47589a;--type2:#5a6cb0}
+.tcg-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tcg-top small{display:block;color:var(--muted);font-size:.76rem;line-height:1.35}
+.tcg-top h3{margin:2px 0 0;font-size:1.22rem;line-height:1.2}
+.tcg-top h3 span{color:var(--muted);font-size:.8rem;font-weight:600;white-space:nowrap}
+.tcg-hp{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tcg>img{display:block;width:256px;max-width:100%;height:auto;aspect-ratio:4/3;margin:0 auto;box-sizing:content-box;border:4px solid var(--type2);border-radius:6px;image-rendering:pixelated;background:#000}
+.tcg-kind{color:var(--muted);font-size:.76rem;text-align:center}
+.tcg-moves{display:grid;gap:12px;flex:1;align-content:start}
+.tcg-move+.tcg-move{border-top:1px solid var(--line);padding-top:12px}
+.tcg-move h4{display:flex;align-items:center;gap:9px;margin:0;font-size:1rem;line-height:1.25}
+.tcg-move h4 b{margin-left:auto;font-size:1.12rem}
+.tcg-move h4 em{flex:none;padding:3px 8px;border-radius:99px;background:#a31636;color:#fff;font-size:.66rem;font-style:normal;font-weight:900;letter-spacing:.03em}
+.tcg-move p{margin-top:6px;color:#dccfdd;font-size:.9rem;line-height:1.48}
+.tcg-move>p:first-child{margin-top:0}
+.tcg-cost{display:flex;flex-wrap:wrap;gap:3px;flex:none}
+.nrg{display:inline-block;width:20px;height:20px;border-radius:50%;background:center/16px 16px no-repeat;image-rendering:pixelated;vertical-align:-4px;flex:none}
+.nrg-grass{background-color:#3f8a48;background-image:url(cards/energy-grass.png)}
+.nrg-fire{background-color:#c0432f;background-image:url(cards/energy-fire.png)}
+.nrg-water{background-color:#3575c4;background-image:url(cards/energy-water.png)}
+.nrg-lightning{background-color:#b08f1a;background-image:url(cards/energy-lightning.png)}
+.nrg-fighting{background-color:#a05a30;background-image:url(cards/energy-fighting.png)}
+.nrg-psychic{background-color:#9447a7;background-image:url(cards/energy-psychic.png)}
+.nrg-colorless{background-color:#7c7582;background-image:url(cards/energy-colorless.png)}
+.tcg-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border:1px solid var(--line);border-radius:10px;background:#0003}
+.tcg-stats div{display:block;padding:7px 4px;text-align:center;border:0}
+.tcg-stats div+div{border-left:1px solid var(--line)}
+.tcg-stats dt{color:var(--muted);font-size:.7rem}
+.tcg-stats dd{min-height:25px}
+.tcg-flavor{color:var(--muted);font-size:.82rem;font-style:italic;line-height:1.45}
+.tcg-foot{display:flex;justify-content:space-between;gap:10px;padding-top:11px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+.tcg-get{font-size:.82rem;line-height:1.45}.tcg-get b{color:var(--muted);font-weight:600}
+@media(max-width:740px){.toolbar:has(#cardSearch) :is(input,select){flex:none;width:100%}}
+.tcg-stats dd .nrg+.nrg{margin-left:3px}

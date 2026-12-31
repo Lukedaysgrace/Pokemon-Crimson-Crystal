@@ -259,6 +259,7 @@
       <a href={`${websiteRoot}/pokedex.html`}>Pokédex</a>
       <a href={`${websiteRoot}/moves.html`}>Moves</a>
       <a href={`${websiteRoot}/items.html`}>Items</a>
+      <a href={`${websiteRoot}/cards.html`}>Cards</a>
       <a href={`${websiteRoot}/encounters.html`}>Encounters</a>
       <a href={`${websiteRoot}/locations.html`}>Locations</a>
       <a href={`${websiteRoot}/changes.html`}>Pokémon Changes</a>

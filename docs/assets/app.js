@@ -386,3 +386,24 @@ document.addEventListener('DOMContentLoaded', () => {
     init();
   }
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+  const search = document.querySelector('#cardSearch');
+  if (!search) return;
+  const filters = ['Type', 'Pack', 'Rarity'].map(name => [document.querySelector(`#card${name}`), name.toLowerCase()]);
+  const cards = [...document.querySelectorAll('.tcg')];
+  const update = () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    cards.forEach(card => {
+      card.hidden = !(words.every(word => card.dataset.search.includes(word)) &&
+        filters.every(([filter, key]) => !filter.value || filter.value === card.dataset[key]));
+      if (!card.hidden) visible++;
+    });
+    document.querySelector('#cardCount').textContent = `Showing ${visible} of ${cards.length} cards`;
+    document.querySelector('#cardEmpty').hidden = visible !== 0;
+  };
+  search.addEventListener('input', update);
+  filters.forEach(([filter]) => filter.addEventListener('change', update));
+  update();
+});
