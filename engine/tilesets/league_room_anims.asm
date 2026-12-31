@@ -207,3 +207,21 @@ INCLUDE "data/tilesets/cerulean_gym_anims.asm"
 
 ; Shucks uses the same banked tile player as the gym.
 INCLUDE "data/tilesets/shucks_anims.asm"
+
+; Fire Club braziers. Tiles $10-$1f contain four frames for
+; each quadrant. Only the first tile of each set is used by the map.
+MACRO fire_club_flame
+	db LEAGUE_ANIM_TILE
+	dw vTiles2 tile \1
+	db 7, 4
+	dw \2, FireClubFlameSequence
+\2:
+	INCBIN "gfx/tilesets/tcg_fire_club.2bpp", \1 * LEN_2BPP_TILE, 4 * LEN_2BPP_TILE
+ENDM
+
+FireClubFlameTL: fire_club_flame $10, FireClubFlameTLFrames
+FireClubFlameTR: fire_club_flame $14, FireClubFlameTRFrames
+FireClubFlameBL: fire_club_flame $18, FireClubFlameBLFrames
+FireClubFlameBR: fire_club_flame $1c, FireClubFlameBRFrames
+FireClubFlameSequence:
+	db 0, 1, 2, 1, 3, 0, 2, 3
