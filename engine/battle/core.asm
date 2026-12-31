@@ -3403,7 +3403,6 @@ CheckWhetherSwitchmonIsPredetermined:
 ResetEnemyBattleVars:
 ; and draw empty Textbox
 	xor a
-	ld [wLastPlayerCounterMove], a
 	ld [wLastEnemyCounterMove], a
 	ld [wLastEnemyMove], a
 	ld [wEnemyGigaHammerLock], a
@@ -3825,13 +3824,11 @@ Function_SetEnemyMonAndSendOutAnimation:
 
 ResetSharedSwitchState:
 ; hl = the remaining battler's SubStatus5. Switching ends trapping and aim.
-	; Doubles check each bind's real source instead, and the foe that happens to
-	; be loaded still has a last move for Disable, Spite and Mirror Move.
+	; The battler that stays keeps its last move for Disable, Spite and Mirror
+	; Move. Doubles check each bind's real source instead.
 	ld a, [wDoubleBattle]
 	and a
 	jr nz, .doubles
-	ld [wLastPlayerCounterMove], a
-	ld [wLastEnemyCounterMove], a
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a
 	res SUBSTATUS_CANT_RUN, [hl]
@@ -4273,7 +4270,6 @@ SendOutPlayerMon:
 	ld [wTypeModifier], a
 	ld [wPlayerMoveStruct + MOVE_ANIM], a
 	ld [wLastPlayerCounterMove], a
-	ld [wLastEnemyCounterMove], a
 	ld [wLastPlayerMove], a
 	ld [wPlayerGigaHammerLock], a
 	ld [wPlayerChoiceLockedMove], a

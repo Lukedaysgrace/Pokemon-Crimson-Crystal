@@ -5437,11 +5437,7 @@ BattleCommand_FlinchTarget:
 	farcall UserHasFainted
 	ret z
 
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVar
-	and SLP ; frostbite doesn't prevent flinching
-	ret nz
-
+	; A sleeping target flinches too, in case it wakes up or uses Snore.
 	call CheckOpponentWentFirst
 	ret nz
 
@@ -5495,10 +5491,6 @@ BattleCommand_HeldFlinch:
 	ret z
 	; A late flinch must not cancel recharge after the target already acted.
 	call CheckOpponentWentFirst
-	ret nz
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVar
-	and SLP
 	ret nz
 
 	call GetUserItem

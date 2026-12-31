@@ -3033,6 +3033,9 @@ EvosAttacksPointers2C::
 	dw MetagrossEvosAttacks
 	dw SlitherWingEvosAttacks
 	assert_table_length NUM_POKEMON - SEVIPER
+; These are near pointers: the data has to be in this section, not at the end of
+; the file.
+	assert BANK(SlitherWingEvosAttacks) == BANK(EvosAttacksPointers2C)
 
 ; Spheal line restored from the pre-swap learnsets.
 SphealEvosAttacks:
@@ -4177,6 +4180,26 @@ KrookodileEvosAttacks:
 	dbw 58, OUTRAGE
 	db 0 ; no more level-up moves
 
+SlitherWingEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, BUG_BITE
+	dbw 1, EMBER
+	dbw 1, GUST
+	dbw 7, POISONPOWDER
+	dbw 7, STUN_SPORE
+	dbw 14, FLAME_CHARGE
+	dbw 21, STOMP
+	dbw 28, LOW_SWEEP
+	dbw 35, MORNING_SUN
+	dbw 42, LUNGE
+	dbw 49, SUPERPOWER
+	dbw 56, BULK_UP
+	dbw 63, DUALWINGBEAT
+	dbw 70, FIRST_IMPRESSION
+	dbw 77, WHIRLWIND
+	dbw 84, LEECH_LIFE
+	dbw 91, THRASH
+	db 0 ; no more level-up moves
 
 
 SECTION "Evolutions and Attacks 2E", ROMX
@@ -9196,25 +9219,4 @@ AronEvosAttacks:
 	dbw 34, IRON_TAIL
 	dbw 40, DOUBLE_EDGE
 	dbw 52, HEAVY_SLAM
-	db 0 ; no more level-up moves
-
-SlitherWingEvosAttacks:
-	db 0 ; no more evolutions
-	dbw 1, BUG_BITE
-	dbw 1, EMBER
-	dbw 1, GUST
-	dbw 7, POISONPOWDER
-	dbw 7, STUN_SPORE
-	dbw 14, FLAME_CHARGE
-	dbw 21, STOMP
-	dbw 28, LOW_SWEEP
-	dbw 35, MORNING_SUN
-	dbw 42, LUNGE
-	dbw 49, SUPERPOWER
-	dbw 56, BULK_UP
-	dbw 63, DUALWINGBEAT
-	dbw 70, FIRST_IMPRESSION
-	dbw 77, WHIRLWIND
-	dbw 84, LEECH_LIFE
-	dbw 91, THRASH
 	db 0 ; no more level-up moves

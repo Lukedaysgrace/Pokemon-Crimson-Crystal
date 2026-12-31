@@ -1,0 +1,63 @@
+# Bugs found by comparing random single battles with Pokemon Showdown's results.
+
+- name: Disable works on the last move of the foe that knocked out the user's teammate
+  player:  {species: MAGIKARP, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: CROBAT, level: 80, ability: NO_ABILITY, moves: [DISABLE]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SWIFT]}
+  turns: 2
+  rng: forced_low
+  assert:
+    - "player.species == 'CROBAT'"
+    - "wram('wEnemyDisabledMove') != 0"
+    - "player.hp == player.maxhp"
+
+- name: Mirror Move copies the last move of the foe that knocked out the user's teammate
+  player:  {species: MAGIKARP, level: 5, ability: NO_ABILITY, moves: [SPLASH]}
+  player2: {species: CROBAT, level: 80, ability: NO_ABILITY, moves: [MIRROR_MOVE]}
+  enemy:   {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [SWIFT]}
+  turns: 2
+  rng: forced_high
+  assert:
+    - "not textbox_seen('MirrorMoveFailedText')"
+    - "enemy.hp < enemy.maxhp"
+
+- name: A sleeping target that wakes up can have been made to flinch
+  player: {species: AERODACTYL, level: 50, ability: NO_ABILITY, moves: [ICICLE_CRASH]}
+  enemy:  {species: SNORLAX, level: 50, ability: NO_ABILITY, status_byte: 1, moves: [TACKLE]}
+  rng: forced_low
+  assert:
+    - "enemy.status == 0"
+    - "player.hp == player.maxhp"
+    - "textbox_seen('FlinchedText')"
+
+- name: Rapid Spin sweeps up the Toxic Spikes it sets off through Toxic Debris
+  player: {species: STARMIE, level: 50, ability: NO_ABILITY, moves: [RAPID_SPIN]}
+  enemy:  {species: SNORLAX, level: 50, ability: TOXIC_DEBRIS, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "textbox_seen('ToxicDebrisText')"
+    - "player.screens == 0"
+
+- name: Other moves leave the Toxic Spikes of Toxic Debris behind
+  player: {species: STARMIE, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  enemy:  {species: SNORLAX, level: 50, ability: TOXIC_DEBRIS, moves: [SPLASH]}
+  rng: forced_high
+  assert:
+    - "player.screens != 0"
+
+- name: A popped Air Balloon can't be recycled
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: AIR_BALLOON, moves: [RECYCLE]}
+  enemy:  {species: ZAPDOS, level: 50, ability: NO_ABILITY, moves: [SWIFT]}
+  turns: 2
+  rng: forced_high
+  assert:
+    - "player.item == 'NO_ITEM'"
+    - "textbox_seen('ButItFailedText')"
+
+- name: A Berry that was eaten can still be recycled
+  player: {species: MEW, level: 50, ability: NO_ABILITY, item: GOLD_BERRY, hp: 50, moves: [RECYCLE]}
+  enemy:  {species: ZAPDOS, level: 50, ability: NO_ABILITY, moves: [SWIFT]}
+  turns: 1
+  rng: forced_high
+  assert:
+    - "not textbox_seen('ButItFailedText')"

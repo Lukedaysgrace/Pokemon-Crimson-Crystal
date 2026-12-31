@@ -611,6 +611,9 @@ The macros are in `macros/scripts/events.asm` (`doublebattle`, `tagbattle`,
   buttons through the real menus (moves, targets, switches, summaries, the
   bag) and makes the same comparison, and checks the battlers against the
   parties.
+* `python3 tools/battletest/singles_screens.py [--count N]` does the same for
+  single battles: the field may not change when the party, summary or bag is
+  opened and closed.
 * `python3 tools/battletest/doubles_frames.py` replays the doubles tests at
   normal text speed and checks every frame of the screen: a cell showing a
   tile from the wrong VRAM bank (tile and attribute out of step), or a font

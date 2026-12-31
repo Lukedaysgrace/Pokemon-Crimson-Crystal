@@ -5450,6 +5450,20 @@ RunContactAbilitiesHookBody:
 	xor a
 	ld [wAttackMissed], a
 	ld [wEffectFailed], a
+	; Rapid Spin and Mortal Spin sweep up the spikes they just set off.
+	ld a, [wDBMirror]
+	and a
+	jp nz, .contact
+	farcall UserHasFainted
+	jp z, .contact
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_RAPID_SPIN
+	jr z, .spin_away
+	cp EFFECT_MORTAL_SPIN
+	jp nz, .contact
+.spin_away
+	farcall BattleCommand_ClearHazards
 	jp .contact
 .toxic_debris_screens
 ; b = the screens byte the spikes go to: the attacker's side, or the foes' if
@@ -8742,8 +8756,20 @@ RecordConsumedItem::
 	ld a, [de]
 	ld e, a ; e = item id
 	ld b, a
+	; a popped Air Balloon can't be recycled
+	push hl
+	push de
+	push bc
+	farcall GetItemHeldEffect
+	ld a, b
+	pop bc
+	pop de
+	pop hl
+	cp HELD_AIR_BALLOON
+	jr z, .recorded
 	call WriteConsumedItem
 	farcall WriteRecycleItem_Core
+.recorded
 	call ReadItemStateFlags
 	set 0, b ; consumed a held item
 	; Cud Chew replays HP Berries at the end of the next turn
