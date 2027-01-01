@@ -21,10 +21,7 @@ def animated_frames(c, constant):
                 for slot in range(1, 15)}
     if constant == 'TCG_FIRE_CLUB':
         lava = frames('LavaBubbleFrames', 5)
-        allowed = {(0, slot): lava for slot in range(0x41, 0x49)}
-        for slot, quadrant in zip(range(0x10, 0x20, 4), ('TL', 'TR', 'BL', 'BR')):
-            allowed[0, slot] = frames(f'FireClubFlame{quadrant}Frames', 4)
-        return allowed
+        return {(0, slot): lava for slot in range(0x41, 0x49)}
     if constant.endswith('_CLUB_ENTRANCE'):
         water = frames('WaterTileFrames', 4) if constant == 'TCG_WATER_CLUB_ENTRANCE' else set()
         lava = frames('LavaBubbleFrames', 5) if constant == 'TCG_FIRE_CLUB_ENTRANCE' else set()

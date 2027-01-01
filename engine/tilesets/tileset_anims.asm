@@ -276,11 +276,6 @@ TilesetEcruteakGymAnim:
 	dw NULL,  DoneTileAnimation
 
 TilesetTcgFireClubAnim:
-; Update the four quadrants of the braziers before the shared lava cycle.
-	dw FireClubFlameTL, LeagueRoomAnimTrampoline
-	dw FireClubFlameTR, LeagueRoomAnimTrampoline
-	dw FireClubFlameBL, LeagueRoomAnimTrampoline
-	dw FireClubFlameBR, LeagueRoomAnimTrampoline
 TilesetBlackthornGymAnim:
 TilesetVolcanoGymAnim:
 ; The Fire Club and both gyms use the same eight lava slots ($41-$48).
