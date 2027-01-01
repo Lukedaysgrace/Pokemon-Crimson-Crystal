@@ -1112,6 +1112,12 @@ wOverworldMapBlocks:: ds 1300 ; c800
 wOverworldMapBlocksEnd::
 
 NEXTU ; c800
+; Stack for double battles; see DoDoubleBattle.
+wDoubleBattleStackBottom::
+	ds wOverworldMapBlocksEnd - wOverworldMapBlocks
+wDoubleBattleStackTop::
+
+NEXTU ; c800
 ; GB Printer screen RAM
 wGameboyPrinterRAM::
 wGameboyPrinterScreen:: ds SCREEN_HEIGHT * SCREEN_WIDTH ; c800

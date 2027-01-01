@@ -112,6 +112,19 @@ DB_LoadSelf::
 
 DoDoubleBattle::
 ; Entered from DoBattle (Battle Core) when wDoubleBattle is set.
+; Doubles nest much deeper than singles: an entry ability's stat drop, bounced
+; by Mirror Armor in the middle of a replacement, left only 9 of the normal
+; stack's 256 bytes. Run on a stack in the map block buffer instead, which
+; nothing uses in a battle and which every map reload after one fills again.
+	ld hl, sp + 0
+	ld sp, wDoubleBattleStackTop
+	push hl
+	call .Battle
+	pop hl
+	ld sp, hl
+	ret
+
+.Battle:
 	call DB_InitBattlers
 	call DB_StoreLoaded
 	call DB_GfxInitScreen

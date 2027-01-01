@@ -285,6 +285,14 @@ def check_blocks(attrs):
         bad = sorted({b for b in data if b >= nb})
         if bad:
             report('blocks', blk, f'uses blocks {bad[:12]} but {ts} has only {nb}')
+        # Menus and text boxes leave their own colours in the text palette.
+        # Goldenrod's street lamps are recoloured each time.
+        attr = inc.get(ts + 'Attr')
+        if attr and name != 'GoldenrodCity':
+            pal = (ROOT / attr).read_bytes()
+            text = sorted({b for b in data for a in pal[b * 16:b * 16 + 16] if a & 7 == 7})
+            if text:
+                report('blocks', blk, f'blocks {text[:12]} of {ts} use the text palette')
         f = ROOT / 'maps' / (name + '.asm')
         if not f.exists():
             continue
@@ -361,7 +369,7 @@ def width(s):
 
 
 def check_text():
-    for f in asm_files('maps/*.asm', 'data/text/*.asm', 'data/phone/**/*.asm', 'engine/**/*.asm'):
+    for f in asm_files('maps/*.asm', 'data/text/*.asm', 'data/phone/**/*.asm', 'data/follower/*.asm', 'data/radio/*.asm', 'data/battle_tower/*.asm', 'engine/**/*.asm'):
         for n, raw in enumerate(open(f, encoding='utf-8', errors='replace'), 1):
             m = re.match(r'^\s*(text|line|cont|para)\s+"(.*)"', raw)
             if m and '<SCROLL>' not in m.group(2) and '<LF>' not in m.group(2) and width(m.group(2)) > 18:

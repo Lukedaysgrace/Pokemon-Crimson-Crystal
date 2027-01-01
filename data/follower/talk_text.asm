@@ -152,7 +152,8 @@ FollowerGrassText:
 FollowerIceText:
 	text_ram wStringBuffer1
 	text " is"
-	line "trying not to slip."
+	line "trying not to"
+	cont "slip."
 	done
 
 FollowerWaterText:
@@ -165,7 +166,7 @@ FollowerWaterText:
 FollowerFireTypeText:
 	text_ram wStringBuffer1
 	text " is"
-	line "giving off a gentle"
+	line "giving off gentle"
 	cont "warmth."
 	done
 
@@ -204,7 +205,8 @@ FollowerDragonTypeText:
 FollowerFlyingTypeText:
 	text_ram wStringBuffer1
 	text " is"
-	line "watching the birds."
+	line "watching the"
+	cont "birds."
 	done
 
 FollowerNewBarkText:
@@ -263,7 +265,8 @@ FollowerWalkedIceText:
 FollowerFloatedIceText:
 	text_ram wStringBuffer1
 	text " floated"
-	line "right over the ice."
+	line "right over the"
+	cont "ice."
 	done
 
 FollowerLedgeText:

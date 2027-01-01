@@ -274,7 +274,7 @@ IconPointers:
 	dba RaltsIcon
 	dba KirliaIcon
 	dba GardevoirIcon
-	dba GardevoirIcon
+	dba GalladeMenuIcon
 	dba GlaceonIcon
 	dba LeafeonIcon
 	dba SylveonIcon
@@ -331,23 +331,23 @@ IconPointers:
 	dba RookideeIcon
 	dba CorvisquireIcon
 	dba CorviknightIcon
-	dba PlantIcon
+	dba SnoverMenuIcon
 	dba AbomasnowIcon
 	dba SwabluIcon
 	dba AltariaIcon
-	dba PlantIcon
-	dba PlantIcon
-	dba PlantIcon
-	dba PlantIcon
-	dba PlantIcon
+	dba ApplinMenuIcon
+	dba DipplinMenuIcon
+	dba AppletunMenuIcon
+	dba FlappleMenuIcon
+	dba HydrappleMenuIcon
 	dba DuraludonIcon
 	dba ArchaludonIcon
-	dba PlantIcon
-	dba PlantIcon
+	dba ShroomishMenuIcon
+	dba BreloomMenuIcon
 	dba BunearyIcon
 	dba LopunnyIcon
-	dba QuadrupedIcon
-	dba QuadrupedIcon
+	dba NumelMenuIcon
+	dba CameruptMenuIcon
 	dba SizzlipedeIcon
 	dba CentiskorchIcon
 	dba GrubbinIcon
@@ -359,9 +359,9 @@ IconPointers:
 	dba DrifblimIcon
 	dba DrilburIcon
 	dba ExcadrillIcon
-	dba QuadrupedIcon ; KOTORA
-	dba QuadrupedIcon ; RAITORA
-	dba QuadrupedIcon ; KAMITORA
+	dba KotoraMenuIcon ; KOTORA
+	dba RaitoraMenuIcon ; RAITORA
+	dba KamitoraMenuIcon ; KAMITORA
 	dba FletchlingIcon
 	dba FletchinderIcon
 	dba TalonflameIcon
@@ -393,10 +393,10 @@ IconPointers:
 	dba RampardosIcon
 	dba ShieldonIcon
 	dba BastiodonIcon
-	dba SeelIcon
-	dba AegislashIcon
-	dba MagikarpIcon
-	dba GyaradosIcon
+	dba CetoddleMenuIcon
+	dba CetitanMenuIcon
+	dba FeebasMenuIcon
+	dba MiloticMenuIcon
 	dba MimikyuIcon
 	dba CursolaIcon
 	dba MrRimeIcon
@@ -486,12 +486,12 @@ IconPointers:
 	dba MimeJrIcon
 	dba HappinyIcon
 	dba MantykeIcon
-	dba PidgeyIcon ; STARLY
-	dba PidgeottoIcon ; STARAVIA
-	dba PidgeotIcon ; STARAPTOR
-	dba TotodileIcon ; SANDILE
-	dba CroconawIcon ; KROKOROK
-	dba FeraligatrIcon ; KROOKODILE
+	dba StarlyMenuIcon ; STARLY
+	dba StaraviaMenuIcon ; STARAVIA
+	dba StaraptorMenuIcon ; STARAPTOR
+	dba SandileMenuIcon ; SANDILE
+	dba KrokorokMenuIcon ; KROKOROK
+	dba KrookodileMenuIcon ; KROOKODILE
 	dba GorochuIcon
 	dba JirachiIcon
 	dba PhantumpIcon

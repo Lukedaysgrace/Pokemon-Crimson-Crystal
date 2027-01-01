@@ -1,3 +1,4 @@
+	object_const_def ; object_event constants
 	const TIMECAPSULE_GOLD1
 	const TIMECAPSULE_GOLD2
 
