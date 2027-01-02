@@ -462,6 +462,24 @@ ShowPotentialAbilityActivation::
 
 ; ==== Entry abilities =====================================================
 
+RunBattleStartAbilities::
+; Single battles: the leads' entry abilities activate in Speed order, so the
+; slower of two weather abilities wins (doubles: double_battle_turn.asm).
+	call SetPlayerTurn
+IF DEF(DEBUG_BATTLE)
+	; Honor the test request's ability before native entry effects.
+	farcall DebugApplyBenchAbilityOverride
+ENDC
+	call ClearUserItemState
+	call SetEnemyTurn
+	call ClearUserItemState
+	call GetResidualFirstSide
+	ldh [hBattleTurn], a
+	call RunEntryAbilities
+	call SwitchTurn
+	call RunEntryAbilities
+	jp SetPlayerTurn
+
 RunEntryAbilities::
 ; Run after entry effects, so Trace, Ripen and item suppression are settled.
 	call RunEntryAbilitiesInner
@@ -1902,6 +1920,16 @@ GetResidualFirstSide::
 .tie
 	call BattleRandom
 	and 1
+	ld b, a
+	; Both games of a link battle draw the same number but see the sides swapped.
+	ld a, [wLinkMode]
+	and a
+	jr z, .done
+	ldh a, [hSerialConnectionStatus]
+	cp USING_EXTERNAL_CLOCK
+	jr nz, .done
+	ld a, b
+	xor 1
 	ld b, a
 .done
 	ld a, b

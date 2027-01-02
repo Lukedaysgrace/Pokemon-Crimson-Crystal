@@ -1,0 +1,81 @@
+# Bugs found by comparing random battles with Pokemon Showdown, January 2, 2027.
+
+# The player's entry ability always came first, so the foe's weather always won.
+- name: The slower lead's weather wins at the start (player slower)
+  player: {species: HIPPOPOTAS, level: 50, ability: SAND_STREAM, moves: [SPLASH]}
+  enemy: {species: POLITOED, level: 50, ability: DRIZZLE, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["weather == 3"]
+
+- name: The slower lead's weather wins at the start (foe slower)
+  player: {species: POLITOED, level: 50, ability: DRIZZLE, moves: [SPLASH]}
+  enemy: {species: HIPPOPOTAS, level: 50, ability: SAND_STREAM, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["weather == 3"]
+
+- name: The slower lead's weather wins against a trainer too
+  player: {species: HIPPOPOTAS, level: 50, ability: SAND_STREAM, moves: [SPLASH]}
+  enemy: {species: POLITOED, level: 50, ability: DRIZZLE, moves: [SPLASH]}
+  enemy2: {species: MEW, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["weather == 3"]
+
+- name: Both leads still get their entry abilities
+  player: {species: GYARADOS, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  enemy: {species: ARCANINE, level: 50, ability: INTIMIDATE, moves: [SPLASH]}
+  rng: forced_high
+  assert: ["player.stat_levels[0] == 6", "enemy.stat_levels[0] == 6"]
+
+# Counter and Mirror Coat touched a King's Shield even with no hit to return.
+- name: Counter with nothing to return does not touch King's Shield
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [COUNTER]}
+  enemy: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [KINGS_SHIELD]}
+  rng: forced_high
+  assert: ["player.stat_levels[0] == 7"]
+
+- name: Counter still returns a physical hit
+  player: {species: SNORLAX, level: 50, ability: NO_ABILITY, moves: [COUNTER]}
+  enemy: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [TACKLE]}
+  rng: forced_high
+  assert: ["player.hp < player.start_hp", "enemy.start_hp - enemy.hp == 2 * (player.start_hp - player.hp)"]
+
+# A Bide that failed when it was released still counted as a hit for Rage Fist.
+- name: A failed Bide does not strengthen Rage Fist
+  player: {species: SUDOWOODO, level: 50, ability: ROCK_HEAD, moves: [BIDE]}
+  enemy: {species: ARIADOS, level: 50, ability: ARMOR_TAIL, moves: [RAGE_FIST]}
+  turns: 4
+  rng: forced_high
+  rng_value: 188
+  assert: ["enemy.hp == enemy.maxhp", "player.maxhp - player.hp == 76"] # four hits of 19
+
+- name: A Bide that lands does strengthen Rage Fist
+  player: {species: SUDOWOODO, level: 50, ability: ROCK_HEAD, moves: [BIDE]}
+  enemy: {species: ARIADOS, level: 50, ability: SWARM, moves: [RAGE_FIST]}
+  turns: 3
+  rng: forced_high
+  rng_value: 188
+  assert: ["enemy.maxhp - enemy.hp == 76", "player.maxhp - player.hp > 60"]
+
+# Thrash, Outrage, Petal Dance and Raging Fury stayed locked in (and confused
+# their user) after a miss, a Protect or an immunity. Showdown ends the lock.
+- name: Protect ends Thrash early
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THRASH]}
+  enemy: {species: JOLTEON, level: 50, ability: NO_ABILITY, moves: [DETECT]}
+  rng: forced_high
+  rng_value: 188
+  assert: ["player.pp[0] == player.start_pp[0] - 1", "not player.substatus[2] & 2", "not player.substatus[2] & 128"]
+
+- name: Thrash against a Ghost does not lock in or confuse its user
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THRASH]}
+  enemy: {species: GASTLY, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  turns: 4
+  rng: forced_high
+  rng_value: 188
+  assert: ["player.hp == player.start_hp", "player.pp[0] == player.start_pp[0] - 4", "not player.substatus[2] & 128"]
+
+- name: Thrash that hits still locks in
+  player: {species: MEW, level: 50, ability: NO_ABILITY, moves: [THRASH]}
+  enemy: {species: STEELIX, level: 50, ability: NO_ABILITY, moves: [SPLASH]}
+  rng: forced_high
+  rng_value: 188
+  assert: ["player.substatus[2] & 2"]

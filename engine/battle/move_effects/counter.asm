@@ -3,9 +3,6 @@ BattleCommand_Counter:
 
 	ld a, 1
 	ld [wAttackMissed], a
-	; this script has no checkhit, so check Protect here
-	call BattleCommand_CheckHit.Protect
-	jp nz, EndMoveEffect
 	call BattleCommand_ResetTypeMatchup
 	ld a, [wTypeMatchup]
 	and a
@@ -25,6 +22,12 @@ BattleCommand_Counter:
 	or [hl]
 	jr z, .failed
 
+	; This script has no checkhit, so check Protect here. With nothing to return,
+	; the move fails first: it can't touch a King's Shield.
+	call BattleCommand_CheckHit.Protect
+	jp nz, EndMoveEffect
+
+	ld hl, wCurDamage + 1
 	ld a, [hl]
 	add a
 	ld [hld], a

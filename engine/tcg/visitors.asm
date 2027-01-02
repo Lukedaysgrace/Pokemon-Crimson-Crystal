@@ -132,9 +132,9 @@ RonaldFirstMeetingText:
 	done
 
 RonaldDuel1AskText:
-	text "RONALD: Two"
+	text "RONALD: You've won"
 	line "MEDALS? Cute. I"
-	cont "had two before"
+	cont "won mine before"
 	cont "lunch."
 
 	para "4 Prizes. Beat me,"
@@ -179,11 +179,12 @@ RonaldDuel1LostText:
 	done
 
 RonaldDuel2AskText:
-	text "RONALD: Five"
+	text "RONALD: That many"
 	line "MEDALS… OK, that's"
 	cont "not luck."
 
-	para "But I've got six!"
+	para "But I'm still"
+	line "ahead of you!"
 
 	para "6 Prizes this"
 	line "time, and another"

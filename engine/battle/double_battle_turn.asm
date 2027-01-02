@@ -2067,6 +2067,7 @@ DB_NoTargetUnlock:
 	push bc
 	ld a, [wDBTmpPos]
 	call DB_PlacePic
+	call DB_SaveRow12 ; the next text box restores this row
 	call WaitBGMap2
 	pop bc
 .done

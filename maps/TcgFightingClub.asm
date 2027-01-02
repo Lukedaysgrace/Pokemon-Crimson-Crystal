@@ -151,7 +151,7 @@ TcgJessicaAgainText:
 TcgMitchAskText:
 	text "I'm Mitch! I get up"
 	line "at dawn to punch"
-	cont "the surf."
+	cont "the river."
 
 	para "My pupils say you"
 	line "hit harder. Ready"
@@ -178,7 +178,7 @@ TcgMitchWonText:
 	done
 
 TcgMitchAfterText:
-	text "The surf hits"
+	text "The river hits"
 	line "softer than you"
 	cont "do!"
 	done

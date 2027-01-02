@@ -2384,6 +2384,14 @@ BattleCommand_FailureText:
 	jr z, .multihit
 	cp EFFECT_SCALE_SHOT
 	jr z, .multihit
+	cp EFFECT_RAMPAGE
+	jp nz, EndMoveEffect
+
+; A miss, Protect or an immunity ends Thrash and the like early, without the
+; confusion. On the last turn the confusion is already there.
+	ld a, BATTLE_VARS_SUBSTATUS3
+	call GetBattleVarAddr
+	res SUBSTATUS_RAMPAGE, [hl]
 	jp EndMoveEffect
 
 .multihit
@@ -2589,10 +2597,16 @@ BattleCommand_BideFailText:
 	and a
 	ret z
 
+	; End here, or the miss counts as a hit taken (Rage Fist).
 	ld a, [wTypeModifier]
 	and $7f
-	jp z, PrintDoesntAffect
-	jp PrintButItFailed
+	jr z, .doesnt_affect
+	call PrintButItFailed
+	jp EndMoveEffect
+
+.doesnt_affect
+	call PrintDoesntAffect
+	jp EndMoveEffect
 
 BattleCommand_CriticalText:
 ; criticaltext

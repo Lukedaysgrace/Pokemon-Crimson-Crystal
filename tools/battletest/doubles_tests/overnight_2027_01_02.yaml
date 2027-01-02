@@ -1,0 +1,15 @@
+# doubles_redraw.py also checks the picture: the last row of a Pokemon that came back
+# from Fly or Dig to find both foes gone used to stay blank.
+- name: Dig user resurfaces after both foes have fainted
+  player: {species: JOLTEON, level: 80, moves: [SPLASH, HYPER_VOICE]}
+  player2: {species: SNORLAX, level: 50, moves: [DIG]}
+  player3: {species: MEW, level: 50, moves: [SPLASH]}
+  enemy: {species: CHANSEY, level: 30, hp: 1, moves: [SPLASH]}
+  enemy2: {species: CHANSEY, level: 30, hp: 1, moves: [SPLASH]}
+  enemy3: {species: MEW, level: 50, moves: [SPLASH]}
+  enemy4: {species: MEW, level: 50, moves: [SPLASH]}
+  move_script: [1, 2, 1]
+  move_script2: [1, 1, 1]
+  target_script2: [el, el, el]
+  rng: forced_high
+  turns: 3

@@ -1020,10 +1020,15 @@ DebugApplyPostEntry:
 	ld de, wPlayerStatLevels
 	ld c, NUM_LEVEL_STATS
 	call DebugCopyFromRequest
-	; Recalculate the stats from their new stages.
+	; Recalculate the stats from their new stages, then the status penalties.
 	xor a ; player
 	ld [wApplyStatLevelMultipliersToEnemy], a
 	farcall ApplyStatLevelMultiplierOnAllStats
+	ldh a, [hBattleTurn]
+	push af
+	farcall ApplyStatusEffectOnPlayerStats
+	pop af
+	ldh [hBattleTurn], a
 .no_p_stages
 	ld hl, wDebugEnemy + dbg_STATLEVELS
 	call DebugPeek
@@ -1036,6 +1041,11 @@ DebugApplyPostEntry:
 	ld a, TRUE ; enemy
 	ld [wApplyStatLevelMultipliersToEnemy], a
 	farcall ApplyStatLevelMultiplierOnAllStats
+	ldh a, [hBattleTurn]
+	push af
+	farcall ApplyStatusEffectOnEnemyStats
+	pop af
+	ldh [hBattleTurn], a
 .no_e_stages
 
 	; weather

@@ -410,10 +410,11 @@ GoldenrodCardCounterNoCardsText:
 
 	para "DR. MASON gives"
 	line "out decks at his"
-	cont "lab in CHERRYGROVE"
+	cont "lab in"
+	cont "CHERRYGROVE CITY."
 
-	para "CITY. Come back"
-	line "once you have one!"
+	para "Come back once you"
+	line "have one!"
 	done
 
 GoldenrodCardCounterWelcomeText:

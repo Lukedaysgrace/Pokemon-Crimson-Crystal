@@ -7,13 +7,12 @@ CrystalPhoneCapeCallText1::
 
 	para "I've been"
 	line "exploring CERULEAN"
-	cont "CAPE, and"
-	cont "something strange"
-	cont "keeps happening."
+	cont "CAPE, and I keep"
+	cont "seeing something"
+	cont "strange."
 
-	para "Every time I think"
-	line "I've spotted"
-	cont "something, it"
+	para "Every time I get"
+	line "close, it"
 	cont "disappears!"
 	done
 
@@ -36,7 +35,7 @@ CrystalPhoneCapeCallText2::
 
 	para "The last thing we"
 	line "need is a bunch of"
-	cont "TRAINERS scaring"
+	cont "trainers scaring"
 	cont "it off."
 
 	para "Besides, wouldn't"

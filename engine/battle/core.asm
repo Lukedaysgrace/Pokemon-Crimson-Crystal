@@ -110,8 +110,6 @@ DoBattle:
 	call SendOutPlayerMon
 	call EmptyBattleTextbox
 	call LoadTileMapToTempTileMap
-	call SetPlayerTurn
-	call SpikesDamageAndEntryAbilities
 	ld a, [wLinkMode]
 	and a
 	jr z, .not_linked_2
@@ -124,23 +122,10 @@ DoBattle:
 	call ResetEnemyStatLevels
 	call BreakAttraction
 	call EnemySwitch
-	call SetEnemyTurn
-	call SpikesDamageAndEntryAbilities
 
 .not_linked_2
-	; Neither wild mons nor a trainer's first mon ran these yet. Links did above.
-	ld a, [wLinkMode]
-	and a
-	jr z, .run_enemy_entry
-	ldh a, [hSerialConnectionStatus]
-	cp USING_INTERNAL_CLOCK
-	jr z, .no_enemy_entry
-.run_enemy_entry
-	call SetEnemyTurn
-	farcall ClearUserItemState_Core
-	farcall RunEntryAbilities
-	call SetPlayerTurn
-.no_enemy_entry
+	; Entry abilities wait until both leads are out.
+	farcall RunBattleStartAbilities
 	jp BattleTurn
 
 .tutorial_debug

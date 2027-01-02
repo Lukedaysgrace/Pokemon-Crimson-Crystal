@@ -86,7 +86,7 @@ TcgTownSignChallengeHall::
 	text "CHALLENGE HALL"
 
 	para "Home of the"
-	line "Challenge Cup"
+	line "CHALLENGE CUP"
 	done
 
 TcgTownSignLightningClub::
@@ -107,5 +107,5 @@ TcgTownSignPokemonDome::
 	line "TRADING CARD GAME"
 
 	para "Home of the four"
-	line "Grand Masters"
+	line "GRAND MASTERS"
 	done

@@ -74,7 +74,7 @@ TcgAmandaAskText:
 
 TcgAmandaNoText:
 	text "Mind the towel on"
-	line "your way."
+	line "your way out."
 	done
 
 TcgAmandaYesText:

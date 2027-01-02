@@ -578,7 +578,7 @@ TcgRodAgainWonText:
 TcgRodAgainAfterText:
 	text "ROD: Same time"
 	line "next week? The"
-	cont "Hall of Honor is"
+	cont "HALL OF HONOR is"
 	cont "open to you."
 	done
 
@@ -658,7 +658,7 @@ TcgRodCongratulationsText:
 	line "Congratulations,"
 	cont "<PLAYER>!"
 
-	para "The Hall of Honor"
+	para "The HALL OF HONOR"
 	line "is open. Go and"
 	cont "meet your cards!"
 	done

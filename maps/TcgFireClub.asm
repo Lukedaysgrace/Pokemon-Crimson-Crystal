@@ -73,7 +73,7 @@ TcgAdamAskText:
 
 TcgAdamNoText:
 	text "Brr! Shut the door"
-	line "on your way!"
+	line "on your way out!"
 	done
 
 TcgAdamYesText:

@@ -260,9 +260,10 @@ TcgMasonPracticeText:
 	cont "rules."
 
 	para "8 CARD CLUBS"
-	line "across JOHTO each"
-	cont "have a MASTER with"
-	cont "a MEDAL to win."
+	line "across JOHTO and"
+	cont "KANTO each have a"
+	cont "MASTER with a"
+	cont "MEDAL to win."
 
 	para "No rush, though."
 	line "Duel when you feel"

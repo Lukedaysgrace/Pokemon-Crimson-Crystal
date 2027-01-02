@@ -2244,6 +2244,8 @@ Pokedex_SearchForMons:
 	ld a, [hli]
 	ld c, a
 	ld b, [hl]
+	or b
+	ret z ; nothing seen yet: the list is empty, so a count of 0 would loop 65536 times
 	ld hl, wPokedexOrder
 	ld d, h
 	ld e, l

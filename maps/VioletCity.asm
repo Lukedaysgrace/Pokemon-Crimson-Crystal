@@ -400,7 +400,7 @@ VioletCityCrystalBeforeText:
 	cont "same goal!"
 
 	para "I just filled half"
-	line "a notebook in the"
+	line "a notebook at the"
 	cont "ACADEMY."
 
 	para "But I learn more"

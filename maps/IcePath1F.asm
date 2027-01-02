@@ -103,10 +103,16 @@ IcePath1FCrystalBeforeText:
 	line "I meant to slide"
 	cont "in like that."
 
-	para "BLACKTHORN is just"
-	line "ahead. But you're"
-	cont "not getting there"
-	cont "without a battle!"
+	para "I can't feel my"
+	line "fingers, and"
+	cont "BLACKTHORN's right"
+	cont "there."
+
+	para "But I'm not done"
+	line "in here yet."
+
+	para "Come on, a battle"
+	line "will warm us up!"
 	done
 
 IcePath1FCrystalWinText:
@@ -129,11 +135,12 @@ IcePath1FCrystalAfterText:
 	para "I'm going to need"
 	line "a second page."
 
-	para "I'm staying here a"
-	line "while. There are"
-	cont "#MON in this"
-	cont "cave I haven't"
-	cont "studied yet."
+	para "I'm staying here"
+	line "for a while. There"
+	cont "are #MON in"
+	cont "this cave I"
+	cont "haven't studied"
+	cont "yet."
 
 	para "Take care,"
 	line "<PLAYER>. Watch"

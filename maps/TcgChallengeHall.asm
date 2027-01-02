@@ -298,10 +298,8 @@ TcgHallIntroText:
 	done
 
 TcgHallDeckText:
-	text "Are your decks"
-	line "ready?"
-
-	para "Change your deck?"
+	text "Would you like to"
+	line "change your deck?"
 	done
 
 
