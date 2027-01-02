@@ -204,3 +204,4 @@
 	tilecoll WALL, WALL, WALL, WALL ; cb
 	tilecoll WALL, WALL, WALL, WALL ; cc
 	tilecoll WALL, WALL, WALL, WALL ; cd
+	tilecoll FLOOR, HOP_DOWN, FLOOR, WALL ; ce
