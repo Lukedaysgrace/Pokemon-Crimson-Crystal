@@ -6,5 +6,5 @@
 	next "both thick arms."
 
 	page "Armor shrugs"
-	next "off blunt"
+	next "off blunt,"
 	next "heavy blows.@"

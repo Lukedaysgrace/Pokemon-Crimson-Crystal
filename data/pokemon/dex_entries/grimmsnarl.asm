@@ -5,6 +5,6 @@
 	next "swipe like"
 	next "heavy clubs."
 
-	page "It cheats then"
+	page "It cheats, then"
 	next "brawls rough"
 	next "up close.@"

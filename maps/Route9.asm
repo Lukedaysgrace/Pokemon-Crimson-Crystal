@@ -141,7 +141,7 @@ Route9CooltrainerOldCootText:
 	done
 
 Route9SleepingGamblerText:
-	text "Whaddaya want??"
+	text "Whaddaya want?!"
 	line "Hic!"
 
 	para "Can't you leave an"

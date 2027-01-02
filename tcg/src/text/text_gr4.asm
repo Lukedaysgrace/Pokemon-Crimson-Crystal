@@ -113,11 +113,12 @@ DarkDragoniteDescription:
 	done
 
 SnivelAltDescription:
-	text "If opponent attacks Togepi next"
-	line "turn, any damage done by the attack"
-	line "is reduced by 20 (after applying"
-	line "Weakness and Resistance). (Benching"
-	line "either Pokémon ends this effect.)"
+	text "If your opponent attacks Togepi"
+	line "next turn, any damage done by the"
+	line "attack is reduced by 20 (after"
+	line "applying Weakness and Resistance)."
+	line "(Benching either Pokémon ends this"
+	line "effect.)"
 	done
 
 MetronomeCoinTossDescription:
@@ -436,7 +437,7 @@ ChooseALightningEnergyFromDeckText:
 	done
 
 ChooseALightningEnergyText:
-	text "Choose an <LIGHTNING>"
+	text "Choose a <LIGHTNING>"
 	line "Energy card."
 	done
 
@@ -585,7 +586,7 @@ ChoosePokemonWithWaterEnergyText:
 
 ChooseResistanceToConversion2Text:
 	text "Please choose the new Resistance"
-	line "for conversion 2."
+	line "for Conversion 2."
 	done
 
 ChooseUpTo2BasicPokemonFromDeckText:
@@ -615,7 +616,7 @@ ChooseWaterEnergyText:
 
 ChooseWeaknessToConversion1Text:
 	text "Please choose the new Weakness"
-	line "for conversion 1."
+	line "for Conversion 1."
 	done
 
 ClearProfitCheckText:
@@ -629,7 +630,7 @@ ClefairyDollMindShockDescription:
 	done
 
 ClefairyDollMindShockName:
-	text "Mind shock"
+	text "Mind Shock"
 	done
 
 ComputerErrorPromptText:
@@ -901,7 +902,7 @@ KickingAndStampingCheckText:
 	done
 
 LightningFlashCheckText:
-	text "Lightning flash check!"
+	text "Lightning Flash check!"
 	line "If tails, attack does nothing."
 	done
 
@@ -951,7 +952,7 @@ NoCardsInOpponentsHandText:
 	done
 
 NoDamageOrEffectDueToAuroraVeilText:
-	text "Aurora veil prevents all damage and"
+	text "Aurora Veil prevents all damage and"
 	line "effects of attacks."
 	done
 
@@ -1058,7 +1059,7 @@ Plus20DamageIfHeads20DamageToYourselfIfTailsText:
 	done
 
 PoisonFluidActivatedText:
-	text "Poisonous secretion took effect!"
+	text "Poisonous Secretion took effect!"
 	done
 
 PoisonInflictionCheckText:
@@ -1121,7 +1122,7 @@ Put1FoodCounterCurrentNumberText:
 	done
 
 ReceivedDamageDueToFinalBeamText:
-	text "Final beam's effect"
+	text "Final Beam's effect"
 	line "did <RAMNUM> damage!"
 	done
 

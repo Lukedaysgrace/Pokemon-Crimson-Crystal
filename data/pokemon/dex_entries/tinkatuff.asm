@@ -2,8 +2,8 @@
 	dw 204, 1303 ; height, weight
 
 	db   "It swings a"
-	next "junk forge"
-	next "hammer hard."
+	next "hammer forged"
+	next "from junk."
 
 	page "It fixes"
 	next "scrap while"

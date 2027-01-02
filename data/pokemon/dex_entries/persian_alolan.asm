@@ -5,5 +5,5 @@
 	next "est coat. The"
 	next "rippling of its"
 	page "fur in the heat of"
-	next "battle has a bea-"
-	next "uty all its own.@"
+	next "battle has its own"
+	next "beauty.@"

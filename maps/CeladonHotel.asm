@@ -81,7 +81,7 @@ CeladonHotelPictureText:
 
 CeladonHotelShelfText:
 	text "Souvenir pennants"
-	line "and post cards"
+	line "and postcards"
 	cont "of CELADON CITY."
 	done
 

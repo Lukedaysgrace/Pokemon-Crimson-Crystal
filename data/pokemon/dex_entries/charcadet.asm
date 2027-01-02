@@ -5,6 +5,6 @@
 	next "trains inner"
 	next "spirit."
 
-	page "Armor"
+	page "Its armor"
 	next "waits for a"
 	next "worthy hero.@"

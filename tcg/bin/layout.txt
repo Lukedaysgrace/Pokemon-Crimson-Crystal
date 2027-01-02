@@ -17,20 +17,20 @@ common block: 7458 bytes (130 of stubs), in each of 17 code banks
  $ce 16382     2  code: Menus (13 stubs), AnimData93, AnimFrameTable36, DavidPortrait
  $cf 16384     0  code: Graphics (0 stubs), AnimData97, RobertPortrait, SaraPortrait
  $d0 16384     0  code: Tables (15 stubs), DuelSleepGfx, AmyPortrait
- $d1 16382     2  AnimFrameTable39, Text 1
- $d2 16380     4  AnimFrameTable34, GenePortrait, Text 2
- $d3 16376     8  DuelTailSlapGfx, JonathanPortrait, Text 3
+ $d1 16381     3  AnimFrameTable28, AnimData163, Text 1
+ $d2 16384     0  DuelWhirlwindGfx, GenePortrait, Text 2
+ $d3 16381     3  DuelTailSlapGfx, JonathanPortrait, Text 3
  $d4 16384     0  Text 4
- $d5 16384     0  Text 5
- $d6 16384     0  Text 6
+ $d5 16383     1  Text 5
+ $d6 16383     1  Text 6
  $d7 16382     2  AnimFrameTable66, Text 7
  $d8 16375     9  AnimFrameTable41, Text 8
  $d9 16379     5  AnimFrameTable70, Text 9
- $da 16382     2  AnimData77, Text 10
+ $da 16382     2  AnimData72, Text 10
  $db 16384     0  Gfx 1
  $dc 16382     2  Evolution1Gfx, Mystery1Gfx, Laboratory1Gfx and 6 more
  $dd 16384     0  AnimFrameTable49, Card Gfx 1
- $de 16381     3  DuelWhirlwindGfx, AnimData170, Card Gfx 2
+ $de 16382     2  AnimFrameTable34, AnimData170, Card Gfx 2
  $df 16381     3  AnimFrameTable29, AnimData171, Card Gfx 3
  $e0 16383     1  AnimFrameTable58, Card Gfx 4
  $e1 16384     0  AnimFrameTable76, Card Gfx 5
@@ -42,7 +42,7 @@ common block: 7458 bytes (130 of stubs), in each of 17 code banks
  $e7 16383     1  AnimData162, AnimFrameTable59, Card Gfx 11
  $e8 16383     1  AnimData148, Card Gfx 12
  $e9 16381     3  DuelPsypunchGfx, Duel110Pal, Card Gfx 13
- $ea 16382     2  AnimFrameTable28, AnimData163, Card Gfx 14
+ $ea 16378     6  AnimFrameTable39, Card Gfx 14
  $eb 16384     0  AnimData111, AnimFrameTable63, Card Gfx 15
  $ec 16378     6  DuelSlashGfx, Card Gfx 16
  $ed 16378     6  DuelStringGfx, Card Gfx 17
@@ -62,5 +62,5 @@ common block: 7458 bytes (130 of stubs), in each of 17 code banks
  $fb 16384     0  DuelBigLightningGfx, DuelSkullGfx, DuelResultGfx and 20 more
  $fc 16383     1  DuelWaterGunGfx, DuelLeerGfx, DuelRockThrowGfx and 33 more
  $fd 16383     1  ColosseumTilemap, ColosseumCGBTilemap, EvolutionCGBTilemap and 92 more
- $fe  9234  7150  EvolutionTilemap, MysteryTilemap, LaboratoryTilemap and 216 more
-63 banks, 7285 bytes free in them
+ $fe  9238  7146  EvolutionTilemap, MysteryTilemap, LaboratoryTilemap and 216 more
+63 banks, 7278 bytes free in them

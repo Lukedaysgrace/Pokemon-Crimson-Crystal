@@ -292,20 +292,20 @@ GoldenrodCityEmptyTrashCanText:
 
 GoldenrodCityMunchlaxTrashCanText:
 	text "Looks like"
-	line "Munchlax ate"
+	line "MUNCHLAX ate"
 	cont "everything in"
 	cont "here…"
 	done
 
 GoldenrodCityMunchlaxAsleepText:
-	text "Munchlax must have"
-	line "ate everything in"
-	cont "the trashcan and"
-	cont "passed out."
+	text "MUNCHLAX must have"
+	line "eaten everything"
+	cont "in the trash can"
+	cont "and passed out."
 	done
 
 GoldenrodCityMunchlaxAwakeText:
-	text "Munchlax smells"
+	text "MUNCHLAX smells"
 	line "the fudge in your"
 	cont "PACK!"
 	done

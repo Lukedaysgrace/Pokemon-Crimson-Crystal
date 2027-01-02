@@ -418,7 +418,7 @@ Route42SkierOfferText:
 	cont "goggles?"
 
 	para "If you want them"
-	line "so bad it'll cost"
+	line "so bad, it'll cost"
 	cont "you ¥5000."
 	done
 
@@ -426,7 +426,7 @@ Route42SkierSoldText:
 	text "Thanks, I guess…"
 
 	para "I didn't really"
-	line "like them anyways,"
+	line "like them anyway,"
 	cont "but a deal's a"
 	cont "deal."
 	done

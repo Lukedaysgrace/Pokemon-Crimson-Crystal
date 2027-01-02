@@ -253,9 +253,9 @@ PryceText_CherishYourPokemon:
 	done
 
 BoarderRonaldSeenText:
-	text "I'll freeze your"
-	line "#MON, so you"
-	cont "can't do a thing!"
+	text "I'll give your"
+	line "#MON frostbite!"
+	cont "You can't win!"
 	done
 
 BoarderRonaldBeatenText:
@@ -264,11 +264,12 @@ BoarderRonaldBeatenText:
 	done
 
 BoarderRonaldAfterBattleText:
-	text "I think there's a"
-	line "move a #MON"
+	text "A #MON with"
+	line "frostbite has"
 
-	para "can use while it's"
-	line "frozen."
+	para "weaker special"
+	line "attacks, but it"
+	cont "can still fight."
 	done
 
 BoarderBradSeenText:

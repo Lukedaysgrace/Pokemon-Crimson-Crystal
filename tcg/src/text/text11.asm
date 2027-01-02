@@ -18,7 +18,7 @@ SeadrasWaterGunDescription:
 
 SeadrasAgilityDescription:
 	text "Flip a coin. If heads, during your"
-	line "opponent's next turn, prevent all "
+	line "opponent's next turn, prevent all"
 	line "effects of attacks, including"
 	line "damage, done to Seadra."
 	done
@@ -385,7 +385,7 @@ GrowlDescription:
 	line "Pikachu during your opponent's next"
 	line "turn, any damage done by the attack"
 	line "is reduced by 10 (after applying"
-	line "Weakness and Resistance). "
+	line "Weakness and Resistance)."
 	line "(Benching or evolving either Pokémon"
 	line "ends this effect.)"
 	done
@@ -412,8 +412,8 @@ FlyDescription:
 	text "Flip a coin. If heads, during your"
 	line "opponent's next turn, prevent all"
 	line "effects of attacks, including"
-	line "damage, done to Flying Pikachu. "
-	line "If tails, this attack does nothing "
+	line "damage, done to Flying Pikachu."
+	line "If tails, this attack does nothing"
 	line "(not even damage)."
 	done
 
@@ -648,7 +648,7 @@ LightScreenDescriptionCont:
 
 ElectabuzzsQuickAttackDescription:
 	text "Flip a coin. If heads, this attack"
-	line "does 10 damage plus 20 more damage; "
+	line "does 10 damage plus 20 more damage;"
 	line "if tails, this attack does"
 	line "10 damage."
 	done
@@ -979,7 +979,7 @@ StrikesBackDescription:
 	line "Knocked Out), this power does 10"
 	line "damage to the attacking Pokémon."
 	line "(Don't apply Weakness and"
-	line "Resistance.) "
+	line "Resistance.)"
 	done
 
 StrikesBackDescriptionCont:
@@ -1181,9 +1181,9 @@ WailDescription:
 	line "with Basic Pokémon chosen at random"
 	line "from his or her deck. If a player"
 	line "has fewer Basic Pokémon than that in"
-	line "his or deck, he or she chooses all"
-	line "of them. Each player shuffles his"
-	line "or her deck afterward."
+	line "his or her deck, he or she chooses"
+	line "all of them. Each player shuffles"
+	line "his or her deck afterward."
 	done
 
 MarowakLv32Description:
@@ -1283,7 +1283,7 @@ RamDescription:
 	line "If your opponent has any Benched"
 	line "Pokémon, he or she chooses 1 of them"
 	line "and switches it with the Defending"
-	line "Pokémon.(Do the damage before"
+	line "Pokémon. (Do the damage before"
 	line "switching the Pokémon."
 	done
 

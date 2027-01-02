@@ -51,9 +51,9 @@ PokecomCenterAdminOfficeMobileScientist2Text:
 	cont "big hit from a"
 	cont "WATER move."
 
-	para "I study how a team"
+	para "I study how allies"
 	line "can cover each"
-	cont "other's weak side."
+	cont "other's weak sides."
 	done
 
 PokecomCenterAdminOfficeMobileScientist3Text:

@@ -116,7 +116,7 @@ TcgJoshuaAskText:
 
 TcgJoshuaNoText:
 	text "Noted. Under"
-	line "“scared”."
+	line "“scared.”"
 	done
 
 TcgJoshuaYesText:

@@ -493,7 +493,7 @@ RadioTower2FBuenaWiseGlassesText:
 	cont "shades?"
 
 	para "I've had them"
-	line "forever but never"
+	line "forever, but never"
 	cont "really use them."
 
 	para "Maybe you'll find"

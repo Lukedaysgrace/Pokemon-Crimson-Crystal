@@ -495,12 +495,12 @@ WasKnockedOutText:
 	done
 
 HavePokemonPowerText:
-	text "<RAMTEXT> have"
+	text "<RAMTEXT> has"
 	line "Pokémon Power."
 	done
 
 UnableToUsePkmnPowerDueToToxicGasText:
-	text "Unable to us Pokémon Power due to"
+	text "Unable to use Pokémon Power due to"
 	line "the effect of Toxic Gas."
 	done
 
@@ -580,7 +580,7 @@ NoDamageCountersText:
 
 ThereAreNoEnergyCardsInDiscardPileText:
 	text "There are no Energy cards"
-	line "in the the Discard Pile."
+	line "in the Discard Pile."
 	done
 
 ThereAreNoBasicEnergyCardsInDiscardPileText:
@@ -743,7 +743,7 @@ ThereAreNoPokemonOnBenchText:
 	done
 
 OpponentIsNotAsleepText:
-	text "Opponent is not Asleep"
+	text "Opponent is not Asleep."
 	done
 
 UnableDueToToxicGasText:
@@ -787,7 +787,7 @@ VenomPowderCheckText:
 	done
 
 IfTailsYourPokemonBecomesConfusedText:
-	text "If Tails,  your Pokémon"
+	text "If Tails, your Pokémon"
 	line "becomes Confused."
 	done
 
@@ -807,7 +807,7 @@ FlipUntilFailAppears10DamageForEachHeadsText:
 	done
 
 IfHeadPlus10IfTails10ToYourselfText:
-	text "If Heads, + 10 damage!"
+	text "If Heads, +10 damage!"
 	line "If Tails, +10 damage to yourself!"
 	done
 

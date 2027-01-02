@@ -7,4 +7,4 @@
 
 	page "It eats spite"
 	next "when folks"
-	next "lose cool.@"
+	next "lose their cool.@"

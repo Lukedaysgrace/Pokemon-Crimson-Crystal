@@ -236,7 +236,7 @@ RocketClubMiloAskText:
 
 	para "All I kept was a"
 	line "taste for water"
-	cont "Pokémon."
+	cont "#MON."
 
 	para "Care for a dip?"
 	done
@@ -579,7 +579,7 @@ RocketClubCratesText:
 	text "It's full of old"
 	line "uniforms."
 
-	para "“Spares”, says the"
+	para "“Spares,” says the"
 	line "label."
 	done
 

@@ -118,7 +118,7 @@ AcademyBlackboard:
 	db "PAR@"
 	db "SLP@"
 	db "BRN@"
-	db "FRZ@"
+	db "FSB@"
 	db "QUIT@"
 
 AcademyNotebook:
@@ -320,15 +320,17 @@ AcademyBurnText:
 	done
 
 AcademyFreezeText:
-	text "If your #MON is"
-	line "frozen, it can't"
-	cont "do a thing."
+	text "Frostbite steadily"
+	line "consumes HP."
 
-	para "It remains frozen"
+	para "It also reduces"
+	line "SPECIAL ATTACK."
+
+	para "Frostbite lingers"
 	line "after battle."
 
-	para "Thaw it out with"
-	line "an ICE HEAL."
+	para "Use an ICE HEAL as"
+	line "the cure."
 	done
 
 AcademyNotebookText:

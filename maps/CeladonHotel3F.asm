@@ -46,7 +46,7 @@ CeladonHotel3FFisherText:
 CeladonHotel3FBellhopText:
 	text "Room service for"
 	line "303! Or was it"
-	cont "302…"
+	cont "302…?"
 
 	para "I'd better knock"
 	line "on both."

@@ -6,5 +6,5 @@
 	next "live coals."
 
 	page "Old tribes"
-	next "kept warm"
-	next "cocoons sacred.@"
+	next "held its warm"
+	next "cocoon sacred.@"

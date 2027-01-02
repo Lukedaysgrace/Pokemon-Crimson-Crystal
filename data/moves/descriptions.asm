@@ -622,7 +622,7 @@ FirePunchDescription:
 
 IcePunchDescription:
 	db   "An icy punch. May"
-	next "cause freezing.@"
+	next "cause frostbite.@"
 
 ThunderpunchDescription:
 	db   "An electric punch."
@@ -822,11 +822,11 @@ SurfDescription:
 
 IceBeamDescription:
 	db   "An attack that may"
-	next "freeze the foe.@"
+	next "cause frostbite.@"
 
 BlizzardDescription:
 	db   "An attack that may"
-	next "freeze the foe.@"
+	next "cause frostbite.@"
 
 PsybeamDescription:
 	db   "An attack that may"
@@ -1314,7 +1314,7 @@ SpiteDescription:
 
 PowderSnowDescription:
 	db   "An attack that may"
-	next "cause freezing.@"
+	next "cause frostbite.@"
 
 ProtectDescription:
 	db   "Foils attack that"
@@ -1634,7 +1634,7 @@ FireFangDescription:
 
 IceFangDescription:
 	db   "An icy bite. May"
-	next "freeze the target.@"
+	next "cause frostbite.@"
 
 ThunderFangDescription:
 	db   "A charged bite may"
@@ -2061,11 +2061,11 @@ CircleThrowDescription:
 
 FreezeDryDescription:
 	db   "Strong vs. WATER."
-	next "May freeze foe.@"
+	next "May frostbite foe.@"
 
 BounceDescription:
-	db   "Bounces up, hits"
-	next "2nd turn. May par.@"
+	db   "Hits on 2nd turn."
+	next "May paralyze.@"
 
 DragonTailDescription:
 	db   "Bats the foe away"
@@ -2200,9 +2200,8 @@ PsychicFangsDescription:
 	next "breaks barriers.@"
 
 JetPunchDescription:
-	db "A torrential"
-	db "<LF>punch, it usually"
-	db "<LF>goes first.@"
+	db   "A torrential punch"
+	next "that hits first.@"
 
 FairyWindDescription:
 	db   "A sparkling wind"
@@ -2225,5 +2224,5 @@ ShockWaveDescription:
 	next "never misses.@"
 
 JawLockDescription:
-	db   "A bite that stops"
-	next "both escaping.@"
+	db   "A bite that keeps"
+	next "both from fleeing.@"

@@ -6,5 +6,5 @@
 	next "gym weights."
 
 	page "Sites echo"
-	next "steady training"
-	next "swings.@"
+	next "with its steady"
+	next "training swings.@"

@@ -820,8 +820,8 @@ WasBurnedText:
 	prompt
 
 DefrostedOpponentText:
-	text "<TARGET>"
-	line "was defrosted!"
+	text "<TARGET>'s"
+	line "frostbite healed!"
 	prompt
 
 WasFrozenText:
@@ -1390,7 +1390,7 @@ BattleText_CaughtInStickyWeb:
 
 BlewStickyWebText:
 	text "<USER>"
-	line "blew away"
+	line "blew away the"
 	cont "STICKY WEB!"
 	prompt
 
@@ -1408,7 +1408,7 @@ BattleText_CaughtInSpiderWeb:
 
 BlewSpiderWebText:
 	text "<USER>"
-	line "blew away"
+	line "blew away the"
 	cont "SPIDER WEB!"
 	prompt
 

@@ -411,7 +411,7 @@ MysteryAttackDescription:
 	done
 
 MewLv15Description:
-	text "When viewed through a microscope, "
+	text "When viewed through a microscope,"
 	line "this Pokémon's short, fine, delicate"
 	line "hair can be seen."
 	done
@@ -431,10 +431,10 @@ DevolutionBeamName:
 	done
 
 DevolutionBeamDescription:
-	text "Choose an evolved Pokémon (Your"
+	text "Choose an evolved Pokémon (your"
 	line "own or your opponent's). Return"
 	line "the highest stage evolution card"
-	line "on that Pokémon to Its player's"
+	line "on that Pokémon to its player's"
 	line "hand."
 	done
 
@@ -1158,7 +1158,7 @@ HealingWindName:
 HealingWindDescription:
 	text "When you put Dragonite into play,"
 	line "remove 2 damage counters from each"
-	line "of your Pokémon. If a Pokémon has "
+	line "of your Pokémon. If a Pokémon has"
 	line "fewer damage counters than that,"
 	line "remove all of them from that"
 	line "Pokémon."
@@ -1250,7 +1250,7 @@ ImakuniDescription:
 	line "Basic Pokémon, but you can't."
 	line "A mysterious creature not listed in"
 	line "the Pokédex. He asks kids around the"
-	line "world,”Who is cuter-Pikachu or me?”"
+	line "world, ”Who is cuter-Pikachu or me?”"
 	done
 
 PokemonTraderName:

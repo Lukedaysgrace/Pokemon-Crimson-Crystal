@@ -182,8 +182,8 @@ ErikaAfterBattleText:
 	done
 
 AromaLadyFaeSeenText:
-	text "I love this gym,"
-	line "it feels so"
+	text "I love this GYM!"
+	line "It feels so"
 	cont "whimsical and"
 	cont "cozy."
 	done

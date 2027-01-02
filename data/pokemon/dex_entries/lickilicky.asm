@@ -5,6 +5,6 @@
 	next "traps foes"
 	next "on contact."
 
-	page "It tongues"
+	page "It licks"
 	next "new stuff with"
 	next "messy joy.@"

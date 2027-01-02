@@ -778,7 +778,7 @@ ExpRelayDonorString:
 	db "Donate from whom?@"
 
 ExpRelayRecipientString:
-	db "Receive on whom?@"
+	db "Give to which <PK><MN>?@"
 
 ChooseAMonString:
 	db "Choose a #MON.@"

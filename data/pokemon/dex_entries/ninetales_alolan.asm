@@ -1,9 +1,10 @@
 	db "FOX@" ; species name
 	dw 307, 439 ; height, weight
 
-	db   "The reason it"
-	next "guides people all"
-	next "the way down its"
-	page "mountain's base is"
-	next "so that they hurry"
-	next "up and leave.@"
+	db   "It guides people"
+	next "all the way down"
+	next "to the foot of its"
+
+	page "mountain so that"
+	next "they will hurry up"
+	next "and leave.@"

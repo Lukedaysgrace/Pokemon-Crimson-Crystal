@@ -2,7 +2,7 @@
 	dw 207, 445 ; height, weight
 
 	db   "It dances when"
-	next "its Trainer"
+	next "its trainer"
 	next "feels joy."
 
 	page "Bright moods"

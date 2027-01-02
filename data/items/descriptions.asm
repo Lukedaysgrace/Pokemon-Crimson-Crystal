@@ -366,7 +366,7 @@ BurnHealDesc:
 	next "#MON.@"
 
 IceHealDesc:
-	db   "Defrosts frozen"
+	db   "Heals frostbitten"
 	next "#MON.@"
 
 AwakeningDesc:
@@ -623,7 +623,7 @@ PrzCureBerryDesc:
 
 BurntBerryDesc:
 	db   "A self-cure for"
-	next "freezing. (HOLD)@"
+	next "frostbite. (HOLD)@"
 
 IceBerryDesc:
 	db   "A self-heal for a"
@@ -832,7 +832,7 @@ PassDesc:
 	next "MAGNET TRAIN.@"
 
 AbilityCapDesc:
-	db   "Changes #MON's"
+	db   "Changes a #MON's"
 	next "current ABILITY.@"
 
 LoadedDiceDesc:
@@ -880,7 +880,7 @@ WeakPolicyDesc:
 	next "offenses. (HOLD)@"
 
 AirBalloonDesc:
-	db   "Grants ground"
+	db   "Grants Ground-type"
 	next "immunity. (HOLD)@"
 
 MuscleBandDesc:
@@ -1231,13 +1231,13 @@ DUBIOUS_DISCDesc:
 	next "of dubious data.@"
 
 SHUCKS_SPECIALDesc:
-	db   "50 HP+cures status"
-	next "75 HP if healthy.@"
+	db   "Cures status+50 HP"
+	next "or 75 if healthy.@"
 
 SHUCKS_RESERVEDesc:
 	db   "Heals 50 HP and"
 	next "adds 5 friendship.@"
 
 STOUT_CHARMDesc:
-	db   "Blocks move extra"
-	next "effects, confusion@"
+	db   "Blocks confusion &"
+	next "added effects.@"

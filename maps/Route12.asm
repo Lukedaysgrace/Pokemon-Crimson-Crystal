@@ -212,7 +212,7 @@ RockerWyattSeenText:
 	done
 
 RockerWyattBeatenText:
-	text "brutal."
+	text "Brutal."
 	done
 
 RockerWyattAfterBattleText:

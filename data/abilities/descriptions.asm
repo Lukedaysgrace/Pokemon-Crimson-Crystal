@@ -349,7 +349,7 @@ InnerFocusDescription:
 
 MagmaArmorDescription:
 	raw_text "Prevents it from"
-	next "becoming frozen."
+	next "getting frostbite."
 	done
 
 WaterVeilDescription:

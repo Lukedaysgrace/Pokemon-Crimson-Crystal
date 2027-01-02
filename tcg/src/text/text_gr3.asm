@@ -16,7 +16,7 @@ DarkMachokeDescription:
 
 SeethingAngerDescription:
 	text "Flip a number of coins equal to"
-	line "the amount of damage counters on"
+	line "the number of damage counters on"
 	line "Machamp. This attack does 20 damage"
 	line "plus 10 damage times the number of"
 	line "heads."

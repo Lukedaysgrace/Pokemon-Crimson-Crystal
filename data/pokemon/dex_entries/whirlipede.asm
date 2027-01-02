@@ -1,7 +1,7 @@
 	db "CURLIPEDE@" ; category name
 	dw 311, 1290 ; height, weight
 
-	db   "Rolling downhill"
+	db   "It rolls downhill"
 	next "faster than"
 	next "most birds."
 

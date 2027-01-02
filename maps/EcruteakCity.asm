@@ -747,8 +747,8 @@ EcruteakCityWellGrannyAfterText:
 	done
 
 EcruteakCitySweepyText:
-	text "Don't mind me"
-	line "deary, just"
+	text "Don't mind me,"
+	line "deary. I'm just"
 	cont "keeping the"
 	cont "entrance clean for"
 	cont "the girls so they"

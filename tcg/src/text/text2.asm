@@ -53,7 +53,7 @@ UnableToUseTrainerDueToHeadacheText:
 
 UnableToAttackDueToTailWagText:
 	text "Unable to Attack due to"
-	line "the effects of Tail wag."
+	line "the effects of Tail Wag."
 	done
 
 UnableToAttackDueToLeerText:
@@ -63,7 +63,7 @@ UnableToAttackDueToLeerText:
 
 UnableToAttackDueToBoneAttackText:
 	text "Unable to Attack due to"
-	line "the effects of Bone attack."
+	line "the effects of Bone Attack."
 	done
 
 UnableToUseAttackDueToAmnesiaText:
@@ -108,7 +108,7 @@ NoDamageOrEffectDueToNShieldText:
 
 NoDamageOrEffectDueToTransparencyText:
 	text "No damage or effect on next Attack"
-	line "due to the effects of Transparency"
+	line "due to the effects of Transparency."
 	done
 
 MetamorphsToText:
@@ -238,7 +238,7 @@ ChooseAnOddishFromDeckText:
 	done
 
 ChooseAnOddishText:
-	text "Choose an Oddish"
+	text "Choose an Oddish."
 	done
 
 ChooseAKrabbyText:
@@ -262,17 +262,17 @@ ChooseNidoranText:
 
 ChooseBasicFightingPokemonText:
 	text "Choose a Basic"
-	line "Fighting Pokémon"
+	line "Fighting Pokémon."
 	done
 
 ProcedureForEnergyTransferText:
 	text "Procedure for Energy Transfer:"
 	line ""
 	line "1. Choose the Pokémon to move Grass"
-	line "   Energy from.  Press the A Button."
+	line "   Energy from. Press the A Button."
 	line ""
 	line "2. Choose the Pokémon to move the"
-	line "   energy to and press the A Button."
+	line "   Energy to and press the A Button."
 	line ""
 	line "3. Repeat steps 1 and 2."
 	line ""
@@ -326,7 +326,7 @@ ProcedureForProphecyText:
 	text "Procedure for Prophecy:"
 	line ""
 	line "1. Choose either your Deck"
-	line "   or your opponent's Deck"
+	line "   or your opponent's Deck."
 	line ""
 	line "2. Choose the cards you wish to"
 	line "   place on top and press the"
@@ -485,7 +485,7 @@ DrewFireEnergyFromTheHandText:
 
 ThePkmnCardsInHandAndDeckWereShuffledText:
 	text "The Pokémon cards in <RAMNAME>'s"
-	line "Hand and Deck were shuffled"
+	line "Hand and Deck were shuffled."
 	done
 
 ChoosePokemonToRemoveDamageCounterFromText:
@@ -697,7 +697,7 @@ ThereWasNoEffectText:
 
 ThereWasNoEffectFromToxicText:
 	text "There was no effect"
-	line "from Toxic"
+	line "from Toxic."
 	done
 
 ThereWasNoEffectFromPoisonText:
@@ -984,7 +984,7 @@ Turn3DrMason2PracticeDuelText:
 	text "Next, select the attack command."
 	line "Machop has 10 HP left."
 	line "Seaking's Horn Attack will be"
-	line "enough to Knock out Machop."
+	line "enough to Knock Out Machop."
 	line "Now, choose Seaking's"
 	line "Horn Attack."
 	done

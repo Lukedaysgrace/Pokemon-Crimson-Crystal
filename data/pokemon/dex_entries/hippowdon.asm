@@ -5,5 +5,5 @@
 	next "its body erupts in"
 	next "huge sandstorms."
 	page "Its huge jaws can"
-	next "crush a car with a"
+	next "crush a car with"
 	next "one powerful bite.@"

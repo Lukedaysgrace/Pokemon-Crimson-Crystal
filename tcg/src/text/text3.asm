@@ -380,7 +380,7 @@ ExcavationDescriptionText:
 
 RockCrusherDescriptionText:
 	text "A Deck of Rock Pokémon. It's"
-	line "Strong against Lightning Pokémon."
+	line "strong against Lightning Pokémon."
 	done
 
 BlueWaterDescriptionText:
@@ -389,7 +389,7 @@ BlueWaterDescriptionText:
 	done
 
 OnTheBeachDescriptionText:
-	text "A well balanced Deck"
+	text "A well-balanced Deck"
 	line "of Sandshrew and Water Pokémon!"
 	done
 
@@ -434,7 +434,7 @@ ZappingSelfdestructDescriptionText:
 	done
 
 InsectCollectionDescriptionText:
-	text "A Deck made of Insect Pokémon"
+	text "A Deck made of Insect Pokémon."
 	line "Go Bug Power!"
 	done
 
@@ -445,7 +445,7 @@ JungleDescriptionText:
 
 FlowerGardenDescriptionText:
 	text "A Deck of Flower Pokémon:"
-	line "Beautiful but Dangerous"
+	line "Beautiful but dangerous!"
 	done
 
 KaleidoscopeDescriptionText:
@@ -510,7 +510,7 @@ WondersOfScienceDescriptionText:
 
 ReplaceEmAllDescriptionText:
 	text "A Deck that shuffles"
-	line "the opponent's cards"
+	line "the opponent's cards."
 	done
 
 ChariSaurDescriptionText:
@@ -529,7 +529,7 @@ FirePokemonDescriptionText:
 	done
 
 FireChargeDescriptionText:
-	text "Desperate attacks Damage your "
+	text "Desperate attacks damage your "
 	line "opponent and you!"
 	done
 
@@ -549,7 +549,7 @@ BulbasaurAndFriendsDescriptionText:
 	done
 
 PsychicMachampDescriptionText:
-	text "Machamp, Hitmonlee, Hitmonchan"
+	text "Machamp, Hitmonlee, Hitmonchan,"
 	line "Gengar and Alakazam are furious!"
 	done
 
@@ -831,7 +831,7 @@ AttackingDescriptionText:
 PokemonPowerDescriptionText:
 	text "Unlike Attacks, Pokémon Power"
 	line "can be used by Active or Benched"
-	line "Pokémon. Some Pokémon Power are"
+	line "Pokémon. Some Pokémon Powers are"
 	line "effective by just placing the"
 	line "Pokémon in the Play Area, but for"
 	line "some you must choose the"
