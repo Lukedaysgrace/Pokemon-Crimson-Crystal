@@ -7,9 +7,15 @@
 ; dw frames (16 bytes each)
 ; dw sequence (frame index for each step)
 ; LEAGUE_ANIM_PALETTE: db LEAGUE_ANIM_PALETTE, palette, LEAGUE_PAL_* mode
+; LEAGUE_ANIM_FOUR_TILES: db LEAGUE_ANIM_FOUR_TILES (the card clubs)
+; db speed (right shift of the frame counter, at least 1)
+; db step mask (sequence length - 1, power of two)
+; dw frames (four tiles each), first of four VRAM tiles (bank 0, a multiple of four)
+; db frame index for each step
 
 DEF LEAGUE_ANIM_TILE    EQU 0
 DEF LEAGUE_ANIM_PALETTE EQU 1
+DEF LEAGUE_ANIM_FOUR_TILES EQU 2
 
 DEF LEAGUE_PAL_ROTATE  EQU 0 ; rotate colours 0-2
 DEF LEAGUE_PAL_PULSE   EQU 1 ; colour 0 steps through colours 0,1,2,1 (glints)
@@ -37,8 +43,10 @@ SECTION "League Room Animations", ROMX
 LeagueRoomAnim:
 	ld a, [de]
 	inc de
-	and a
-	jr nz, LeagueRoomPaletteAnim
+	dec a ; LEAGUE_ANIM_PALETTE
+	jr z, LeagueRoomPaletteAnim
+	dec a ; LEAGUE_ANIM_FOUR_TILES
+	jp z, CardClubFourTilesAnim
 ; tile animation
 	ld h, d
 	ld l, e
@@ -199,6 +207,46 @@ LeagueRoomPaletteAnim:
 .FlickerPattern:
 	db 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1
 
+CardClubFourTilesAnim:
+; Four tiles at a time, so that a room with many moving tiles doesn't fall behind.
+	ld h, d
+	ld l, e
+	ldh a, [hVBlankCounter]
+	ld b, a
+	ld a, [hli]
+	ld c, a
+.shift
+	srl b
+	dec c
+	jr nz, .shift
+	ld a, [hli] ; step mask
+	and b
+	ld c, a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	push de ; frames
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a ; VRAM destination
+	ld b, 0
+	add hl, bc
+	ld l, [hl]
+	ld h, 0
+rept 6
+	add hl, hl ; * 4 tiles
+endr
+	pop bc
+	add hl, bc
+rept 4 * LEN_2BPP_TILE
+	ld a, [hli]
+	ld [de], a
+	inc e
+endr
+	ret
+
 INCLUDE "data/tilesets/league_room_anims.asm"
 
 ; Cerulean Gym pool-ladder ripples, run from
@@ -207,3 +255,6 @@ INCLUDE "data/tilesets/cerulean_gym_anims.asm"
 
 ; Shucks uses the same banked tile player as the gym.
 INCLUDE "data/tilesets/shucks_anims.asm"
+
+; The card clubs' moving tiles.
+INCLUDE "data/tilesets/tcg_club_anims.asm"

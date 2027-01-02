@@ -1,4 +1,5 @@
-; Imported with tools/tcg/clubs.py. The eight clubs and entrances have custom art.
+; The card clubs. The eight clubs are from TCG2.
+; The entrances have custom art.
 
 
 SECTION "Card Club Tilesets 1", ROMX

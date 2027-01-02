@@ -238,7 +238,6 @@ TilesetSeafoamAnim:
 	dw vTiles2 tile $42, AnimateCaveLavaTileOffset
 	dw NULL,  DoneTileAnimation
 
-TilesetTcgGrassClubAnim:
 TilesetAzaleaGymAnim:
 ; Bugsy's flowers sway like the ones outdoors (tile $03).
 	dw NULL,  WaitTileAnimation
@@ -275,10 +274,10 @@ TilesetEcruteakGymAnim:
 	dw NULL,  WaitTileAnimation
 	dw NULL,  DoneTileAnimation
 
-TilesetTcgFireClubAnim:
 TilesetBlackthornGymAnim:
 TilesetVolcanoGymAnim:
-; The Fire Club and both gyms use the same eight lava slots ($41-$48).
+; Lava in Clair's and Blaine's gyms: eight tiles ($41-$48) with their own
+; bubble patterns.
 	dw vTiles2 tile $41, AnimateDragonLava0
 	dw vTiles2 tile $42, AnimateDragonLava1
 	dw vTiles2 tile $43, AnimateDragonLava2
@@ -365,11 +364,6 @@ TilesetFuchsiaGymAnim:
 TilesetHotelAnim:
 TilesetRocketClubAnim:
 TilesetTcgMasonLaboratoryAnim:
-TilesetTcgRockClubAnim:
-TilesetTcgLightningClubAnim:
-TilesetTcgPsychicClubAnim:
-TilesetTcgFightingClubAnim:
-TilesetTcgScienceClubAnim:
 TilesetTcgChallengeHallAnim:
 TilesetTcgPokemonDomeEntranceAnim:
 TilesetTcgPokemonDomeAnim:
@@ -451,9 +445,10 @@ ExpRelayOriginalStatic:
 ; Elite Four rooms.
 INCLUDE "data/tilesets/league_room_anim_tables.asm"
 
-; The Water Club uses Cerulean's pool and ladder tiles. Reserve $07/$08
-; for the gym's platform shadows even though the club has no platforms.
-TilesetTcgWaterClubAnim:
+; The card clubs' main rooms.
+INCLUDE "data/tilesets/tcg_club_anim_tables.asm"
+
+; Cerulean Gym: ladder ripples plus the swaying sparkle tile in $14.
 INCLUDE "data/tilesets/cerulean_gym_anim_table.asm"
 
 TilesetCeruleanCaveAnim:

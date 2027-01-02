@@ -306,7 +306,7 @@ def doors(c):
 def enter(c, constant):
     x, y = {'TCG_MASON_LABORATORY': (7, 13), 'TCG_DECK_MACHINE_ROOM': (1, 5), 'TCG_CHALLENGE_HALL': (7, 14),
             'TCG_POKEMON_DOME_ENTRANCE': (7, 7), 'TCG_POKEMON_DOME': (7, 13), 'TCG_HALL_OF_HONOR': (5, 10),
-            'TCG_FIGHTING_CLUB': (5, 7), 'TCG_PSYCHIC_CLUB': (6, 12)}.get(
+            'TCG_FIGHTING_CLUB': (5, 10), 'TCG_PSYCHIC_CLUB': (6, 12)}.get(
                 constant, (4, 7) if constant.endswith('ENTRANCE') else (6, 13))
     c.warp(constant, x, y)
     c.tick(40)

@@ -212,15 +212,15 @@ TcgGrassClub_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  6, 15, TCG_GRASS_CLUB_ENTRANCE, 3
-	warp_event  7, 15, TCG_GRASS_CLUB_ENTRANCE, 4
+	warp_event  6, 14, TCG_GRASS_CLUB_ENTRANCE, 3
+	warp_event  7, 14, TCG_GRASS_CLUB_ENTRANCE, 4
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event  8, 11, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgBrittanyScript, -1
-	object_event  2,  5, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, TcgKristinScript, -1
-	object_event  7,  8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, TcgHeatherScript, -1
+	object_event 10,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TcgBrittanyScript, -1
+	object_event  2,  7, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, TcgKristinScript, -1
+	object_event  7,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, TcgHeatherScript, -1
 	object_event  6,  2, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, TcgNikkiScript, -1

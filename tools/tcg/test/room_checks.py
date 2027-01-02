@@ -14,14 +14,19 @@ def animated_frames(c, constant):
         bank, start = c.sym[label]
         return {c.block(bank, addr, addr + 15) for addr in range(start, start + count * 16, 16)}
 
-    if constant == 'TCG_GRASS_CLUB':
-        return {(0, 3): frames('FlowerTileFrames', 4)}
-    if constant == 'TCG_WATER_CLUB':
-        return {(0, slot): set() if slot in (7, 8) else frames(f'CeruleanGymWater{slot:02X}Frames', 8)
-                for slot in range(1, 15)}
-    if constant == 'TCG_FIRE_CLUB':
-        lava = frames('LavaBubbleFrames', 5)
-        return {(0, slot): lava for slot in range(0x41, 0x49)}
+    if constant.endswith('_CLUB'):
+        name, allowed = Room.names[constant], {}
+        for n in range(16):
+            if (label := f'{name}Anim{n}') not in c.sym:
+                break
+            bank, at = c.sym[label]
+            steps = c.block(bank, at + 7, at + 7 + c.mem[bank, at + 2])
+            first = (int.from_bytes(c.block(bank, at + 5, at + 6), 'little') - 0x9000) // 16
+            for i in range(4):
+                allowed[0, first + i] = {c.block(bank, tile, tile + 15) for tile in (
+                    c.sym[label + '.Frames'][1] + 64 * step + 16 * i for step in set(steps))}
+        # a group that is not full ends with blank ones
+        return {key: set() if frames == {bytes(16)} else frames for key, frames in allowed.items()}
     if constant.endswith('_CLUB_ENTRANCE'):
         water = frames('WaterTileFrames', 4) if constant == 'TCG_WATER_CLUB_ENTRANCE' else set()
         lava = frames('LavaBubbleFrames', 5) if constant == 'TCG_FIRE_CLUB_ENTRANCE' else set()

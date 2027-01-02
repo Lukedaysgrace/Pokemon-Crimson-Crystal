@@ -551,7 +551,7 @@ ENDM
 	map_const TCG_WATER_CLUB_ENTRANCE,                  5,  5 ; 11
 	map_const TCG_WATER_CLUB,                           7,  8 ; 12
 	map_const TCG_FIGHTING_CLUB_ENTRANCE,               5,  5 ; 13
-	map_const TCG_FIGHTING_CLUB,                        6,  5 ; 14
+	map_const TCG_FIGHTING_CLUB,                        6,  6 ; 14
 	map_const TCG_SCIENCE_CLUB_ENTRANCE,                5,  5 ; 15
 	map_const TCG_SCIENCE_CLUB,                         7,  8 ; 16
 	map_const TCG_FIRE_CLUB_ENTRANCE,                   5,  5 ; 17
