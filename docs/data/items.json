@@ -1,19 +1,20 @@
 {
   "counts": {
-    "total": 287,
+    "total": 293,
     "tms": 55,
     "hms": 7,
     "held_items": 70,
-    "acquisition_rows": 1629,
+    "acquisition_rows": 1635,
     "no_sources": [
       "BIG_ROOT",
       "CLEAR_AMULET",
       "COVERT_CLOAK",
+      "GORGEOUS_BOX",
       "LIGHT_CLAY",
       "METRONOME_ITEM",
+      "NORMAL_BOX",
       "PUNCHING_GLOVE",
-      "SAFETY_GOGGLES",
-      "TM_ZEN_HEADBUTT"
+      "SAFETY_GOGGLES"
     ]
   },
   "items": [
@@ -457,6 +458,13 @@
           "line": 319,
           "map_source": "maps/CeladonDeptStore3F.asm",
           "map_line": 23
+        },
+        {
+          "location": "Goldenrod Dept Store 5F",
+          "method": "Shop",
+          "details": "Repeatable purchase. Cost: \u20bd3,000.",
+          "source": "data/items/marts.asm",
+          "line": 0
         }
       ],
       "availability": "World sources",
@@ -742,7 +750,7 @@
         {
           "location": "Goldenrod Dept Store 5F",
           "method": "Shop",
-          "details": "Repeatable purchase. Cost: \u20bd3,000.",
+          "details": "Repeatable purchase. Cost: \u20bd6,000.",
           "source": "data/items/marts.asm",
           "line": 141,
           "map_source": "maps/GoldenrodDeptStore5F.asm",
@@ -889,7 +897,7 @@
         {
           "location": "Goldenrod Dept Store 5F",
           "method": "Shop",
-          "details": "Repeatable purchase. Cost: \u20bd3,000.",
+          "details": "Repeatable purchase. Cost: \u20bd6,000.",
           "source": "data/items/marts.asm",
           "line": 141,
           "map_source": "maps/GoldenrodDeptStore5F.asm",
@@ -1010,7 +1018,7 @@
         {
           "location": "Goldenrod Dept Store 5F",
           "method": "Shop",
-          "details": "Repeatable purchase. Cost: \u20bd3,000.",
+          "details": "Repeatable purchase. Cost: \u20bd6,000.",
           "source": "data/items/marts.asm",
           "line": 141,
           "map_source": "maps/GoldenrodDeptStore5F.asm",
@@ -1076,8 +1084,16 @@
       "const": "TM_ZEN_HEADBUTT",
       "name": "TM52 \u2014 Zen Headbutt",
       "category": "TM",
-      "sources": [],
-      "availability": "No source found",
+      "sources": [
+        {
+          "location": "Celadon Dept Store 3F",
+          "method": "Shop",
+          "details": "Repeatable purchase. Cost: \u20bd3,000.",
+          "source": "data/items/marts.asm",
+          "line": 0
+        }
+      ],
+      "availability": "World sources",
       "notes": "",
       "description": ""
     },
@@ -1228,13 +1244,6 @@
           "details": "Harvest the tree; replenishes daily.",
           "source": "data/items/fruit_trees.asm",
           "line": 22
-        },
-        {
-          "location": "Route 36 National Park Gate",
-          "method": "Gift / reward",
-          "details": "Complete the local conversation or event to receive this item.",
-          "source": "maps/Route36NationalParkGate.asm",
-          "line": 337
         }
       ],
       "description": "A white APRICORN.",
@@ -2186,6 +2195,13 @@
           "details": "Pikachu; approx. 20% held-item chance. Grass / Cave; Day, Morning.",
           "source": "data/wild/kanto_grass.asm",
           "line": 0
+        },
+        {
+          "location": "Route 36 National Park Gate",
+          "method": "Gift / reward",
+          "details": "Consolation prize in the Bug-Catching Contest.",
+          "source": "maps/Route36NationalParkGate.asm",
+          "line": 0
         }
       ],
       "description": "A self-restore item. (10HP, HOLD)",
@@ -2355,7 +2371,7 @@
           "line": 0
         }
       ],
-      "description": "A self-cure for freezing. (HOLD)",
+      "description": "A self-cure for frostbite. (HOLD)",
       "availability": "World sources",
       "notes": ""
     },
@@ -3485,7 +3501,7 @@
           "map_source": "maps/VermilionGym.asm"
         }
       ],
-      "description": "Grants ground immunity. (HOLD)",
+      "description": "Grants Ground-type immunity. (HOLD)",
       "availability": "World sources",
       "notes": ""
     },
@@ -11219,7 +11235,7 @@
           "line": 557
         }
       ],
-      "description": "Changes Pok\u00e9mon's current ABILITY.",
+      "description": "Changes a Pok\u00e9mon's current ABILITY.",
       "availability": "World sources",
       "notes": "Elm gives this after you return the Mystery Egg, provided abilities are enabled for the save."
     },
@@ -11396,7 +11412,7 @@
           "line": 83
         }
       ],
-      "description": "The # DOLL lost by the COPYCAT.",
+      "description": "The Pok\u00e9 Doll lost by the COPYCAT.",
       "availability": "World sources",
       "notes": ""
     },
@@ -13084,7 +13100,7 @@
           "line": 378
         }
       ],
-      "description": "Defrosts frozen Pok\u00e9mon.",
+      "description": "Heals frostbitten Pok\u00e9mon.",
       "availability": "World sources",
       "notes": ""
     },
@@ -13647,7 +13663,7 @@
           "line": 247
         }
       ],
-      "description": "Restores Pok\u00e9mon HP by 80.",
+      "description": "Sweet farm fudge. Restores 80 HP.",
       "availability": "World sources",
       "notes": ""
     },
@@ -15072,17 +15088,9 @@
       "const": "GORGEOUS_BOX",
       "name": "Gorgeous Box",
       "category": "Other item",
-      "sources": [
-        {
-          "location": "Celadon Dept Store 3F",
-          "method": "Shop",
-          "details": "Repeatable purchase. Cost: \u20bd0.",
-          "source": "data/items/marts.asm",
-          "line": 436
-        }
-      ],
+      "sources": [],
       "description": "Open it to find a gold trophy.",
-      "availability": "World sources",
+      "availability": "No source found",
       "notes": ""
     },
     {
@@ -15278,17 +15286,9 @@
       "const": "NORMAL_BOX",
       "name": "Normal Box",
       "category": "Other item",
-      "sources": [
-        {
-          "location": "Celadon Dept Store 3F",
-          "method": "Shop",
-          "details": "Repeatable purchase. Cost: \u20bd0.",
-          "source": "data/items/marts.asm",
-          "line": 436
-        }
-      ],
+      "sources": [],
       "description": "Open it to find a silver trophy.",
-      "availability": "World sources",
+      "availability": "No source found",
       "notes": ""
     },
     {
@@ -16465,6 +16465,108 @@
         }
       ],
       "description": "Raises SPEED. (1 BTL)",
+      "availability": "World sources",
+      "notes": ""
+    },
+    {
+      "const": "LIFT_KEY",
+      "name": "Lift Key",
+      "category": "Key item",
+      "sources": [
+        {
+          "location": "Rocket Hideout B2F",
+          "method": "Gift / reward",
+          "details": "Catch the fleeing key grunt, then pick up the key they drop.",
+          "source": "maps/RocketHideoutB2F.asm",
+          "line": 0
+        }
+      ],
+      "description": "Runs the lift in Rocket's hideout.",
+      "availability": "World sources",
+      "notes": ""
+    },
+    {
+      "const": "DUEL_CASE",
+      "name": "Duel Case",
+      "category": "Key item",
+      "sources": [
+        {
+          "location": "Mason Laboratory",
+          "method": "Gift / reward",
+          "details": "Say yes when Dr. Mason offers to get you started with the card game.",
+          "source": "maps/TcgMasonLaboratory.asm",
+          "line": 0
+        }
+      ],
+      "description": "Holds your decks and card album.",
+      "availability": "World sources",
+      "notes": ""
+    },
+    {
+      "const": "DUBIOUS_DISC",
+      "name": "Dubious Disc",
+      "category": "Evolution item",
+      "sources": [
+        {
+          "location": "Silph Co 1F",
+          "method": "Gift / reward",
+          "details": "Talk to the officer.",
+          "source": "maps/SilphCo1F.asm",
+          "line": 0
+        }
+      ],
+      "description": "A transparent disc of dubious data.",
+      "availability": "World sources",
+      "notes": ""
+    },
+    {
+      "const": "SHUCKS_SPECIAL",
+      "name": "Shuck's Special",
+      "category": "Medicine / training",
+      "sources": [
+        {
+          "location": "Shuck's",
+          "method": "Shop",
+          "details": "Goldenrod City. Repeatable purchase.",
+          "source": "data/items/marts.asm",
+          "line": 0
+        }
+      ],
+      "description": "Cures status+50 HP or 75 if healthy.",
+      "availability": "World sources",
+      "notes": ""
+    },
+    {
+      "const": "SHUCKS_RESERVE",
+      "name": "Shuck's Reserve",
+      "category": "Medicine / training",
+      "sources": [
+        {
+          "location": "Shuck's",
+          "method": "Shop",
+          "details": "Goldenrod City. Repeatable purchase.",
+          "source": "data/items/marts.asm",
+          "line": 0
+        }
+      ],
+      "description": "Heals 50 HP and adds 5 friendship.",
+      "availability": "World sources",
+      "notes": ""
+    },
+    {
+      "const": "STOUT_CHARM",
+      "name": "Stout Charm",
+      "category": "Held item",
+      "sources": [
+        {
+          "location": "Shuck's",
+          "method": "Gift / reward",
+          "details": "Goldenrod City. Prize for your first win against the hostess.",
+          "source": "maps/Shucks.asm",
+          "line": 0
+        }
+      ],
+      "description": "Blocks confusion & added effects. (HOLD)",
       "availability": "World sources",
       "notes": ""
     }

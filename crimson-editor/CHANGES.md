@@ -1,12 +1,12 @@
 # Game data changes
 
-1d36fad8 → e64077cc
+e64077cc → ba110217
 
 Save layout: changed.
 
-- species: 6 added, 141 changed.
-  Added: SPHEAL, SEALEO, WALREIN, BELDUM, METANG, METAGROSS.
-- moves: 1 added, 15 changed.
-  Added: JAW_LOCK.
-- items: 0 added, 0 changed.
-- abilities: 0 added, 4 changed.
+- species: 1 added, 199 changed.
+  Added: SLITHER_WING.
+- moves: 0 added, 10 changed.
+- items: 4 added, 9 changed.
+  Added: TM_DREAM_EATER, RETIRED_CARD_CASE, DUEL_CASE, LIFT_KEY.
+- abilities: 0 added, 1 changed.

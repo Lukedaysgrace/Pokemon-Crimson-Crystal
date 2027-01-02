@@ -922,11 +922,6 @@
         "move": "Magical Leaf"
       },
       {
-        "level": 24,
-        "const": "ENCORE",
-        "move": "Encore"
-      },
-      {
         "level": 26,
         "const": "LEECH_SEED",
         "move": "Leech Seed"
@@ -945,6 +940,11 @@
         "level": 32,
         "const": "BODY_PRESS",
         "move": "Body Press"
+      },
+      {
+        "level": 33,
+        "const": "ENCORE",
+        "move": "Encore"
       },
       {
         "level": 35,
@@ -5004,11 +5004,6 @@
         "move": "Flail"
       },
       {
-        "level": 26,
-        "const": "BRICK_BREAK",
-        "move": "Brick Break"
-      },
-      {
         "level": 28,
         "const": "CRUNCH",
         "move": "Crunch"
@@ -5022,6 +5017,11 @@
         "level": 30,
         "const": "AGILITY",
         "move": "Agility"
+      },
+      {
+        "level": 31,
+        "const": "BRICK_BREAK",
+        "move": "Brick Break"
       },
       {
         "level": 32,
@@ -6317,11 +6317,6 @@
         "move": "Razor Wind"
       },
       {
-        "level": 30,
-        "const": "U_TURN",
-        "move": "U-turn"
-      },
-      {
         "level": 31,
         "const": "AGILITY",
         "move": "Agility"
@@ -6340,6 +6335,11 @@
         "level": 36,
         "const": "HEAT_WAVE",
         "move": "Heat Wave"
+      },
+      {
+        "level": 37,
+        "const": "U_TURN",
+        "move": "U-turn"
       },
       {
         "level": 40,
@@ -7552,11 +7552,6 @@
         "move": "Whirlwind"
       },
       {
-        "level": 30,
-        "const": "U_TURN",
-        "move": "U-turn"
-      },
-      {
         "level": 34,
         "const": "CLOSE_COMBAT",
         "move": "Close Combat"
@@ -7570,6 +7565,11 @@
         "level": 36,
         "const": "DEFOG",
         "move": "Defog"
+      },
+      {
+        "level": 37,
+        "const": "U_TURN",
+        "move": "U-turn"
       },
       {
         "level": 40,
@@ -8790,7 +8790,7 @@
         "move": "Defog"
       },
       {
-        "level": 18,
+        "level": 23,
         "const": "EXTRASENSORY",
         "move": "Extrasensory"
       },
@@ -9248,14 +9248,14 @@
         "move": "Confusion"
       },
       {
-        "level": 18,
-        "const": "EXTRASENSORY",
-        "move": "Extrasensory"
-      },
-      {
         "level": 20,
         "const": "PSYBEAM",
         "move": "Psybeam"
+      },
+      {
+        "level": 23,
+        "const": "EXTRASENSORY",
+        "move": "Extrasensory"
       },
       {
         "level": 26,
@@ -17058,11 +17058,6 @@
         "move": "Gust"
       },
       {
-        "level": 11,
-        "const": "CONFUSION",
-        "move": "Confusion"
-      },
-      {
         "level": 13,
         "const": "POISONPOWDER",
         "move": "Poison Powder"
@@ -17071,6 +17066,11 @@
         "level": 13,
         "const": "STUN_SPORE",
         "move": "Stun Spore"
+      },
+      {
+        "level": 16,
+        "const": "CONFUSION",
+        "move": "Confusion"
       },
       {
         "level": 18,
@@ -17905,14 +17905,14 @@
         "move": "Rage"
       },
       {
-        "level": 15,
-        "const": "TOXIC_SPIKES",
-        "move": "Toxic Spikes"
-      },
-      {
         "level": 17,
         "const": "PURSUIT",
         "move": "Pursuit"
+      },
+      {
+        "level": 18,
+        "const": "TOXIC_SPIKES",
+        "move": "Toxic Spikes"
       },
       {
         "level": 20,
@@ -19855,11 +19855,6 @@
         "move": "Shadow Sneak"
       },
       {
-        "level": 22,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
-      },
-      {
         "level": 24,
         "const": "TOXIC_SPIKES",
         "move": "Toxic Spikes"
@@ -19878,6 +19873,11 @@
         "level": 33,
         "const": "POISON_JAB",
         "move": "Poison Jab"
+      },
+      {
+        "level": 34,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
       },
       {
         "level": 37,
@@ -26363,14 +26363,14 @@
         "move": "Cosmic Power"
       },
       {
-        "level": 29,
-        "const": "MOONBLAST",
-        "move": "Moonblast"
-      },
-      {
         "level": 31,
         "const": "MOONLIGHT",
         "move": "Moonlight"
+      },
+      {
+        "level": 34,
+        "const": "MOONBLAST",
+        "move": "Moonblast"
       },
       {
         "level": 35,
@@ -26943,14 +26943,14 @@
         "move": "Stealth Rock"
       },
       {
-        "level": 29,
-        "const": "MOONBLAST",
-        "move": "Moonblast"
-      },
-      {
         "level": 31,
         "const": "MOONLIGHT",
         "move": "Moonlight"
+      },
+      {
+        "level": 34,
+        "const": "MOONBLAST",
+        "move": "Moonblast"
       },
       {
         "level": 36,
@@ -27932,11 +27932,6 @@
         "move": "Rest"
       },
       {
-        "level": 29,
-        "const": "MOONBLAST",
-        "move": "Moonblast"
-      },
-      {
         "level": 30,
         "const": "CALM_MIND",
         "move": "Calm Mind"
@@ -27950,6 +27945,11 @@
         "level": 33,
         "const": "MIMIC",
         "move": "Mimic"
+      },
+      {
+        "level": 34,
+        "const": "MOONBLAST",
+        "move": "Moonblast"
       },
       {
         "level": 35,
@@ -28544,11 +28544,6 @@
         "move": "Rest"
       },
       {
-        "level": 29,
-        "const": "MOONBLAST",
-        "move": "Moonblast"
-      },
-      {
         "level": 30,
         "const": "CALM_MIND",
         "move": "Calm Mind"
@@ -28557,6 +28552,11 @@
         "level": 33,
         "const": "MIMIC",
         "move": "Mimic"
+      },
+      {
+        "level": 34,
+        "const": "MOONBLAST",
+        "move": "Moonblast"
       },
       {
         "level": 44,
@@ -34483,11 +34483,6 @@
         "move": "Stealth Rock"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 27,
         "const": "CRUNCH",
         "move": "Crunch"
@@ -34511,6 +34506,11 @@
         "level": 40,
         "const": "JAW_LOCK",
         "move": "Jaw Lock"
+      },
+      {
+        "level": 41,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 44,
@@ -35915,6 +35915,11 @@
         "move": "Ancient Power"
       },
       {
+        "level": 20,
+        "const": "BODY_SLAM",
+        "move": "Body Slam"
+      },
+      {
         "level": 24,
         "const": "DRILL_RUN",
         "move": "Drill Run"
@@ -35928,11 +35933,6 @@
         "level": 25,
         "const": "ROOST",
         "move": "Roost"
-      },
-      {
-        "level": 26,
-        "const": "BODY_SLAM",
-        "move": "Body Slam"
       },
       {
         "level": 27,
@@ -36426,11 +36426,6 @@
       },
       {
         "level": 24,
-        "const": "STEALTH_ROCK",
-        "move": "Stealth Rock"
-      },
-      {
-        "level": 24,
         "const": "DRILL_RUN",
         "move": "Drill Run"
       },
@@ -36503,6 +36498,11 @@
         "level": 44,
         "const": "BODY_PRESS",
         "move": "Body Press"
+      },
+      {
+        "level": 45,
+        "const": "STEALTH_ROCK",
+        "move": "Stealth Rock"
       },
       {
         "level": 46,
@@ -40917,16 +40917,6 @@
         "move": "Venoshock"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
-        "level": 24,
-        "const": "ENCORE",
-        "move": "Encore"
-      },
-      {
         "level": 29,
         "const": "SHADOW_BALL",
         "move": "Shadow Ball"
@@ -40942,9 +40932,19 @@
         "move": "Toxic Spikes"
       },
       {
+        "level": 37,
+        "const": "TAUNT",
+        "move": "Taunt"
+      },
+      {
         "level": 38,
         "const": "DREAM_EATER",
         "move": "Dream Eater"
+      },
+      {
+        "level": 39,
+        "const": "ENCORE",
+        "move": "Encore"
       },
       {
         "level": 40,
@@ -48719,14 +48719,14 @@
         "move": "Draining Kiss"
       },
       {
-        "level": 27,
-        "const": "RECOVER",
-        "move": "Recover"
-      },
-      {
         "level": 30,
         "const": "FLIP_TURN",
         "move": "Flip Turn"
+      },
+      {
+        "level": 31,
+        "const": "RECOVER",
+        "move": "Recover"
       },
       {
         "level": 32,
@@ -49608,14 +49608,14 @@
         "move": "Aqua Tail"
       },
       {
-        "level": 32,
-        "const": "SCALD",
-        "move": "Scald"
-      },
-      {
         "level": 35,
         "const": "KNOCK_OFF",
         "move": "Knock Off"
+      },
+      {
+        "level": 36,
+        "const": "SCALD",
+        "move": "Scald"
       },
       {
         "level": 43,
@@ -51494,24 +51494,9 @@
         "move": "Surf"
       },
       {
-        "level": 30,
-        "const": "CALM_MIND",
-        "move": "Calm Mind"
-      },
-      {
         "level": 31,
         "const": "AMNESIA",
         "move": "Amnesia"
-      },
-      {
-        "level": 32,
-        "const": "SCALD",
-        "move": "Scald"
-      },
-      {
-        "level": 32,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
       },
       {
         "level": 33,
@@ -51529,14 +51514,24 @@
         "move": "Psychic"
       },
       {
-        "level": 36,
-        "const": "TRICK",
-        "move": "Trick"
+        "level": 38,
+        "const": "SCALD",
+        "move": "Scald"
       },
       {
         "level": 39,
         "const": "RAIN_DANCE",
         "move": "Rain Dance"
+      },
+      {
+        "level": 40,
+        "const": "TRICK",
+        "move": "Trick"
+      },
+      {
+        "level": 41,
+        "const": "CALM_MIND",
+        "move": "Calm Mind"
       },
       {
         "level": 42,
@@ -51547,6 +51542,11 @@
         "level": 43,
         "const": "PSYCH_UP",
         "move": "Psych Up"
+      },
+      {
+        "level": 44,
+        "const": "BODY_PRESS",
+        "move": "Body Press"
       },
       {
         "level": 47,
@@ -57320,29 +57320,19 @@
         "move": "Psybeam"
       },
       {
-        "level": 20,
-        "const": "THUNDER_WAVE",
-        "move": "Thunder Wave"
-      },
-      {
-        "level": 20,
-        "const": "REFLECT",
-        "move": "Reflect"
-      },
-      {
         "level": 21,
         "const": "MEDITATE",
         "move": "Meditate"
       },
       {
-        "level": 24,
-        "const": "ENCORE",
-        "move": "Encore"
-      },
-      {
         "level": 26,
         "const": "SIGNAL_BEAM",
         "move": "Signal Beam"
+      },
+      {
+        "level": 27,
+        "const": "THUNDER_WAVE",
+        "move": "Thunder Wave"
       },
       {
         "level": 29,
@@ -57353,6 +57343,11 @@
         "level": 30,
         "const": "PSYCH_UP",
         "move": "Psych Up"
+      },
+      {
+        "level": 31,
+        "const": "REFLECT",
+        "move": "Reflect"
       },
       {
         "level": 32,
@@ -57368,6 +57363,11 @@
         "level": 34,
         "const": "TRICK",
         "move": "Trick"
+      },
+      {
+        "level": 35,
+        "const": "ENCORE",
+        "move": "Encore"
       },
       {
         "level": 36,
@@ -58707,11 +58707,6 @@
         "move": "Night Shade"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 26,
         "const": "SIGNAL_BEAM",
         "move": "Signal Beam"
@@ -58732,11 +58727,6 @@
         "move": "Recover"
       },
       {
-        "level": 34,
-        "const": "DAZZLING_GLEAM",
-        "move": "Dazzling Gleam"
-      },
-      {
         "level": 36,
         "const": "TRICK_ROOM",
         "move": "Trick Room"
@@ -58747,9 +58737,19 @@
         "move": "Psychic"
       },
       {
+        "level": 38,
+        "const": "TAUNT",
+        "move": "Taunt"
+      },
+      {
         "level": 40,
         "const": "CALM_MIND",
         "move": "Calm Mind"
+      },
+      {
+        "level": 41,
+        "const": "DAZZLING_GLEAM",
+        "move": "Dazzling Gleam"
       },
       {
         "level": 43,
@@ -59727,11 +59727,6 @@
         "move": "Toxic Spikes"
       },
       {
-        "level": 30,
-        "const": "VOLT_SWITCH",
-        "move": "Volt Switch"
-      },
-      {
         "level": 31,
         "const": "GYRO_BALL",
         "move": "Gyro Ball"
@@ -59740,6 +59735,11 @@
         "level": 32,
         "const": "ROCK_POLISH",
         "move": "Rock Polish"
+      },
+      {
+        "level": 33,
+        "const": "VOLT_SWITCH",
+        "move": "Volt Switch"
       },
       {
         "level": 34,
@@ -63045,6 +63045,11 @@
         "move": "Detect"
       },
       {
+        "level": 19,
+        "const": "STRING_SHOT",
+        "move": "String Shot"
+      },
+      {
         "level": 21,
         "const": "SONICBOOM",
         "move": "Sonic Boom"
@@ -63053,6 +63058,11 @@
         "level": 23,
         "const": "SUPERSONIC",
         "move": "Supersonic"
+      },
+      {
+        "level": 26,
+        "const": "PURSUIT",
+        "move": "Pursuit"
       },
       {
         "level": 29,
@@ -63065,19 +63075,9 @@
         "move": "Bug Bite"
       },
       {
-        "level": 30,
+        "level": 32,
         "const": "DUALWINGBEAT",
         "move": "Dual Wingbeat"
-      },
-      {
-        "level": 30,
-        "const": "STRING_SHOT",
-        "move": "String Shot"
-      },
-      {
-        "level": 30,
-        "const": "PURSUIT",
-        "move": "Pursuit"
       },
       {
         "level": 33,
@@ -68030,11 +68030,6 @@
       },
       {
         "level": 25,
-        "const": "BUG_BUZZ",
-        "move": "Bug Buzz"
-      },
-      {
-        "level": 25,
         "const": "MEGA_DRAIN",
         "move": "Mega Drain"
       },
@@ -68057,6 +68052,11 @@
         "level": 33,
         "const": "BATON_PASS",
         "move": "Baton Pass"
+      },
+      {
+        "level": 34,
+        "const": "BUG_BUZZ",
+        "move": "Bug Buzz"
       },
       {
         "level": 39,
@@ -68480,19 +68480,24 @@
         "move": "Mega Drain"
       },
       {
-        "level": 30,
-        "const": "U_TURN",
-        "move": "U-turn"
-      },
-      {
         "level": 31,
         "const": "GUST",
         "move": "Gust"
       },
       {
+        "level": 32,
+        "const": "U_TURN",
+        "move": "U-turn"
+      },
+      {
         "level": 34,
         "const": "BATON_PASS",
         "move": "Baton Pass"
+      },
+      {
+        "level": 36,
+        "const": "BUG_BUZZ",
+        "move": "Bug Buzz"
       },
       {
         "level": 38,
@@ -68513,11 +68518,6 @@
         "level": 42,
         "const": "QUIVER_DANCE",
         "move": "Quiver Dance"
-      },
-      {
-        "level": 46,
-        "const": "BUG_BUZZ",
-        "move": "Bug Buzz"
       }
     ],
     "evolutions": [],
@@ -69941,11 +69941,6 @@
         "move": "Bug Bite"
       },
       {
-        "level": 27,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
-      },
-      {
         "level": 30,
         "const": "X_SCISSOR",
         "move": "X-Scissor"
@@ -69984,6 +69979,11 @@
         "level": 40,
         "const": "CLOSE_COMBAT",
         "move": "Close Combat"
+      },
+      {
+        "level": 43,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
       },
       {
         "level": 46,
@@ -71701,11 +71701,6 @@
         "move": "Haze"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 25,
         "const": "GYRO_BALL",
         "move": "Gyro Ball"
@@ -71729,6 +71724,11 @@
         "level": 34,
         "const": "DESTINY_BOND",
         "move": "Destiny Bond"
+      },
+      {
+        "level": 36,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 38,
@@ -74418,16 +74418,6 @@
         "move": "Shadow Sneak"
       },
       {
-        "level": 24,
-        "const": "TOXIC_SPIKES",
-        "move": "Toxic Spikes"
-      },
-      {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 26,
         "const": "TOXIC",
         "move": "Toxic"
@@ -74441,6 +74431,16 @@
         "level": 34,
         "const": "SCREECH",
         "move": "Screech"
+      },
+      {
+        "level": 39,
+        "const": "TOXIC_SPIKES",
+        "move": "Toxic Spikes"
+      },
+      {
+        "level": 41,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 42,
@@ -78366,11 +78366,6 @@
         "move": "Electro Ball"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 27,
         "const": "VOLT_SWITCH",
         "move": "Volt Switch"
@@ -78394,6 +78389,11 @@
         "level": 31,
         "const": "LIGHT_SCREEN",
         "move": "Light Screen"
+      },
+      {
+        "level": 32,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 36,
@@ -79986,11 +79986,6 @@
         "move": "Agility"
       },
       {
-        "level": 30,
-        "const": "U_TURN",
-        "move": "U-turn"
-      },
-      {
         "level": 32,
         "const": "BOUNCE",
         "move": "Bounce"
@@ -79999,6 +79994,11 @@
         "level": 33,
         "const": "DOUBLESLAP",
         "move": "Double Slap"
+      },
+      {
+        "level": 34,
+        "const": "U_TURN",
+        "move": "U-turn"
       },
       {
         "level": 36,
@@ -81011,7 +81011,7 @@
         "move": "Roar"
       },
       {
-        "level": 20,
+        "level": 24,
         "const": "THUNDER_WAVE",
         "move": "Thunder Wave"
       },
@@ -90389,7 +90389,7 @@
         "move": "Sucker Punch"
       },
       {
-        "level": 24,
+        "level": 27,
         "const": "STEALTH_ROCK",
         "move": "Stealth Rock"
       },
@@ -92308,22 +92308,7 @@
         "move": "Low Sweep"
       },
       {
-        "level": 23,
-        "const": "FIRE_PUNCH",
-        "move": "Fire Punch"
-      },
-      {
-        "level": 23,
-        "const": "ICE_PUNCH",
-        "move": "Ice Punch"
-      },
-      {
-        "level": 23,
-        "const": "THUNDERPUNCH",
-        "move": "Thunder Punch"
-      },
-      {
-        "level": 26,
+        "level": 29,
         "const": "WORK_UP",
         "move": "Work Up"
       },
@@ -92338,14 +92323,29 @@
         "move": "Skull Bash"
       },
       {
+        "level": 31,
+        "const": "FIRE_PUNCH",
+        "move": "Fire Punch"
+      },
+      {
         "level": 32,
         "const": "CROSS_CHOP",
         "move": "Cross Chop"
       },
       {
+        "level": 33,
+        "const": "ICE_PUNCH",
+        "move": "Ice Punch"
+      },
+      {
         "level": 35,
         "const": "RAGE_FIST",
         "move": "Rage Fist"
+      },
+      {
+        "level": 36,
+        "const": "THUNDERPUNCH",
+        "move": "Thunder Punch"
       },
       {
         "level": 38,
@@ -92879,19 +92879,9 @@
         "move": "Thunder Punch"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 26,
         "const": "WORK_UP",
         "move": "Work Up"
-      },
-      {
-        "level": 28,
-        "const": "SHADOW_CLAW",
-        "move": "Shadow Claw"
       },
       {
         "level": 30,
@@ -92915,13 +92905,23 @@
       },
       {
         "level": 38,
+        "const": "CLOSE_COMBAT",
+        "move": "Close Combat"
+      },
+      {
+        "level": 41,
+        "const": "SHADOW_CLAW",
+        "move": "Shadow Claw"
+      },
+      {
+        "level": 42,
         "const": "CIRCLE_THROW",
         "move": "Circle Throw"
       },
       {
-        "level": 38,
-        "const": "CLOSE_COMBAT",
-        "move": "Close Combat"
+        "level": 43,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 44,
@@ -95217,11 +95217,6 @@
         "move": "Screech"
       },
       {
-        "level": 18,
-        "const": "SWIFT",
-        "move": "Swift"
-      },
-      {
         "level": 20,
         "const": "SLASH",
         "move": "Slash"
@@ -95240,6 +95235,11 @@
         "level": 28,
         "const": "POWER_GEM",
         "move": "Power Gem"
+      },
+      {
+        "level": 29,
+        "const": "SWIFT",
+        "move": "Swift"
       },
       {
         "level": 30,
@@ -97232,11 +97232,6 @@
         "move": "Screech"
       },
       {
-        "level": 26,
-        "const": "SIGNAL_BEAM",
-        "move": "Signal Beam"
-      },
-      {
         "level": 27,
         "const": "HYPNOSIS",
         "move": "Hypnosis"
@@ -97252,19 +97247,24 @@
         "move": "Flip Turn"
       },
       {
-        "level": 32,
-        "const": "SCALD",
-        "move": "Scald"
-      },
-      {
         "level": 34,
         "const": "PSYCHIC_M",
         "move": "Psychic"
       },
       {
+        "level": 35,
+        "const": "SIGNAL_BEAM",
+        "move": "Signal Beam"
+      },
+      {
         "level": 36,
         "const": "CALM_MIND",
         "move": "Calm Mind"
+      },
+      {
+        "level": 37,
+        "const": "SCALD",
+        "move": "Scald"
       },
       {
         "level": 38,
@@ -98245,14 +98245,14 @@
         "move": "Strength"
       },
       {
-        "level": 26,
-        "const": "WORK_UP",
-        "move": "Work Up"
-      },
-      {
         "level": 29,
         "const": "BRICK_BREAK",
         "move": "Brick Break"
+      },
+      {
+        "level": 30,
+        "const": "WORK_UP",
+        "move": "Work Up"
       },
       {
         "level": 34,
@@ -99623,11 +99623,6 @@
         "move": "Meditate"
       },
       {
-        "level": 16,
-        "const": "SUCKER_PUNCH",
-        "move": "Sucker Punch"
-      },
-      {
         "level": 20,
         "const": "DOUBLE_KICK",
         "move": "Double Kick"
@@ -99653,9 +99648,9 @@
         "move": "Endure"
       },
       {
-        "level": 35,
-        "const": "CLOSE_COMBAT",
-        "move": "Close Combat"
+        "level": 34,
+        "const": "SUCKER_PUNCH",
+        "move": "Sucker Punch"
       },
       {
         "level": 37,
@@ -99691,6 +99686,11 @@
         "level": 43,
         "const": "BLAZE_KICK",
         "move": "Blaze Kick"
+      },
+      {
+        "level": 44,
+        "const": "CLOSE_COMBAT",
+        "move": "Close Combat"
       },
       {
         "level": 45,
@@ -100138,11 +100138,6 @@
         "move": "Detect"
       },
       {
-        "level": 35,
-        "const": "CLOSE_COMBAT",
-        "move": "Close Combat"
-      },
-      {
         "level": 37,
         "const": "COUNTER",
         "move": "Counter"
@@ -100176,6 +100171,11 @@
         "level": 42,
         "const": "SUBMISSION",
         "move": "Submission"
+      },
+      {
+        "level": 45,
+        "const": "CLOSE_COMBAT",
+        "move": "Close Combat"
       },
       {
         "level": 47,
@@ -100661,11 +100661,6 @@
         "move": "Detect"
       },
       {
-        "level": 35,
-        "const": "CLOSE_COMBAT",
-        "move": "Close Combat"
-      },
-      {
         "level": 37,
         "const": "COUNTER",
         "move": "Counter"
@@ -100684,6 +100679,11 @@
         "level": 40,
         "const": "STONE_EDGE",
         "move": "Stone Edge"
+      },
+      {
+        "level": 45,
+        "const": "CLOSE_COMBAT",
+        "move": "Close Combat"
       }
     ],
     "evolutions": [],
@@ -101552,16 +101552,6 @@
         "move": "Psybeam"
       },
       {
-        "level": 20,
-        "const": "REFLECT",
-        "move": "Reflect"
-      },
-      {
-        "level": 20,
-        "const": "LIGHT_SCREEN",
-        "move": "Light Screen"
-      },
-      {
         "level": 21,
         "const": "AGILITY",
         "move": "Agility"
@@ -101592,6 +101582,11 @@
         "move": "Trick"
       },
       {
+        "level": 35,
+        "const": "REFLECT",
+        "move": "Reflect"
+      },
+      {
         "level": 36,
         "const": "PSYCHIC_M",
         "move": "Psychic"
@@ -101600,6 +101595,11 @@
         "level": 36,
         "const": "TRICK_ROOM",
         "move": "Trick Room"
+      },
+      {
+        "level": 37,
+        "const": "LIGHT_SCREEN",
+        "move": "Light Screen"
       },
       {
         "level": 39,
@@ -104951,11 +104951,6 @@
         "move": "Extrasensory"
       },
       {
-        "level": 24,
-        "const": "ENCORE",
-        "move": "Encore"
-      },
-      {
         "level": 26,
         "const": "SIGNAL_BEAM",
         "move": "Signal Beam"
@@ -104964,6 +104959,11 @@
         "level": 31,
         "const": "ICE_BEAM",
         "move": "Ice Beam"
+      },
+      {
+        "level": 32,
+        "const": "ENCORE",
+        "move": "Encore"
       },
       {
         "level": 34,
@@ -105506,19 +105506,19 @@
         "move": "Focus Blast"
       },
       {
-        "level": 40,
+        "level": 45,
+        "const": "BLIZZARD",
+        "move": "Blizzard"
+      },
+      {
+        "level": 46,
         "const": "PSYSHOCK",
         "move": "Psyshock"
       },
       {
-        "level": 41,
+        "level": 47,
         "const": "CALM_MIND",
         "move": "Calm Mind"
-      },
-      {
-        "level": 45,
-        "const": "BLIZZARD",
-        "move": "Blizzard"
       },
       {
         "level": 49,
@@ -108063,11 +108063,6 @@
         "move": "Signal Beam"
       },
       {
-        "level": 27,
-        "const": "DAZZLING_GLEAM",
-        "move": "Dazzling Gleam"
-      },
-      {
         "level": 30,
         "const": "SUBSTITUTE",
         "move": "Substitute"
@@ -108081,6 +108076,11 @@
         "level": 34,
         "const": "TRICK_ROOM",
         "move": "Trick Room"
+      },
+      {
+        "level": 35,
+        "const": "DAZZLING_GLEAM",
+        "move": "Dazzling Gleam"
       },
       {
         "level": 36,
@@ -108628,11 +108628,6 @@
       },
       {
         "level": 36,
-        "const": "SLACK_OFF",
-        "move": "Slack Off"
-      },
-      {
-        "level": 36,
         "const": "TRICK_ROOM",
         "move": "Trick Room"
       },
@@ -108650,6 +108645,11 @@
         "level": 40,
         "const": "FREEZE_DRY",
         "move": "Freeze-Dry"
+      },
+      {
+        "level": 44,
+        "const": "SLACK_OFF",
+        "move": "Slack Off"
       },
       {
         "level": 45,
@@ -109873,11 +109873,6 @@
         "move": "Slash"
       },
       {
-        "level": 24,
-        "const": "DEFOG",
-        "move": "Defog"
-      },
-      {
         "level": 28,
         "const": "LEAF_BLADE",
         "move": "Leaf Blade"
@@ -109889,13 +109884,18 @@
       },
       {
         "level": 34,
+        "const": "SLAM",
+        "move": "Slam"
+      },
+      {
+        "level": 35,
         "const": "BRICK_BREAK",
         "move": "Brick Break"
       },
       {
-        "level": 34,
-        "const": "SLAM",
-        "move": "Slam"
+        "level": 36,
+        "const": "DEFOG",
+        "move": "Defog"
       },
       {
         "level": 37,
@@ -110713,29 +110713,29 @@
         "move": "Confusion"
       },
       {
-        "level": 16,
-        "const": "WING_ATTACK",
-        "move": "Wing Attack"
-      },
-      {
-        "level": 20,
-        "const": "LIGHT_SCREEN",
-        "move": "Light Screen"
-      },
-      {
-        "level": 20,
-        "const": "REFLECT",
-        "move": "Reflect"
-      },
-      {
         "level": 24,
         "const": "PSYBEAM",
         "move": "Psybeam"
       },
       {
+        "level": 26,
+        "const": "WING_ATTACK",
+        "move": "Wing Attack"
+      },
+      {
         "level": 28,
         "const": "FUTURE_SIGHT",
         "move": "Future Sight"
+      },
+      {
+        "level": 28,
+        "const": "REFLECT",
+        "move": "Reflect"
+      },
+      {
+        "level": 30,
+        "const": "LIGHT_SCREEN",
+        "move": "Light Screen"
       },
       {
         "level": 32,
@@ -111161,19 +111161,9 @@
         "move": "Psychic"
       },
       {
-        "level": 30,
-        "const": "U_TURN",
-        "move": "U-turn"
-      },
-      {
         "level": 32,
         "const": "DUALWINGBEAT",
         "move": "Dual Wingbeat"
-      },
-      {
-        "level": 34,
-        "const": "DEFOG",
-        "move": "Defog"
       },
       {
         "level": 36,
@@ -111186,9 +111176,19 @@
         "move": "Heat Wave"
       },
       {
+        "level": 37,
+        "const": "DEFOG",
+        "move": "Defog"
+      },
+      {
         "level": 38,
         "const": "ROOST",
         "move": "Roost"
+      },
+      {
+        "level": 39,
+        "const": "U_TURN",
+        "move": "U-turn"
       },
       {
         "level": 40,
@@ -112037,11 +112037,6 @@
         "move": "Aqua Jet"
       },
       {
-        "level": 16,
-        "const": "POISON_TAIL",
-        "move": "Poison Tail"
-      },
-      {
         "level": 19,
         "const": "TOXIC_SPIKES",
         "move": "Toxic Spikes"
@@ -112050,16 +112045,6 @@
         "level": 21,
         "const": "POISON_JAB",
         "move": "Poison Jab"
-      },
-      {
-        "level": 26,
-        "const": "NIGHT_SLASH",
-        "move": "Night Slash"
-      },
-      {
-        "level": 30,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
       },
       {
         "level": 33,
@@ -112077,6 +112062,11 @@
         "move": "Spite"
       },
       {
+        "level": 37,
+        "const": "NIGHT_SLASH",
+        "move": "Night Slash"
+      },
+      {
         "level": 38,
         "const": "CROSS_POISON",
         "move": "Cross Poison"
@@ -112085,6 +112075,11 @@
         "level": 39,
         "const": "TAKE_DOWN",
         "move": "Take Down"
+      },
+      {
+        "level": 40,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
       },
       {
         "level": 42,
@@ -112100,6 +112095,11 @@
         "level": 44,
         "const": "TOXIC",
         "move": "Toxic"
+      },
+      {
+        "level": 44,
+        "const": "POISON_TAIL",
+        "move": "Poison Tail"
       },
       {
         "level": 45,
@@ -115776,7 +115776,7 @@
         "move": "Liquidation"
       },
       {
-        "level": 44,
+        "level": 48,
         "const": "SHELL_SMASH",
         "move": "Shell Smash"
       }
@@ -117007,11 +117007,6 @@
         "move": "Rock Tomb"
       },
       {
-        "level": 25,
-        "const": "CURSE",
-        "move": "Curse"
-      },
-      {
         "level": 28,
         "const": "AMNESIA",
         "move": "Amnesia"
@@ -117032,14 +117027,19 @@
         "move": "Earth Power"
       },
       {
-        "level": 35,
+        "level": 37,
+        "const": "ENDURE",
+        "move": "Endure"
+      },
+      {
+        "level": 40,
         "const": "SHADOW_BALL",
         "move": "Shadow Ball"
       },
       {
-        "level": 37,
-        "const": "ENDURE",
-        "move": "Endure"
+        "level": 42,
+        "const": "CURSE",
+        "move": "Curse"
       },
       {
         "level": 44,
@@ -118781,7 +118781,7 @@
         "move": "Bubble Beam"
       },
       {
-        "level": 24,
+        "level": 28,
         "const": "HEAL_BELL",
         "move": "Heal Bell"
       },
@@ -119211,14 +119211,14 @@
         "move": "Aqua Tail"
       },
       {
-        "level": 28,
-        "const": "ICE_BEAM",
-        "move": "Ice Beam"
-      },
-      {
         "level": 31,
         "const": "TAKE_DOWN",
         "move": "Take Down"
+      },
+      {
+        "level": 34,
+        "const": "ICE_BEAM",
+        "move": "Ice Beam"
       },
       {
         "level": 35,
@@ -119608,11 +119608,6 @@
         "move": "Rest"
       },
       {
-        "level": 22,
-        "const": "AVALANCHE",
-        "move": "Avalanche"
-      },
-      {
         "level": 25,
         "const": "AQUA_TAIL",
         "move": "Aqua Tail"
@@ -119641,6 +119636,11 @@
         "level": 36,
         "const": "SLACK_OFF",
         "move": "Slack Off"
+      },
+      {
+        "level": 37,
+        "const": "AVALANCHE",
+        "move": "Avalanche"
       },
       {
         "level": 38,
@@ -120927,11 +120927,6 @@
       },
       {
         "level": 18,
-        "const": "AVALANCHE",
-        "move": "Avalanche"
-      },
-      {
-        "level": 18,
         "const": "ICE_FANG",
         "move": "Ice Fang"
       },
@@ -120972,11 +120967,6 @@
       },
       {
         "level": 32,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
-      },
-      {
-        "level": 32,
         "const": "CRUNCH",
         "move": "Crunch"
       },
@@ -120994,6 +120984,16 @@
         "level": 38,
         "const": "JAW_LOCK",
         "move": "Jaw Lock"
+      },
+      {
+        "level": 41,
+        "const": "BODY_PRESS",
+        "move": "Body Press"
+      },
+      {
+        "level": 43,
+        "const": "AVALANCHE",
+        "move": "Avalanche"
       },
       {
         "level": 44,
@@ -121918,21 +121918,6 @@
         "move": "Slam"
       },
       {
-        "level": 26,
-        "const": "BRICK_BREAK",
-        "move": "Brick Break"
-      },
-      {
-        "level": 30,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
-      },
-      {
-        "level": 32,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
-      },
-      {
         "level": 33,
         "const": "ROLLOUT",
         "move": "Rollout"
@@ -121943,9 +121928,24 @@
         "move": "Zen Headbutt"
       },
       {
+        "level": 35,
+        "const": "BRICK_BREAK",
+        "move": "Brick Break"
+      },
+      {
         "level": 37,
         "const": "BODY_SLAM",
         "move": "Body Slam"
+      },
+      {
+        "level": 38,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
+      },
+      {
+        "level": 39,
+        "const": "BODY_PRESS",
+        "move": "Body Press"
       },
       {
         "level": 43,
@@ -122487,9 +122487,24 @@
         "move": "Knock Off"
       },
       {
+        "level": 28,
+        "const": "SEED_BOMB",
+        "move": "Seed Bomb"
+      },
+      {
+        "level": 31,
+        "const": "SYNTHESIS",
+        "move": "Synthesis"
+      },
+      {
         "level": 34,
         "const": "ANCIENTPOWER",
         "move": "Ancient Power"
+      },
+      {
+        "level": 37,
+        "const": "SLAM",
+        "move": "Slam"
       }
     ],
     "evolutions": [
@@ -122868,14 +122883,14 @@
         "move": "Slam"
       },
       {
-        "level": 40,
-        "const": "FOCUS_BLAST",
-        "move": "Focus Blast"
-      },
-      {
         "level": 46,
         "const": "POWER_WHIP",
         "move": "Power Whip"
+      },
+      {
+        "level": 47,
+        "const": "FOCUS_BLAST",
+        "move": "Focus Blast"
       },
       {
         "level": 56,
@@ -123769,7 +123784,7 @@
         "move": "Water Pulse"
       },
       {
-        "level": 19,
+        "level": 22,
         "const": "AURORA_BEAM",
         "move": "Aurora Beam"
       },
@@ -127481,14 +127496,14 @@
         "move": "Bubble Beam"
       },
       {
-        "level": 25,
-        "const": "OCTAZOOKA",
-        "move": "Octazooka"
-      },
-      {
         "level": 28,
         "const": "AGILITY",
         "move": "Agility"
+      },
+      {
+        "level": 30,
+        "const": "OCTAZOOKA",
+        "move": "Octazooka"
       },
       {
         "level": 34,
@@ -129367,11 +129382,6 @@
         "move": "Stealth Rock"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 25,
         "const": "U_TURN",
         "move": "U-turn"
@@ -129425,6 +129435,11 @@
         "level": 43,
         "const": "SWORDS_DANCE",
         "move": "Swords Dance"
+      },
+      {
+        "level": 44,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 45,
@@ -130744,11 +130759,6 @@
         "move": "Endure"
       },
       {
-        "level": 24,
-        "const": "STEALTH_ROCK",
-        "move": "Stealth Rock"
-      },
-      {
         "level": 25,
         "const": "AVALANCHE",
         "move": "Avalanche"
@@ -130767,6 +130777,11 @@
         "level": 33,
         "const": "FURY_ATTACK",
         "move": "Fury Attack"
+      },
+      {
+        "level": 34,
+        "const": "STEALTH_ROCK",
+        "move": "Stealth Rock"
       },
       {
         "level": 35,
@@ -131207,11 +131222,6 @@
         "move": "Amnesia"
       },
       {
-        "level": 38,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
-      },
-      {
         "level": 39,
         "const": "THRASH",
         "move": "Thrash"
@@ -131225,6 +131235,11 @@
         "level": 47,
         "const": "SCARY_FACE",
         "move": "Scary Face"
+      },
+      {
+        "level": 48,
+        "const": "BODY_PRESS",
+        "move": "Body Press"
       }
     ],
     "evolutions": [],
@@ -133743,14 +133758,14 @@
         "move": "Slam"
       },
       {
-        "level": 24,
-        "const": "STEALTH_ROCK",
-        "move": "Stealth Rock"
-      },
-      {
         "level": 25,
         "const": "FURY_ATTACK",
         "move": "Fury Attack"
+      },
+      {
+        "level": 26,
+        "const": "STEALTH_ROCK",
+        "move": "Stealth Rock"
       },
       {
         "level": 30,
@@ -136562,11 +136577,6 @@
         "move": "Agility"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 26,
         "const": "TAKE_DOWN",
         "move": "Take Down"
@@ -136580,6 +136590,11 @@
         "level": 31,
         "const": "BULLDOZE",
         "move": "Bulldoze"
+      },
+      {
+        "level": 32,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 34,
@@ -138144,11 +138159,6 @@
         "move": "Hypnosis"
       },
       {
-        "level": 30,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
-      },
-      {
         "level": 31,
         "const": "LOW_KICK",
         "move": "Low Kick"
@@ -138159,14 +138169,19 @@
         "move": "Fury Attack"
       },
       {
-        "level": 36,
+        "level": 38,
+        "const": "DOUBLE_EDGE",
+        "move": "Double-Edge"
+      },
+      {
+        "level": 43,
         "const": "WILD_CHARGE",
         "move": "Wild Charge"
       },
       {
-        "level": 38,
-        "const": "DOUBLE_EDGE",
-        "move": "Double-Edge"
+        "level": 44,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
       },
       {
         "level": 45,
@@ -139989,11 +140004,6 @@
         "move": "Rage"
       },
       {
-        "level": 24,
-        "const": "STEALTH_ROCK",
-        "move": "Stealth Rock"
-      },
-      {
         "level": 25,
         "const": "KNOCK_OFF",
         "move": "Knock Off"
@@ -140002,6 +140012,11 @@
         "level": 29,
         "const": "BONE_RUSH",
         "move": "Bone Rush"
+      },
+      {
+        "level": 30,
+        "const": "STEALTH_ROCK",
+        "move": "Stealth Rock"
       },
       {
         "level": 33,
@@ -141550,6 +141565,11 @@
         "move": "Headbutt"
       },
       {
+        "level": 26,
+        "const": "ENDURE",
+        "move": "Endure"
+      },
+      {
         "level": 28,
         "const": "CRUNCH",
         "move": "Crunch"
@@ -141585,12 +141605,7 @@
         "move": "Dizzy Punch"
       },
       {
-        "level": 34,
-        "const": "ENDURE",
-        "move": "Endure"
-      },
-      {
-        "level": 34,
+        "level": 35,
         "const": "ROCK_SLIDE",
         "move": "Rock Slide"
       },
@@ -142618,29 +142633,14 @@
         "move": "Take Down"
       },
       {
-        "level": 26,
-        "const": "BRICK_BREAK",
-        "move": "Brick Break"
-      },
-      {
         "level": 28,
         "const": "CRUNCH",
         "move": "Crunch"
       },
       {
-        "level": 30,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
-      },
-      {
         "level": 31,
         "const": "ROCK_SLIDE",
         "move": "Rock Slide"
-      },
-      {
-        "level": 32,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
       },
       {
         "level": 34,
@@ -142658,14 +142658,29 @@
         "move": "Stealth Rock"
       },
       {
+        "level": 37,
+        "const": "BRICK_BREAK",
+        "move": "Brick Break"
+      },
+      {
         "level": 38,
         "const": "MEGAHORN",
         "move": "Megahorn"
       },
       {
+        "level": 39,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
+      },
+      {
         "level": 40,
         "const": "IRON_DEFENSE",
         "move": "Iron Defense"
+      },
+      {
+        "level": 41,
+        "const": "BODY_PRESS",
+        "move": "Body Press"
       },
       {
         "level": 42,
@@ -144421,19 +144436,9 @@
         "move": "Feint Attack"
       },
       {
-        "level": 35,
-        "const": "NASTY_PLOT",
-        "move": "Nasty Plot"
-      },
-      {
         "level": 36,
         "const": "FOUL_PLAY",
         "move": "Foul Play"
-      },
-      {
-        "level": 36,
-        "const": "HEAT_WAVE",
-        "move": "Heat Wave"
       },
       {
         "level": 36,
@@ -144459,6 +144464,16 @@
         "level": 41,
         "const": "NIGHT_SLASH",
         "move": "Night Slash"
+      },
+      {
+        "level": 43,
+        "const": "HEAT_WAVE",
+        "move": "Heat Wave"
+      },
+      {
+        "level": 44,
+        "const": "NASTY_PLOT",
+        "move": "Nasty Plot"
       },
       {
         "level": 50,
@@ -145686,11 +145701,6 @@
         "move": "Crunch"
       },
       {
-        "level": 26,
-        "const": "AIR_SLASH",
-        "move": "Air Slash"
-      },
-      {
         "level": 28,
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
@@ -145706,19 +145716,9 @@
         "move": "Scary Face"
       },
       {
-        "level": 34,
-        "const": "DEFOG",
-        "move": "Defog"
-      },
-      {
         "level": 36,
         "const": "DRAGON_DANCE",
         "move": "Dragon Dance"
-      },
-      {
-        "level": 36,
-        "const": "HYPER_VOICE",
-        "move": "Hyper Voice"
       },
       {
         "level": 40,
@@ -145726,24 +145726,19 @@
         "move": "Dual Wingbeat"
       },
       {
-        "level": 40,
-        "const": "FLAMETHROWER",
-        "move": "Flamethrower"
+        "level": 46,
+        "const": "DRAGON_TAIL",
+        "move": "Dragon Tail"
       },
       {
-        "level": 42,
-        "const": "HEAT_WAVE",
-        "move": "Heat Wave"
-      },
-      {
-        "level": 44,
+        "level": 46,
         "const": "SCALE_SHOT",
         "move": "Scale Shot"
       },
       {
-        "level": 46,
-        "const": "DRAGON_TAIL",
-        "move": "Dragon Tail"
+        "level": 47,
+        "const": "AIR_SLASH",
+        "move": "Air Slash"
       },
       {
         "level": 48,
@@ -145751,9 +145746,19 @@
         "move": "Double-Edge"
       },
       {
+        "level": 49,
+        "const": "DEFOG",
+        "move": "Defog"
+      },
+      {
         "level": 50,
         "const": "FLY",
         "move": "Fly"
+      },
+      {
+        "level": 51,
+        "const": "FLAMETHROWER",
+        "move": "Flamethrower"
       },
       {
         "level": 52,
@@ -145761,9 +145766,19 @@
         "move": "Hurricane"
       },
       {
+        "level": 53,
+        "const": "HYPER_VOICE",
+        "move": "Hyper Voice"
+      },
+      {
         "level": 54,
         "const": "HYDRO_PUMP",
         "move": "Hydro Pump"
+      },
+      {
+        "level": 55,
+        "const": "HEAT_WAVE",
+        "move": "Heat Wave"
       },
       {
         "level": 56,
@@ -147172,16 +147187,6 @@
         "move": "Focus Energy"
       },
       {
-        "level": 34,
-        "const": "POISON_JAB",
-        "move": "Poison Jab"
-      },
-      {
-        "level": 40,
-        "const": "CLOSE_COMBAT",
-        "move": "Close Combat"
-      },
-      {
         "level": 41,
         "const": "SWORDS_DANCE",
         "move": "Swords Dance"
@@ -147197,9 +147202,19 @@
         "move": "Dragon Tail"
       },
       {
+        "level": 45,
+        "const": "POISON_JAB",
+        "move": "Poison Jab"
+      },
+      {
         "level": 46,
         "const": "OUTRAGE",
         "move": "Outrage"
+      },
+      {
+        "level": 49,
+        "const": "CLOSE_COMBAT",
+        "move": "Close Combat"
       },
       {
         "level": 53,
@@ -149013,11 +149028,6 @@
         "move": "Fury Cutter"
       },
       {
-        "level": 16,
-        "const": "NIGHT_SLASH",
-        "move": "Night Slash"
-      },
-      {
         "level": 18,
         "const": "LOW_KICK",
         "move": "Low Kick"
@@ -149043,7 +149053,7 @@
         "move": "Force Palm"
       },
       {
-        "level": 27,
+        "level": 31,
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
       },
@@ -149061,6 +149071,11 @@
         "level": 34,
         "const": "TRICK",
         "move": "Trick"
+      },
+      {
+        "level": 34,
+        "const": "NIGHT_SLASH",
+        "move": "Night Slash"
       },
       {
         "level": 36,
@@ -152866,14 +152881,14 @@
         "move": "Recycle"
       },
       {
-        "level": 24,
-        "const": "TRI_ATTACK",
-        "move": "Tri Attack"
-      },
-      {
         "level": 28,
         "const": "DISCHARGE",
         "move": "Discharge"
+      },
+      {
+        "level": 30,
+        "const": "TRI_ATTACK",
+        "move": "Tri Attack"
       },
       {
         "level": 31,
@@ -153302,11 +153317,6 @@
         "move": "Recycle"
       },
       {
-        "level": 24,
-        "const": "TRI_ATTACK",
-        "move": "Tri Attack"
-      },
-      {
         "level": 28,
         "const": "FOUL_PLAY",
         "move": "Foul Play"
@@ -153315,6 +153325,11 @@
         "level": 28,
         "const": "DISCHARGE",
         "move": "Discharge"
+      },
+      {
+        "level": 30,
+        "const": "TRI_ATTACK",
+        "move": "Tri Attack"
       },
       {
         "level": 31,
@@ -153721,14 +153736,14 @@
         "move": "Thunder Shock"
       },
       {
-        "level": 24,
-        "const": "TRI_ATTACK",
-        "move": "Tri Attack"
-      },
-      {
         "level": 28,
         "const": "DISCHARGE",
         "move": "Discharge"
+      },
+      {
+        "level": 30,
+        "const": "TRI_ATTACK",
+        "move": "Tri Attack"
       },
       {
         "level": 31,
@@ -154838,11 +154853,6 @@
         "move": "Bug Bite"
       },
       {
-        "level": 30,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
-      },
-      {
         "level": 32,
         "const": "TAKE_DOWN",
         "move": "Take Down"
@@ -154856,6 +154866,11 @@
         "level": 36,
         "const": "AGILITY",
         "move": "Agility"
+      },
+      {
+        "level": 38,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
       },
       {
         "level": 39,
@@ -156839,11 +156854,6 @@
         "move": "Swords Dance"
       },
       {
-        "level": 31,
-        "const": "NIGHT_SLASH",
-        "move": "Night Slash"
-      },
-      {
         "level": 34,
         "const": "CRUSH_CLAW",
         "move": "Crush Claw"
@@ -156867,6 +156877,11 @@
         "level": 37,
         "const": "ICICLE_CRASH",
         "move": "Icicle Crash"
+      },
+      {
+        "level": 38,
+        "const": "NIGHT_SLASH",
+        "move": "Night Slash"
       },
       {
         "level": 40,
@@ -159566,11 +159581,6 @@
         "move": "Rock Tomb"
       },
       {
-        "level": 26,
-        "const": "BRICK_BREAK",
-        "move": "Brick Break"
-      },
-      {
         "level": 27,
         "const": "ZEN_HEADBUTT",
         "move": "Zen Headbutt"
@@ -159589,6 +159599,11 @@
         "level": 31,
         "const": "SCREECH",
         "move": "Screech"
+      },
+      {
+        "level": 32,
+        "const": "BRICK_BREAK",
+        "move": "Brick Break"
       },
       {
         "level": 34,
@@ -161477,11 +161492,6 @@
         "move": "Stomp"
       },
       {
-        "level": 26,
-        "const": "BRICK_BREAK",
-        "move": "Brick Break"
-      },
-      {
         "level": 28,
         "const": "ROCK_SLIDE",
         "move": "Rock Slide"
@@ -161507,11 +161517,6 @@
         "move": "Stealth Rock"
       },
       {
-        "level": 38,
-        "const": "ROCK_BLAST",
-        "move": "Rock Blast"
-      },
-      {
         "level": 39,
         "const": "JAW_LOCK",
         "move": "Jaw Lock"
@@ -161527,6 +161532,11 @@
         "move": "Close Combat"
       },
       {
+        "level": 41,
+        "const": "ROCK_BLAST",
+        "move": "Rock Blast"
+      },
+      {
         "level": 42,
         "const": "DRAGON_TAIL",
         "move": "Dragon Tail"
@@ -161535,6 +161545,11 @@
         "level": 42,
         "const": "THRASH",
         "move": "Thrash"
+      },
+      {
+        "level": 44,
+        "const": "BRICK_BREAK",
+        "move": "Brick Break"
       },
       {
         "level": 48,
@@ -162493,11 +162508,6 @@
         "move": "Thunder Wave"
       },
       {
-        "level": 30,
-        "const": "CALM_MIND",
-        "move": "Calm Mind"
-      },
-      {
         "level": 32,
         "const": "STEALTH_ROCK",
         "move": "Stealth Rock"
@@ -162511,11 +162521,6 @@
         "level": 34,
         "const": "AVALANCHE",
         "move": "Avalanche"
-      },
-      {
-        "level": 36,
-        "const": "HYPER_VOICE",
-        "move": "Hyper Voice"
       },
       {
         "level": 38,
@@ -162533,9 +162538,19 @@
         "move": "Rock Blast"
       },
       {
+        "level": 43,
+        "const": "CALM_MIND",
+        "move": "Calm Mind"
+      },
+      {
         "level": 44,
         "const": "LIGHT_SCREEN",
         "move": "Light Screen"
+      },
+      {
+        "level": 45,
+        "const": "HYPER_VOICE",
+        "move": "Hyper Voice"
       },
       {
         "level": 46,
@@ -163010,6 +163025,21 @@
         "move": "Rock Tomb"
       },
       {
+        "level": 22,
+        "const": "ROLLOUT",
+        "move": "Rollout"
+      },
+      {
+        "level": 24,
+        "const": "IRON_DEFENSE",
+        "move": "Iron Defense"
+      },
+      {
+        "level": 26,
+        "const": "MAGNITUDE",
+        "move": "Magnitude"
+      },
+      {
         "level": 28,
         "const": "BULLDOZE",
         "move": "Bulldoze"
@@ -163020,26 +163050,6 @@
         "move": "Mega Kick"
       },
       {
-        "level": 30,
-        "const": "IRON_DEFENSE",
-        "move": "Iron Defense"
-      },
-      {
-        "level": 30,
-        "const": "ROLLOUT",
-        "move": "Rollout"
-      },
-      {
-        "level": 30,
-        "const": "STEALTH_ROCK",
-        "move": "Stealth Rock"
-      },
-      {
-        "level": 30,
-        "const": "MAGNITUDE",
-        "move": "Magnitude"
-      },
-      {
         "level": 31,
         "const": "PHANTOMFORCE",
         "move": "Phantom Force"
@@ -163048,6 +163058,11 @@
         "level": 32,
         "const": "MEGA_PUNCH",
         "move": "Mega Punch"
+      },
+      {
+        "level": 34,
+        "const": "STEALTH_ROCK",
+        "move": "Stealth Rock"
       },
       {
         "level": 40,
@@ -163502,14 +163517,14 @@
         "move": "Mega Punch"
       },
       {
-        "level": 34,
-        "const": "TRICK",
-        "move": "Trick"
-      },
-      {
         "level": 36,
         "const": "PHANTOMFORCE",
         "move": "Phantom Force"
+      },
+      {
+        "level": 37,
+        "const": "TRICK",
+        "move": "Trick"
       },
       {
         "level": 38,
@@ -165216,14 +165231,14 @@
         "move": "Pursuit"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 28,
         "const": "CURSE",
         "move": "Curse"
+      },
+      {
+        "level": 29,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 30,
@@ -167638,6 +167653,11 @@
         "move": "Bug Bite"
       },
       {
+        "level": 27,
+        "const": "INCINERATE",
+        "move": "Incinerate"
+      },
+      {
         "level": 30,
         "const": "SCREECH",
         "move": "Screech"
@@ -168025,14 +168045,14 @@
         "move": "Incinerate"
       },
       {
-        "level": 28,
-        "const": "GIGA_DRAIN",
-        "move": "Giga Drain"
-      },
-      {
         "level": 30,
         "const": "SCREECH",
         "move": "Screech"
+      },
+      {
+        "level": 38,
+        "const": "GIGA_DRAIN",
+        "move": "Giga Drain"
       },
       {
         "level": 42,
@@ -170063,11 +170083,6 @@
         "move": "Slam"
       },
       {
-        "level": 30,
-        "const": "U_TURN",
-        "move": "U-turn"
-      },
-      {
         "level": 32,
         "const": "CRUNCH",
         "move": "Crunch"
@@ -170083,11 +170098,6 @@
         "move": "Scary Face"
       },
       {
-        "level": 36,
-        "const": "ROOST",
-        "move": "Roost"
-      },
-      {
         "level": 40,
         "const": "DRAGON_PULSE",
         "move": "Dragon Pulse"
@@ -170101,11 +170111,6 @@
         "level": 44,
         "const": "BODY_SLAM",
         "move": "Body Slam"
-      },
-      {
-        "level": 44,
-        "const": "SCALE_SHOT",
-        "move": "Scale Shot"
       },
       {
         "level": 45,
@@ -170128,14 +170133,29 @@
         "move": "Foul Play"
       },
       {
+        "level": 47,
+        "const": "SCALE_SHOT",
+        "move": "Scale Shot"
+      },
+      {
         "level": 48,
         "const": "HYPER_VOICE",
         "move": "Hyper Voice"
       },
       {
+        "level": 49,
+        "const": "ROOST",
+        "move": "Roost"
+      },
+      {
         "level": 50,
         "const": "AQUA_TAIL",
         "move": "Aqua Tail"
+      },
+      {
+        "level": 51,
+        "const": "U_TURN",
+        "move": "U-turn"
       },
       {
         "level": 52,
@@ -170856,14 +170876,14 @@
         "move": "Dragon Breath"
       },
       {
-        "level": 18,
-        "const": "HEX",
-        "move": "Hex"
-      },
-      {
-        "level": 24,
+        "level": 26,
         "const": "AGILITY",
         "move": "Agility"
+      },
+      {
+        "level": 28,
+        "const": "HEX",
+        "move": "Hex"
       },
       {
         "level": 30,
@@ -171285,11 +171305,6 @@
         "move": "Hex"
       },
       {
-        "level": 20,
-        "const": "THUNDER_WAVE",
-        "move": "Thunder Wave"
-      },
-      {
         "level": 24,
         "const": "AGILITY",
         "move": "Agility"
@@ -171318,6 +171333,11 @@
         "level": 45,
         "const": "DRAGON_DARTS",
         "move": "Dragon Darts"
+      },
+      {
+        "level": 46,
+        "const": "THUNDER_WAVE",
+        "move": "Thunder Wave"
       },
       {
         "level": 52,
@@ -173505,11 +173525,6 @@
         "move": "Bulldoze"
       },
       {
-        "level": 20,
-        "const": "THUNDER_WAVE",
-        "move": "Thunder Wave"
-      },
-      {
         "level": 21,
         "const": "SWEET_KISS",
         "move": "Sweet Kiss"
@@ -173518,11 +173533,6 @@
         "level": 27,
         "const": "SLAM",
         "move": "Slam"
-      },
-      {
-        "level": 30,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
       },
       {
         "level": 31,
@@ -173545,9 +173555,19 @@
         "move": "Fake Out"
       },
       {
+        "level": 40,
+        "const": "THUNDER_WAVE",
+        "move": "Thunder Wave"
+      },
+      {
         "level": 42,
         "const": "HAMMER_ARM",
         "move": "Hammer Arm"
+      },
+      {
+        "level": 43,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
       },
       {
         "level": 48,
@@ -174549,11 +174569,6 @@
         "move": "Dragon Claw"
       },
       {
-        "level": 38,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
-      },
-      {
         "level": 42,
         "const": "SCALE_SHOT",
         "move": "Scale Shot"
@@ -174567,6 +174582,11 @@
         "level": 44,
         "const": "DRAGON_TAIL",
         "move": "Dragon Tail"
+      },
+      {
+        "level": 48,
+        "const": "BODY_PRESS",
+        "move": "Body Press"
       },
       {
         "level": 55,
@@ -176853,16 +176873,6 @@
         "move": "Drill Peck"
       },
       {
-        "level": 30,
-        "const": "U_TURN",
-        "move": "U-turn"
-      },
-      {
-        "level": 32,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
-      },
-      {
         "level": 36,
         "const": "DUALWINGBEAT",
         "move": "Dual Wingbeat"
@@ -176873,9 +176883,19 @@
         "move": "Iron Defense"
       },
       {
+        "level": 37,
+        "const": "U_TURN",
+        "move": "U-turn"
+      },
+      {
         "level": 38,
         "const": "DEFOG",
         "move": "Defog"
+      },
+      {
+        "level": 39,
+        "const": "BODY_PRESS",
+        "move": "Body Press"
       },
       {
         "level": 42,
@@ -178678,19 +178698,9 @@
         "move": "Amnesia"
       },
       {
-        "level": 28,
-        "const": "IRON_DEFENSE",
-        "move": "Iron Defense"
-      },
-      {
         "level": 30,
         "const": "EARTH_POWER",
         "move": "Earth Power"
-      },
-      {
-        "level": 30,
-        "const": "ROCK_POLISH",
-        "move": "Rock Polish"
       },
       {
         "level": 34,
@@ -178701,6 +178711,16 @@
         "level": 34,
         "const": "FLAMETHROWER",
         "move": "Flamethrower"
+      },
+      {
+        "level": 35,
+        "const": "IRON_DEFENSE",
+        "move": "Iron Defense"
+      },
+      {
+        "level": 37,
+        "const": "ROCK_POLISH",
+        "move": "Rock Polish"
       },
       {
         "level": 38,
@@ -181499,11 +181519,6 @@
         "move": "Rock Polish"
       },
       {
-        "level": 32,
-        "const": "SCALD",
-        "move": "Scald"
-      },
-      {
         "level": 34,
         "const": "IRON_DEFENSE",
         "move": "Iron Defense"
@@ -181517,6 +181532,11 @@
         "level": 36,
         "const": "STEALTH_ROCK",
         "move": "Stealth Rock"
+      },
+      {
+        "level": 41,
+        "const": "SCALD",
+        "move": "Scald"
       },
       {
         "level": 44,
@@ -182347,23 +182367,8 @@
       },
       {
         "level": 30,
-        "const": "NIGHT_SLASH",
-        "move": "Night Slash"
-      },
-      {
-        "level": 30,
         "const": "SLASH",
         "move": "Slash"
-      },
-      {
-        "level": 30,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
-      },
-      {
-        "level": 30,
-        "const": "FLIP_TURN",
-        "move": "Flip Turn"
       },
       {
         "level": 32,
@@ -182391,9 +182396,19 @@
         "move": "Rock Blast"
       },
       {
+        "level": 41,
+        "const": "NIGHT_SLASH",
+        "move": "Night Slash"
+      },
+      {
         "level": 42,
         "const": "ROCK_POLISH",
         "move": "Rock Polish"
+      },
+      {
+        "level": 42,
+        "const": "FLIP_TURN",
+        "move": "Flip Turn"
       },
       {
         "level": 43,
@@ -182404,6 +182419,11 @@
         "level": 44,
         "const": "AQUA_TAIL",
         "move": "Aqua Tail"
+      },
+      {
+        "level": 46,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
       },
       {
         "level": 52,
@@ -187075,14 +187095,9 @@
         "move": "Sweet Scent"
       },
       {
-        "level": 28,
+        "level": 33,
         "const": "GIGA_DRAIN",
         "move": "Giga Drain"
-      },
-      {
-        "level": 30,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
       },
       {
         "level": 34,
@@ -187093,6 +187108,11 @@
         "level": 35,
         "const": "GROWTH",
         "move": "Growth"
+      },
+      {
+        "level": 38,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
       },
       {
         "level": 40,
@@ -196239,11 +196259,6 @@
         "move": "Bulldoze"
       },
       {
-        "level": 24,
-        "const": "DRAGON_TAIL",
-        "move": "Dragon Tail"
-      },
-      {
         "level": 26,
         "const": "PROTECT",
         "move": "Protect"
@@ -196259,19 +196274,24 @@
         "move": "Iron Defense"
       },
       {
-        "level": 32,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
-      },
-      {
         "level": 36,
         "const": "AURA_SPHERE",
         "move": "Aura Sphere"
       },
       {
+        "level": 38,
+        "const": "BODY_PRESS",
+        "move": "Body Press"
+      },
+      {
         "level": 39,
         "const": "SKULL_BASH",
         "move": "Skull Bash"
+      },
+      {
+        "level": 41,
+        "const": "DRAGON_TAIL",
+        "move": "Dragon Tail"
       },
       {
         "level": 42,
@@ -201452,19 +201472,9 @@
         "move": "Dragon Rage"
       },
       {
-        "level": 24,
-        "const": "ENCORE",
-        "move": "Encore"
-      },
-      {
         "level": 25,
         "const": "DRAGON_PULSE",
         "move": "Dragon Pulse"
-      },
-      {
-        "level": 26,
-        "const": "AIR_SLASH",
-        "move": "Air Slash"
       },
       {
         "level": 28,
@@ -201480,16 +201490,6 @@
         "level": 32,
         "const": "SAFEGUARD",
         "move": "Safeguard"
-      },
-      {
-        "level": 34,
-        "const": "DEFOG",
-        "move": "Defog"
-      },
-      {
-        "level": 38,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
       },
       {
         "level": 40,
@@ -201515,6 +201515,26 @@
         "level": 44,
         "const": "EXTREMESPEED",
         "move": "Extreme Speed"
+      },
+      {
+        "level": 46,
+        "const": "AIR_SLASH",
+        "move": "Air Slash"
+      },
+      {
+        "level": 48,
+        "const": "DEFOG",
+        "move": "Defog"
+      },
+      {
+        "level": 49,
+        "const": "ENCORE",
+        "move": "Encore"
+      },
+      {
+        "level": 51,
+        "const": "BODY_PRESS",
+        "move": "Body Press"
       },
       {
         "level": 52,
@@ -202975,11 +202995,6 @@
         "move": "Rock Slide"
       },
       {
-        "level": 20,
-        "const": "THUNDER_WAVE",
-        "move": "Thunder Wave"
-      },
-      {
         "level": 22,
         "const": "MUD_SHOT",
         "move": "Mud Shot"
@@ -203035,29 +203050,24 @@
         "move": "Stealth Rock"
       },
       {
-        "level": 42,
-        "const": "BODY_PRESS",
-        "move": "Body Press"
-      },
-      {
         "level": 43,
         "const": "OUTRAGE",
         "move": "Outrage"
       },
       {
-        "level": 44,
+        "level": 46,
+        "const": "EARTH_POWER",
+        "move": "Earth Power"
+      },
+      {
+        "level": 46,
         "const": "DRAGON_TAIL",
         "move": "Dragon Tail"
       },
       {
-        "level": 44,
-        "const": "FOUL_PLAY",
-        "move": "Foul Play"
-      },
-      {
-        "level": 46,
-        "const": "EARTH_POWER",
-        "move": "Earth Power"
+        "level": 47,
+        "const": "THUNDER_WAVE",
+        "move": "Thunder Wave"
       },
       {
         "level": 48,
@@ -203070,6 +203080,11 @@
         "move": "Spite"
       },
       {
+        "level": 50,
+        "const": "FOUL_PLAY",
+        "move": "Foul Play"
+      },
+      {
         "level": 52,
         "const": "AQUA_TAIL",
         "move": "Aqua Tail"
@@ -203078,6 +203093,11 @@
         "level": 54,
         "const": "HYPER_BEAM",
         "move": "Hyper Beam"
+      },
+      {
+        "level": 54,
+        "const": "BODY_PRESS",
+        "move": "Body Press"
       }
     ],
     "evolutions": [],
@@ -207033,11 +207053,6 @@
         "move": "Giga Drain"
       },
       {
-        "level": 30,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
-      },
-      {
         "level": 37,
         "const": "MIST",
         "move": "Mist"
@@ -207051,6 +207066,11 @@
         "level": 41,
         "const": "ICICLE_CRASH",
         "move": "Icicle Crash"
+      },
+      {
+        "level": 42,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
       },
       {
         "level": 45,
@@ -207847,11 +207867,6 @@
         "move": "Mist"
       },
       {
-        "level": 24,
-        "const": "HEAL_BELL",
-        "move": "Heal Bell"
-      },
-      {
         "level": 28,
         "const": "TAKE_DOWN",
         "move": "Take Down"
@@ -207860,11 +207875,6 @@
         "level": 31,
         "const": "MOONBLAST",
         "move": "Moonblast"
-      },
-      {
-        "level": 32,
-        "const": "COTTON_GUARD",
-        "move": "Cotton Guard"
       },
       {
         "level": 34,
@@ -207882,9 +207892,19 @@
         "move": "Defog"
       },
       {
+        "level": 37,
+        "const": "HEAL_BELL",
+        "move": "Heal Bell"
+      },
+      {
         "level": 38,
         "const": "DRAGON_DANCE",
         "move": "Dragon Dance"
+      },
+      {
+        "level": 39,
+        "const": "COTTON_GUARD",
+        "move": "Cotton Guard"
       },
       {
         "level": 42,
@@ -208524,11 +208544,6 @@
         "move": "Recycle"
       },
       {
-        "level": 4,
-        "const": "DRAGON_TAIL",
-        "move": "Dragon Tail"
-      },
-      {
         "level": 8,
         "const": "GROWTH",
         "move": "Growth"
@@ -208544,9 +208559,14 @@
         "move": "Protect"
       },
       {
-        "level": 20,
+        "level": 24,
         "const": "BULLET_SEED",
         "move": "Bullet Seed"
+      },
+      {
+        "level": 27,
+        "const": "DRAGON_TAIL",
+        "move": "Dragon Tail"
       },
       {
         "level": 32,
@@ -209760,14 +209780,14 @@
         "move": "Substitute"
       },
       {
-        "level": 44,
-        "const": "DRACO_METEOR",
-        "move": "Draco Meteor"
-      },
-      {
         "level": 50,
         "const": "FICKLE_BEAM",
         "move": "Fickle Beam"
+      },
+      {
+        "level": 58,
+        "const": "DRACO_METEOR",
+        "move": "Draco Meteor"
       },
       {
         "level": 62,
@@ -210854,14 +210874,14 @@
         "move": "Giga Drain"
       },
       {
-        "level": 25,
-        "const": "SEED_BOMB",
-        "move": "Seed Bomb"
-      },
-      {
         "level": 28,
         "const": "GROWTH",
         "move": "Growth"
+      },
+      {
+        "level": 29,
+        "const": "SEED_BOMB",
+        "move": "Seed Bomb"
       },
       {
         "level": 30,
@@ -211202,11 +211222,6 @@
         "move": "Headbutt"
       },
       {
-        "level": 18,
-        "const": "LOW_KICK",
-        "move": "Low Kick"
-      },
-      {
         "level": 19,
         "const": "POISONPOWDER",
         "move": "Poison Powder"
@@ -211217,24 +211232,29 @@
         "move": "Stun Spore"
       },
       {
-        "level": 20,
-        "const": "LOW_SWEEP",
-        "move": "Low Sweep"
-      },
-      {
         "level": 23,
         "const": "MACH_PUNCH",
         "move": "Mach Punch"
       },
       {
-        "level": 25,
-        "const": "SEED_BOMB",
-        "move": "Seed Bomb"
+        "level": 24,
+        "const": "LOW_KICK",
+        "move": "Low Kick"
+      },
+      {
+        "level": 26,
+        "const": "LOW_SWEEP",
+        "move": "Low Sweep"
       },
       {
         "level": 28,
         "const": "FORCE_PALM",
         "move": "Force Palm"
+      },
+      {
+        "level": 29,
+        "const": "SEED_BOMB",
+        "move": "Seed Bomb"
       },
       {
         "level": 30,
@@ -212118,11 +212138,6 @@
         "move": "Double Kick"
       },
       {
-        "level": 20,
-        "const": "LOW_SWEEP",
-        "move": "Low Sweep"
-      },
-      {
         "level": 21,
         "const": "DIZZY_PUNCH",
         "move": "Dizzy Punch"
@@ -212138,11 +212153,6 @@
         "move": "Jump Kick"
       },
       {
-        "level": 26,
-        "const": "WORK_UP",
-        "move": "Work Up"
-      },
-      {
         "level": 28,
         "const": "AGILITY",
         "move": "Agility"
@@ -212151,6 +212161,11 @@
         "level": 30,
         "const": "U_TURN",
         "move": "U-turn"
+      },
+      {
+        "level": 31,
+        "const": "WORK_UP",
+        "move": "Work Up"
       },
       {
         "level": 32,
@@ -212166,6 +212181,11 @@
         "level": 32,
         "const": "HEADBUTT",
         "move": "Headbutt"
+      },
+      {
+        "level": 33,
+        "const": "LOW_SWEEP",
+        "move": "Low Sweep"
       },
       {
         "level": 34,
@@ -213094,11 +213114,6 @@
         "move": "Incinerate"
       },
       {
-        "level": 24,
-        "const": "STEALTH_ROCK",
-        "move": "Stealth Rock"
-      },
-      {
         "level": 27,
         "const": "LAVA_PLUME",
         "move": "Lava Plume"
@@ -213122,6 +213137,11 @@
         "level": 33,
         "const": "ROCK_SLIDE",
         "move": "Rock Slide"
+      },
+      {
+        "level": 34,
+        "const": "STEALTH_ROCK",
+        "move": "Stealth Rock"
       },
       {
         "level": 35,
@@ -215814,11 +215834,6 @@
         "move": "Poison Jab"
       },
       {
-        "level": 30,
-        "const": "SWORDS_DANCE",
-        "move": "Swords Dance"
-      },
-      {
         "level": 31,
         "const": "DRAIN_PUNCH",
         "move": "Drain Punch"
@@ -215847,6 +215862,11 @@
         "level": 40,
         "const": "CROSS_POISON",
         "move": "Cross Poison"
+      },
+      {
+        "level": 41,
+        "const": "SWORDS_DANCE",
+        "move": "Swords Dance"
       },
       {
         "level": 43,
@@ -218049,14 +218069,14 @@
         "move": "Slack Off"
       },
       {
-        "level": 26,
-        "const": "HYPER_VOICE",
-        "move": "Hyper Voice"
-      },
-      {
         "level": 29,
         "const": "AGILITY",
         "move": "Agility"
+      },
+      {
+        "level": 32,
+        "const": "HYPER_VOICE",
+        "move": "Hyper Voice"
       },
       {
         "level": 34,
@@ -218514,11 +218534,6 @@
         "move": "Slack Off"
       },
       {
-        "level": 26,
-        "const": "HYPER_VOICE",
-        "move": "Hyper Voice"
-      },
-      {
         "level": 29,
         "const": "AGILITY",
         "move": "Agility"
@@ -218527,6 +218542,11 @@
         "level": 30,
         "const": "VOLT_SWITCH",
         "move": "Volt Switch"
+      },
+      {
+        "level": 32,
+        "const": "HYPER_VOICE",
+        "move": "Hyper Voice"
       },
       {
         "level": 36,
@@ -218970,11 +218990,6 @@
         "move": "Slack Off"
       },
       {
-        "level": 26,
-        "const": "HYPER_VOICE",
-        "move": "Hyper Voice"
-      },
-      {
         "level": 29,
         "const": "AGILITY",
         "move": "Agility"
@@ -218983,6 +218998,11 @@
         "level": 30,
         "const": "VOLT_SWITCH",
         "move": "Volt Switch"
+      },
+      {
+        "level": 32,
+        "const": "HYPER_VOICE",
+        "move": "Hyper Voice"
       },
       {
         "level": 36,
@@ -220334,11 +220354,6 @@
         "move": "Aerial Ace"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 25,
         "const": "AGILITY",
         "move": "Agility"
@@ -220372,6 +220387,11 @@
         "level": 36,
         "const": "ACROBATICS",
         "move": "Acrobatics"
+      },
+      {
+        "level": 37,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 40,
@@ -222643,31 +222663,6 @@
         "move": "Draining Kiss"
       },
       {
-        "level": 20,
-        "const": "THUNDER_WAVE",
-        "move": "Thunder Wave"
-      },
-      {
-        "level": 24,
-        "const": "WILL_O_WISP",
-        "move": "Will-O-Wisp"
-      },
-      {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
-        "level": 28,
-        "const": "FREEZE_DRY",
-        "move": "Freeze-Dry"
-      },
-      {
-        "level": 32,
-        "const": "SHADOW_BALL",
-        "move": "Shadow Ball"
-      },
-      {
         "level": 34,
         "const": "ICE_BEAM",
         "move": "Ice Beam"
@@ -222678,9 +222673,19 @@
         "move": "Spite"
       },
       {
+        "level": 37,
+        "const": "WILL_O_WISP",
+        "move": "Will-O-Wisp"
+      },
+      {
         "level": 38,
         "const": "CONFUSE_RAY",
         "move": "Confuse Ray"
+      },
+      {
+        "level": 39,
+        "const": "SHADOW_BALL",
+        "move": "Shadow Ball"
       },
       {
         "level": 40,
@@ -222688,9 +222693,24 @@
         "move": "Trick"
       },
       {
+        "level": 42,
+        "const": "FREEZE_DRY",
+        "move": "Freeze-Dry"
+      },
+      {
+        "level": 44,
+        "const": "TAUNT",
+        "move": "Taunt"
+      },
+      {
         "level": 46,
         "const": "HAIL",
         "move": "Hail"
+      },
+      {
+        "level": 47,
+        "const": "THUNDER_WAVE",
+        "move": "Thunder Wave"
       },
       {
         "level": 50,
@@ -223077,6 +223097,11 @@
         "move": "Aqua Jet"
       },
       {
+        "level": 20,
+        "const": "SPIKES",
+        "move": "Spikes"
+      },
+      {
         "level": 42,
         "const": "LEECH_LIFE",
         "move": "Leech Life"
@@ -223393,16 +223418,6 @@
         "move": "Bug Bite"
       },
       {
-        "level": 20,
-        "const": "IRON_DEFENSE",
-        "move": "Iron Defense"
-      },
-      {
-        "level": 24,
-        "const": "SUCKER_PUNCH",
-        "move": "Sucker Punch"
-      },
-      {
         "level": 24,
         "const": "SPIKES",
         "move": "Spikes"
@@ -223411,6 +223426,16 @@
         "level": 24,
         "const": "AQUA_JET",
         "move": "Aqua Jet"
+      },
+      {
+        "level": 26,
+        "const": "SUCKER_PUNCH",
+        "move": "Sucker Punch"
+      },
+      {
+        "level": 27,
+        "const": "IRON_DEFENSE",
+        "move": "Iron Defense"
       },
       {
         "level": 28,
@@ -224534,24 +224559,24 @@
         "move": "Scary Face"
       },
       {
-        "level": 30,
-        "const": "NIGHT_SLASH",
-        "move": "Night Slash"
+        "level": 23,
+        "const": "PURSUIT",
+        "move": "Pursuit"
       },
       {
-        "level": 30,
+        "level": 26,
         "const": "SNARL",
         "move": "Snarl"
       },
       {
-        "level": 30,
+        "level": 28,
         "const": "MEAN_LOOK",
         "move": "Mean Look"
       },
       {
         "level": 30,
-        "const": "PURSUIT",
-        "move": "Pursuit"
+        "const": "NIGHT_SLASH",
+        "move": "Night Slash"
       },
       {
         "level": 30,
@@ -225367,11 +225392,6 @@
         "move": "Scary Face"
       },
       {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 30,
         "const": "NIGHT_SLASH",
         "move": "Night Slash"
@@ -225395,6 +225415,11 @@
         "level": 40,
         "const": "SNARL",
         "move": "Snarl"
+      },
+      {
+        "level": 41,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 42,
@@ -227145,11 +227170,6 @@
         "move": "Snarl"
       },
       {
-        "level": 34,
-        "const": "POISON_JAB",
-        "move": "Poison Jab"
-      },
-      {
         "level": 36,
         "const": "CIRCLE_THROW",
         "move": "Circle Throw"
@@ -227163,6 +227183,11 @@
         "level": 38,
         "const": "SPITE",
         "move": "Spite"
+      },
+      {
+        "level": 39,
+        "const": "POISON_JAB",
+        "move": "Poison Jab"
       },
       {
         "level": 40,
@@ -228640,11 +228665,6 @@
         "move": "Harden"
       },
       {
-        "level": 30,
-        "const": "CALM_MIND",
-        "move": "Calm Mind"
-      },
-      {
         "level": 32,
         "const": "EARTH_POWER",
         "move": "Earth Power"
@@ -228653,16 +228673,6 @@
         "level": 35,
         "const": "SCARY_FACE",
         "move": "Scary Face"
-      },
-      {
-        "level": 36,
-        "const": "HYPER_VOICE",
-        "move": "Hyper Voice"
-      },
-      {
-        "level": 36,
-        "const": "MOONLIGHT",
-        "move": "Moonlight"
       },
       {
         "level": 38,
@@ -228678,6 +228688,21 @@
         "level": 41,
         "const": "SNORE",
         "move": "Snore"
+      },
+      {
+        "level": 44,
+        "const": "HYPER_VOICE",
+        "move": "Hyper Voice"
+      },
+      {
+        "level": 46,
+        "const": "CALM_MIND",
+        "move": "Calm Mind"
+      },
+      {
+        "level": 48,
+        "const": "MOONLIGHT",
+        "move": "Moonlight"
       },
       {
         "level": 56,
@@ -230292,11 +230317,6 @@
         "move": "Drain Punch"
       },
       {
-        "level": 30,
-        "const": "U_TURN",
-        "move": "U-turn"
-      },
-      {
         "level": 32,
         "const": "BRICK_BREAK",
         "move": "Brick Break"
@@ -230305,11 +230325,6 @@
         "level": 32,
         "const": "SCREECH",
         "move": "Screech"
-      },
-      {
-        "level": 34,
-        "const": "CRUSH_CLAW",
-        "move": "Crush Claw"
       },
       {
         "level": 34,
@@ -230337,6 +230352,11 @@
         "move": "Toxic Spikes"
       },
       {
+        "level": 39,
+        "const": "U_TURN",
+        "move": "U-turn"
+      },
+      {
         "level": 41,
         "const": "DOUBLE_TEAM",
         "move": "Double Team"
@@ -230355,6 +230375,11 @@
         "level": 44,
         "const": "FOUL_PLAY",
         "move": "Foul Play"
+      },
+      {
+        "level": 45,
+        "const": "CRUSH_CLAW",
+        "move": "Crush Claw"
       },
       {
         "level": 47,
@@ -230784,11 +230809,6 @@
         "move": "Curse"
       },
       {
-        "level": 18,
-        "const": "VENOSHOCK",
-        "move": "Venoshock"
-      },
-      {
         "level": 19,
         "const": "BULLDOZE",
         "move": "Bulldoze"
@@ -230802,6 +230822,11 @@
         "level": 20,
         "const": "YAWN",
         "move": "Yawn"
+      },
+      {
+        "level": 21,
+        "const": "VENOSHOCK",
+        "move": "Venoshock"
       },
       {
         "level": 24,
@@ -233892,11 +233917,6 @@
         "move": "Rock Slide"
       },
       {
-        "level": 20,
-        "const": "THUNDER_WAVE",
-        "move": "Thunder Wave"
-      },
-      {
         "level": 22,
         "const": "ROAR",
         "move": "Roar"
@@ -233912,11 +233932,6 @@
         "move": "Iron Head"
       },
       {
-        "level": 28,
-        "const": "BRICK_BREAK",
-        "move": "Brick Break"
-      },
-      {
         "level": 30,
         "const": "TAKE_DOWN",
         "move": "Take Down"
@@ -233930,11 +233945,6 @@
         "level": 34,
         "const": "ROCK_BLAST",
         "move": "Rock Blast"
-      },
-      {
-        "level": 36,
-        "const": "DRAGON_TAIL",
-        "move": "Dragon Tail"
       },
       {
         "level": 38,
@@ -233957,6 +233967,11 @@
         "move": "Aqua Tail"
       },
       {
+        "level": 43,
+        "const": "THUNDER_WAVE",
+        "move": "Thunder Wave"
+      },
+      {
         "level": 44,
         "const": "HAMMER_ARM",
         "move": "Hammer Arm"
@@ -233965,6 +233980,16 @@
         "level": 44,
         "const": "BODY_PRESS",
         "move": "Body Press"
+      },
+      {
+        "level": 45,
+        "const": "BRICK_BREAK",
+        "move": "Brick Break"
+      },
+      {
+        "level": 47,
+        "const": "DRAGON_TAIL",
+        "move": "Dragon Tail"
       },
       {
         "level": 48,
@@ -235431,14 +235456,14 @@
         "move": "Toxic Spikes"
       },
       {
-        "level": 32,
-        "const": "SCALD",
-        "move": "Scald"
-      },
-      {
         "level": 35,
         "const": "LIQUIDATION",
         "move": "Liquidation"
+      },
+      {
+        "level": 41,
+        "const": "SCALD",
+        "move": "Scald"
       },
       {
         "level": 42,
@@ -238224,11 +238249,6 @@
         "move": "Rock Slide"
       },
       {
-        "level": 28,
-        "const": "AIR_SLASH",
-        "move": "Air Slash"
-      },
-      {
         "level": 34,
         "const": "DRAGONBREATH",
         "move": "Dragon Breath"
@@ -238249,11 +238269,6 @@
         "move": "Stealth Rock"
       },
       {
-        "level": 36,
-        "const": "ROOST",
-        "move": "Roost"
-      },
-      {
         "level": 38,
         "const": "IRON_DEFENSE",
         "move": "Iron Defense"
@@ -238269,6 +238284,11 @@
         "move": "Rock Blast"
       },
       {
+        "level": 41,
+        "const": "ROOST",
+        "move": "Roost"
+      },
+      {
         "level": 42,
         "const": "HEAT_WAVE",
         "move": "Heat Wave"
@@ -238277,6 +238297,11 @@
         "level": 42,
         "const": "ACROBATICS",
         "move": "Acrobatics"
+      },
+      {
+        "level": 43,
+        "const": "AIR_SLASH",
+        "move": "Air Slash"
       },
       {
         "level": 44,
@@ -239142,11 +239167,6 @@
         "move": "Crunch"
       },
       {
-        "level": 26,
-        "const": "WATER_PULSE",
-        "move": "Water Pulse"
-      },
-      {
         "level": 29,
         "const": "ROCK_SLIDE",
         "move": "Rock Slide"
@@ -239200,6 +239220,11 @@
         "level": 42,
         "const": "EARTH_POWER",
         "move": "Earth Power"
+      },
+      {
+        "level": 43,
+        "const": "WATER_PULSE",
+        "move": "Water Pulse"
       },
       {
         "level": 44,
@@ -241290,11 +241315,6 @@
         "move": "Leech Life"
       },
       {
-        "level": 28,
-        "const": "SUCKER_PUNCH",
-        "move": "Sucker Punch"
-      },
-      {
         "level": 29,
         "const": "SIGNAL_BEAM",
         "move": "Signal Beam"
@@ -241313,6 +241333,11 @@
         "level": 39,
         "const": "DISCHARGE",
         "move": "Discharge"
+      },
+      {
+        "level": 40,
+        "const": "SUCKER_PUNCH",
+        "move": "Sucker Punch"
       },
       {
         "level": 43,
@@ -242543,11 +242568,6 @@
       },
       {
         "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
-        "level": 24,
         "const": "AIR_CUTTER",
         "move": "Air Cutter"
       },
@@ -242597,14 +242617,14 @@
         "move": "Scale Shot"
       },
       {
+        "level": 41,
+        "const": "TAUNT",
+        "move": "Taunt"
+      },
+      {
         "level": 42,
         "const": "DRAGON_TAIL",
         "move": "Dragon Tail"
-      },
-      {
-        "level": 44,
-        "const": "DRACO_METEOR",
-        "move": "Draco Meteor"
       },
       {
         "level": 48,
@@ -242615,6 +242635,11 @@
         "level": 55,
         "const": "HURRICANE",
         "move": "Hurricane"
+      },
+      {
+        "level": 58,
+        "const": "DRACO_METEOR",
+        "move": "Draco Meteor"
       }
     ],
     "evolutions": [],
@@ -243479,16 +243504,6 @@
         "move": "Dragon Rage"
       },
       {
-        "level": 24,
-        "const": "ENCORE",
-        "move": "Encore"
-      },
-      {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
         "level": 26,
         "const": "INCINERATE",
         "move": "Incinerate"
@@ -243509,9 +243524,19 @@
         "move": "Toxic Spikes"
       },
       {
+        "level": 35,
+        "const": "ENCORE",
+        "move": "Encore"
+      },
+      {
         "level": 36,
         "const": "NASTY_PLOT",
         "move": "Nasty Plot"
+      },
+      {
+        "level": 37,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 40,
@@ -244868,21 +244893,6 @@
         "move": "Charm"
       },
       {
-        "level": 20,
-        "const": "FLIP_TURN",
-        "move": "Flip Turn"
-      },
-      {
-        "level": 24,
-        "const": "TAUNT",
-        "move": "Taunt"
-      },
-      {
-        "level": 25,
-        "const": "BULK_UP",
-        "move": "Bulk Up"
-      },
-      {
         "level": 29,
         "const": "ACROBATICS",
         "move": "Acrobatics"
@@ -244913,7 +244923,12 @@
         "move": "Haze"
       },
       {
-        "level": 36,
+        "level": 39,
+        "const": "FLIP_TURN",
+        "move": "Flip Turn"
+      },
+      {
+        "level": 40,
         "const": "DRAIN_PUNCH",
         "move": "Drain Punch"
       },
@@ -244921,6 +244936,11 @@
         "level": 42,
         "const": "ICE_PUNCH",
         "move": "Ice Punch"
+      },
+      {
+        "level": 43,
+        "const": "BULK_UP",
+        "move": "Bulk Up"
       },
       {
         "level": 44,
@@ -244936,6 +244956,11 @@
         "level": 46,
         "const": "AURA_SPHERE",
         "move": "Aura Sphere"
+      },
+      {
+        "level": 47,
+        "const": "TAUNT",
+        "move": "Taunt"
       },
       {
         "level": 48,
@@ -245291,7 +245316,7 @@
         "move": "Iron Defense"
       },
       {
-        "level": 1,
+        "level": 12,
         "const": "IRON_HEAD",
         "move": "Iron Head"
       }
